@@ -1,0 +1,964 @@
+import 'dart:convert';
+
+import 'package:device_info/device_info.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:progress_indicators/progress_indicators.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
+import 'package:encrypt/encrypt.dart' as encrypt;
+
+import 'mobileRecharge.dart';
+
+class DthRechargePage extends StatefulWidget {
+  const DthRechargePage({Key key}) : super(key: key);
+
+  @override
+  _DthRechargePageState createState() => _DthRechargePageState();
+}
+
+
+
+
+
+class _DthRechargePageState extends State<DthRechargePage> {
+
+  bool textButton1 = false;
+  bool custominfolay1 = false;
+  bool nodatalay = false;
+  bool customerInf1 = false;
+  bool _isloading = false;
+
+  var maxlen = 8;
+
+  List operatorlisr = [];
+  String dthoperator = "Select DTH Operator";
+  String dthoptcode,duedate,rechargeamnt,customername,customerstatus,balance;
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+
+  Future<void> operatorlist(String name) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+      "opttype": name,
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var datalist = data["myprop2Items"];
+
+      setState(() {
+        operatorlisr = datalist;
+      });
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> bestplan(String operator, String number) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/BestOfferPlan", {
+      "optname": operator,
+      "mobileno": number,
+
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+      var resp = data["Response"];
+
+      if(status == "SUCCESS"){
+
+        duedate = resp["rechargedueDate"];
+        rechargeamnt = resp["monthlyRecharge"];
+        customername = resp["customerName"];
+        customerstatus = resp["customerStatus"];
+        balance = resp["balance"];
+
+        setState(() {
+          duedate;
+          amount.text = rechargeamnt;
+          nodatalay = false;
+          custominfolay1 = true;
+        });
+
+      }else{
+
+
+        setState(() {
+          nodatalay = true;
+          custominfolay1 = false;
+        });
+
+      }
+
+
+
+
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
+  final TextEditingController consumernumber = TextEditingController();
+
+  final TextEditingController amount = TextEditingController();
+
+  Future<void> dthrechtask(String id, String num, String opt, String amnt, String lat,String long, String city,String address, String pin,String intype,String ipadd,String model,String key, String iv) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+        "rd": id,
+        "n": num,
+        "ok": opt,
+        "amn": amnt,
+        "pc": "",
+        "bu": "",
+        "acno": "",
+        "lt": "",
+        "ip": ipadd,
+        "mc":"",
+        "em": "",
+        "offerprice": "",
+        "commAmount": "",
+        "Devicetoken": city,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": model,
+        "City": city,
+        "PostalCode": pin,
+        "InternetTYPE":intype,
+        "Addresss":address,
+        "value1":key,
+        "value2":iv
+      });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        _isloading = false;
+        var data = json.decode(response.body);
+        var status = data["Response"];
+        var msz = data["Message"];
+
+        if(status == "Success"){
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText: "ok",
+                  color: Colors.green,
+                  description: msz,
+                  title: status,
+                  icon: Icons.check_circle,
+                  onpress: (){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DthRechargePage()));},
+                );
+
+              });
+
+        }else{
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText: "ok",
+                  color: Colors.red,
+                  description: msz,
+                  title: status,
+                  icon: Icons.dangerous,
+                  onpress: (){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DthRechargePage()));},
+                );
+
+              });
+        }
+
+
+
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+    }
+
+  }
+
+  TextEditingController _textController = TextEditingController();
+  ScrollController listSlide = ScrollController();
+
+  void dthoperatordialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color:PrimaryColor,
+                        padding: EdgeInsets.only(top: 8,),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Text('Select Your Operator'.toUpperCase(),
+                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {
+
+                            });
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText: "Search",
+                            hintText: "Search",
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            focusedBorder:  OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                          ),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: operatorlisr.length,
+                          itemBuilder: (context,  index) {
+                            if (_textController.text.isEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                            shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                            backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+
+                                            setState(() {
+                                              dthoperator = operatorlisr[index]["Operatorname"];
+                                              dthoptcode  = operatorlisr[index]["OPtCode"];
+
+                                              Navigator.of(context).pop();
+                                            });
+
+
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(operatorlisr[index]["Operatorname"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            } else if (operatorlisr[index]["Operatorname"]
+                                .toLowerCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+
+                                            setState(() {
+                                              dthoperator = operatorlisr[index]["Operatorname"];
+                                              dthoptcode  = operatorlisr[index]["OPtCode"];
+                                              _textController.clear();
+                                              Navigator.of(context).pop();
+                                            });
+
+
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(operatorlisr[index]["Operatorname"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            } else {
+                              return Container(
+                              );
+                            }
+
+                          },
+                        ),),
+                    )
+                ),
+              ),
+            );
+          });
+        });
+
+  }
+
+  /*void dthoperatordialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            child: AlertDialog(
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.all(0),
+              contentPadding: EdgeInsets.only(left: 10,right: 10),
+              title: Container(
+                margin: EdgeInsets.only(bottom: 8),
+                padding: EdgeInsets.only(top: 15,bottom: 15,left: 10,right: 10),
+                color: PrimaryColor,
+                child: Text('Select Your Operator',
+                  style: TextStyle(color: Colors.white,fontSize: 22),),
+
+              ),
+              content: Container(// Change as per your requirement
+                width: MediaQuery.of(context).size.width,
+                child: ListView.builder(
+                  padding: EdgeInsets.all(0),
+                  shrinkWrap: true,
+                  itemCount: operatorlisr.length,
+                  itemBuilder: (context,  index) {
+                    return ListTile(
+                      visualDensity:VisualDensity(vertical: 0,horizontal: 0) ,
+                      isThreeLine: false,
+                      contentPadding: EdgeInsets.all(0),
+                      minVerticalPadding: 2,
+                      horizontalTitleGap: 0,
+
+                      onTap: (){
+
+                        setState(() {
+                          dthoperator = operatorlisr[index]["Operatorname"];
+                          dthoptcode  = operatorlisr[index]["OPtCode"];
+
+                          Navigator.of(context).pop();
+                        });
+
+                      },
+                      title: Container(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text(operatorlisr[index]["Operatorname"],textAlign: TextAlign.left,),
+                            Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 8,bottom: 0),)
+                          ],
+                        ),
+                      ),
+
+
+
+
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        });
+
+  }*/
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    operatorlist("DTH");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBarWidget(
+        title: CenterAppbarTitle(
+          svgImage: 'assets/pngImages/BBPS.png',
+          topText: "Selected Information",
+          selectedItemName: "DTH Recharge",
+        ),
+        body: Material(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              child: Container(
+                margin: EdgeInsets.only(left: 10, right: 10),
+                child: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    /*select Option=============*/
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(left: 10,right: 10),
+                      child: OutlineButton(
+                        onPressed:(){
+                          dthoperatordialog();
+                        },
+                        shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                        splashColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        clipBehavior: Clip.none,
+                        autofocus: false,
+                        color:Colors.transparent ,
+                        highlightColor:Colors.transparent ,
+                        highlightedBorderColor: PrimaryColor,
+                        focusColor:PrimaryColor ,
+                        disabledBorderColor: PrimaryColor,
+                        padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                        borderSide: BorderSide(width: 1,color: PrimaryColor),
+                        child: Container(
+                          child: Row(
+                            children: [
+                              Expanded(child: Text(dthoperator,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
+                              SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Container(
+                      child: InputTextField(
+                          inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                          controller: consumernumber,
+                          keyBordType: TextInputType.number,
+                          maxLength: maxlen,
+                          label: "Customer ID",
+                          obscureText: false,
+                          iButton: Visibility(
+                            visible: textButton1,
+                            child: SizedBox(
+                                height: 10,
+                                width: 70,
+                                child: Container(
+                                    margin: EdgeInsets.only(
+                                        top: 10, left: 10, right: 10, bottom: 10),
+                                    /* color: SecondaryColor,*/
+                                    child: TextButton(
+                                      style: ButtonStyle(
+                                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4.0),
+                                            side: BorderSide(color: SecondaryColor),
+
+                                          ),
+                                        ),
+                                        padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                        backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
+                                      ),
+                                      child: Text("Info",style: TextStyle(color: Colors.white),),
+                                      onPressed: () {
+
+                                        FocusScopeNode currentFocus = FocusScope.of(context);
+                                        currentFocus.unfocus();
+                                        bestplan(dthoperator,consumernumber.text);
+
+                                      },
+                                    ))
+                            ),
+                          ),
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
+                          ),
+                          borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                          onChange: (String value) {
+                            if (value.length > 4) {
+                              setState(() {
+                                textButton1 = true;
+                              });
+                            } else {
+                              setState(() {
+                                textButton1 = false;
+                                custominfolay1 =false;
+                                amount.clear();
+                              });
+
+                            }
+
+                            if(dthoperator == "Tata Sky"){
+                              setState(() {
+                                maxlen = 10;
+                              });
+                            }else if(dthoperator == "Dish TV"){
+                              setState(() {
+                                maxlen = 11;
+                              });
+                            }else if(dthoperator == "Videocon D2H"){
+                              setState(() {
+                                maxlen = 9;
+                              });
+
+                            }else if(dthoperator == "Airtel Digital TV"){
+                              setState(() {
+                                maxlen = 10;
+                              });
+                            }else if(dthoperator == "Sun Direct"){
+                              setState(() {
+                                maxlen = 11;
+                              });
+                            }else if(dthoperator == "Independent TV"){
+                              setState(() {
+                                maxlen = 12;
+                              });
+                            }
+                          }),
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    InputTextField(
+                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                      controller: amount,
+                      label: "Amount",
+                      keyBordType: TextInputType.number,
+                      obscureText: false,
+                      labelStyle: TextStyle(
+                        color: PrimaryColor,
+                      ),
+                      borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "null";
+                        }
+                        return null;
+                      },
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Expanded(
+                          child: Container(
+                            child: MainButtonTh(
+                                onPressed: () async{
+
+                                  setState(() {
+
+                                    _isloading = true;
+                                  });
+
+
+                                  final prefs = await SharedPreferences.getInstance();
+                                  var dd= IpHelper().getCurrentLocation();
+                                  var hu= IpHelper().getconnectivity();
+                                  var hdddu= IpHelper().getLocalIpAddress();
+
+                                  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                  AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                                  modelname = androidDeviceInfo.model;
+                                  androidid = androidDeviceInfo.androidId;
+
+                                  lat = prefs.getString('lat2');
+                                  long = prefs.getString('long2');
+                                  city = prefs.getString('city2');
+                                  address = prefs.getString('add2');
+                                  postcode = prefs.getString('post2');
+                                  netname = prefs.getString('conntype');
+                                  ipadd = prefs.getString('ipaddress');
+
+
+                                  showDialog(
+                                      barrierDismissible: false,
+                                      context: context,
+                                      builder: (BuildContext
+                                      context) {
+                                        return CustomDialogWidget(
+                                          buttonText: "Pay Now",
+                                          description: "Consumer Number",
+                                          description0: consumernumber.text ,
+                                          description1: "Operator Name",
+                                          description01: dthoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
+                                          description2: "Recharge Amount ",
+                                          description02: amount.text,
+                                          title:
+                                          "Please Verify Below Details",
+                                          icon: Icons.help,
+                                          buttonText1: "Cancel",
+                                          buttonColor1: PrimaryColor,
+                                          buttonColor: SecondaryColor,
+                                          onpress2: (){
+
+                                            Navigator.of(context).pop();
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                          },
+                                          onpress: (){
+
+                                            setState(() {
+
+                                              _isloading = false;
+                                            });
+
+                                            Navigator.of(context).pop();
+                                          },
+
+
+                                        );
+                                      });
+                                },
+                                color: SecondaryColor,
+                                btnText:Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                        child: _isloading ? Center(child: SizedBox(
+                                          height: 20,
+                                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                        ),) : Text("Pay",style: TextStyle(color: Colors.white,),textAlign: TextAlign.center,)
+                                    ),
+                                  ],
+                                )
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Visibility(
+                      visible: custominfolay1,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0XFFe8e8e8),
+                                blurRadius: .5,
+                                spreadRadius: 1,
+                                offset:
+                                Offset(.0, .0), // shadow direction: bottom right
+                              )
+                            ],
+                          ),
+                          child: Container(
+                            color: PrimaryColor.withOpacity(0.08),
+                            padding: EdgeInsets.only(
+                                top: 10, bottom: 10, left: 5, right: 5),
+                            child: Column(
+                              children: [
+                                CustomerInfo(
+                                  firstText: "Customer  Name",
+                                  secondText: customername,
+                                ),
+                                CustomerInfo(
+                                  firstText: "Balance",
+                                  secondText: "\u{20B9}$balance",
+                                ),
+                                CustomerInfo(
+                                  firstText: "Bill Amount",
+                                  secondText: "\u{20B9}$rechargeamnt",
+                                ),
+                                CustomerInfo(
+                                  firstText: "Due Date ",
+                                  secondText: duedate,
+                                ),
+                                CustomerInfo(
+                                  firstText: "Customer Status",
+                                  secondText: customerstatus,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Visibility(
+                      visible: nodatalay,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                        child: Center(
+                          child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        )
+    );
+  }
+
+  void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
+
+
+    final storage = new FlutterSecureStorage();
+    var userid = await storage.read(key: "userId");
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(userid, iv: iv);
+    final encrypted2 =encrypter.encrypt(number, iv: iv);
+    final encrypted3 =encrypter.encrypt(operator, iv: iv);
+    final encrypted4 =encrypter.encrypt(amnt, iv: iv);
+    final encrypted5 =encrypter.encrypt(lat, iv: iv);
+    final encrypted6 =encrypter.encrypt(long, iv: iv);
+    final encrypted7 =encrypter.encrypt(city, iv: iv);
+    final encrypted8 =encrypter.encrypt(address, iv: iv);
+    final encrypted9 =encrypter.encrypt(pascode, iv: iv);
+    final encrypted10 =encrypter.encrypt(contype, iv: iv);
+    final encrypted11 =encrypter.encrypt(ipadd, iv: iv);
+    final encrypted12 =encrypter.encrypt(andid, iv: iv);
+
+
+    String useridd = encrypted1.base64;
+    String numberr = encrypted2.base64;
+    String opert = encrypted3.base64;
+    String amnt1 = encrypted4.base64;
+    String lat1 = encrypted5.base64;
+    String long1 = encrypted6.base64;
+    String city1 = encrypted7.base64;
+    String addre1 = encrypted8.base64;
+    String pascode1 = encrypted9.base64;
+    String cont1 = encrypted10.base64;
+    String ipd1 = encrypted11.base64;
+    String andiddd = encrypted12.base64;
+
+
+    dthrechtask(useridd,numberr,opert,amnt,lat1,long1,city1,addre1,pascode1,cont1,ipd1,andiddd,keyencoded,viencoded);
+
+  }
+
+
+}
+
+class CenterAppbarTitle extends StatelessWidget {
+  final String topText, selectedItemName;
+  final svgImage;
+  const CenterAppbarTitle({
+    Key key, this.topText, this.selectedItemName, this.svgImage,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 25,
+              width: 25,
+              child: Image.asset(
+                svgImage,
+                width:20,
+                color: Colors.white,
+              )
+            ),
+            SizedBox(width: 3,),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  topText,
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold
+                  ),),
+                SizedBox(height: 1,),
+                Text(selectedItemName,
+                  style: TextStyle(color: Colors.white,fontSize: 13),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+              ],
+            ),
+
+          ],
+        ));
+  }
+}
+
+class CustomerInfo extends StatelessWidget {
+  final String firstText, secondText;
+  final Widget test;
+
+  const CustomerInfo({
+    Key key,
+    this.firstText,
+    this.secondText, this.test,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: 3, bottom: 3),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                  child: Text(firstText)),
+              Expanded(
+                  child: Text(secondText,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                      textAlign: TextAlign.right))
+            ],
+          ),
+        ),
+        Container(
+          height: 1,
+          color: PrimaryColor.withOpacity(0.1),
+        )
+      ],
+    );
+  }
+}

@@ -1,0 +1,266 @@
+import 'dart:convert';
+
+import 'package:device_info/device_info.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/login.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
+import 'package:encrypt/encrypt.dart' as encrypt;
+
+import 'MicroatmmainPage.dart';
+import 'cashatposmainpage.dart';
+
+class CheckbalancePage extends StatefulWidget {
+  const CheckbalancePage({Key key}) : super(key: key);
+
+  @override
+  _CheckbalancePageState createState() => _CheckbalancePageState();
+}
+
+class _CheckbalancePageState extends State<CheckbalancePage> {
+
+  bool _validate = false;
+  bool _isloading = false;
+  var trnsidd = "";
+  var loginid = "";
+  var password = "";
+  bool isnewlog;
+  bool ismicroatm = true;
+  bool ispurchase = false;
+  bool chkbalance = false;
+  TextEditingController amount = TextEditingController();
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+  Position _currentPosition;
+  String _currentAddress = "";
+
+  Future<void> vm30activiation() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var isvalid = data["IsValidCustomer"];
+      isnewlog = data["IsNewLogin"];
+      loginid = data["LoginId"];
+      password = data["Password"];
+
+
+      setState(() {
+        isnewlog;
+      });
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+  String _responseFromNativeCode = 'Waiting for Response...';
+
+  Future<Null> checkbalance(bool isChangedPassword) async {
+
+    try {
+      final String result = await platform.invokeMethod('payAmount', {'isChangePassword' : isChangedPassword,'loginid' : loginid,'password' : password,'newlogin' : isnewlog,'amount' : amount.text,'uniqid' : trnsidd,'ispurchase' : ispurchase,'ismicroatm' : ismicroatm,'chkblnce' : chkbalance});
+
+      print(result);
+
+    } on PlatformException catch (e) {
+      _message = "Can't do native stuff ${e.message}.";
+    }
+
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    vm30activiation();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: Colors.white,
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(top: 15,bottom: 15,),
+                  decoration: BoxDecoration(
+                    color:PrimaryColor.withOpacity(0.9),),
+                  child:Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(top: 0),
+                        child: IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
+
+                        ),
+                      ),
+                      Container(
+                        alignment: Alignment.center,
+                        margin: EdgeInsets.only(left: 40),
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 120,
+                              width: 120,
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                  border: Border.all(
+                                    width: 1,
+                                    color: Colors.white,
+                                  ),
+                                  borderRadius: const BorderRadius.all(
+                                    const Radius.circular(100),
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Image.asset('assets/pngImages/Check-Bal.png'),
+                            ),
+                            SizedBox(height: 5,),
+                            Text("Micro ATM Check Balance",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.all(15),
+                            backgroundColor:SecondaryColor ,
+                            shadowColor:Colors.transparent,),
+                          onPressed:()async{
+
+                            setState(() {
+                              chkbalance = true;
+                            });
+                            checkbalance(false);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: _isloading ? Center(child: SizedBox(
+                                    height: 20,
+                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                  ),) : Text("Check Balance",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 10),
+                      alignment: Alignment.centerLeft,
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                    ),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => CashatposPage()));
+
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 1),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Cash & Pos",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => MatmMainPage()));
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 10),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+}

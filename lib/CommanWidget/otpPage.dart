@@ -1,0 +1,455 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:device_info/device_info.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/numeric_pad.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
+import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/login/login.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+
+
+class VerifyPhone extends StatefulWidget {
+  final String email;
+  final String pass;
+
+  const VerifyPhone({Key key, this.email, this.pass}) : super(key: key);
+
+  @override
+  _VerifyPhoneState createState() => _VerifyPhoneState();
+}
+
+class _VerifyPhoneState extends State<VerifyPhone> {
+
+  String code = "";
+  bool _isloading = false;
+  String netname,ipadd;
+
+  Future<void> _executeLogin(String otp) async {
+    Map body = {
+      'UserName': widget.email,
+      'Password': widget.pass,
+      'grant_type': 'password',
+      'X-OTP':otp
+    };
+    try {
+      final Map response = await ApiBaseHelper().post('/token', {}, body);
+      var flutterStorage = FlutterStorageHelper();
+      flutterStorage.addNewItem('accessToken', response['access_token']);
+      flutterStorage.addNewItem('userId', response['userId']);
+
+      authtask();
+    } catch (e) {
+
+      setState(() {
+        _isloading = false;
+
+      });
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return CustomDialog(
+              buttonText: "ok",
+              color: Colors.red,
+              description: "Invalid OTP",
+              title: "Warning",
+              icon: Icons.dangerous,
+              onpress: (){ Navigator.of(context).pop();},
+            );
+
+
+          });
+    }
+  }
+
+  Future<void> authtask() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+    String token = a;
+
+
+
+    try{
+
+
+      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+      var modelname = androidDeviceInfo.model;
+      var andid = androidDeviceInfo.androidId;
+
+      final prefs = await SharedPreferences.getInstance();
+      String lat = prefs.getString('lat');
+      String long = prefs.getString('long');
+      String city = prefs.getString('city');
+      String address = prefs.getString('add');
+      String postcode = prefs.getString('post');
+
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/api/data/authenticate", {
+        "Devicetoken": "testing",
+        "ImeiNo": andid,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":netname
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+        // ignore: unnecessary_statements
+        SnackBar;
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        _isloading = false;
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+        if (status == "SUCCESS") {
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+
+          if(loginsts == "Y"){
+
+            if (message == "BOXNOTOPEN") {
+              _isloading = false;
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => Dashboard()));
+            } else {}
+
+          }else{
+
+            showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return CustomDialog(
+                    buttonText: "ok",
+                    color: Colors.red,
+                    description: loginsts,
+                    title: "Warning",
+                    icon: Icons.dangerous,
+                    onpress: (){ Navigator.of(context).pop();},
+                  );
+
+                });
+          }
+
+
+        } else {
+
+          String message = data["message"];
+          final storage = new FlutterSecureStorage();
+          storage.deleteAll();
+
+          setState(() {
+            _isloading = false;
+
+          });
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText: "ok",
+                  color: Colors.red,
+                  description: message.toUpperCase(),
+                  title: "Warning",
+                  icon: Icons.dangerous,
+                  onpress: (){ Navigator.of(context).pop();},
+                );
+
+
+              });
+
+        }
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      setState(() {
+        _isloading = false;
+
+      });
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
+  // ignore: non_constant_identifier_names
+  Future<void> OTPCheck() async {
+    String token = "";
+
+    var uri = new Uri.http("api.vastwebindia.com", "/api/Account/getOtp",
+        {"userid": widget.email, "pwd": widget.pass});
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    // ignore: missing_return
+    ).timeout(Duration(seconds: 30), onTimeout: (){
+      setState(() {
+        _isloading = false;
+
+      });
+
+      // ignore: unnecessary_statements
+      SnackBar;
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+
+
+    } else {
+      throw Exception('Service Failed');
+    }
+  }
+
+  final snackBar = SnackBar(
+    content: Text('Connection Problem!! Please try Again',style: TextStyle(color: Colors.yellowAccent),),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: GestureDetector(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: IconButton(
+            icon: Icon(Icons.arrow_back,color: Colors.black),
+            onPressed: (){
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+            },
+          ),
+        ),
+        title: Text(
+          "Verify OTP",
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+        ),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        textTheme: Theme.of(context).textTheme,
+      ),
+      body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+
+              Expanded(
+                child: Container(
+                  color: Colors.white,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Text(
+                          "OTP is sent to Your Number ",
+                          style: TextStyle(
+                            fontSize: 22,
+                            color: Color(0xFF818181),
+                          ),
+                        ),
+                      ),
+
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+
+                            buildCodeNumberBox(code.length > 0 ? code.substring(0, 1) : ""),
+                            buildCodeNumberBox(code.length > 1 ? code.substring(1, 2) : ""),
+                            buildCodeNumberBox(code.length > 2 ? code.substring(2, 3) : ""),
+                            buildCodeNumberBox(code.length > 3 ? code.substring(3, 4) : ""),
+                            buildCodeNumberBox(code.length > 4 ? code.substring(4, 5) : ""),
+                            buildCodeNumberBox(code.length > 5 ? code.substring(5, 6) : ""),
+
+
+                          ],
+                        ),
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+
+                            Text(
+                              "Didn't recieve code? ",
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Color(0xFF818181),
+                              ),
+                            ),
+
+                            SizedBox(
+                              width: 8,
+                            ),
+
+                            GestureDetector(
+                              onTap: () {
+                                OTPCheck();
+                              },
+                              child: Text(
+                                "Resend",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+
+                      Container(
+                          margin: EdgeInsets.only(left: 5,
+                              right: 5),
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.all(15),
+                              backgroundColor: SecondaryColor,
+                              shadowColor: Colors.transparent,
+                            ),
+                            onPressed: () async{
+
+                              setState(() {
+                                _isloading = true;
+
+                              });
+
+                              final interfaces = await NetworkInterface.list(type: InternetAddressType.IPv4, includeLinkLocal: true);
+                              NetworkInterface interface = interfaces.firstWhere((element) => ! (element.name == "tun0" || element.name == "wlan0"));
+                              netname = interface.name;
+                              ipadd = interface.addresses.first.address;
+
+                              _executeLogin(code);
+                            },
+                            child: _isloading
+                                ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),)
+                                :Text("Verify OTP",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                )),
+                          )
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              NumericPad(
+                onNumberSelected: (value) {
+                  print(value);
+                  setState(() {
+                    if(value != -1){
+                      if(code.length < 6){
+                        code = code + value.toString();
+
+
+                      }
+                    }
+                    else{
+                      code = code.substring(0, code.length - 1);
+                    }
+                    print(code);
+                  });
+                },
+              ),
+
+            ],
+          )
+      ),
+    );
+  }
+
+  Widget buildCodeNumberBox(String codeNumber) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 5),
+      child: SizedBox(
+        width: 40,
+        height: 40,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Color(0xFFF6F5FA),
+            borderRadius: BorderRadius.all(
+              Radius.circular(15),
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 25.0,
+                  spreadRadius: 1,
+                  offset: Offset(0.0, 0.75)
+              )
+            ],
+          ),
+          child: Center(
+            child: Text(
+              codeNumber,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1F1F1F),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

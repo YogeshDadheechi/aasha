@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecentTr.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/retailerList.dart';
+
+
+class DealerTab extends StatefulWidget {
+  const DealerTab({Key key}) : super(key: key);
+
+  @override
+  _DealerTabState createState() => _DealerTabState();
+}
+
+class _DealerTabState extends State<DealerTab> {
+
+  int selectedIndex = 0;
+  static List<StatefulWidget> _widgetOptions = [
+    DealerRecentTra(),
+  ];
+
+  bool firstTap = false;
+  bool secondTap = true;
+  bool viewVisible = true;
+  bool viewVisible1 = true;
+
+  void changelay(int number) {
+    if (number == 1) {
+      setState(() {
+        firstTap = true;
+        secondTap = true;
+         viewVisible = true;
+         viewVisible1 = true;
+        selectedIndex = 0;
+      });
+    } else if (number == 2) {
+      setState(() {
+        secondTap = true;
+        firstTap = true;
+         viewVisible = true;
+         viewVisible1 = true;
+        selectedIndex = 1;
+      });
+    }
+  }
+/*  void showWidget() {
+    setState(() {
+      firstTap = true;
+      secondTap = false;
+    });
+  }
+
+  void hideWidget() {
+    setState(() {
+      secondTap = true;
+      firstTap = false;
+    });
+  }*/
+
+
+  @override
+    Widget build(BuildContext context) {
+      return Container(
+        padding: EdgeInsets.only(bottom: 10,top: 0),
+        child: Column(
+          children: [
+            Container(
+              color: PrimaryColor,
+              padding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(10),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Colors.red[500],
+                        ),
+                        borderRadius:
+                        BorderRadius.all(Radius.circular(50))),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+
+                        Container(
+                          child: Text(
+                            "Recent Transaction".toUpperCase(),
+                            style: TextStyle(
+                              color: Colors.white,
+                                fontWeight: viewVisible1
+                                    ? FontWeight.bold
+                                    : viewVisible
+                                    ? FontWeight.normal
+                                    : FontWeight.normal),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+
+
+            Expanded(child: _widgetOptions.elementAt(selectedIndex))
+          ],
+        ),
+      );
+    }
+  }
+
+
+

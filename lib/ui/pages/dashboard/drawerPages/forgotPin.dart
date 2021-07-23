@@ -1,0 +1,180 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/login/join.dart';
+import 'package:http/http.dart'as http;
+
+class PinForget extends StatefulWidget {
+  const PinForget({Key key}) : super(key: key);
+
+  @override
+  _PinForgetState createState() => _PinForgetState();
+}
+
+class _PinForgetState extends State<PinForget> {
+
+
+  TextEditingController emailController = TextEditingController();
+
+
+  Future<void> trsactionPinForgot(String email1) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Reset_TransPinFromRetailer", {
+      "txtemail": email1,
+
+
+
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        _isloading = false;
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      _isloading = false;
+
+      var data1 = json.decode(response.body);
+      var status = data1["Response"];
+      var msz = data1["Message"];
+
+      if (status == "success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description:msz,
+                title: status,
+                icon: Icons.check_circle,
+                /*onpress: () => Navigator.of(context).pop(),*/
+                onpress: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: msz,
+                title: status,
+                icon: Icons.dangerous,
+                onpress: () {
+                  setState(() {
+                    _isloading = false;
+                  });
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+      }
+    }
+
+    else {
+      _isloading = false;
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+  bool _isloading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+
+      padding: EdgeInsets.only(top: 1,bottom: 15,right: 1,left: 1),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(4),
+        color: PrimaryColor.withOpacity(0.2 ),
+      ),
+
+      child: Container(
+        child: Container(
+          child: Column(
+            children: [
+              Container(
+                child: Form(
+                  child: Column(
+                    children: [
+                      InputTextField(
+                        controller: emailController,
+                        label: "Enter Email Id",
+                        obscureText: false,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+
+                        onChange: (String value) {
+                        },
+
+
+                      ),
+
+
+
+                      MainButtonSecodn(
+                          onPressed: () {
+
+                            _isloading = true;
+
+
+
+                            trsactionPinForgot(emailController.text);
+
+
+                          },
+                          color: SecondaryColor,
+                          btnText:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: _isloading ? Center(child: SizedBox(
+                                    height: 20,
+                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                  ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),
+                            ],
+                          )
+                      ),
+
+                    ],
+                  ),
+                ),
+              ),
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

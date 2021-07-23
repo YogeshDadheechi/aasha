@@ -1,0 +1,777 @@
+import 'dart:convert';
+
+import 'package:device_info/device_info.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/paymentresponse.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/join.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sticky_headers/sticky_headers/widget.dart';
+import 'package:http/http.dart' as http;
+import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:uuid/uuid.dart';
+import '../../../../../../dashboard.dart';
+
+
+class DmtPay extends StatefulWidget {
+  final String bankname,accnum,ifscc,remid,mode , name;
+  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name}) : super(key: key);
+
+  @override
+  _DmtPayState createState() => _DmtPayState();
+}
+
+class _DmtPayState extends State<DmtPay> {
+
+  int id = 1;
+  bool aasharvis = true;
+  bool panvisi = false;
+  bool btnclick = false;
+  bool _isloading = false;
+
+  bool _validate = false;
+
+  bool idpr = true;
+
+  bool amnt = false;
+  bool serv = false;
+  bool aadhr = true;
+  bool panc = true;
+  bool trnoin = false;
+
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String sendnum;
+
+  TextEditingController amount = TextEditingController();
+  TextEditingController reamount = TextEditingController();
+  TextEditingController servicefee = TextEditingController();
+  TextEditingController aadharcard = TextEditingController();
+  TextEditingController pancard = TextEditingController();
+  TextEditingController transpin = TextEditingController();
+
+  Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
+        "umm": userid,
+        "snn": num,
+        "fggg": ifsc,
+        "eee": benefiid,
+        "ttt":amunt,
+        "nnn": dmtpin,
+        "nttt": accno,
+        "peee": mode,
+        "nbb": devicid,
+        "bnm":bnkname,
+        "kyc": aadharcard.text,
+        "ip": ipaddr,
+        "mac": pancard.text,
+        "ottp": servicefee.text,
+        "Devicetoken": city,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": model,
+        "Address":address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":intype,
+        "value1":key,
+        "value2":iv
+      });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 12), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+
+
+        var data = json.decode(response.body);
+        var accno = data["Accountno"];
+        var ifscode = data["Ifsccode"];
+        var amount = data["TotalAmount"].toString();
+        var bnkname = data["BankName"];
+        var dateortime = data["Time"];
+        var detsils = data["data"];
+        var status = detsils[0]["Status"];
+        var bnkrrid = detsils[0]["bankrefid"];;
+
+        _isloading = false;
+
+        Navigator.push(
+          context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnkname,accnum:accno ,bankrrn: bnkrrid,status: status,ifsc: ifscode,date: dateortime,mode: widget.mode,amount: amount,sservicefee: servicefee.text,name: widget.name,)),);
+
+
+
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+    }
+
+  }
+
+
+  void getdata()async{
+
+    final prefs = await SharedPreferences.getInstance();
+    var dd= IpHelper().getCurrentLocation();
+    var hu= IpHelper().getconnectivity();
+    var hdddu= IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    modelname = androidDeviceInfo.model;
+    androidid = androidDeviceInfo.androidId;
+
+     sendnum = prefs.getString("sendnum");
+    lat = prefs.getString('lat2');
+    long = prefs.getString('long2');
+    city = prefs.getString('city2');
+    address = prefs.getString('add2');
+    postcode = prefs.getString('post2');
+    netname = prefs.getString('conntype');
+    ipadd = prefs.getString('ipaddress');
+
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getdata();
+  }
+  @override
+  Widget build(BuildContext context) {
+
+    return AppBarWidget(
+        title: CenterAppbarTitle(
+          svgImage: 'assets/pngImages/BBPS.png',
+          topText: "Selected Information",
+          selectedItemName: "Money Transfer",
+        ),
+        body: SingleChildScrollView(
+          child:Container(
+              color: Colors.white,
+              child: StickyHeader(
+                header: Container(
+                  color: PrimaryColor.withOpacity(0.9),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5),
+                        child: Container(
+                          alignment: Alignment.centerLeft,
+                          margin: EdgeInsets.only(left: 10,right: 10,top: 15),
+                          padding: EdgeInsets.only(top: 8,bottom: 0,right: 10,left: 10),
+                          decoration: BoxDecoration(
+                            border: Border.all(width: 1,color: PrimaryColor),
+                            borderRadius: BorderRadius.circular(0),
+                            color: Colors.white.withOpacity(0.8),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+
+                                      SizedBox(
+                                        width: 24,
+                                        child: widget.mode == "IMPS" ? Image(
+                                          image: AssetImage("assets/pngImages/UPI.png",),
+                                        ): Icon(Icons.account_balance_sharp,color: PrimaryColor,size: 22,),
+                                      ),
+                                      Text(widget.mode,textAlign: TextAlign.left,
+                                        style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold,
+                                            letterSpacing: 1,
+                                            color: PrimaryColor
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        Text("IFS Code".toUpperCase(),
+                                          textAlign: TextAlign.left,
+                                          style: TextStyle(fontSize: 11,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                        Text(widget.ifscc,textAlign: TextAlign.left,
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              letterSpacing: 1,
+                                              color: PrimaryColor
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                height: 1,
+                                color: PrimaryColor,
+                              ),
+                              SizedBox(height: 3,),
+
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text("Bank : ".toUpperCase(),
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                  Flexible(
+                                    child: Text(widget.bankname,textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          letterSpacing: 1,
+                                          color: PrimaryColor
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                height: 1,
+                                color: PrimaryColor,
+                              ),
+                              SizedBox(height: 3,),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text("A/c : " +widget.accnum.toUpperCase(),
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                  Expanded(
+                                    child: Text(widget.name,textAlign: TextAlign.right,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: PrimaryColor
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 3,),
+
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                          padding: EdgeInsets.only(left: 9),
+                          margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 8),
+                          color: SecondaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 41,
+                                child: Row(
+                                  children: [
+                                    Text("ID",style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
+                                    Icon(Icons.play_arrow_outlined,color: Colors.white,),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                      value: 1,
+                                      groupValue: id,
+                                      onChanged: (val) {
+                                        setState(() {
+                                          aasharvis = true;
+                                          panvisi = false;
+                                          idpr = true;
+                                          id = 1;
+                                        });
+                                      },
+                                    ),
+                                    Text(
+                                      'Aadhaar'.toUpperCase(),
+                                      style: new TextStyle(fontSize: 12,color: Colors.white),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                      value: 2,
+                                      groupValue: id,
+                                      onChanged: (val) {
+                                        setState(() {
+                                          aasharvis = false;
+                                          panvisi = true;
+                                          idpr = true;
+                                          id = 2;
+                                        });
+                                      },
+                                    ),
+                                    Text(
+                                      'Pancard'.toUpperCase(),
+                                      style: new TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.white
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              Expanded(child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Radio(
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    value: 3,
+                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                    groupValue: id,
+                                    onChanged: (val) {
+                                      setState(() {
+
+                                        aasharvis = false;
+                                        panvisi = false;
+                                        idpr = false;
+                                        id = 3;
+                                      });
+                                    },
+                                  ),
+                                  Text(
+                                    'None'.toUpperCase(),
+                                    style: new TextStyle(fontSize: 12,color: Colors.white),
+                                  )
+                                ],
+                              ))
+                            ],
+                          )
+                      ),
+                    ],
+                  ),
+                ),
+                content: Column(
+                  children: [
+                    SizedBox(height: 10,),
+                    Container(
+                      child: InputTextField(
+                        label: "Enter Amount",
+                        obscureText: true,
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                        maxLength: 5,
+                        controller: amount,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                          if(val.length > 0){
+
+                            setState(() {
+                              trnoin = true;
+                            });
+
+
+                          }else{
+
+                            setState(() {
+                              trnoin = false;
+                            });
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10,),
+                    Container(
+                      child: InputTextField(
+                        label: "Re - Enter Amount",
+                        controller:reamount,
+                        errorText:  _validate ? '' : null,
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                        maxLength: 5,
+                        obscureText: false,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                          if(val.length > 0){
+
+                            String gg = amount.text * 1;
+                            int a = int.parse(gg);
+                            int c;
+                            c = a ~/ 100;
+
+                            setState(() {
+                              trnoin = true;
+                              servicefee.text = c.toString();
+                            });
+
+
+                          }else{
+
+                            setState(() {
+                              trnoin = false;
+                            });
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10,),
+                    Container(
+                      child: InputTextField(
+                        label: "Enter Service Fee",
+                        obscureText: false,
+                        maxLength: 3,
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                        controller: servicefee,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                          String enteramnt = amount.text;
+                          String reenteramntt = reamount.text;
+
+                          if(enteramnt == reenteramntt){
+
+                            setState(() {
+                              _validate = false;
+                            });
+                          }else{
+
+                            setState(() {
+                              _validate = true;
+                            });
+
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10,),
+                    Visibility(
+                      visible: aasharvis,
+                      child: Container(
+                        child: InputTextField(
+                          label: "Enter Aadhaar Number",
+                          inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                          controller: aadharcard,
+                          maxLength: 12,
+                          checkenable: aadhr,
+                          obscureText: false,
+                          keyBordType: TextInputType.number,
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
+                          ),
+                          borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                          onChange: (String val){
+
+                            if(val.length > 4){
+
+                              setState(() {
+                                trnoin = true;
+                              });
+                            }else{
+                              setState(() {
+                                trnoin = false;
+                              });
+
+                            }
+                          },
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "null";
+                            }
+                            return null;
+                          },
+                        ),
+                      ),),
+                    Visibility(
+                        visible: aasharvis,
+                        child:  SizedBox(height: 10,)),
+                    Visibility(
+                      visible: panvisi,
+                      child: Container(
+                        child: InputTextField(
+                          label: "Enter Pan Number",
+                          checkenable: panc,
+                          inputFormatter: [ WhitelistingTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                          controller: pancard,
+                          maxLength: 10,
+                          obscureText: false,
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
+                          ),
+                          borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                          onChange: (String val){
+                            pancard.value = TextEditingValue(
+                                text: val.toUpperCase(),
+                                selection: pancard.selection);
+                            if(val.length > 4){
+
+                              setState(() {
+                                trnoin = true;
+                              });
+                            }else{
+                              setState(() {
+                                trnoin = false;
+                              });
+
+                            }
+
+                          },
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "null";
+                            }
+                            return null;
+                          },
+                        ),
+                      ),),
+                    Visibility(
+                        visible: panvisi,
+                        child:  SizedBox(height: 10,)),
+                    Container(
+                      child: InputTextField(
+                        label: "Enter Transaction PIN",
+                        checkenable: trnoin,
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                        obscureText: false,
+                        maxLength: 4,
+                        controller: transpin,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                          if(val.length == 4){
+
+                            setState(() {
+                              btnclick = true;
+                            });
+                          }else{
+                            setState(() {
+                              btnclick = false;
+                            });
+
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10,),
+                    MainButtonSecodn(
+                        onPressed: btnclick == false ? null : ()async{
+
+                          /*Navigator.push(
+                            context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: "bnkname",accnum:"accno" ,bankrrn: "bnkrrid",status: "status",ifsc: "ifscode",date: "dateortime",mode: "widget.mode",amount: "amount",sservicefee: "servicefee.text",)),);*/
+
+
+                          String enteramnt = amount.text;
+                          String reenteramntt = reamount.text;
+
+
+                          if(enteramnt == reenteramntt){
+
+                            setState(() {
+                              _isloading = true;
+                              _validate = false;
+                            });
+
+                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
+                          }else{
+
+                            setState(() {
+                              _validate = true;
+                            });
+                          }
+
+
+                        },
+
+
+                        color: SecondaryColor,
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child: _isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                            ),
+                          ],
+                        )
+                    )
+
+
+
+                  ],
+                ),
+              )
+          ),
+
+
+        )
+    );
+  }
+
+  void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
+
+
+    final storage = new FlutterSecureStorage();
+    var userid = await storage.read(key: "userId");
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(userid, iv: iv);
+    final encrypted2 =encrypter.encrypt(num, iv: iv);
+    final encrypted3 =encrypter.encrypt(ifsc, iv: iv);
+    final encrypted4 =encrypter.encrypt(benefiid, iv: iv);
+    final encrypted5 =encrypter.encrypt(dmtpin, iv: iv);
+    final encrypted6 =encrypter.encrypt(accno, iv: iv);
+    final encrypted7 =encrypter.encrypt(mode, iv: iv);
+    final encrypted8 =encrypter.encrypt(devicid, iv: iv);
+    final encrypted9 =encrypter.encrypt(bnkname, iv: iv);
+    final encrypted10 =encrypter.encrypt(ipaddr, iv: iv);
+    final encrypted11 =encrypter.encrypt(lat, iv: iv);
+    final encrypted12 =encrypter.encrypt(long, iv: iv);
+    final encrypted13 =encrypter.encrypt(model, iv: iv);
+    final encrypted14 =encrypter.encrypt(address, iv: iv);
+    final encrypted15 =encrypter.encrypt(city, iv: iv);
+    final encrypted16 =encrypter.encrypt(postcode, iv: iv);
+    final encrypted17 =encrypter.encrypt(intype, iv: iv);
+
+
+
+    String useridd = encrypted1.base64;
+    String numberr = encrypted2.base64;
+    String ifscc = encrypted3.base64;
+    String benefiiddd = encrypted4.base64;
+    String dmtpinnn = encrypted5.base64;
+    String accnooo = encrypted6.base64;
+    String modeee = encrypted7.base64;
+    String deviceiddd = encrypted8.base64;
+    String bnknameee = encrypted9.base64;
+    String ipadddrrr = encrypted10.base64;
+    String lattt = encrypted11.base64;
+    String longgg = encrypted12.base64;
+    String modellll = encrypted13.base64;
+    String adresss = encrypted14.base64;
+    String cityyyy = encrypted15.base64;
+    String postall = encrypted16.base64;
+    String intttyp = encrypted17.base64;
+
+
+    sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
+
+  }
+
+}

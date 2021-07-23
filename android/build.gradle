@@ -13,6 +13,13 @@ allprojects {
     repositories {
         google()
         jcenter()
+        maven {
+            credentials {
+                username 'myMavenRepo'
+                password 'CredoPaySDK'
+            }
+            url "https://mymavenrepo.com/repo/nkkgWioPTZZyJhyjF9hy/"
+        }
     }
 }
 

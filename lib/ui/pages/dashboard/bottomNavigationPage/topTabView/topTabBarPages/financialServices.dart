@@ -1,0 +1,678 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsmainpage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/CashDeposite/cashDeposit.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Bluetoothclass.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/CheckbalancePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Matmstatuscheck.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/MicroatmmainPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Rgistervm30device.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/cashatposmainpage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/purchasemainpage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/PancardPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/UpiPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/toWallet.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../HomePage.dart';
+import 'RechargeAndBill.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class FinancialServices extends StatefulWidget {
+  @override
+  _FinancialServicesState createState() => _FinancialServicesState();
+}
+Image image1;
+Image image2;
+Image image3;
+Image image4;
+Image image5;
+Image image6;
+Image image7;
+Image image8;
+Image image9;
+Image image10;
+Image image11;
+Image image12;
+Image image13;
+
+
+class _FinancialServicesState extends State<FinancialServices> {
+
+
+  var devicesrn;
+  String pagename;
+  String upiid = "";
+  String minamnt = "1";
+  String maxamnt = "10";
+
+  Future<void> pancardstatus() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/PAN/api/PAN/PancardStatusCheck");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Response"];
+      var msz = data["Message"];
+
+      print(msz);
+
+      if(status == "BOTHNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "PANCARD",)));
+
+      }else if(status == "NOTOK"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "PANCARD",)));
+
+
+      }else if (status == "ALLNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "PANCARD",)));
+
+
+      }else if(status == "Registered"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Pancardpage(psaid: msz,)));
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> vm30status() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/MerchantCreateToSubmit");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+      var msz = data["msg "];
+
+
+      if(status == "Success"){
+
+        devicesrn = data["devicesr"];
+        vm30activiation();
+
+      }else if(status == "StatusCheck"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
+
+
+      }else if (status == "Device"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30()));
+
+
+      }else if(status == "REGISTER"){
+
+        regvmsts();
+
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> vm30activiation() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var isvalid = data["IsValidCustomer"];
+      var isnewlog = data["IsNewLogin"];
+      var loginid = data["LoginId"];
+      var pass = data["Password"];
+
+      if(isvalid == true){
+
+        if(pagename == "microatm"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => bluetooth(deviceid:devicesrn,pagenamee: pagename,)));
+
+
+
+
+
+          /*Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => MatmMainPage()));*/
+
+        }else if(pagename == "cashpos"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => CashatposPage()));
+
+        }else if(pagename == "purchase"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => Purchasemainpage()));
+
+        }else if(pagename == "checkbalnce"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => CheckbalancePage()));
+
+
+        }
+
+       /* Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => bluetooth(deviceid:devicesrn,pagenamee: pagename,)));
+*/
+
+
+      }else{
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      }
+
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> regvmsts() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ActiveMicroATM");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+      var msz = data["msg"];
+
+      if(status == "Success"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    image1 = Image.asset('assets/pngImages/money-transfer.png', width: 10,);
+    image2 = Image.asset('assets/pngImages/UPI.png', width: 32,);
+    image3 = Image.asset('assets/pngImages/wallet2.png', width: 32,);
+    image4 = Image.asset('assets/pngImages/cashDeposit.png', width: 32,);
+    image5 = Image.asset('assets/pngImages/atm-machine.png', width: 32,);
+    image6 = Image.asset('assets/pngImages/cashPos.png', width: 32,);
+    image7 = Image.asset('assets/pngImages/Pos.png', width: 32,);
+    image8 = Image.asset('assets/pngImages/Other-Pos.png', width: 32,);
+    image9 = Image.asset('assets/pngImages/Aeps.png', width: 32,);
+    image10 = Image.asset('assets/pngImages/Aadhaar-Pay.png', width: 32,);
+    image11 = Image.asset('assets/pngImages/Mini-ststment.png', width: 32,);
+    image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
+    image13 = Image.asset('assets/pngImages/pancard.png', width: 32,);
+  }
+
+  final snackBar = SnackBar(
+    backgroundColor: Colors.red[900],
+    content: Text('You are not Authorized..',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+  );
+
+
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    precacheImage(image1.image, context);
+    precacheImage(image2.image, context);
+    precacheImage(image3.image, context);
+    precacheImage(image4.image, context);
+    precacheImage(image5.image, context);
+    precacheImage(image6.image, context);
+    precacheImage(image7.image, context);
+    precacheImage(image8.image, context);
+    precacheImage(image9.image, context);
+    precacheImage(image10.image, context);
+    precacheImage(image11.image, context);
+    precacheImage(image12.image, context);
+    precacheImage(image13.image, context);
+
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: PrimaryColor,
+      child: Container(
+        decoration: BoxDecoration(
+        ),
+        margin: EdgeInsets.only(left: 8,right: 8,top: 0),
+        child: Column(
+          children: [
+            /*Money Transfer================*/
+            Container(
+              margin: EdgeInsets.only(left: 8,right: 8,top: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: Colors.white,
+              ),
+              child: Container(
+                padding: EdgeInsets.all(5),
+                color: PrimaryColor.withOpacity(0.9),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                            child: Container(
+                                margin: EdgeInsets.only(
+                                    left: 5,top: 6,bottom: 6),
+                                child: Text(
+                                  "Money Transfer Services",
+                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                      ],
+                    ),
+                    Row(
+                      children: [
+
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => MoneyTransferPage()));
+                            },
+                            icon:image1,
+                            colors: Colors.white,
+                            text: "To Account",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: () {
+
+
+                            },
+                            icon:image2,
+                            colors: Colors.white,
+                            text: "To UPI",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => walletPay()));
+
+                            },
+                            icon:image3,
+                            colors: Colors.white,
+                            text: "To Wallet",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => CashDeposit()));
+
+                            },
+                            icon:image4,
+                            colors: Colors.white,
+                            text: "Cash Deposit",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 3,),
+                  ],
+                ),
+              ),
+            ),
+
+            /*Pos & Aadhaar Services================*/
+            Container(
+              margin: EdgeInsets.only(left: 8, right: 8, top: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: Colors.white,
+              ),
+              child: Container(
+                padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 10),
+                color: PrimaryColor.withOpacity(0.9),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                            child: Container(
+                                margin: EdgeInsets.only(
+                                    left: 5,top: 6,bottom: 6),
+                                child: Text(
+                                  "Pos & Aadhaar Services",
+                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+                              setState(() {
+                                pagename = "microatm";
+                              });
+                              vm30status();
+
+                              // Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //         builder: (context) => MatmMainPage()));
+
+
+                            },
+                            icon:image5,
+                            colors: Colors.white,
+                            text: "Micro ATM",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+
+                              setState(() {
+                                pagename = "cashpos";
+                              });
+                              vm30status();
+
+                            /*  Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => CashatposPage()));*/
+                            },
+                            icon:image6,
+                            colors: Colors.white,
+                            text: "Cash & Pos",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+                              setState(() {
+                                pagename = "purchase";
+                              });
+                              vm30status();
+                             /* Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Purchasemainpage()));*/
+                            },
+                            icon:image7,
+                            colors: Colors.white,
+                            text: "Purchase",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+
+                              setState(() {
+                                pagename = "checkbalnce";
+                              });
+                              vm30status();
+                             /* Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => CheckbalancePage()));*/
+
+                            },
+                            icon:image8,
+                            colors: Colors.white,
+                            text: "Check Balance",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 3,),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
+                            },
+                            icon:image9,
+                            colors: Colors.white,
+                            text: "Aeps",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aadharpay()));
+
+                            },
+                            icon:image10,
+                            colors: Colors.white,
+                            text: "Aadhaar Pay",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => Ministatement()));
+
+                            },
+                            icon:image11,
+                            colors: Colors.white,
+                            text: "Mini Statement",
+                            textStyle:
+                            TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                        Expanded(
+                          child: IconButtonInk1(
+                            onPressed: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aepscheckbalance()));
+
+                            },
+                            icon:image12,
+                            colors: Colors.white,
+                            text: "Check balance",
+                            textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            Container(
+              margin: EdgeInsets.only(left: 8,right: 8,top: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: Colors.white,
+              ),
+              child: Container(
+                padding: EdgeInsets.all(5),
+                color: PrimaryColor.withOpacity(0.9),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                            child: Container(
+                                margin: EdgeInsets.only(
+                                    left: 5,top: 6,bottom: 6),
+                                child: Text(
+                                  "Other services",
+                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child:IconButtonInk1(
+                            onPressed: () async {
+
+                              pancardstatus();
+
+                            },
+                            icon:image13,
+                            colors: Colors.white,
+                            text: "Pen Card",
+                            textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          ),
+
+                        ),
+                        Expanded(child: Container()),
+                        Expanded(child: Container()),
+                        Expanded(child: Container()),
+
+                      ],
+                    ),
+                    SizedBox(height: 3,),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,443 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/IntroSliderPages/Logo.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/distributorinformation.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
+import 'package:myapp/ui/pages/login/login.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sticky_headers/sticky_headers.dart';
+
+class MyDrawerMaster extends StatefulWidget {
+  final String firmname;
+
+  const MyDrawerMaster({Key key, this.firmname}) : super(key: key);
+
+  @override
+  _MyDrawerMasterState createState() => _MyDrawerMasterState();
+}
+ScrollController scroll = ScrollController();
+
+class _MyDrawerMasterState extends State<MyDrawerMaster> {
+
+  /* String referlcode = "";
+  String dpPicture = "";
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    refrcode();
+    dpPhoto();
+  }
+
+  void refrcode()async{
+
+    final prefs = await SharedPreferences.getInstance();
+    referlcode = prefs.getString("referlcode");
+    setState(() {
+      referlcode;
+
+
+    });
+
+  }
+
+  void dpPhoto()async{
+
+    final prefs = await SharedPreferences.getInstance();
+    dpPicture = prefs.getString('dpPhoto');
+    setState(() {
+      dpPicture;
+
+
+    });
+
+  }*/
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 250,
+      child: Drawer(
+        child: SingleChildScrollView(
+          child: Container(
+            alignment: Alignment.center,
+            color: Colors.white,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                StickyHeader(
+                  overlapHeaders: false,
+                  header:Container(
+                    color: Colors.white,
+                    child: Column(
+                      children: [
+                        Container(
+                          color: SecondaryColor.withOpacity(0.9),
+                          child: Container(
+                            padding: EdgeInsets.only(top: 8,bottom: 8),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: SecondaryColor,
+                                border: Border.all(width: 2,color: Colors.white),
+                              ),
+                              margin: EdgeInsets.only(left: 10,right: 10),
+                              child: Row(
+                                children: [
+                                  Container(color: Colors.white,width: 5,height: 33,margin: EdgeInsets.only(),),
+                                  Container(
+                                    alignment: Alignment.centerLeft,
+                                    margin: EdgeInsets.only(right: 10),
+                                    width: 35,
+                                    height: 33,
+                                    color: Colors.white,
+                                    child: Icon(Icons.confirmation_num_sharp,color: SecondaryColor,size: 30,),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Container(margin: EdgeInsets.only(left: 5),child: Text("Referral Karo Aur Earn Karo".toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
+                                        Text( "referlcode",style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
+
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(left: 4,right: 4,top:0,bottom: 0 ),
+                          color: PrimaryColor.withOpacity(0.8),
+                          child: TextButton(
+                            style: ButtonStyle(
+                              overlayColor: MaterialStateColor.resolveWith((states) => Colors.transparent),
+
+                            ),
+                            onPressed: (){
+                              Navigator.push(context,
+                                  MaterialPageRoute(builder: (_) => Profile())
+                              );
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(top: 3),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(50),
+                                      child: Image(
+                                        height: 50,
+                                        width: 50,
+                                        fit: BoxFit.cover,
+                                        image: AssetImage('assets/pngImages/mobile-phone.png'),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Container(
+                                      margin: EdgeInsets.only(left: 5),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            widget.firmname.toUpperCase(),
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold),
+                                            overflow: TextOverflow.ellipsis,
+                                            softWrap: false,maxLines: 1,
+                                          ),
+                                          SizedBox(height: 5,),
+                                          Container(
+                                            child: Text(
+                                              "Aasha Telecom 000000".toUpperCase(),
+                                              style: TextStyle(
+                                                color: Colors.white,fontSize: 12,
+                                              ),overflow: TextOverflow.ellipsis,
+                                              softWrap: false,maxLines: 1,),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    child: Icon(Icons.arrow_forward_ios_outlined,size: 18,color: Colors.white,),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ) ,
+                  content:Container(
+                    child: Column(
+                      children: [
+
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => CareAndSupport()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.support_agent,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Care & Support",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => Complaint()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.comment_outlined,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Complain Chat",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1,),
+
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => BankHolidays()));
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.today_sharp,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Bank Holidays",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (_) => ShareApkLink())
+                            );
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.share,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Share APK Link",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => CompanyInformation()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.apartment,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Company Info",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => DistributorInformation()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.account_box,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Distributor Info",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed: (){
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.local_library_sharp,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("App Language",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => AppSettings()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.miscellaneous_services,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Login Setting",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => LoginInformation()));
+
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.location_history,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Login History",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:()async {
+                            final prefs = await SharedPreferences.getInstance();
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+                            prefs.clear();
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => LoginPage()),
+                            );
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.power_settings_new,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Logout APP",
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

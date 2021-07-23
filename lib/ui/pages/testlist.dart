@@ -112,16 +112,47 @@ class _UserInputPageState extends State<UserInputPage>
                       state: _scaffoldKey.currentState,
                       message: 'Please enter amount to pay');
                 } else {
-                  MaterialPageRoute route = MaterialPageRoute(
-                      builder: (context) => SafeXPayGateway(
-                          orderNo: '${Random().nextInt(1000)}',
-                          amount: double.parse(controller.text),
-                          currency: 'INR',
-                          transactionType: 'SALE',
-                          channel: 'MOBILE',
-                          successUrl: 'http://localhost/safexpay/response.php',
-                          failureUrl: 'http://localhost/safexpay/response.php',
-                          countryCode: 'IND'));
+                  SafeXPayGateway safeXPayGateway = SafeXPayGateway(
+                      orderNo: '${Random().nextInt(1000)}',
+                      amount: double.parse(controller.text),
+                      currency: 'INR',
+                      transactionType: 'SALE',
+                      channel: 'MOBILE',
+                      successUrl: 'http://localhost/safexpay/response.php',
+                      failureUrl: 'http://localhost/safexpay/response.php',
+                      countryCode: 'IND');
+
+                  safeXPayGateway.setUserDetails(
+                      name: 'Customer-Name',
+                      emailId: 'Customer-mail-id',
+                      mobile: 'Customer-mobile-number');
+
+                  safeXPayGateway.allowedPaymentMethods(
+                      allowCardPayment: false,
+                      allowNetBankingPayment: true,
+                      allowWalletPayment: true,
+                      allowUPIPayment: true);
+
+                  /*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
+                      orderNo: '${Random().nextInt(1000)}',
+                      amount: double.parse(controller.text),
+                      currency: 'INR',
+                      transactionType: 'SALE',
+                      channel: 'MOBILE',
+                      successUrl: 'http://localhost/safexpay/response.php',
+                      failureUrl: 'http://localhost/safexpay/response.php',
+                      countryCode: 'IND',
+                      pgDetails:'pg_id|paymode|scheme_id|emi_months',
+                      customerDetails:'Customer_Name|Customer_Mail_ID|Customer_Number|Unique_id|Logged-in(Y/N)',
+                      cardDetails:'||||',
+                      billDetails:'||||',
+                      shipDetails:'||||||',
+                      itemDetails:'||',
+                      upiDetails:'',
+                      otherDetails:'||||');*/
+
+                  MaterialPageRoute route =
+                  MaterialPageRoute(builder: (context) => safeXPayGateway);
                   Navigator.push(context, route);
                 }
               },

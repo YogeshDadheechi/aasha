@@ -16,6 +16,7 @@ import 'CreditcardPage.dart';
 import 'WalletPage.dart';
 import 'requestToDistributor.dart';
 import 'package:http/http.dart' as http;
+import 'package:encrypt/encrypt.dart' as encrypt;
 
 class PaymentOptions extends StatefulWidget {
   final String amount;
@@ -65,6 +66,68 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String minamnt = "1";
   String maxamnt = "10";
 
+  String  name1 = "";
+  String mobile1 = "";
+  String email1  = "";
+
+  Future<void> remProfile() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/v1.1/data/Rem_profile");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var result = dataa1["data"];
+      var keyy = dataa1["value1"];
+      var vii = dataa1["value2"];
+
+      var keee = base64.decode(keyy);
+      var viii = base64.decode(vii);
+
+      String keySTR = utf8.decode(keee);
+      String ivSTR = utf8.decode(viii);
+
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+      final decrypted1 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(result), iv: iv);
+
+      var data2 = json.decode(decrypted1);
+
+
+
+      name1 = data2["Name"];
+      mobile1 = data2["Mobile"];
+      email1 = data2["Email"];
+
+      final prefs = await SharedPreferences.getInstance();
+
+      prefs.setString("name", name1);
+      prefs.setString("email", email1);
+      prefs.setString("mobi", mobile1);
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
 
   Future<void> gatewaytype(String type) async {
     final storage = new FlutterSecureStorage();
@@ -106,18 +169,18 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
           if(type == "CC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
           }else if(type == "DC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
 
           }else if(type == "WA"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
 
           }else if(type == "NB"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
 
           }
 
@@ -239,6 +302,13 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     } else {
       throw Exception('Failed');
     }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    remProfile();
   }
 
   @override

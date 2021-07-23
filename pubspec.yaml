@@ -63,7 +63,7 @@ dependencies:
   share: ^2.0.4
   flutter_bluetooth_serial: ^0.3.0
   upi_india: ^3.0.1
-  safexpay: ^0.0.2
+  safexpay: ^0.0.4
 
 
 

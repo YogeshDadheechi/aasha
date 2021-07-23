@@ -9,14 +9,15 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMo
 import 'package:safexpay/constants/strings.dart';
 import 'package:safexpay/constants/utility.dart';
 import 'package:safexpay/safexpay.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(walletgetway());
 }
 
 class walletgetway extends StatefulWidget {
-  final String amount,walletcredi,walletnet;
-  const walletgetway({Key key, this.amount, this.walletcredi, this.walletnet}) : super(key: key);
+  final String amount,walletcredi,walletnet,mercentid,merchkey,succurl,failurl;
+  const walletgetway({Key key, this.amount, this.walletcredi, this.walletnet, this.mercentid, this.merchkey, this.succurl, this.failurl}) : super(key: key);
   @override
   _walletgetwayState createState() => _walletgetwayState();
 }
@@ -29,8 +30,8 @@ class _walletgetwayState extends State<walletgetway> {
     super.initState();
     initPlatformState();
     MerchantConstants.setDetails(
-        mId: '202105150141',
-        mKey: 'W7dFy2ZiUmbdq46Fq0p7eC15Ct+3ZkoSVb/+31Op/i4=',
+        mId: widget.mercentid,
+        mKey: widget.merchkey,
         aggId: 'PAYGATE',
         environment: Environment.PRODUCTION);
   }
@@ -60,13 +61,13 @@ class _walletgetwayState extends State<walletgetway> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,walletcredi: widget.walletcredi,walletnet: widget.walletnet,));
+        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,walletcredi: widget.walletcredi,walletnet: widget.walletnet,succurl: widget.succurl,failurl: widget.failurl));
   }
 }
 
 class UserInputPage extends StatefulWidget {
-  final String amount,walletcredi,walletnet;
-  const UserInputPage({Key key, this.amount, this.walletcredi, this.walletnet}) : super(key: key);
+  final String amount,walletcredi,walletnet,succurl,failurl;
+  const UserInputPage({Key key, this.amount, this.walletcredi, this.walletnet, this.succurl, this.failurl}) : super(key: key);
   @override
   _UserInputPageState createState() => _UserInputPageState();
 }
@@ -212,7 +213,7 @@ class _UserInputPageState extends State<UserInputPage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text("Amount ",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
-                      Text("\u{20B9} " + "10",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                      Text("\u{20B9} " + widget.amount,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
                     ],
                   ),
                 ),
@@ -232,16 +233,53 @@ class _UserInputPageState extends State<UserInputPage>
                             shadowColor:Colors.transparent,),
                           onPressed:()async{
 
-                            MaterialPageRoute route = MaterialPageRoute(
-                                builder: (context) => SafeXPayGateway(
-                                    orderNo: '${Random().nextInt(1000)}',
-                                    amount: double.parse(widget.amount),
-                                    currency: 'INR',
-                                    transactionType: 'SALE',
-                                    channel: 'MOBILE',
-                                    successUrl: 'http://localhost/safexpay/response.php',
-                                    failureUrl: 'http://localhost/safexpay/response.php',
-                                    countryCode: 'IND'));
+                            final prefs = await SharedPreferences.getInstance();
+
+                            String name = prefs.getString("name");
+                            String email = prefs.getString("email");
+                            String mobile = prefs.getString("mobi");
+
+                            SafeXPayGateway safeXPayGateway = SafeXPayGateway(
+                                orderNo: '${Random().nextInt(1000)}',
+                                amount: double.parse(widget.amount),
+                                currency: 'INR',
+                                transactionType: 'SALE',
+                                channel: 'MOBILE',
+                                successUrl: widget.succurl,
+                                failureUrl: widget.failurl,
+                                countryCode: 'IND');
+
+                            safeXPayGateway.setUserDetails(
+                                name: name,
+                                emailId: email,
+                                mobile: mobile);
+
+                            safeXPayGateway.allowedPaymentMethods(
+                                allowCardPayment: false,
+                                allowNetBankingPayment: false,
+                                allowWalletPayment: true,
+                                allowUPIPayment: false);
+
+                            /*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
+                      orderNo: '${Random().nextInt(1000)}',
+                      amount: double.parse(controller.text),
+                      currency: 'INR',
+                      transactionType: 'SALE',
+                      channel: 'MOBILE',
+                      successUrl: 'http://localhost/safexpay/response.php',
+                      failureUrl: 'http://localhost/safexpay/response.php',
+                      countryCode: 'IND',
+                      pgDetails:'pg_id|paymode|scheme_id|emi_months',
+                      customerDetails:'Customer_Name|Customer_Mail_ID|Customer_Number|Unique_id|Logged-in(Y/N)',
+                      cardDetails:'||||',
+                      billDetails:'||||',
+                      shipDetails:'||||||',
+                      itemDetails:'||',
+                      upiDetails:'',
+                      otherDetails:'||||');*/
+
+                            MaterialPageRoute route =
+                            MaterialPageRoute(builder: (context) => safeXPayGateway);
                             Navigator.push(context, route);
 
                           },

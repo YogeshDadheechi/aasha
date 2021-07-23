@@ -13,6 +13,7 @@ import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -199,6 +200,13 @@ class _ProfileState extends State<Profile> {
 
       DateTime dateJoin = DateTime.parse(joinDate1);
       dateNow = DateFormat.yMd().format(dateJoin);
+
+      final prefs = await SharedPreferences.getInstance();
+
+      prefs.setString("name", name1);
+      prefs.setString("email", email1);
+      prefs.setString("mobi", mobile1);
+
 
      /* DateTime dobJoin = DateTime.parse(dobDate1);
       dobNow = DateFormat.yMd().format(dobJoin);*/

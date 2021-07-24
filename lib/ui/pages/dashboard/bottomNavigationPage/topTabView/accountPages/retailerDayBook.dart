@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'dart:ui';
 import 'dart:ui' as ui;
 
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -14,14 +13,10 @@ import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/financialServices.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share/share.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
-import 'dart:io';
-import 'dart:typed_data';
 
 class RetailerDayBook extends StatefulWidget {
   const RetailerDayBook({Key key}) : super(key: key);
@@ -73,7 +68,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
   }
 
 
-
   Future<void> retailerDayBook( String frmDate, String toDate) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -113,7 +107,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
     }
   }
 
-
   var scr= new GlobalKey();
   static GlobalKey previewContainer = new GlobalKey();
   final _boundaryKey = GlobalKey();
@@ -135,31 +128,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
     }
   }
   static GlobalKey _globalKey = GlobalKey();
-
-
-//   Future<void> captur() async{
-//     final pdf = pw.Document();
-//
-//     pdf.addPage(
-//       pw.Page(
-//         build: (pw.Context context) => pw.Center(
-//           child: pw.Text('Hello World!'),
-//         ),
-//       ),
-//     );
-//
-//     final file = File('$directory/ddd.png');
-//     await file.writeAsBytes(await pdf.save());
-//
-//     Directory directory = await getApplicationDocumentsDirectory();
-//
-//     new Directory(directory.path+'/'+'dir').create(recursive: true)
-// // The created directory is returned as a Future.
-//         .then((Directory directory) {
-//       print('Path of New Dir: '+directory.path);
-//     });
-//   }
-
 
 
   @override
@@ -902,10 +870,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
       ),
       // Your Widgets to be captured.
     );
-
-
-
-
 
 
   }

@@ -354,10 +354,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => EducationPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => EducationPage()));
                           },
                           icon:image10,
                           colors: Colors.white,
@@ -369,10 +366,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => HospitalPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => HospitalPage()));
                           },
                           icon:image11,
                           colors: Colors.white,
@@ -384,6 +378,8 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+
+
                           },
                           icon:image12,
                           colors: Colors.white,
@@ -402,10 +398,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => CableTVvpage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => CableTVvpage()));
                           },
                           icon:image13,
                           colors: Colors.white,
@@ -417,10 +410,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => insurancePage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => insurancePage()));
                           },
                           icon:image14,
                           colors: Colors.white,

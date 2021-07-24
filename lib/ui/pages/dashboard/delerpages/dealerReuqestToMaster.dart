@@ -9,6 +9,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPaymentOptions.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerPurchaseOrder.dart';
 import 'package:uuid/uuid.dart';
 
 
@@ -72,8 +73,8 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
   bool _isloading = false;
 
 
-  String roll = "MD";
-  String roll1 = "Distributor";
+  String roll = "Master";
+  String roll1 = "Dealer";
 
   Future<void> adminMasterBankList() async {
 
@@ -93,33 +94,11 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
     print(response);
 
     if (response.statusCode == 200) {
-      var dataa = json.decode(response.body);
-      var data1 = dataa["ALLBankwalletlist"];
-      var keyy = dataa["kkkk"];
-      var vii = dataa["vvvv"];
-
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter11 = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-
-      final decrypted12 = encrypter11.decrypt(encrypt.Encrypted.fromBase64(data1), iv: iv);
-
-
-
-      var dataa1 = json.decode(decrypted12);
-
-      var databind = dataa1["bindALLWallet"];
-      var databind1 = databind["channel"];
-      var adminacc = databind1["Adminbanklist"];
-      var adminwallet = databind1["Adminwalletlist"];
-      var distributerwallet = databind1["dealerbanklist"];
-      var distributerbank = databind1["DealerWalletlist"];
+      var databind1 = json.decode(response.body);
+      var adminacc = databind1["adminbankllist"];
+      var adminwallet = databind1["adminwalletlist"];
+      var distributerwallet = databind1["masterwalletlist"];
+      var distributerbank = databind1["masterbanklistss"];
 
       setState(() {
         masterBankname = distributerbank;
@@ -152,7 +131,7 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,
@@ -198,7 +177,6 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
 
     print(response);
 
-
     if (response.statusCode == 200) {
 
       _isloading = false;
@@ -221,7 +199,7 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DealerPaymentOption()));
+                          builder: (context) => DealerPurchaseOrder()));
                 },
               );
             });

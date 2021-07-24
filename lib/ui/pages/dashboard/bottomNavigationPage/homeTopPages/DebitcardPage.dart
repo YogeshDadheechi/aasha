@@ -9,14 +9,15 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMo
 import 'package:safexpay/constants/strings.dart';
 import 'package:safexpay/constants/utility.dart';
 import 'package:safexpay/safexpay.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(debitgetway());
 }
 
 class debitgetway extends StatefulWidget {
-  final String amount,debitamnt,debitnet;
-  const debitgetway({Key key, this.amount, this.debitamnt, this.debitnet}) : super(key: key);
+  final String amount,debitamnt,debitnet,mercentid,merchkey,succurl,failurl;
+  const debitgetway({Key key, this.amount, this.debitamnt, this.debitnet, this.mercentid, this.merchkey, this.succurl, this.failurl}) : super(key: key);
   @override
   _debitgetwayState createState() => _debitgetwayState();
 }
@@ -29,8 +30,8 @@ class _debitgetwayState extends State<debitgetway> {
     super.initState();
     initPlatformState();
     MerchantConstants.setDetails(
-        mId: '202105150141',
-        mKey: 'W7dFy2ZiUmbdq46Fq0p7eC15Ct+3ZkoSVb/+31Op/i4=',
+        mId: widget.mercentid,
+        mKey: widget.merchkey,
         aggId: 'PAYGATE',
         environment: Environment.PRODUCTION);
   }
@@ -60,13 +61,13 @@ class _debitgetwayState extends State<debitgetway> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,debitamnt: widget.debitamnt,debitnet: widget.debitnet,));
+        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,debitamnt: widget.debitamnt,debitnet: widget.debitnet,succurl: widget.succurl,failurl: widget.failurl,));
   }
 }
 
 class UserInputPage extends StatefulWidget {
-  final String amount,debitamnt,debitnet;
-  const UserInputPage({Key key, this.amount, this.debitamnt, this.debitnet}) : super(key: key);
+  final String amount,debitamnt,debitnet,succurl,failurl;
+  const UserInputPage({Key key, this.amount, this.debitamnt, this.debitnet, this.succurl, this.failurl}) : super(key: key);
   @override
   _UserInputPageState createState() => _UserInputPageState();
 }
@@ -84,6 +85,7 @@ class _UserInputPageState extends State<UserInputPage>
     super.initState();
     _safeXPayPaymentCallbackObservable = SafeXPayPaymentCallbackObservable();
     _safeXPayPaymentCallbackObservable.register(this);
+    paymode();
   }
 
   @override
@@ -92,183 +94,68 @@ class _UserInputPageState extends State<UserInputPage>
     super.dispose();
   }
 
+
+  void paymode()async{
+
+    final prefs = await SharedPreferences.getInstance();
+
+    String name = prefs.getString("name");
+    String email = prefs.getString("email");
+    String mobile = prefs.getString("mobi");
+
+    SafeXPayGateway safeXPayGateway = SafeXPayGateway(
+        orderNo: '${Random().nextInt(1000)}',
+        amount: double.parse(widget.amount),
+        currency: 'INR',
+        transactionType: 'SALE',
+        channel: 'MOBILE',
+        successUrl: widget.succurl,
+        failureUrl: widget.failurl,
+        countryCode: 'IND');
+
+    safeXPayGateway.setUserDetails(
+        name: name,
+        emailId: email,
+        mobile: mobile);
+
+    safeXPayGateway.allowedPaymentMethods(
+        allowCardPayment: true,
+        allowNetBankingPayment: false,
+        allowWalletPayment: false,
+        allowUPIPayment: false);
+
+    /*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
+                      orderNo: '${Random().nextInt(1000)}',
+                      amount: double.parse(controller.text),
+                      currency: 'INR',
+                      transactionType: 'SALE',
+                      channel: 'MOBILE',
+                      successUrl: 'http://localhost/safexpay/response.php',
+                      failureUrl: 'http://localhost/safexpay/response.php',
+                      countryCode: 'IND',
+                      pgDetails:'pg_id|paymode|scheme_id|emi_months',
+                      customerDetails:'Customer_Name|Customer_Mail_ID|Customer_Number|Unique_id|Logged-in(Y/N)',
+                      cardDetails:'||||',
+                      billDetails:'||||',
+                      shipDetails:'||||||',
+                      itemDetails:'||',
+                      upiDetails:'',
+                      otherDetails:'||||');*/
+
+    MaterialPageRoute route =
+    MaterialPageRoute(builder: (context) => safeXPayGateway);
+    Navigator.push(context, route);
+
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: SafeArea(
-        child: Scaffold(
-          key: _scaffoldKey,
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.only(top: 15,bottom: 15,),
-                  decoration: BoxDecoration(
-                    color:PrimaryColor.withOpacity(0.9),),
-                  child:Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(top: 0),
-                        child: IconButton(
-                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AddMoneyPage())),
-                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
-
-                        ),
-                      ),
-                      Container(
-                        alignment: Alignment.center,
-                        margin: EdgeInsets.only(left: 75),
-                        child: Column(
-                          children: [
-                            Container(
-                              height: 120,
-                              width: 120,
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 1,
-                                    color: Colors.white,
-                                  ),
-                                  borderRadius: const BorderRadius.all(
-                                    const Radius.circular(100),
-                                  ),
-                                  color: Colors.white
-                              ),
-                              child: Image.asset('assets/pngImages/Debitcard.png'),
-                            ),
-                            SizedBox(height: 5,),
-                            Text("Debit Card",style: TextStyle(color: Colors.white,fontSize: 18,),)
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  color: PrimaryColor.withOpacity(0.8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
-                          child: Column(
-                            children: [
-                              Text(
-                                "Transaction Charges",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12
-                                ),
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                  Text(widget.debitamnt ,
-                                    style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                      Container(height: 35,width: 1,color: Colors.white,),
-                      Expanded(
-                        child: Container(
-                          padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
-                          child: Column(
-                            children: [
-                              Text("Net Amount",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.white
-                                ),
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                  Text(widget.debitnet,
-                                    style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  child:  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text("Amount ",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
-                      Text("\u{20B9} " + "10",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.all(15),
-                            backgroundColor:SecondaryColor ,
-                            shadowColor:Colors.transparent,),
-                          onPressed:()async{
-
-                            MaterialPageRoute route = MaterialPageRoute(
-                                builder: (context) => SafeXPayGateway(
-                                    orderNo: '${Random().nextInt(1000)}',
-                                    amount: double.parse(widget.amount),
-                                    currency: 'INR',
-                                    transactionType: 'SALE',
-                                    channel: 'MOBILE',
-                                    successUrl: 'http://localhost/safexpay/response.php',
-                                    failureUrl: 'http://localhost/safexpay/response.php',
-                                    countryCode: 'IND'));
-                            Navigator.push(context, route);
-
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                  child: _isloading ? Center(child: SizedBox(
-                                    height: 20,
-                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                    ],
-                  ),
-                ),
-
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    return Center(child: CircularProgressIndicator(
+      valueColor:
+      AlwaysStoppedAnimation<Color>(
+          SecondaryColor),
+      strokeWidth: 2,
+    ),);
   }
 
   @override

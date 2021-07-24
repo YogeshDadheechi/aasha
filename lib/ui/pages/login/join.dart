@@ -1219,7 +1219,7 @@ class _SignInInputState extends State<SignInInput> {
   @override
   Widget build(BuildContext context) {
     return InputTextField(
-      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[A-Z a-z 0-9]")),],
+      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[A-Z a-z 0-9 @ .]")),],
       keyBordType:widget.keyBordType ,
       controller: widget.controller,
       label: widget.labelName,

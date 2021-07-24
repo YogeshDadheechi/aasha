@@ -156,9 +156,6 @@ class _State extends State<LoginPage> {
       flutterStorage.addNewItem('role', response['role']);
 
 
-
-
-
       authtask();
     } catch (e) {
       print(e);

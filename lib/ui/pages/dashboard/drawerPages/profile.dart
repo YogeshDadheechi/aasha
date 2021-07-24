@@ -116,6 +116,8 @@ class _ProfileState extends State<Profile> {
   String roll1 = "Retailer";
   String dialogName = "Upload Aadhar Front Pic";
 
+
+
   Future<void> remProfile() async {
 
     final storage = new FlutterSecureStorage();
@@ -244,6 +246,7 @@ class _ProfileState extends State<Profile> {
 
 
   }
+
 
 
  Future<void> profileUpload1(String name3, String mobile3,String dob3,String email3,

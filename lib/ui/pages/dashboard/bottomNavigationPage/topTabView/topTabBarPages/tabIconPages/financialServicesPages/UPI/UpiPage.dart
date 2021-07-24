@@ -326,9 +326,6 @@ class _UpimainpageState extends State<Upimainpage> {
                 },
               ),
             ),
-            SizedBox(
-              height: 10,
-            ),
             MainButtonSecodn(
               color: SecondaryColor,
               onPressed: ()async{
@@ -377,7 +374,7 @@ class _UpimainpageState extends State<Upimainpage> {
               btnText: Text("Pay",style: TextStyle(color: Colors.white),),
             ),
             SizedBox(
-              height: 30,
+              height: 20,
             ),
             Expanded(
               child: displayUpiApps(),

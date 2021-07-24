@@ -946,9 +946,6 @@ class ClubState extends State<ClubPage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: amount,

@@ -939,9 +939,6 @@ class Creditcardstate extends State<CreditcardPage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

@@ -940,9 +940,6 @@ class Broadbandstate extends State<Broadbandpage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

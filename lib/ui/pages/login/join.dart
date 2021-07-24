@@ -676,6 +676,7 @@ class _State extends State<JoinPage> {
   }
 
   bool _obscureText = true;
+  bool _obscureText1 = true;
 
   String _password;
   bool _isloading = false;
@@ -684,6 +685,11 @@ class _State extends State<JoinPage> {
   void _toggle() {
     setState(() {
       _obscureText = !_obscureText;
+    });
+  }
+  void _toggle1() {
+    setState(() {
+      _obscureText1 = !_obscureText1;
     });
   }
 
@@ -758,7 +764,7 @@ class _State extends State<JoinPage> {
                               ),
                               SizedBox(height: 3,),
                               Container(
-                                width: 200,
+                                width: 250,
                                 child: Text(
                                   'Dear business partner please enter all required correct information or scan aadhar card QR code',
                                   style: TextStyle(
@@ -958,10 +964,30 @@ class _State extends State<JoinPage> {
                                 },
                                 icon: Icon(_obscureText
                                     ? Icons.visibility_off
-                                    : Icons.visibility)),
-                            suffixStyle: const TextStyle(color: Colors.blue),
+                                    : Icons.visibility,color: PrimaryColor,)),
+                            suffixStyle: const TextStyle(color: PrimaryColor),
                             onSaved: (val) => _password = val,
                             obscureText: _obscureText,
+                          ),
+                          InputTextField(
+                            keyBordType: TextInputType.text,
+                            controller: passwordController,
+                            label: "Password",
+                            errorText: _validate6 ? '' : null,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 5, color: PrimaryColor),
+                            iButton: IconButton(
+                                onPressed: () {
+                                  _toggle1();
+                                },
+                                icon: Icon(_obscureText1
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,color: PrimaryColor,)),
+                            suffixStyle: const TextStyle(color: PrimaryColor),
+                            onSaved: (val) => _password = val,
+                            obscureText: _obscureText1,
                           ),
                           SignInInput(
                             keyBordType: TextInputType.number,

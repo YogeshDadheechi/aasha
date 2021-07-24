@@ -1458,9 +1458,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                         ),
                       ),
-                      SizedBox(
-                        height: 10,
-                      ),
                       Container(
                         child: InputTextField(
                           inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -1490,7 +1487,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                           },
                         ),
                       ),
-                      SizedBox(height: 10,),
                       MainButtonSecodn(
                           onPressed: btndisable == false ? null :() async{
 

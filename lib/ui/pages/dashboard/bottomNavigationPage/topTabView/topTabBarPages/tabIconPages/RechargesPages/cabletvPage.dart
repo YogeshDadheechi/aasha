@@ -835,7 +835,7 @@ class CableTvstate extends State<CableTVvpage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
+
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -852,11 +852,6 @@ class CableTvstate extends State<CableTVvpage> {
                         borderSide: BorderSide(width: 2, style: BorderStyle.solid),
 
                       ),
-                    ),),
-                  Visibility(
-                    visible:accntvisivility2 ,
-                    child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(
@@ -936,9 +931,6 @@ class CableTvstate extends State<CableTVvpage> {
                           }
 
                         }),
-                  ),
-                  SizedBox(
-                    height: 10,
                   ),
 
                   InputTextField(

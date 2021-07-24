@@ -665,9 +665,6 @@ class _LandLinePageState extends State<LandLinePage> {
                         borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                        ),
                   ),),
-                  SizedBox(
-                    height: 10,
-                  ),
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: landamount,

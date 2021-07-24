@@ -85,7 +85,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/statelist");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
 
     final http.Response response = await http.get(
       url,
@@ -1225,9 +1225,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                             });
                           }
                         }),
-                  ),
-                  SizedBox(
-                    height: 10,
                   ),
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

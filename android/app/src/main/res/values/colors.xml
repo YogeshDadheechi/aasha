@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="background">#2e2d2e</color>
+    <color name="gradientStart">#4DA0B0</color>
+    <color name="gradientEnd">#D39D38</color>
 </resources>

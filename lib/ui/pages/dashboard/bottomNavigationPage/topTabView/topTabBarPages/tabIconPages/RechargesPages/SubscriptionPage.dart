@@ -943,9 +943,6 @@ class SubscriptionState extends State<SubscriptionPage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

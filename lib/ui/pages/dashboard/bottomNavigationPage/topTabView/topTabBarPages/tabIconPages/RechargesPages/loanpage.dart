@@ -931,9 +931,6 @@ class Loanpagestate extends State<Loanpage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

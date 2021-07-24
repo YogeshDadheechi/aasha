@@ -643,9 +643,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                             }
                           }),
                     ),
-                    SizedBox(
-                      height: 10,
-                    ),
                     InputTextField(
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: amount,

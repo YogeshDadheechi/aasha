@@ -699,7 +699,14 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                     child: Container(
                       child: Row(
                         children: [
-                          Expanded(child: Text(paymentMode1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                          Expanded(child: Text(
+                            paymentMode1,
+                            overflow:TextOverflow.ellipsis,
+                            maxLines: 1,
+                            softWrap: true,
+                            style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                          ),
+                          ),
                           SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                         ],
                       ),
@@ -728,7 +735,14 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(paymentType1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(child: Text(
+                              paymentType1,
+                              overflow:TextOverflow.ellipsis,
+                              maxLines: 1,
+                              softWrap: true,
+                              style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                            ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -758,7 +772,14 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(dealerwallet1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(child: Text(
+                              dealerwallet1,
+                              overflow:TextOverflow.ellipsis,
+                              maxLines: 1,
+                              softWrap: true,
+                              style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                            ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -812,7 +833,15 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(dealerbank1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(
+                              child:
+                              Text(dealerbank1,
+                                overflow:TextOverflow.ellipsis,
+                                maxLines: 1,
+                                softWrap: true,
+                                style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                              ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -847,7 +876,6 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   maintainSize: false,
                   visible: paymentslip,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: depositslipcontroller,
                       label: "Deposit Slip No.",
@@ -868,7 +896,6 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   maintainSize: false,
                   visible: paymentutr,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: utrController,
                       label: "UTR NO.",
@@ -908,7 +935,6 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   maintainSize: false,
                   visible: paymenttrasaction,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: transactioncontroller,
                       label: "transaction No.",
@@ -947,7 +973,6 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   maintainSize: false,
                   visible: paymentcomment,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: commentController,
                       label: "Comment",

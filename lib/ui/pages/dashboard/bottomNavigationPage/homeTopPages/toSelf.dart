@@ -651,7 +651,7 @@ class _ToSelfState extends State<ToSelf> {
                               ),
                             ),
                             SizedBox(
-                              height: 20,
+                              height: 10,
                             ),
                             Container(
                               margin: EdgeInsets.only(left: 10, right: 10),
@@ -683,10 +683,12 @@ class _ToSelfState extends State<ToSelf> {
                                       Expanded(
                                           child: Text(
                                             btnTextChange,
-                                            style: TextStyle(
-                                                color: PrimaryColor,
-                                                fontWeight: FontWeight.normal),
-                                          )),
+                                            overflow:TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                            softWrap: true,
+                                            style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                                          ),
+                                      ),
                                       Container(
                                         decoration: BoxDecoration(
                                             borderRadius:

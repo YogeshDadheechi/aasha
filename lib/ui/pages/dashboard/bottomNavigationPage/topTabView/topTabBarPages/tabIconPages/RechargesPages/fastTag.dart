@@ -736,9 +736,6 @@ class _FASTagState extends State<FASTag> {
                   ),
                   ),
 
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   Visibility(
                     visible: accntvisivility,

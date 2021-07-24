@@ -1590,6 +1590,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 0,
                                           ),
                                           StickyHeader(
+                                          overlapHeaders: false,
                                             header: Container(
                                               color: Colors.white,
                                               child: Column(children: [
@@ -1875,7 +1876,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               ]),
                                             ),
                                             content:Container(
-                                              height:planlist.length < 0 ? 100:offerlist1.length < 0 ? 100:offerlist.length == null ? 100:tabHeight,
+                                              height:offerlist1.length > 5 ? tabHeight:offerlist1 != null ? 100:100,
                                               constraints:BoxConstraints(maxHeight:MediaQuery.of(context).size.height / 1) ,
                                               child: TabBarView(
                                                 controller: _tabController,

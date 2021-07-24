@@ -667,7 +667,7 @@ class _State extends State<LoginPage> {
                     ],
                   ),
                 ),
-                SizedBox(height: 40,),
+                SizedBox(height: 20,),
                 Container(
                   child: Form(
                       autovalidateMode: AutovalidateMode.always, key: _formKey,
@@ -687,7 +687,6 @@ class _State extends State<LoginPage> {
                                 },
                               )
                           ),
-                          SizedBox(height: 10,),
                           Container(
                             child: InputTextField(
                               controller: passwordController,

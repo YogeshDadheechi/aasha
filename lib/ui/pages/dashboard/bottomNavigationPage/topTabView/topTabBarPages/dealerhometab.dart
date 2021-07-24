@@ -64,20 +64,21 @@ class _DealerTabState extends State<DealerTab> {
         child: Column(
           children: [
             Container(
-              color: PrimaryColor,
-              padding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 10),
+              color: PrimaryColor.withOpacity(0.8),
+              padding: EdgeInsets.only(left: 10, right: 10,top: 5,bottom: 5),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
                     padding: EdgeInsets.all(10),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.red[500],
-                        ),
-                        borderRadius:
-                        BorderRadius.all(Radius.circular(50))),
+                    // decoration: BoxDecoration(
+                    //     color: PrimaryColor,
+                    //     border: Border.all(
+                    //       color: PrimaryColor,
+                    //     ),
+                    //     borderRadius:
+                    //     BorderRadius.all(Radius.circular(50))),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -87,6 +88,7 @@ class _DealerTabState extends State<DealerTab> {
                             "Recent Transaction".toUpperCase(),
                             style: TextStyle(
                               color: Colors.white,
+                                fontSize: 18,
                                 fontWeight: viewVisible1
                                     ? FontWeight.bold
                                     : viewVisible

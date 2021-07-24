@@ -108,246 +108,208 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: EdgeInsets.only(bottom: 5),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        height: 25,
-                                        width: 25,
-                                        child: CircleAvatar(
-                                            backgroundColor: Colors.transparent,
-                                            child:dealerDetails[index]["tbl1"]["Operator_type"] == "MicroATM" ?
-                                            Image.asset("assets/pngImages/Pos.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Housing Society" ?
-                                            Image.asset("assets/pngImages/Society.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Aadharpay" ?
-                                            Image.asset("assets/pngImages/Aadhaar-Pay.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "AEPS" ?
-                                            Image.asset("assets/pngImages/Aeps.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "LPG Gas" ?
-                                            Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "PrePaid" ?
-                                            Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Subscription" ?
-                                            Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "DTH" ?
-                                            Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Flight" ?
-                                            Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "PAN" ?
-                                            Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Electricity" ?
-                                            Image.asset("assets/pngImages/Electricity.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Fastag" ?
-                                            Image.asset("assets/pngImages/toll-road.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Hotel" ?
-                                            Image.asset("assets/pngImages/hotel.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Money" ?
-                                            Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "DTH" ?
-                                            Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "PostPaid" ?
-                                            Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "Security" ?
-                                            Image.asset("assets/pngImages/antivirus.png",width: 25,height: 25,)
-                                                :dealerDetails[index]["tbl1"]["Operator_type"] == "DigitalVoucher" ?
-                                            Image.asset("assets/pngImages/voucher.png",width: 25,height: 25,)
-                                                :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 8,
-                                      ),
-                                      Flexible(
-                                        flex: 1,
-                                        child: Container(
-                                          margin: EdgeInsets.only(top: 4),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "Type",
-                                                softWrap: true,
-                                                style: TextStyle(fontSize: 12),
-                                                textAlign: TextAlign.left,
-                                              ),
-                                              SizedBox(height: 1,),
-                                              Text(
-                                                dealerDetails[index]["tbl1"]["Operator_type"],
-                                                overflow: TextOverflow.ellipsis,
-                                                maxLines: 1,
-                                                style: TextStyle(fontWeight: FontWeight.bold),
-                                                textAlign: TextAlign.left,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 2,
-                                height: 28,
-                                child: Container(
-                                  width: 2,
-                                  color: Colors.black12,
-                                ),
-                              ),
-                              Expanded(
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  child: Column(
-                                    children: [
-                                      Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                      SizedBox(height: 1,),
-                                      Text(dealerDetails[index]["tbl1"]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 2,
-                                height: 25,
-                                child: Container(
-                                  width: 2,
-                                  color: Colors.black12,
-                                ),
-                              ),
-                              Expanded(
-                                child: Container(
-                                  alignment: Alignment.centerRight,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
-                                      SizedBox(height: 1,),
-                                      Text(dealerDetails[index]["tbl1"]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                    ],
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
                           Container(
-                            child:Column(
+                            padding: EdgeInsets.only(top: 3,bottom: 3),
+                            decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                CustomerInfo1(
-                                  firstText: "Description",
-                                  secondText: dealerDetails[index]["tbl1"]["Description"],
-                                ),
-                                Container(
-                                  height: 1,
-                                  color: PrimaryColor.withOpacity(0.1),
-                                ),
-                                CustomerInfo1(
-                                  firstText: "Date",
-                                  secondText: dealerDetails[index]["tbl1"]["Date"],
-                                ),
-                                Container(
-                                  height: 1,
-                                  color: PrimaryColor.withOpacity(0.1),
-                                ),
-
-                              ],
-                            ),
-                          ),
-
-                          Container(
-                            height: 1,
-                            color: PrimaryColor.withOpacity(0.1),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  margin: EdgeInsets.only(bottom: 5),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.only(top: 4),
-                                        child: Column(
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 25,
+                                      width: 25,
+                                      child: CircleAvatar(
+                                          backgroundColor: Colors.transparent,
+                                          child:dealerDetails[index]["tbl1"]["Operator_type"] == "MicroATM" ?
+                                          Image.asset("assets/pngImages/Pos.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Housing Society" ?
+                                          Image.asset("assets/pngImages/Society.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Aadharpay" ?
+                                          Image.asset("assets/pngImages/Aadhaar-Pay.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "AEPS" ?
+                                          Image.asset("assets/pngImages/Aeps.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "LPG Gas" ?
+                                          Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "PrePaid" ?
+                                          Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Subscription" ?
+                                          Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "DTH" ?
+                                          Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Flight" ?
+                                          Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "PAN" ?
+                                          Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Electricity" ?
+                                          Image.asset("assets/pngImages/Electricity.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Fastag" ?
+                                          Image.asset("assets/pngImages/toll-road.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Hotel" ?
+                                          Image.asset("assets/pngImages/hotel.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Money" ?
+                                          Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "DTH" ?
+                                          Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "PostPaid" ?
+                                          Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "Security" ?
+                                          Image.asset("assets/pngImages/antivirus.png",width: 25,height: 25,)
+                                              :dealerDetails[index]["tbl1"]["Operator_type"] == "DigitalVoucher" ?
+                                          Image.asset("assets/pngImages/voucher.png",width: 25,height: 25,)
+                                              :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 8,
+                                    ),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Row(
                                           crossAxisAlignment: CrossAxisAlignment.center,
-                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Pre \u{20B9}",
+                                              "Date: ",
                                               softWrap: true,
-                                              style: TextStyle(fontSize: 12),
+                                              style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
+                                            ),
+                                            Text(
+                                              dealerDetails[index]["tbl1"]["Date"],
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                              style: TextStyle(fontSize: 10),
+                                              textAlign: TextAlign.left,
+                                            ),
+                                          ],
+                                        ),
+                                        Row(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "Type: ",
+                                              softWrap: true,
+                                              style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                               textAlign: TextAlign.left,
                                             ),
                                             SizedBox(height: 1,),
                                             Text(
-                                              "\u{20B9} " + dealerDetails[index]["tbl1"]["UserPre"].toString(),
+                                              dealerDetails[index]["tbl1"]["Operator_type"],
                                               overflow: TextOverflow.ellipsis,
                                               maxLines: 1,
-                                              style: TextStyle(fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.center,
+                                              style: TextStyle(fontSize: 10),
+                                              textAlign: TextAlign.left,
                                             ),
                                           ],
                                         ),
-                                      )
-                                    ],
-                                  ),
+                                      ],
+                                    )
+                                  ],
                                 ),
-                              ),
-                              SizedBox(
-                                width: 2,
-                                height: 28,
-                                child: Container(
-                                  width: 2,
-                                  color: Colors.black12,
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text("Amount",style: TextStyle(fontSize: 12,),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Amount"].toString(),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                  ],
                                 ),
-                              ),
-                              Expanded(
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  child: Column(
-                                    children: [
-                                      Text("Post \u{20B9}",style: TextStyle(fontSize: 12),),
-                                      SizedBox(height: 1,),
-                                      Text("\u{20B9} " +dealerDetails[index]["tbl1"]["UserPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 2,
-                                height: 25,
-                                child: Container(
-                                  width: 2,
-                                  color: Colors.black12,
-                                ),
-                              ),
-                              dealerDetails[index]["tbl1"]["Cr"] == 0.00 && dealerDetails[index]["tbl1"]["Dr"] == 0.00 ?
-                              Text("") : Expanded(
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      dealerDetails[index]["tbl1"]["Dr"] == 0.00 ? Text("Credit \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                      /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
-                                      SizedBox(height: 1,),
-                                      dealerDetails[index]["tbl1"]["Dr"] ==  0.00 ?Text("\u{20B9} " + dealerDetails[index]["tbl1"]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + dealerDetails[index]["tbl1"]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                    ],
-                                  ),
-                                ),
-                              )
-                            ],
+                              ],
+                            ),
                           ),
-                          SizedBox(
-                            height: 5,
+                          Container(
+                            padding: EdgeInsets.only(top: 3,bottom: 3),
+                            decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Description: ",
+                                  softWrap: true,
+                                  style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
+                                  textAlign: TextAlign.left,
+                                ),
+                                SizedBox(height: 1,),
+                                Text(
+                                  dealerDetails[index]["tbl1"]["Description"],
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  style: TextStyle(fontSize: 12),
+                                  textAlign: TextAlign.left,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 3,bottom: 3),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "Pre Bal",
+                                          style: TextStyle(fontSize: 10),
+                                        ),
+                                        Text(
+                                          "\u{20B9}" + dealerDetails[index]["tbl1"]["UserPre"].toString(),
+                                          overflow: TextOverflow.clip,
+                                          style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Text("Post Bal",style: TextStyle(fontSize: 10),),
+                                        Text("\u{20B9}" +dealerDetails[index]["tbl1"]["UserPost"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                    child: Column(
+                                      crossAxisAlignment: dealerDetails[index]["tbl1"]["Cr"] == 0.00 && dealerDetails[index]["tbl1"]["Dr"] == 0.00  ?CrossAxisAlignment.end :CrossAxisAlignment.center,
+                                      children: [
+                                        Text("Commission",style: TextStyle(fontSize: 10),),
+                                        Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Comm"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                dealerDetails[index]["tbl1"]["Cr"] == 0.00 && dealerDetails[index]["tbl1"]["Dr"] == 0.00 ?
+                                Text("") : Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        dealerDetails[index]["tbl1"]["Dr"] == 0.00 ? Text("Credit", style: TextStyle(fontSize: 10),) : Text("Debit",style: TextStyle(fontSize: 10),),
+                                        dealerDetails[index]["tbl1"]["Dr"] ==  0.00 ?Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Cr"].toString() , style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),) : Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Dr"].toString() , style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ],
                       ),

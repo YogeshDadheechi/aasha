@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -98,395 +99,266 @@ class _DealerLedgerState extends State<DealerLedger> {
   Widget build(BuildContext context) {
     return Material(
       child: SafeArea(
-        child: SingleChildScrollView(
-          child: StickyHeader(
-            header: Container(
-              color: Colors.white,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(
-                    color: PrimaryColor,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          color: Colors.white.withOpacity(0.1),
-                          padding: EdgeInsets.only(top: 5,bottom: 10),
+        child: SimpleAppBarWidget(
+          title: Align(
+              alignment:  Alignment(-.4, 0),
+              child: Text("Ledger Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          body: SingleChildScrollView(
+            child: StickyHeader(
+              header: Container(
+                color: Colors.white,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Container(
+                      color: PrimaryColor,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            color: Colors.white.withOpacity(0.1),
+                            padding: EdgeInsets.only(top: 5,bottom: 10),
 
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        border: Border.all(
-                                          color: PrimaryColor,
-                                        )
-                                    ),
-                                    margin: EdgeInsets.only(left: 10),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.all(4.0),
-                                            child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                          ),GestureDetector(
-              onTap: (){
-                _selectDate2(context);
-              },
-              child:Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                "Date",
-                                                style: TextStyle(
-                                                    fontSize: 10, color: Colors.white),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                            color: PrimaryColor,
+                                          )
+                                      ),
+                                      margin: EdgeInsets.only(left: 10),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.all(4.0),
+                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                            ),GestureDetector(
+                                              onTap: (){
+                                                _selectDate2(context);
+                                              },
+                                              child:Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    "Date",
+                                                    style: TextStyle(
+                                                        fontSize: 10, color: Colors.white),
+                                                  ),
+                                                  Text(
+                                                    "${selectedDate2.toLocal()}".split(' ')[0],
+                                                    style: TextStyle(
+                                                        fontSize: 14, color: Colors.white),
+
+                                                  ),
+                                                ],
                                               ),
-                                              Text(
-                                                "${selectedDate2.toLocal()}".split(' ')[0],
-                                                style: TextStyle(
-                                                    fontSize: 14, color: Colors.white),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
 
+
+                                    Container(
+                                      margin: EdgeInsets.only(right: 10),
+                                      height: 40,
+                                      width: 70,
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                            color: PrimaryColor,
+                                          ),
+                                          color: SecondaryColor
+                                      ),
+                                      alignment: Alignment.center,
+                                      child:IconButton(
+                                        icon: Icon(
+                                          Icons.search,
+                                        ),
+                                        iconSize: 25,
+                                        color: Colors.white,
+                                        splashColor: Colors.purple,
+                                        onPressed: () {
+
+                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                          dealledgr(frmDate);
+
+
+                                        },
+                                      ),
+
+                                    ),
+                                  ],
+                                ),
+
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              content: Container(
+                alignment: Alignment.center,
+                color: Colors.white,
+                child: dealerLedger.length == 0 ? Container(
+                    height: 50,
+                    child: DoteLoader()) :ListView.builder(
+                    controller: listScroll,
+                    shrinkWrap: true,
+                    itemCount: dealerLedger.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Column(
+                        children: [
+                          ListTile(
+                            title:Container(
+                              decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: PrimaryColor.withOpacity(0.08),
+                                    blurRadius: .5,
+                                    spreadRadius: 1,
+                                    offset:
+                                    Offset(.0, .0), // shadow direction: bottom right
+                                  )
+                                ],
+                              ),
+                              margin:
+                              EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                              padding: EdgeInsets.all(1.0),
+                              child: Container(
+                                color:Colors.white.withOpacity(0.5),
+                                padding: EdgeInsets.all(4),
+                                child: Column(
+                                  children: [
+
+                                    Container(
+                                      padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Text("Request Id", style: TextStyle(fontSize: 10),),
+                                              Text(dealerLedger[index]["RequestId"].toString(),
+                                                overflow: TextOverflow.clip,
+                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                               ),
                                             ],
                                           ),
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              Text("Amount".toUpperCase(),style: TextStyle(fontSize: 10),),
+                                              Text(dealerLedger[index]["Amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                            ],
                                           )
                                         ],
                                       ),
                                     ),
-                                  ),
 
-
-                                  Container(
-                                    margin: EdgeInsets.only(right: 10),
-                                    height: 40,
-                                    width: 70,
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        border: Border.all(
-                                          color: PrimaryColor,
-                                        ),
-                                        color: SecondaryColor
-                                    ),
-                                    alignment: Alignment.center,
-                                    child:IconButton(
-                                      icon: Icon(
-                                        Icons.search,
-                                      ),
-                                      iconSize: 25,
+                                    Container(
                                       color: Colors.white,
-                                      splashColor: Colors.purple,
-                                      onPressed: () {
+                                      padding: EdgeInsets.only(bottom: 3,top: 3,),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('Particular', style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                          Text(dealerLedger[index]["Particulars"].toString(),
+                                            style: TextStyle(fontSize: 12),
+                                          ),
 
-                                        frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                        dealledgr(frmDate);
-
-
-                                      },
+                                        ],
+                                      ),
                                     ),
 
-                                  ),
-                                ],
-                              ),
+                                    Container(
+                                      padding: EdgeInsets.only(bottom: 3,top: 3,),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('Date', style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                          Text(dealerLedger[index]["Date"].toString(), style: TextStyle(fontSize: 12),),
+                                        ],
+                                      ),
+                                    ),
 
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            content: Container(
-              alignment: Alignment.center,
-              color: Colors.white,
-              child: dealerLedger.length == 0 ? Container(
-                  height: 50,
-                  child: DoteLoader()) :ListView.builder(
-                  controller: listScroll,
-                  shrinkWrap: true,
-                  itemCount: dealerLedger.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return Column(
-                      children: [
-                        ListTile(
-                          title:Container(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: PrimaryColor.withOpacity(0.08),
-                                  blurRadius: .5,
-                                  spreadRadius: 1,
-                                  offset:
-                                  Offset(.0, .0), // shadow direction: bottom right
-                                )
-                              ],
-                            ),
-                            margin:
-                            EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
-                            padding: EdgeInsets.all(1.0),
-
-                            child: Container(
-                              color:Colors.white.withOpacity(0.5),
-                              padding: EdgeInsets.all(4),
-
-                              child: Column(
-                                children: [
-
-                                  Container(
-                                    transform: Matrix4.translationValues(0.0, -2.0, 0.0),
-                                    padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 0.0),
-
+                                    Container(
+                                      padding: EdgeInsets.fromLTRB(0, 3, 0, 3),
+                                      color: Colors.white,
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Expanded(
                                             child: Container(
-                                              margin: EdgeInsets.only(bottom: 5),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                children: [
-
-                                                  Flexible(
-                                                    flex: 1,
-                                                    child: Container(
-                                                      margin: EdgeInsets.only(top: 4),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        mainAxisAlignment: MainAxisAlignment.center,
-                                                        children: [
-                                                          Text(
-                                                            "Request Id",
-                                                            softWrap: true,
-                                                            style: TextStyle(fontSize: 12),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                          SizedBox(height: 1,),
-                                                          Text(
-                                                            dealerLedger[index]["RequestId"].toString(),
-                                                            overflow: TextOverflow.ellipsis,
-                                                            maxLines: 1,
-                                                            style: TextStyle(fontWeight: FontWeight.bold),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-
-
-                                          Expanded(
-                                            child: Container(
-                                              alignment: Alignment.centerRight,
                                               child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.end,
-                                                children: [
-                                                  Text("Amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
-                                                  SizedBox(height: 1,),
-                                                  Text(dealerLedger[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                ],
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 0.0),
-                                    child: Container(
-                                      color: Colors.white,
-                                      padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-
-                                          Text(
-                                            'Particular',
-                                            style: TextStyle(fontSize: 16),
-                                          ),
-
-
-                                          Text(
-                                            dealerLedger[index]["Particulars"].toString(),
-                                            style: TextStyle(fontSize: 16),
-                                            textAlign: TextAlign.end,
-                                          ),
-
-
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 0.0),
-                                    child: Container(
-                                      margin: EdgeInsets.only(top: 5),
-                                      color: Colors.white,
-                                      padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-
-                                          Text(
-                                            'Date',
-                                            style: TextStyle(fontSize: 16),
-                                          ),
-
-
-                                          Text(
-                                            dealerLedger[index]["Date"].toString(),
-                                            style: TextStyle(fontSize: 16),
-                                            textAlign: TextAlign.end,
-                                          ),
-
-
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-
-                                  Container(
-                                    transform: Matrix4.translationValues(0.0, 0.0, 0.0),
-                                    margin: EdgeInsets.only(top: 4),
-                                    padding: EdgeInsets.fromLTRB(4, 2, 2,4),
-                                    color: Colors.white,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 0.0),
-
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Expanded(
-                                            child: Container(
-                                              margin: EdgeInsets.only(bottom: 0),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                children: [
-
-                                                  Flexible(
-                                                    flex: 1,
-                                                    child: Container(
-                                                      margin: EdgeInsets.only(top: 4),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        mainAxisAlignment: MainAxisAlignment.center,
-                                                        children: [
-                                                          Text(
-                                                            "Credit",
-                                                            softWrap: true,
-                                                            style: TextStyle(fontSize: 12),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                          SizedBox(height: 1,),
-                                                          Text(
-                                                            dealerLedger[index]["credit"].toString(),
-                                                            overflow: TextOverflow.ellipsis,
-                                                            maxLines: 1,
-                                                            style: TextStyle(fontWeight: FontWeight.bold),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-
-
-                                          Expanded(
-                                            child: Container(
-                                              margin: EdgeInsets.only(bottom: 0),
-                                              child: Row(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-
-                                                  Flexible(
-                                                    flex: 1,
-                                                    child: Container(
-                                                      margin: EdgeInsets.only(top: 4),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        mainAxisAlignment: MainAxisAlignment.center,
-                                                        children: [
-                                                          Text(
-                                                            "Debit",
-                                                            softWrap: true,
-                                                            style: TextStyle(fontSize: 12),
-                                                            textAlign: TextAlign.center,
-                                                          ),
-                                                          SizedBox(height: 1,),
-                                                          Text(
-                                                            dealerLedger[index]["debit"].toString(),
-                                                            overflow: TextOverflow.ellipsis,
-                                                            maxLines: 1,
-                                                            style: TextStyle(fontWeight: FontWeight.bold),
-                                                            textAlign: TextAlign.center,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  )
+                                                  Text("Credit", style: TextStyle(fontSize: 10),),
+                                                  Text(dealerLedger[index]["credit"].toString(), style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                  ),
                                                 ],
                                               ),
                                             ),
                                           ),
-
                                           Expanded(
-                                            child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.end,
-                                                children: [
-                                                  Text("Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
-                                                  SizedBox(height: 1,),
-                                                  Text(dealerLedger[index]["Balance"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                ],
-                                              ),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Text("Debit", style: TextStyle(fontSize: 10),),
+                                                Text(dealerLedger[index]["debit"].toString(), style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                ),
+                                              ],
                                             ),
-                                          )
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.end,
+                                              children: [
+                                                Text("Balance",style: TextStyle(fontSize: 10),),
+                                                Text(dealerLedger[index]["Balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                              ],
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
-                                  ),
 
-                                ],
+                                  ],
+                                ),
                               ),
+
+
                             ),
-
-
+                            onTap: (){
+                              /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
+                            },
                           ),
-                          onTap: (){
-                            /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
-                          },
-                        ),
 
-                      ],
+                        ],
 
-                    );
+                      );
 
-                  }),
+                    }),
+              ),
             ),
-          ),
 
+          ),
         ),
       ),
     );

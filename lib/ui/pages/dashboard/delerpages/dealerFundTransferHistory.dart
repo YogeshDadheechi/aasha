@@ -373,7 +373,8 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
   Widget build(BuildContext context) {
     return Material(
       child: SafeArea(
-        child: SimpleAppBarWidget( title: Align(
+        child: SimpleAppBarWidget(
+          title: Align(
             alignment:  Alignment(-.4, 0),
             child: Text("Fund Transfer Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
@@ -391,7 +392,6 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                           Container(
                             color: Colors.white.withOpacity(0.1),
                             padding: EdgeInsets.only(top: 5),
-
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
@@ -431,7 +431,6 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                     "${selectedDate2.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
                                                         fontSize: 14, color: Colors.white),
-
                                                   ),
                                                 ],
                                               ),
@@ -473,7 +472,6 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                     "${selectedDate.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
                                                         fontSize: 14, color: Colors.white),
-
                                                   ),
                                                 ],
                                               ),

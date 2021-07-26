@@ -25,6 +25,7 @@ class JoinPage extends StatefulWidget {
 }
 
 class _State extends State<JoinPage> {
+
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController numberController = TextEditingController();
@@ -33,21 +34,16 @@ class _State extends State<JoinPage> {
   TextEditingController refcodeController = TextEditingController();
   TextEditingController compnameController = TextEditingController();
 
+  static const platform2 = const MethodChannel('com.aasha/aadharscan');
+
   bool valuefirst = false;
   bool valuesecond = false;
   bool _isVisible = false;
-  int _value = 1;
-  int _values = 1;
   List statename = [];
-
   bool disbtn = false;
-
   String stname = "";
-
   List statesList;
   List districtlist;
-  String _myState;
-  String _mydis;
 
   var status, msz;
 
@@ -106,18 +102,7 @@ class _State extends State<JoinPage> {
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> Registeruser(
-      String name,
-      String number,
-      String email,
-      String state,
-      String dis,
-      String pincode,
-      String pass,
-      String refcode,
-      String key,
-      String vi,
-      String usercmp) async {
+  Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String refcode, String key, String vi, String usercmp) async {
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/Register");
     Map map = {
       "Email": email,
@@ -192,8 +177,7 @@ class _State extends State<JoinPage> {
     }
   }
 
-  Future<void> _executeLogin(
-      String username, String password, BuildContext ctx) async {
+  Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
     Map body = {
       'UserName': username,
       'Password': password,
@@ -254,6 +238,27 @@ class _State extends State<JoinPage> {
     } else {
       throw Exception('Failed');
     }
+  }
+
+
+  Future<void> responsefromaaadharscan() async {
+    String response = "";
+    try {
+      final result = await platform2.invokeMethod('aadhar');
+      String aa = result['aa'].toString();
+
+      setState(() {
+        nameController.text = result['aa'].toString();
+        state = result['3'].toString();
+        district = result['4'].toString();
+      });
+
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+
+
+
   }
 
   void showToast() {
@@ -676,6 +681,7 @@ class _State extends State<JoinPage> {
   }
 
   bool _obscureText = true;
+  bool _obscureText1 = true;
 
   String _password;
   bool _isloading = false;
@@ -684,6 +690,11 @@ class _State extends State<JoinPage> {
   void _toggle() {
     setState(() {
       _obscureText = !_obscureText;
+    });
+  }
+  void _toggle1() {
+    setState(() {
+      _obscureText1 = !_obscureText1;
     });
   }
 
@@ -758,7 +769,7 @@ class _State extends State<JoinPage> {
                               ),
                               SizedBox(height: 3,),
                               Container(
-                                width: 200,
+                                width: 250,
                                 child: Text(
                                   'Dear business partner please enter all required correct information or scan aadhar card QR code',
                                   style: TextStyle(
@@ -793,6 +804,8 @@ class _State extends State<JoinPage> {
                                 padding: MaterialStateProperty.all(EdgeInsets.only(top: 12,bottom: 13,left: 10,right: 10))
                               ),
                               onPressed: (){
+
+                                responsefromaaadharscan();
 
                               },
                               child: Container(
@@ -958,10 +971,30 @@ class _State extends State<JoinPage> {
                                 },
                                 icon: Icon(_obscureText
                                     ? Icons.visibility_off
-                                    : Icons.visibility)),
-                            suffixStyle: const TextStyle(color: Colors.blue),
+                                    : Icons.visibility,color: PrimaryColor,)),
+                            suffixStyle: const TextStyle(color: PrimaryColor),
                             onSaved: (val) => _password = val,
                             obscureText: _obscureText,
+                          ),
+                          InputTextField(
+                            keyBordType: TextInputType.text,
+                            controller: passwordController,
+                            label: "Password",
+                            errorText: _validate6 ? '' : null,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 5, color: PrimaryColor),
+                            iButton: IconButton(
+                                onPressed: () {
+                                  _toggle1();
+                                },
+                                icon: Icon(_obscureText1
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,color: PrimaryColor,)),
+                            suffixStyle: const TextStyle(color: PrimaryColor),
+                            onSaved: (val) => _password = val,
+                            obscureText: _obscureText1,
                           ),
                           SignInInput(
                             keyBordType: TextInputType.number,

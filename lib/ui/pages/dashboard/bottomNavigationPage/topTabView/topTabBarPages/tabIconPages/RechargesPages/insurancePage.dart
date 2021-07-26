@@ -677,7 +677,6 @@ class insurancestate extends State<insurancePage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -700,7 +699,6 @@ class insurancestate extends State<insurancePage> {
                   Visibility(
                     visible:accntvisivility2 ,
                     child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(
@@ -780,9 +778,6 @@ class insurancestate extends State<insurancePage> {
                           }
 
                         }),
-                  ),
-                  SizedBox(
-                    height: 10,
                   ),
 
                   InputTextField(

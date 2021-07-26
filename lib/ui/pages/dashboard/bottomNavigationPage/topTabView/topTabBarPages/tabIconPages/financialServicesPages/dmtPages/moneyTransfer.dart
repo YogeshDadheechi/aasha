@@ -232,8 +232,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                             Container(
                                 margin: EdgeInsets.only(
                                   right: 2,
-                                  top: 1,
-                                  bottom: 1,
+                                  top: 4,
+                                  bottom: 4,
                                 ),
                                 decoration: BoxDecoration(
                                   border:

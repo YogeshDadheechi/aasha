@@ -15,6 +15,8 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
   bool firstTap = true;
   bool secondTap = false;
   bool thirdTap = false;
+  bool singleSeat=true;
+  bool sleeperSeatCheck=false;
 
   bool threeSeat = true;
   bool seatTest = false;
@@ -26,12 +28,16 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
         firstTap = true;
         secondTap = false;
         thirdTap = false;
+        singleSeat=true;
+        sleeperSeatCheck=false;
       });
     } else if (number == 2) {
       setState(() {
         secondTap = true;
         firstTap = false;
         thirdTap=false;
+        singleSeat=false;
+        sleeperSeatCheck=true;
       });
     }
   }
@@ -203,7 +209,7 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                       child: Column(
                         children: [
                           Container(
-                            margin: EdgeInsets.only(left: 10,right: 30),
+                            margin: EdgeInsets.only(left: 10,right: 30,bottom: 20),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
@@ -211,7 +217,7 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                   alignment:Alignment.centerRight,
                                   width: 40,
                                   child: Image.asset(
-                                    "assets/seat.png",
+                                    "assets/steering.png",
                                     color:Colors.lightBlue,
                                   ),
                                 ),
@@ -224,16 +230,164 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                               //Left Side Seats
                               Column(
                                 children: [
-                                  Container(
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        //first Row
-                                        Column(
-                                          children: [
-                                            BusSeatButton(
-                                              seatTest: seatTest,
-                                              onPressed: () {
+                                  Visibility(
+                                    visible: singleSeat,
+                                    child: Container(
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          //first Row
+                                          Column(
+                                            children: [
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                            ],
+                                          ),
+                                          //Second Row
+                                          Column(
+                                            children: [
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                              BusSeatButton(
+                                                seatTest: seatTest,
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (seatTest == false) {
+                                                      seatTest = true;
+                                                    } else {
+                                                      seatTest = false;
+                                                    }
+                                                  });
+                                                },
+                                                image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    replacement:Container(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          //first Row
+                                          BusSleeperButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
                                               setState(() {
                                                 if (seatTest == false) {
                                                   seatTest = true;
@@ -242,142 +396,52 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                                 }
                                               });
                                             },
-                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        //Second Row
-                                        Column(
-                                          children: [
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: 45,
-                                              child: TextButton(
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (seatTest == false) {
-                                                      seatTest = true;
-                                                    } else {
-                                                      seatTest = false;
-                                                    }
-                                                  });
-                                                },
-                                                child: Image.asset(
-                                                  "assets/seat.png",
-                                                  color: seatTest ? Colors.blue : Colors.red,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
+                                            image: Image.asset("assets/sleeperSeat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          SizedBox(height: 3,),
+                                          BusSleeperButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/sleeperSeat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          SizedBox(height: 3,),
+                                          BusSleeperButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/sleeperSeat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          SizedBox(height: 3,),
+                                          BusSleeperButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/sleeperSeat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -385,95 +449,238 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                               SizedBox(width:threeSeat ? 20:45,),
                               //Right Side Seat
                               Container(
-                                child: Row(
-                                  mainAxisAlignment:threeSeat == true ? MainAxisAlignment.end:MainAxisAlignment.center,
-                                  children: [
-                                    //First Row
-                                    Visibility(
-                                      visible: threeSeat,
-                                      child: Column(
+                                child: Visibility(
+                                  visible: singleSeat,
+                                  child: Row(
+                                    mainAxisAlignment:threeSeat == true ? MainAxisAlignment.end:MainAxisAlignment.center,
+                                    children: [
+                                      //First Row
+                                      Visibility(
+                                        visible: threeSeat,
+                                        child: Column(
+                                          children: [
+                                            BusSeatButton(
+                                              seatTest: seatTest,
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                            ),
+                                            BusSeatButton(
+                                              seatTest: seatTest,
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                            ),
+                                            BusSeatButton(
+                                              seatTest: seatTest,
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                            ),
+                                            BusSeatButton(
+                                              seatTest: seatTest,
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                            ),
+                                            BusSeatButton(
+                                              seatTest: seatTest,
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (seatTest == false) {
+                                                    seatTest = true;
+                                                  } else {
+                                                    seatTest = false;
+                                                  }
+                                                });
+                                              },
+                                              image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      //Second Row
+                                      Column(
                                         children: [
-                                          Container(
-                                            width: 45,
-                                            child: TextButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  if (seatTest == false) {
-                                                    seatTest = true;
-                                                  } else {
-                                                    seatTest = false;
-                                                  }
-                                                });
-                                              },
-                                              child: Image.asset(
-                                                "assets/seat.png",
-                                                color: seatTest ? Colors.blue : Colors.red,
-                                              ),
-                                            ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
                                           ),
-                                          Container(
-                                            width: 45,
-                                            child: TextButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  if (seatTest == false) {
-                                                    seatTest = true;
-                                                  } else {
-                                                    seatTest = false;
-                                                  }
-                                                });
-                                              },
-                                              child: Image.asset(
-                                                "assets/seat.png",
-                                                color: seatTest ? Colors.blue : Colors.red,
-                                              ),
-                                            ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
                                           ),
-                                          Container(
-                                            width: 45,
-                                            child: TextButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  if (seatTest == false) {
-                                                    seatTest = true;
-                                                  } else {
-                                                    seatTest = false;
-                                                  }
-                                                });
-                                              },
-                                              child: Image.asset(
-                                                "assets/seat.png",
-                                                color: seatTest ? Colors.blue : Colors.red,
-                                              ),
-                                            ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
                                           ),
-                                          Container(
-                                            width: 45,
-                                            child: TextButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  if (seatTest == false) {
-                                                    seatTest = true;
-                                                  } else {
-                                                    seatTest = false;
-                                                  }
-                                                });
-                                              },
-                                              child: Image.asset(
-                                                "assets/seat.png",
-                                                color: seatTest ? Colors.blue : Colors.red,
-                                              ),
-                                            ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
                                           ),
                                         ],
                                       ),
-                                    ),
-                                    //Second Row
-                                    Column(
+                                      //Third Row
+                                      Column(
+                                        children: [
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                          BusSeatButton(
+                                            seatTest: seatTest,
+                                            onPressed: () {
+                                              setState(() {
+                                                if (seatTest == false) {
+                                                  seatTest = true;
+                                                } else {
+                                                  seatTest = false;
+                                                }
+                                              });
+                                            },
+                                            image: Image.asset("assets/seat.png",color: seatTest ? Colors.blue :Colors.red),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  replacement: Container(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
+                                        //first Row
                                         Container(
-                                          width: 45,
+                                          width: 90,
                                           child: TextButton(
+                                            style: ButtonStyle(
+                                              padding: MaterialStateProperty.all(EdgeInsets.zero)
+                                            ),
                                             onPressed: () {
                                               setState(() {
                                                 if (seatTest == false) {
@@ -483,15 +690,27 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                                 }
                                               });
                                             },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                              ],
                                             ),
                                           ),
                                         ),
+                                        SizedBox(height: 3,),
                                         Container(
-                                          width: 45,
+                                          width: 90,
                                           child: TextButton(
+                                            style: ButtonStyle(
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero)
+                                            ),
                                             onPressed: () {
                                               setState(() {
                                                 if (seatTest == false) {
@@ -501,15 +720,27 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                                 }
                                               });
                                             },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                              ],
                                             ),
                                           ),
                                         ),
+                                        SizedBox(height: 3,),
                                         Container(
-                                          width: 45,
+                                          width: 90,
                                           child: TextButton(
+                                            style: ButtonStyle(
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero)
+                                            ),
                                             onPressed: () {
                                               setState(() {
                                                 if (seatTest == false) {
@@ -519,15 +750,27 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                                 }
                                               });
                                             },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                              ],
                                             ),
                                           ),
                                         ),
+                                        SizedBox(height: 3,),
                                         Container(
-                                          width: 45,
+                                          width: 90,
                                           child: TextButton(
+                                            style: ButtonStyle(
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero)
+                                            ),
                                             onPressed: () {
                                               setState(() {
                                                 if (seatTest == false) {
@@ -537,93 +780,23 @@ class _BusSeatBookState extends State<BusSeatBook>with SingleTickerProviderState
                                                 }
                                               });
                                             },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                                Image.asset(
+                                                  "assets/sleeperSeat.png",
+                                                  color: seatTest ? Colors.blue : Colors.red,
+                                                ),
+                                              ],
                                             ),
                                           ),
                                         ),
                                       ],
                                     ),
-                                    //Third Row
-                                    Column(
-                                      children: [
-                                        Container(
-                                          width: 45,
-                                          child: TextButton(
-                                            onPressed: () {
-                                              setState(() {
-                                                if (seatTest == false) {
-                                                  seatTest = true;
-                                                } else {
-                                                  seatTest = false;
-                                                }
-                                              });
-                                            },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          width: 45,
-                                          child: TextButton(
-                                            onPressed: () {
-                                              setState(() {
-                                                if (seatTest == false) {
-                                                  seatTest = true;
-                                                } else {
-                                                  seatTest = false;
-                                                }
-                                              });
-                                            },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          width: 45,
-                                          child: TextButton(
-                                            onPressed: () {
-                                              setState(() {
-                                                if (seatTest == false) {
-                                                  seatTest = true;
-                                                } else {
-                                                  seatTest = false;
-                                                }
-                                              });
-                                            },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          width: 45,
-                                          child: TextButton(
-                                            onPressed: () {
-                                              setState(() {
-                                                if (seatTest == false) {
-                                                  seatTest = true;
-                                                } else {
-                                                  seatTest = false;
-                                                }
-                                              });
-                                            },
-                                            child: Image.asset(
-                                              "assets/seat.png",
-                                              color: seatTest ? Colors.blue : Colors.red,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-
-                                  ],
+                                  ),
                                 ),
                               ),
                             ],
@@ -780,6 +953,33 @@ class BusSeatButton extends StatelessWidget {
     return Container(
       width: 45,
       child: TextButton(
+        onPressed: onPressed,
+
+        child:image,
+      ),
+    );
+  }
+}
+
+class BusSleeperButton extends StatelessWidget {
+  final VoidCallback  onPressed;
+  final Color seatColor;
+  final Image image;
+  const BusSleeperButton({
+    Key key, this.onPressed, this.seatColor, this.seatTest, this.image,
+  }) : super(key: key);
+
+  final bool seatTest;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 90,
+      child: TextButton(
+        style: ButtonStyle(
+
+            padding: MaterialStateProperty.all(EdgeInsets.zero),
+        ),
         onPressed: onPressed,
 
         child:image,

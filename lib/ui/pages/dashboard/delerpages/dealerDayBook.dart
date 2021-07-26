@@ -511,7 +511,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                                             crossAxisAlignment: CrossAxisAlignment.center,
                                                             children: [
                                                               Text("Duration",style: TextStyle(fontSize: 10,),),
-                                                              Text(double.parse(countdays).toString() + "Days",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                              Text(countdays + "Days",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                             ],
                                                           ),
                                                         ],

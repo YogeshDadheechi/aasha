@@ -23,6 +23,23 @@ class _PinForgetState extends State<PinForget> {
   TextEditingController emailController = TextEditingController();
 
 
+
+  String userroll = "";
+
+
+  Future<void> userRoll() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "role");
+
+    String rollUser = a;
+    setState(() {
+      userroll = rollUser;
+
+    });
+  }
+
+
   Future<void> trsactionPinForgot(String email1) async {
 
 
@@ -104,7 +121,104 @@ class _PinForgetState extends State<PinForget> {
       throw Exception('Failed to load data from internet');
     }
   }
+
+
+  Future<void> dealerTrsactionPinForgot(String email1) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/api/data/Reset_TransPinFromdealer", {
+      "txtemail": email1,
+
+
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        _isloading = false;
+
+      });
+    });
+
+    print(response);
+
+
+    if (response.statusCode == 200) {
+
+      _isloading = false;
+
+      var data1 = json.decode(response.body);
+      var status = data1["Response"];
+      var msz = data1["Message"];
+
+      if (status == "success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description:msz,
+                title: status,
+                icon: Icons.check_circle,
+                /*onpress: () => Navigator.of(context).pop(),*/
+                onpress: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: msz,
+                title: status,
+                icon: Icons.dangerous,
+                onpress: () {
+                  setState(() {
+                    _isloading = false;
+                  });
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+      }
+    }
+
+    else {
+      _isloading = false;
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
   bool _isloading = false;
+
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    userRoll();
+
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -147,8 +261,18 @@ class _PinForgetState extends State<PinForget> {
                             _isloading = true;
 
 
+                            if(userroll == "Dealer"){
 
-                            trsactionPinForgot(emailController.text);
+                              dealerTrsactionPinForgot(emailController.text);
+                            }else{
+
+                              trsactionPinForgot(emailController.text);
+
+                            }
+
+
+
+
 
 
                           },

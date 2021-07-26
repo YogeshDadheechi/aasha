@@ -23,6 +23,7 @@ Image image9;
 Image image10;
 Image image11;
 Image image12;
+Image image13;
 
 
 class _TravelsHotelState extends State<TravelsHotel> {
@@ -32,16 +33,17 @@ class _TravelsHotelState extends State<TravelsHotel> {
     super.initState();
     image1 = Image.asset('assets/pngImages/bus.png', width: 10,);
     image2 = Image.asset('assets/pngImages/airplane.png', width: 32,);
-    image3 = Image.asset('assets/pngImages/wallet.png', width: 32,);
-    image4 = Image.asset('assets/pngImages/cashDeposit.png', width: 32,);
-    image5 = Image.asset('assets/pngImages/atm-machine.png', width: 32,);
-    image6 = Image.asset('assets/pngImages/cashPos.png', width: 32,);
-    image7 = Image.asset('assets/pngImages/Pos.png', width: 32,);
-    image8 = Image.asset('assets/pngImages/Other-Pos.png', width: 32,);
-    image9 = Image.asset('assets/pngImages/Aeps.png', width: 32,);
-    image10 = Image.asset('assets/pngImages/Aadhaar-Pay.png', width: 32,);
-    image11 = Image.asset('assets/pngImages/Mini-ststment.png', width: 32,);
-    image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
+    image3 = Image.asset('assets/pngImages/train.png', width: 64,);
+    image4 = Image.asset('assets/pngImages/buldings.png', width: 32,color: SecondaryColor,);
+    image6 = Image.asset('assets/pngImages/health.png', width: 32,);
+    image7 = Image.asset('assets/pngImages/Entertainment.png', width: 32,);
+    image5 = Image.asset('assets/pngImages/all.png', width: 32,);
+    image8 = Image.asset('assets/pngImages/eco.png', width: 32,);
+    image9 = Image.asset('assets/pngImages/Jewellery.png', width: 32,);
+    image10 = Image.asset('assets/pngImages/fashion.png', width: 32,);
+    image11 = Image.asset('assets/pngImages/sports.png', width: 32,);
+    image12 = Image.asset('assets/pngImages/security.png', width: 32,);
+    image13 = Image.asset('assets/pngImages/package.png', width: 32,);
 
 
   }
@@ -62,6 +64,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
     precacheImage(image10.image, context);
     precacheImage(image11.image, context);
     precacheImage(image12.image, context);
+    precacheImage(image13.image, context);
 
   }
   @override
@@ -137,7 +140,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image3,
+                          icon:image4,
                           colors: Colors.white,
                           text: "Hotels",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
@@ -181,21 +184,82 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image1,
+                          icon:image5,
                           colors: Colors.white,
                           text: "All",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
                       Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(5),
+                          child: Column(
+                            children: [
+                              ClipOval(
+                                child: Material(
+                                  color: Colors.white, // button color
+                                  child: InkWell(
+                                    splashColor: PrimaryColor, // inkwell color
+                                    child: SizedBox(
+                                        width: 50,
+                                        height: 50,
+                                        child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            child: image6)
+                                    ),
+                                    onTap: (){
 
-                          },
-                          icon:image2,
-                          colors: Colors.white,
-                          text: "Health",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                                    },
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 6,
+                              ),
+                              Text(
+                                "health",
+                                style: TextStyle(color: Colors.white, fontSize: 10),
+                                textAlign: TextAlign.center,
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(5),
+                          child: Column(
+                            children: [
+                              ClipOval(
+                                child: Material(
+                                  color: Colors.white, // button color
+                                  child: InkWell(
+                                    splashColor: PrimaryColor, // inkwell color
+                                    child: SizedBox(
+                                        width: 50,
+                                        height: 50,
+                                        child: Container(
+                                            padding: EdgeInsets.all(8),
+                                            child: image7)
+                                    ),
+                                    onTap: (){
+
+                                    },
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 6,
+                              ),
+                              Text(
+                                "Entertainment",
+                                style: TextStyle(color: Colors.white, fontSize: 10),
+                                textAlign: TextAlign.center,
+                              )
+                            ],
+                          ),
                         ),
                       ),
                       Expanded(
@@ -203,18 +267,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image3,
-                          colors: Colors.white,
-                          text: "Entertainment",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
-                        ),
-                      ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
-
-                          },
-                          icon:image3,
+                          icon:image9,
                           colors: Colors.white,
                           text: "Jewellery",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
@@ -230,7 +283,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image1,
+                          icon:image8,
                           colors: Colors.white,
                           text: "Eco & Online",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
@@ -241,9 +294,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image2,
+                          icon:image13,
                           colors: Colors.white,
-                          text: "Aadhaar Pay",
+                          text: "Package",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -252,7 +305,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image3,
+                          icon:image10,
                           colors: Colors.white,
                           text: "Fashion & Life",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
@@ -263,7 +316,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                           },
-                          icon:image3,
+                          icon:image11,
                           colors: Colors.white,
                           text: "Sport & Foot",
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
@@ -297,54 +350,21 @@ class _TravelsHotelState extends State<TravelsHotel> {
                     ],
                   ),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
-                            Navigator.push(
-                                context, MaterialPageRoute(
-                                    builder: (_) => AntiVirusSecurity(),),);
+                      IconButtonInk1(
+                        onPressed: (){
+                          Navigator.push(
+                              context, MaterialPageRoute(
+                                  builder: (_) => AntiVirusSecurity(),),);
 
-                          },
-                          icon:image1,
-                          colors: Colors.white,
-                          text: "Security",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
-                        ),
+                        },
+                        icon:image12,
+                        colors: Colors.white,
+                        text: "Security",
+                        textStyle: TextStyle(color: Colors.white, fontSize: 10),
                       ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
 
-                          },
-                          icon:image2,
-                          colors: Colors.white,
-                          text: "Security2",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
-                        ),
-                      ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
-
-                          },
-                          icon:image3,
-                          colors: Colors.white,
-                          text: "Security3",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
-                        ),
-                      ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: (){
-
-                          },
-                          icon:image3,
-                          colors: Colors.white,
-                          text: "Security4",
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
-                        ),
-                      ),
 
                     ],
                   ),

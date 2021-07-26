@@ -695,7 +695,15 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                     child: Container(
                       child: Row(
                         children: [
-                          Expanded(child: Text(paymentMode1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                          Expanded(
+                              child: Text(
+                                paymentMode1,
+                                overflow:TextOverflow.ellipsis,
+                                maxLines: 1,
+                                softWrap: true,
+                                style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                              ),
+                          ),
                           SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                         ],
                       ),
@@ -724,7 +732,15 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(paymentType1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(
+                                child: Text(
+                                  paymentType1,
+                                  overflow:TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  softWrap: true,
+                                  style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                                ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -754,7 +770,15 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(dealerwallet1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(
+                                child: Text(
+                                  dealerwallet1,
+                                  overflow:TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  softWrap: true,
+                                  style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                                ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -808,7 +832,15 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Text(dealerbank1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                            Expanded(
+                                child: Text(
+                                  dealerbank1,
+                                  overflow:TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  softWrap: true,
+                                  style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                                ),
+                            ),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -843,7 +875,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   maintainSize: false,
                   visible: paymentslip,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: depositslipcontroller,
                       label: "Deposit Slip No.",
@@ -864,7 +895,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   maintainSize: false,
                   visible: paymentutr,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: utrController,
                       label: "UTR NO.",
@@ -884,7 +914,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   maintainSize: false,
                   visible: paymentbank1,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: bankController,
                       label: "Bank",
@@ -904,7 +933,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   maintainSize: false,
                   visible: paymenttrasaction,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: transactioncontroller,
                       label: "transaction No.",
@@ -926,6 +954,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
+
                       controller: collectionController,
                       label: "Collection By",
                       obscureText: false,
@@ -943,7 +972,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   maintainSize: false,
                   visible: paymentcomment,
                   child: Container(
-                    margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: commentController,
                       label: "Comment",

@@ -1416,9 +1416,6 @@ class EducationState extends State<EducationPage> {
 
                         }),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
 
                   InputTextField(
                     controller: amount,

@@ -831,7 +831,6 @@ class HousingState extends State<HousingPage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -853,7 +852,6 @@ class HousingState extends State<HousingPage> {
                   Visibility(
                     visible:accntvisivility2 ,
                     child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(
@@ -933,9 +931,6 @@ class HousingState extends State<HousingPage> {
                           }
 
                         }),
-                  ),
-                  SizedBox(
-                    height: 10,
                   ),
 
                   InputTextField(

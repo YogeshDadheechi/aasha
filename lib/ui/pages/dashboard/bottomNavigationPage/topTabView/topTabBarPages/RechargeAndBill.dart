@@ -212,49 +212,15 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                   Row(
                     children: [
                       Expanded(
-                        child: Stack(
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: IconButtonInk1(
-                                    onPressed: () {
-                                      Navigator.push(context, MaterialPageRoute(builder: (_) => ElectricityPage()));
-                                    },
-                                    icon:image5,
-                                    colors: Colors.white,
-                                    text: "Electricity",
-                                    textStyle:
-                                    TextStyle(color: Colors.white, fontSize: 10),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Positioned(
-                              top: 8,
-                              right: 6,
-                              child: Container(
-                                padding: EdgeInsets.only(left: 2, right: 2),
-                                decoration: BoxDecoration(
-                                    color: SecondaryColor,
-                                    border: Border.all(
-                                      color: SecondaryColor,
-                                    ),
-                                    borderRadius:
-                                    BorderRadius.all(Radius.circular(20))),
-                                child: Text(
-                                  "Popular",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w700,
-                                    fontStyle: FontStyle.normal,
-                                    fontSize: 6.0,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
-                          ],
+                        child: IconButtonInk1(
+                          onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => ElectricityPage()));
+                          },
+                          icon:image5,
+                          colors: Colors.white,
+                          text: "Electricity",
+                          textStyle:
+                          TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
                       Expanded(

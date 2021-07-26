@@ -1469,19 +1469,14 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     onPressed:
                                                     isbuttondis == false ? null : operatordialog,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                                                    splashColor:
-                                                    Colors.transparent,
-                                                    hoverColor:
-                                                    Colors.transparent,
+                                                    splashColor: Colors.transparent,
+                                                    hoverColor: Colors.transparent,
                                                     clipBehavior: Clip.none,
                                                     autofocus: false,
-                                                    disabledBorderColor:
-                                                    PrimaryColor,
+                                                    disabledBorderColor:PrimaryColor,
                                                     color: Colors.transparent,
-                                                    highlightColor:
-                                                    Colors.transparent,
-                                                    highlightedBorderColor:
-                                                    PrimaryColor,
+                                                    highlightColor:Colors.transparent,
+                                                    highlightedBorderColor: PrimaryColor,
                                                     focusColor: PrimaryColor,
                                                     padding: EdgeInsets.only(
                                                         top: 16,
@@ -1500,12 +1495,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                               overflow:TextOverflow.ellipsis,
                                                               maxLines: 1,
                                                               softWrap: true,
-                                                              style: TextStyle(
-                                                                color:
-                                                                PrimaryColor,
-                                                                fontWeight:
-                                                                FontWeight
-                                                                    .normal, fontSize: 18,),
+                                                              style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
                                                             ),
                                                           ),
                                                           SizedBox(
@@ -1590,6 +1580,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 0,
                                           ),
                                           StickyHeader(
+                                          overlapHeaders: false,
                                             header: Container(
                                               color: Colors.white,
                                               child: Column(children: [
@@ -1875,7 +1866,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               ]),
                                             ),
                                             content:Container(
-                                              height:planlist.length < 0 ? 100:offerlist1.length < 0 ? 100:offerlist.length == null ? 100:tabHeight,
+                                              height:offerlist1.length > 10 ? tabHeight:offerlist1 != null ? tabHeight:100,
                                               constraints:BoxConstraints(maxHeight:MediaQuery.of(context).size.height / 1) ,
                                               child: TabBarView(
                                                 controller: _tabController,

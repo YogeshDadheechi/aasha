@@ -55,6 +55,24 @@ class _ChangePinState extends State<ChangePin> {
   TextEditingController confirmPin = TextEditingController();
 
 
+  String userroll = "";
+
+
+  Future<void> userRoll() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "role");
+
+    String rollUser = a;
+    setState(() {
+      userroll = rollUser;
+
+
+
+    });
+  }
+
+
 
   Future<void> trsactionPinChange(String oldPin1 ,String newPin1) async {
 
@@ -139,6 +157,103 @@ class _ChangePinState extends State<ChangePin> {
       throw Exception('Failed to load data from internet');
     }
   }
+
+
+  Future<void> dealerTrsactionPinChange(String oldPin1 ,String newPin1) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/api/data/Transectionpinchange", {
+      "oldpin": oldPin1,
+      "newpin": newPin1,
+
+
+
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        _isloading = false;
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      _isloading = false;
+
+      var data1 = json.decode(response.body);
+      var msz = data1["Message"];
+      var status = data1["status"];
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description:msz,
+                title: status,
+                icon: Icons.check_circle,
+                /*onpress: () => Navigator.of(context).pop(),*/
+                onpress: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: msz,
+                title: status,
+                icon: Icons.dangerous,
+                onpress: () {
+                  setState(() {
+                    _isloading = false;
+                  });
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+      }
+    }
+
+
+    else {
+      _isloading = false;
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    userRoll();
+
+  }
+
+
 
 
   bool test = true;
@@ -243,10 +358,18 @@ class _ChangePinState extends State<ChangePin> {
 
                           _isloading = true;
 
+                          if(userroll == "Dealer"){
+
+                            dealerTrsactionPinChange(oldPin.text,confirmPin.text);
 
 
-                          trsactionPinChange(oldPin.text,confirmPin.text);
 
+                          }else{
+
+
+                            trsactionPinChange(oldPin.text,confirmPin.text);
+
+                          }
 
                         }:null,
                         color: test ? SecondaryColor : SecondaryColor.withOpacity(0.8),

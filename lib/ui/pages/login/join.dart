@@ -19,22 +19,25 @@ import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../testing.dart';
+
 class JoinPage extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => new _State();
 }
 
-class _State extends State<JoinPage> {
+class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  TextEditingController repasswordController = TextEditingController();
   TextEditingController numberController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController pincodeController = TextEditingController();
   TextEditingController refcodeController = TextEditingController();
   TextEditingController compnameController = TextEditingController();
 
-  static const platform2 = const MethodChannel('com.aasha/aadharscan');
+  static const platform = const MethodChannel('com.aasha/credoPay');
 
   bool valuefirst = false;
   bool valuesecond = false;
@@ -44,14 +47,17 @@ class _State extends State<JoinPage> {
   String stname = "";
   List statesList;
   List districtlist;
+  String aadharstate,aadhardis;
 
   var status, msz;
 
+  bool righttikvisi = false;
+
   Future<void> statelist() async {
+
     String token = "";
 
-    var url =
-        new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -65,9 +71,27 @@ class _State extends State<JoinPage> {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
 
+      for(var i = 0; i<dataa.length;i++){
+
+        var stsname = dataa[i]["State Name"];
+
+        if(stsname == aadharstate){
+
+        setState(() {
+          stateid = dataa[i]["Sate Id"];
+        });
+
+          distrilist(stateid.toString());
+
+        }
+
+      }
+
       setState(() {
         statesList = dataa;
       });
+
+
     } else {
       throw Exception('Failed');
     }
@@ -91,6 +115,21 @@ class _State extends State<JoinPage> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
+
+      for(var i = 0; i<dataa.length;i++){
+
+        var disname = dataa[i]["Dist Name"];
+
+        if(disname == aadhardis){
+
+          setState(() {
+            distid = dataa[i]["Dist Id"];
+          });
+
+
+        }
+
+      }
 
       setState(() {
         districtlist = dataa;
@@ -240,17 +279,25 @@ class _State extends State<JoinPage> {
     }
   }
 
-
   Future<void> responsefromaaadharscan() async {
     String response = "";
     try {
-      final result = await platform2.invokeMethod('aadhar');
-      String aa = result['aa'].toString();
+      final result = await platform.invokeMethod('aadhar');
 
       setState(() {
-        nameController.text = result['aa'].toString();
-        state = result['3'].toString();
-        district = result['4'].toString();
+        nameController.text = result['1'].toString();
+        state = result['2'].toString();
+        district = result['3'].toString();
+        pincodeController.text = result['4'].toString();
+        aadharstate = state;
+        aadhardis = district;
+        righttikvisi = true;
+
+        setState(() {
+          statelist();
+        });
+
+
       });
 
     } on PlatformException catch (e) {
@@ -388,8 +435,7 @@ class _State extends State<JoinPage> {
                                               state = statesList[index]
                                                   ["State Name"];
                                             });
-                                            stateid =
-                                                statesList[index]["Sate Id"];
+                                            stateid = statesList[index]["Sate Id"];
                                             String stid = stateid.toString();
                                             distrilist(stid);
                                             Navigator.of(context).pop();
@@ -692,6 +738,7 @@ class _State extends State<JoinPage> {
       _obscureText = !_obscureText;
     });
   }
+
   void _toggle1() {
     setState(() {
       _obscureText1 = !_obscureText1;
@@ -699,18 +746,30 @@ class _State extends State<JoinPage> {
   }
 
   final _formKey = GlobalKey<FormState>();
+  final _animationDuration = Duration(seconds: 1);
+  Timer _timer;
+  Color _color;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     statelist();
+    _timer = Timer.periodic(_animationDuration, (timer) => _changeColor());
+    _color = Colors.white;
   }
 
   Future<bool> _onbackpress() {
     Navigator.pushReplacement(
         context, MaterialPageRoute(builder: (context) => IntroSlider()));
   }
+  void _changeColor() {
+    final newColor = _color == Colors.white ? PrimaryColor : Colors.white;
+    setState(() {
+      _color = newColor;
+    });
+  }
+
 
   bool _validate = false;
   bool _validate1 = false;
@@ -725,6 +784,11 @@ class _State extends State<JoinPage> {
   String district = "Select District";
   var distid;
   var stateid;
+  @override
+  void dispose() {
+    super.dispose();
+    _timer.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -809,11 +873,49 @@ class _State extends State<JoinPage> {
 
                               },
                               child: Container(
-                                child: Row(
+                                child: Stack(
                                   children: [
-                                    Icon(Icons.qr_code_sharp,color: Colors.white,),
-                                    SizedBox(width: 5,),
-                                    Text("Aadhaar Card QR Scan Or fill below details",style: TextStyle(color: Colors.white),)
+                                    Row(
+                                      children: [
+                                        Icon(Icons.qr_code_sharp,color: Colors.white,size: 28,),
+                                        SizedBox(width: 5,),
+                                        Row(
+                                          children: [
+                                            AnimatedContainer(
+                                                duration: _animationDuration,
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Container(
+                                                      padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
+                                                      decoration: BoxDecoration(
+                                                          color: Colors.white,
+                                                          shape: BoxShape.rectangle,
+                                                          borderRadius: BorderRadius.circular(5)
+                                                      ),
+                                                      child: Text("Click Here",style: TextStyle(fontSize: 8,color: SecondaryColor),),
+                                                    ),
+                                                    Container(
+                                                        margin: EdgeInsets.only(top: 3),
+                                                        child: Text("Aadhaar Card QR Scan Or fill below details",style: TextStyle(color: _color),)),
+                                                  ],
+                                                )),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    Positioned(
+                                      top: 0,
+                                      left: 30,
+                                        child: Container(
+                                          padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.rectangle,
+                                        borderRadius: BorderRadius.circular(5)
+                                      ),
+                                      child: Text("Click Here",style: TextStyle(fontSize: 8,color: SecondaryColor),),
+                                    ))
                                   ],
                                 ),
                               ),
@@ -822,7 +924,6 @@ class _State extends State<JoinPage> {
                       ],
                     )
                   ),
-
                   Container(
                     child: Form(
                       autovalidateMode: AutovalidateMode.always,
@@ -832,6 +933,10 @@ class _State extends State<JoinPage> {
                           SignInInput(
                             keyBordType: TextInputType.text,
                             controller: nameController,
+                            sideicon: Visibility(
+                              visible: righttikvisi,
+                              child: Icon(Icons.check_circle,color: Colors.green,),
+                            ),
                             labelName: "User Name",
                             errorText: _validate ? '' : null,
                           ),
@@ -886,10 +991,15 @@ class _State extends State<JoinPage> {
                                     ),
                                     SizedBox(
                                       width: 20,
-                                      child: Icon(
-                                        Icons.arrow_drop_down,
-                                        color: PrimaryColor,
+                                      child: Visibility(
+                                        visible: righttikvisi,
+                                        child: Icon(Icons.check_circle,color: Colors.green,),
+                                        replacement: Icon(
+                                          Icons.arrow_drop_down,
+                                          color: PrimaryColor,
+                                        ),
                                       ),
+
                                     )
                                   ],
                                 ),
@@ -938,10 +1048,15 @@ class _State extends State<JoinPage> {
                                         ),
                                         SizedBox(
                                           width: 20,
-                                          child: Icon(
-                                            Icons.arrow_drop_down,
-                                            color: PrimaryColor,
+                                          child: Visibility(
+                                            visible: righttikvisi,
+                                            child: Icon(Icons.check_circle,color: Colors.green,),
+                                            replacement: Icon(
+                                              Icons.arrow_drop_down,
+                                              color: PrimaryColor,
+                                            ),
                                           ),
+
                                         )
                                       ],
                                     ),
@@ -954,6 +1069,10 @@ class _State extends State<JoinPage> {
                             keyBordType: TextInputType.number,
                             controller: pincodeController,
                             labelName: "Pin Code",
+                            sideicon: Visibility(
+                              visible: righttikvisi,
+                              child: Icon(Icons.check_circle,color: Colors.green,),
+                            ),
                             errorText: _validate5 ? '' : null,
                           ),
                           InputTextField(
@@ -965,21 +1084,14 @@ class _State extends State<JoinPage> {
                               color: PrimaryColor,
                             ),
                             borderSide: BorderSide(width: 5, color: PrimaryColor),
-                            iButton: IconButton(
-                                onPressed: () {
-                                  _toggle();
-                                },
-                                icon: Icon(_obscureText
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,color: PrimaryColor,)),
                             suffixStyle: const TextStyle(color: PrimaryColor),
                             onSaved: (val) => _password = val,
                             obscureText: _obscureText,
                           ),
                           InputTextField(
                             keyBordType: TextInputType.text,
-                            controller: passwordController,
-                            label: "Password",
+                            controller: repasswordController,
+                            label: "Re-enter password",
                             errorText: _validate6 ? '' : null,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1033,91 +1145,42 @@ class _State extends State<JoinPage> {
                               shadowColor: Colors.transparent,
                             ),
                             onPressed: () {
-                              if (nameController.text == "" ||
-                                  nameController.text == "0") {
+                              if (nameController.text == "" || nameController.text == "0") {
                                 setState(() {
                                   _validate = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate = false;
-                                });
-                              }
-                              if (numberController.text == "" ||
-                                  numberController.text == "0") {
+                              } else if (numberController.text == "" || numberController.text == "0") {
                                 setState(() {
                                   _validate1 = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate1 = false;
-                                });
-                              }
-                              if (emailController.text == "" ||
-                                  emailController.text == "0") {
+                              } else if (emailController.text == "" || emailController.text == "0") {
                                 setState(() {
                                   _validate2 = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate2 = false;
-                                });
-                              }
-                              if (pincodeController.text == "" ||
-                                  pincodeController.text == "0") {
+                              } else if (pincodeController.text == "" || pincodeController.text == "0") {
                                 setState(() {
                                   _validate5 = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate5 = false;
-                                });
-                              }
-                              if (passwordController.text == "" ||
-                                  passwordController.text == "0") {
+                              } else if (passwordController.text == "" || passwordController.text == "0" || repasswordController.text != passwordController.text) {
                                 setState(() {
                                   _validate6 = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate6 = false;
-                                });
-                              }
-                              if (refcodeController.text == "" ||
-                                  refcodeController.text == "0") {
+                              } else if (refcodeController.text == "" || refcodeController.text == "0") {
                                 setState(() {
                                   _validate7 = true;
                                 });
-                              } else {
-                                setState(() {
-                                  _validate7 = false;
-                                });
-                              }
-                              if (compnameController.text == "" ||
-                                  compnameController.text == "0") {
+                              } else if (compnameController.text == "" || compnameController.text == "0") {
                                 setState(() {
                                   _validate8 = true;
                                 });
                               } else {
+
                                 setState(() {
-                                  _validate8 = false;
+                                  _isloading = true;
                                 });
+
+                                newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, refcodeController.text, compnameController.text);
                               }
-
-                              setState(() {
-                                _isloading = true;
-                              });
-
-                              newuserdata(
-                                  nameController.text,
-                                  numberController.text,
-                                  emailController.text,
-                                  stateid.toString(),
-                                  distid.toString(),
-                                  pincodeController.text,
-                                  passwordController.text,
-                                  refcodeController.text,
-                                  compnameController.text);
                             },
                             child: _isloading
                                 ? Center(
@@ -1172,16 +1235,7 @@ class _State extends State<JoinPage> {
     );
   }
 
-  void newuserdata(
-      String name,
-      String mobile,
-      String email,
-      String state,
-      String dis,
-      String pincode,
-      String pass,
-      String refcode,
-      String compname) async {
+  void newuserdata(String name, String mobile, String email, String state, String dis, String pincode, String pass, String refcode, String compname) async {
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0, 16);
     var ivstr = uuid.v4().substring(0, 16);
@@ -1233,13 +1287,14 @@ class SignInInput extends StatefulWidget {
   final String labelName, errorText;
   final TextEditingController controller;
   final TextInputType keyBordType;
+  final Widget sideicon;
 
   const SignInInput({
     Key key,
     this.nameController,
     this.labelName,
     this.controller,
-    this.errorText, this.keyBordType,
+    this.errorText, this.keyBordType, this.sideicon,
   }) : super(key: key);
 
   final TextEditingController nameController;
@@ -1256,6 +1311,7 @@ class _SignInInputState extends State<SignInInput> {
       keyBordType:widget.keyBordType ,
       controller: widget.controller,
       label: widget.labelName,
+      iButton: widget.sideicon,
       labelStyle: TextStyle(
         color: PrimaryColor,
       ),

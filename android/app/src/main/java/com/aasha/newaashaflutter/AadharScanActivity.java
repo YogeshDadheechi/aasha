@@ -64,6 +64,7 @@ public class AadharScanActivity extends FlutterActivity {
     public void onActivityResult(int requestCode, int resultCode, Intent intent) {
         //retrieve scan result
         super.onActivityResult(requestCode, resultCode, intent);
+
         IntentResult scanningResult = IntentIntegrator.parseActivityResult(requestCode, resultCode, intent);
         if (scanningResult != null) {
             //we have a result
@@ -149,6 +150,7 @@ public class AadharScanActivity extends FlutterActivity {
         hash_map.put("2",uid);
         hash_map.put("3",state);
         hash_map.put("4",district);
+        hash_map.put("5",postCode);
 
         Log.d("aadhnaddddd",hash_map.toString());
         result.success(hash_map);

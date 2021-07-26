@@ -353,8 +353,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                                                           ? ""
                                                           : respmsz[
                                                       index]
-                                                      [
-                                                      "Complaint"],
+                                                      ["Complaint"],
                                                       style: TextStyle(
                                                           color: Colors
                                                               .white,

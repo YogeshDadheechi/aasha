@@ -119,7 +119,7 @@ class _DashboardState extends State<Dashboard> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/common/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {

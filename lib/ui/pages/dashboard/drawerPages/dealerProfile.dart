@@ -1,4 +1,16 @@
+import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+import '../dashboard.dart';
+import 'dart:io' as Io;
 
 class DealerProfile extends StatefulWidget {
   const DealerProfile({Key key}) : super(key: key);
@@ -97,6 +109,23 @@ class _DealerProfileState extends State<DealerProfile> {
   bool isloading = false;
   String roll1 = "Retailer";
   String dialogName = "Upload Aadhar Front Pic";
+
+
+
+  String userId = "";
+
+  Future<void> userID() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "userId");
+
+    String userid1 = a;
+    setState(() {
+      userId = userid1;
+
+
+    });
+  }
 
 
   Future<void> dealerRemProfile(String dealerid) async {
@@ -310,7 +339,8 @@ class _DealerProfileState extends State<DealerProfile> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    dealerRemProfile()
+    userID();
+    dealerRemProfile(userId);
     statelist();
 
 
@@ -1821,7 +1851,7 @@ class _DealerProfileState extends State<DealerProfile> {
     editbtnup = true;
 
 
-    if(userroll == "Dealer"){
+
 
     dealerProfileUpload1(name1,mobile1,dobDate1,email1,businessType1,
     businessTypeCode1,aadharNumber1,panNumber1,gstNumber1,
@@ -1829,15 +1859,7 @@ class _DealerProfileState extends State<DealerProfile> {
     password1,JoindateController.text,cityName1);
 
 
-    }else{
 
-    profileUpload1(name1,mobile1,dobDate1,email1,businessType1,
-    businessTypeCode1,aadharNumber1,panNumber1,gstNumber1,
-    FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,
-    password1,JoindateController.text,cityName1);
-
-
-    }
 
 
     });
@@ -2682,7 +2704,7 @@ class _DealerProfileState extends State<DealerProfile> {
     savebtn = false;
 
 
-    if(userroll == "Dealer"){
+
 
     dealerProfileUpload1(NameController.text,MobileController.text,DobController.text,
     EmailController.text,PositionController.text,BusinessController.text,
@@ -2690,15 +2712,7 @@ class _DealerProfileState extends State<DealerProfile> {
     firmName1,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1);
 
 
-    }else{
 
-    profileUpload1(NameController.text,MobileController.text,DobController.text,
-    EmailController.text,PositionController.text,BusinessController.text,
-    AadhaarController.text,PenController.text,GstController.text,
-    firmName1,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1);
-
-
-    }
 
 
     });
@@ -3573,7 +3587,7 @@ class _DealerProfileState extends State<DealerProfile> {
     savebtn2 = false;
 
 
-    if(userroll == "Dealer"){
+
 
     dealerProfileUpload1(name1,mobile1,dobDate1,
     email1,businessType1,businessTypeCode1,
@@ -3583,17 +3597,9 @@ class _DealerProfileState extends State<DealerProfile> {
     pinNumber1,password1,joinDate1,CityController.text);
 
 
-    }else{
-
-    profileUpload1(name1,mobile1,dobDate1,
-    email1,businessType1,businessTypeCode1,
-    aadharNumber1,panNumber1,gstNumber1,
-    firmName1,BusinessaddressController.text,PinController.text,
-    _mydis,_myState,
-    pinNumber1,password1,joinDate1,CityController.text);
 
 
-    }
+
 
 
     });
@@ -3805,9 +3811,7 @@ class _DealerProfileState extends State<DealerProfile> {
     ),
     )
     ,
-    )
-    ,
-    )
-    ,
+    ),
+    ),);
   }
 }

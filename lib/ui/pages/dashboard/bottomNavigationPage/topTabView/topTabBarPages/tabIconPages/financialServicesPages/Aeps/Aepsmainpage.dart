@@ -328,7 +328,6 @@ class _AepsmainState extends State<Aepsmain> {
           child: SafeArea(
             child: Column(
               children: [
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -346,7 +345,6 @@ class _AepsmainState extends State<Aepsmain> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Mobile Number",
@@ -364,7 +362,6 @@ class _AepsmainState extends State<Aepsmain> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Consumer Name",
@@ -379,7 +376,7 @@ class _AepsmainState extends State<Aepsmain> {
                     },
                   ),
                 ),
-                SizedBox(height: 15,),
+                SizedBox(height: 10,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -427,7 +424,6 @@ class _AepsmainState extends State<Aepsmain> {
                         },
                       ),
                     ),
-                    SizedBox(height: 10,),
                   ],
                 )),
                 Visibility(

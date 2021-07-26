@@ -346,7 +346,6 @@ class _AadharpayState extends State<Aadharpay> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Mobile Number",

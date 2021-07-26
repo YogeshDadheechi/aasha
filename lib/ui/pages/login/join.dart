@@ -763,13 +763,13 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     Navigator.pushReplacement(
         context, MaterialPageRoute(builder: (context) => IntroSlider()));
   }
+
   void _changeColor() {
     final newColor = _color == Colors.white ? PrimaryColor : Colors.white;
     setState(() {
       _color = newColor;
     });
   }
-
 
   bool _validate = false;
   bool _validate1 = false;
@@ -856,21 +856,17 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                         Expanded(
                             child: TextButton(
                               style: ButtonStyle(
-
                                 shape: MaterialStateProperty.all<OutlinedBorder>(
                                     RoundedRectangleBorder(
                                         borderRadius: BorderRadius.zero,
                                         side: BorderSide(color: Colors.white)
                                     )
                                 ),
-
                                 backgroundColor: MaterialStateProperty.all(SecondaryColor),
                                 padding: MaterialStateProperty.all(EdgeInsets.only(top: 12,bottom: 13,left: 10,right: 10))
                               ),
                               onPressed: (){
-
                                 responsefromaaadharscan();
-
                               },
                               child: Container(
                                 child: Stack(
@@ -897,7 +893,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                                     ),
                                                     Container(
                                                         margin: EdgeInsets.only(top: 3),
-                                                        child: Text("Aadhaar Card QR Scan Or fill below details",style: TextStyle(color: _color),)),
+                                                        child: Text("Scan Your Aadhar QR And Fill Below Details.",style: TextStyle(color: _color),)),
                                                   ],
                                                 )),
                                           ],

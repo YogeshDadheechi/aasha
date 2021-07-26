@@ -307,6 +307,39 @@ class _UpimainpageState extends State<Upimainpage> {
         ),
         body: Column(
           children: <Widget>[
+            Container(
+              padding: EdgeInsets.only(top: 15,bottom: 15,),
+              decoration: BoxDecoration(
+                color:PrimaryColor.withOpacity(0.9),),
+                 child:Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    alignment: Alignment.center,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 0,
+                                color: Colors.white,
+                              ),
+                              shape: BoxShape.circle,
+                              color: Colors.white
+                          ),
+                          child: Image.asset('assets/pngImages/UPI.png',width: 60,),
+                        ),
+                        SizedBox(height: 8,),
+                        Text("UPI",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
             SizedBox(
               height: 20,
             ),

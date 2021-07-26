@@ -118,26 +118,13 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                   padding: EdgeInsets.only(top: 15,bottom: 15,),
                   decoration: BoxDecoration(
                     color:PrimaryColor.withOpacity(0.9),),
-                  child:Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
+                  child:Stack(
                     children: [
                       Container(
-                        margin: EdgeInsets.only(top: 0),
-                        child: IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
-
-                        ),
-                      ),
-                      Container(
                         alignment: Alignment.center,
-                        margin: EdgeInsets.only(left: 40),
                         child: Column(
                           children: [
                             Container(
-                              height: 120,
-                              width: 120,
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
                                   border: Border.all(
@@ -149,13 +136,25 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Image.asset('assets/pngImages/Check-Bal.png'),
+                              child: Image.asset('assets/pngImages/Check-Bal.png',width: 50,),
                             ),
                             SizedBox(height: 5,),
                             Text("Micro ATM Check Balance",style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
+                      Positioned(
+                        left: 10,
+                        top: 10,
+                        child:Container(
+                          margin: EdgeInsets.only(top: 0),
+                          child: IconButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            icon: Icon(Icons.arrow_back,color: SecondaryColor,),
+
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),

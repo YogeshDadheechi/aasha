@@ -57,7 +57,6 @@ public class MainActivity extends FlutterActivity {
                     MainActivity.result = result;
                     if (call.method.equals("payAmount")) {
 
-
                         ChangePassword = Boolean.parseBoolean(call.argument("isChangePassword").toString());
                         loginId = call.argument("loginid").toString();
                         uniqueid = call.argument("uniqid").toString();
@@ -111,7 +110,6 @@ public class MainActivity extends FlutterActivity {
 
     public void checkbalance(){
 
-
         Intent intent = new Intent(MainActivity.this, PaymentActivity.class);
         intent.putExtra("TRANSACTION_TYPE",CredopayPaymentConstants.BALANCE_ENQUIRY);
         intent.putExtra("DEBUG_MODE", true);
@@ -121,7 +119,6 @@ public class MainActivity extends FlutterActivity {
         intent.putExtra("LOGIN_PASSWORD", isNewLogin ? password : "VwiCredo@123");
         intent.putExtra("LOGO", Utils.getVariableImage(ContextCompat.getDrawable(getApplicationContext(), R.drawable.aashalogo)));
         startActivityForResult(intent, 1);
-
 
     }
 

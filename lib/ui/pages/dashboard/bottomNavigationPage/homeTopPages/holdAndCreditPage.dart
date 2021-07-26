@@ -27,8 +27,6 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
   double adminCreditBalance;
   double dealerBalance;
 
-
-
   Future<void> allBalanceShow() async {
 
     final storage = new FlutterSecureStorage();
@@ -37,7 +35,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/common/api/data/Show_ALL_balanceremRem", {
+    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem", {
 
 
     });
@@ -80,7 +78,6 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
 
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -88,14 +85,6 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
     allBalanceShow();
 
   }
-
-
-
-
-
-
-
-
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -263,18 +252,12 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
 
   Future<void> holdreport() async {
 
-
-
-
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
 
-    var uri =
-    new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Micro_Atm_hold_Rem_Report", {
-
-
+    var uri = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Micro_Atm_hold_Rem_Report", {
     });
 
 
@@ -285,7 +268,6 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
         'Authorization': 'Bearer $token',
       },
     );
-
     print(response);
 
     if (response.statusCode == 200) {
@@ -293,12 +275,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
       var report = dataa["data"];
 
       setState(() {
-
         holdList = report;
       });
-
-
-
 
     } else {
       throw Exception('Failed to load themes');

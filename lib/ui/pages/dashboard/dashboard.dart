@@ -336,12 +336,7 @@ class AppBarWidget extends StatefulWidget {
 }
 
 class _AppBarWidgetState extends State<AppBarWidget> {
-
-
-
   String balance = "";
-
-
   Future<void> userdetails() async {
 
     final storage = new FlutterSecureStorage();
@@ -388,13 +383,11 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     });
 
   }
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userdetails();
-
   }
 
   bool blTest = false;

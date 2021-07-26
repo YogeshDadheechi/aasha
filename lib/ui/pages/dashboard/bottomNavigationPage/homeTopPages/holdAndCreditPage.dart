@@ -293,7 +293,6 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
       var report = dataa["data"];
 
       setState(() {
-
         holdList = report;
       });
 

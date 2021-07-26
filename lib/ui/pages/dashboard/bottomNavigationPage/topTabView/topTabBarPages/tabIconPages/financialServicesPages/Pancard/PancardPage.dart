@@ -245,7 +245,7 @@ class _PancardpageState extends State<Pancardpage> {
                     ),
                   ),
                   SizedBox(
-                    height: 30  ,
+                    height: 30,
                   ),
                   Column(
                     children: [

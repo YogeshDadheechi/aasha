@@ -346,7 +346,6 @@ class _AadharpayState extends State<Aadharpay> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Mobile Number",
@@ -364,7 +363,6 @@ class _AadharpayState extends State<Aadharpay> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Consumer Name",
@@ -379,7 +377,7 @@ class _AadharpayState extends State<Aadharpay> {
                     },
                   ),
                 ),
-                SizedBox(height: 15,),
+                SizedBox(height: 10,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -409,26 +407,21 @@ class _AadharpayState extends State<Aadharpay> {
                 SizedBox(height: 10,),
                 Visibility(
                     visible: amntservisi,
-                    child: Column(
-                      children: [
-                        Container(
-                          child: InputTextField(
-                            label: "Enter Amount",
-                            controller: amountcont,
-                            errorText:  _amntvalidate ? '' : null,
-                            obscureText: false,
-                            keyBordType: TextInputType.number,
-                            labelStyle: TextStyle(
-                              color: PrimaryColor,
-                            ),
-                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                            onChange: (String val){
-
-                            },
-                          ),
+                    child: Container(
+                      child: InputTextField(
+                        label: "Enter Amount",
+                        controller: amountcont,
+                        errorText:  _amntvalidate ? '' : null,
+                        obscureText: false,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
                         ),
-                        SizedBox(height: 10,),
-                      ],
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                        },
+                      ),
                     )),
                 Visibility(
                     visible: amntservisi,
@@ -447,10 +440,8 @@ class _AadharpayState extends State<Aadharpay> {
                           },
                         ),
                       ),
-                      SizedBox(height: 10,),
                     ],
                     )),
-                SizedBox(height: 10,),
                 MainButtonSecodn(
                     onPressed:() {
 

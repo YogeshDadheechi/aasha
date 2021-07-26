@@ -346,7 +346,6 @@ class _MinistatementState extends State<Ministatement> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Mobile Number",
@@ -364,7 +363,6 @@ class _MinistatementState extends State<Ministatement> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     label: "Enter Consumer Name",
@@ -379,7 +377,7 @@ class _MinistatementState extends State<Ministatement> {
                     },
                   ),
                 ),
-                SizedBox(height: 15,),
+                SizedBox(height: 10,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -406,7 +404,6 @@ class _MinistatementState extends State<Ministatement> {
                     ),
                   ),
                 ),
-                SizedBox(height: 10,),
                 Visibility(
                     visible: amntservisi,
                     child: Column(

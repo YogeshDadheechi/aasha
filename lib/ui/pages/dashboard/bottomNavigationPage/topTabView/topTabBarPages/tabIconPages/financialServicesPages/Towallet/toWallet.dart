@@ -300,13 +300,14 @@ class _walletPayState extends State<walletPay> {
                 child: Container(
                   child: Row(
                     children: [
-                      Expanded(child: Text(walletType1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                      Expanded(child: Text(walletType1,style: TextStyle(color: PrimaryColor,fontSize: 18,fontWeight: FontWeight.normal),)),
                       SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                     ],
                   ),
                 ),
               ),
             ),
+            SizedBox(height: 10,),
             Container(
               child:InputTextField(
                 controller: mobileController,

@@ -607,6 +607,7 @@ class _CashDepositState extends State<CashDeposit> {
                 ),
               ),
             ),
+            SizedBox(height: 10,),
 
             Container(
               child:InputTextField(

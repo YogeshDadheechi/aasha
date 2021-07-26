@@ -41,6 +41,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
+  String resss = "hh";
 
   Future<void> vm30activiation() async {
 
@@ -82,9 +83,14 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
   Future<Null> checkbalance(bool isChangedPassword) async {
 
     try {
-      final String result = await platform.invokeMethod('payAmount', {'isChangePassword' : isChangedPassword,'loginid' : loginid,'password' : password,'newlogin' : isnewlog,'amount' : amount.text,'uniqid' : trnsidd,'ispurchase' : ispurchase,'ismicroatm' : ismicroatm,'chkblnce' : chkbalance});
+      final result = await platform.invokeMethod('payAmount', {'isChangePassword' : isChangedPassword,'loginid' : loginid,'password' : password,'newlogin' : isnewlog,'amount' : amount.text,'uniqid' : trnsidd,'ispurchase' : ispurchase,'ismicroatm' : ismicroatm,'chkblnce' : chkbalance});
 
       print(result);
+
+      setState(() {
+        resss = result.toString();
+      });
+
 
     } on PlatformException catch (e) {
       _message = "Can't do native stuff ${e.message}.";
@@ -253,7 +259,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                       ],
                     )
                   ],
-                )
+                ),
               ],
             ),
           ),

@@ -15,7 +15,7 @@ public class DataAttributes {
             AADHAR_HOUSE_ATTR = "house",
             AADHAR_LOCATION_ATTR = "location",
             AADHAR_STATE_ATTR = "state",
-            AADHAR_PC_ATTR = "pincode",
+            AADHAR_PC_ATTR = "pc",
             AADHAR_STREET_ATTR = "street",
             AADHAR_EMAIL_ATTR = "email",
             AADHAR_MOBILE_ATTR = "mobile",

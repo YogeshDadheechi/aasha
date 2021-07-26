@@ -447,7 +447,6 @@ class _DmtPayState extends State<DmtPay> {
                         },
                       ),
                     ),
-                    SizedBox(height: 10,),
                     Container(
                       child: InputTextField(
                         label: "Re - Enter Amount",
@@ -492,7 +491,6 @@ class _DmtPayState extends State<DmtPay> {
                         },
                       ),
                     ),
-                    SizedBox(height: 10,),
                     Container(
                       child: InputTextField(
                         label: "Enter Service Fee",
@@ -532,7 +530,6 @@ class _DmtPayState extends State<DmtPay> {
                         },
                       ),
                     ),
-                    SizedBox(height: 10,),
                     Visibility(
                       visible: aasharvis,
                       child: Container(
@@ -570,9 +567,6 @@ class _DmtPayState extends State<DmtPay> {
                           },
                         ),
                       ),),
-                    Visibility(
-                        visible: aasharvis,
-                        child:  SizedBox(height: 10,)),
                     Visibility(
                       visible: panvisi,
                       child: Container(
@@ -612,9 +606,6 @@ class _DmtPayState extends State<DmtPay> {
                           },
                         ),
                       ),),
-                    Visibility(
-                        visible: panvisi,
-                        child:  SizedBox(height: 10,)),
                     Container(
                       child: InputTextField(
                         label: "Enter Transaction PIN",
@@ -651,7 +642,6 @@ class _DmtPayState extends State<DmtPay> {
                         },
                       ),
                     ),
-                    SizedBox(height: 10,),
                     MainButtonSecodn(
                         onPressed: btnclick == false ? null : ()async{
 

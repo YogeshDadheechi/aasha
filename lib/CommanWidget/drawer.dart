@@ -58,15 +58,15 @@ class _MyDrawerState extends State<MyDrawer> {
     setState(() {
       blTest1 = true;
     });
-    await Future.delayed(const Duration(seconds: 3), ()
+    await Future.delayed(const Duration(seconds: 1), ()
     async {
-      blTest1 = false;
 
       final prefs = await SharedPreferences.getInstance();
       dpPicture = prefs.getString('dpPhoto');
       setState(() {
         dpPicture;
       });
+      blTest1 = false;
     });
 
   }

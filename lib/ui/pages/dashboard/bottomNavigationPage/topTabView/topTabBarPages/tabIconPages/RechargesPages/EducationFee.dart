@@ -1242,11 +1242,9 @@ class EducationState extends State<EducationPage> {
                       child: Container(
                         child: Row(
                           children: [
-                            Expanded(child: Row(
-                              children: [
-                                Text(statett  +", " + district,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18,),maxLines: 1,overflow: TextOverflow.ellipsis,softWrap: true,textScaleFactor: 0.7,),
-                              ],
-                            )),
+                            Expanded(
+                                child: Text(statett  +", " + district,
+                              style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                           ],
                         ),
@@ -1280,7 +1278,8 @@ class EducationState extends State<EducationPage> {
                         child: Container(
                           child: Row(
                             children: [
-                              Expanded(child: Text(Educationoperator,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
+                              Expanded(child: Text(Educationoperator,
+                                style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
                               SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
                             ],
                           ),
@@ -1313,7 +1312,6 @@ class EducationState extends State<EducationPage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -1335,7 +1333,6 @@ class EducationState extends State<EducationPage> {
                   Visibility(
                     visible:accntvisivility2 ,
                     child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(

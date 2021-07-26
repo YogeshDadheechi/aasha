@@ -95,6 +95,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
   }
 
   DateTime currentDate = DateTime.now();
+  String currentDate1;
   String formattedDate;
   String mszz;
 
@@ -110,11 +111,12 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
     toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
     responsemszapi();
-    formattedDate = DateFormat('dd-MM-yyyy – hh:mm a').format(currentDate);
+    formattedDate = DateFormat('dd-MM-yyyy – hh:mm a').format(DateTime.now());
   }
 
+
   void _handleSubmitted(String text) {
-    formattedDate = DateFormat('dd-MM-yyyy – hh:mm a').format(currentDate);
+    formattedDate=(DateTime.now().millisecondsSinceEpoch.toString());
     _textController.clear();
     setState(() {
       _isComposing = false;
@@ -373,8 +375,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                                                     bottom: 0,
                                                     right: 0,
                                                     child: Text(
-                                                      respmsz[index][
-                                                      "RequestDate"],
+                                                      formattedDate,
                                                       style: TextStyle(
                                                           fontSize:
                                                           10,

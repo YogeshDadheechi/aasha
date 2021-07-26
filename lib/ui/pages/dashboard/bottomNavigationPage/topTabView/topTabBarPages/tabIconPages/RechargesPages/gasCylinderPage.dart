@@ -1385,9 +1385,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                        ),
                      ),),
-                      SizedBox(
-                        height: 10,
-                      ),
                       Container(
                         child: InputTextField(
                           inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],

@@ -1023,12 +1023,12 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   ),
 
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
                   Visibility(
                     visible: operatordilvis,
                     child: Container(
-                      margin: EdgeInsets.only(left: 10,right: 10),
+                      margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                       // ignore: deprecated_member_use
                       child: OutlineButton(
                         onPressed: (){

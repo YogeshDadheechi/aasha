@@ -836,7 +836,6 @@ class Creditcardstate extends State<CreditcardPage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -858,7 +857,6 @@ class Creditcardstate extends State<CreditcardPage> {
                   Visibility(
                     visible:accntvisivility2 ,
                     child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(

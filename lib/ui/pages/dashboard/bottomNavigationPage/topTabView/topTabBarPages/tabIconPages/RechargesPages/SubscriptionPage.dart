@@ -840,7 +840,6 @@ class SubscriptionState extends State<SubscriptionPage> {
                   Visibility(
                     visible:accntvisivility ,
                     child: SizedBox(
-                      height: 10,
                     ),),
                   Visibility(
                     visible: accntvisivility2,
@@ -862,7 +861,6 @@ class SubscriptionState extends State<SubscriptionPage> {
                   Visibility(
                     visible:accntvisivility2 ,
                     child: SizedBox(
-                      height: 10,
                     ),),
 
                   Container(

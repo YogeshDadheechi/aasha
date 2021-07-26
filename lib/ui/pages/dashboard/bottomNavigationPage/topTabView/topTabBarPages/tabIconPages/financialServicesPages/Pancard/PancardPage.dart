@@ -168,49 +168,55 @@ class _PancardpageState extends State<Pancardpage> {
                     color: PrimaryColor.withOpacity(0.8),
                     child: Row(
                       children: [
-                        Container(
-                          padding: EdgeInsets.only(top: 10, left: 5, right: 5,bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                  height: 50,
-                                  alignment: Alignment.centerLeft,
-                                  margin: EdgeInsets.only(left: 5,right: 5,top: 0),
-                                  padding: EdgeInsets.only(top: 8,bottom: 0,right: 10,left: 10),
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(top: 10, left: 5, right: 5,bottom: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    height: 50,
+                                      alignment: Alignment.centerLeft,
+                                      margin: EdgeInsets.only(left: 5,right: 0,top: 0),
+                                      padding: EdgeInsets.only(top: 4,bottom: 4,right: 10,left: 10),
+                                      decoration: BoxDecoration(
+                                        border: Border.all(width: 1,color: PrimaryColor),
+                                        borderRadius: BorderRadius.circular(0),
+                                        color: Colors.white.withOpacity(0.8),
+                                      ),
+                                      child: Expanded(
+                                        child: Container(
+                                          child: Row(
+                                            children: [
+                                              Text("PSA ID : ",style: style,),
+                                              Text(widget.psaid,style: TextStyle(
+                                                  fontSize: 14,fontWeight: FontWeight.bold
+                                              ),),
+                                            ],
+                                          ),
+                                        ),
+                                      )
+                                    ),
+                                ),
+                                Container(
                                   decoration: BoxDecoration(
-                                    border: Border.all(width: 1,color: PrimaryColor),
-                                    borderRadius: BorderRadius.circular(0),
-                                    color: Colors.white.withOpacity(0.8),
+                                      color: SecondaryColor,
+                                      border: Border.all(
+                                          width: 1,
+                                          color: PrimaryColor
+                                      )
                                   ),
-                                  child: Row(
-                                    children: [
-                                      Text("PSA ID : ",style: style,),
-                                      Text(widget.psaid,style: TextStyle(
-                                          fontSize: 14,fontWeight: FontWeight.bold
-                                      ),),
-                                    ],
-                                  )
+                                  child: FlatButton(
+                                    onPressed: (){
+                                      _launchURL();
+                                    },
+                                    child: Text("Login UTR",style: TextStyle(color: Colors.white),),
+                                  ),
                                 ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Container(
-                                decoration: BoxDecoration(
-                                    color: SecondaryColor,
-                                    border: Border.all(
-                                        width: 1,
-                                        color: PrimaryColor
-                                    )
-                                ),
-                                child: FlatButton(
-                                  onPressed: (){
-                                    _launchURL();
-                                  },
-                                  child: Text("Login UTR",style: TextStyle(color: Colors.white),),
-                                ),
-                              ),
-                            ],
+
+                              ],
+                            ),
                           ),
                         ),
 
@@ -239,7 +245,7 @@ class _PancardpageState extends State<Pancardpage> {
                     ),
                   ),
                   SizedBox(
-                    height: 50,
+                    height: 30  ,
                   ),
                   Column(
                     children: [

@@ -702,7 +702,6 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -739,7 +738,6 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
                 Container(
                   child: InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -777,7 +775,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                     },
                   ),
                 ),
-                SizedBox(height: 15,),
+                SizedBox(height: 10,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -841,9 +839,6 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                       return null;
                     },
                   ),
-                ),
-                SizedBox(
-                  height: 10 ,
                 ),
                 Visibility(
                   visible: addaccbtn,

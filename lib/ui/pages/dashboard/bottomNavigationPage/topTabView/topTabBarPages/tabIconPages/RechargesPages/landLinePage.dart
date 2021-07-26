@@ -651,7 +651,6 @@ class _LandLinePageState extends State<LandLinePage> {
                   Visibility(
                     visible: accntvisivility,
                     child: Container(
-                      margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: accno,

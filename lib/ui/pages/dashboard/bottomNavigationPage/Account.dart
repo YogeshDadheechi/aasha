@@ -781,18 +781,18 @@ class _AccountState extends State<Account> {
               child: MainButton(
                 onPressed: () {
 
-                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerDisputList())):
+                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerLedgerReport())):
                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerIncomeReport())):
                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerAddMoney())):
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerFundReceive())):
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFundReport())):
                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFund())):
+                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
-
                 },
                 btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "pos" : check8 ? "Manage Bank Account" : check9 ? "pos" : check10 ? "Dispute Report"  :"Day Book",
                 color: SecondaryColor,

@@ -95,6 +95,7 @@ class _DealerLedgerState extends State<DealerLedger> {
 
     dealledgr(frmDate);
   }
+  ScrollController _controllerList = new ScrollController();
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -209,20 +210,24 @@ class _DealerLedgerState extends State<DealerLedger> {
                   ],
                 ),
               ),
-              content: Container(
-                alignment: Alignment.center,
-                color: Colors.white,
-                child: dealerLedger.length == 0 ? Container(
-                    height: 50,
-                    child: DoteLoader()) :ListView.builder(
-                    controller: listScroll,
-                    shrinkWrap: true,
-                    itemCount: dealerLedger.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Column(
-                        children: [
-                          ListTile(
-                            title:Container(
+              content: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  dealerLedger.length == 0 ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      DoteLoader(),
+                    ],
+                  ): ListView.builder(
+                      controller: _controllerList,
+                      shrinkWrap: true,
+                      scrollDirection: Axis.vertical,
+                      itemCount:dealerLedger.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return Column(
+                          children: [
+                            Container(
                               decoration: BoxDecoration(
                                 boxShadow: [
                                   BoxShadow(
@@ -234,127 +239,133 @@ class _DealerLedgerState extends State<DealerLedger> {
                                   )
                                 ],
                               ),
-                              margin:
-                              EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
-                              padding: EdgeInsets.all(1.0),
+                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
                               child: Container(
-                                color:Colors.white.withOpacity(0.5),
-                                padding: EdgeInsets.all(4),
-                                child: Column(
-                                  children: [
-
-                                    Container(
-                                      padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                margin: EdgeInsets.only(left: 0.5,right: 0.5,
+                                    top: 0.5,bottom: 0.5),
+                                child: Container(
+                                  color:Colors.white.withOpacity(0.5),
+                                  padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:CrossAxisAlignment.start,
                                         children: [
-                                          Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              Text("Request Id", style: TextStyle(fontSize: 10),),
-                                              Text(dealerLedger[index]["RequestId"].toString(),
-                                                overflow: TextOverflow.clip,
-                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                              ),
-                                            ],
+                                          Container(
+                                            decoration: BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                      color: PrimaryColor.withOpacity(0.5),
+                                                      width: 1,
+                                                    ))
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text("Transaction Time",style: TextStyle(fontSize: 10,),),
+                                                    Text(dealerLedger[index]["Date"] == null ? "0 0 0" :dealerLedger[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                  ],
+                                                ),
+                                                Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text(
+                                                      "\u{20B9} " + dealerLedger[index]["Amount"].toString(),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                          Column(
-                                            crossAxisAlignment: CrossAxisAlignment.end,
-                                            children: [
-                                              Text("Amount".toUpperCase(),style: TextStyle(fontSize: 10),),
-                                              Text(dealerLedger[index]["Amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                    ),
-
-                                    Container(
-                                      color: Colors.white,
-                                      padding: EdgeInsets.only(bottom: 3,top: 3,),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text('Particular', style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                          Text(dealerLedger[index]["Particulars"].toString(),
-                                            style: TextStyle(fontSize: 12),
+                                          Container(
+                                            padding: EdgeInsets.only(top: 3,bottom: 3,),
+                                            decoration: BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                      color: PrimaryColor.withOpacity(0.5),
+                                                      width: 1,
+                                                    ))
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Text("Description: ",style: TextStyle(fontSize: 12),),
+                                                Expanded(child: Container(alignment: Alignment.centerRight,child: Text(dealerLedger[index]["Particulars"] == null ? "0 0 0" :dealerLedger[index]["Particulars"],style: TextStyle(color: SecondaryColor,fontSize: 12),overflow: TextOverflow.clip,))),
+                                              ],
+                                            ),
                                           ),
-
+                                          // CustomerInfo1(
+                                          //   firstText: "ID",
+                                          //   secondText: inforeport[index]["RequestId"].toString() == null ? "..." :inforeport[index]["RequestId"].toString(),
+                                          // ),
                                         ],
                                       ),
-                                    ),
 
-                                    Container(
-                                      padding: EdgeInsets.only(bottom: 3,top: 3,),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text('Date', style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                          Text(dealerLedger[index]["Date"].toString(), style: TextStyle(fontSize: 12),),
-                                        ],
+                                      Container(
+                                        height: 1,
+                                        color: PrimaryColor.withOpacity(0.1),
                                       ),
-                                    ),
-
-                                    Container(
-                                      padding: EdgeInsets.fromLTRB(0, 3, 0, 3),
-                                      color: Colors.white,
-                                      child: Row(
+                                      Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Expanded(
+
+                                          dealerLedger[index]["debit"] == 0.0 && dealerLedger[index]["credit"] == 0.0 ?
+                                          Text("") : Expanded(
                                             child: Container(
+                                              alignment: Alignment.centerLeft,
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                                mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Text("Credit", style: TextStyle(fontSize: 10),),
-                                                  Text(dealerLedger[index]["credit"].toString(), style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                  ),
+                                                  dealerLedger[index]["debit"] == 0.00 ? Text("Credit Balance", style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit Balance",style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                  /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
+                                                  dealerLedger[index]["debit"] ==  0.00 ?Text("\u{20B9} " + dealerLedger[index]["credit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + dealerLedger[index]["debit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
                                             ),
                                           ),
                                           Expanded(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                Text("Debit", style: TextStyle(fontSize: 10),),
-                                                Text(dealerLedger[index]["debit"].toString(), style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                ),
-                                              ],
+                                            child: Container(
+                                              alignment: Alignment.centerRight,
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.end,
+                                                children: [
+                                                  Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                  SizedBox(height: 1,),
+                                                  Text("\u{20B9} " + dealerLedger[index]["Balance"].toString(),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.center,)
+                                                ],
+                                              ),
                                             ),
                                           ),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                              children: [
-                                                Text("Balance",style: TextStyle(fontSize: 10),),
-                                                Text(dealerLedger[index]["Balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
-                                              ],
-                                            ),
-                                          ),
+
                                         ],
                                       ),
-                                    ),
-
-                                  ],
+                                      SizedBox(
+                                        height: 5,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-
-
                             ),
-                            onTap: (){
-                              /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
-                            },
-                          ),
+                            SizedBox(
+                              height: 5,
+                            )
+                          ],
+                        );
 
-                        ],
-
-                      );
-
-                    }),
+                      }
+                  ),
+                ],
               ),
             ),
 

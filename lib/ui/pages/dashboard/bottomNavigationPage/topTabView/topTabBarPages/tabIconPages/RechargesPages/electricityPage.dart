@@ -785,8 +785,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
   }
 
-
-
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
 

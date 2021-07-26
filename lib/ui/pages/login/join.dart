@@ -25,6 +25,7 @@ class JoinPage extends StatefulWidget {
 }
 
 class _State extends State<JoinPage> {
+
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController numberController = TextEditingController();
@@ -33,21 +34,16 @@ class _State extends State<JoinPage> {
   TextEditingController refcodeController = TextEditingController();
   TextEditingController compnameController = TextEditingController();
 
+  static const platform2 = const MethodChannel('com.aasha/aadharscan');
+
   bool valuefirst = false;
   bool valuesecond = false;
   bool _isVisible = false;
-  int _value = 1;
-  int _values = 1;
   List statename = [];
-
   bool disbtn = false;
-
   String stname = "";
-
   List statesList;
   List districtlist;
-  String _myState;
-  String _mydis;
 
   var status, msz;
 
@@ -106,18 +102,7 @@ class _State extends State<JoinPage> {
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> Registeruser(
-      String name,
-      String number,
-      String email,
-      String state,
-      String dis,
-      String pincode,
-      String pass,
-      String refcode,
-      String key,
-      String vi,
-      String usercmp) async {
+  Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String refcode, String key, String vi, String usercmp) async {
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/Register");
     Map map = {
       "Email": email,
@@ -192,8 +177,7 @@ class _State extends State<JoinPage> {
     }
   }
 
-  Future<void> _executeLogin(
-      String username, String password, BuildContext ctx) async {
+  Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
     Map body = {
       'UserName': username,
       'Password': password,
@@ -254,6 +238,27 @@ class _State extends State<JoinPage> {
     } else {
       throw Exception('Failed');
     }
+  }
+
+
+  Future<void> responsefromaaadharscan() async {
+    String response = "";
+    try {
+      final result = await platform2.invokeMethod('aadhar');
+      String aa = result['aa'].toString();
+
+      setState(() {
+        nameController.text = result['aa'].toString();
+        state = result['3'].toString();
+        district = result['4'].toString();
+      });
+
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+
+
+
   }
 
   void showToast() {
@@ -799,6 +804,8 @@ class _State extends State<JoinPage> {
                                 padding: MaterialStateProperty.all(EdgeInsets.only(top: 12,bottom: 13,left: 10,right: 10))
                               ),
                               onPressed: (){
+
+                                responsefromaaadharscan();
 
                               },
                               child: Container(

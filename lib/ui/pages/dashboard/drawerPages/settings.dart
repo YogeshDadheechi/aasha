@@ -32,8 +32,6 @@ bool viewVisible = true;
 bool viewVisible1 = false;
 
 
-
-
 class _AppSettingsState extends State<AppSettings> {
 
   int selectedIndex = 0;
@@ -110,6 +108,34 @@ class _AppSettingsState extends State<AppSettings> {
   bool webVisible = false;
   bool appNotVisible =false;
   bool webNotVisible =false;
+
+
+  String userroll = "";
+
+  Future<void> userRoll() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "role");
+
+    String rollUser = a;
+    setState(() {
+      userroll = rollUser;
+
+      if(userroll == "Dealer"){
+
+
+
+      }else{
+
+
+      }
+
+
+
+    });
+  }
+
+
 
 
   Future<void> checkLoginStatus() async {
@@ -207,47 +233,6 @@ class _AppSettingsState extends State<AppSettings> {
 
 
       }
-
-
-
-
-
-      /*if (reqStatus == "SUCCESS") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: "ok",
-                color: Colors.green,
-                description: reqMsz,
-                title: reqStatus,
-                icon: Icons.check_circle,
-                *//*onpress: () => Navigator.of(context).pop(),*//*
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) =>Dashboard()));
-                },
-              );
-            });
-      } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: "ok",
-                color: Colors.red,
-                description: reqMsz,
-                title: reqStatus,
-                icon: Icons.dangerous,
-                onpress: () {
-                  setState(() {
-
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
-            });
-      }*/
-
 
 
     } else {

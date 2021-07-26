@@ -19,6 +19,36 @@ class LoginInformation extends StatefulWidget {
 
 class _LoginInformationState extends State<LoginInformation> {
 
+  String userroll = "";
+
+
+  Future<void> userRoll() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "role");
+
+    String rollUser = a;
+    setState(() {
+      userroll = rollUser;
+
+      spStatus = "100";
+      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+      toDate = "${selectedDate.toLocal()}".split(' ')[0];
+
+      if(userroll == "Dealer"){
+
+        dealerLoginInfo(frmDate,toDate,spStatus);
+
+      }else{
+
+        loginInfoReport(frmDate,toDate,spStatus);
+
+      }
+
+
+
+    });
+  }
 
 
   List inforeport = [];
@@ -59,6 +89,46 @@ class _LoginInformationState extends State<LoginInformation> {
   }
 
 
+  Future<void> dealerLoginInfo( String frmDate, String toDate, String spStatus) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/LoginDetails",{
+      "txt_frm_date":frmDate,
+      "txt_to_date":toDate,
+      "ddltop":spStatus,
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var report = data["Report"];
+
+      setState(() {
+
+        inforeport = report;
+
+
+
+      });
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
 
 
   Future<void> loginInfoReport( String frmDate, String toDate, String spStatus) async {
@@ -91,11 +161,7 @@ class _LoginInformationState extends State<LoginInformation> {
         inforeport = report;
 
 
-
       });
-
-
-
 
 
     } else {
@@ -103,16 +169,16 @@ class _LoginInformationState extends State<LoginInformation> {
     }
   }
 
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    userRoll();
 
-    spStatus = "100";
-    frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-    toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
-    loginInfoReport(frmDate,toDate,spStatus);
+
   }
 
   bool notLaunchUrl = false;
@@ -279,7 +345,16 @@ class _LoginInformationState extends State<LoginInformation> {
                                             spStatus = "100";
                                             frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
                                             toDate = "${selectedDate.toLocal()}".split(' ')[0];
-                                            loginInfoReport(frmDate, toDate, spStatus);
+
+                                            if(userroll == "Dealer"){
+
+                                              dealerLoginInfo(frmDate,toDate,spStatus);
+
+                                            }else{
+
+                                              loginInfoReport(frmDate,toDate,spStatus);
+
+                                            }
 
 
                                           },

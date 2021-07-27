@@ -801,49 +801,28 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     decoration: BoxDecoration(
                       color: PrimaryColor.withOpacity(0.8),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(
-                                top: 0,
-                                left: 0,
-                                bottom: 10,
-                                right: 0,
-                              ),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        width: 50,
-                                        margin: EdgeInsets.only(top: 0),
-                                        child: IconButton(
-                                          onPressed: () {
-                                            setState(() {
-
-                                            });
-                                            Navigator.pushReplacement(context,
-                                                MaterialPageRoute(builder: (context) => Account()));
-                                          },
-                                          icon: Icon(
-                                            Icons.arrow_back,
-                                            color: SecondaryColor,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          margin: EdgeInsets.only(right: 50),
+                    child: Container(
+                      padding: EdgeInsets.only(
+                        top: 0,
+                        left: 0,
+                        bottom: 10,
+                        right: 0,
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Stack(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Container(
                                           padding: const EdgeInsets.all(0),
                                           child: Container(
-                                            width: 100,
-                                            height: 100,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
                                             ),
@@ -866,26 +845,32 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: 10,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(lastUpdateStatus == null ? "status" :lastUpdateStatus,
-                                        style: TextStyle(color: Colors.white),
-                                      ),
-                                    ],
-                                  )
-                                ],
+                                      ],
+                                    ),
+                                    Positioned(
+                                      left: 0,
+                                      child:  Container(
+                                      margin: EdgeInsets.only(top: 0),
+                                      child: BackButton(color: SecondaryColor,)
+                                    ),)
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
-                        )
-                      ],
+                            ],
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(lastUpdateStatus == null ? "status" :lastUpdateStatus,
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ),
 

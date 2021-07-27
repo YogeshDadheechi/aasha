@@ -349,6 +349,7 @@ class _AppSettingsState extends State<AppSettings> {
 
   bool loading = false;
 
+  ScrollController headerScroll=ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -360,9 +361,10 @@ class _AppSettingsState extends State<AppSettings> {
       child: SafeArea(
           child: Scaffold(
             backgroundColor: Colors.white,
-            body: SingleChildScrollView(
-              child: Container(
-                child: SafeArea(
+            body: Container(
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                   child: StickyHeader(
                     overlapHeaders: false,
                     header:Container(

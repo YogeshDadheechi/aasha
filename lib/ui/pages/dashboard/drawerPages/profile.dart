@@ -1,18 +1,16 @@
 import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:uuid/uuid.dart';
 import 'dart:io' as Io;
-
-import '../DealerMainPage.dart';
 import '../dashboard.dart';
 
 class Profile extends StatefulWidget {
@@ -1546,11 +1544,425 @@ class _ProfileState extends State<Profile> {
           );
         });
   }
+  TextEditingController _textController = TextEditingController();
+  ScrollController listSlide = ScrollController();
+
+  void statedialog() {
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee) {
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        padding: EdgeInsets.only(
+                          top: 8,
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8, left: 8, right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Select Your State'.toUpperCase(),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 20),
+                                textAlign: TextAlign.center,
+                              ),
+                              CloseButton(color: SecondaryColor,)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(
+                            top: 8, bottom: 8, left: 10, right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {});
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText: "Search",
+                            hintText: "Search",
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon: Icon(
+                              Icons.search,
+                              color: Colors.white,
+                            ),
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            focusedBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                          ),
+                          style: TextStyle(color: Colors.white, fontSize: 20),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(
+                  // Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: statesList.length,
+                          itemBuilder: (context, index) {
+                            if (_textController.text.isEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            overlayColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            shadowColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            backgroundColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              state = statesList[index]
+                                              ["State Name"];
+                                            });
+                                            _myState = statesList[index]["Sate Id"];
+                                            String stid = _myState.toString();
+                                            distrilist(stid);
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              statesList[index]["State Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else if (statesList[index]["State Name"]
+                                .toLowerCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              state = statesList[index]
+                                              ["State Name"];
+                                            });
+                                            _myState = statesList[index]["Sate Id"];
+                                            String stid = _myState.toString();
+                                            distrilist(stid);
+
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              statesList[index]["State Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else {
+                              return Container();
+                            }
+                          },
+                        ),
+                      ),
+                    )),
+              ),
+            );
+          });
+        });
+  }
+
+  void districtdialog() {
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee) {
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        padding: EdgeInsets.only(
+                          top: 8,
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8, left: 8, right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Select Your district'.toUpperCase(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              CloseButton(color: SecondaryColor,)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(
+                            top: 8, bottom: 8, left: 10, right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {});
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText: "Search",
+                            hintText: "Search",
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon: Icon(
+                              Icons.search,
+                              color: Colors.white,
+                            ),
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            focusedBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                          ),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                          ),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(
+                  // Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: districtlist.length,
+                          itemBuilder: (context, index) {
+                            if (_textController.text.isEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            overlayColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            shadowColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            backgroundColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              district = districtlist[index]
+                                              ["Dist Name"];
+                                              _mydis = districtlist[index]
+                                              ["Dist Id"];
+                                              Navigator.of(context).pop();
+                                            });
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              districtlist[index]["Dist Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else if (districtlist[index]["Dist Name"]
+                                .toLowerCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              district = districtlist[index]
+                                              ["Dist Name"];
+                                              _mydis = districtlist[index]
+                                              ["Dist Id"];
+                                              _textController.clear();
+                                              Navigator.of(context).pop();
+                                            });
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              districtlist[index]["Dist Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else {
+                              return Container();
+                            }
+                          },
+                        ),
+                      ),
+                    )),
+              ),
+            );
+          });
+        });
+  }
 
   Future<bool> backbtn(){
 
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
   }
+  String state = "Select State";
+  String district = "Select District";
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -2756,11 +3168,11 @@ class _ProfileState extends State<Profile> {
                                           ),
 
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: NameController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2784,11 +3196,11 @@ class _ProfileState extends State<Profile> {
                                             textAlign: TextAlign.left,
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: DobController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2829,11 +3241,11 @@ class _ProfileState extends State<Profile> {
                                             textAlign: TextAlign.left,
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: MobileController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2856,11 +3268,11 @@ class _ProfileState extends State<Profile> {
                                             textAlign: TextAlign.left,
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: EmailController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2901,11 +3313,11 @@ class _ProfileState extends State<Profile> {
                                             textAlign: TextAlign.left,
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: PositionController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2928,11 +3340,11 @@ class _ProfileState extends State<Profile> {
                                             textAlign: TextAlign.left,
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: BusinessController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -2980,11 +3392,11 @@ class _ProfileState extends State<Profile> {
                                             ],
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: AadhaarController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -3073,11 +3485,11 @@ class _ProfileState extends State<Profile> {
                                             ],
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: PenController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -3162,11 +3574,11 @@ class _ProfileState extends State<Profile> {
                                             ],
                                           ),
                                           Container(
-                                            height: 20,
+                                            height: 30,
                                             child: TextField(
                                               controller: GstController,
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
@@ -3608,12 +4020,12 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   children: [
                                     Container(
-                                      height: 20,
+                                      height: 30,
                                       width: 160,
                                       child: TextField(
                                         controller: BusinessaddressController,
                                         style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 16,
                                             color: Colors.black
                                         ),
                                         decoration: InputDecoration(
@@ -3641,82 +4053,106 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "State",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, left: 0, right: 0),
+                                        child:OutlineButton(
+                                          onPressed: statedialog,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4),
                                           ),
+                                          splashColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          clipBehavior: Clip.none,
+                                          autofocus: false,
+                                          disabledBorderColor: PrimaryColor,
+                                          color: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          highlightedBorderColor: PrimaryColor,
+                                          focusColor: PrimaryColor,
+                                          padding: EdgeInsets.only(
+                                              top: 16, bottom: 16, left: 10, right: 10),
+                                          borderSide:
+                                          BorderSide(width: 1, color: PrimaryColor),
+                                          child: Container(
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    state,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      color: PrimaryColor,
+                                                      fontWeight: FontWeight.normal,
+                                                      fontSize: 18,
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 20,
+                                                  child:Icon(
+                                                    Icons.arrow_drop_down,
+                                                    color: PrimaryColor,
+                                                  ),
 
-                                          Container(
-                                            height: 30,
-                                            padding: EdgeInsets.only(top: 5, left: 0, right: 0),
-                                            child: DropdownButtonFormField<String>(
-                                              decoration: InputDecoration(
-                                                border: OutlineInputBorder(),
-                                                labelText: "Select State",
-                                                contentPadding: EdgeInsets.fromLTRB(10, 10, 0, 0),
-                                              ),
-                                              items:statesList?.map((item) {
-                                                return new DropdownMenuItem(
-                                                  child: Container(width: 120,child: Text(item['State Name'],overflow: TextOverflow.clip,)),
-                                                  value: item['Sate Id'].toString(),
-                                                );
-                                              })?.toList() ??
-                                                  [],
-                                              onChanged: (String val) {
-
-                                                setState(() {
-                                                  _myState = val;
-                                                  distrilist(_myState);
-                                                });
-
-                                              },
+                                                )
+                                              ],
                                             ),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "District",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, left: 0, right: 0),
+                                        child: OutlineButton(
+                                          onPressed: districtdialog,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4),
                                           ),
-                                          Container(
-                                            height: 30,
-                                            padding: EdgeInsets.only(top: 5, left: 0, right: 0),
-                                            child: DropdownButtonFormField<String>(
-                                              decoration: InputDecoration(
-                                                border: OutlineInputBorder(),
-                                                labelText: "Select Distric",
-                                                contentPadding: EdgeInsets.fromLTRB(10, 10, 0, 0),
-                                              ),
-                                              items:districtlist?.map((item) {
-                                                return new DropdownMenuItem(
-                                                  child: Container(width: 120,child: new Text(item['Dist Name'])),
-                                                  value: item['Dist Id'].toString(),
-                                                );
-                                              })?.toList() ??
-                                                  [],
-                                              onChanged: (String val) {
+                                          splashColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          clipBehavior: Clip.none,
+                                          autofocus: false,
+                                          disabledBorderColor: PrimaryColor,
+                                          color: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          highlightedBorderColor: PrimaryColor,
+                                          focusColor: PrimaryColor,
+                                          padding: EdgeInsets.only(
+                                              top: 16, bottom: 16, left: 10, right: 10),
+                                          borderSide:
+                                          BorderSide(width: 1, color: PrimaryColor),
+                                          child: Container(
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    district,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      color: PrimaryColor,
+                                                      fontWeight: FontWeight.normal,
+                                                      fontSize: 18,
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 20,
+                                                  child:Icon(
+                                                    Icons.arrow_drop_down,
+                                                    color: PrimaryColor,
+                                                  ),
 
-                                                setState(() {
-                                                  _mydis = val;
-                                                });
-
-                                              },
+                                                )
+                                              ],
                                             ),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -3732,66 +4168,40 @@ class _ProfileState extends State<Profile> {
                                       color: PrimaryColor.withOpacity(0.1),
                                       width: 1,
                                     ))),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            child: Row(
                               children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "City",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
-                                          ),
-                                          Container(
-                                            height: 20,
-                                            child: TextField(
-                                              controller: CityController,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                Expanded(
+                                  child: Container(
+                                    child: TextFormField(
+                                      controller: CityController,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.black
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: "City",
+                                        labelStyle: TextStyle(color: PrimaryColor),
+                                        contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
                                       ),
                                     ),
-                                    SizedBox(width: 5,),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Pin",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
-                                          ),
-                                          Container(
-                                            height: 20,
-                                            child: TextField(
-                                              controller: PinController,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                  ),
+                                ),
+                                SizedBox(width:10),
+                                Expanded(
+                                  child: Container(
+                                    child: TextFormField(
+                                      controller: PinController,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: PrimaryColor,
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: "Pin Code",
+                                        labelStyle: TextStyle(color: PrimaryColor),
+                                        contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
                                       ),
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ],
                             ),

@@ -1664,11 +1664,11 @@ class _ProfileState extends State<Profile> {
                                             setState(() {
                                               state = statesList[index]
                                               ["State Name"];
-                                            });
-                                            _myState = statesList[index]["Sate Id"];
-                                            String stid = _myState.toString();
-                                            distrilist(stid);
+                                            _myState = statesList[index]["Sate Id"].toString();
+                                            distrilist(_myState);
                                             Navigator.of(context).pop();
+
+                                            });
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
@@ -1710,9 +1710,8 @@ class _ProfileState extends State<Profile> {
                                               state = statesList[index]
                                               ["State Name"];
                                             });
-                                            _myState = statesList[index]["Sate Id"];
-                                            String stid = _myState.toString();
-                                            distrilist(stid);
+                                            _myState = statesList[index]["Sate Id"].toString();
+                                            distrilist(_myState);
 
                                             _textController.clear();
                                             Navigator.of(context).pop();
@@ -1873,7 +1872,7 @@ class _ProfileState extends State<Profile> {
                                               district = districtlist[index]
                                               ["Dist Name"];
                                               _mydis = districtlist[index]
-                                              ["Dist Id"];
+                                              ["Dist Id"].toString();
                                               Navigator.of(context).pop();
                                             });
                                           },
@@ -1917,7 +1916,7 @@ class _ProfileState extends State<Profile> {
                                               district = districtlist[index]
                                               ["Dist Name"];
                                               _mydis = districtlist[index]
-                                              ["Dist Id"];
+                                              ["Dist Id"].toString();
                                               _textController.clear();
                                               Navigator.of(context).pop();
                                             });

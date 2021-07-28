@@ -592,6 +592,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: (){
+
                               Navigator.push(context, MaterialPageRoute(builder: (_) => Ministatement()));
 
                             },
@@ -654,7 +655,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image13,
                             colors: Colors.white,
-                            text: "Pen Card",
+                            text: "Pan Card",
                             textStyle: TextStyle(color: Colors.white, fontSize: 10),
                           ),
 

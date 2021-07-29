@@ -144,9 +144,6 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
       });
   }
 
-
-
-
   Future<void> retailerFundReceive( String frmDate, String toDate, String id) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -196,7 +193,6 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
 
     retailerFundReceive(frmDate,toDate,retailerId);
   }
-
 
   ScrollController _controllerList = new ScrollController();
 

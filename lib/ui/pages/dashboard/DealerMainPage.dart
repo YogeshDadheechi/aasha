@@ -41,16 +41,14 @@ class _DashboardState extends State<DealermaninDashboard> {
   var News = "";
 
 
+  Future<void> userdetails() async {
 
-  Future<void> dealerdetails() async {
-
-    final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/remaindealer");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -62,20 +60,52 @@ class _DashboardState extends State<DealermaninDashboard> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      balance = dataa["RemainBal"].toString();
+      var data = dataa["data"];
+      var keyy = data["kkkk"];
+      var vii = data["vvvv"];
+      var firmnamee = data["frmanems"];
+      var remainbal = data["remainbal"];
+      var photoo = data["photoss"];
+      var passcode = data["passcodests"]["Status"];
+      users = dataa["newservices"];
 
 
-      setState(() {
-        balance;
-      });
+      var keee = base64.decode(keyy);
+      var viii = base64.decode(vii);
 
+      String keySTR = utf8.decode(keee);
+      String ivSTR = utf8.decode(viii);
+
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+      final decrypted1 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
+      final decrypted2 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+      final decrypted3 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+
+      /* firmname = decrypted1.toString();*/
+      balance = decrypted2.toString();
+      /* photo = decrypted3.toString();*/
+
+      /* final prefs = await SharedPreferences.getInstance();
+      prefs.setString('dpPhoto', photo);*/
 
     } else {
       throw Exception('Failed to load themes');
     }
 
+    setState(() {
 
+    });
   }
+
+
+
+
 
 
   int selectedPage = 0;
@@ -87,7 +117,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    dealerdetails();
+    userdetails();
   }
 
   @override
@@ -255,15 +285,17 @@ class AppBarWidget extends StatefulWidget {
 class _AppBarWidgetState extends State<AppBarWidget> {
 
 
-
   String balance = "";
 
-  Future<void> userdetails() async {
+  Future<void> dealerdetails() async {
 
+    final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
+    var a = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/remaindealer");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -275,41 +307,27 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var data = dataa["data"];
-      var keyy = data["kkkk"];
-      var vii = data["vvvv"];
-      var remainbal = data["remainbal"];
-
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter = encrypt.Encrypter(
-          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-
-      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+      balance = dataa["RemainBal"].toString();
 
 
-      balance = decrypted2.toString();
+      setState(() {
+        balance;
+      });
+
+
     } else {
       throw Exception('Failed to load themes');
     }
 
-    setState(() {
-      balance;
-    });
+
   }
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    userdetails();
-
+    dealerdetails();
   }
 
 

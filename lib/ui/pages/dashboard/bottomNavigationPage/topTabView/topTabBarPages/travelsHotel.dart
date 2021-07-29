@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/Busbooking/busBookingPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/antiVirusSecurity/antiVirusPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookingpage.dart';
 
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
@@ -116,6 +117,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: (){
+
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => FlightBooking()));
 
                           },
                           icon:image2,

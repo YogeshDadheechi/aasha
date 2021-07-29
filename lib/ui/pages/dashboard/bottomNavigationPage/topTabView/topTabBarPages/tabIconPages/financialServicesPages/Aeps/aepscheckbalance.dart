@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:usb_serial/transaction.dart';
+import 'package:usb_serial/usb_serial.dart';
 
 class Aepscheckbalance extends StatefulWidget {
   const Aepscheckbalance({Key key}) : super(key: key);
@@ -20,6 +24,142 @@ class Aepscheckbalance extends StatefulWidget {
 }
 
 class _AepscheckbalanceState extends State<Aepscheckbalance> {
+
+  UsbPort _port;
+  String _status = "Idle";
+  List<Widget> _ports = [];
+  List<Widget> _serialData = [];
+
+  StreamSubscription<String> _subscription;
+  Transaction<String> _transaction;
+  UsbDevice _device;
+
+
+  Future<bool> _connectTo(device) async {
+    _serialData.clear();
+    _responseFromNativeCode = 'Device is Not Connected';
+    if (_subscription != null) {
+      _subscription.cancel();
+      _subscription = null;
+    }
+
+    if (_transaction != null) {
+      _transaction.dispose();
+      _transaction = null;
+    }
+
+    if (_port != null) {
+      _port.close();
+      _port = null;
+    }
+
+    if (device == null) {
+      _device = null;
+      setState(() {
+        _status = "Disconnected";
+      });
+      return true;
+    }
+
+    _port = await device.create();
+    if (await (_port.open()) != true) {
+      setState(() {
+        _status = "Failed to open port";
+      });
+      return false;
+    }
+    _device = device;
+
+    await _port.setDTR(true);
+    await _port.setRTS(true);
+    await _port.setPortParameters(115200, UsbPort.DATABITS_8, UsbPort.STOPBITS_1, UsbPort.PARITY_NONE);
+
+    _transaction = Transaction.stringTerminated(_port.inputStream as Stream<Uint8List>, Uint8List.fromList([13, 10]));
+
+    _subscription = _transaction.stream.listen((String line) {
+      setState(() {
+        _serialData.add(Text(line));
+        if (_serialData.length > 20) {
+          _serialData.removeAt(0);
+        }
+      });
+    });
+
+    setState(() {
+      _status = "Connected";
+    });
+    return true;
+  }
+
+  void _getPorts() async {
+    _ports = [];
+    List<UsbDevice> devices = await UsbSerial.listDevices();
+    if (!devices.contains(_device)) {
+      _connectTo(null);
+    }
+
+    scnatime();
+  }
+
+  void scnatime(){
+
+    Future.delayed(const Duration(seconds: 10),(){
+
+      setState(() {
+        responseFromNativeCode();
+      });
+    });
+  }
+
+
+  static const platform = const MethodChannel('com.aasha/aadharscan');
+  String _responseFromNativeCode = 'Waiting for Response...';
+
+  Future<void> responseFromNativeCode() async  {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('deviceconnect');
+      response = result.toString();
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+    setState(() {
+      _responseFromNativeCode = response;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    aepsbank();
+
+    UsbSerial.usbEventStream.listen((UsbEvent event) {
+      _getPorts();
+    });
+
+    _getPorts();
+
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _connectTo(null);
+  }
+
+  Future<void> responseFromNativeCode2() async  {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('scandevice');
+      debugPrint('sikandar: $result');
+      response = result.toString();
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+    setState(() {
+      _responseFromNativeCode = response;
+    });
+  }
 
   String rdServices,MyDevice;
 
@@ -87,7 +227,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
 
       }
-
 
     } else {
       throw Exception('Failed to load themes');
@@ -309,12 +448,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   }
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    aepsstatuscheck();
-  }
+
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(

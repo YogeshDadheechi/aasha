@@ -11,26 +11,43 @@ import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugins.GeneratedPluginRegistrant;
 import io.flutter.plugin.common.MethodChannel;
 
+import android.app.Activity;
+import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.PowerManager;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.zxing.integration.android.IntentIntegrator;
 import com.google.zxing.integration.android.IntentResult;
 
+import org.bouncycastle.crypto.InvalidCipherTextException;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.json.XML;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import in.credopay.payment.sdk.CredopayPaymentConstants;
 import in.credopay.payment.sdk.LoginActivity;
@@ -46,6 +63,23 @@ public class MainActivity extends FlutterActivity {
     Boolean isNewLogin = false;
     boolean chhkbalance = false;
     Boolean ChangePassword;
+
+    String merchantTransactionId, PidDatatype, Piddata, ci, dc, dpID, errCode, errInfo, fCount, fType, hmac, iCount, mc, mi,iType;
+    String nmPoints, pCount, pType, qScore, rdsID, rdsVer, sessionKey, adhaarNumber, indicatorforUID, nationalBankIdentificationNumber;
+    String languageCode, merchantTranId, transactionAmount, mobileNumber, requestRemarks, timestamp, transactionType;
+    String merchantUserName, merchantPin, subMerchantId,otpnum,latitude,longitude;
+    byte[] skey;
+    String date1, date2;
+    List list = null;
+    private boolean isRDReady = false;
+    private List<String> rdList = null;
+    private int foundPackCount = 0;
+    private String foundPackName = "";
+    private int listCount = 0;
+    String selectedPackage;
+    String Messge,MyDevice,Devicesrno,name1,mobileNo;
+
+
     private static MethodChannel.Result result;
 
     @Override
@@ -82,6 +116,15 @@ public class MainActivity extends FlutterActivity {
                     }else if (call.method.equals("aadhar")){
 
                         aadharscan();
+                    }else if (call.method.equals("deviceconnect")){
+
+                        selectedPackage = "";
+                        ScanRDServices();
+
+                    }else if (call.method.equals("scandevice")){
+
+                        scaninger();
+
                     }
 
                 });
@@ -172,6 +215,298 @@ public class MainActivity extends FlutterActivity {
                 Toast toast = Toast.makeText(getApplicationContext(), "No scan data received!", Toast.LENGTH_SHORT);
                 toast.show();
             }
+        }else{
+
+
+            try {
+                if (data == null) {
+                    if (requestCode == 3) {
+                        Log.d("No change in setting!", "Message");
+                    } else if (resultCode == Activity.RESULT_OK) {
+                        Log.d("Scan Data Missing!", "Message");
+                        //btnAuthenticate.setEnabled(false);
+                    } else if (resultCode == Activity.RESULT_CANCELED) {
+                        //btnAuthenticate.setEnabled(false);
+                        Log.d("Scan Failed/Aborted!", "Message");
+                    }
+                } else {
+                    super.onActivityResult(requestCode, resultCode, data);
+                    if (resultCode == Activity.RESULT_OK) {
+                        if (requestCode == 9000) {
+                            String rd_info1 = data.getStringExtra("RD_SERVICE_INFO");
+                            if (rd_info1 != null && rd_info1.contains("NOTREADY")) {
+                                isRDReady = false;
+                                //check_device.setText("Not Ready");
+                                //imageView.setImageResource(R.drawable.dislike);
+                                //CALLBACK METHOD
+                                AddIntoList(foundPackName);
+                            } else if (rd_info1 != null && rd_info1.contains("READY")) {
+                                isRDReady = true;
+                                //CALLBACK METHOD
+                                AddIntoList(foundPackName);
+                            }
+
+                            listCount = listCount + 1;
+                            if (listCount < foundPackCount) {
+                                Object rInfo = list.get(listCount);
+                                final String packageName = ((ResolveInfo) rInfo).activityInfo.applicationInfo
+                                        .packageName.trim();
+                                foundPackName = packageName;
+                                Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.INFO", null);
+                                intent1.setPackage(packageName);
+                                startActivityForResult(intent1, 9000);
+                            }
+                        } else if (requestCode >= 100) {
+                            String rd_info = data.getStringExtra("RD_SERVICE_INFO");
+                            if (rd_info != null) {
+                                Log.d(rd_info, "RD SERVICE INFO XML");
+                            } else {
+                                Log.d("NULL STRING RETURNED", "RD SERVICE INFO XML");
+                            }
+
+                            String dev_info = data.getStringExtra("DEVICE_INFO");
+                            if (dev_info != null) {
+                                Log.d(dev_info, "DEVICE INFO XML");
+                            } else {
+                                Log.d("NULL STRING RETURNED", "DEVICE INFO XML");
+                            }
+                        } else if (requestCode == 2) {
+                            String pidDataXML = data.getStringExtra("PID_DATA");
+                            //String pidDataXML="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><PidData>   <DeviceInfo dc=\"380d4e3a-d31e-459d-8734-3d73f083559d\" dpId=\"Morpho.SmartChip\" mc=\"MIIEBzCCAu+gAwIBAgIGAWer2Q/yMA0GCSqGSIb3DQEBCwUAMIGjMSEwHwYDVQQDExhEUyBTTUFSVCBDSElQIFBWVCBMVEQgMTIxHjAcBgNVBDMTFUQgMjE2IFNlY3RvciA2MyBOb2lkYTEOMAwGA1UECRMFTm9pZGExFjAUBgNVBAgTDVVUVEFSIFBSQURFU0gxDDAKBgNVBAsTA0RTQTEbMBkGA1UEChMSU01BUlQgQ0hJUCBQVlQgTFREMQswCQYDVQQGEwJJTjAeFw0xODEyMTQwODMzMDhaFw0xOTAxMTMwODMzMDhaMIHFMTcwNQYDVQQDDC5yZF9kZXZpY2VfMzgwZDRlM2EtZDMxZS00NTlkLTg3MzQtM2Q3M2YwODM1NTlkMQswCQYDVQQGEwJpbjEWMBQGA1UECBMNVXR0YXIgUHJhZGVzaDEOMAwGA1UEBxMFTm9pZGExMTAvBgkqhkiG9w0BCQEWInBhbmthai5hZ2Fyd2FsQHNtYXJ0Y2hpcG9ubGluZS5jb20xDDAKBgNVBAsTA0RTQTEUMBIGA1UEChMLTUFSUEhPUkRQT0MwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCX4WLCXAbUKhr0Z/LNfAYLl7MikW7FJdQZ4UeVko4ZBDasu/fq5eu4syNv1aFjAUngV1WOvlIAx9YgJsV9CyX+qbw4w2kMjqZ0qGk1cEoJeG1o7/mkr16zXSZOMqWoDu0HRksLQUgwTMAx0v8coSj3Z6ndQXg7g+XZDiFxBSlaEqWwItEYiAZN9EWFCaLjQv425olUdafhCGNgnWlxCKg+hBpwCkhxNRoUxDxxsyg6+7+jOUbUPhA0J1YBYH4y5ElHq6jZ6amHQtqqyEtI1sKB+lRHepHtg0rAB7RhEeHsw/OVovPlU3OTSLUGLn7mftFhbnwNr8CNx6IVqKkFcaZdAgMBAAGjHTAbMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgGGMA0GCSqGSIb3DQEBCwUAA4IBAQA1rBkQKnAmFZUXF1MfMA9HdKuYECxVQ8rFHL1V0MEPIorLmKneYXiM+AlkFmOTfI/0v09CbA0YFzINGL4vpmLTgIj0q06q1TNblXgiN2ToCIZ3RnX4ZJEjwh87nLxBSYk9g4OONFQoP5pHpdeBrjJi6gwxYPH/ji6e0tVo1Uwh8ArTP3ZOCVDliY7GjrWy7V4NyPVcLgwe76M9YhhHog7Q61SUVg9nqg0cTIucjTSFLjgoKt1QvgAsISiShxxHaUAKGoGl5kczmi1x2wZ3YszHeWaRf5NlFS6GuYQapITiiWl8IZTZ+QIuWQLVTSB1hAV+9M664PtIsP7Os3dMYepT\" mi=\"MSO1300E2L0SW\" rdsId=\"SCPL.AND.001\" rdsVer=\"1.1.1\"/>   <Data type=\"X\">MjAxOC0xMi0xNFQxNDowNzowMiCP2CIVK2SlycheekTzxdFTl0VRhdvR06nTJYEdHqCbnN+6czW5BuAgtFb1OG3GXBxTRMIjeWZ2Kziu4yNc7BtAxGg3Chhr6tOUQvf6KYoFBZgGqHOLnqiZ9nKZeixKf8YF2ObbL0b6rdS28NmJizmYRjCFjl5Xbpy7JBXH59YUn+mQsNO3CFwCGu32O1KPn2k48EWJLUiUVcpM9l9MDEWJbqaBNJEomj7kFQgTJ6frtbarGwzp1bfaXypb5sRW+TWLmlysIImfYmSxjfjJ4w8VjDRJx+tmRVK/Lc0cKnVx5v5StgvU6E1UL43uZZnOgKeweWOsvKN+1KueKhUPOa6mo4L5sL2GstANNOf7iYAt2CPO0YC/9PrU1yxDAsGg1oX91bx5XqtGQvAq/mOGou1QckXHI8Y/5keKnTzeoe1OclNzjHlc5rEEokEzfRpzXw2pkCAjLPrhn2RL1qzbyIbyA9JpshaZ4f8o4ej17HIs8fsgz8MHUQ9dEGthRoKdpaFW5pPLHr762JbsYnMwXwPA/6Vm30pEDWghQ6iSlijkteerpKar9/BxhhyPus4OzUh8olup8jKvq57gQk+zm30B8zwh7+ByMhWkQpWI5BfEsWpdl6PylrsdUoeg3bWICGy9cBHf/kN7Wn9nPS99qXxp5YhaLdzCO7NAWxkm6eXhdHdAM8Oj+Yj83P4BS4n663j0Z/cKUgYJQIn93i/fuXDRhfiXgzynaH67jv9fv+BL81DHGTKw6JDXBHHB7yyzJRfdu891Nv6tqrU30wHM4pWSS6HxFCnPvnnRcjxGuLp3ZkSIWta3TWQGDpDOUPy4YfUFAjERLSCU3Sh+Hg/ub8B5/pogjJeY3H4+wagfoYh1Zg4pLfEsbCESiGZj+4+SPHY7aXOUmVKAErRQEIZVjsb3lOKdnt4PuHfQoM7T+Ac5+MZfIs0UYDKVUd7p5r296cDYFDRyMzdykH+TNCLT4/MaR78aJcSaOtCzsj0ln8peoLumUkxNYHy/u8AyDYv4X2UuqAjEa1LoyQuBLjaLQTGSP+152YrT5FGU0N4FcihZpQsi3x7dOUuCfmwdSKzNCyhzfhK30Rwf3AwiwKRXcGI8a6lVEb1sZpCePs0io3VTXB7VXUVlybjye+HCUJrW+83yJbxkfdlulUbF7TXhpLeF2eN1WrFB2cwmOKWoc7xHHGZPSmt+hZdJH4Ouqe5jSE0vxRP8WhPR3uyPCqyyRlqY7gVf1Q2tzG+JcCkA7OdIhsEy7UUsbVAC0XfOgD3sh0ufAZObQmTH7fAOLaNLDEX7iOBm</Data>   <Skey ci=\"20191230\">UmzkRsWxlcidNaXWHoDy5OEQ6PP6nUoyIwCR6WDQ4O7p29VwuOEI/pXP3Rzo7owVTgrFYfhKpix7BpGe+5s+TPHg0kBIHcCKthgoGs0YTY4sQRHM48MtoJ77JphO2McXyW6qp/fEakeFXqtHWoPYZIPCHK/AY9ZGHqxOVx6P1thmEZ5e6jpCA1o/pmfimEgK0pC0vOJu8iO1/CjtDOkqxzuAkKfxoWylTimkok/Hi4aAPMi6zSQggQiIfPU4egc197Vs9ZLXkQSw+j6ELGOezGS7nVWgOANTL5UChiZ502bViiTWnT2my9kt3iqY0kLZIX/oc9lzK/RM5uNxaqlQOQ==</Skey>   <Hmac>GtMT0xF7E6ACStP6um7cnJbLAz4d4ckpHXPxeVJIzl+rCzp5Nqw4bkhYvAf4YZzp</Hmac>   <Resp errCode=\"0\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"0\" nmPoints=\"44\" pCount=\"0\" pType=\"\" qScore=\"49\"/></PidData>\n";
+                            Messge = data.getStringExtra("PID_DATA");
+
+                        /*File tarjeta = Environment.getExternalStorageDirectory();
+                        File logFile = new File(tarjeta.getAbsolutePath() + "/", "pidDataXML.txt");
+                        if (!logFile.exists()) {
+                            try {
+                                logFile.createNewFile();
+                            } catch (IOException e) {
+                                //TODO Auto-generated catch block
+                                e.printStackTrace();
+                            }
+                        }
+                        try {
+                            //BufferedWriter for performance, true to set append to file flag
+                            BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
+                            buf.append(pidDataXML);
+                            buf.newLine();
+                            buf.close();
+                        } catch (IOException e) {
+                            // TODO Auto-generated catch block
+                            e.printStackTrace();
+                        }*/
+
+                            JSONObject jsonObj = null;
+                            //String pidDataXML = dd;
+                            if (pidDataXML != null) {
+                                try {
+                                    if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+
+                                        jsonObj = XML.toJSONObject(pidDataXML);
+                                        //jsonObj=new JSONObject(dd);
+                                        JSONObject jsonObject = jsonObj.getJSONObject("PidData");
+                                        JSONObject jdata = jsonObject.getJSONObject("Data");
+                                        PidDatatype = jdata.getString("type");
+                                        Piddata = jdata.getString("content");
+
+                                        JSONObject DeviceInfo = jsonObject.getJSONObject("DeviceInfo");
+                                        dc = DeviceInfo.getString("dc");
+                                        dpID = DeviceInfo.getString("dpId");
+                                        mc = DeviceInfo.getString("mc");
+                                        mi = DeviceInfo.getString("mi");
+                                        rdsID = DeviceInfo.getString("rdsId");
+                                        rdsVer = DeviceInfo.getString("rdsVer");
+
+                                        hmac = jsonObject.getString("Hmac");
+
+                                        JSONObject addinfooo = DeviceInfo.getJSONObject("additional_info");
+
+                                        JSONArray jsonArray = addinfooo.getJSONArray("Param");
+
+                                        for (int d = 0; d < jsonArray.length(); d++) {
+
+                                            JSONObject param = jsonArray.getJSONObject(d);
+                                            String name = param.getString("name");
+
+                                            if (name.equalsIgnoreCase("srno")){
+
+                                                Devicesrno = param.getString("value");
+
+                                            }
+
+                                        }
+
+                                        JSONObject response = jsonObject.getJSONObject("Resp");
+                                        errCode = response.getString("errCode");
+
+                                        errInfo = response.getString("errInfo");
+                                        fCount = response.getString("fCount");
+                                        fType = response.getString("fType");
+                                        iCount = response.getString("iCount");
+                                        //iType = response.getString("iType");
+                                        nmPoints = response.getString("nmPoints");
+                                        pCount = response.getString("pCount");
+                                        pType = response.getString("pType");
+                                        qScore = response.getString("qScore");
+
+                                        JSONObject Skey = jsonObject.getJSONObject("Skey");
+                                        ci = Skey.getString("ci");
+                                        sessionKey = Skey.getString("content");
+
+
+                                    }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+                                        jsonObj = XML.toJSONObject(pidDataXML);
+                                        //jsonObj=new JSONObject(dd);
+                                        JSONObject jsonObject = jsonObj.getJSONObject("PidData");
+                                        JSONObject jdata = jsonObject.getJSONObject("Data");
+                                        PidDatatype = jdata.getString("type");
+                                        Piddata = jdata.getString("content");
+
+                                        JSONObject DeviceInfo = jsonObject.getJSONObject("DeviceInfo");
+                                        dc = DeviceInfo.getString("dc");
+                                        dpID = DeviceInfo.getString("dpId");
+                                        mc = DeviceInfo.getString("mc");
+                                        mi = DeviceInfo.getString("mi");
+                                        rdsID = DeviceInfo.getString("rdsId");
+                                        rdsVer = DeviceInfo.getString("rdsVer");
+
+                                        hmac = jsonObject.getString("Hmac");
+
+                                        JSONObject response = jsonObject.getJSONObject("Resp");
+                                        errCode = response.getString("errCode");
+
+                                        errInfo = response.getString("errInfo");
+                                        fCount = response.getString("fCount");
+                                        fType = response.getString("fType");
+                                        //iCount = response.getString("iCount");
+                                        //iType = response.getString("iType");
+                                        nmPoints = response.getString("nmPoints");
+                                        //pCount = response.getString("pCount");
+                                        //pType = response.getString("pType");
+                                        qScore = response.getString("qScore");
+
+                                        JSONObject Skey = jsonObject.getJSONObject("Skey");
+                                        ci = Skey.getString("ci");
+                                        sessionKey = Skey.getString("content");
+
+                                    }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")){
+                                        jsonObj = XML.toJSONObject(pidDataXML);
+                                        //jsonObj=new JSONObject(dd);
+                                        JSONObject jsonObject = jsonObj.getJSONObject("PidData");
+                                        JSONObject jdata = jsonObject.getJSONObject("Data");
+                                        PidDatatype = jdata.getString("type");
+                                        Piddata = jdata.getString("content");
+
+                                        JSONObject DeviceInfo = jsonObject.getJSONObject("DeviceInfo");
+                                        dc = DeviceInfo.getString("dc");
+                                        dpID = DeviceInfo.getString("dpId");
+                                        mc = DeviceInfo.getString("mc");
+                                        mi = DeviceInfo.getString("mi");
+                                        rdsID = DeviceInfo.getString("rdsId");
+                                        rdsVer = DeviceInfo.getString("rdsVer");
+
+                                        hmac = jsonObject.getString("Hmac");
+
+                                        JSONObject addinfooo = DeviceInfo.getJSONObject("additional_info");
+
+                                        JSONArray jsonArray = addinfooo.getJSONArray("Param");
+
+                                        for (int d = 0; d < jsonArray.length(); d++) {
+
+                                            JSONObject param = jsonArray.getJSONObject(d);
+                                            String name = param.getString("name");
+
+                                            if (name.equalsIgnoreCase("srno")){
+
+                                                Devicesrno = param.getString("value");
+
+                                            }
+
+                                        }
+
+                                        JSONObject response = jsonObject.getJSONObject("Resp");
+                                        errCode = response.getString("errCode");
+
+                                        //errInfo = response.getString("errInfo");
+                                        fCount = response.getString("fCount");
+                                        fType = response.getString("fType");
+                                        iCount = response.getString("iCount");
+                                        iType = response.getString("iType");
+                                        nmPoints = response.getString("nmPoints");
+
+                                        pCount = response.getString("pCount");
+                                        pType = response.getString("pType");
+                                        qScore = response.getString("qScore");
+
+                                        JSONObject Skey = jsonObject.getJSONObject("Skey");
+                                        ci = Skey.getString("ci");
+                                        sessionKey = Skey.getString("content");
+                                    }
+                                } catch (JSONException e) {
+                                    Log.e("JSON exception", e.getMessage());
+                                    e.printStackTrace();
+                                }
+
+                                Log.d("XML", pidDataXML);
+
+                                Log.d("JSON", jsonObj.toString());
+
+                                //CommonUtils.showSuccessDialog(RdserviceActivity.this, jsonObj.toString());
+                                RdserviceResponse();
+                            }
+
+
+                            if (pidDataXML != null) {
+                                //Log.d(pidDataXML, "PID DATA XML");
+                            } else {
+                                Log.d("NULL STRING RETURNED", "PID DATA XML");
+                            }
+
+                        } else if (requestCode == 3) {
+                            //CAPTURE ONLY
+                        } else if (requestCode == 13) {
+                            String value = data.getStringExtra("CLAIM");
+                            if (value != null) {
+                                Log.d(value, "INTERFACE CLAIM RESULT");
+                            }
+                        } else if (requestCode == 14) {
+                            String value = data.getStringExtra("RELEASE");
+                            if (value != null) {
+                                Log.d(value, "INTERFACE RELEASE RESULT");
+                            }
+                        } else if (requestCode == 15) {
+                            String value = data.getStringExtra("SET_REG");
+                            if (value != null) {
+                                Log.d(value, "REGISTRATION FLAG SET RESULT");
+                            }
+                        } else if (requestCode == 16) {
+                            String value = data.getStringExtra("GET_REG");
+                            if (value != null) {
+                                Log.d(value, "REGISTRATION FLAG GET RESULT");
+                            }
+                        } else if (requestCode == 17) {
+                            String value = data.getStringExtra("REVOKEREG");
+                            if (value != null) {
+                                Log.d(value, "REGISTRATION FLAG REVOKE RESULT");
+                            }
+                        } else if (requestCode == 19) {
+                            String value = data.getStringExtra("SETLINKS");
+                            if (value != null) {
+                                Log.d(value, "SET LINK RESULT");
+                            }
+                        } else {
+
+                        }
+                    } else if (resultCode == Activity.RESULT_CANCELED) {
+                        //btnAuthenticate.setEnabled(false);
+                        Log.d("Scan Failed/Aborted!", "CAPTURE RESULT");
+                    }
+                }
+            } catch (Exception ex) {
+                Log.d("Error:-" + ex.getMessage(), "EXCEPTION");
+                ex.printStackTrace();
+            }
+
         }
     }
 
@@ -260,5 +595,241 @@ public class MainActivity extends FlutterActivity {
 
 
     }
+
+
+    /**********************************Aeps**************************************/
+
+
+    public void scaninger(){
+
+        try {
+
+            MyDevice=selectedPackage;
+
+            Log.d("MyDevice",MyDevice);
+            Log.d("selectedPackage",selectedPackage);
+
+            Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.CAPTURE", null);
+
+            //String pidOptXML  = createPidOptXML();
+
+            if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+
+                //================================================ Mantra Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+
+            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+
+                //================================================ Startek Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
+
+            }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
+
+                //============================================ Morpho Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
+
+                //==================================================== END =============================================================
+
+            }
+
+            intent1.setPackage(selectedPackage);
+
+            startActivityForResult(intent1,2);
+
+        } catch (Exception e) {
+            Log.d( "device not connect" /*e.getMessage()*/, "ALERT!!");
+        }
+
+    }
+
+    private void ScanRDServices() {
+        PackageManager pm = this.getPackageManager();
+        Intent intent = new Intent("in.gov.uidai.rdservice.fp.INFO", null);
+        list = pm.queryIntentActivities(intent, PackageManager.PERMISSION_GRANTED);
+        rdList = new ArrayList<>();
+        foundPackCount = 0;
+        foundPackName = "";
+        listCount = 0;
+
+        if (list.size() > 0) {
+
+            boolean containsFm220Rd = false;
+            for (Object rInfo : list) {
+
+                final String tmpPackName = ((ResolveInfo) rInfo).activityInfo.applicationInfo.packageName.trim();
+
+                if(tmpPackName.contains("com.mantra.rdservice")){
+                    containsFm220Rd = true;
+                    break;
+                }/*else if (tmpPackName.contains("com.scl.rdservice")){
+                    Toast.makeText(RdserviceActivity.this,"hii",Toast.LENGTH_LONG).show();
+                    containsFm220Rd = true;
+                    break;
+                }*/
+            }
+
+            foundPackCount = list.size();
+            //Toast.makeText(RdserviceActivity.this,foundPackCount,Toast.LENGTH_LONG).show();
+            if (list.size() > 1) {
+                Object rInfo = list.get(0);
+                final String packageName = ((ResolveInfo) rInfo).activityInfo.applicationInfo
+                        .packageName.trim();
+                foundPackName = packageName;
+                Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.INFO", null);
+                intent1.setPackage(packageName);
+                startActivityForResult(intent1, 9000);
+
+            } else {
+                for (Object rInfo : list) {
+                    final String packageName = ((ResolveInfo) rInfo).activityInfo.applicationInfo
+                            .packageName.trim();
+                    foundPackName = packageName;
+
+                    Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.INFO", null);
+                    intent1.setPackage(packageName);
+                    startActivityForResult(intent1, 9000);
+                }
+            }
+        }else{
+
+        }
+
+    }
+
+    private void AddIntoList(String argPackName) {
+        if(foundPackCount > 1){
+            if (isRDReady) {
+                rdList.add(argPackName + ": READY");
+
+                selectedPackage = argPackName;
+                /*result.success(selectedPackage);*/
+
+
+            } else {
+                //rdList.add(argPackName + ": NOTREADY");
+                //imageView.setImageResource(R.drawable.dislike);
+            }
+        }else{
+            if (isRDReady) {
+                rdList.add(argPackName + ": READY");
+
+
+
+            } else {
+                //rdList.add(argPackName + ": NOTREADY");
+                // imageView.setImageResource(R.drawable.dislike);
+            }
+        }
+
+    }
+
+
+    public void RdserviceResponse() {
+        Log.d("Tag12","insdie12");
+        System.out.println(" ================ Start ================");
+
+        String jsonDataString;
+
+        merchantTransactionId = date1;
+        adhaarNumber = "AadharNo";
+        indicatorforUID = "0";
+        nationalBankIdentificationNumber = "1111";
+        languageCode = "en";
+        latitude = "111111";
+        longitude = "55555";
+        merchantTranId = date1;
+        transactionAmount = "111";
+        mobileNumber = mobileNo;
+        name = "username";
+        requestRemarks = "TN3000CA0006532";
+        timestamp = date2;
+        otpnum = "otpinaadhar";
+        transactionType = "BE";
+        merchantUserName = "merchant_user_name";
+        merchantPin = "merchant_pin_number";
+        subMerchantId = "A2zsuvidhaa";
+
+        Log.d("Tag111","insdie1");
+        CaptureResponse captureResponse = new CaptureResponse(PidDatatype, Piddata, ci, dc, dpID, errCode, errInfo==null?"":errInfo, fCount, fType,
+                hmac, iCount==null?"0":iCount, mc, mi, nmPoints, pCount==null?"0":pCount,
+                pType==null?"0":pType,qScore, rdsID, rdsVer, sessionKey,Devicesrno,iType==null?"0":iType);
+
+        Log.d("Tag2","insdie1");
+        CardnumberORUID cardnumberORUID = new CardnumberORUID(adhaarNumber, indicatorforUID, nationalBankIdentificationNumber);
+        Log.d("Tag3","insdie1");
+        CaptureAePsModels captureAePsModels = new CaptureAePsModels(merchantTransactionId, languageCode, latitude, longitude, merchantTranId,
+                transactionAmount, mobileNumber, requestRemarks, timestamp, transactionType, merchantUserName, merchantPin, subMerchantId, captureResponse, cardnumberORUID,name,otpnum);
+
+        Log.d("Tag4","insdie1");
+
+
+        Log.d("json1", new Gson().toJson(captureAePsModels));
+        jsonDataString = new Gson().toJson(captureAePsModels);
+        String jsonDataString1 = new Gson().toJson(captureResponse);
+        Log.d("Tag5","insdie1");
+
+        JsonParser parser = new JsonParser();
+        JsonObject requestJson = parser.parse(jsonDataString).getAsJsonObject();
+        Log.d("jjj", String.valueOf(requestJson));
+       /* WifiManager manager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        WifiInfo info = manager.getConnectionInfo();
+        String address = info.getMacAddress();*/
+        Log.d("Tag6","insdie1");
+        EncrptionMethodV2 encrptionMethodV2 = new EncrptionMethodV2();
+
+        Log.d("Tag7","insdie1");
+        try {
+            skey = encrptionMethodV2.generateSessionKey();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        } catch (NoSuchProviderException e) {
+            e.printStackTrace();
+        }
+        String encryptData = null;
+        try {
+            encryptData = EncrptionMethodV2.encryptUsingSessionKey(skey, requestJson.toString().getBytes());
+        } catch (InvalidCipherTextException e) {
+            e.printStackTrace();
+        }
+
+        Log.d("Tag8","insdie1");
+
+        HashGenerator generator = new HashGenerator();
+        String hash = new String(Base64.encode(generator.generateSha256Hash(requestJson.toString().getBytes()), 1));
+        Log.d("Tag9","insdie1");
+
+        /* String s = requestJson + "\n" + "Hash : " + hash;*/
+
+        String encryptUsingPublicKeyData = EncrptionMethodV2.encryptUsingPublicKey(skey, this);
+
+        Log.d("Tag10","insdie1");
+
+        Context context = MainActivity.this;
+
+        String Bank_name = "pnbbb";
+
+        /*AEPSGetBalanceTask aepsGetBalanceTask = new AEPSGetBalanceTask(RdserviceActivity.this, sweetAlertDialog, encryptData,
+                    encryptUsingPublicKeyData, hash, Imei, address, sessionKey, date2, requestJson, Bank_name,Devicesrno);
+            aepsGetBalanceTask.execute();*/
+
+        HashMap<String, String> hash_map = new HashMap<String, String>();
+
+        hash_map.put("0",encryptData);
+        hash_map.put("1",encryptUsingPublicKeyData);
+        hash_map.put("2",hash);
+        hash_map.put("3",sessionKey);
+        hash_map.put("4", String.valueOf(requestJson));
+        hash_map.put("5", Devicesrno);
+
+
+
+
+        result.success(hash_map);
+
+    }
+
+
 
 }

@@ -41,11 +41,6 @@ class _DashboardState extends State<DealermaninDashboard> {
   var News = "";
 
 
-
-
-
-
-
   Future<void> userdetails() async {
 
     final storage = new FlutterSecureStorage();
@@ -83,8 +78,7 @@ class _DashboardState extends State<DealermaninDashboard> {
 
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter = encrypt.Encrypter(
-          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
       final decrypted1 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);

@@ -50,6 +50,9 @@ bool check5 = false;
 bool check6 = false;
 bool check7 = false;
 bool check8 = false;
+bool check9 = false;
+bool check10 = false;
+bool check11 = false;
 String text = "";
 
 class _DealerAccountState extends State<DealerAccount> {
@@ -69,6 +72,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
 
     }
@@ -83,6 +89,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
 
 
@@ -98,6 +107,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap3() async{
@@ -111,6 +123,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap4() async{
@@ -124,6 +139,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap5() async{
@@ -137,6 +155,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap6() async{
@@ -150,6 +171,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check1 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap7() async{
@@ -163,6 +187,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check1 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap8() async{
@@ -176,8 +203,73 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
+
+
+    void onTap9() async {
+      setState(() {
+        check9 = true;
+        check10 = false;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+    void onTap10() async {
+      setState(() {
+        check9 = false;
+        check10 = true;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+    void onTap11() async {
+      setState(() {
+        check9 = false;
+        check10 = false;
+        check11 = true;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+
+
+
+
+
+
+
+
+
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
       child: SafeArea(
@@ -465,6 +557,76 @@ class _DealerAccountState extends State<DealerAccount> {
                                               ],
                                             ),
                                           ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap9();
+                                                    },
+                                                    color1: check9 ? Colors.white: Colors.transparent,
+                                                    color2:check9 ? Colors.green: Colors.black38,
+                                                    color3: check9 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Operator Commision",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap10();
+                                                    },
+                                                    color1: check10 ? Colors.white: Colors.transparent,
+                                                    color2:check10 ? Colors.green: Colors.black38,
+                                                    color3: check10 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Credit Report",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap11();
+                                                    },
+                                                    color1: check11 ? Colors.white: Colors.transparent,
+                                                    color2:check11 ? Colors.green: Colors.black38,
+                                                    color3: check11 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Fund Receive Report",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+
                                         ],
                                       ),
                                     ],
@@ -497,7 +659,10 @@ class _DealerAccountState extends State<DealerAccount> {
                                 check5 ? "Add & Manage Account":
                                 check6 ? "Tax Invoice":
                                 check7 ? "TDS Report":
-                                check8 ? "Rewards": "Day & Month Book",
+                                check8 ? "Rewards":
+                                check9 ? "Operator Commision":
+                                check10 ? "Credit Report":
+                                check11 ? "Fund Receive report":"Day & Month Book",
                                 color: SecondaryColor,
                               ),
                             ),

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAddMoney.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerDayBook.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerEarn.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerFundReciveReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerFundTransferHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerLedger.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerOperatorCommision.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerOperatorStatus.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerOpertor.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
@@ -557,6 +560,12 @@ class _DealerAccountState extends State<DealerAccount> {
                                               ],
                                             ),
                                           ),
+
+                                        ],
+                                      ),
+                                      SizedBox(height: 20,),
+                                      Row(
+                                        children: [
                                           Expanded(
                                             child: Column(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -572,7 +581,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                     color1: check9 ? Colors.white: Colors.transparent,
                                                     color2:check9 ? Colors.green: Colors.black38,
                                                     color3: check9 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                    widget: Image.asset('assets/pngImages/operatorcommision.png',height: 35,),
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
@@ -595,7 +604,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                     color1: check10 ? Colors.white: Colors.transparent,
                                                     color2:check10 ? Colors.green: Colors.black38,
                                                     color3: check10 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                    widget: Image.asset('assets/pngImages/fundcredit.png',height: 35,),
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
@@ -618,7 +627,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                     color1: check11 ? Colors.white: Colors.transparent,
                                                     color2:check11 ? Colors.green: Colors.black38,
                                                     color3: check11 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                    widget: Image.asset('assets/pngImages/fundreceive.png',height: 35,),
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
@@ -628,6 +637,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                           ),
 
                                         ],
+
                                       ),
                                     ],
                                   ),
@@ -638,6 +648,9 @@ class _DealerAccountState extends State<DealerAccount> {
                               margin: EdgeInsets.only(top: 15),
                               child: MainButton(
                                 onPressed: (){
+                                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundReceive())):
+                                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerCreditReport())):
+                                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorCommision())):
                                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerLedger())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerEarn())):

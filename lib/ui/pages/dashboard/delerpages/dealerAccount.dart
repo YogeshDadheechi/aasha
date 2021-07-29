@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAddMoney.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerDayBook.dart';
@@ -656,7 +657,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerEarn())):
                                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAddMoneyHistory())):
                                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundTransferHistory())):
-                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorInfo())):
+                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => AddAccountAndWallet())):
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorStatus())):
                                   check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerDayBook())):
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(

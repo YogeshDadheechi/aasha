@@ -3195,10 +3195,37 @@ class _ProfileState extends State<Profile> {
                                             var date =  await showDatePicker(
                                                 context: context,
                                                 initialDate:DateTime.now(),
-                                                helpText: "",
+                                                helpText: "Select date of birth",
                                                 builder: (context, child) {
                                               return Theme(
-                                                data: ThemeData.dark(
+                                                data: ThemeData.light().copyWith(
+                                                  primaryColor:SecondaryColor,
+                                                  accentColor: SecondaryColor,
+                                                  colorScheme: ColorScheme.light(
+                                                      primary:SecondaryColor,
+                                                      onSurface: Colors.white,
+                                                    surface: Colors.white,
+
+                                                  ),
+                                                  inputDecorationTheme: InputDecorationTheme(
+                                                    border: OutlineInputBorder(
+                                                      borderSide:BorderSide(width: 1,color: Colors.white)
+                                                    ),
+                                                    focusedBorder: OutlineInputBorder(
+                                                        borderSide:BorderSide(width: 1,color: Colors.white)
+                                                    ),
+                                                    hintStyle: TextStyle(
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                  textTheme: TextTheme(
+
+                                                  ),
+                                                  hintColor:SecondaryColor ,
+                                                  buttonTheme: ButtonThemeData(
+                                                      textTheme: ButtonTextTheme.primary,
+                                                  ),
+                                                  dialogBackgroundColor:PrimaryColor,
                                                 ),
                                                 // This will change to dark theme.
                                                 child:Column(
@@ -3206,8 +3233,6 @@ class _ProfileState extends State<Profile> {
                                                     Padding(
                                                       padding: const EdgeInsets.only(top: 50.0),
                                                       child: Container(
-                                                        height: 450,
-                                                         width: 700,
                                                         child: child,
                                                       ),
                                                     ),

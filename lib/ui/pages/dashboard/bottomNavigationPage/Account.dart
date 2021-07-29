@@ -664,26 +664,14 @@ class _AccountState extends State<Account> {
                                       : Colors.transparent,
                                   widget: Stack(
                                     children: [
-                                      Positioned(
-                                          left: -2,
-                                          right: 0,
-                                          top: -2,
-                                          bottom: 0,
-                                          child: Icon(
-                                            Icons.data_saver_on,
-                                            size: 32,
-                                            color: Colors.green,
-                                          ))
+                                      Positioned(left: -2, right: 0, top: -2,bottom: 0, child: Icon(Icons.data_saver_on, size: 32, color: Colors.green,))
+
                                     ],
                                   )),
                             ),
-                            SizedBox(
-                              height: 5,
-                            ),
-                            Text(
-                              "pos",
-                              style: style,
-                            ),
+                            SizedBox(height: 5,),
+
+                            Text("pos", style: style,),
                           ],
                         ),
                       ),
@@ -700,17 +688,12 @@ class _AccountState extends State<Account> {
                                   onTap10();
                                 },
                                 color1:
-                                    check10 ? Colors.white : Colors.transparent,
-                                color2: check10 ? Colors.green : Colors.black38,
+                                check10 ? Colors.white : Colors.transparent,
+                                color2:   check10 ? Colors.green : Colors.black38,
                                 color3:
-                                    check10 ? Colors.green : Colors.transparent,
+                                check10 ? Colors.green : Colors.transparent,
                                 widget: Stack(children: [
-                                  Positioned(
-                                      left: -2,
-                                      right: 0,
-                                      top: -0,
-                                      bottom: 0,
-                                      child: Icon(
+                                  Positioned(left: -2, right: 0, top: -0, bottom: 0, child: Icon(
                                         Icons.add_shopping_cart_sharp,
                                         color: Colors.teal,
                                         size: 32,

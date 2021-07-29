@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAddMoney.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerDayBook.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerEarn.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerFundReciveReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerFundTransferHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerLedger.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerOperatorCommision.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerOperatorStatus.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerOpertor.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
@@ -50,6 +54,9 @@ bool check5 = false;
 bool check6 = false;
 bool check7 = false;
 bool check8 = false;
+bool check9 = false;
+bool check10 = false;
+bool check11 = false;
 String text = "";
 
 class _DealerAccountState extends State<DealerAccount> {
@@ -69,6 +76,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
 
     }
@@ -83,6 +93,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
 
 
@@ -98,6 +111,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap3() async{
@@ -111,6 +127,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap4() async{
@@ -124,6 +143,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap5() async{
@@ -137,6 +159,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap6() async{
@@ -150,6 +175,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check1 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap7() async{
@@ -163,6 +191,9 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check1 = false;
         check8 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
     void onTap8() async{
@@ -176,8 +207,73 @@ class _DealerAccountState extends State<DealerAccount> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check9 = false;
+        check10 = false;
+        check11 = false;
       });
     }
+
+
+    void onTap9() async {
+      setState(() {
+        check9 = true;
+        check10 = false;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+    void onTap10() async {
+      setState(() {
+        check9 = false;
+        check10 = true;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+    void onTap11() async {
+      setState(() {
+        check9 = false;
+        check10 = false;
+        check11 = true;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+      });
+    }
+
+
+
+
+
+
+
+
+
+
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
       child: SafeArea(
@@ -465,7 +561,84 @@ class _DealerAccountState extends State<DealerAccount> {
                                               ],
                                             ),
                                           ),
+
                                         ],
+                                      ),
+                                      SizedBox(height: 20,),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap9();
+                                                    },
+                                                    color1: check9 ? Colors.white: Colors.transparent,
+                                                    color2:check9 ? Colors.green: Colors.black38,
+                                                    color3: check9 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/operatorcommision.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Operator Commision",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap10();
+                                                    },
+                                                    color1: check10 ? Colors.white: Colors.transparent,
+                                                    color2:check10 ? Colors.green: Colors.black38,
+                                                    color3: check10 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/fundcredit.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Credit Report",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap11();
+                                                    },
+                                                    color1: check11 ? Colors.white: Colors.transparent,
+                                                    color2:check11 ? Colors.green: Colors.black38,
+                                                    color3: check11 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/fundreceive.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Fund Receive Report",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+
+                                        ],
+
                                       ),
                                     ],
                                   ),
@@ -476,12 +649,15 @@ class _DealerAccountState extends State<DealerAccount> {
                               margin: EdgeInsets.only(top: 15),
                               child: MainButton(
                                 onPressed: (){
+                                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundReceive())):
+                                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerCreditReport())):
+                                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorCommision())):
                                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerLedger())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerEarn())):
                                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAddMoneyHistory())):
                                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundTransferHistory())):
-                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorInfo())):
+                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => AddAccountAndWallet())):
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorStatus())):
                                   check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerDayBook())):
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(
@@ -497,7 +673,10 @@ class _DealerAccountState extends State<DealerAccount> {
                                 check5 ? "Add & Manage Account":
                                 check6 ? "Tax Invoice":
                                 check7 ? "TDS Report":
-                                check8 ? "Rewards": "Day & Month Book",
+                                check8 ? "Rewards":
+                                check9 ? "Operator Commision":
+                                check10 ? "Credit Report":
+                                check11 ? "Fund Receive report":"Day & Month Book",
                                 color: SecondaryColor,
                               ),
                             ),

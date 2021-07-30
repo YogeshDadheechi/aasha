@@ -256,34 +256,35 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
               child: AlertDialog(
                 buttonPadding: EdgeInsets.all(0),
                 titlePadding: EdgeInsets.all(0),
-                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                contentPadding: EdgeInsets.only(left: 0,right: 0),
                 title: Container(
-                  child: Column(
+                  color:PrimaryColor.withOpacity(0.8),
+                  padding: EdgeInsets.only(top: 10,bottom: 10,left: 10,right: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        color:PrimaryColor,
-                        padding: EdgeInsets.only(top: 8,),
-                        child: Container(
-                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                          color: PrimaryColor,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                child: Text('Receive From'.toUpperCase(),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ],
-                          ),
-
+                        child: Text('Receive From'.toUpperCase(),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                        ),
+                      ),
+                      Container(
+                        alignment: Alignment.center,
+                        height: 25,
+                        width: 25,
+                        child: FlatButton(
+                          color: PrimaryColor.withOpacity(0.5),
+                          shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                            borderRadius: new BorderRadius.circular(100),),
+                          padding: EdgeInsets.all(0),
+                          onPressed: () => Navigator.of(context).pop(),
+                          child:Icon(Icons.clear,color: Colors.white,size: 22,),
                         ),
                       ),
                     ],
                   ),
                 ),
-                content: Container(// Change as per your requirement
+                content: Container(
                     width: MediaQuery.of(context).size.width,
                     child: SingleChildScrollView(
                       child: Container(
@@ -297,42 +298,37 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Expanded(
-                                  child: TextButton(
-                                    style: ButtonStyle(
-                                      overlayColor: MaterialStateProperty.all(
-                                          Colors.transparent),
-                                      shadowColor: MaterialStateProperty.all(
-                                          Colors.transparent),
-                                      backgroundColor: MaterialStateProperty
-                                          .all(Colors.transparent),
-                                      padding: MaterialStateProperty.all(
-                                          EdgeInsets.all(0)),
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
+                                  child: Container(
+                                    padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                    decoration: BoxDecoration(border: Border(top: BorderSide(color: PrimaryColor.withOpacity(0.8),width: 1))),
+                                    child: TextButton(
+                                      style: ButtonStyle(
+                                        overlayColor: MaterialStateProperty.all(
+                                            Colors.transparent),
+                                        shadowColor: MaterialStateProperty.all(
+                                            Colors.transparent),
+                                        backgroundColor: MaterialStateProperty
+                                            .all(Colors.transparent),
+                                        padding: MaterialStateProperty.all(
+                                            EdgeInsets.all(0)),
+                                      ),
+                                      onPressed: () {
+                                        setState(() {
 
-                                        receive = fundList[index] == null ?"":fundList[index];
+                                          receive = fundList[index] == null ?"":fundList[index];
 
-                                      });
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: Container(
-                                      padding: EdgeInsets.only(top: 5),
-                                      alignment: Alignment.centerLeft,
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment
-                                            .start,
-                                        children: [
-                                          Text(fundList[index]== null ? "":fundList[index]
-                                            ,textAlign: TextAlign.left,
-                                            style: TextStyle(
-                                                color: PrimaryColor),),
-
-                                          Container(
-                                            margin: EdgeInsets.only(top: 5),
-                                            height: 1,
-                                            color: PrimaryColor,)
-                                        ],
+                                        });
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Container(
+                                        alignment: Alignment.centerLeft,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(fundList[index]== null ? "":fundList[index],
+                                              style: TextStyle(color: PrimaryColor),),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -361,18 +357,18 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
           child: Text("Fund Receive History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
-          child: Container(
-            color: Colors.white,
+            child: Container(
+              color: Colors.white,
             child: StickyHeader(
               header: Container(
-                color: PrimaryColor.withOpacity(0.8),
                 margin: EdgeInsets.only(bottom: 10),
+                color: PrimaryColor.withOpacity(0.8),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Container(
-                      color: Colors.white,
-                      margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                      margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                      height: 45,
                       child: OutlineButton(
                         shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
                         splashColor: Colors.transparent,
@@ -383,14 +379,14 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                         highlightColor:Colors.transparent ,
                         highlightedBorderColor: PrimaryColor,
                         focusColor:PrimaryColor ,
-                        padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                        borderSide: BorderSide(width: 1,color: PrimaryColor),
+                        padding: EdgeInsets.only(left: 10,right: 10),
+                        borderSide: BorderSide(width: 1,color: Colors.white),
                         onPressed: fundReciveListdialog,
                         child: Container(
                           child: Row(
                             children: [
-                              Expanded(child: Text(receive,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 16),)),
-                              SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                              Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
+                              SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
                             ],
                           ),
                         ),
@@ -401,8 +397,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: PrimaryColor.withOpacity(0.8),
-                            padding: EdgeInsets.only(top: 5,bottom: 5),
+                            padding: EdgeInsets.only(top: 5,bottom: 10),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -666,7 +661,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     alignment: Alignment.center,
                                                     decoration: BoxDecoration(
                                                       border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
                                                     ),
                                                     child: Column(
                                                       children: [
@@ -682,7 +677,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
                                                         Text("Amount",style: TextStyle(fontSize: 10),),
-                                                        Text("\u{20B9} " + masterInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                        Text("\u{20B9}" + masterInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
                                                     ),
                                                   ),
@@ -693,7 +688,8 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
                                                         Text("Type",style: TextStyle(fontSize: 10),),
-                                                        Text(masterInfoReport[index]["bal_type"].toString() == null ? "":  masterInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                        Text(masterInfoReport[index]["bal_type"].toString() == null ? "":  masterInfoReport[index]["bal_type"].toString(),
+                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
                                                     ),
                                                   ),
@@ -789,6 +785,10 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                               children: [
                                                 Expanded(
                                                   child: Container(
+                                                    decoration: BoxDecoration(
+                                                      border: Border(
+                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
+                                                    ),
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       mainAxisAlignment: MainAxisAlignment.center,
@@ -814,8 +814,8 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                   child: Container(
                                                     alignment: Alignment.center,
                                                     decoration: BoxDecoration(
-                                                      border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                      border: Border(
+                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
                                                     ),
                                                     child: Column(
                                                       children: [
@@ -827,8 +827,12 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                 ),
                                                 Expanded(
                                                   child: Container(
+                                                    decoration: BoxDecoration(
+                                                      border: Border(
+                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
+                                                    ),
                                                     child: Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                                      crossAxisAlignment: CrossAxisAlignment.center,
                                                       children: [
                                                         Text("Amount",style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + adminInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + adminInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
@@ -842,7 +846,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
                                                         Text("Type",style: TextStyle(fontSize: 10),),
-                                                        Text(adminInfoReport[index]["bal_type"].toString() == null ? "":  adminInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                        Text(adminInfoReport[index]["bal_type"].toString() == null ? "":  adminInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,)
                                                       ],
                                                     ),
                                                   ),

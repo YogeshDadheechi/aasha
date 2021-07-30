@@ -244,6 +244,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
   String receive = "Receive From";
 
 
+
   void fundReciveListdialog(){
     showDialog(
         barrierDismissible: false,

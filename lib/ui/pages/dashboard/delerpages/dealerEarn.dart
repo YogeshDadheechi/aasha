@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 
@@ -34,6 +35,50 @@ class _DealerEarnState extends State<DealerEarn> {
     final DateTime picked = await showDatePicker(
         context: context,
         initialDate: selectedDate,
+        builder: (context, child) {
+          return Theme(
+              data: ThemeData.light().copyWith(
+                primaryColor:SecondaryColor,
+                accentColor: SecondaryColor,
+                colorScheme: ColorScheme.light(
+                  primary:SecondaryColor,
+                  onSurface: Colors.white,
+                  surface: Colors.white,
+
+                ),
+                inputDecorationTheme: InputDecorationTheme(
+                  border: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: Colors.white)
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: Colors.white)
+                  ),
+                  hintStyle: TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                textTheme: TextTheme(
+
+                ),
+                hintColor:SecondaryColor ,
+                buttonTheme: ButtonThemeData(
+                  textTheme: ButtonTextTheme.primary,
+                ),
+                dialogBackgroundColor:PrimaryColor,
+              ),
+              // This will change to dark theme.
+              child:Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 50.0),
+                    child: Container(
+                      child: child,
+                    ),
+                  ),
+                ],
+              )
+          );
+        },
         firstDate: DateTime(1980),
         lastDate: DateTime(2050));
     if (picked != null && picked != selectedDate)
@@ -46,6 +91,50 @@ class _DealerEarnState extends State<DealerEarn> {
     final DateTime picked = await showDatePicker(
         context: context,
         initialDate: selectedDate2,
+        builder: (context, child) {
+          return Theme(
+              data: ThemeData.light().copyWith(
+                primaryColor:SecondaryColor,
+                accentColor: SecondaryColor,
+                colorScheme: ColorScheme.light(
+                  primary:SecondaryColor,
+                  onSurface: Colors.white,
+                  surface: Colors.white,
+
+                ),
+                inputDecorationTheme: InputDecorationTheme(
+                  border: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: Colors.white)
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: Colors.white)
+                  ),
+                  hintStyle: TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                textTheme: TextTheme(
+
+                ),
+                hintColor:SecondaryColor ,
+                buttonTheme: ButtonThemeData(
+                  textTheme: ButtonTextTheme.primary,
+                ),
+                dialogBackgroundColor:PrimaryColor,
+              ),
+              // This will change to dark theme.
+              child:Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 50.0),
+                    child: Container(
+                      child: child,
+                    ),
+                  ),
+                ],
+              )
+          );
+        },
         firstDate: DateTime(1980),
         lastDate: DateTime(2050));
     if (picked != null && picked != selectedDate2)

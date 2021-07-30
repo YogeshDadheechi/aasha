@@ -383,15 +383,15 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   }
 }
 
-class SimpleAppBarWidget extends StatefulWidget {
+class SimpleAppBarWidget1 extends StatefulWidget {
   final Widget title,body;
-  const SimpleAppBarWidget({key, this.title, this.body}) : super(key: key);
+  const SimpleAppBarWidget1({key, this.title, this.body}) : super(key: key);
 
   @override
-  _SimpleAppBarWidgetState createState() => _SimpleAppBarWidgetState();
+  _SimpleAppBarWidget1State createState() => _SimpleAppBarWidget1State();
 }
 
-class _SimpleAppBarWidgetState extends State<SimpleAppBarWidget> {
+class _SimpleAppBarWidget1State extends State<SimpleAppBarWidget1> {
   @override
   Widget build(BuildContext context) {
     return Container(

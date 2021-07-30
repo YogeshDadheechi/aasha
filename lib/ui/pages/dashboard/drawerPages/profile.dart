@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -1962,9 +1963,16 @@ class _ProfileState extends State<Profile> {
   String district = "Select District";
 
 
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is removed
+    DobController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+
 
     return WillPopScope(child: SafeArea(
       child: Scaffold(
@@ -3156,58 +3164,100 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Name",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextField(
+                                          controller: NameController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Name",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
 
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: NameController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Date Of Birth",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextFormField(
+                                          readOnly: true,
+                                          controller: DobController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: DobController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          onTap: () async {
+                                            var date =  await showDatePicker(
+                                                context: context,
+                                                initialDate:DateTime.now(),
+                                                helpText: "Select date of birth",
+                                                builder: (context, child) {
+                                              return Theme(
+                                                data: ThemeData.light().copyWith(
+                                                  primaryColor:SecondaryColor,
+                                                  accentColor: SecondaryColor,
+                                                  colorScheme: ColorScheme.light(
+                                                      primary:SecondaryColor,
+                                                      onSurface: Colors.white,
+                                                    surface: Colors.white,
+
+                                                  ),
+                                                  inputDecorationTheme: InputDecorationTheme(
+                                                    border: OutlineInputBorder(
+                                                      borderSide:BorderSide(width: 1,color: Colors.white)
+                                                    ),
+                                                    focusedBorder: OutlineInputBorder(
+                                                        borderSide:BorderSide(width: 1,color: Colors.white)
+                                                    ),
+                                                    hintStyle: TextStyle(
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                  textTheme: TextTheme(
+
+                                                  ),
+                                                  hintColor:SecondaryColor ,
+                                                  buttonTheme: ButtonThemeData(
+                                                      textTheme: ButtonTextTheme.primary,
+                                                  ),
+                                                  dialogBackgroundColor:PrimaryColor,
+                                                ),
+                                                // This will change to dark theme.
+                                                child:Column(
+                                                  children: <Widget>[
+                                                    Padding(
+                                                      padding: const EdgeInsets.only(top: 50.0),
+                                                      child: Container(
+                                                        child: child,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                )
+                                              );
+                                              },
+                                                firstDate:DateTime(1900),
+                                                lastDate: DateTime(2050));
+
+                                            DobController.text = date.toString().substring(0,10);
+                                          },
+                                          inputFormatters: [
+                                            WhitelistingTextInputFormatter(RegExp("[0-9/]")),
+                                            LengthLimitingTextInputFormatter(10),
+
+                                          ],
+                                          keyboardType: TextInputType.datetime,
+                                          decoration: InputDecoration(
+                                            labelText: "Date Of Birth",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -3846,9 +3896,12 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 Row(
                                   children: [
-                                    address1 == null ? DoteLoader(): Text(address1, style: TextStyle(
-                                      fontSize: 16,),
-                                      textAlign: TextAlign.left,)
+                                    address1 == null ? DoteLoader(): Container(
+                                      padding: EdgeInsets.only(top: 5,bottom: 5),
+                                      child: Text(address1, style: TextStyle(
+                                        fontSize: 16,),
+                                        textAlign: TextAlign.left,),
+                                    )
 
                                   ],
                                 )
@@ -3992,6 +4045,24 @@ class _ProfileState extends State<Profile> {
                                       width: 45,
                                       margin: EdgeInsets.only(top: 2),
                                       child: FlatButton(
+                                        color: PrimaryColor,
+                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                        padding: EdgeInsets.all(0),
+                                        onPressed: () {
+                                          setState(() {
+                                            editbtn2 = true;
+                                            savebtn2 = false;
+                                            
+                                          });
+                                        },
+                                        child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 26,
+                                      width: 45,
+                                      margin: EdgeInsets.only(top: 2),
+                                      child: FlatButton(
                                         color: SecondaryColor,
                                         shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
                                         padding: EdgeInsets.all(0),
@@ -4018,20 +4089,31 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 Row(
                                   children: [
-                                    Container(
-                                      height: 30,
-                                      width: 160,
-                                      child: TextField(
-                                        controller: BusinessaddressController,
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.black
-                                        ),
-                                        decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, bottom: 5),
+                                        child: TextField(
+                                          controller: BusinessaddressController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Address",
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            isCollapsed: true,
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
                                         ),
                                       ),
                                     ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Visibility(
+                                          visible: false,
+                                        child: Text("space"),
+                                      ),
+                                    )
                                   ],
                                 )
                               ],
@@ -4069,7 +4151,7 @@ class _ProfileState extends State<Profile> {
                                           highlightedBorderColor: PrimaryColor,
                                           focusColor: PrimaryColor,
                                           padding: EdgeInsets.only(
-                                              top: 16, bottom: 16, left: 10, right: 10),
+                                              top: 10, bottom: 10, left: 10, right: 10),
                                           borderSide:
                                           BorderSide(width: 1, color: PrimaryColor),
                                           child: Container(
@@ -4077,7 +4159,7 @@ class _ProfileState extends State<Profile> {
                                               children: [
                                                 Expanded(
                                                   child: Text(
-                                                    state,
+                                                    state=="Select State" ? state1:state,
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,
                                                     softWrap: true,
@@ -4102,12 +4184,12 @@ class _ProfileState extends State<Profile> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(width: 5,),
+                                    SizedBox(width: 10,),
                                     Expanded(
                                       child: Container(
                                         padding: EdgeInsets.only(top: 5, left: 0, right: 0),
                                         child: OutlineButton(
-                                          onPressed: districtdialog,
+                                          onPressed:districtdialog,
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(4),
                                           ),
@@ -4121,7 +4203,7 @@ class _ProfileState extends State<Profile> {
                                           highlightedBorderColor: PrimaryColor,
                                           focusColor: PrimaryColor,
                                           padding: EdgeInsets.only(
-                                              top: 16, bottom: 16, left: 10, right: 10),
+                                              top: 10, bottom: 10, left: 10, right: 10),
                                           borderSide:
                                           BorderSide(width: 1, color: PrimaryColor),
                                           child: Container(
@@ -4129,7 +4211,7 @@ class _ProfileState extends State<Profile> {
                                               children: [
                                                 Expanded(
                                                   child: Text(
-                                                    district,
+                                                    district == "Select District" ? district1:district,
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,
                                                     softWrap: true,
@@ -4179,8 +4261,9 @@ class _ProfileState extends State<Profile> {
                                       ),
                                       decoration: InputDecoration(
                                         labelText: "City",
+                                        isCollapsed: true,
                                         labelStyle: TextStyle(color: PrimaryColor),
-                                        contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                        contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                       ),
                                     ),
                                   ),
@@ -4196,8 +4279,9 @@ class _ProfileState extends State<Profile> {
                                       ),
                                       decoration: InputDecoration(
                                         labelText: "Pin Code",
+                                        isCollapsed: true,
                                         labelStyle: TextStyle(color: PrimaryColor),
-                                        contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                        contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                       ),
                                     ),
                                   ),

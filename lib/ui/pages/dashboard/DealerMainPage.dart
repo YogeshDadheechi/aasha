@@ -56,7 +56,7 @@ class _DashboardState extends State<DealermaninDashboard> {
       },
     );
 
-    print(response);
+     print(response);
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
@@ -102,9 +102,6 @@ class _DashboardState extends State<DealermaninDashboard> {
 
     });
   }
-
-
-
 
 
 

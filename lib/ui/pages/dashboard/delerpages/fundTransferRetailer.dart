@@ -822,7 +822,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
   }
 
-
   Future<void> retailerList() async {
 
     final storage = new FlutterSecureStorage();

@@ -6,6 +6,8 @@ import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkyc.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkycScan.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsmainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
@@ -33,23 +35,22 @@ class FinancialServices extends StatefulWidget {
   @override
   _FinancialServicesState createState() => _FinancialServicesState();
 }
-Image image1;
-Image image2;
-Image image3;
-Image image4;
-Image image5;
-Image image6;
-Image image7;
-Image image8;
-Image image9;
-Image image10;
-Image image11;
-Image image12;
-Image image13;
-
 
 class _FinancialServicesState extends State<FinancialServices> {
 
+  Image image1;
+  Image image2;
+  Image image3;
+  Image image4;
+  Image image5;
+  Image image6;
+  Image image7;
+  Image image8;
+  Image image9;
+  Image image10;
+  Image image11;
+  Image image12;
+  Image image13;
 
   var devicesrn;
   String pagename;
@@ -304,7 +305,122 @@ class _FinancialServicesState extends State<FinancialServices> {
     }
   }
 
+  Future<void> aepsstatuscheck() async {
 
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/CheckEkyc");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var status = dataa["Status"];
+      var msz = dataa["Message"];
+
+      if(status == true){
+
+        aepsactiviation();
+
+
+      }else if(msz == "REQUIREDOTP"){
+
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => Aepsekyc()));
+
+      }else if(msz == "REQUIREDSCAN"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (context) => Aepsekycscan()));
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  Future<void> aepsactiviation() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatusCheck");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var status = dataa["Response"];
+      var msz = dataa["Message"];
+
+      if(status == "Success"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Aepscheckbalance()));
+
+      }else if(status == "BOTHNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "AEPS",)));
+
+
+      }else if(status == "NOTOK"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "AEPS",)));
+
+      }else if(status == "ALLNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "AEPS",)));
+
+
+      }else if(msz == "OTPREQUIRED"){
+
+
+      }else if(msz == "PURCHASE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "AEPS",)));
+
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
 
   @override
   void initState() {
@@ -330,8 +446,6 @@ class _FinancialServicesState extends State<FinancialServices> {
     content: Text('You are not Authorized..',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
   );
 
-
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -351,6 +465,7 @@ class _FinancialServicesState extends State<FinancialServices> {
     precacheImage(image13.image, context);
 
   }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -606,8 +721,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: (){
-                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aepscheckbalance()));
-
+                              aepsstatuscheck();
                             },
                             icon:image12,
                             colors: Colors.white,

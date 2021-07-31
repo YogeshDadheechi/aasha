@@ -76,8 +76,9 @@ public class MainActivity extends FlutterActivity {
     private int foundPackCount = 0;
     private String foundPackName = "";
     private int listCount = 0;
-    String selectedPackage;
+    String selectedPackage = "";
     String Messge,MyDevice,Devicesrno,name1,mobileNo;
+    String aadhanum,consuname,bnkname,bnkidd,lat,longg,address,imeii,otp;
 
 
     private static MethodChannel.Result result;
@@ -123,6 +124,18 @@ public class MainActivity extends FlutterActivity {
 
                     }else if (call.method.equals("scandevice")){
 
+                        aadhanum = call.argument("aaadharnum").toString();
+                        consuname = call.argument("mobilnum").toString();
+                        mobileNo = call.argument("namee").toString();
+                        bnkname = call.argument("banknam").toString();
+                        bnkidd = call.argument("bankid").toString();
+
+                        lat = call.argument("lat").toString();
+                        longg = call.argument("long").toString();
+                        address = call.argument("address").toString();
+                        imeii = call.argument("imei").toString();
+                        otp = call.argument("otp").toString();
+                        date1 = call.argument("date").toString();
                         scaninger();
 
                     }
@@ -616,18 +629,18 @@ public class MainActivity extends FlutterActivity {
             if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
 
                 //================================================ Mantra Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
 
             }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
 
                 //================================================ Startek Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
                 //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
 
             }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
 
                 //============================================ Morpho Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================
@@ -704,10 +717,13 @@ public class MainActivity extends FlutterActivity {
                 rdList.add(argPackName + ": READY");
 
                 selectedPackage = argPackName;
+
+                result.success(selectedPackage);
                 /*result.success(selectedPackage);*/
 
 
             } else {
+
                 //rdList.add(argPackName + ": NOTREADY");
                 //imageView.setImageResource(R.drawable.dislike);
             }
@@ -718,6 +734,8 @@ public class MainActivity extends FlutterActivity {
 
 
             } else {
+
+
                 //rdList.add(argPackName + ": NOTREADY");
                 // imageView.setImageResource(R.drawable.dislike);
             }
@@ -733,22 +751,22 @@ public class MainActivity extends FlutterActivity {
         String jsonDataString;
 
         merchantTransactionId = date1;
-        adhaarNumber = "AadharNo";
+        adhaarNumber = aadhanum;
         indicatorforUID = "0";
-        nationalBankIdentificationNumber = "1111";
+        nationalBankIdentificationNumber = bnkidd;
         languageCode = "en";
-        latitude = "111111";
-        longitude = "55555";
+        latitude = lat;
+        longitude = longg;
         merchantTranId = date1;
         transactionAmount = "111";
         mobileNumber = mobileNo;
-        name = "username";
+        name = consuname;
         requestRemarks = "TN3000CA0006532";
         timestamp = date2;
-        otpnum = "otpinaadhar";
+        otpnum = otp;
         transactionType = "BE";
-        merchantUserName = "merchant_user_name";
-        merchantPin = "merchant_pin_number";
+        merchantUserName = "";
+        merchantPin = "";
         subMerchantId = "A2zsuvidhaa";
 
         Log.d("Tag111","insdie1");
@@ -768,10 +786,20 @@ public class MainActivity extends FlutterActivity {
         Log.d("json1", new Gson().toJson(captureAePsModels));
         jsonDataString = new Gson().toJson(captureAePsModels);
         String jsonDataString1 = new Gson().toJson(captureResponse);
+        String cardnumberORUIDd = new Gson().toJson(cardnumberORUID);
         Log.d("Tag5","insdie1");
 
         JsonParser parser = new JsonParser();
+
+        JsonObject requestJson11 = parser.parse(jsonDataString1).getAsJsonObject();
+
+        JsonObject cardnumberOR = parser.parse(cardnumberORUIDd).getAsJsonObject();
+
+        Log.d("jjjddd", String.valueOf(requestJson11));
+
         JsonObject requestJson = parser.parse(jsonDataString).getAsJsonObject();
+
+
         Log.d("jjj", String.valueOf(requestJson));
        /* WifiManager manager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         WifiInfo info = manager.getConnectionInfo();
@@ -814,19 +842,17 @@ public class MainActivity extends FlutterActivity {
                     encryptUsingPublicKeyData, hash, Imei, address, sessionKey, date2, requestJson, Bank_name,Devicesrno);
             aepsGetBalanceTask.execute();*/
 
+
         HashMap<String, String> hash_map = new HashMap<String, String>();
 
-        hash_map.put("0",encryptData);
-        hash_map.put("1",encryptUsingPublicKeyData);
-        hash_map.put("2",hash);
-        hash_map.put("3",sessionKey);
-        hash_map.put("4", String.valueOf(requestJson));
-        hash_map.put("5", Devicesrno);
-
-
-
+        hash_map.put("0",String.valueOf(requestJson11));
+        hash_map.put("1",String.valueOf(cardnumberOR));
 
         result.success(hash_map);
+
+
+
+
 
     }
 

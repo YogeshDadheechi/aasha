@@ -1,11 +1,6 @@
-import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:intl/intl.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:http/http.dart' as http;
-import 'package:encrypt/encrypt.dart' as encrypt;
 import '../dashboard.dart';
 
 class AddAccountAndWallet extends StatefulWidget {
@@ -18,203 +13,23 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
   bool savebtn = false;
   bool editbtn2 = true;
   bool savebtn2 = false;
-  TextEditingController JoindateController = TextEditingController();
-  TextEditingController FirmnameController = TextEditingController();
   TextEditingController NameController = TextEditingController();
   TextEditingController DobController = TextEditingController();
   TextEditingController MobileController = TextEditingController();
   TextEditingController EmailController = TextEditingController();
   TextEditingController PositionController = TextEditingController();
   TextEditingController BusinessController = TextEditingController();
-  TextEditingController AadhaarController = TextEditingController();
-  TextEditingController PenController = TextEditingController();
-  TextEditingController GstController = TextEditingController();
-  TextEditingController BusinessaddressController = TextEditingController();
-  TextEditingController StateController = TextEditingController();
-  TextEditingController DisctrictController = TextEditingController();
-  TextEditingController CityController = TextEditingController();
-  TextEditingController PinController = TextEditingController();
+  ScrollController listSlide = ScrollController();
 
 
-  String userid1 = "";
   String  name1 = "";
   String firmName1 = "";
   String mobile1 = "";
   String pinCode1 = "";
   String email1  = "";
-  String address1 = "";
-  String district1 = "";
-  String districtId1 = "";
-  String state1 = "";
-  String stateId1 = "";
-  String cityName1 = "";
-  String aadharNumber1 =  "";
-  String panNumber1 = "";
-  String gstNumber1 = "";
-  String status1 = "";
-  String moneyStatus1 = "";
-  String accountNumber1 = "";
-  String accHolder1 = "";
-  String accIfsc1 = "";
-  String bankname1 = "";
-  String bankAddress1 = "";
-  String joinDate1 = "";
   String dobDate1  = "";
-  String panPath1 = "";
-  String aadharFrontPath1 = "";
-  String aadharBackPath1  = "";
-  String registerPath1 = "";
-  String agreementPath1 = "";
-  String selfieShop1 = "";
-  String gstCertificatePath1 = "";
-  String retailerPhoto1 = "";
-  String checkAadharFrontPath1 = "";
-  String checkAadharbackpath1 = "";
-  String checkPanPath1 = "";
-  String checkSelfieShop1 = "" ;
-  String checkRegisterPath1 = "";
-  String checkServiceAgrementPath1 = "";
-  String aadharStatus1 = "";
-  String panStatus1 = "";
-  String selfieShopStatus1  = "";
   String businessType1 = "";
   String businessTypeCode1 = "";
-  String serviceAgreeStatus1 = "";
-
-  String pinNumber1 = "1234";
-  String password1  =  "123456";
-
-  String dateNow = "";
-  String dobNow = "";
-  /*File  _image;
-  File _cameraImage;*/
-
-  Future<void> remProfile() async {
-
-    final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-
-    String token = a;
-
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/v1.1/data/Rem_profile");
-    final http.Response response = await http.get(
-      url,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      var dataa1 = json.decode(response.body);
-      var result = dataa1["data"];
-      var keyy = dataa1["value1"];
-      var vii = dataa1["value2"];
-
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-
-      final decrypted1 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(result), iv: iv);
-
-      var data2 = json.decode(decrypted1);
-
-
-      userid1 = data2["UserID"];
-      name1 = data2["Name"];
-      firmName1 = data2["firmName"];
-      mobile1 = data2["Mobile"];
-      pinCode1 = data2["PIN"];
-      email1 = data2["Email"];
-      address1 = data2["Address"];
-      district1 = data2["District"];
-      districtId1 = data2["DistrictID"].toString();
-      state1 = data2["State"];
-      stateId1 = data2["StateID"].toString();
-      cityName1 = data2["Cityname"];
-      aadharNumber1 = data2["Aadhar"];
-      panNumber1 = data2["PAN"];
-      gstNumber1 = data2["GST"];
-      status1 = data2["Status"];
-      moneyStatus1 = data2["MoneySts"].toString();
-      accountNumber1 = data2["Bankaccountno"];
-      accHolder1 = data2["accountholder"];
-      accIfsc1 = data2["Ifsccode"];
-      bankname1 = data2["bankname"];
-      bankAddress1 = data2["bankAddress"];
-      joinDate1 = data2["JoinDate"];
-      dobDate1 = data2["dob"];
-      checkRegisterPath1 = data2["chkRegistractioncertificatepath"].toString();
-      checkServiceAgrementPath1 = data2["chkserviceagreementpath"].toString();
-      checkPanPath1 = data2["chkpanpath"].toString();
-      checkAadharFrontPath1 = data2["chkaadharfront"].toString();
-      checkAadharbackpath1 = data2["chkaadharback"].toString();
-      checkSelfieShop1 = data2["chkShopwithSalfie"].toString();
-      aadharStatus1 = data2["aadharsts"];
-      panStatus1 = data2["PSAStatus"];
-      retailerPhoto1 = data2["Photo"].toString();
-      panPath1 = data2["pancardPath"].toString();
-      aadharBackPath1 = data2["aadharcardBacksidePath"].toString();
-      aadharFrontPath1 = data2["aadharcardPath"].toString();
-      selfieShop1 = data2["ShopwithSalfie"].toString();
-      selfieShopStatus1 = data2["ShopwithSalfieStatus"];
-      serviceAgreeStatus1 = data2["Iserviceagreementtatus"].toString();
-      businessType1 = data2["BusinessType"];
-      businessTypeCode1 = data2["BusinessTypeCode"];
-
-      DateTime dateJoin = DateTime.parse(joinDate1);
-      dateNow = DateFormat.yMd().format(dateJoin);
-
-      /* DateTime dobJoin = DateTime.parse(dobDate1);
-      dobNow = DateFormat.yMd().format(dobJoin);*/
-
-      setState(() {
-
-        checkAadharFrontPath1;
-
-        JoindateController.text = joinDate1;
-        FirmnameController.text = firmName1;
-        NameController.text = name1;
-        MobileController.text = mobile1;
-        DobController.text = dobDate1;
-        EmailController.text = email1;
-        PositionController.text = businessType1;
-        BusinessController.text = businessTypeCode1;
-        AadhaarController.text = aadharNumber1;
-        PenController.text = panNumber1;
-        GstController.text = gstNumber1;
-        BusinessaddressController.text = address1;
-        StateController.text = state1;
-        DisctrictController.text = district1;
-        CityController.text = cityName1;
-        PinController.text = pinCode1;
-
-
-
-
-      });
-
-
-    } else {
-      throw Exception('Failed to load themes');
-    }
-
-
-  }
-
-  @override
-  TextEditingController _textController = TextEditingController();
-  ScrollController listSlide = ScrollController();
-
 
 
   @override
@@ -224,11 +39,10 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
         child: SimpleAppBarWidget(
           title:Align(
               alignment:  Alignment(-.3, 0),
-              child: Text("Add  Account & Add Wallet",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text("Add Account & Add Wallet",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: Column(
               children: [
-
                 Visibility(
                   visible: editbtn,
                   child:Container(
@@ -308,8 +122,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                               ),
                             ),
                             ListView.builder(
+                              controller: listSlide,
                               shrinkWrap: true,
-                              itemCount: 2,
+                              itemCount: 3,
                               padding: EdgeInsets.zero,
                               scrollDirection: Axis.vertical,
                               itemBuilder: (BuildContext context, int index) {
@@ -867,6 +682,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                               ),
                             ),
                             ListView.builder(
+                              controller: listSlide,
                               shrinkWrap: true,
                               itemCount: 2,
                               padding: EdgeInsets.zero,

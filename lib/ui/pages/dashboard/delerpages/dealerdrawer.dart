@@ -5,6 +5,7 @@ import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/dealerProfile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/masterInfo.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
@@ -132,7 +133,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                             onPressed: (){
                               Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => Profile())
+                                  MaterialPageRoute(builder: (_) => DealerProfile())
                               );
                             },
                             child: Container(

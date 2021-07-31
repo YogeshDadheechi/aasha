@@ -35,6 +35,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   String firmname = "";
   String adminfirmname = "";
   String balance = "";
+  String posBalance = "";
   String photo = "";
   String header = "";
   List users = [];
@@ -65,7 +66,8 @@ class _DashboardState extends State<DealermaninDashboard> {
       var vii = data["vvvv"];
       var firmnamee = data["frmanems"];
       var remainbal = data["remainbal"];
-      var photoo = data["photoss"];
+      var posremain = data["posremain"];
+     /* var photoo = data["photoss"];*/
       var passcode = data["passcodests"]["Status"];
       users = dataa["newservices"];
 
@@ -84,15 +86,20 @@ class _DashboardState extends State<DealermaninDashboard> {
       encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
       final decrypted2 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+      final decrypted4 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(posremain), iv: iv);
+     /* final decrypted3 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);*/
 
-      /* firmname = decrypted1.toString();*/
-      balance = decrypted2.toString();
-      /* photo = decrypted3.toString();*/
+       firmname = decrypted1.toString();
+       balance = decrypted2.toString();
+       posBalance = decrypted4.toString();
+       /*photo = decrypted3.toString();*/
 
       /* final prefs = await SharedPreferences.getInstance();
-      prefs.setString('dpPhoto', photo);*/
+       prefs.setString('dealerDpPhoto', photo);
+       prefs.setString('dealerRemain', balance);
+       prefs.setString('dealerPos', posBalance);*/
 
     } else {
       throw Exception('Failed to load themes');
@@ -173,7 +180,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                               fontSize: 8
                           ),),
                         SizedBox(height: 2,),
-                        Text(balance,style: TextStyle(color: Colors.white,fontSize: 12),),
+                        Text(balance.toString(),style: TextStyle(color: Colors.white,fontSize: 12),),
                       ],
                     ),
                   ),
@@ -196,8 +203,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                             fontSize: 8
                         ),),
                       SizedBox(height: 2,),
-                      Text(
-                        "300",
+                      Text(posBalance.toString(),
                         style: TextStyle(
                             color: Colors.white,fontSize: 12
                         ),
@@ -283,6 +289,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
 
   String balance = "";
+
 
   Future<void> dealerdetails() async {
 

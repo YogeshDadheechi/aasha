@@ -224,11 +224,10 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
         child: SimpleAppBarWidget(
           title:Align(
               alignment:  Alignment(-.3, 0),
-              child: Text("Add Account & Add Wallet",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text("Add  Account & Add Wallet",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: Column(
               children: [
-
 
                 Visibility(
                   visible: editbtn,

@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:http/http.dart'as http;
 import '../dashboard.dart';
 
 class AddAccountAndWallet extends StatefulWidget {
@@ -9,16 +14,29 @@ class AddAccountAndWallet extends StatefulWidget {
 }
 
 class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
+
+  List dealerAccountList = [];
+  List dealerWalletList = [];
+
+  String accountId = "";
+  String walletId = "";
+
   bool editbtn = true;
   bool savebtn = false;
   bool editbtn2 = true;
   bool savebtn2 = false;
-  TextEditingController NameController = TextEditingController();
-  TextEditingController DobController = TextEditingController();
-  TextEditingController MobileController = TextEditingController();
-  TextEditingController EmailController = TextEditingController();
-  TextEditingController PositionController = TextEditingController();
-  TextEditingController BusinessController = TextEditingController();
+  TextEditingController bankNameController = TextEditingController();
+  TextEditingController ifscCodeController = TextEditingController();
+  TextEditingController accHoldername = TextEditingController();
+  TextEditingController accNumberController = TextEditingController();
+  TextEditingController branchController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController acctypeController = TextEditingController();
+
+  TextEditingController walletHolderController = TextEditingController();
+  TextEditingController walletNameController  = TextEditingController();
+  TextEditingController walletNumberController = TextEditingController();
+
   ScrollController listSlide = ScrollController();
 
 
@@ -30,6 +48,285 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
   String dobDate1  = "";
   String businessType1 = "";
   String businessTypeCode1 = "";
+
+
+  Future<void> dealerAccountWalletInfo() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/dealer_BankInfo");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var bankAccount = data["banklist"];
+      var bankWallet = data["Walletlis"];
+
+
+      setState(() {
+
+        dealerAccountList = bankAccount;
+        dealerWalletList = bankWallet;
+
+      });
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+  Future<void> dealerAddBankAccount(String bankName,String branch,String ifscCode,
+      String accNumber,String accType,String accHolder,String city) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Bank",{
+      "Banknm" : bankName,
+      "BranchName" : branch,
+      "ifsccode" : ifscCode,
+      "accountno" : accNumber,
+      "accounttype" : accType,
+      "accountholder" : accHolder,
+      "City":city,
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: "Add",
+                title: status,
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => AddAccountAndWallet()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: "Not Add",
+                title: status,
+                icon: Icons.cancel,
+                onpress: () {
+                  setState(() {
+
+                  });
+
+                  Navigator.of(context).pop();
+
+
+                },
+              );
+            });
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+  Future<void> dealerAddBankWallet(String walletname,String walletno,String walletHolder,) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Bank",{
+      "walletnm" : walletname,
+      "walletno" : walletno,
+      "walletholdername" : walletHolder,
+
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["banklist"];
+      var bankWallet = data["Walletlis"];
+
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: "Add",
+                title: status,
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => AddAccountAndWallet()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: "Not Add",
+                title: status,
+                icon: Icons.cancel,
+                onpress: () {
+                  setState(() {
+
+                  });
+
+                  Navigator.of(context).pop();
+
+
+                },
+              );
+            });
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+  Future<void> dealerDeleatWalletAcc(String delete) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/Delet_dealer_bank",{
+      "id":delete,
+
+    });
+    final http.Response response = await http.delete(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: "Delete",
+                title: status,
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => AddAccountAndWallet()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: "Not Delete",
+                title: status,
+                icon: Icons.cancel,
+                onpress: () {
+                  setState(() {
+
+                  });
+
+                  Navigator.of(context).pop();
+
+
+                },
+              );
+            });
+      }
+
+
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    dealerAccountWalletInfo();
+
+  }
+
+
 
 
   @override
@@ -124,175 +421,203 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                             ListView.builder(
                               controller: listSlide,
                               shrinkWrap: true,
-                              itemCount: 3,
+                              itemCount: dealerAccountList.length,
                               padding: EdgeInsets.zero,
                               scrollDirection: Axis.vertical,
                               itemBuilder: (BuildContext context, int index) {
-                                return Container(
-                                  margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                  padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                      border: Border.all(
+                                return Stack(
+                                  children: [
+
+                                    Container(
+                                      margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                      padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
                                             color: PrimaryColor.withOpacity(0.1),
                                             width: 1,
                                           )),
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        padding: EdgeInsets.only(top: 5, bottom: 5),
-                                        decoration: BoxDecoration(
-                                            border: Border(
-                                                bottom: BorderSide(
-                                                  color: PrimaryColor.withOpacity(0.1),
-                                                  width: 1,
-                                                ))),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Bank Name",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Text(
-                                                  "IFSC Code",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.right,
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                                            decoration: BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                      color: PrimaryColor.withOpacity(0.1),
+                                                      width: 1,
+                                                    ))),
+                                            child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Expanded(
-                                                  child:name1 == null ? DoteLoader():  Text(name1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.left,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Bank Name",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Text(
+                                                      "IFSC Code",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.right,
+                                                    ),
+
+
+                                                  ],
                                                 ),
-                                                Expanded(
-                                                  child:dobDate1 == null ? DoteLoader():  Text(dobDate1,style: TextStyle(
-                                                      fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.right,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: EdgeInsets.only(top: 5, bottom: 5),
-                                        decoration: BoxDecoration(
-                                            border: Border(
-                                                bottom: BorderSide(
-                                                  color: PrimaryColor.withOpacity(0.1),
-                                                  width: 1,
-                                                ))),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Account Holder Name",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Text(
-                                                  "Account No",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.right,
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Expanded(
+                                                      child:dealerAccountList[index]["banknm"] == null ? DoteLoader():  Text(dealerAccountList[index]["banknm"],
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.left,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child:dealerAccountList[index]["ifsccode"].toString() == null ? DoteLoader():  Text(dealerAccountList[index]["ifsccode"].toString(),style: TextStyle(
+                                                          fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.right,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ],
                                             ),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          ),
+                                          Container(
+                                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                                            decoration: BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                      color: PrimaryColor.withOpacity(0.1),
+                                                      width: 1,
+                                                    ))),
+                                            child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Expanded(
-                                                  child: mobile1 == null ? DoteLoader(): Text(mobile1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.left,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Account Holder Name",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Text(
+                                                      "Account No",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.right,
+                                                    ),
+                                                  ],
                                                 ),
-                                                Expanded(
-                                                  child:email1 == null ? DoteLoader():  Text(email1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.right,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: EdgeInsets.only(top: 5, bottom: 5),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Branch",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Text(
-                                                  "Account Type",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.right,
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Expanded(
+                                                      child: dealerAccountList[index]["holdername"] == null ? DoteLoader(): Text(dealerAccountList[index]["holdername"],
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.left,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child:dealerAccountList[index]["acno"].toString() == null ? DoteLoader():  Text(dealerAccountList[index]["acno"].toString(),
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.right,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ],
                                             ),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          ),
+                                          Container(
+                                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                                            child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Expanded(
-                                                  child:businessType1 == null ? DoteLoader():  Text(businessType1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.left,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Branch",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Text(
+                                                      "Account Type",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.right,
+                                                    ),
+                                                  ],
                                                 ),
-                                                Expanded(
-                                                  child:businessTypeCode1 == null ? DoteLoader():  Text(businessTypeCode1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.right,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Expanded(
+                                                      child:dealerAccountList[index]["address"] == null ? DoteLoader():  Text(dealerAccountList[index]["address"],
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.left,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child:dealerAccountList[index]["actype"] == null ? DoteLoader():  Text(dealerAccountList[index]["actype"],
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.right,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                    Positioned(
+                                      top: -0,
+                                      right: -1,
+                                      child: GestureDetector(
+                                        child: Icon(
+                                          Icons.cancel,
+                                          size: 16,
+                                          color: Colors.red,
+
+                                        ),
+                                        onTap: (){
+
+                                          accountId = dealerAccountList[index]["idno"].toString();
+
+                                          dealerDeleatWalletAcc(accountId);
+
+
+
+                                        },
+                                      ),
+                                    )
+                                  ],
                                 );
                               },
                             ),
@@ -360,6 +685,10 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               editbtn = true;
                                               savebtn = false;
 
+                                              dealerAddBankAccount(bankNameController.text,branchController.text,
+                                              ifscCodeController.text,accNumberController.text,acctypeController.text,
+                                                  accHoldername.text,cityController.text);
+
                                             });
                                           },
                                           child:Row(
@@ -408,7 +737,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: NameController,
+                                                controller: bankNameController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -436,7 +765,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: DobController,
+                                                controller: ifscCodeController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -481,7 +810,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: MobileController,
+                                                controller: accHoldername,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -508,7 +837,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: EmailController,
+                                                controller: accNumberController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -547,7 +876,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: PositionController,
+                                                controller: branchController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -574,7 +903,46 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: BusinessController,
+                                                controller: acctypeController,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black
+                                                ),
+                                                decoration: InputDecoration(
+                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "City",
+                                              style: TextStyle(
+                                                fontSize: 10,),
+                                              textAlign: TextAlign.left,
+                                            ),
+                                            Container(
+                                              height: 30,
+                                              child: TextField(
+                                                controller: cityController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -684,106 +1052,131 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                             ListView.builder(
                               controller: listSlide,
                               shrinkWrap: true,
-                              itemCount: 2,
+                              itemCount: dealerWalletList.length,
                               padding: EdgeInsets.zero,
                               scrollDirection: Axis.vertical,
                               itemBuilder: (BuildContext context, int index) {
-                                return Container(
-                                  margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                  padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      border: Border.all(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      )),
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        padding: EdgeInsets.only(top: 5, bottom: 5),
-                                        decoration: BoxDecoration(
-                                            border: Border(
-                                                bottom: BorderSide(
-                                                  color: PrimaryColor.withOpacity(0.1),
-                                                  width: 1,
-                                                ))),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Company Name: ",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Expanded(
-                                                  child:name1 == null ? DoteLoader():  Container(
-                                                    alignment: Alignment.centerRight,
-                                                    child: Text(name1,
-                                                      style: TextStyle(
-                                                          fontSize: 14,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.left,
-                                                      overflow: TextOverflow.clip,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: EdgeInsets.only(top: 5, bottom: 5),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Wallet No.",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Text(
-                                                  "Wallet Holder",
-                                                  style: TextStyle(
-                                                    fontSize: 10,),
-                                                  textAlign: TextAlign.right,
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                return Stack(
+                                  children: [
+                                    Container(
+                                      margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                      padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.1),
+                                            width: 1,
+                                          )),
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                                            decoration: BoxDecoration(
+                                                border: Border(
+                                                    bottom: BorderSide(
+                                                      color: PrimaryColor.withOpacity(0.1),
+                                                      width: 1,
+                                                    ))),
+                                            child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Expanded(
-                                                  child: mobile1 == null ? DoteLoader(): Text(mobile1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.left,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child:email1 == null ? DoteLoader():  Text(email1,
-                                                    style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold),
-                                                    textAlign: TextAlign.right,
-                                                    overflow: TextOverflow.clip,
-                                                  ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Company Name: ",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Expanded(
+                                                      child:name1 == null ? DoteLoader():  Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Text(name1,
+                                                          style: TextStyle(
+                                                              fontSize: 14,fontWeight: FontWeight.bold),
+                                                          textAlign: TextAlign.left,
+                                                          overflow: TextOverflow.clip,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                          Container(
+                                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Wallet No.",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Text(
+                                                      "Wallet Holder",
+                                                      style: TextStyle(
+                                                        fontSize: 10,),
+                                                      textAlign: TextAlign.right,
+                                                    ),
+                                                  ],
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Expanded(
+                                                      child: mobile1 == null ? DoteLoader(): Text(mobile1,
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.left,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child:email1 == null ? DoteLoader():  Text(email1,
+                                                        style: TextStyle(
+                                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                                        textAlign: TextAlign.right,
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                    Positioned(
+                                      top: -0,
+                                      right: -1,
+                                      child: GestureDetector(
+                                        child: Icon(
+                                          Icons.cancel,
+                                          size: 16,
+                                          color: Colors.red,
+
+                                        ),
+                                        onTap: (){
+
+                                          accountId = dealerWalletList[index]["walletid"].toString();
+
+                                          dealerDeleatWalletAcc(accountId);
+
+
+
+                                        },
+                                      ),
+                                    )
+                                  ],
                                 );
                               },
                             ),
@@ -851,6 +1244,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               editbtn2 = true;
                                               savebtn2 = false;
 
+                                              dealerAddBankWallet(walletNameController.text, walletNumberController.text,
+                                                  walletHolderController.text);
+
                                             });
                                           },
                                           child:Row(
@@ -890,7 +1286,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Company Name",
+                                              "wallet Holder Name",
                                               style: TextStyle(
                                                 fontSize: 10,),
                                               textAlign: TextAlign.left,
@@ -899,7 +1295,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: NameController,
+                                                controller: walletHolderController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -939,7 +1335,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: MobileController,
+                                                controller: walletNumberController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black
@@ -958,7 +1354,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Wallet Holder",
+                                              "Wallet Name",
                                               style: TextStyle(
                                                 fontSize: 10,),
                                               textAlign: TextAlign.left,
@@ -966,7 +1362,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                             Container(
                                               height: 30,
                                               child: TextField(
-                                                controller: EmailController,
+                                                controller: walletNameController,
                                                 style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.black

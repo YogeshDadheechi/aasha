@@ -118,7 +118,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
         barrierDismissible: false,
         context: context,
         builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setStatee){
+          return StatefulBuilder(builder: (context, setState){
             return Container(
               color: Colors.black.withOpacity(0.8),
               child: AlertDialog(
@@ -126,26 +126,15 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                 titlePadding: EdgeInsets.all(0),
                 contentPadding: EdgeInsets.only(left: 10,right: 10),
                 title: Container(
-                  child: Column(
+                  color:PrimaryColor.withOpacity(0.8),
+                  padding: EdgeInsets.all(10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        color:PrimaryColor,
-                        padding: EdgeInsets.only(top: 8,),
-                        child: Container(
-                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                          color: PrimaryColor,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                child: Text('Select Operator'.toUpperCase(),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ],
-                          ),
-
+                      Expanded(
+                        child: Text('Select Operator'.toUpperCase(),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],
@@ -165,44 +154,27 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: TextButton(
-                                  style: ButtonStyle(
-                                    overlayColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    shadowColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    backgroundColor: MaterialStateProperty
-                                        .all(Colors.transparent),
-                                    padding: MaterialStateProperty.all(
-                                        EdgeInsets.all(0)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-
-                                      receive = operatorList[index] == null ?"":operatorList[index];
-
-                                      dealerOperatorCommision(receive);
-
-                                    });
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.only(top: 5),
-                                    alignment: Alignment.centerLeft,
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment
-                                          .start,
-                                      children: [
-                                        Text(operatorList[index]== null ? "":operatorList[index]
-                                          ,textAlign: TextAlign.left,
-                                          style: TextStyle(
-                                              color: PrimaryColor),),
-
-                                        Container(
-                                          margin: EdgeInsets.only(top: 5),
-                                          height: 1,
-                                          color: PrimaryColor,)
-                                      ],
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.only(left: 10,right: 10),
+                                  decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
+                                  child: TextButton(
+                                    style: ButtonStyle(
+                                      overlayColor: MaterialStateProperty.all(Colors.transparent),
+                                      shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                                      padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        receive = operatorList[index] == null ?"":operatorList[index];
+                                        dealerOperatorCommision(receive);});
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(operatorList[index]== null ? "":operatorList[index],
+                                        style: TextStyle(color: PrimaryColor),),
                                     ),
                                   ),
                                 ),
@@ -324,12 +296,11 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                               top: 0.5,bottom: 0.5),
                                           child: Container(
                                             color:Colors.white.withOpacity(0.5),
-                                            padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                            padding: EdgeInsets.only(top: 0, bottom: 0, left: 5, right: 5),
                                             child: Column(
                                               mainAxisAlignment: MainAxisAlignment.center,
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
                                                 Row(
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
@@ -347,20 +318,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Verify Commission",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["VerifyComm"].toString() == null ? "": operatorInfoList[index]["VerifyComm"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 1000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_1000"].toString() == null ? "":  operatorInfoList[index]["comm_1000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_1000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_1000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -373,20 +344,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 2000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_2000"].toString() == null ? "":  operatorInfoList[index]["comm_2000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_2000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_2000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 3000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_3000"].toString() == null ? "":  operatorInfoList[index]["comm_3000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_3000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_3000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -399,20 +370,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 4000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_4000"].toString() == null ? "":  operatorInfoList[index]["comm_4000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_4000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_4000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 5000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_5000"].toString() == null ? "":  operatorInfoList[index]["comm_5000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_5000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_5000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -425,20 +396,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 6000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_6000"].toString() == null ? "":  operatorInfoList[index]["comm_6000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_6000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_6000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 7000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_7000"].toString() == null ? "":  operatorInfoList[index]["comm_7000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_7000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_7000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -451,20 +422,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 8000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_8000"].toString() == null ? "":  operatorInfoList[index]["comm_8000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_8000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_8000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 9000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_9000"].toString() == null ? "":  operatorInfoList[index]["comm_9000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_9000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_9000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -477,20 +448,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 10000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_10000"].toString() == null ? "":  operatorInfoList[index]["comm_10000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_10000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_10000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 11000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_11000"].toString() == null ? "":  operatorInfoList[index]["comm_11000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_11000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_11000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -503,20 +474,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 12000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_12000"].toString() == null ? "":  operatorInfoList[index]["comm_12000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_12000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_12000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 13000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_13000"].toString() == null ? "":  operatorInfoList[index]["comm_13000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_13000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_13000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -529,20 +500,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 14000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_14000"].toString() == null ? "":  operatorInfoList[index]["comm_14000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_14000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_14000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 15000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_15000"].toString() == null ? "":  operatorInfoList[index]["comm_15000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_15000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_15000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -555,20 +526,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 16000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_16000"].toString() == null ? "":  operatorInfoList[index]["comm_16000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_16000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_16000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 17000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_17000"].toString() == null ? "":  operatorInfoList[index]["comm_17000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_17000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_17000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -581,20 +552,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 18000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_18000"].toString() == null ? "":  operatorInfoList[index]["comm_18000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_18000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_18000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 19000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_19000"].toString() == null ? "":  operatorInfoList[index]["comm_19000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_19000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_19000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -607,20 +578,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 20000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_20000"].toString() == null ? "":  operatorInfoList[index]["comm_20000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_20000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_20000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 21000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_21000"].toString() == null ? "":  operatorInfoList[index]["comm_21000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_21000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_21000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -633,20 +604,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 22000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_22000"].toString() == null ? "":  operatorInfoList[index]["comm_22000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_22000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_22000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 23000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_23000"].toString() == null ? "":  operatorInfoList[index]["comm_23000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_23000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_23000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -659,20 +630,20 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                   Text("Commission 24000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_24000"].toString() == null ? "":  operatorInfoList[index]["comm_24000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_24000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_24000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
                                                                   Text("Commission 25000",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                   ),
-                                                                  Text(operatorInfoList[index]["comm_25000"].toString() == null ? "":  operatorInfoList[index]["comm_25000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_25000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_25000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                             ),
@@ -697,7 +668,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             ),
                           ],
                         ):
-                        receive == "AEPS" ?Column(
+                        receive == "AePS" ?Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -754,12 +725,12 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                                       children: [
-                                                                        Text("aadharpay",overflow: TextOverflow.ellipsis,
+                                                                        Text("Aadhaar Pay",overflow: TextOverflow.ellipsis,
                                                                           maxLines: 1,
                                                                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                           textAlign: TextAlign.center,
                                                                         ),
-                                                                        Text("ministatement",overflow: TextOverflow.ellipsis,
+                                                                        Text("Mini Statement",overflow: TextOverflow.ellipsis,
                                                                           maxLines: 1,
                                                                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                           textAlign: TextAlign.center,
@@ -1405,7 +1376,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                               Expanded(
                                                 child: Container(
                                                   alignment: Alignment.centerRight,
-                                                  child: Text(operatorInfoList[index]["Commission"].toString() == null ? "": operatorInfoList[index]["Commission"].toString(),
+                                                  child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
                                                     overflow: TextOverflow.ellipsis,
                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                 ),

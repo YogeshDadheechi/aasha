@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -118,7 +119,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
         barrierDismissible: false,
         context: context,
         builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setStatee){
+          return StatefulBuilder(builder: (context, setState){
             return Container(
               color: Colors.black.withOpacity(0.8),
               child: AlertDialog(
@@ -126,26 +127,15 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                 titlePadding: EdgeInsets.all(0),
                 contentPadding: EdgeInsets.only(left: 10,right: 10),
                 title: Container(
-                  child: Column(
+                  color:PrimaryColor.withOpacity(0.8),
+                  padding: EdgeInsets.all(10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        color:PrimaryColor,
-                        padding: EdgeInsets.only(top: 8,),
-                        child: Container(
-                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                          color: PrimaryColor,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                child: Text('Select Operator'.toUpperCase(),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ],
-                          ),
-
+                      Expanded(
+                        child: Text('Select Category'.toUpperCase(),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],
@@ -165,44 +155,27 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: TextButton(
-                                  style: ButtonStyle(
-                                    overlayColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    shadowColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    backgroundColor: MaterialStateProperty
-                                        .all(Colors.transparent),
-                                    padding: MaterialStateProperty.all(
-                                        EdgeInsets.all(0)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-
-                                      receive = operatorList[index] == null ?"":operatorList[index];
-
-                                      dealerOperatorCommision(receive);
-
-                                    });
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.only(top: 5),
-                                    alignment: Alignment.centerLeft,
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment
-                                          .start,
-                                      children: [
-                                        Text(operatorList[index]== null ? "":operatorList[index]
-                                          ,textAlign: TextAlign.left,
-                                          style: TextStyle(
-                                              color: PrimaryColor),),
-
-                                        Container(
-                                          margin: EdgeInsets.only(top: 5),
-                                          height: 1,
-                                          color: PrimaryColor,)
-                                      ],
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.only(left: 10,right: 10),
+                                  decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
+                                  child: TextButton(
+                                    style: ButtonStyle(
+                                      overlayColor: MaterialStateProperty.all(Colors.transparent),
+                                      shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                                      padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        receive = operatorList[index] == null ?"":operatorList[index];
+                                        dealerOperatorCommision(receive);});
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(operatorList[index]== null ? "":operatorList[index],
+                                        style: TextStyle(color: PrimaryColor),),
                                     ),
                                   ),
                                 ),
@@ -220,7 +193,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
 
   }
 
-  ScrollController _controllerList = new ScrollController();
+  ScrollController listScroll = ScrollController();
 
 
 
@@ -230,1082 +203,1154 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Operator Commision",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text("Operator Commission",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
-        child: Container(
-          child: Container(
-            color: Colors.white,
-            child: StickyHeader(
-                header: Container(
-                  color: PrimaryColor.withOpacity(0.8),
-                  margin: EdgeInsets.only(bottom: 10),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        color: Colors.white,
-                        margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                        child: OutlineButton(
-                          shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                          splashColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          clipBehavior: Clip.none,
-                          autofocus: false,
-                          color:Colors.transparent ,
-                          highlightColor:Colors.transparent ,
-                          highlightedBorderColor: PrimaryColor,
-                          focusColor:PrimaryColor ,
-                          padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                          borderSide: BorderSide(width: 1,color: PrimaryColor),
-                          onPressed: operatorCommisiondialog,
-                          child: Container(
-                            child: Row(
-                              children: [
-                                Expanded(child: Text(receive,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                              ],
-                            ),
-                          ),
-                        ),
+        child: Column(children: [
+          Container(
+            color: PrimaryColor.withOpacity(0.8),
+            margin: EdgeInsets.only(bottom: 10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Container(
+                  height: 45,
+                  margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
+                  child: OutlineButton(
+                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                    splashColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    clipBehavior: Clip.none,
+                    autofocus: false,
+                    color:Colors.transparent ,
+                    highlightColor:Colors.transparent ,
+                    highlightedBorderColor: PrimaryColor,
+                    focusColor:PrimaryColor ,
+                    padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
+                    borderSide: BorderSide(width: 1,color: Colors.white),
+                    onPressed: operatorCommisiondialog,
+                    child: Container(
+                      child: Row(
+                        children: [
+                          Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
+                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                        ],
                       ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 20,right: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),textAlign: TextAlign.start,)),
-                            Expanded(child: Text("Operaor Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),textAlign: TextAlign.center,)),
-                            Expanded(child: Text(" Commision \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),textAlign: TextAlign.end,)),
-
-                          ],
-                        ),
-                      )
-
-                    ],
+                    ),
                   ),
                 ),
-                content: receive == "Money" ?Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    operatorInfoList.length == 0 ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
-                      ],
-                    ): ListView.builder(
-                        controller: _controllerList,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.vertical,
-                        itemCount:operatorInfoList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return Column(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: PrimaryColor.withOpacity(0.08),
-                                      blurRadius: .5,
-                                      spreadRadius: 1,
-                                      offset:
-                                      Offset(.0, .0), // shadow direction: bottom right
-                                    )
-                                  ],
-                                ),
-                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                child: Container(
-                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                      top: 0.5,bottom: 0.5),
-                                  child: Container(
-                                    color:Colors.white.withOpacity(0.5),
-                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: Container(
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                  children: [
-                                                    Text("VerifyComm",overflow: TextOverflow.ellipsis,
-                                                       maxLines: 1,
-                                                       style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                       textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_1000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_2000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_3000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_4000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_5000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_6000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_7000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_8000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
 
-                                                    Text("comm_9000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_10000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_11000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_12000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_13000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_14000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_15000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_16000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_17000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_18000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_19000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_20000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_21000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_22000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_23000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_24000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                    Text("comm_25000",overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-
-
-
-
-
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                  border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-                                                ),
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    Text(operatorInfoList[index]["VerifyComm"].toString() == null ? "": operatorInfoList[index]["VerifyComm"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_1000"].toString() == null ? "":  operatorInfoList[index]["comm_1000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_2000"].toString() == null ? "":  operatorInfoList[index]["comm_2000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_3000"].toString() == null ? "":  operatorInfoList[index]["comm_3000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_4000"].toString() == null ? "":  operatorInfoList[index]["comm_4000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_5000"].toString() == null ? "":  operatorInfoList[index]["comm_5000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_6000"].toString() == null ? "":  operatorInfoList[index]["comm_6000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_7000"].toString() == null ? "":  operatorInfoList[index]["comm_7000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_8000"].toString() == null ? "":  operatorInfoList[index]["comm_8000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_9000"].toString() == null ? "":  operatorInfoList[index]["comm_9000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_10000"].toString() == null ? "":  operatorInfoList[index]["comm_10000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_11000"].toString() == null ? "":  operatorInfoList[index]["comm_11000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_12000"].toString() == null ? "":  operatorInfoList[index]["comm_12000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_13000"].toString() == null ? "":  operatorInfoList[index]["comm_13000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_14000"].toString() == null ? "":  operatorInfoList[index]["comm_14000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_15000"].toString() == null ? "":  operatorInfoList[index]["comm_15000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_16000"].toString() == null ? "":  operatorInfoList[index]["comm_16000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_17000"].toString() == null ? "":  operatorInfoList[index]["comm_17000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_18000"].toString() == null ? "":  operatorInfoList[index]["comm_18000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_19000"].toString() == null ? "":  operatorInfoList[index]["comm_19000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_20000"].toString() == null ? "":  operatorInfoList[index]["comm_20000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_21000"].toString() == null ? "":  operatorInfoList[index]["comm_21000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_22000"].toString() == null ? "":  operatorInfoList[index]["comm_22000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_23000"].toString() == null ? "":  operatorInfoList[index]["comm_23000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_24000"].toString() == null ? "":  operatorInfoList[index]["comm_24000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    Text(operatorInfoList[index]["comm_25000"].toString() == null ? "":  operatorInfoList[index]["comm_25000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-
-
-
-                                          ],
-                                        ),
-                                        SizedBox(
-                                          height: 5,
-                                        )
-                                      ],
-
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                height: 5,
-                              )
-                            ],
-                          );
-
-                        }
-                    ),
-                  ],
-                ):
-                receive == "AEPS" ?Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    operatorInfoList.length == 0 ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
-                      ],
-                    ): ListView.builder(
-                        controller: _controllerList,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.vertical,
-                        itemCount:operatorInfoList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return Column(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: PrimaryColor.withOpacity(0.08),
-                                      blurRadius: .5,
-                                      spreadRadius: 1,
-                                      offset:
-                                      Offset(.0, .0), // shadow direction: bottom right
-                                    )
-                                  ],
-                                ),
-                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                child: Container(
-                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                      top: 0.5,bottom: 0.5),
-                                  child: Container(
-                                    color:Colors.white.withOpacity(0.5),
-                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: Container(
-                                                child: Column(
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                      children: [
-                                                        Expanded(
-                                                          child: Container(
-                                                            child: Column(
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              mainAxisAlignment: MainAxisAlignment.center,
-                                                              children: [
-                                                                Text("aadharpay",overflow: TextOverflow.ellipsis,
-                                                                  maxLines: 1,
-                                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                                  textAlign: TextAlign.center,
-                                                                ),
-                                                                Text("ministatement",overflow: TextOverflow.ellipsis,
-                                                                  maxLines: 1,
-                                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                                  textAlign: TextAlign.center,
-                                                                ),
-
-
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        Expanded(
-                                                          child: Container(
-                                                            decoration: BoxDecoration(
-                                                              border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                                  right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-                                                            ),
-                                                            child: Column(
-                                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                                              children: [
-                                                                Text(operatorInfoList[index]["aadharpay"].toString() == null ? "": operatorInfoList[index]["aadharpay"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                                Text(operatorInfoList[index]["ministatement"].toString() == null ? "":  operatorInfoList[index]["ministatement"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ),
-
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_500_999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_500_999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_500_999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_500_999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_500_999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_500_999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_500_999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_500_999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_1000_1499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_1000_1499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_1000_1499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_1000_1499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_1000_1499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_1000_1499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_1000_1499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_1000_1499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_1500_1999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_1500_1999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_1500_1999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_1500_1999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_1500_1999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_1500_1999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_1500_1999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_1500_1999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_2000_2499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_2000_2499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_2000_2499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_2000_2499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_2000_2499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_2000_2499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_2000_2499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_2000_2499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_2500_2999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_2500_2999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_2500_2999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_2500_2999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_2500_2999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_2500_2999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_2500_2999",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_2500_2999"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_3000_3499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_3000_3499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_3000_3499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_3000_3499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_3000_3499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_3000_3499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_3000_3499",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_3000_3499"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_3500_5000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_3500_5000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_3500_5000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_3500_5000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_3500_5000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_3500_5000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_3500_5000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_3500_5000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Text("per_5001_10000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["per_5001_10000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("rs_5001_10000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["rs_5001_10000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("maxrs_5001_10000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["maxrs_5001_10000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Text("Type_5001_10000",overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                            Text(operatorInfoList[index]["Type_5001_10000"].toString(),overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.center,
-                                                            ),
-                                                          ],
-                                                        ),
-
-
-                                                      ],
-                                                    ),
-
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-
-
-
-
-                                          ],
-                                        ),
-                                        SizedBox(
-                                          height: 5,
-                                        )
-                                      ],
-
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                height: 5,
-                              )
-                            ],
-                          );
-
-                        }
-                    ),
-                  ],
-                ):
-                receive == "Pancard" ? Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(child: Text("Token Value Digital"+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
-                        Expanded(child: Text(digitalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(child: Text("Token Value physical"+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
-                        Expanded(child: Text(physivalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
-                      ],
-                    )
-                  ],
-                ):
-
-                Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    operatorInfoList.length == 0 ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
-                      ],
-                    ): ListView.builder(
-                        controller: _controllerList,
-                        shrinkWrap: true,
-                        scrollDirection: Axis.vertical,
-                        itemCount:operatorInfoList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return Column(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: PrimaryColor.withOpacity(0.08),
-                                      blurRadius: .5,
-                                      spreadRadius: 1,
-                                      offset:
-                                      Offset(.0, .0), // shadow direction: bottom right
-                                    )
-                                  ],
-                                ),
-                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                child: Container(
-                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                      top: 0.5,bottom: 0.5),
-                                  child: Container(
-                                    color:Colors.white.withOpacity(0.5),
-                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: Container(
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                  children: [
-                                                    Text(
-                                                      operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
-                                                      overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.center,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Container(
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-                                                ),
-                                                child: Column(
-                                                  children: [
-                                                    Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Container(
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    Text(operatorInfoList[index]["Commission"].toString() == null ? "": operatorInfoList[index]["Commission"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-
-
-                                          ],
-                                        ),
-                                        SizedBox(
-                                          height: 5,
-                                        )
-                                      ],
-
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                height: 5,
-                              )
-                            ],
-                          );
-
-                        }
-                    ),
-                  ],
-                )
-
-
+              ],
             ),
           ),
-        ),
+          SingleChildScrollView(
+            child: Container(
+              child: Container(
+                color: Colors.white,
+                child: Column(
+                  children: [
+                        receive == "Money" ?Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              color: PrimaryColor.withOpacity(0.8),
+                              padding: EdgeInsets.only(left: 15,right: 15,top: 7,bottom: 7),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Expanded(child: Text("Up v/s To",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text("Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                ],
+                              ),
+                            ),
+                            operatorInfoList.length == 0 ? Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              ],
+                            ): ListView.builder(
+                                controller: listScroll,
+                                shrinkWrap: true,
+                                scrollDirection: Axis.vertical,
+                                itemCount:operatorInfoList.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return Column(
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: PrimaryColor.withOpacity(0.08),
+                                              blurRadius: .5,
+                                              spreadRadius: 1,
+                                              offset:
+                                              Offset(.0, .0), // shadow direction: bottom right
+                                            )
+                                          ],
+                                        ),
+                                        margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                        child: Container(
+                                          margin: EdgeInsets.only(left: 0.5,right: 0.5,
+                                              top: 0.5,bottom: 0.5),
+                                          child: Container(
+                                            color:Colors.white.withOpacity(0.5),
+                                            padding: EdgeInsets.only(top: 0, bottom: 0, left: 5, right: 5),
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.end,
+                                                          children: [
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("Verify Commission",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("100 To 1000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_1000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_1000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("1001 To 2000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_2000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_2000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("2001 To 3000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_3000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_3000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("3001 To 4000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_4000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_4000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("4001 To 5000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_5000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_5000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("5001 To 6000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_6000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_6000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("6001 To 7000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_7000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_7000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("7001 To 8000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_8000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_8000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("8001 To 9000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_9000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_9000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("9001 To 10000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_10000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_10000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("10001 To 11000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_11000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_11000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("11001 To 12000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_12000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_12000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("12001 To 13000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_13000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_13000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("13001 To 14000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_14000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_14000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("14001 To 15000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_15000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_15000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("15001 To 16000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_16000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_16000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("16001 To 17000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_17000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_17000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("17001 To 18000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_18000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_18000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("18001 To 19000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_19000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_19000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("19001 To 20000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_20000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_20000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("20001 To 21000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_21000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_21000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("21001 To 22000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_22000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_22000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("22001 To 23000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_23000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_23000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("23001 To 24000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_24000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_24000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("24001 To 25000",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_25000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_25000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 5,
+                                      )
+                                    ],
+                                  );
+                                }
+                            ),
+                          ],
+                        ):
+                        receive == "AEPS" ?Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            operatorInfoList.length == 0 ? Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              ],
+                            ): ListView.builder(
+                                controller: listScroll,
+                                shrinkWrap: true,
+                                scrollDirection: Axis.vertical,
+                                itemCount:operatorInfoList.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return Column(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: PrimaryColor.withOpacity(0.08),
+                                                    blurRadius: .5,
+                                                    spreadRadius: 1,
+                                                    offset:
+                                                    Offset(.0, .0), // shadow direction: bottom right
+                                                  )
+                                                ],
+                                              ),
+                                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                              child: Container(
+                                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
+                                                child: Container(
+                                                  color:Colors.white.withOpacity(0.5),
+                                                  padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text("Mini Statement Commercial :- ",style: TextStyle(fontSize: 16,),),
+                                                      Text(operatorInfoList[index]["ministatement"].toString() == null ? "":  operatorInfoList[index]["ministatement"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: PrimaryColor.withOpacity(0.08),
+                                                    blurRadius: .5,
+                                                    spreadRadius: 1,
+                                                    offset:
+                                                    Offset(.0, .0), // shadow direction: bottom right
+                                                  )
+                                                ],
+                                              ),
+                                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                              child: Container(
+                                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
+                                                child: Container(
+                                                  color:Colors.white.withOpacity(0.5),
+                                                  padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text("Aadhaar Pay Commercial :- ",style: TextStyle(fontSize: 16,),),
+                                                      Text(operatorInfoList[index]["aadharpay"].toString() == null ? "": operatorInfoList[index]["aadharpay"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: PrimaryColor.withOpacity(0.08),
+                                                    blurRadius: .5,
+                                                    spreadRadius: 1,
+                                                    offset:
+                                                    Offset(.0, .0), // shadow direction: bottom right
+                                                  )
+                                                ],
+                                              ),
+                                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                              child: Container(
+                                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
+                                                child: Container(
+                                                  color:Colors.white.withOpacity(0.5),
+                                                  padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(padding: EdgeInsets.only(bottom: 5),child: Text("AEPS Commercial :- ",style: TextStyle(fontSize: 16,),)),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 2,bottom: 2),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                              padding: EdgeInsets.only(top: 3,bottom: 3,right: 5),
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("Amount Range",style: TextStyle(fontSize: 14,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Column(
+                                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                                  children: [
+                                                                    Text("My Sharing",style: TextStyle(fontSize: 12,),),
+                                                                    Row(
+                                                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                                      children: [
+                                                                        Expanded(
+                                                                            child: Container(
+                                                                                alignment: Alignment.center,
+                                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                                 child: Row(
+                                                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                                                  children: [
+                                                                                    Text("(%)",style: TextStyle(fontSize: 11,),),
+                                                                                  ],
+                                                                                 )
+                                                                            )),
+                                                                        Expanded(
+                                                                            child: Container(
+                                                                                alignment: Alignment.center,
+                                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                                child: Row(
+                                                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                                                  children: [
+                                                                                    Text("(\u{20B9})",style: TextStyle(fontSize: 11,),),
+                                                                                  ],
+                                                                                )
+                                                                            )),
+                                                                        Expanded(
+                                                                            child: Container(
+                                                                                alignment: Alignment.center,
+                                                                                child: Row(
+                                                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                                                  children: [
+                                                                                    Text("Max (\u{20B9})",style: TextStyle(fontSize: 11,),),
+                                                                                  ],
+                                                                                )
+                                                                            )),
+                                                                      ],
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                              width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("500 To 999",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                            alignment: Alignment.center,
+                                                                            decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                            child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: [
+                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                Text(operatorInfoList[index]["per_500_999"].toString(),
+                                                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                            alignment: Alignment.center,
+                                                                            decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                            child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: [
+                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                Text(operatorInfoList[index]["rs_500_999"].toString(),
+                                                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                            alignment: Alignment.center,
+                                                                            child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: [
+                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                Text(operatorInfoList[index]["maxrs_500_999"].toString(),
+                                                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("1000 To 1499",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_1000_1499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_1000_1499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_1000_1499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("1500 To 1999",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_1500_1999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_1500_1999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_1500_1999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("2000 To 2499",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_2000_2499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_2000_2499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_2000_2499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("2500 To 2999",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_2500_2999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_2500_2999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_2500_2999"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("3000 To 3499",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_3000_3499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_3000_3499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_3000_3499"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("3500 To 5000",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_3500_5000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_3500_5000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_3500_5000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Container(
+                                                        padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                        decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                        child: Row(
+                                                          children: [
+                                                            Container(
+                                                                width: 100,
+                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                child: Text("5001 To 10000",style: TextStyle(fontSize: 12,),)),
+                                                            Container(
+                                                              child: Expanded(
+                                                                child: Row(
+                                                                  children: [
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["per_5001_10000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                                          child: Text(operatorInfoList[index]["rs_5001_10000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                    Expanded(
+                                                                        child: Container(
+                                                                          alignment: Alignment.center,
+                                                                          child: Text(operatorInfoList[index]["maxrs_5001_10000"].toString(),
+                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          ),
+                                                                        )),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  );
+
+                                }
+                            ),
+                          ],
+                        ):
+                        receive == "Pancard" ? Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(child: Text("Token Value Digital"+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                                Expanded(child: Text(digitalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                Expanded(child: Text("Token Value physical"+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                                Expanded(child: Text(physivalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
+                              ],
+                            )
+                          ],
+                        ):
+
+                        Container(
+                          color: PrimaryColor.withOpacity(0.8),
+                          padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                              Expanded(child: Text("Operator Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
+                              Expanded(child: Text(" Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 10,),
+                        Column(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            operatorInfoList.length == 0 ? Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              ],
+                            ): Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
+                                boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
+                              ),
+                              padding: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 0),
+                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                              child: ListView.builder(
+                                  controller: listScroll,
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount:operatorInfoList.length,
+                                  itemBuilder: (BuildContext context, int index) {
+                                    return Column(
+                                      children: [
+                                        Container(
+                                          padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                          decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)))),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.centerLeft,
+                                                  child: Text(
+                                                    operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.center,
+                                                  decoration: BoxDecoration(
+                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                        right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                  ),
+                                                  child: Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.centerRight,
+                                                  child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    );
+
+                                  }
+                              ),
+                            ),
+                          ],
+                        ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],),
       ),
+
     );
   }
 }

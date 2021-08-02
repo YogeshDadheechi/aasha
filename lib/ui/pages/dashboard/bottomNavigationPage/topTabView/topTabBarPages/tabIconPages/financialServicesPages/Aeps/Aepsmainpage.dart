@@ -261,6 +261,25 @@ class _AepsmainState extends State<Aepsmain> {
     }
   }
 
+  Future<void> responsefromaaadharscan() async {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('aadhar');
+
+      setState(() {
+        consumername.text = result['1'].toString();
+        aadharnum.text = result['5'].toString();
+
+      });
+
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+
+
+
+  }
+
   @override
   void initState() {
     super.initState();
@@ -387,6 +406,37 @@ class _AepsmainState extends State<Aepsmain> {
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
     }
+  }
+
+  Future<void> aepsnamenum(String num) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+      "mobile":num
+    });
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var result = dataa["RESULT"];
+
+      setState(() {
+        consumername.text = result;
+      });
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
   }
 
   void aepsbanklistdialog(){
@@ -629,6 +679,15 @@ class _AepsmainState extends State<Aepsmain> {
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
                     obscureText: false,
+                    iButton: IconButton(
+                      onPressed: (){
+
+                        responsefromaaadharscan();
+
+                      },
+                      icon: Icon(Icons.qr_code,color: SecondaryColor,size: 30,),
+
+                    ),
                     keyBordType: TextInputType.number,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -653,6 +712,17 @@ class _AepsmainState extends State<Aepsmain> {
                     ),
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String val){
+
+                      if(val.length == 10){
+
+                        aepsnamenum(mobilenum.text);
+
+                      }else{
+
+                        setState(() {
+                          consumername.clear();
+                        });
+                      }
 
                     },
                   ),
@@ -731,6 +801,9 @@ class _AepsmainState extends State<Aepsmain> {
                 ),
                 MainButtonSecodn(
                   onPressed:() async{
+
+                    FocusScopeNode currentFocus = FocusScope.of(context);
+                    currentFocus.unfocus();
 
                     int aadhrnum = aadharnum.text.length;
                     int mobile = mobilenum.text.length;
@@ -835,7 +908,59 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 SizedBox(height: 10,),
-                Text(_responseFromNativeCode),
+                Visibility(
+                  visible: showdetatis,
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0XFFe8e8e8),
+                            blurRadius: .5,
+                            spreadRadius: 1,
+                            offset:
+                            Offset(.0, .0), // shadow direction: bottom right
+                          )
+                        ],
+                      ),
+                      child: Container(
+                        color: Colors.white,
+                        padding: EdgeInsets.only(
+                            top: 10, bottom: 10, left: 5, right: 5),
+                        child: Column(
+                          children: [
+                            CustomerInfo(
+                              firstText: "Transcation Status",
+                              secondText: trnstatus,
+                            ),
+                            CustomerInfo(
+                              firstText: "Bank RRN",
+                              secondText: trnbnkrrn,
+                            ),
+                            CustomerInfo(
+                              firstText: "Bank Name",
+                              secondText: bankname,
+                            ),
+                            CustomerInfo(
+                                firstText: "Amount",
+                                secondText: "\u{20B9} $trnsamount"
+                            ),
+                            CustomerInfo(
+                              firstText: "Date & Time",
+                              secondText: datee,
+                            ),
+                            CustomerInfo(
+                              firstText: "Remain Amount",
+                              secondText: "\u{20B9} $remamount",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -896,59 +1021,8 @@ class _AepsmainState extends State<Aepsmain> {
                     )
                   ],
                 ),
-                SizedBox(height: 10,),
-                Visibility(
-                  visible: showdetatis,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, top: 20),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0XFFe8e8e8),
-                            blurRadius: .5,
-                            spreadRadius: 1,
-                            offset:
-                            Offset(.0, .0), // shadow direction: bottom right
-                          )
-                        ],
-                      ),
-                      child: Container(
-                        color: Colors.white,
-                        padding: EdgeInsets.only(
-                            top: 10, bottom: 10, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            CustomerInfo(
-                              firstText: "Transcation Status",
-                              secondText: trnstatus,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank RRN",
-                              secondText: trnbnkrrn,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank Name",
-                              secondText: bankname,
-                            ),
-                            CustomerInfo(
-                                firstText: "Amount",
-                                secondText: "\u{20B9} $trnsamount"
-                            ),
-                            CustomerInfo(
-                              firstText: "Date & Time",
-                              secondText: datee,
-                            ),
-                            CustomerInfo(
-                              firstText: "Remain Amount",
-                              secondText: "\u{20B9} $remamount",
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+
+
               ],
             ),
           ),

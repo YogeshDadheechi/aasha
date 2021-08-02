@@ -221,7 +221,8 @@ class _MinistatementState extends State<Ministatement> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var result = dataa["RESULT"];
+      debugPrint('chedhdhminisdataa$dataa');
+      String result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
       if(result == "0"){
@@ -382,6 +383,56 @@ class _MinistatementState extends State<Ministatement> {
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
     }
+  }
+
+  Future<void> responsefromaaadharscan() async {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('aadhar');
+
+      setState(() {
+        consumername.text = result['1'].toString();
+        aadharnum.text = result['5'].toString();
+
+      });
+
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+
+
+
+  }
+
+  Future<void> aepsnamenum(String num) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+      "mobile":num
+    });
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var result = dataa["RESULT"];
+
+      setState(() {
+        consumername.text = result;
+      });
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
   }
 
   void aepsbanklistdialog(){
@@ -620,6 +671,15 @@ class _MinistatementState extends State<Ministatement> {
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
                     obscureText: false,
+                    iButton: IconButton(
+                      onPressed: (){
+
+                        responsefromaaadharscan();
+
+                      },
+                      icon: Icon(Icons.qr_code,color: SecondaryColor,size: 30,),
+
+                    ),
                     keyBordType: TextInputType.number,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -644,6 +704,17 @@ class _MinistatementState extends State<Ministatement> {
                     ),
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String val){
+
+                      if(val.length == 10){
+
+                        aepsnamenum(mobilenum.text);
+
+                      }else{
+
+                        setState(() {
+                          consumername.clear();
+                        });
+                      }
 
                     },
                   ),
@@ -692,6 +763,9 @@ class _MinistatementState extends State<Ministatement> {
                 ),
                 MainButtonSecodn(
                   onPressed:() async{
+
+                    FocusScopeNode currentFocus = FocusScope.of(context);
+                    currentFocus.unfocus();
 
                     int aadhrnum = aadharnum.text.length;
                     int mobile = mobilenum.text.length;
@@ -774,13 +848,12 @@ class _MinistatementState extends State<Ministatement> {
                           child: _isloading ? Center(child: SizedBox(
                             height: 20,
                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text("Mini- Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          ),) : Text("Check Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
                   ),
                 ),
                 SizedBox(height: 10,),
-                Text(_responseFromNativeCode),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -879,11 +952,11 @@ class _MinistatementState extends State<Ministatement> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(statment[index]["Date"]),
-                                      Text(statment[index]["openbal"]),
-                                      Text(statment[index]["Type"]),
-                                      Text(statment[index]["Amount"]),
-                                      Text(statment[index]["closebal"]),
+                                      Text(statment[index]["Date"].toString()),
+                                      Text(statment[index]["openbal"].toString()),
+                                      Text(statment[index]["Type"].toString()),
+                                      Text(statment[index]["Amount"].toString()),
+                                      Text(statment[index]["closebal"].toString()),
                                     ],
                                   ),
                                   Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)

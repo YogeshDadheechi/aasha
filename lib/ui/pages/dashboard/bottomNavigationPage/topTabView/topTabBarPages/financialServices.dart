@@ -201,51 +201,10 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       if(isvalid == true){
 
-        if(pagename == "microatm"){
-
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => bluetooth(deviceid:devicesrn,pagenamee: pagename,)));
-
-
-
-
-
-          /*Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => MatmMainPage()));*/
-
-        }else if(pagename == "cashpos"){
-
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CashatposPage()));
-
-        }else if(pagename == "purchase"){
-
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => Purchasemainpage()));
-
-        }else if(pagename == "checkbalnce"){
-
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CheckbalancePage()));
-
-
-        }
-
-       /* Navigator.push(
+        Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) => bluetooth(deviceid:devicesrn,pagenamee: pagename,)));
-*/
 
 
       }else{

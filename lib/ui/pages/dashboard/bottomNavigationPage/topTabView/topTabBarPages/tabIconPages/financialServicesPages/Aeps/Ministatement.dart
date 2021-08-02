@@ -1,19 +1,32 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:usb_serial/transaction.dart';
+import 'package:usb_serial/usb_serial.dart';
+import 'package:uuid/uuid.dart';
+
+import 'Aadharpay.dart';
+import 'Aepsmainpage.dart';
 
 class Ministatement extends StatefulWidget {
-  const Ministatement({Key key}) : super(key: key);
+  final String name,number,aadhrnum;
+  const Ministatement({Key key, this.name, this.number, this.aadhrnum}) : super(key: key);
 
   @override
   _MinistatementState createState() => _MinistatementState();
@@ -21,79 +34,261 @@ class Ministatement extends StatefulWidget {
 
 class _MinistatementState extends State<Ministatement> {
 
+  UsbPort _port;
+  String _status = "Idle";
+  List<Widget> _ports = [];
+  List<Widget> _serialData = [];
+  var captureResponse,cardnumberORUID;
+  StreamSubscription<String> _subscription;
+  Transaction<String> _transaction;
+  UsbDevice _device;
+  String toDate,currentdate;
+  String trnstatus = "";
+  String trnsamount = "";
+  String trnbnkrrn = "";
+  var uniquid;
+  List statment = [];
+
+  Future<bool> _connectTo(device) async {
+    _serialData.clear();
+
+    setState(() {
+      lodervisi = true;
+      deviconn = false;
+    });
+
+    if (_subscription != null) {
+      _subscription.cancel();
+      _subscription = null;
+    }
+
+    if (_transaction != null) {
+      _transaction.dispose();
+      _transaction = null;
+    }
+
+    if (_port != null) {
+      _port.close();
+      _port = null;
+    }
+
+    if (device == null) {
+      _device = null;
+      setState(() {
+        _status = "Disconnected";
+      });
+      return true;
+    }
+
+    _port = await device.create();
+    if (await (_port.open()) != true) {
+      setState(() {
+        _status = "Failed to open port";
+      });
+      return false;
+    }
+    _device = device;
+
+    await _port.setDTR(true);
+    await _port.setRTS(true);
+    await _port.setPortParameters(115200, UsbPort.DATABITS_8, UsbPort.STOPBITS_1, UsbPort.PARITY_NONE);
+
+    _transaction = Transaction.stringTerminated(_port.inputStream as Stream<Uint8List>, Uint8List.fromList([13, 10]));
+
+    _subscription = _transaction.stream.listen((String line) {
+      setState(() {
+        _serialData.add(Text(line));
+        if (_serialData.length > 20) {
+          _serialData.removeAt(0);
+        }
+      });
+    });
+
+    setState(() {
+      lodervisi = false;
+      deviconn = false;
+      _status = "Connected";
+    });
+    return true;
+  }
+
+  void _getPorts() async {
+    _ports = [];
+    List<UsbDevice> devices = await UsbSerial.listDevices();
+    if (!devices.contains(_device)) {
+      _connectTo(null);
+    }
+
+    scnatime();
+  }
+
+  void scnatime(){
+
+
+    Future.delayed(const Duration(seconds: 7),(){
+
+      setState(() {
+        responseFromNativeCode();
+      });
+    });
+  }
+
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+  String _responseFromNativeCode = 'Waiting for Response...';
+
+  Future<void> responseFromNativeCode() async  {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('deviceconnect');
+      response = result.toString();
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+    setState(() {
+
+      if(response == "com.mantra.rdservice"){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "MANTRA";
+
+      }else if(response == "com.acpl.registersdk"){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "STARTEK";
+      }else if(response == "com.scl.rdservice"){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "MORPHO";
+
+      }else{
+
+        _responseFromNativeCode = "Device is Not Connected";
+        lodervisi = false;
+        deviconn = true;
+      }
+
+    });
+  }
+
+  Future<void> ministatement(var captures, var cardnum) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/MiniStatement");
+    Map map = {
+      "captureResponse": captures,
+      "cardnumberORUID": cardnum,
+      "languageCode": "en",
+      "latitude": lat,
+      "longitude": long,
+      "mobileNumber": mobilenum.text,
+      "merchantTranId":uniquid,
+      "merchantTransactionId":uniquid,
+      "paymentType": "B",
+      "otpnum": "",
+      "requestRemarks": "TN3000CA06532",
+      "subMerchantId":"A2zsuvidhaa",
+      "timestamp": datee,
+      "transactionType": "",
+      "name":consumername.text,
+      "Address": address,
+      "transactionAmount": "",
+    };
+
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(
+      url,
+      headers: {
+        "trnTimestamp": datee,
+        "deviceIMEI": imei,
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+    );
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var result = dataa["RESULT"];
+      var addinfo = dataa["ADDINFO"];
+
+      if(result == "0"){
+
+       setState(() {
+         statment = addinfo;
+         showdetatis = true;
+       });
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(addinfo + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+      setState(() {
+        _responseFromNativeCode = dataa.toString();
+      });
+
+
+    } else {
+
+      setState(() {
+        _isloading = false;
+      });
+      throw Exception('Failed');
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    funt();
+    aepsbank();
+    getCurrentLocation();
+    datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
+    UsbSerial.usbEventStream.listen((UsbEvent event) {
+      _getPorts();
+    });
+
+    _getPorts();
+
+  }
+
+  void funt(){
+
+    setState(() {
+      consumername.text = widget.aadhrnum;
+      aadharnum.text = widget.aadhrnum;
+      mobilenum.text = widget.number;
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _connectTo(null);
+  }
+
   String rdServices,MyDevice;
-
-  Future<void> aepsstatuscheck() async {
-
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/CheckEkyc");
-    final http.Response response = await http.get(url,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      var dataa = json.decode(response.body);
-      var status = dataa["Status"];
-      var msz = dataa["Message"];
-
-      if(status == true){
-
-        aepsactiviation();
-
-      }else{
-
-
-      }
-
-
-    } else {
-      throw Exception('Failed to load themes');
-    }
-
-  }
-
-  Future<void> aepsactiviation() async {
-
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatusCheck");
-    final http.Response response = await http.get(url,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      var dataa = json.decode(response.body);
-      var status = dataa["Response"];
-      var msz = dataa["Message"];
-
-      if(status == "Success"){
-
-        aepsbank();
-
-      }else{
-
-
-      }
-
-
-    } else {
-      throw Exception('Failed to load themes');
-    }
-
-  }
 
   Future<void> aepsbank() async {
 
@@ -130,14 +325,64 @@ class _MinistatementState extends State<Ministatement> {
   TextEditingController amountcont = TextEditingController();
 
   bool _validate = false;
-  bool _amntvalidate = false;
+  bool _validate2= false;
+  bool _validate3 = false;
   bool _isloading = false;
-  bool amntservisi = false;
+  bool amntservisi = true;
+  bool showdetatis = false;
   int id = 1;
   String bankname = "Select Your Bank";
   TextEditingController _textController = TextEditingController();
+  TextEditingController aadharnum = TextEditingController();
+  TextEditingController mobilenum = TextEditingController();
+  TextEditingController consumername = TextEditingController();
   ScrollController listSlide = ScrollController();
   List banklist = [];
+  String bankid,lat,long,address,imei,datee;
+  String otp = "";
+  Position _currentPosition;
+  double ltt,lng;
+  bool lodervisi = true;
+  String devicename;
+  bool deviconn = false;
+  DateTime now = DateTime.now();
+
+  Future<void> responseFromNativeCode2() async  {
+    String response = "";
+
+
+    try {
+      final result = await platform.invokeMethod('scandevice',{
+
+        'aaadharnum' : aadharnum.text,
+        'mobilnum': mobilenum.text,
+        'namee': consumername.text,
+        'banknam' : bankname,
+        'bankid':bankid,
+        'lat' : lat,
+        'long' : long,
+        'address' : address,
+        'imei' : imei,
+        'otp' : otp,
+        'date': datee
+
+      });
+
+      setState(() {
+        captureResponse = result['0'];
+        cardnumberORUID = result['1'];
+
+        var dddfe = json.decode(captureResponse);
+        var dsdsd = json.decode(cardnumberORUID);
+
+        ministatement(dddfe,dsdsd);
+      });
+
+      response = result.toString();
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+  }
 
   void aepsbanklistdialog(){
     showDialog(
@@ -244,6 +489,7 @@ class _MinistatementState extends State<Ministatement> {
 
                                             setState(() {
                                               bankname = banklist[index]["bankName"];
+                                              bankid = banklist[index]["iINNo"].toString();
                                               Navigator.of(context).pop();
                                             });
                                           },
@@ -278,6 +524,8 @@ class _MinistatementState extends State<Ministatement> {
 
                                             setState(() {
                                               bankname = banklist[index]["bankName"];
+                                              bankid = banklist[index]["iINNo"].toString();
+                                              _textController.clear();
                                               Navigator.of(context).pop();
                                             });
 
@@ -310,18 +558,12 @@ class _MinistatementState extends State<Ministatement> {
   }
 
   @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    aepsstatuscheck();
-  }
-  @override
   Widget build(BuildContext context) {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: "Aeps",
-        selectedItemName: "Ministatement",
+        selectedItemName: "Mini-Statement",
       ),
       body: Container(
         child: SingleChildScrollView(
@@ -329,10 +571,52 @@ class _MinistatementState extends State<Ministatement> {
             child: Column(
               children: [
                 SizedBox(height: 10,),
+                Visibility(
+                  visible: lodervisi,
+                  child: Container(
+                    padding: EdgeInsets.only(bottom: 5),
+                    decoration: BoxDecoration(
+                        color: PrimaryColor
+                    ),
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    child: Center(
+                      child: Column(
+                        children: [
+                          Text("Device Connection in Progress",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                          SizedBox(
+                            width: 220,
+                            child: LinearProgressIndicator(
+                              color: SecondaryColor,
+
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                  replacement:Container(
+                    padding: EdgeInsets.only(bottom: 5),
+                    decoration: BoxDecoration(
+                        color: PrimaryColor
+                    ),
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("DEVICE CONNECTED - ${devicename}",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                          Icon(Icons.check_circle)
+
+                        ],
+                      ),
+                    ),
+                  ),),
+                SizedBox(height: 5,),
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
                     errorText:  _validate ? '' : null,
+                    controller: aadharnum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
                     obscureText: false,
@@ -349,7 +633,8 @@ class _MinistatementState extends State<Ministatement> {
                 Container(
                   child: InputTextField(
                     label: "Enter Mobile Number",
-                    errorText:  _validate ? '' : null,
+                    errorText:  _validate2 ? '' : null,
+                    controller: mobilenum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 10,
                     obscureText: false,
@@ -366,7 +651,8 @@ class _MinistatementState extends State<Ministatement> {
                 Container(
                   child: InputTextField(
                     label: "Enter Consumer Name",
-                    errorText:  _validate ? '' : null,
+                    controller: consumername,
+                    errorText:  _validate3 ? '' : null,
                     obscureText: false,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -404,119 +690,212 @@ class _MinistatementState extends State<Ministatement> {
                     ),
                   ),
                 ),
-                Visibility(
-                    visible: amntservisi,
-                    child: Column(
-                      children: [
-                        Container(
-                          child: InputTextField(
-                            label: "Enter Amount",
-                            controller: amountcont,
-                            errorText:  _amntvalidate ? '' : null,
-                            obscureText: false,
-                            keyBordType: TextInputType.number,
-                            labelStyle: TextStyle(
-                              color: PrimaryColor,
-                            ),
-                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                            onChange: (String val){
+                MainButtonSecodn(
+                  onPressed:() async{
 
-                            },
-                          ),
-                        ),
-                        SizedBox(height: 10,),
-                      ],
-                    )),
-                Visibility(
-                    visible: amntservisi,
-                    child: Column(children: [
-                      Container(
-                        child: InputTextField(
-                          label: "Enter Service Fee",
-                          errorText:  _validate ? '' : null,
-                          obscureText: false,
-                          labelStyle: TextStyle(
-                            color: PrimaryColor,
-                          ),
-                          borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                          onChange: (String val){
+                    int aadhrnum = aadharnum.text.length;
+                    int mobile = mobilenum.text.length;
+
+                    if(aadhrnum < 12) {
+
+                      setState(() {
+                        _validate = true;
+                      });
+
+                      final snackBar = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
+
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                    }else if(mobile < 10){
+
+                      setState(() {
+                        _validate2 = true;
+                      });
+
+                      final snackBar1 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
+
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar1);
+
+                    }else if(consumername.text == ""){
+
+                      setState(() {
+                        _validate3 = true;
+                      });
+
+                      final snackBar2 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
+
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                    }else if(bankname == "Select Your Bank"){
+
+                      final snackBar3 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
+
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar3);
+
+                    }else {
+
+                      setState(() {
+                        _isloading = true;
+                        showdetatis = false;
+                      });
+
+                      var uuid = Uuid();
+                      uniquid = uuid.v1().substring(0,16);
+
+                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                      imei = androidDeviceInfo.androidId;
+
+                      responseFromNativeCode2();
+
+                    }
+
+
+                  },
+                  color: SecondaryColor,
+                  btnText:Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                          child: _isloading ? Center(child: SizedBox(
+                            height: 20,
+                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                          ),) : Text("Mini- Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 10,),
+                Text(_responseFromNativeCode),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 10),
+                      alignment: Alignment.centerLeft,
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                    ),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
 
                           },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 1),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 10,),
-                    ],
-                    )),
-                MainButtonSecodn(
-                    onPressed:() {
-
-                      /*   try {
-                        String selectedPackage = rdServices.getSelectedItem().toString().split(":")[0];
-
-                        MyDevice=selectedPackage;
-
-                        Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.CAPTURE", null);
-
-
-                        //String pidOptXML  = createPidOptXML();
-
-                        if (MyDevice == "com.mantra.rdservice"){
-
-                          //================================================ Mantra Pid Option =======================================================
-                          intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
-
-                        }else if (MyDevice == "com.acpl.registersdk"){
-
-                          //================================================ Startek Pid Option =======================================================
-
-                          intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
-                          //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
-
-                        }else if (MyDevice == "com.scl.rdservice") {
-
-                          //============================================ Morpho Pid Option =======================================================
-
-                          intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
-                          //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
-
-                          //==================================================== END =============================================================
-
-                        }
-
-                        intent1.setPackage(selectedPackage);
-
-                        startActivityForResult(intent1,2);
-
-                      } catch (Exception) {
-
-                      }
-
-*/
-
-                      if(amountcont.text == "" || amountcont.text == "0") {
-                        setState(() {
-                          _amntvalidate = true;
-                        });
-                      }else{
-                        setState(() {
-                          _amntvalidate = false;
-                        });
-                      }
-
-                    },
-                    color: SecondaryColor,
-                    btnText:Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Check Ministatement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                        SizedBox(
+                          width: 5,
                         ),
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 10),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                          ),
+                        )
                       ],
                     )
+                  ],
                 ),
+                SizedBox(height: 10,),
+                Visibility(
+                  visible: showdetatis,
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Date",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
+                        Text("\u{20B9} Open",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
+                        Text("Type",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
+                        Text("\u{20B9} Amount",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
+                        Text("\u{20B9} Close",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
+                      ],
+                    ),
+                  )
+                ),
+                SizedBox(height: 10,),
+                Visibility(
+                  visible: showdetatis,
+                  child: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: statment.length,
+                          itemBuilder: (context,  index) {
+                            return Container(
+                              margin: EdgeInsets.only(left: 10,right: 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(statment[index]["Date"]),
+                                      Text(statment[index]["openbal"]),
+                                      Text(statment[index]["Type"]),
+                                      Text(statment[index]["Amount"]),
+                                      Text(statment[index]["closebal"]),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              ),
+                            );
+
+
+                          },
+                        ),),
+                    )
+                ),)
               ],
             ),
           ),
@@ -524,4 +903,43 @@ class _MinistatementState extends State<Ministatement> {
       ),
     );
   }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+
+
+      });
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
 }
+
+

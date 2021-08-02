@@ -16,14 +16,18 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:safexpay/constants/constants.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 
+import 'Aepsmainpage.dart';
+
 class Aepscheckbalance extends StatefulWidget {
-  const Aepscheckbalance({Key key}) : super(key: key);
+  final  String name,number,aadhrnum;
+  const Aepscheckbalance({Key key, this.name, this.number, this.aadhrnum}) : super(key: key);
 
   @override
   _AepscheckbalanceState createState() => _AepscheckbalanceState();
@@ -259,7 +263,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   void initState() {
     super.initState();
-
+    funt();
     aepsbank();
     getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
@@ -275,6 +279,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   void dispose() {
     super.dispose();
     _connectTo(null);
+  }
+
+  void funt(){
+
+    setState(() {
+      consumername.text = widget.aadhrnum;
+      aadharnum.text = widget.aadhrnum;
+      mobilenum.text = widget.number;
+    });
   }
 
   String rdServices,MyDevice;
@@ -774,6 +787,67 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 SizedBox(height: 10,),
                 Text(_responseFromNativeCode),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 10),
+                      alignment: Alignment.centerLeft,
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                    ),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 1),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 10),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+                SizedBox(height: 10,),
                 Visibility(
                   visible: showdetatis,
                   child: Container(

@@ -1728,18 +1728,17 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 right: 4,
                                               ),
                                               child: IconButton(
-                                                onPressed: () =>
-                                                    Navigator.pushReplacement(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                Dashboard())),
+                                                onPressed: () {
+
+                                                    Navigator.maybePop(context);
+
+                                                },
                                                 icon: Icon(
                                                   Icons.arrow_back,
                                                   size: 18,
                                                   color: SecondaryColor,
                                                 ),
-                                              ),
+                                              )
                                             ),
                                             Container(
                                               alignment: Alignment.center,

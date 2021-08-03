@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/createUser.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecentTr.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/fundTransferRetailer.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/retailerFundRequestToDealer.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/retailerList.dart';
+
 
 class FundTrasnferTab extends StatefulWidget {
   const FundTrasnferTab({Key key}) : super(key: key);

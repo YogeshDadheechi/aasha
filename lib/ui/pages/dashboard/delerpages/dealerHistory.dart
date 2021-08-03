@@ -11,6 +11,7 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUtility.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import 'dealerHistorypages/dealerMoneyTransferHistory.dart';
 import 'dealerHistorypages/dealerRechargeHistory.dart';
 
 
@@ -463,7 +464,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                 onPressed: (){
                                   check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
-                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferHistory())):
+                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
                                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAadharHistory())):
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(
 

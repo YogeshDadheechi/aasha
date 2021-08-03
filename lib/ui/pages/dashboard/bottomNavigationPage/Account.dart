@@ -765,15 +765,16 @@ class _AccountState extends State<Account> {
               child: MainButton(
                 onPressed: () {
 
-                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
+
                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerLedgerReport())):
                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerIncomeReport())):
                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerAddMoney())):
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerFundReceive())):
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFundReport())):
                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFund())):
-                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
                   check7? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerOperatorCommision())):
+                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
+                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerDisputList())):
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => RetailerDayBook())

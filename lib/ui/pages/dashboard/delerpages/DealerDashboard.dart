@@ -13,8 +13,10 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerPurchaseOrder.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUsers.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/fundTransferRetailer.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/fundtransferuser.dart';
 
 import 'dealerToken.dart';
+import 'fundTrasferTab.dart';
 
 class DealerDashboard extends StatefulWidget {
   const DealerDashboard({Key key}) : super(key: key);
@@ -89,7 +91,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (_) => FundTransferRetailer()));
+                                          builder: (_) => FundTransferUser()));
                                 },
                                 icon: Icons.monetization_on_outlined ,
                                 colors: Colors.white,

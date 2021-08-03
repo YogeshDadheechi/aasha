@@ -202,7 +202,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
 
 
     try {
-      final result = await platform.invokeMethod('scandevice',{
+      final result = await platform.invokeMethod('ekycscandevice',{
 
         'aaadharnum' : "",
         'mobilnum': "",

@@ -11,6 +11,8 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUtility.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import 'dealerHistorypages/dealerRechargeHistory.dart';
+
 
 
 class DealerHistory extends StatefulWidget {
@@ -56,128 +58,6 @@ String text = "";
 
 class _DealerHistoryState extends State<DealerHistory> {
 
-  List<String> options = <String>['One', 'Two', 'Free', 'Four'];
-
-  String dropdownValue = 'One';
-
-
-  DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
-
-
-  Future<void> _selectDate(BuildContext context) async {
-
-    final DateTime picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate,
-        builder: (context, child) {
-          return Theme(
-              data: ThemeData.light().copyWith(
-                primaryColor:SecondaryColor,
-                accentColor: SecondaryColor,
-                colorScheme: ColorScheme.light(
-                  primary:SecondaryColor,
-                  onSurface: Colors.white,
-                  surface: Colors.white,
-
-                ),
-                inputDecorationTheme: InputDecorationTheme(
-                  border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  hintStyle: TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-                textTheme: TextTheme(
-
-                ),
-                hintColor:SecondaryColor ,
-                buttonTheme: ButtonThemeData(
-                  textTheme: ButtonTextTheme.primary,
-                ),
-                dialogBackgroundColor:PrimaryColor,
-              ),
-              // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
-          );
-        },
-        firstDate: DateTime(1980),
-        lastDate: DateTime(2050));
-    if (picked != null && picked != selectedDate)
-      setState(() {
-        selectedDate = picked;
-      });
-  }
-
-  Future<void> _selectDate2(BuildContext context) async {
-
-    final DateTime picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate2,
-        builder: (context, child) {
-          return Theme(
-              data: ThemeData.light().copyWith(
-                primaryColor:SecondaryColor,
-                accentColor: SecondaryColor,
-                colorScheme: ColorScheme.light(
-                  primary:SecondaryColor,
-                  onSurface: Colors.white,
-                  surface: Colors.white,
-
-                ),
-                inputDecorationTheme: InputDecorationTheme(
-                  border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  hintStyle: TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-                textTheme: TextTheme(
-
-                ),
-                hintColor:SecondaryColor ,
-                buttonTheme: ButtonThemeData(
-                  textTheme: ButtonTextTheme.primary,
-                ),
-                dialogBackgroundColor:PrimaryColor,
-              ),
-              // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
-          );
-        },
-        firstDate: DateTime(1980),
-        lastDate: DateTime(2050));
-    if (picked != null && picked != selectedDate2)
-      setState(() {
-        selectedDate2 = picked;
-      });
-  }
 
 
   @override
@@ -319,7 +199,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Container(
-                          color: PrimaryColor,
+                          color: Colors.white,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -327,161 +207,6 @@ class _DealerHistoryState extends State<DealerHistory> {
                                 color: Colors.white.withOpacity(0.1),
                                 padding: EdgeInsets.only(top: 5),
 
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                         Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: PrimaryColor,
-                                            )
-                                          ),
-                                          margin: EdgeInsets.only(left: 10),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: (){
-                                                    _selectDate2(context);
-                                                  },
-                                                  child:Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        "From Date",
-                                                        style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
-                                                      ),
-                                                      Text(
-                                                        "${selectedDate2.toLocal()}".split(' ')[0],
-                                                        style: TextStyle(
-                                                            fontSize: 14, color: Colors.white),
-
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                         Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(3),
-                                              border: Border.all(
-                                                color: PrimaryColor,
-                                              )
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: (){
-                                                    _selectDate(context);
-                                                  },
-                                                  child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        "To Date",
-                                                        style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
-                                                      ),
-                                                      Text(
-                                                        "${selectedDate.toLocal()}".split(' ')[0],
-                                                        style: TextStyle(
-                                                            fontSize: 14, color: Colors.white),
-
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-
-                                        Container(
-                                          margin: EdgeInsets.only(right: 10),
-                                          height: 40,
-                                          width: 70,
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(3),
-                                              border: Border.all(
-                                                color: PrimaryColor,
-                                              ),
-                                            color: SecondaryColor
-                                          ),
-                                          alignment: Alignment.center,
-                                          child:IconButton(
-                                                icon: Icon(
-                                                  Icons.search,
-                                                ),
-                                                iconSize: 25,
-                                                color: Colors.white,
-                                                splashColor: Colors.purple,
-                                                onPressed: () {},
-                                              ),
-
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      height: 45,
-                                      margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: PrimaryColor,
-                                      ),
-
-                                      child: DropdownButtonFormField<String>(
-                                        value: dropdownValue,
-                                        decoration: InputDecoration(
-                                          border: OutlineInputBorder(),
-                                          contentPadding: EdgeInsets.fromLTRB(10, 1, 1, 1),
-                                        ),
-
-                                        onChanged: (String newValue) {
-                                          setState(() {
-                                            dropdownValue = newValue;
-                                          });
-                                        },
-                                        style: const TextStyle(color: PrimaryColor),
-                                        selectedItemBuilder: (BuildContext context) {
-                                          return options.map((String value) {
-                                            return Text(
-                                              dropdownValue,
-                                              style: const TextStyle(color: Colors.white),
-                                            );
-                                          }).toList();
-                                        },
-                                        items: options.map<DropdownMenuItem<String>>((String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
-                                            child: Text(value),
-                                          );
-                                        }).toList(),
-                                      ),
-                                    ),
-
-                                  ],
-                                ),
                               ),
                             ],
                           ),
@@ -736,7 +461,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                               margin: EdgeInsets.only(top: 15),
                               child: MainButton(
                                 onPressed: (){
-                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
+                                  check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferHistory())):
                                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAadharHistory())):

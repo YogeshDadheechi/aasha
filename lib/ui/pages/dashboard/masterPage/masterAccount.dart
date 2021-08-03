@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerRechargeHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterBankAdd.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterRechargeHistory.dart';

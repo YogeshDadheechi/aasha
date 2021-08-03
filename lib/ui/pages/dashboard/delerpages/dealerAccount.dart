@@ -16,6 +16,8 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerTaxInvoice.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import 'dealerHistorypages/dealerRechargeHistory.dart';
+
 class DealerAccount extends StatefulWidget {
   final String amount;
   final String debitcharge2;

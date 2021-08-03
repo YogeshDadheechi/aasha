@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
-
+/*
 class DealerRechargeHistory extends StatefulWidget {
   final String dealerrecharge;
   const DealerRechargeHistory({Key key, this.dealerrecharge}) : super(key: key);
@@ -489,7 +489,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
 
                                 ),
                                 onTap: (){
-                                  /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
+                                  *//*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*//*
                                 },
                               ),
 
@@ -510,4 +510,4 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
 
 
   }
-}
+}*/

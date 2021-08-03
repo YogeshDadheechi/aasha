@@ -2067,8 +2067,8 @@ class _ProfileState extends State<Profile> {
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
                                                   setState(() {
-                                                    editbtnup = false;
-                                                    savebtnup = true;
+                                                    editbtn = false;
+                                                    savebtn = true;
                                                   });
                                                 },
                                                 child: Icon(Icons.edit_outlined,color: SecondaryColor,size: 18,)
@@ -2176,236 +2176,7 @@ class _ProfileState extends State<Profile> {
                   ),
                 ),
               ),
-              Visibility(
-                visible: savebtnup,
-                child: Container(
-                  padding: EdgeInsets.only(left: 10, right: 10,top: 7,bottom: 7),
-                  decoration: BoxDecoration(
-                    color: PrimaryColor.withOpacity(0.9),
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.add_business,
-                                      size: 16,
-                                      color: Colors.white,
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      "Business Name",
-                                      style: TextStyle(
-                                          fontSize: 14, color: Colors.white),
-                                      textAlign: TextAlign.left,
-                                    ),
-                                  ],
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: SecondaryColor,width: 1),
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  height: 20,width: 215,
-                                  child: TextField(
-                                    controller: FirmnameController,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.white,
-                                    ),
-                                    cursorColor: Colors.white,
-                                    cursorWidth: 1,
-                                    decoration: InputDecoration(
-                                      contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                      disabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(width: 1, color: SecondaryColor),
-                                      ),
-                                    ),
 
-
-                                  ),
-                                ),
-
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                Row(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(
-                                          height: 33,
-                                          width: 33,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: PrimaryColor,
-                                            borderRadius: BorderRadius.circular(50),
-
-                                          ),
-                                          padding: EdgeInsets.only(left: 0,right: 0,),
-                                          margin: EdgeInsets.only(right: 4,),
-                                          child: IconButton(
-                                            onPressed: () => Navigator.pushReplacement(context,
-                                                MaterialPageRoute(builder: (context) => Profile())),
-                                            icon: Icon(
-                                              Icons.arrow_back,
-                                              size: 18,
-                                              color: SecondaryColor,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          alignment: Alignment.center,
-                                          height: 33,
-                                          width: 50,
-                                          margin: EdgeInsets.only(right: 4,),
-                                          child: FlatButton(
-                                              color: PrimaryColor,
-                                              shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
-                                                borderRadius: new BorderRadius.circular(50),),
-                                              padding: EdgeInsets.all(0),
-                                              onPressed: () {
-                                                setState(() {
-                                                  savebtnup = false;
-                                                  editbtnup = true;
-
-
-                                                  profileUpload1(name1,mobile1,dobDate1,email1,businessType1,
-                                                      businessTypeCode1,aadharNumber1,panNumber1,gstNumber1,
-                                                      FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,
-                                                      password1,JoindateController.text,cityName1);
-
-
-
-
-                                                });
-                                              },
-                                              child: Text("Save",style: TextStyle(fontSize: 14,color: SecondaryColor,),)
-                                          ),
-                                        ),
-                                        Container(
-                                          padding: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 2),
-                                          decoration: BoxDecoration(
-                                            color: PrimaryColor,
-                                            borderRadius: BorderRadius.circular(50),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Icon(Icons.date_range_sharp,color: SecondaryColor,size: 9,),
-                                                  SizedBox(width: 4,),
-                                                  Container(
-                                                    padding: EdgeInsets.only(top: 2),
-                                                    child: Text("JOINING DATE",
-                                                      style:
-                                                      TextStyle(fontSize: 9, color: SecondaryColor,fontWeight: FontWeight.bold),
-                                                      overflow: TextOverflow.clip,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Container(
-                                                    decoration: BoxDecoration(
-                                                      border: Border.all(color: SecondaryColor,width: 1),
-                                                      borderRadius: BorderRadius.circular(5),
-                                                    ),
-                                                    height: 16,width: 105,
-                                                    child: TextFormField(
-                                                      controller: JoindateController,
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors.white,
-                                                      ),
-                                                      cursorColor: Colors.white,
-                                                      cursorWidth: 1,
-                                                      decoration: InputDecoration(
-                                                        contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                                        disabledBorder: OutlineInputBorder(
-                                                          borderSide: BorderSide(width: 1, color: SecondaryColor),
-                                                        ),
-                                                      ),
-
-
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Container(
-                                  alignment: Alignment.center,
-                                  padding: const EdgeInsets.all(0),
-                                  child:retailerPhoto1 == null ? DoteLoader():  Stack(
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(50),
-                                          child:Image(
-                                            height: 80,
-                                            width: 80,
-                                            fit: BoxFit.cover,
-                                            image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
-                                          ),
-                                        ),
-                                        Positioned(
-                                          right: 2,
-                                          top: 2,
-                                          child:  Container(
-                                            height: 20,
-                                            width: 20,
-                                            child: FlatButton(
-                                              color: Colors.white,
-                                              shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
-                                                borderRadius: new BorderRadius.circular(50),),
-                                              padding: EdgeInsets.all(0),
-                                              child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
-                                              onPressed: (){
-                                                setState(() {
-                                                  uploadType = "Select Picture";
-                                                });
-                                                uploaddialog();{}
-                                              },
-                                            ),
-                                          ),
-                                        )
-                                      ]
-                                  ),
-                                ),
-                              ],
-                            ),
-
-                          ],
-                        ),
-                      ),
-
-                    ],
-                  ),
-                ),
-              ),
               SizedBox(
                 height: 10,
               ),
@@ -3116,38 +2887,86 @@ class _ProfileState extends State<Profile> {
                                           fontSize: 20, color: SecondaryColor),
                                       textAlign: TextAlign.left,
                                     ),
-                                    Container(
-                                      height: 26,
-                                      width: 45,
-                                      margin: EdgeInsets.only(top: 2),
-                                      child: FlatButton(
-                                        color: SecondaryColor,
-                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                        padding: EdgeInsets.all(0),
-                                        onPressed: () {
-                                          setState(() {
-                                            editbtn = true;
-                                            savebtn = false;
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          Container(
+                                            height: 26,
+                                            width: 45,
+                                            margin: EdgeInsets.only(top: 2),
+                                            child: FlatButton(
+                                              color: PrimaryColor,
+                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                setState(() {
+                                                  editbtn = true;
+                                                  savebtn = false;
 
-                                            profileUpload1(NameController.text,MobileController.text,DobController.text,
-                                                EmailController.text,PositionController.text,BusinessController.text,
-                                                AadhaarController.text,PenController.text,GstController.text,
-                                                firmName1,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1);
+                                                });
+                                              },
+                                              child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            ),
+                                          ),
+                                          SizedBox(width: 3,),
+                                          Container(
+                                            height: 26,
+                                            width: 45,
+                                            margin: EdgeInsets.only(top: 2),
+                                            child: FlatButton(
+                                              color: SecondaryColor,
+                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                setState(() {
+                                                  editbtn = true;
+                                                  savebtn = false;
 
-                                          });
+                                                  profileUpload1(NameController.text,MobileController.text,DobController.text,
+                                                    EmailController.text,PositionController.text,BusinessController.text,
+                                                    AadhaarController.text,PenController.text,GstController.text,
+
+                                                    FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
+
+                                                });
 
 
 
 
 
-                                        },
-                                        child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
-                                      ),
-                                    ),
+                                              },
+                                              child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            ),
+                                          ),
+                                        ],
+                                    )
+
                                   ],
                                 ),
                               ],
                             ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(top: 5),
+                            child: TextField(
+                              controller: FirmnameController,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: PrimaryColor,
+                              ),
+                              cursorColor: PrimaryColor,
+                              cursorWidth: 1,
+                              decoration: InputDecoration(
+                                labelText: "Business Name",
+                                isCollapsed: true,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                              ),
+
+
+                            ),
+
+
                           ),
                           Container(
                             padding: EdgeInsets.only(top: 5, bottom: 5),
@@ -3228,15 +3047,13 @@ class _ProfileState extends State<Profile> {
                                                   dialogBackgroundColor:PrimaryColor,
                                                 ),
                                                 // This will change to dark theme.
-                                                child:Column(
-                                                  children: <Widget>[
-                                                    Padding(
-                                                      padding: const EdgeInsets.only(top: 50.0),
-                                                      child: Container(
-                                                        child: child,
-                                                      ),
+                                                child:Container(
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.only(top: 50.0),
+                                                    child: Container(
+                                                      child: child,
                                                     ),
-                                                  ],
+                                                  ),
                                                 )
                                               );
                                               },
@@ -3280,56 +3097,38 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Mobile No",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextField(
+                                          controller: MobileController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: MobileController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration: InputDecoration(
+                                            labelText: "Mobile No",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Email Id",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextField(
+                                          controller: EmailController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: EmailController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration: InputDecoration(
+                                            labelText: "Email Id",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -3352,56 +3151,38 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Position",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextField(
+                                          controller: PositionController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: PositionController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration: InputDecoration(
+                                            labelText: "Position",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Business Type",
-                                            style: TextStyle(
-                                              fontSize: 10,),
-                                            textAlign: TextAlign.left,
+                                      child: Container(
+                                        child: TextField(
+                                          controller: BusinessController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: BusinessController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration: InputDecoration(
+                                            labelText: "Business Type",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -3425,35 +3206,22 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Icon(Icons.check_circle,color: Colors.green,size: 10,),
-                                              SizedBox(width: 3,),
-                                              Text(
-                                                "Aadhaar Card",
-                                                style: TextStyle(
-                                                  fontSize: 10,),
-                                              ),
-                                            ],
+                                      child: Container(
+                                        child: TextField(
+                                          controller: AadhaarController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: AadhaarController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration: InputDecoration(
+                                            labelText: "Aadhaar Card",
+                                            isCollapsed: true,
+                                            prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                            prefixIcon: Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
@@ -3518,35 +3286,22 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Icon(Icons.cancel,color: Colors.red,size: 10,),
-                                              SizedBox(width: 3,),
-                                              Text(
-                                                "Pen Card",
-                                                style: TextStyle(
-                                                  fontSize: 10,),
-                                              ),
-                                            ],
+                                      child: Container(
+                                        child: TextField(
+                                          controller: PenController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
                                           ),
-                                          Container(
-                                            height: 30,
-                                            child: TextField(
-                                              controller: PenController,
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black
-                                              ),
-                                              decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
-                                              ),
-                                            ),
+                                          decoration:InputDecoration(
+                                            labelText: "Pan Card",
+                                            isCollapsed: true,
+                                            prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                            prefixIcon: Icon(Icons.cancel,color: Colors.red,size: 12,),
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                           ),
-                                        ],
+                                        ),
                                       ),
                                     ),
                                     SizedBox(width: 5,),
@@ -3610,20 +3365,7 @@ class _ProfileState extends State<Profile> {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Icon(Icons.pending,color: Colors.orange,size: 10,),
-                                              SizedBox(width: 3,),
-                                              Text(
-                                                "GST & Certificate",
-                                                style: TextStyle(
-                                                  fontSize: 10,),
-                                              ),
-                                            ],
-                                          ),
                                           Container(
-                                            height: 30,
                                             child: TextField(
                                               controller: GstController,
                                               style: TextStyle(
@@ -3631,7 +3373,12 @@ class _ProfileState extends State<Profile> {
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
-                                                contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                labelText: "GST & Certificate",
+                                                isCollapsed: true,
+                                                prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                                prefixIcon: Icon(Icons.pending,color: Colors.orange,size: 12,),
+                                                labelStyle: TextStyle(color: PrimaryColor),
+                                                contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
                                               ),
                                             ),
                                           ),

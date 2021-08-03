@@ -10,6 +10,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/account
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerFundReceive.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerIncomeReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerLedgerReport.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerOperatorCommision.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundTransfer.dart';
 
@@ -584,7 +585,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "pos",
+                              "Operator Commission",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -772,12 +773,13 @@ class _AccountState extends State<Account> {
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFundReport())):
                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFund())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
+                  check7? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerOperatorCommision())):
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
                 },
-                btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "pos" : check8 ? "Manage Bank Account" : check9 ? "pos" : check10 ? "Dispute Report"  :"Day Book",
+                btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "Operator Commission" : check8 ? "Manage Bank Account" : check9 ? "pos" : check10 ? "Dispute Report"  :"Day Book",
                 color: SecondaryColor,
               ),
             ),

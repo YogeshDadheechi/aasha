@@ -22,8 +22,9 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
 
   List operatorInfoList = [];
   String receive = "Select Operator";
+  String fff;
 
-  List operatorList = ["Prepaid","Utility","Money","Pancard","AEPS","MPOS","FLIGHT","HOTEL","BUS","MICROATMCASH","VM30PURCHASE"];
+  List operatorList = ["Prepaid","Utility","Money","Pancard","Aeps &Aadhar Services","MPOS","FLIGHT","HOTEL","BUS","MICROATMCASH","VM30PURCHASE"];
 
   String frmDate = "";
   String toDate = "";
@@ -35,7 +36,12 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
   String physicalToekn = "";
   String physivalCommision = "";
 
-  Future<void> dealerOperatorCommision( String operator) async {
+  bool moneyVisible = false;
+  bool aepsVisible = false;
+  bool panCardVisible = false;
+
+
+  Future<void> dealerOperatorCommision(String operator) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
@@ -169,12 +175,23 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                     onPressed: () {
                                       setState(() {
                                         receive = operatorList[index] == null ?"":operatorList[index];
-                                        dealerOperatorCommision(receive);});
+
+                                        if(receive == "Aeps &Aadhar Services") {
+
+                                          fff = "AEPS";
+
+                                        }else{
+
+
+                                          fff = receive;
+                                        }
+
+                                        dealerOperatorCommision(fff);});
                                       Navigator.of(context).pop();
                                     },
                                     child: Container(
                                       alignment: Alignment.centerLeft,
-                                      child: Text(operatorList[index]== null ? "":operatorList[index],
+                                      child: Text(operatorList[index],
                                         style: TextStyle(color: PrimaryColor),),
                                     ),
                                   ),
@@ -248,7 +265,8 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                 color: Colors.white,
                 child: Column(
                   children: [
-                        receive == "Money" ?Column(
+                    receive == "Money"?
+                        Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -691,7 +709,8 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             ),
                           ],
                         ):
-                        receive == "AEPS" ?Column(
+                        fff == "AEPS" ?
+                        Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -884,7 +903,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                             child: Row(
                                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                                               children: [
-                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                operatorInfoList[index]["Type_500_999"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):Icon(Icons.check_circle,color: Colors.transparent,size: 12,) ,
                                                                                 Text(operatorInfoList[index]["per_500_999"].toString(),
                                                                                   style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                                 ),
@@ -898,7 +917,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                             child: Row(
                                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                                               children: [
-                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                operatorInfoList[index]["Type_500_999"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
                                                                                 Text(operatorInfoList[index]["rs_500_999"].toString(),
                                                                                   style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                                 ),
@@ -911,7 +930,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                             child: Row(
                                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                                               children: [
-                                                                                Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                                                                operatorInfoList[index]["Type_500_999"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
                                                                                 Text(operatorInfoList[index]["maxrs_500_999"].toString(),
                                                                                   style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                                                 ),
@@ -942,23 +961,42 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_1000_1499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1000_1499"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_1000_1499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_1000_1499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1000_1499"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_1000_1499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_1000_1499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1000_1499"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_1000_1499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -985,23 +1023,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_1500_1999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1500_1999"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_1500_1999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_1500_1999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1500_1999"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_1500_1999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_1500_1999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_1500_1999"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_1500_1999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1028,23 +1087,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_2000_2499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2000_2499"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_2000_2499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_2000_2499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2000_2499"] ==  "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_2000_2499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_2000_2499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2000_2499"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_2000_2499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1071,23 +1151,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_2500_2999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2500_2999"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_2500_2999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_2500_2999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2500_2999"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_2500_2999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_2500_2999"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_2500_2999"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_2500_2999"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1114,23 +1215,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_3000_3499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3000_3499"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_3000_3499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_3000_3499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3000_3499"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_3000_3499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_3000_3499"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3000_3499"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_3000_3499"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1157,23 +1279,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_3500_5000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3500_5000"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_3500_5000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_3500_5000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3500_5000"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_3500_5000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_3500_5000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_3500_5000"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_3500_5000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1200,23 +1343,44 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["per_5001_10000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_5001_10000"] == "%" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["per_5001_10000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
                                                                           decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                          child: Text(operatorInfoList[index]["rs_5001_10000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_5001_10000"] == "(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["rs_5001_10000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                     Expanded(
                                                                         child: Container(
                                                                           alignment: Alignment.center,
-                                                                          child: Text(operatorInfoList[index]["maxrs_5001_10000"].toString(),
-                                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                          child: Row(
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            children: [
+                                                                              operatorInfoList[index]["Type_5001_10000"] == "Max(₹)" ?Icon(Icons.check_circle,color: Colors.green,size: 12,):
+                                                                              Icon(Icons.check_circle,color: Colors.transparent,size: 12,),
+                                                                              Text(operatorInfoList[index]["maxrs_5001_10000"].toString(),
+                                                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              ),
+                                                                            ],
                                                                           ),
                                                                         )),
                                                                   ],
@@ -1241,7 +1405,8 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             ),
                           ],
                         ):
-                        receive == "Pancard" ? Column(
+                            receive == "Pancard"?
+                        Column(
                           children: [
                             Row(
                               children: [
@@ -1257,92 +1422,94 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                             )
                           ],
                         ):
-
-                        Container(
-                          color: PrimaryColor.withOpacity(0.8),
-                          padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                              Expanded(child: Text("Operator Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
-                              Expanded(child: Text(" Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
-
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 10,),
-                        Column(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            operatorInfoList.length == 0 ? Row(
+                            Column(
+                              mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
-                              ],
-                            ): Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
-                                boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
-                              ),
-                              padding: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 0),
-                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                              child: ListView.builder(
-                                  controller: listScroll,
-                                  shrinkWrap: true,
-                                  scrollDirection: Axis.vertical,
-                                  itemCount:operatorInfoList.length,
-                                  itemBuilder: (BuildContext context, int index) {
-                                    return Column(
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                          decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)))),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(
-                                                child: Container(
-                                                  alignment: Alignment.centerLeft,
-                                                  child: Text(
-                                                    operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
-                                                    overflow: TextOverflow.ellipsis,
-                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                        right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-                                                  ),
-                                                  child: Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),
-                                                    overflow: TextOverflow.ellipsis,
-                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  alignment: Alignment.centerRight,
-                                                  child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
-                                                    overflow: TextOverflow.ellipsis,
-                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    );
+                                Container(
+                                  color: PrimaryColor.withOpacity(0.8),
+                                  padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                                      Expanded(child: Text("Operator Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
+                                      Expanded(child: Text(" Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
 
-                                  }
-                              ),
+                                    ],
+                                  ),
+                                ),
+                                operatorInfoList.length == 0 ? Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                  ],
+                                ): Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
+                                    boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
+                                  ),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 0),
+                                  margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                  child: ListView.builder(
+                                      controller: listScroll,
+                                      shrinkWrap: true,
+                                      scrollDirection: Axis.vertical,
+                                      itemCount:operatorInfoList.length,
+                                      itemBuilder: (BuildContext context, int index) {
+                                        return Column(
+                                          children: [
+                                            Container(
+                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                              decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)))),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                children: [
+                                                  Expanded(
+                                                    child: Container(
+                                                      alignment: Alignment.centerLeft,
+                                                      child: Text(
+                                                        operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: Container(
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                            right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                      ),
+                                                      child: Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: Container(
+                                                      alignment: Alignment.centerRight,
+                                                      child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        );
+
+                                      }
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+
+
+                        SizedBox(height: 10,),
+
                   ],
                 ),
               ),

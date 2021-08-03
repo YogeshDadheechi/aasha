@@ -138,7 +138,24 @@ public class MainActivity extends FlutterActivity {
                         date1 = call.argument("date").toString();
                         scaninger();
 
-                    }
+                    }else if (call.method.equals("ekycscandevice")){
+
+                        aadhanum = call.argument("aaadharnum").toString();
+                        consuname = call.argument("mobilnum").toString();
+                        mobileNo = call.argument("namee").toString();
+                        bnkname = call.argument("banknam").toString();
+                        bnkidd = call.argument("bankid").toString();
+
+                        lat = call.argument("lat").toString();
+                        longg = call.argument("long").toString();
+                        address = call.argument("address").toString();
+                        imeii = call.argument("imei").toString();
+                        otp = call.argument("otp").toString();
+                        date1 = call.argument("date").toString();
+
+                        ekycscaninger();
+
+                    };
 
                 });
     }
@@ -601,6 +618,7 @@ public class MainActivity extends FlutterActivity {
         hash_map.put("2",state);
         hash_map.put("3",district);
         hash_map.put("4",postCode);
+        hash_map.put("5",uid);
 
         result.success(hash_map);
 
@@ -613,7 +631,7 @@ public class MainActivity extends FlutterActivity {
     /**********************************Aeps**************************************/
 
 
-    public void scaninger(){
+    public void ekycscaninger(){
 
         try {
 
@@ -641,6 +659,50 @@ public class MainActivity extends FlutterActivity {
 
                 //============================================ Morpho Pid Option =======================================================
                 intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
+
+                //==================================================== END =============================================================
+
+            }
+
+            intent1.setPackage(selectedPackage);
+
+            startActivityForResult(intent1,2);
+
+        } catch (Exception e) {
+            Log.d( "device not connect" /*e.getMessage()*/, "ALERT!!");
+        }
+
+    }
+
+    public void scaninger(){
+
+        try {
+
+            MyDevice=selectedPackage;
+
+            Log.d("MyDevice",MyDevice);
+            Log.d("selectedPackage",selectedPackage);
+
+            Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.CAPTURE", null);
+
+            //String pidOptXML  = createPidOptXML();
+
+            if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+
+                //================================================ Mantra Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+
+            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+
+                //================================================ Startek Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
+
+            }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
+
+                //============================================ Morpho Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================

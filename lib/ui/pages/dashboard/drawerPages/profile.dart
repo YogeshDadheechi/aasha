@@ -230,8 +230,6 @@ class _ProfileState extends State<Profile> {
 
   }
 
-
-
  Future<void> profileUpload1(String name3, String mobile3,String dob3,String email3,
     String position3,String business3,String aadhar3,String pan3,String gst3,String firm3,
     String address3,String pincode3,String districtId3,String StateId3, String pin3,

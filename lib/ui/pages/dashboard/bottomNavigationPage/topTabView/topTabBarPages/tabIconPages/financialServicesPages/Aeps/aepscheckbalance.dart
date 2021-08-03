@@ -16,14 +16,18 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:safexpay/constants/constants.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 
+import 'Aepsmainpage.dart';
+
 class Aepscheckbalance extends StatefulWidget {
-  const Aepscheckbalance({Key key}) : super(key: key);
+  final  String name,number,aadhrnum;
+  const Aepscheckbalance({Key key, this.name, this.number, this.aadhrnum}) : super(key: key);
 
   @override
   _AepscheckbalanceState createState() => _AepscheckbalanceState();
@@ -43,6 +47,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   String trnstatus = "";
   String trnsamount = "";
   String trnbnkrrn = "";
+  String trnsdatee = "";
   var uniquid;
 
   Future<bool> _connectTo(device) async {
@@ -136,8 +141,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     String response = "";
     try {
       final result = await platform.invokeMethod('deviceconnect');
+      debugPrint('checkreee:$result');
       response = result.toString();
-    } on PlatformException catch (e) {
+    }  catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
     }
     setState(() {
@@ -216,15 +222,18 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var result = dataa["RESULT"];
+      debugPrint('chedhdhdataa$dataa');
+
+      String result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
       if(result == "0"){
 
         setState(() {
-          trnstatus = addinfo["TransactionStatus"];
-          trnbnkrrn = addinfo["BankRrn"];
-          trnsamount = addinfo["BalanceAmount"];
+          trnstatus = addinfo["TransactionStatus"].toString();
+          trnbnkrrn = addinfo["BankRrn"].toString();
+          trnsamount = addinfo["BalanceAmount"].toString();
+          trnsdatee = addinfo["RequestTransactionTime"].toString();
           _isloading = false;
           showdetatis = true;
         });
@@ -259,7 +268,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   void initState() {
     super.initState();
-
+    funt();
     aepsbank();
     getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
@@ -275,6 +284,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   void dispose() {
     super.dispose();
     _connectTo(null);
+  }
+
+  void funt(){
+
+    setState(() {
+      consumername.text = widget.aadhrnum;
+      aadharnum.text = widget.aadhrnum;
+      mobilenum.text = widget.number;
+    });
   }
 
   String rdServices,MyDevice;
@@ -304,6 +322,37 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
 
 
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  Future<void> aepsnamenum(String num) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+      "mobile":num
+    });
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var result = dataa["RESULT"];
+
+      setState(() {
+        consumername.text = result;
+      });
 
     } else {
       throw Exception('Failed to load themes');
@@ -371,6 +420,25 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
     }
+  }
+
+  Future<void> responsefromaaadharscan() async {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('aadhar');
+
+      setState(() {
+        consumername.text = result['1'].toString();
+        aadharnum.text = result['5'].toString();
+
+      });
+
+    } on PlatformException catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+
+
+
   }
 
   void aepsbanklistdialog(){
@@ -561,7 +629,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
               children: [
 
                 SizedBox(height: 10,),
-
                 Visibility(
                   visible: lodervisi,
                   child: Container(
@@ -602,9 +669,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                       ),
                     ),
                   ),),
-
                 SizedBox(height: 5,),
-
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -613,6 +678,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
                     obscureText: false,
+                    iButton: IconButton(
+                      onPressed: (){
+
+                        responsefromaaadharscan();
+
+                      },
+                      icon: Icon(Icons.qr_code,color: SecondaryColor,size: 30,),
+
+                    ),
                     keyBordType: TextInputType.number,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -637,6 +711,17 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     ),
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String val){
+
+                      if(val.length == 10){
+
+                        aepsnamenum(mobilenum.text);
+
+                      }else{
+
+                        setState(() {
+                          consumername.clear();
+                        });
+                      }
 
                     },
                   ),
@@ -685,6 +770,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 MainButtonSecodn(
                     onPressed:() async{
+
+                      FocusScopeNode currentFocus = FocusScope.of(context);
+                      currentFocus.unfocus();
 
                       int aadhrnum = aadharnum.text.length;
                       int mobile = mobilenum.text.length;
@@ -773,7 +861,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     ),
                 ),
                 SizedBox(height: 10,),
-                Text(_responseFromNativeCode),
                 Visibility(
                   visible: showdetatis,
                   child: Container(
@@ -809,12 +896,12 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                               secondText: bankname,
                             ),
                             CustomerInfo(
-                              firstText: "Amount",
-                              secondText: "\u{20B9}$trnsamount"
+                                firstText: "Amount",
+                                secondText: "\u{20B9}$trnsamount"
                             ),
                             CustomerInfo(
                               firstText: "Date & Time",
-                              secondText: datee,
+                              secondText: trnsdatee,
                             ),
                           ],
                         ),
@@ -822,6 +909,68 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     ),
                   ),
                 ),
+                SizedBox(height: 10,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 10),
+                      alignment: Alignment.centerLeft,
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                    ),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 1),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        GestureDetector(
+                          onTap: (){
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                          },
+                          child: Container(
+                              margin: EdgeInsets.only(right: 10),
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  border: Border.all(
+                                      color: SecondaryColor
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+
               ],
             ),
           ),

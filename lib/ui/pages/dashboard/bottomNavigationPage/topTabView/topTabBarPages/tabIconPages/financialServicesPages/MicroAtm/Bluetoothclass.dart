@@ -41,6 +41,45 @@ class _bluetoothState extends State<bluetooth> {
     try{
       var streamSubscription = FlutterBluetoothSerial.instance.startDiscovery().listen((r) {
         results.add(r);
+
+
+              if (r.device.isBonded) {
+
+                if(widget.pagenamee == "microatm"){
+
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => MatmMainPage()));
+
+                }else if(widget.pagenamee == "cashpos"){
+
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => CashatposPage()));
+
+                }else if(widget.pagenamee == "purchase"){
+
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => Purchasemainpage()));
+
+                }else if(widget.pagenamee == "checkbalnce"){
+
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => CheckbalancePage()));
+
+                }
+
+              } else {
+                print('Bonding with ${r.device.address}...');
+
+              }
+
+
+
+
         setState(() {
           bluelist = results;
         });
@@ -57,6 +96,8 @@ class _bluetoothState extends State<bluetooth> {
 
 
   }
+
+
 
   void connectdevice(String address)async{
     try {

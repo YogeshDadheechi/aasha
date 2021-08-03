@@ -1960,6 +1960,7 @@ class _ProfileState extends State<Profile> {
   String state = "Select State";
   String district = "Select District";
 
+  String url ="https://test.vastwebindia.com/";
 
   @override
   void dispose() {
@@ -1968,9 +1969,10 @@ class _ProfileState extends State<Profile> {
     super.dispose();
   }
 
+  
+
   @override
   Widget build(BuildContext context) {
-
 
     return WillPopScope(child: SafeArea(
       child: Scaffold(
@@ -2018,7 +2020,9 @@ class _ProfileState extends State<Profile> {
                                   ),
                                   Container(
                                     padding: EdgeInsets.only(top: 0, bottom: 0),
-                                    child:firmName1 == null ? DoteLoaderWhiteColor():Text(firmName1,
+                                    child:firmName1.length <1 ? Container(
+                                      margin: EdgeInsets.only(top: 3),
+                                        child: DoteLoaderWhiteColor()):Text(firmName1,
                                       style:
                                       TextStyle(fontSize: 20, color: Colors.white,fontWeight: FontWeight.bold),
                                       overflow: TextOverflow.clip,
@@ -2099,7 +2103,7 @@ class _ProfileState extends State<Profile> {
                                                   children: [
                                                     Container(
                                                       padding: EdgeInsets.only(top: 0, bottom: 0),
-                                                      child:dateNow == null ? DoteLoader(): Text(dateNow,
+                                                      child:dateNow.length <1  ? DoteLoader(): Text(dateNow,
                                                         style:
                                                         TextStyle(fontSize: 12, color: SecondaryColor,fontWeight: FontWeight.bold),
                                                         overflow: TextOverflow.clip,
@@ -2126,7 +2130,7 @@ class _ProfileState extends State<Profile> {
                                   Container(
                                     alignment: Alignment.center,
                                     padding: const EdgeInsets.all(0),
-                                    child:retailerPhoto1 == null ? DoteLoader():  Stack(
+                                    child:Stack(
                                         children: [
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(50),
@@ -2283,7 +2287,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child:name1 == null ? DoteLoader():  Text(name1,
+                                      child:name1.length <1  ? DoteLoader():  Text(name1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2291,7 +2295,12 @@ class _ProfileState extends State<Profile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:dobDate1 == null ? DoteLoader():  Text(dobDate1,style: TextStyle(
+                                      child:dobDate1.length <1  ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(dobDate1,style: TextStyle(
                                           fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.right,
                                         overflow: TextOverflow.clip,
@@ -2335,7 +2344,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: mobile1 == null ? DoteLoader(): Text(mobile1,
+                                      child: mobile1.length <1  ? DoteLoader(): Text(mobile1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2343,7 +2352,12 @@ class _ProfileState extends State<Profile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:email1 == null ? DoteLoader():  Text(email1,
+                                      child:email1.length <1  ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(email1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.right,
@@ -2388,7 +2402,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child:businessType1 == null ? DoteLoader():  Text(businessType1,
+                                      child:businessType1.length <1  ? DoteLoader():  Text(businessType1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2396,7 +2410,12 @@ class _ProfileState extends State<Profile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:businessTypeCode1 == null ? DoteLoader():  Text(businessTypeCode1,
+                                      child:businessTypeCode1.length <1  ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(businessTypeCode1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.right,
@@ -2440,7 +2459,9 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        aadharNumber1 == null ? DoteLoader(): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
+                                        aadharNumber1.length <1  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
                                       ],
                                     ),
                                     Container(
@@ -2517,7 +2538,9 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        panNumber1 == null ? DoteLoader(): Text(panNumber1,style: TextStyle(fontSize: 16,),)
+                                        panNumber1.length <1  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(panNumber1,style: TextStyle(fontSize: 16,),)
 
                                       ],
                                     ),
@@ -2609,7 +2632,9 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        gstNumber1 == null ? DoteLoader(): Text(gstNumber1,style: TextStyle(fontSize: 16,),)
+                                        gstNumber1.length <1  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(gstNumber1,style: TextStyle(fontSize: 16,),)
 
                                       ],
                                     ),
@@ -3641,7 +3666,9 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 Row(
                                   children: [
-                                    address1 == null ? DoteLoader(): Container(
+                                    address1.length <1  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Container(
                                       padding: EdgeInsets.only(top: 5,bottom: 5),
                                       child: Text(address1, style: TextStyle(
                                         fontSize: 16,),
@@ -3684,10 +3711,17 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    state1 == null ? DoteLoader(): Text(state1, style: TextStyle(
+                                    state1.length <1  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Text(state1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
-                                    district1 == null ? DoteLoader(): Text(district1, style: TextStyle(
+                                    district1.length <1  ? Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        DoteLoader(),
+                                      ],
+                                    ): Text(district1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
                                   ],
@@ -3722,11 +3756,18 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
 
-                                    cityName1 == null ? DoteLoader(): Text(cityName1, style: TextStyle(
+                                    cityName1.length <1  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Text(cityName1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
 
-                                    pinCode1 == null ? DoteLoader(): Text(pinCode1, style: TextStyle(
+                                    pinCode1.length <1  ? Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        DoteLoader(),
+                                      ],
+                                    ): Text(pinCode1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
                                   ],

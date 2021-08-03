@@ -62,7 +62,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
       if(receive == "Pancard"){
 
-        digitalToken = data[0]["TokenValueDigital"]== null? "":data[0]["TokenValueDigital"];
+        digitalToken = data[0]["TokenValueDigital"].toString();
         digitalCommision = data[0]["Commission"].toString();
         physicalToekn = data[1]["TokenValuePhysical"].toString();
         physivalCommision = data[1]["Commission"].toString();
@@ -1606,7 +1606,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Expanded(child: Text("Particulars",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text("Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text("Commission (%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
@@ -1660,7 +1660,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  operatorInfoList[index]["IsDomestic"].toString() == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
+                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ):Text("International",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
@@ -1704,7 +1704,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Expanded(child: Text("Particulars",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text("Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text("Commission (%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
@@ -1758,7 +1758,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  operatorInfoList[index]["IsDomestic"].toString() == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
+                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ):Text("International",overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
@@ -2665,21 +2665,21 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                 children: [
                                                                   Text("Card Name",style: TextStyle(fontSize: 16,),),
-                                                                  Text("Name",style: TextStyle(fontSize: 16,),),
+                                                                  Text(operatorInfoList[index]["cardname"],style: TextStyle(fontSize: 16,),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                                 children: [
                                                                   Text("Card Category",style: TextStyle(fontSize: 14,),),
-                                                                  Text("Category",style: TextStyle(fontSize: 14,),),
+                                                                  Text(operatorInfoList[index]["cardcategorytype"],style: TextStyle(fontSize: 14,),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
                                                                   Text("Card Type",style: TextStyle(fontSize: 16,),),
-                                                                  Text("Type",style: TextStyle(fontSize: 16,),),
+                                                                  Text(operatorInfoList[index]["cardtype"],style: TextStyle(fontSize: 16,),),
                                                                 ],
                                                               ),
 
@@ -2732,7 +2732,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("\u{20B9} 1",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("\u{20B9} " +
+                                                                                      operatorInfoList[index]["minvalue"].toString(),style: TextStyle(fontSize: 11,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2742,7 +2743,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("\u{20B9} 20000",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("\u{20B9} "+operatorInfoList[index]["maxvalue"].toString(),style: TextStyle(fontSize: 11,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2796,7 +2797,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("(%)",style: TextStyle(fontSize: 11,),),
+                                                                                    operatorInfoList[index]["chargetype"] == "Per" ?Text("(%)",style: TextStyle(fontSize: 11,),):
+                                                                                    Text("(₹)",style: TextStyle(fontSize: 11,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2807,7 +2809,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("10",style: TextStyle(fontSize: 11,),),
+                                                                                    Text(operatorInfoList[index]["charge"].toString(),style: TextStyle(fontSize: 11,),),
                                                                                   ],
                                                                                 )
                                                                             )),

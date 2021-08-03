@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -397,62 +398,46 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: TextButton(
-                                  style: ButtonStyle(
-                                    overlayColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    shadowColor: MaterialStateProperty.all(
-                                        Colors.transparent),
-                                    backgroundColor: MaterialStateProperty
-                                        .all(Colors.transparent),
-                                    padding: MaterialStateProperty.all(
-                                        EdgeInsets.all(0)),
-                                  ),
-                                  onPressed: () {
-                                    setState(() {
-
-                                      receive = creditList[index] == null ?"":creditList[index];
-
-                                      if(receive == "My Credit From Master"){
-
-                                        creditValue = masterCredit;
-                                        retailerVisible = false;
-
-                                        masterCreditReport();
-
-                                      }else if (receive == "My Credit From Admin"){
-
-                                        creditValue = adminCredit;
-                                        retailerVisible = false;
-
-                                        adminCreditReport();
-                                      }else{
-
-                                        retailerVisible = true;
-                                        creditValue = retailerCredit;
-                                        retailerList();
-                                      }
-
-                                    });
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.only(top: 5),
-                                    alignment: Alignment.centerLeft,
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment
-                                          .start,
-                                      children: [
-                                        Text(creditList[index]== null ? "":creditList[index]
-                                          ,textAlign: TextAlign.left,
-                                          style: TextStyle(
-                                              color: PrimaryColor),),
-
-                                        Container(
-                                          margin: EdgeInsets.only(top: 5),
-                                          height: 1,
-                                          color: PrimaryColor,)
-                                      ],
+                                child: Container(
+                                  height: 35,
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.only(top: 8,left: 10,right: 10),
+                                  decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
+                                  child: TextButton(
+                                    style: ButtonStyle(
+                                      overlayColor: MaterialStateProperty.all(Colors.transparent),
+                                      shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                                      padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        receive = creditList[index] == null ?"":creditList[index];
+                                        if(receive == "My Credit From Master"){
+                                          creditValue = masterCredit;
+                                          retailerVisible = false;
+                                          masterCreditReport();
+                                        }else if (receive == "My Credit From Admin"){
+                                          creditValue = adminCredit;
+                                          retailerVisible = false;
+                                          adminCreditReport();
+                                        }else{
+                                          retailerVisible = true;
+                                          creditValue = retailerCredit;
+                                          retailerList();
+                                        }
+                                      });
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.centerLeft,
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(creditList[index]== null ? "":creditList[index],
+                                            style: TextStyle(color: PrimaryColor),),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -506,40 +491,40 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
-                        color: PrimaryColor.withOpacity(0.9),
+                        height: 45,
+                        margin: EdgeInsets.only(top: 5,bottom: 5,),
+                        padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
                         child: TextField(
                           onChanged: (value) {
                             setStatee(() {
-
                             });
                           },
                           controller: _textController,
                           decoration: InputDecoration(
                             labelText: "Search",
                             hintText: "Search",
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
-                            contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            labelStyle: TextStyle(color: PrimaryColor),
+                            hintStyle: TextStyle(color: PrimaryColor),
+                            contentPadding: EdgeInsets.only(left: 15),
+                            suffixIcon:Icon(Icons.search,color: PrimaryColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderRadius: BorderRadius.circular(5),
+                                borderSide: BorderSide(width: 1,color: PrimaryColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderRadius: BorderRadius.circular(5),
+                                borderSide: BorderSide(width: 1,color: PrimaryColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderRadius: BorderRadius.circular(5),
+                                borderSide: BorderSide(width: 1,color: PrimaryColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: PrimaryColor,fontSize: 20),
+                          cursorColor: PrimaryColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -561,36 +546,34 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Expanded(
-                                    child: TextButton(
-                                      style: ButtonStyle(
-                                        overlayColor: MaterialStateProperty.all(Colors.transparent) ,
-                                        shadowColor: MaterialStateProperty.all(Colors.transparent),
-                                        backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
-                                        padding: MaterialStateProperty.all(EdgeInsets.all(0)),
-                                      ),
-                                      onPressed: (){
-
-                                        setState(() {
-
-                                          retailerName = retailer[index]["Name"];
-                                          retailerId  =  retailer[index]["UserID"];
-
-                                          dealerCreditReport(retailerId);
-
-                                        });
-                                        Navigator.of(context).pop();
-
-
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.only(top: 5),
-                                        alignment: Alignment.centerLeft,
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
-                                          ],
+                                    child: Container(
+                                      height: 35,
+                                      alignment: Alignment.centerLeft,
+                                      padding: EdgeInsets.only(top: 8,left: 10,right: 10),
+                                      decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
+                                      child: TextButton(
+                                        style: ButtonStyle(
+                                          overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                          shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                          backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
+                                          padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                        ),
+                                        onPressed: (){
+                                          setState(() {
+                                            retailerName = retailer[index]["Name"];
+                                            retailerId  =  retailer[index]["UserID"];
+                                            dealerCreditReport(retailerId);
+                                          });
+                                          Navigator.of(context).pop();
+                                        },
+                                        child: Container(
+                                          alignment: Alignment.centerLeft,
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -614,14 +597,10 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
-
                                             setState(() {
-
                                               retailerName = retailer[index]["Name"];
                                               retailerId  =  retailer[index]["UserID"];
-
                                               dealerCreditReport(retailerId);
-
                                             });
                                             _textController.clear();
                                             Navigator.of(context).pop();
@@ -632,7 +611,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-
                                               ],
                                             ),
                                           ),
@@ -640,7 +618,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                       ),
                                     ],
                                   ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                 ],
                               );
                             } else {
@@ -717,9 +694,8 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-
                       Container(
-                        color: Colors.white,
+                        height: 45,
                         margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
                         child: OutlineButton(
                           shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
@@ -731,14 +707,14 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                           highlightColor:Colors.transparent ,
                           highlightedBorderColor: PrimaryColor,
                           focusColor:PrimaryColor ,
-                          padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                          borderSide: BorderSide(width: 1,color: PrimaryColor),
+                          padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
+                          borderSide: BorderSide(width: 1,color: Colors.white),
                           onPressed: creditListdialog,
                           child: Container(
                             child: Row(
                               children: [
-                                Expanded(child: Text(receive,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
                               ],
                             ),
                           ),
@@ -748,7 +724,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                       Visibility(
                         visible: retailerVisible,
                         child: Container(
-                          color: Colors.white,
+                          height: 45,
                           margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
                           child: OutlineButton(
                             shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
@@ -760,14 +736,14 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             highlightColor:Colors.transparent ,
                             highlightedBorderColor: PrimaryColor,
                             focusColor:PrimaryColor ,
-                            padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                            borderSide: BorderSide(width: 1,color: PrimaryColor),
+                            padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
+                            borderSide: BorderSide(width: 1,color: Colors.white),
                             onPressed: retailerListdialog,
                             child: Container(
                               child: Row(
                                 children: [
-                                  Expanded(child: Text(retailerName,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                  Expanded(child: Text(retailerName,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
                                 ],
                               ),
                             ),
@@ -775,30 +751,44 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                         ),
                       ),
 
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Container(
-                        color: SecondaryColor,
-                        child: Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(receive + creditValue.toString(),style:
-                              TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.white),),
-                            ],
-                          ),
-                        ),
-
-                      )
-
+                      SizedBox(height: 15,)
 
                     ],
                   ),
                 ),
                 content: Column(
                   children: [
-
+                    Container(
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: PrimaryColor.withOpacity(0.08),
+                            blurRadius: .5,
+                            spreadRadius: 1,
+                            offset:
+                            Offset(.0, .0), // shadow direction: bottom right
+                          )
+                        ],
+                      ),
+                      margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                      child: Container(
+                        margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
+                        child: Container(
+                          color:Colors.white.withOpacity(0.5),
+                          padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(receive.toString(),
+                                style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,),),
+                              Text("\u{20B9} " + creditValue.toString(),
+                                style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,),)
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                      Visibility(
                       visible: listVisible,
                       child: Column(
@@ -842,6 +832,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Container(
+                                                padding: EdgeInsets.only(bottom: 5),
                                                 child:Row(
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
@@ -861,7 +852,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   ],
                                                 ),
                                               ),
-                                              Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
                                               Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
@@ -891,7 +881,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   Expanded(
                                                     child: Container(
                                                       child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                                        crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
                                                           Text("Credit",style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["cr"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["cr"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
@@ -929,8 +919,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                             color: PrimaryColor.withOpacity(0.08),
                                             blurRadius: .5,
                                             spreadRadius: 1,
-                                            offset:
-                                            Offset(.0, .0), // shadow direction: bottom right
+                                            offset: Offset(.0, .0), // shadow direction: bottom right
                                           )
                                         ],
                                       ),
@@ -946,6 +935,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Container(
+                                                padding: EdgeInsets.only(bottom: 5),
                                                 child:Row(
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
@@ -966,7 +956,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   ],
                                                 ),
                                               ),
-                                              Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
                                               Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
@@ -974,7 +963,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                     child: Container(
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
-                                                        mainAxisAlignment: MainAxisAlignment.center,
                                                         children: [
                                                           Text(
                                                             "Pre Balance",
@@ -995,12 +983,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   ),
                                                   Expanded(
                                                     child: Container(
-                                                      alignment: Alignment.center,
                                                       decoration: BoxDecoration(
-                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                            right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),),
                                                       ),
                                                       child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
                                                           Text("Post Balance",style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
@@ -1010,8 +997,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   ),
                                                   Expanded(
                                                     child: Container(
+                                                      decoration: BoxDecoration(
+                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),),
+                                                      ),
                                                       child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                                        crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
                                                           Text("Amount",style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
@@ -1021,6 +1011,9 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                   ),
                                                   Expanded(
                                                     child: Container(
+                                                      decoration: BoxDecoration(
+                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),),
+                                                      ),
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
@@ -1066,8 +1059,6 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                   ],
 
                 ),
-
-
             ),
           ),
         ),

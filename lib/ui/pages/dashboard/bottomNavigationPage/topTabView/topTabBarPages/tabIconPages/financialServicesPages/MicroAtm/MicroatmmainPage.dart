@@ -292,9 +292,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: Text("IF your transaction amount between 200 to 2000 then use Cash & Pos its more beneficial for you.",textAlign: TextAlign.justify,),
                 ),
-                SizedBox(
-                  height: 20,
-                ),
+                SizedBox(height: 20,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: Row(
@@ -306,7 +304,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
-                          onPressed:()async{
+                            onPressed:()async{
 
                             int amnt = int.parse(amount.text);
 

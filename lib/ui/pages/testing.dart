@@ -1,189 +1,257 @@
 /*
-import 'dart:developer';
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
+import 'package:f_logs/f_logs.dart';
 import 'package:flutter/material.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:sembast/sembast.dart';
 
-void main() => runApp(MaterialApp(home: MyHome()));
+void main() {
+  init();
+  runApp(HomePage());
+}
 
-class MyHome extends StatelessWidget {
-  const MyHome({Key key}) : super(key: key);
+init() {
+  /// Configuration example 1
+//  LogsConfig config = LogsConfig()
+//    ..isDebuggable = true
+//    ..isDevelopmentDebuggingEnabled = true
+//    ..customClosingDivider = "|"
+//    ..customOpeningDivider = "|"
+//    ..csvDelimiter = ", "
+//    ..isLogsEnabled = true
+//    ..encryptionEnabled = false
+//    ..encryptionKey = "123"
+//    ..formatType = FormatType.FORMAT_CURLY
+//    ..logLevelsEnabled = [LogLevel.INFO, LogLevel.ERROR]
+//    ..dataLogTypes = [
+//      DataLogType.DEVICE.toString(),
+//      DataLogType.NETWORK.toString(),
+//      "Zubair"
+//    ]
+//    ..timestampFormat = TimestampFormat.TIME_FORMAT_FULL_1;
+
+  /// Configuration example 2
+//  LogsConfig config = FLog.getDefaultConfigurations()
+//    ..isDevelopmentDebuggingEnabled = true
+//    ..timestampFormat = TimestampFormat.TIME_FORMAT_FULL_2;
+
+  /// Configuration example 3 Format Custom
+  LogsConfig config = FLog.getDefaultConfigurations()
+    ..isDevelopmentDebuggingEnabled = true
+    ..timestampFormat = TimestampFormat.TIME_FORMAT_FULL_3
+    ..formatType = FormatType.FORMAT_CUSTOM
+    ..fieldOrderFormatCustom = [
+      FieldName.TIMESTAMP,
+      FieldName.LOG_LEVEL,
+      FieldName.CLASSNAME,
+      FieldName.METHOD_NAME,
+      FieldName.TEXT,
+      FieldName.EXCEPTION,
+      FieldName.STACKTRACE
+    ]
+    ..customOpeningDivider = "{"
+    ..customClosingDivider = "}";
+
+  FLog.applyConfigurations(config);
+}
+
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  //runtime permission
+  final Permission _permissionGroup = Permission.storage;
+
+  @override
+  void initState() {
+    super.initState();
+    requestPermission(_permissionGroup);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Flutter Demo Home Page')),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => QRViewExample(),
-            ));
-          },
-          child: Text('qrView'),
+    return MaterialApp(
+      home: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              _buildTextField(),
+              _buildRow1(context),
+              _buildRow2(),
+              _buildRow3(),
+              _buildRow4(),
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-class QRViewExample extends StatefulWidget {
-  @override
-  State<StatefulWidget> createState() => _QRViewExampleState();
-}
-
-class _QRViewExampleState extends State<QRViewExample> {
-  Barcode result;
-  QRViewController controller;
-  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-
-  // In order to get hot reload to work we need to pause the camera if the platform
-  // is android, or resume the camera if the platform is iOS.
-  @override
-  void reassemble() {
-    super.reassemble();
-    if (Platform.isAndroid) {
-      controller.pauseCamera();
-    }
-    controller.resumeCamera();
+  _buildTextField() {
+    return CircularProgressIndicator();
+//    return TextFormField(
+//      decoration: InputDecoration(hintText: "Enter text"),
+//    );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Expanded(flex: 4, child: _buildQrView(context)),
-          Expanded(
-            flex: 1,
-            child: FittedBox(
-              fit: BoxFit.contain,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: <Widget>[
-                  if (result != null)
-                    Text(
-                        'Barcode Type: ${describeEnum(result.format)}   Data: ${result.code}')
-                  else
-                    Text('Scan a code'),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              await controller?.toggleFlash();
-                              setState(() {});
-                            },
-                            child: FutureBuilder(
-                              future: controller?.getFlashStatus(),
-                              builder: (context, snapshot) {
-                                return Text('Flash: ${snapshot.data}');
-                              },
-                            )),
-                      ),
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              await controller.flipCamera();
-                              setState(() {});
-                            },
-                            child: FutureBuilder(
-                              future: controller.getCameraInfo(),
-                              builder: (context, snapshot) {
-                                if (snapshot.data != null) {
-                                  return Text(
-                                      'Camera facing ${describeEnum(snapshot.data)}');
-                                } else {
-                                  return Text('loading');
-                                }
-                              },
-                            )),
-                      )
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            await controller?.pauseCamera();
-                          },
-                          child: Text('pause', style: TextStyle(fontSize: 20)),
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.all(8),
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            await controller?.resumeCamera();
-                          },
-                          child: Text('resume', style: TextStyle(fontSize: 20)),
-                        ),
-                      )
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          )
-        ],
+  _buildRow1(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        _buildButton("Log Event", () {
+          logInfo();
+          logException();
+          logError();
+          logWarning();
+          logTrace();
+        }),
+        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
+        _buildButton("Print Logs", () {
+          FLog.printLogs();
+        }),
+      ],
+    );
+  }
+
+  _buildRow2() {
+    return Row(
+      children: <Widget>[
+        _buildButton("Export Logs", () {
+          FLog.exportLogs();
+        }),
+
+
+        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
+        _buildButton("Clear Logs", () {
+          FLog.clearLogs();
+        }),
+      ],
+    );
+  }
+
+  _buildRow3() {
+    return Row(
+      children: <Widget>[
+        _buildButton("Print File Logs", () {
+          FLog.printFileLogs();
+        }),
+        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
+        _buildButton("Print Data Logs", () {
+          FLog.printDataLogs(dataLogsType: [
+            DataLogType.DEVICE.toString(),
+            "Zubair",
+            "Jawad"
+          ], logLevels: [
+            LogLevel.ERROR.toString(),
+            LogLevel.WARNING.toString()
+          ], filterType: FilterType.WEEK
+//            startTimeInMillis: 1556132400000,
+//            endTimeInMillis: 1556650800000,
+          );
+        }),
+      ],
+    );
+  }
+
+  _buildRow4() {
+    return Row(
+      children: <Widget>[
+        _buildButton("Log Event with StackTrace", () {
+          FLog.error(
+            text: "My log",
+            dataLogType: "Zubair",
+            className: "Home",
+            exception: Exception("Exception and StackTrace"),
+            stacktrace: StackTrace.current,
+          );
+        }),
+        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
+        _buildButton("Delete Logs by Filter (older then 10 seconds)", () {
+          FLog.deleteAllLogsByFilter(filters: [
+            Filter.lessThan(DBConstants.FIELD_TIME_IN_MILLIS,
+                DateTime.now().millisecondsSinceEpoch - 1000 * 10)
+          ]);
+        }),
+      ],
+    );
+  }
+
+  _buildButton(String title, VoidCallback onPressed) {
+    return Expanded(
+      child: MaterialButton(
+        onPressed: onPressed,
+        child: Text(title),
+        textColor: Colors.white,
+        color: Colors.blueAccent,
       ),
     );
   }
 
-  Widget _buildQrView(BuildContext context) {
-    // For this example we check how width or tall the device is and change the scanArea and overlay accordingly.
-    var scanArea = (MediaQuery.of(context).size.width < 400 ||
-        MediaQuery.of(context).size.height < 400)
-        ? 150.0
-        : 300.0;
-    // To ensure the Scanner view is properly sizes after rotation
-    // we need to listen for Flutter SizeChanged notification and update controller
-    return QRView(
-      key: qrKey,
-      onQRViewCreated: _onQRViewCreated,
-      overlay: QrScannerOverlayShape(
-          borderColor: Colors.red,
-          borderRadius: 10,
-          borderLength: 30,
-          borderWidth: 10,
-          cutOutSize: scanArea),
-      onPermissionSet: (ctrl, p) => _onPermissionSet(context, ctrl, p),
-    );
+  // general methods:-----------------------------------------------------------
+  void logInfo() {
+//    FLog.logThis(
+//      className: "HomePage",
+//      methodName: "_buildRow1",
+//      text: "Log text/descritption goes here",
+//      type: LogLevel.INFO,
+//      dataLogType: DataLogType.DEVICE.toString(),
+//    );
+
+//    final LogLevel _newLogLevel = null;
+//    FLog.getDefaultConfigurations()..activeLogLevel = _newLogLevel;
+    FLog.info(
+        text:
+        'LogLevel set to: ${FLog.getDefaultConfigurations().activeLogLevel}.');
   }
 
-  void _onQRViewCreated(QRViewController controller) {
-    setState(() {
-      this.controller = controller;
-    });
-    controller.scannedDataStream.listen((scanData) {
-      setState(() {
-        result = scanData;
-      });
-    });
-  }
-
-  void _onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
-    log('${DateTime.now().toIso8601String()}_onPermissionSet $p');
-    if (!p) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('no Permission')),
+  void logException() {
+    try {
+      var result = 9 ~/ 0;
+      print(result);
+    } on Exception catch (exception) {
+      FLog.error(
+        text: "Exception text/descritption goes here",
+        dataLogType: "Exception (the type could be anything)",
+        className: "Home",
+        exception: exception,
       );
     }
   }
 
-  @override
-  void dispose() {
-    controller?.dispose();
-    super.dispose();
+  void logError() {
+    try {
+      var string = "Zubair";
+      var index = string[-1];
+    } on Error catch (error) {
+      FLog.error(
+        text: "Error text/descritption goes here",
+        dataLogType: "Error (the type could be anything)",
+        className: "Home",
+        exception: error,
+      );
+    }
   }
+
+  void logWarning() {
+    FLog.warning(
+      className: "HomePage",
+      methodName: "_buildRow1",
+      text: "Log text/descritption goes here",
+      dataLogType: "Warning (the type could be anything)",
+    );
+  }
+
+  void logTrace() {
+    FLog.trace(
+      className: "HomePage",
+      methodName: "_buildRow1",
+      text: "Log text/descritption goes here",
+      dataLogType: "Trace (the type could be anything)",
+    );
+  }
+
+  //permission methods:---------------------------------------------------------
+  Future<void> requestPermission(Permission permission) => permission.request();
 }*/

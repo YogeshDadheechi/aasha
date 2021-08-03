@@ -386,7 +386,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         });
   }
 
-
   void dealerwalletdialog() {
     showDialog(
         context: context,
@@ -822,7 +821,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         });
 
   }
-
 
   Future<void> retailerList() async {
 

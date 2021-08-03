@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
@@ -409,6 +410,7 @@ class EducationState extends State<EducationPage> {
 
   String key1,key2,key3;
   var keytyp,keytyp2,keytyp3;
+  
 
   void statedialog(){
     showDialog(

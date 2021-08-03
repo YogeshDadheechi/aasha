@@ -48,6 +48,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
       if(status == "Success"){
 
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
 
 
       }else if(status == "REFER_BACK"){

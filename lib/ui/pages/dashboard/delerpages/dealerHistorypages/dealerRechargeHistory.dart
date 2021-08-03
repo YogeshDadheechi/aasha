@@ -7,11 +7,9 @@ import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart'as http;
 
 class DealerRechargeHistory extends StatefulWidget {
-  final String FromDate;
-  final String ToDate;
-  final String RetailerId;
 
-  const DealerRechargeHistory({Key key, this.FromDate, this.ToDate, this.RetailerId}) : super(key: key);
+
+  const DealerRechargeHistory({Key key}) : super(key: key);
 
   @override
   _DealerRechargeHistoryState createState() => _DealerRechargeHistoryState();
@@ -169,7 +167,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.vastwebindia.com", "/api/data/dealer_rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -568,8 +566,8 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                         splashColor: Colors.purple,
                                         onPressed: () async{
 
-                                         /* frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];*/
+                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
                                           originalItems.clear();
                                           items.clear();

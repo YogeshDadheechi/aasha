@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -312,7 +313,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /* onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -585,7 +586,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -653,7 +654,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -721,7 +722,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -788,7 +789,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -857,7 +858,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -925,7 +926,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Profile()));
+                      MaterialPageRoute(builder: (context) => DealerProfile()));
                 },
               );
             });
@@ -1638,7 +1639,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
   Future<bool> backbtn() {
     Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => Dashboard()));
+        context, MaterialPageRoute(builder: (context) => DealerDashboard()));
   }
 
   @override
@@ -2018,7 +2019,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       context,
                                                       MaterialPageRoute(
                                                           builder: (context) =>
-                                                              Profile())),
+                                                              DealerProfile())),
                                               icon: Icon(
                                                 Icons.arrow_back,
                                                 size: 18,
@@ -3328,6 +3329,16 @@ class _DealerProfileState extends State<DealerProfile> {
                                             setState(() {
                                               editbtn = true;
                                               savebtn = false;
+
+                                              if(pinCode1 == null && cityName1 == null){
+
+                                                pinCode1 = "1234";
+                                                cityName1 = "abcd";
+
+                                              }
+
+
+
 
                                               dealerProfileUpload1(
                                                   NameController.text,

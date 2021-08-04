@@ -27,6 +27,7 @@ class _ComingSoonState extends State<ComingSoon> {
             Container(
                 alignment: Alignment.center,
                 child: Text("Coming Soon ....",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+
           ],
         ),
       ),

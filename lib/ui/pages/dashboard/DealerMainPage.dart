@@ -156,7 +156,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                             fontSize: 8,color: Colors.white
                         ),),
                       SizedBox(height: 3,),
-                      Text(adminfirmname,
+                      Text("aasha",
                         style: TextStyle(fontSize: 12,color: Colors.white),
                       ),
                     ],

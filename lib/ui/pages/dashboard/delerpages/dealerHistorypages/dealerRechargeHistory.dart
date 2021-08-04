@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/timeoutbar.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart'as http;
@@ -186,9 +187,12 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
+      ).timeout(Duration(seconds: 0), onTimeout: (){
         setState(() {
           _isloading = false;
+
+
+
 
         });
       });

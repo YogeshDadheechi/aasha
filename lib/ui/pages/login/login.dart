@@ -242,7 +242,6 @@ class _State extends State<LoginPage> {
 
             }
 
-
             if (message == "BOXNOTOPEN") {
               _isloading = false;
 

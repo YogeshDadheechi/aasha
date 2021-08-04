@@ -159,9 +159,18 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onInitiatePaymentFailure(String errorMessage) {
+   void onInitiatePaymentFailure(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState, message: 'Transaction failed');
+        state: _scaffoldKey.currentState,
+        message:
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
   }
 
   @override
@@ -171,10 +180,12 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onPaymentComplete(String orderID, String transactionID, String paymentID,
-      String paymentStatus) {
+   void onPaymentComplete(String orderID, String transactionID, String paymentID,
+      String paymentStatus, String date, String time, String paymode) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState, message: 'Transaction Successful');
+        state: _scaffoldKey.currentState,
+        message:
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
   }
 }
 

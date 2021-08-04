@@ -1127,7 +1127,7 @@ class _AadharpayState extends State<Aadharpay> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
                     ),
                     Row(
                       children: [
@@ -1150,7 +1150,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 10),)
                           ),
                         ),
                         SizedBox(
@@ -1174,7 +1174,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 10))
                           ),
                         )
                       ],

@@ -381,7 +381,6 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
 
   }
 
-
   Future<void> dealerMoneyTransferReport( String page ,String from1 ,String to1,String retailer1,String all1,String all2,String all3 ) async {
 
     final storage = new FlutterSecureStorage();
@@ -623,159 +622,173 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                 margin: EdgeInsets.only(top: 15),
                 alignment: Alignment.center,
                 color: Colors.white,
-                child: ListView.builder(
-                    controller: _controllerList,
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    itemCount:delHistory.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Column(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: PrimaryColor.withOpacity(0.08),
-                                  blurRadius: .5,
-                                  spreadRadius: 1,
-                                  offset:
-                                  Offset(.0, .0), // shadow direction: bottom right
-                                )
-                              ],
-                            ),
-                            margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                            child: Container(
-                              margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                  top: 0.5,bottom: 0.5),
-                              child: Container(
-                                color:Colors.white.withOpacity(0.5),
-                                padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      child:Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              delHistory[index]["status"] == "Pending"?
-                                              Icon(Icons.watch_later,color: Colors.yellow[800],):
-                                              delHistory[index]["status"] == "SUCCESS"?
-                                              Icon(Icons.check_circle,color: Colors.green,):Icon(Icons.cancel,color: Colors.red,),
-                                              SizedBox(width: 5,),
-                                              Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text("Name",style: TextStyle(fontSize: 10,),),
-                                                    Text (delHistory[index]["retailername"] == "" ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                  ]),
-                                            ],
-                                          ),
-                                          Column(
-                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                              children: [
-                                                Text ("Date",style: TextStyle(fontSize: 10,),),
-                                                Text (delHistory[index]["trans_time"] == null ? "0 0 0" :delHistory[index]["trans_time"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
-                                              ]),
+                child: delHistory.length == 0 ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
+                    ],
+                  ),
 
-                                        ],
-                                      ),
-                                    ),
-                                    Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border(
-                                                  right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  "Sender NO.",
-                                                  softWrap: true,
-                                                  style: TextStyle(fontSize: 10),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                                Text(delHistory[index]["senderno"].toString(),
-                                                  overflow: TextOverflow.ellipsis,
-                                                  maxLines: 1,
-                                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                  textAlign: TextAlign.center,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              border: Border(
-                                                  right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-
-                                            ),
-                                            child: Column(
-                                              children: [
-                                                Text("Amount",style: TextStyle(fontSize: 10),),
-                                                Text("\u{20B9} " + delHistory[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border(
-                                                  right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Text("Charge",style: TextStyle(fontSize: 10),),
-                                                Text("\u{20B9} " + delHistory[index]["charge"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.end,
-                                              children: [
-                                                Text("Net Amount",style: TextStyle(fontSize: 10),),
-                                                Text("\u{20B9} " + delHistory[index]["totalamount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 5,
+                ):
+                Column(
+                  children: [
+                    ListView.builder(
+                        controller: _controllerList,
+                        shrinkWrap: true,
+                        scrollDirection: Axis.vertical,
+                        itemCount:delHistory.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return Column(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: PrimaryColor.withOpacity(0.08),
+                                      blurRadius: .5,
+                                      spreadRadius: 1,
+                                      offset:
+                                      Offset(.0, .0), // shadow direction: bottom right
                                     )
                                   ],
+                                ),
+                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
+                                child: Container(
+                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
+                                      top: 0.5,bottom: 0.5),
+                                  child: Container(
+                                    color:Colors.white.withOpacity(0.5),
+                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          child:Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  delHistory[index]["status"] == "Pending"?
+                                                  Icon(Icons.watch_later,color: Colors.yellow[800],):
+                                                  delHistory[index]["status"] == "SUCCESS"?
+                                                  Icon(Icons.check_circle,color: Colors.green,):Icon(Icons.cancel,color: Colors.red,),
+                                                  SizedBox(width: 5,),
+                                                  Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text (delHistory[index]["retailername"] == "" ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                      ]),
+                                                ],
+                                              ),
+                                              Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                    Text (delHistory[index]["trans_time"] == null ? "0 0 0" :delHistory[index]["trans_time"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                  ]),
 
+                                            ],
+                                          ),
+                                        ),
+                                        Container(padding: EdgeInsets.only(top: 0.5,bottom: 0.5,),margin: EdgeInsets.only(top: 2,bottom: 2,),),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Expanded(
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  border: Border(
+                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      "Sender NO.",
+                                                      softWrap: true,
+                                                      style: TextStyle(fontSize: 10),
+                                                      textAlign: TextAlign.left,
+                                                    ),
+                                                    Text(delHistory[index]["senderno"].toString(),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  border: Border(
+                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+
+                                                ),
+                                                child: Column(
+                                                  children: [
+                                                    Text("Amount",style: TextStyle(fontSize: 10),),
+                                                    Text("\u{20B9} " + delHistory[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  border: Border(
+                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text("Charge",style: TextStyle(fontSize: 10),),
+                                                    Text("\u{20B9} " + delHistory[index]["charge"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text("Net Amount",style: TextStyle(fontSize: 10),),
+                                                    Text("\u{20B9} " + delHistory[index]["totalamount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+
+                                          ],
+                                        ),
+                                        SizedBox(
+                                          height: 5,
+                                        )
+                                      ],
+
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          )
-                        ],
-                      );
+                              SizedBox(
+                                height: 5,
+                              )
+                            ],
+                          );
 
-                    }
+                        }
+                    ),
+                  ],
                 ),
               ),
             ),

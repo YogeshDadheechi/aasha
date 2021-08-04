@@ -5,13 +5,17 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToDistributor.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAadhar.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerAepsHistory.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMpossHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerMoneyTr.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUtility.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 import 'dealerHistorypages/dealerMoneyTransferHistory.dart';
+import 'dealerHistorypages/dealerPanHistory.dart';
 import 'dealerHistorypages/dealerRechargeHistory.dart';
 
 
@@ -191,6 +195,7 @@ class _DealerHistoryState extends State<DealerHistory> {
       child: SafeArea(
         child: SingleChildScrollView(
           child: Container(
+            color: Colors.white,
             child: Container(
               color: Colors.white,
               child: StickyHeader(
@@ -251,7 +256,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Recharge",style: style,),
+                                                Text("Recharge & Utility",style: style,),
                                               ],
                                             ),
                                           ),
@@ -270,11 +275,11 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                     color1: check1 ? Colors.white: Colors.transparent,
                                                     color2:check1 ? Colors.green: Colors.black38,
                                                     color3: check1 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/Electricity.png',height: 35,),
+                                                    widget: Image.asset('assets/pngImages/Aeps.png',height: 35,),
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Utility",style: style,),
+                                                Text("Aeps & Aadhar",style: style,),
                                               ],
                                             ),
                                           ),
@@ -325,7 +330,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Aadhar",style: style,),
+                                                Text("Add Money",style: style,),
                                               ],
                                             ),
                                           ),
@@ -463,21 +468,22 @@ class _DealerHistoryState extends State<DealerHistory> {
                               child: MainButton(
                                 onPressed: (){
                                   check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
-                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
+                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAepsReport())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
-                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAadharHistory())):
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(
+                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
+                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
 
                                   )));
 
                                 },
-                                btnText: check ? "Recharge History":
-                                check1 ? "Utility History":
+                                btnText: check ? "Recharge utility History":
+                                check1 ? "Aeps Aadhar History":
                                 check2 ? "Money Transfer History":
-                                check3 ? "Aadhar History":
-                                check4 ? "Pos ATM History":
+                                check3 ? "Add Money History":
+                                check4 ? "Travel History":
                                 check5 ? "PanCard History":
-                                check6 ? "Travel History":
+                                check6 ? "Pos ATM History":
                                 check7 ? "Security History":
                                 check8 ? "Others History": "Recharge History",
                                 color: SecondaryColor,

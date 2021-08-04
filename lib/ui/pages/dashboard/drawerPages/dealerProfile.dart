@@ -2359,30 +2359,36 @@ class _DealerProfileState extends State<DealerProfile> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
-                                        child: name1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                name1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.left,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                        child: Container(
+                                          alignment: Alignment.centerLeft,
+                                          child: name1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                                  name1,
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                  textAlign: TextAlign.left,
+                                                  overflow: TextOverflow.clip,
+                                                ),
+                                        ),
                                       ),
                                       Expanded(
-                                        child: dobDate1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                dobDate1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.right,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
+                                          child: dobDate1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                                  dobDate1,
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                  textAlign: TextAlign.right,
+                                                  overflow: TextOverflow.clip,
+                                                ),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -2427,30 +2433,36 @@ class _DealerProfileState extends State<DealerProfile> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
-                                        child: mobile1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                mobile1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.left,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                        child: Container(
+                                          alignment: Alignment.centerLeft,
+                                          child: mobile1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                                  mobile1,
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                  textAlign: TextAlign.left,
+                                                  overflow: TextOverflow.clip,
+                                                ),
+                                        ),
                                       ),
                                       Expanded(
-                                        child: email1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                email1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.right,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
+                                          child: email1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                                  email1,
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                  textAlign: TextAlign.right,
+                                                  overflow: TextOverflow.clip,
+                                                ),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -2495,19 +2507,24 @@ class _DealerProfileState extends State<DealerProfile> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
-                                        child: businessType1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                businessType1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.left,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                        child: Container(
+                                          alignment: Alignment.centerLeft,
+                                          child: businessType1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                                  businessType1,
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                  textAlign: TextAlign.left,
+                                                  overflow: TextOverflow.clip,
+                                                ),
+                                        ),
                                       ),
                                       Expanded(
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
                                         child: businessTypeCode1 == null
                                             ? DoteLoader()
                                             : Text(
@@ -2519,6 +2536,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 textAlign: TextAlign.right,
                                                 overflow: TextOverflow.clip,
                                               ),
+                                      ),
                                       ),
                                     ],
                                   ),

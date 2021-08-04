@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAddMoney.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerCreditReport.dart';
@@ -654,13 +655,14 @@ class _DealerAccountState extends State<DealerAccount> {
                                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundReceive())):
                                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerCreditReport())):
                                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorCommision())):
-                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerLedger())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerEarn())):
-                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAddMoneyHistory())):
+                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundTransferHistory())):
                                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => AddAccountAndWallet())):
-                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorStatus())):
+                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                                  check7? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                                   check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerDayBook())):
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(
 

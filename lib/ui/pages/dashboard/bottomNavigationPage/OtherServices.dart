@@ -13,7 +13,16 @@ class _OtherServicesState extends State<OtherServices> {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        child: Text("Service"),
+        color: Colors.white,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+                alignment: Alignment.center,
+                child: Text("Coming Soon ....",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+          ],
+        ),
       ),
     );
   }

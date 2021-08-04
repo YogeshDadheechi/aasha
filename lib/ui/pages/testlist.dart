@@ -24,10 +24,10 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     initPlatformState();
     MerchantConstants.setDetails(
-        mId: '202105150141',
-        mKey: 'W7dFy2ZiUmbdq46Fq0p7eC15Ct+3ZkoSVb/+31Op/i4=',
-        aggId: 'PAYGATE',
-        environment: Environment.PRODUCTION);
+        mId: 'HERE-MERCHANT-ID',
+        mKey: 'HERE-MERCHANT-KEY',
+        aggId: 'HERE-AGGREGATOR-ID',
+        environment: Environment.PRODUCTION); //Environment.PRODUCTION
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
@@ -123,12 +123,12 @@ class _UserInputPageState extends State<UserInputPage>
                       countryCode: 'IND');
 
                   safeXPayGateway.setUserDetails(
-                      name: 'Customer-Name',
-                      emailId: 'Customer-mail-id',
-                      mobile: 'Customer-mobile-number');
+                      name: 'Customer Name',
+                      emailId: 'Customer MailId',
+                      mobile: 'Customer Mobile ');
 
                   safeXPayGateway.allowedPaymentMethods(
-                      allowCardPayment: false,
+                      allowCardPayment: true,
                       allowNetBankingPayment: true,
                       allowWalletPayment: true,
                       allowUPIPayment: true);
@@ -174,9 +174,18 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onInitiatePaymentFailure(String errorMessage) {
+  void onInitiatePaymentFailure(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState, message: 'Transaction failed');
+        state: _scaffoldKey.currentState,
+        message:
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
   }
 
   @override
@@ -187,9 +196,11 @@ class _UserInputPageState extends State<UserInputPage>
 
   @override
   void onPaymentComplete(String orderID, String transactionID, String paymentID,
-      String paymentStatus) {
+      String paymentStatus, String date, String time, String paymode) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState, message: 'Transaction Successful');
+        state: _scaffoldKey.currentState,
+        message:
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
   }
 }
 

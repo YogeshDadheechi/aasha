@@ -813,7 +813,6 @@ class _AepsmainState extends State<Aepsmain> {
                       setState(() {
                         _validate = true;
                       });
-
                       final snackBar = SnackBar(
                         backgroundColor: Colors.red[900],
                         content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
@@ -847,7 +846,6 @@ class _AepsmainState extends State<Aepsmain> {
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-
                     }else if(bankname == "Select Your Bank"){
 
                       final snackBar3 = SnackBar(
@@ -859,7 +857,6 @@ class _AepsmainState extends State<Aepsmain> {
 
                     }else if(amountcont.text == "" || amountcont.text == "0"){
 
-
                       setState(() {
                         _amntvalidate = true;
                       });
@@ -870,9 +867,6 @@ class _AepsmainState extends State<Aepsmain> {
                       );
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-
                     }else {
 
                       setState(() {
@@ -889,10 +883,7 @@ class _AepsmainState extends State<Aepsmain> {
                       imei = androidDeviceInfo.androidId;
 
                       responseFromNativeCode2();
-
                     }
-
-
                   },
                   color: SecondaryColor,
                   btnText:Row(
@@ -967,18 +958,16 @@ class _AepsmainState extends State<Aepsmain> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
                     ),
                     Row(
                       children: [
                         GestureDetector(
                           onTap: (){
-
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
@@ -990,7 +979,7 @@ class _AepsmainState extends State<Aepsmain> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 10),)
                           ),
                         ),
                         SizedBox(
@@ -1014,15 +1003,13 @@ class _AepsmainState extends State<Aepsmain> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 10))
                           ),
                         )
                       ],
                     )
                   ],
                 ),
-
-
               ],
             ),
           ),

@@ -40,7 +40,16 @@ class _bluetoothState extends State<bluetooth> {
   void startDiscovery() {
     try{
       var streamSubscription = FlutterBluetoothSerial.instance.startDiscovery().listen((r) {
-        results.add(r);
+
+        print(r.device.name);
+
+        if(r.device.name.contains("VM30")){
+
+          results.add(r);
+
+        }
+
+
 
 
               if (r.device.isBonded) {

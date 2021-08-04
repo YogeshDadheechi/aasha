@@ -1,13 +1,13 @@
 import 'dart:convert';
+import 'dart:core';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdAndCreditPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
-import 'package:http/http.dart'as http;
+import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
 class LoginInformation extends StatefulWidget {
@@ -18,12 +18,9 @@ class LoginInformation extends StatefulWidget {
 }
 
 class _LoginInformationState extends State<LoginInformation> {
-
   String userroll = "";
 
-
   Future<void> userRoll() async {
-
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "role");
 
@@ -35,21 +32,13 @@ class _LoginInformationState extends State<LoginInformation> {
       frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
       toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
-      if(userroll == "Dealer"){
-
-        dealerLoginInfo(frmDate,toDate,spStatus);
-
-      }else{
-
-        loginInfoReport(frmDate,toDate,spStatus);
-
+      if (userroll == "Dealer") {
+        dealerLoginInfo(frmDate, toDate, spStatus);
+      } else {
+        loginInfoReport(frmDate, toDate, spStatus);
       }
-
-
-
     });
   }
-
 
   List inforeport = [];
 
@@ -58,58 +47,48 @@ class _LoginInformationState extends State<LoginInformation> {
   String spStatus = "100";
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
-
+  DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 5));
 
   Future<void> _selectDate(BuildContext context) async {
-
     final DateTime picked = await showDatePicker(
         context: context,
-        helpText: "From Date",
+        helpText: "To Date",
         initialDate: selectedDate,
         builder: (context, child) {
           return Theme(
               data: ThemeData.light().copyWith(
-                primaryColor:SecondaryColor,
+                primaryColor: SecondaryColor,
                 accentColor: SecondaryColor,
                 colorScheme: ColorScheme.light(
-                  primary:SecondaryColor,
+                  primary: SecondaryColor,
                   onSurface: Colors.white,
                   surface: Colors.white,
-
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
+                      borderSide: BorderSide(width: 1, color: Colors.white)),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
+                      borderSide: BorderSide(width: 1, color: Colors.white)),
                   hintStyle: TextStyle(
                     color: Colors.white,
                   ),
                 ),
-                textTheme: TextTheme(
-
-                ),
-                hintColor:SecondaryColor ,
+                textTheme: TextTheme(),
+                hintColor: SecondaryColor,
                 buttonTheme: ButtonThemeData(
                   textTheme: ButtonTextTheme.primary,
                 ),
-                dialogBackgroundColor:PrimaryColor,
+                dialogBackgroundColor: PrimaryColor,
               ),
               // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
+              child: Container(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
                   ),
-                ],
-              )
-          );
+                ),
+              ));
         },
         firstDate: DateTime(1980),
         lastDate: DateTime(2050));
@@ -120,53 +99,45 @@ class _LoginInformationState extends State<LoginInformation> {
   }
 
   Future<void> _selectDate2(BuildContext context) async {
-
     final DateTime picked = await showDatePicker(
         context: context,
-        helpText: "To Date",
+        helpText: "From Date",
         initialDate: selectedDate2,
         builder: (context, child) {
           return Theme(
-              data: ThemeData.light().copyWith(
-                primaryColor:SecondaryColor,
-                accentColor: SecondaryColor,
-                colorScheme: ColorScheme.light(
-                  primary:SecondaryColor,
-                  onSurface: Colors.white,
-                  surface: Colors.white,
-
-                ),
-                inputDecorationTheme: InputDecorationTheme(
-                  border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
-                  ),
-                  hintStyle: TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-                textTheme: TextTheme(
-
-                ),
-                hintColor:SecondaryColor ,
-                buttonTheme: ButtonThemeData(
-                  textTheme: ButtonTextTheme.primary,
-                ),
-                dialogBackgroundColor:PrimaryColor,
+            data: ThemeData.light().copyWith(
+              primaryColor: SecondaryColor,
+              accentColor: SecondaryColor,
+              colorScheme: ColorScheme.light(
+                primary: SecondaryColor,
+                onSurface: Colors.white,
+                surface: Colors.white,
               ),
-              // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
+              inputDecorationTheme: InputDecorationTheme(
+                border: OutlineInputBorder(
+                    borderSide: BorderSide(width: 1, color: Colors.white)),
+                focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(width: 1, color: Colors.white)),
+                hintStyle: TextStyle(
+                  color: Colors.white,
+                ),
+              ),
+              textTheme: TextTheme(),
+              hintColor: SecondaryColor,
+              buttonTheme: ButtonThemeData(
+                textTheme: ButtonTextTheme.primary,
+              ),
+              dialogBackgroundColor: PrimaryColor,
+            ),
+            // This will change to dark theme.
+            child: Container(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 50.0),
+                child: Container(
+                  child: child,
+                ),
+              ),
+            ),
           );
         },
         firstDate: DateTime(1980),
@@ -174,21 +145,19 @@ class _LoginInformationState extends State<LoginInformation> {
     if (picked != null && picked != selectedDate2)
       setState(() {
         selectedDate2 = picked;
-
       });
   }
 
-
-  Future<void> dealerLoginInfo( String frmDate, String toDate, String spStatus) async {
+  Future<void> dealerLoginInfo(String frmDate, String toDate,
+      String spStatus) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/LoginDetails",{
-      "txt_frm_date":frmDate,
-      "txt_to_date":toDate,
-      "ddltop":spStatus,
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/LoginDetails", {
+      "txt_frm_date": frmDate,
+      "txt_to_date": toDate,
+      "ddltop": spStatus,
     });
     final http.Response response = await http.get(
       url,
@@ -205,32 +174,24 @@ class _LoginInformationState extends State<LoginInformation> {
       var report = data["Report"];
 
       setState(() {
-
         inforeport = report;
-
-
-
       });
-
-
-
     } else {
       throw Exception('Failed to load themes');
     }
   }
 
-
-
-  Future<void> loginInfoReport( String frmDate, String toDate, String spStatus) async {
+  Future<void> loginInfoReport(String frmDate, String toDate,
+      String spStatus) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/LoginDetailsRetailer",{
-      "txt_frm_date":frmDate,
-      "txt_to_date":toDate,
-      "ddltop":spStatus,
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Retailer/api/data/LoginDetailsRetailer", {
+      "txt_frm_date": frmDate,
+      "txt_to_date": toDate,
+      "ddltop": spStatus,
     });
     final http.Response response = await http.get(
       url,
@@ -247,28 +208,20 @@ class _LoginInformationState extends State<LoginInformation> {
       var report = data["Report"];
 
       setState(() {
-
         inforeport = report;
-
-
       });
-
-
     } else {
       throw Exception('Failed to load themes');
     }
   }
 
-
+  bool dataload = false;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userRoll();
-
-
-
   }
 
   bool notLaunchUrl = false;
@@ -285,20 +238,40 @@ class _LoginInformationState extends State<LoginInformation> {
   }
 
 
+
   ScrollController _controllerList = new ScrollController();
+
+
+
+
+  final df = new DateFormat('dd-MM-yyyy hh:mm a');
+
 
 
   @override
   Widget build(BuildContext context) {
+    setState(() {
+      loginInfoReport(frmDate, toDate, spStatus);
+    });
     return Material(
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
-            leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
+            leading: IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: Icon(
+                Icons.arrow_back,
+                color: Colors.white,
+              ),
+            ),
             title: Align(
-              alignment:  Alignment(-.4, 0),
-                child: Text("Login History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                alignment: Alignment(-.4, 0),
+                child: Text(
+                  "Login History",
+                  style: TextStyle(color: Colors.white),
+                  textAlign: TextAlign.center,
+                )),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -309,306 +282,372 @@ class _LoginInformationState extends State<LoginInformation> {
               child: Container(
                 color: Colors.white,
                 child: StickyHeader(
-                    header: Container(
-                      color: Colors.white,
-                      margin: EdgeInsets.only(bottom: 10),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Container(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  color: PrimaryColor.withOpacity(0.8),
-                                  padding: EdgeInsets.only(top: 5,bottom: 5),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: Colors.white,
-                                            )
-                                        ),
-                                        margin: EdgeInsets.only(left: 10,right: 2),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.all(4.0),
-                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                              ),
-                                              GestureDetector(
-                                                onTap: (){
-                                                  _selectDate2(context);
-                                                },
-                                                child:Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "From Date",
-                                                      style: TextStyle(
-                                                          fontSize: 10, color: Colors.white),
-                                                    ),
-                                                    Text(
-                                                      "${selectedDate2.toLocal()}".split(' ')[0],
-                                                      style: TextStyle(
-                                                          fontSize: 14, color: Colors.white),
-
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-
-                                      Container(
-                                        margin: EdgeInsets.only(left: 2,right: 3),
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: Colors.white,
-                                            )
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.all(4.0),
-                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                              ),
-                                              GestureDetector(
-                                                onTap: (){
-                                                  _selectDate(context);
-                                                },
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "To Date",
-                                                      style: TextStyle(
-                                                          fontSize: 10, color: Colors.white),
-                                                    ),
-                                                    Text(
-                                                      "${selectedDate.toLocal()}".split(' ')[0],
-                                                      style: TextStyle(
-                                                          fontSize: 14, color: Colors.white),
-
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-
-                                      Container(
-                                        margin: EdgeInsets.only(right: 10),
-                                        height: 40,
-                                        width: 55,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color:SecondaryColor,
-                                            ),
-                                            color: SecondaryColor
-                                        ),
-                                        alignment: Alignment.center,
-                                        child:IconButton(
-                                          icon: Icon(
-                                            Icons.search,
-                                          ),
-                                          iconSize: 25,
-                                          color: Colors.white,
-                                          splashColor: Colors.purple,
-                                          onPressed: () {
-
-                                            spStatus = "100";
-                                            frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                            toDate = "${selectedDate.toLocal()}".split(' ')[0];
-
-                                            if(userroll == "Dealer"){
-
-                                              dealerLoginInfo(frmDate,toDate,spStatus);
-
-                                            }else{
-
-                                              loginInfoReport(frmDate,toDate,spStatus);
-
-                                            }
-
-
-                                          },
-                                        ),
-
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                        ],
-                      ),
-                    ),
-                    content: Column(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.center,
+                  header: Container(
+                    color: Colors.white,
+                    margin: EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        inforeport.length == 0 ? Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            DoteLoader(),
-                          ],
-                        ): ListView.builder(
-                            controller: _controllerList,
-                            shrinkWrap: true,
-                            scrollDirection: Axis.vertical,
-                            itemCount:inforeport.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              return Column(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: PrimaryColor.withOpacity(0.08),
-                                          blurRadius: .5,
-                                          spreadRadius: 1,
-                                          offset:
-                                          Offset(.0, .0), // shadow direction: bottom right
-                                        )
-                                      ],
-                                    ),
-                                    margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                    child: Container(
-                                      margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                          top: 0.5,bottom: 0.5),
-                                      child: Container(
-                                        child: TextButton(
-                                          style: ButtonStyle(
-                                              padding: MaterialStateProperty.all(EdgeInsets.zero)),
-                                          onPressed: () {
-                                            setState(() {
-                                              _launched =
-                                                  _openUrl('google.navigation:q=$inforeport[index]["Location"]&mode=d');
-                                            });
-                                          },
-                                          child: Container(
-                                            color: Colors.white.withOpacity(0.5),
-                                            padding:
-                                            EdgeInsets.only(top: 5, bottom: 5, left: 0, right: 5),
-                                            child: Column(
-                                              children: [
-                                                Container(
-                                                  child: Row(
-                                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Column(
-                                                        children: [
-
-                                                          Row(
-                                                            mainAxisAlignment: MainAxisAlignment.start,
-                                                            children: [
-
-                                                              Icon(
-                                                                Icons.location_on_outlined,
-                                                                size: 35,
-                                                                color: SecondaryColor,
-                                                              ),
-
-                                                            Column(
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-
-                                                            children: [
-
-                                                            Text(
-                                                              "Location/City",
-                                                              style: TextStyle(
-                                                                  fontSize: 11, color: PrimaryColor),
-                                                              textAlign: TextAlign.left,
-                                                            ),
-                                                          inforeport[index]["City1"] == null ? DoteLoader() :Text(
-                                                            inforeport[index]["City1"],
-                                                            style: TextStyle(
-                                                                fontSize: 18, color: SecondaryColor),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-
-                                                            ],
-                                                          )
-                                                            ],
-                                                          )
-
-                                                        ],
-
-
-
-                                                      ),
-
-                                                      Column(
-                                                        children: [
-
-                                                          Text(
-                                                            "Type",
-                                                            style: TextStyle(
-                                                                fontSize: 11, color: PrimaryColor),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                          inforeport[index]["Logintype"] == null ? DoteLoader() :Text(
-                                                            inforeport[index]["Logintype"],
-                                                            style: TextStyle(
-                                                                fontSize: 18, color: SecondaryColor),
-                                                            textAlign: TextAlign.left,
-                                                          ),
-                                                        ],
-
-
-                                                      ),
-
-                                                    ],
-                                                  ),
-                                                ),
-                                                Container(
-                                                  margin: EdgeInsets.only(left: 8,top: 3),
-                                                  child: Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Text("Login Time",style: TextStyle(color: PrimaryColor),),
-                                                      inforeport[index]["Currentlogin"] == null ? DoteLoader():Text(
-                                                        inforeport[index]["Currentlogin"],
-                                                        style: TextStyle(color: PrimaryColor),
-                                                      )
-
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
+                        Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                color: PrimaryColor.withOpacity(0.8),
+                                padding: EdgeInsets.only(top: 5, bottom: 5),
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(3),
+                                          border: Border.all(
+                                            color: Colors.white,
+                                          )),
+                                      margin:
+                                      EdgeInsets.only(left: 10, right: 2),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: 2,
+                                            left: 10,
+                                            right: 17,
+                                            bottom: 2),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding:
+                                              const EdgeInsets.all(4.0),
+                                              child: Icon(
+                                                Icons.calendar_today_outlined,
+                                                size: 25,
+                                                color: Colors.white,
+                                              ),
                                             ),
-                                          ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                _selectDate2(context);
+                                              },
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    "From Date",
+                                                    style: TextStyle(
+                                                        fontSize: 10,
+                                                        color: Colors.white),
+                                                  ),
+                                                  Text(
+                                                    "${selectedDate2.toLocal()}"
+                                                        .split(' ')[0],
+                                                    style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors.white),
+                                                  ),
+                                                ],
+                                              ),
+                                            )
+                                          ],
                                         ),
                                       ),
                                     ),
-                                  ),
+                                    Container(
+                                      margin:
+                                      EdgeInsets.only(left: 2, right: 3),
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(3),
+                                          border: Border.all(
+                                            color: Colors.white,
+                                          )),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: 2,
+                                            left: 10,
+                                            right: 17,
+                                            bottom: 2),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding:
+                                              const EdgeInsets.all(4.0),
+                                              child: Icon(
+                                                Icons.calendar_today_outlined,
+                                                size: 25,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                _selectDate(context);
+                                              },
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    "To Date",
+                                                    style: TextStyle(
+                                                        fontSize: 10,
+                                                        color: Colors.white),
+                                                  ),
+                                                  Text(
+                                                    "${selectedDate.toLocal()}"
+                                                        .split(' ')[0],
+                                                    style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors.white),
+                                                  ),
+                                                ],
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      margin: EdgeInsets.only(right: 10),
+                                      height: 40,
+                                      width: 55,
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(3),
+                                          border: Border.all(
+                                            color: SecondaryColor,
+                                          ),
+                                          color: SecondaryColor),
+                                      alignment: Alignment.center,
+                                      child: IconButton(
+                                        icon: Icon(
+                                          Icons.search,
+                                        ),
+                                        iconSize: 25,
+                                        color: Colors.white,
+                                        splashColor: Colors.purple,
+                                        onPressed: () {
+                                          spStatus = "100";
+                                          frmDate = "${selectedDate2.toLocal()}"
+                                              .split(' ')[0];
+                                          toDate = "${selectedDate.toLocal()}"
+                                              .split(' ')[0];
 
-                                ],
-                              );
-
-                            }
+                                          if (userroll == "Dealer") {
+                                            dealerLoginInfo(
+                                                frmDate, toDate, spStatus);
+                                          } else {
+                                            loginInfoReport(
+                                                frmDate, toDate, spStatus);
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
+                  ),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      dataload ? DoteLoader() : ListView.builder(
+                          controller: _controllerList,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.vertical,
+                          itemCount: inforeport.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return Column(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color:
+                                        PrimaryColor.withOpacity(0.08),
+                                        blurRadius: .5,
+                                        spreadRadius: 1,
+                                        offset: Offset(.0,
+                                            .0), // shadow direction: bottom right
+                                      )
+                                    ],
+                                  ),
+                                  margin: EdgeInsets.only(
+                                      left: 10,
+                                      right: 10,
+                                      top: 0,
+                                      bottom: 10),
+                                  child: Container(
+                                    margin: EdgeInsets.only(
+                                        left: 0.5,
+                                        right: 0.5,
+                                        top: 0.5,
+                                        bottom: 0.5),
+                                    child: Container(
+                                      child: TextButton(
+                                        style: ButtonStyle(
+                                          padding: MaterialStateProperty.all(
+                                              EdgeInsets.zero),
+                                        ),
+                                        onPressed: () {
+                                          setState(() {
+                                            _launched = _openUrl(
+                                                'google.navigation:q=' +
+                                                    inforeport[index]["City1"]);
+                                          });
+                                        },
+                                        child: Container(
+                                          color:
+                                          Colors.white.withOpacity(0.5),
+                                          padding: EdgeInsets.only(
+                                              top: 5,
+                                              bottom: 5,
+                                              left: 0,
+                                              right: 5),
+                                          child: Column(
+                                            children: [
+                                              Container(
+                                                child: Row(
+                                                  crossAxisAlignment:
+                                                  CrossAxisAlignment
+                                                      .center,
+                                                  mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                                  children: [
+                                                    Column(
+                                                      children: [
+                                                        Row(
+                                                          mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .start,
+                                                          children: [
+                                                            Icon(
+                                                              Icons
+                                                                  .location_on_outlined,
+                                                              size: 35,
+                                                              color:
+                                                              SecondaryColor,
+                                                            ),
+                                                            Column(
+                                                              crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                              children: [
+                                                                Text(
+                                                                  "Location/City",
+                                                                  style: TextStyle(
+                                                                      fontSize:
+                                                                      11,
+                                                                      color:
+                                                                      PrimaryColor),
+                                                                  textAlign:
+                                                                  TextAlign
+                                                                      .left,
+                                                                ),
+                                                                dataload
+                                                                    ? DoteLoader()
+                                                                    : inforeport[index]["City1"] ==
+                                                                    null
+                                                                    ? Text(
+                                                                  "Unknown location",
+                                                                  style: TextStyle(
+                                                                      color: PrimaryColor),)
+                                                                    : Text(
+                                                                  inforeport[index]["City1"],
+                                                                  style:
+                                                                  TextStyle(
+                                                                      fontSize: 18,
+                                                                      color: SecondaryColor),
+                                                                  textAlign:
+                                                                  TextAlign
+                                                                      .left,
+                                                                ),
+                                                              ],
+                                                            )
+                                                          ],
+                                                        )
+                                                      ],
+                                                    ),
+                                                    Column(
+                                                      children: [
+                                                        Text(
+                                                          "Login By",
+                                                          style: TextStyle(
+                                                              fontSize: 11,
+                                                              color:
+                                                              PrimaryColor),
+                                                          textAlign:
+                                                          TextAlign
+                                                              .left,
+                                                        ),
+                                                        inforeport[index][
+                                                        "Logintype"] ==
+                                                            null
+                                                            ? DoteLoader()
+                                                            : Text(
+                                                          inforeport[
+                                                          index]
+                                                          [
+                                                          "Logintype"],
+                                                          style: TextStyle(
+                                                              fontSize:
+                                                              18,
+                                                              color:
+                                                              SecondaryColor),
+                                                          textAlign:
+                                                          TextAlign
+                                                              .left,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Container(
+                                                margin: EdgeInsets.only(
+                                                    left: 8, top: 3),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                                  children: [
+                                                    Text("Login Time",
+                                                      style: TextStyle(
+                                                          color: PrimaryColor),),
+                                                    inforeport[index]["Currentlogin"] ==
+                                                        null
+                                                        ? DoteLoader()
+                                                        : Text(inforeport[index]["Currentlogin"],
+                                                      style: TextStyle(
+                                                          color:
+                                                          PrimaryColor),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

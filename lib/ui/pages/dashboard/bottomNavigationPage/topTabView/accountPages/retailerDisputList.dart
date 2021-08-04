@@ -63,16 +63,14 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                 dialogBackgroundColor:PrimaryColor,
               ),
               // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
+              child:Container(
+                    child: Padding(
+                         padding: const EdgeInsets.only(top: 50.0),
+                               child: Container(
+                                         child: child,
+                                          ),
+                                   ),
+                            )
           );
         },
         firstDate: DateTime(1980),
@@ -120,16 +118,14 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                 dialogBackgroundColor:PrimaryColor,
               ),
               // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
+              child:Container(
+                    child: Padding(
+                         padding: const EdgeInsets.only(top: 50.0),
+                               child: Container(
+                                         child: child,
+                                          ),
+                                   ),
+                            )
           );
         },
         firstDate: DateTime(1980),

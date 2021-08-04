@@ -72,16 +72,14 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                 dialogBackgroundColor:PrimaryColor,
               ),
               // This will change to dark theme.
-              child:Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0),
-                    child: Container(
-                      child: child,
-                    ),
-                  ),
-                ],
-              )
+              child:Container(
+                    child: Padding(
+                         padding: const EdgeInsets.only(top: 50.0),
+                               child: Container(
+                                         child: child,
+                                          ),
+                                   ),
+                            )
           );
         },
         firstDate: DateTime(1980),

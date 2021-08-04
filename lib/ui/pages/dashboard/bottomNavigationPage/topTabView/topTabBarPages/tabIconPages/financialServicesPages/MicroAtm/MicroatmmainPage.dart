@@ -216,7 +216,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   padding: EdgeInsets.only(top: 15,bottom: 15,),
                   decoration: BoxDecoration(
                     color:PrimaryColor.withOpacity(0.9),),
-                  child:Row(
+                    child:Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [

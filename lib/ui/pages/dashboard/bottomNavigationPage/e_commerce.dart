@@ -12,7 +12,7 @@ class _ECommerceState extends State<ECommerce> {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        child: Text("e commerce"),
+        child: Text("Coming Soon..."),
 
       ),
     );

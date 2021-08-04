@@ -13,7 +13,7 @@ class _OtherServicesState extends State<OtherServices> {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        child: Text("Service"),
+        child: Text("Coming Soon..."),
       ),
     );
   }

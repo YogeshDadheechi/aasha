@@ -197,7 +197,7 @@ class _MinistatementState extends State<Ministatement> {
       "requestRemarks": "TN3000CA06532",
       "subMerchantId":"A2zsuvidhaa",
       "timestamp": datee,
-      "transactionType": "",
+      "transactionType": "SAP",
       "name":consumername.text,
       "Address": address,
       "transactionAmount": "",
@@ -205,6 +205,8 @@ class _MinistatementState extends State<Ministatement> {
 
 
     String body = json.encode(map);
+
+    debugPrint('chedhdhddddddddminisdataa$body');
 
     http.Response response = await http.post(
       url,
@@ -860,7 +862,7 @@ class _MinistatementState extends State<Ministatement> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
                     ),
                     Row(
                       children: [
@@ -883,7 +885,7 @@ class _MinistatementState extends State<Ministatement> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 10),)
                           ),
                         ),
                         SizedBox(
@@ -907,7 +909,7 @@ class _MinistatementState extends State<Ministatement> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 10))
                           ),
                         )
                       ],

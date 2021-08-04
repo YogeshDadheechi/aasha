@@ -67,7 +67,7 @@ class _DashboardState extends State<DealermaninDashboard> {
       var firmnamee = data["frmanems"];
       var remainbal = data["remainbal"];
       var posremain = data["posremain"];
-     /* var photoo = data["photoss"];*/
+      var photoo = data["photoss"];
       var passcode = data["passcodests"]["Status"];
       users = dataa["newservices"];
 
@@ -88,18 +88,17 @@ class _DashboardState extends State<DealermaninDashboard> {
       encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
       final decrypted4 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(posremain), iv: iv);
-     /* final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);*/
+      final decrypted3 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
 
        firmname = decrypted1.toString();
        balance = decrypted2.toString();
        posBalance = decrypted4.toString();
-       /*photo = decrypted3.toString();*/
+       photo = decrypted3.toString();
 
-      /* final prefs = await SharedPreferences.getInstance();
+       final prefs = await SharedPreferences.getInstance();
        prefs.setString('dealerDpPhoto', photo);
-       prefs.setString('dealerRemain', balance);
-       prefs.setString('dealerPos', posBalance);*/
+
 
     } else {
       throw Exception('Failed to load themes');

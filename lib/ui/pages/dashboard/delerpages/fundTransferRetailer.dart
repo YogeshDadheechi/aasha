@@ -906,13 +906,9 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleAppBarWidget(
-      title: CenterAppbarTitleSecond(
-        pngImage: "assets/pngImages/money-transfer.png",
-        topText: "Selected Info",
-        selectedItemName: "Fund Transfer",
-      ),
-      body: SingleChildScrollView(
+    return Container(
+      color: Colors.white,
+      child: SingleChildScrollView(
         child: SafeArea(
           child: Column(
             children: [

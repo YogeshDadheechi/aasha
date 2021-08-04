@@ -32,8 +32,8 @@ ScrollController scroll = ScrollController();
 
 class _MyDrawerDealerState extends State<MyDrawerDealer> {
 
- /* String referlcode = "";
-  String dpPicture = "";
+  String dealerReferlcode = "";
+  String dealerDpPicture = "";
 
 
   @override
@@ -41,32 +41,40 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
     // TODO: implement initState
     super.initState();
     refrcode();
-    dpPhoto();
+    dealerDpPhoto();
   }
 
   void refrcode()async{
 
     final prefs = await SharedPreferences.getInstance();
-    referlcode = prefs.getString("referlcode");
+    dealerReferlcode = prefs.getString("referlcode");
     setState(() {
-      referlcode;
+      dealerReferlcode;
 
 
     });
 
   }
 
-  void dpPhoto()async{
 
-    final prefs = await SharedPreferences.getInstance();
-    dpPicture = prefs.getString('dpPhoto');
+  void dealerDpPhoto()async{
     setState(() {
-      dpPicture;
+      blTest1 = true;
+    });
+    await Future.delayed(const Duration(seconds: 1), ()
+    async {
 
-
+      final prefs = await SharedPreferences.getInstance();
+      dealerDpPicture = prefs.getString('dealerDpPhoto');
+      setState(() {
+        dealerDpPicture;
+      });
+      blTest1 = false;
     });
 
-  }*/
+  }
+  bool blTest = false;
+  bool blTest1 = false;
 
 
   @override
@@ -145,13 +153,16 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                   Container(
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(50),
-                                      child: Image(
+                                      child:blTest1 ? SizedBox(
+                                          height:30,width: 30,child: CircularProgressIndicator(color: SecondaryColor,)):Image(
                                         height: 50,
                                         width: 50,
                                         fit: BoxFit.cover,
-                                        image: AssetImage('assets/pngImages/mobile-phone.png'),
+                                        image: NetworkImage(
+                                            "https://test.vastwebindia.com/" + dealerDpPicture,scale: 1),
                                       ),
                                     ),
+
                                   ),
                                   Expanded(
                                     child: Container(

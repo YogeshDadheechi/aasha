@@ -157,7 +157,18 @@ class _DealerEarnState extends State<DealerEarn> {
         "Accept": "application/json",
         'Authorization': 'Bearer $token',
       },
-    );
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
 
     print(response);
 

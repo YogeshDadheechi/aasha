@@ -193,317 +193,291 @@ class _DealerHistoryState extends State<DealerHistory> {
 
     return Material(
       child: SafeArea(
-        child: SingleChildScrollView(
+        child: Container(
+          color: Colors.white,
           child: Container(
             color: Colors.white,
-            child: Container(
-              color: Colors.white,
-              child: StickyHeader(
-                  header: Container(
-                    color: Colors.white,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Container(
-                          color: Colors.white,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                child: Column(
+                  children: [
+                    Container(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              Container(
-                                color: Colors.white.withOpacity(0.1),
-                                padding: EdgeInsets.only(top: 5),
 
+                              Container(
+                                margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap();
+                                                  },
+                                                  color1: check ? Colors.white: Colors.transparent,
+                                                  color2:check ? Colors.green: Colors.black38,
+                                                  color3: check ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Recharge & Utility",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap1();
+                                                  },
+                                                  color1: check1 ? Colors.white: Colors.transparent,
+                                                  color2:check1 ? Colors.green: Colors.black38,
+                                                  color3: check1 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/Aeps.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Aeps & Aadhar",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap2();
+                                                  },
+                                                  color1: check2 ? Colors.white: Colors.transparent,
+                                                  color2:check2 ? Colors.green: Colors.black38,
+                                                  color3: check2 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Money \n Transfer",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20,),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap3();
+                                                  },
+                                                  color1: check3 ? Colors.white: Colors.transparent,
+                                                  color2:check3 ? Colors.green: Colors.black38,
+                                                  color3: check3 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/qr-code.png',),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Add Money",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap6();
+                                                  },
+                                                  color1: check6 ? Colors.white: Colors.transparent,
+                                                  color2:check6 ? Colors.green: Colors.black38,
+                                                  color3: check6 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Pos \n ATM",textAlign: TextAlign.center,style: style,),
+                                            ],
+                                          ),
+                                        ),
+
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap5();
+                                                  },
+                                                  color1: check5 ? Colors.white: Colors.transparent,
+                                                  color2:check5 ? Colors.green: Colors.black38,
+                                                  color3: check5 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("PanCard",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20,),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap4();
+                                                  },
+                                                  color1: check4 ? Colors.white: Colors.transparent,
+                                                  color2:check4 ? Colors.green: Colors.black38,
+                                                  color3: check4 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/bus.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Travel",style: style,),
+                                            ],
+                                          ),
+                                        ),
+
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap7();
+                                                  },
+                                                  color1: check7 ? Colors.white: Colors.transparent,
+                                                  color2:check7 ? Colors.green: Colors.black38,
+                                                  color3: check7 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Security",style: style,textAlign: TextAlign.center,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap8();
+                                                  },
+                                                  color1: check8 ? Colors.white: Colors.transparent,
+                                                  color2:check8 ? Colors.green: Colors.black38,
+                                                  color3: check8 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Other",style: style,textAlign: TextAlign.center,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
-                        ),
+                          Container(
+                            margin: EdgeInsets.only(top: 15),
+                            child: MainButton(
+                              onPressed: (){
+                                check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
+                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAepsReport())):
+                                check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
+                                check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
+                                check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
 
-                      ],
-                    ),
-                  ),
-                  content: Column(
-                    children: [
-                      Container(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
+                                )));
+
+                              },
+                              btnText: check ? "Recharge utility History":
+                              check1 ? "Aeps Aadhar History":
+                              check2 ? "Money Transfer History":
+                              check3 ? "Add Money History":
+                              check4 ? "Travel History":
+                              check5 ? "PanCard History":
+                              check6 ? "Pos ATM History":
+                              check7 ? "Security History":
+                              check8 ? "Others History": "Recharge History",
+                              color: SecondaryColor,
+                            ),
+                          ),
+                          Container(
+                            height: 20,
+                            child: Row(
                               children: [
 
-                                Container(
-                                  margin: EdgeInsets.only(top: 20,left: 10,right: 10),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap();
-                                                    },
-                                                    color1: check ? Colors.white: Colors.transparent,
-                                                    color2:check ? Colors.green: Colors.black38,
-                                                    color3: check ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Recharge & Utility",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap1();
-                                                    },
-                                                    color1: check1 ? Colors.white: Colors.transparent,
-                                                    color2:check1 ? Colors.green: Colors.black38,
-                                                    color3: check1 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/Aeps.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Aeps & Aadhar",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap2();
-                                                    },
-                                                    color1: check2 ? Colors.white: Colors.transparent,
-                                                    color2:check2 ? Colors.green: Colors.black38,
-                                                    color3: check2 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Money \n Transfer",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(height: 20,),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap3();
-                                                    },
-                                                    color1: check3 ? Colors.white: Colors.transparent,
-                                                    color2:check3 ? Colors.green: Colors.black38,
-                                                    color3: check3 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/qr-code.png',),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Add Money",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap6();
-                                                    },
-                                                    color1: check6 ? Colors.white: Colors.transparent,
-                                                    color2:check6 ? Colors.green: Colors.black38,
-                                                    color3: check6 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Pos \n ATM",textAlign: TextAlign.center,style: style,),
-                                              ],
-                                            ),
-                                          ),
-
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap5();
-                                                    },
-                                                    color1: check5 ? Colors.white: Colors.transparent,
-                                                    color2:check5 ? Colors.green: Colors.black38,
-                                                    color3: check5 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("PanCard",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(height: 20,),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap4();
-                                                    },
-                                                    color1: check4 ? Colors.white: Colors.transparent,
-                                                    color2:check4 ? Colors.green: Colors.black38,
-                                                    color3: check4 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/bus.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Travel",style: style,),
-                                              ],
-                                            ),
-                                          ),
-
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap7();
-                                                    },
-                                                    color1: check7 ? Colors.white: Colors.transparent,
-                                                    color2:check7 ? Colors.green: Colors.black38,
-                                                    color3: check7 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Security",style: style,textAlign: TextAlign.center,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap8();
-                                                    },
-                                                    color1: check8 ? Colors.white: Colors.transparent,
-                                                    color2:check8 ? Colors.green: Colors.black38,
-                                                    color3: check8 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Other",style: style,textAlign: TextAlign.center,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
                               ],
                             ),
-                            Container(
-                              margin: EdgeInsets.only(top: 15),
-                              child: MainButton(
-                                onPressed: (){
-                                  check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
-                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAepsReport())):
-                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
-                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
-                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
-
-                                  )));
-
-                                },
-                                btnText: check ? "Recharge utility History":
-                                check1 ? "Aeps Aadhar History":
-                                check2 ? "Money Transfer History":
-                                check3 ? "Add Money History":
-                                check4 ? "Travel History":
-                                check5 ? "PanCard History":
-                                check6 ? "Pos ATM History":
-                                check7 ? "Security History":
-                                check8 ? "Others History": "Recharge History",
-                                color: SecondaryColor,
-                              ),
-                            ),
-                            Container(
-                              height: 20,
-                              child: Row(
-                                children: [
-
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  )
-              ),
-            ),
+                    ),
+                  ],
+                )
           ),
         ),
       ),

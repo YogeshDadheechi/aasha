@@ -12,12 +12,9 @@ class _ComingSoonState extends State<ComingSoon> {
   @override
   Widget build(BuildContext context) {
     return SimpleAppBarWidget(
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text("Coming Soon",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
-        ],
-      ),
+      title: Align(
+          alignment:  Alignment(-.4, 0),
+          child: Text("Coming Soon",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: Container(
         color: Colors.white,
         child: Column(
@@ -27,6 +24,7 @@ class _ComingSoonState extends State<ComingSoon> {
             Container(
                 alignment: Alignment.center,
                 child: Text("Coming Soon ....",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+
           ],
         ),
       ),

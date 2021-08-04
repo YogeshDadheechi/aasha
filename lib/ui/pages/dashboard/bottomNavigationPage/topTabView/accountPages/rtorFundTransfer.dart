@@ -9,7 +9,6 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/Account.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -18,7 +17,7 @@ import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:http/http.dart'as http;
 
-import '../../../DealerMainPage.dart';
+
 
 class RToRFund extends StatefulWidget {
   const RToRFund({Key key}) : super(key: key);
@@ -87,6 +86,13 @@ class _RToRFundState extends State<RToRFund> {
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
         _isloading = false;
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       });
     });
@@ -172,7 +178,15 @@ class _RToRFundState extends State<RToRFund> {
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
+
         _isloading = false;
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       });
     });
@@ -370,10 +384,6 @@ class _RToRFundState extends State<RToRFund> {
 
                   }else{
 
-                    /*String email =  mobileController.text;*/
-
-                    /*bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
-                    print(emailValid);*/
 
                     retailerInformation(mobileController.text);
 
@@ -382,38 +392,6 @@ class _RToRFundState extends State<RToRFund> {
 
                  },
                 labelStyle: TextStyle(color: PrimaryColor),
-                /*iButton: SizedBox(
-                    height: 10,
-                    width: 25,
-                    child: Container(
-                        margin: EdgeInsets.only(
-                            top: 6,
-                            left: 6,
-                            right: 20,
-                            bottom: 10),
-                        *//* color: SecondaryColor,*//*
-                        child: TextButton(
-                          style: ButtonStyle(
-                            shape:
-                            MaterialStateProperty.all<
-                                RoundedRectangleBorder>(
-                              RoundedRectangleBorder(
-                                borderRadius:
-                                BorderRadius.circular(
-                                    30),
-                              ),
-                            ),
-                            padding:
-                            MaterialStateProperty.all(
-                                EdgeInsets.zero),
-                          ),
-                          child: Icon(
-                            Icons.info,
-                            color: SecondaryColor,
-                            size: 35,
-                          ),
-                          onPressed: retailerDetailsdialog,
-                        )))*/
               ),
             ),
 

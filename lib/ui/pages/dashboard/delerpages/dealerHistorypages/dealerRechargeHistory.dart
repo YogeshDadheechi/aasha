@@ -187,12 +187,17 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 0), onTimeout: (){
+      ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
+
           _isloading = false;
 
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
 
-
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
       });

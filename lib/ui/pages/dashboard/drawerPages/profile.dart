@@ -122,7 +122,18 @@ class _ProfileState extends State<Profile> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    );
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
 
     print(response);
 
@@ -275,7 +286,18 @@ class _ProfileState extends State<Profile> {
       },
       body: body,
 
-    );
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
 
 
     print(response);
@@ -605,7 +627,18 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
     print(response);
 
     if (response.statusCode == 201) {
@@ -680,7 +713,18 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
     print(response);
 
     if (response.statusCode == 201) {
@@ -755,7 +799,18 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
     print(response);
 
     if (response.statusCode == 201) {
@@ -830,7 +885,18 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
     print(response);
 
     if (response.statusCode == 201) {
@@ -904,7 +970,18 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
     print(response);
 
     if (response.statusCode == 201) {
@@ -979,7 +1056,19 @@ class _ProfileState extends State<Profile> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body);
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
     print(response);
 
     if (response.statusCode == 201) {

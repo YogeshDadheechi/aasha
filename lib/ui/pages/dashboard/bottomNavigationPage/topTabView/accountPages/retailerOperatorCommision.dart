@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -14,14 +13,10 @@ class RetailerOperatorCommision extends StatefulWidget {
 }
 
 class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
-
-
   List operatorInfoList = [];
   String receive = "Select Operator";
   String fff;
-
   List operatorList = ["Prepaid","Utility","Money","Pancard","Aeps &Aadhar Services","MPOS","FLIGHT","HOTEL","BUS","MICROATMCASH","VM30PURCHASE"];
-
   String frmDate = "";
   String toDate = "";
   String retailerId = "ALL";
@@ -31,12 +26,9 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
   String digitalCommision = "";
   String physicalToekn = "";
   String physivalCommision = "";
-
   bool moneyVisible = false;
   bool aepsVisible = false;
   bool panCardVisible = false;
-
-
   Future<void> retailerOperatorCommision(String operator) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -96,8 +88,6 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
       throw Exception('Failed to load themes');
     }
   }
-
-
   @override
   void initState() {
     // TODO: implement initState
@@ -108,11 +98,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
 
   }
-
-
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
-
   void operatorCommisiondialog(){
     showDialog(
         barrierDismissible: false,
@@ -202,11 +189,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
         });
 
   }
-
   ScrollController listScroll = ScrollController();
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -1828,82 +1811,12 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                 margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                                                 child: Container(
                                                   color:Colors.white.withOpacity(0.5),
-                                                  padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
-                                                  child: Column(
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text("Mini Statement Commercial :- ",style: TextStyle(fontSize: 16,),),
-                                                      Text(operatorInfoList[index]["ministatement"].toString() == null ? "":  operatorInfoList[index]["ministatement"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: PrimaryColor.withOpacity(0.08),
-                                                    blurRadius: .5,
-                                                    spreadRadius: 1,
-                                                    offset:
-                                                    Offset(.0, .0), // shadow direction: bottom right
-                                                  )
-                                                ],
-                                              ),
-                                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                              child: Container(
-                                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
-                                                child: Container(
-                                                  color:Colors.white.withOpacity(0.5),
-                                                  padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
-                                                  child: Column(
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text("Aadhaar Pay Commercial :- ",style: TextStyle(fontSize: 16,),),
-                                                      Text(operatorInfoList[index]["aadharpay"].toString() == null ? "": operatorInfoList[index]["aadharpay"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: PrimaryColor.withOpacity(0.08),
-                                                    blurRadius: .5,
-                                                    spreadRadius: 1,
-                                                    offset:
-                                                    Offset(.0, .0), // shadow direction: bottom right
-                                                  )
-                                                ],
-                                              ),
-                                              margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                              child: Container(
-                                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
-                                                child: Container(
-                                                  color:Colors.white.withOpacity(0.5),
                                                   padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                                                   child: Column(
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Container(padding: EdgeInsets.only(bottom: 5),child: Text("AEPS Commercial :- ",style: TextStyle(fontSize: 16,),)),
+                                                      Container(padding: EdgeInsets.only(bottom: 5),child: Text("Micro ATM Commercial :- ",style: TextStyle(fontSize: 16,),)),
                                                       Container(
                                                         padding: EdgeInsets.only(top: 2,bottom: 2),
                                                         decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
@@ -2614,17 +2527,19 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                             ),
                           ],
                         ):
-                        receive == "VM30PURCHASE"?
-                        Column(
+                    receive == "VM30PURCHASE"?
+                    Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            operatorInfoList.length == 0 ? Row(
+                            operatorInfoList.length == 0 ?
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
-                            ): ListView.builder(
+                            ):
+                            ListView.builder(
                                 controller: listScroll,
                                 shrinkWrap: true,
                                 scrollDirection: Axis.vertical,
@@ -2664,25 +2579,24 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                 children: [
-                                                                  Text("Card Name",style: TextStyle(fontSize: 16,),),
-                                                                  Text(operatorInfoList[index]["cardname"],style: TextStyle(fontSize: 16,),),
+                                                                  Text("Card Name",style: TextStyle(fontSize: 12,),),
+                                                                  Text(operatorInfoList[index]["cardname"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                                 children: [
-                                                                  Text("Card Category",style: TextStyle(fontSize: 14,),),
-                                                                  Text(operatorInfoList[index]["cardcategorytype"],style: TextStyle(fontSize: 14,),),
+                                                                  Text("Card Category",style: TextStyle(fontSize: 12,),),
+                                                                  Text(operatorInfoList[index]["cardcategorytype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
-                                                                  Text("Card Type",style: TextStyle(fontSize: 16,),),
-                                                                  Text(operatorInfoList[index]["cardtype"],style: TextStyle(fontSize: 16,),),
+                                                                  Text("Card Type",style: TextStyle(fontSize: 12,),),
+                                                                  Text(operatorInfoList[index]["cardtype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
-
                                                             ],
                                                           )),
                                                       Container(
@@ -2706,7 +2620,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Min Value",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("Min Value",style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2716,7 +2630,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Max Value",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("Max Value",style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2733,7 +2647,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
                                                                                     Text("\u{20B9} " +
-                                                                                      operatorInfoList[index]["minvalue"].toString(),style: TextStyle(fontSize: 11,),),
+                                                                                      operatorInfoList[index]["minvalue"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2743,7 +2657,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("\u{20B9} "+operatorInfoList[index]["maxvalue"].toString(),style: TextStyle(fontSize: 11,),),
+                                                                                    Text("\u{20B9} "+operatorInfoList[index]["maxvalue"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2770,18 +2684,17 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Charge Type",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("Charge Type",style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
                                                                         Expanded(
                                                                             child: Container(
                                                                                 alignment: Alignment.center,
-                                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Charge",style: TextStyle(fontSize: 11,),),
+                                                                                    Text("Charge",style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2797,19 +2710,19 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    operatorInfoList[index]["chargetype"] == "Per" ?Text("(%)",style: TextStyle(fontSize: 11,),):
-                                                                                    Text("(₹)",style: TextStyle(fontSize: 11,),),
+                                                                                    operatorInfoList[index]["chargetype"] == "Per" ?Text("(%)",style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),):
+                                                                                    Text("(₹)",style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
                                                                                   ],
                                                                                 )
                                                                             )),
                                                                         Expanded(
                                                                             child: Container(
                                                                                 alignment: Alignment.center,
-                                                                                decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text(operatorInfoList[index]["charge"].toString(),style: TextStyle(fontSize: 11,),),
+                                                                                    Text(operatorInfoList[index]["charge"].toString(),
+                                                                                      style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2822,7 +2735,6 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                           ],
                                                         ),
                                                       ),
-
                                                     ],
                                                   ),
                                                 ),
@@ -2833,12 +2745,10 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                       ),
                                     ],
                                   );
-
                                 }
                             ),
                           ],
                         ):
-
                     Column(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -2852,7 +2762,6 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
                               Expanded(child: Text("Operator Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
                               Expanded(child: Text(" Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
-
                             ],
                           ),
                         ),
@@ -2861,7 +2770,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           children: [
                             Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
-                        ): Container(
+                        ):
+                        Container(
                           decoration: BoxDecoration(
                             border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
                             boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
@@ -2917,16 +2827,12 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                     ),
                                   ],
                                 );
-
                               }
                           ),
                         ),
                       ],
                     ),
-
-
                     SizedBox(height: 10,),
-
                   ],
                 ),
               ),
@@ -2934,7 +2840,6 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
           ),
         ],),
       ),
-
     );
   }
 }

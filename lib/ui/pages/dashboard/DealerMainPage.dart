@@ -99,13 +99,18 @@ class _DashboardState extends State<DealermaninDashboard> {
       encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
       final decrypted4 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(posremain), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+
+      if(photoo == null){
+        photoo = "";
+      }else{
+        final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+        photo = decrypted3.toString();
+      }
 
        firmname = decrypted1.toString();
        balance = decrypted2.toString();
        posBalance = decrypted4.toString();
-       photo = decrypted3.toString();
+
 
        final prefs = await SharedPreferences.getInstance();
        prefs.setString('dealerDpPhoto', photo);

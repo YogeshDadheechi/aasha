@@ -9,18 +9,15 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
-import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 import 'dthRechargePage.dart';
-import 'mobileRecharge.dart';
 
 class ClubPage extends StatefulWidget {
   const ClubPage({Key key}) : super(key: key);
@@ -85,7 +82,18 @@ class ClubState extends State<ClubPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
 
     print(response);
 
@@ -148,7 +156,13 @@ class ClubState extends State<ClubPage> {
         // ignore: missing_return
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
-          _isloading = false;
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
       });
@@ -234,12 +248,17 @@ class ClubState extends State<ClubPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 12), onTimeout: (){
+    ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
-        loader = false;
-        connectionerror = true;
-      });
 
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
     });
 
     print(response);
@@ -308,7 +327,18 @@ class ClubState extends State<ClubPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
 
     print(response);
 

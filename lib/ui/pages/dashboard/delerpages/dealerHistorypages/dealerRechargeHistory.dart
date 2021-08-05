@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/timeoutbar.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart'as http;
@@ -188,7 +189,15 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
         // ignore: missing_return
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
+
           _isloading = false;
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
       });

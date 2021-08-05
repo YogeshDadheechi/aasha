@@ -1136,20 +1136,10 @@ class _DealerProfileState extends State<DealerProfile> {
               insetPadding: EdgeInsets.only(bottom: 0),
               buttonPadding: EdgeInsets.all(0),
               titlePadding: EdgeInsets.only(left: 0, right: 0, top: 0),
-              contentPadding: EdgeInsets.only(
-                left: 0,
-                right: 0,
-                top: 0,
-                bottom: 0,
-              ),
+              contentPadding: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0,),
               title: Container(
                 color: PrimaryColor.withOpacity(0.8),
-                padding: EdgeInsets.only(
-                  left: 10,
-                  right: 10,
-                  top: 10,
-                  bottom: 10,
-                ),
+                padding: EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10,),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

@@ -781,50 +781,83 @@ class _AadharpayState extends State<Aadharpay> {
             child: Column(
               children: [
 
-                SizedBox(height: 10,),
+                SizedBox(height: 2,),
 
                 Visibility(
                   visible: lodervisi,
-                  child: Container(
-                    padding: EdgeInsets.only(bottom: 5),
-                    decoration: BoxDecoration(
-                        color: PrimaryColor
-                    ),
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Text("Device Connection in Progress",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          SizedBox(
-                            width: 220,
-                            child: LinearProgressIndicator(
-                              color: SecondaryColor,
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5,top: 5),
+                        decoration: BoxDecoration(
+                          color: PrimaryColor.withOpacity(0.2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: PrimaryColor.withOpacity(0.08),
+                              blurRadius: .5,
+                              spreadRadius: 1,
+                              offset:
+                              Offset(.0, .0), // shadow direction: bottom right
+                            )
+                          ],
+                        ),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: Column(
+                            children: [
+                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
-                            ),
-                          )
-                        ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: LinearProgressIndicator(
+                            color: SecondaryColor,
+
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   replacement:Container(
-                    padding: EdgeInsets.only(bottom: 5),
+                    padding: EdgeInsets.only(bottom: 5,left: 5,right: 5),
                     decoration: BoxDecoration(
-                        color: PrimaryColor
+                      color: PrimaryColor.withOpacity(0.2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: PrimaryColor.withOpacity(0.08),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
+                      ],
                     ),
                     margin: EdgeInsets.only(left: 10,right: 10),
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("DEVICE CONNECTED - ${devicename}",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          Icon(Icons.check_circle)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
+                            ],
+                          ),
+                          Icon(Icons.check_circle,color: Colors.green,),
+
 
                         ],
                       ),
                     ),
                   ),),
 
-                SizedBox(height: 5,),
+                SizedBox(height: 0,),
 
                 Container(
                   child: InputTextField(
@@ -961,8 +994,9 @@ class _AadharpayState extends State<Aadharpay> {
                    },
                  ),
                ),),
-                SizedBox(height: 10,),
+                SizedBox(height: 5,),
                 Container(
+
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
                     onPressed:aepsbanklistdialog,
@@ -988,160 +1022,185 @@ class _AadharpayState extends State<Aadharpay> {
                     ),
                   ),
                 ),
-                Visibility(
-                  visible: paybtn,
-                  child: MainButtonSecodn(
-                    onPressed:() async{
+                Container(
+                  transform: Matrix4.translationValues(0.0, -10.0, 0.0),
+                  child: Visibility(
 
-                      FocusScopeNode currentFocus = FocusScope.of(context);
-                      currentFocus.unfocus();
+                    visible: paybtn,
+                    child: MainButtonSecodn(
+                      onPressed:() async{
 
-                      int mobile = mobilenum.text.length;
+                        FocusScopeNode currentFocus = FocusScope.of(context);
+                        currentFocus.unfocus();
 
-
-                      if(mobile < 10){
-
-                        setState(() {
-                          _validate2 = true;
-                        });
-
-                        final snackBar1 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar1);
-
-                      }else if(amountcont.text == "" || amountcont.text == "0"){
-
-                        setState(() {
-                          _validate3 = true;
-                        });
-
-                        final snackBar2 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                        int mobile = mobilenum.text.length;
 
 
-                      } else {
+                        if(mobile < 10){
 
-                        sendotp(amountcont.text, mobilenum.text);
-
-
-                      }
-
-
-                    },
-                    color: SecondaryColor,
-                    btnText:Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
-                        ),
-                      ],
-                    ),
-                  ),
-                  replacement: MainButtonSecodn(
-                    onPressed:() async{
-
-                      FocusScopeNode currentFocus = FocusScope.of(context);
-                      currentFocus.unfocus();
-
-                      int aadhrnum = aadharnum.text.length;
-                      int mobile = mobilenum.text.length;
-                      int otp = otpcontroller.text.length;
-
-
-
-                      if(aadhrnum < 12) {
-
-                        setState(() {
-                          _validate = true;
-                        });
-
-                        final snackBar = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-                      }else if(mobile < 10){
-
-                        setState(() {
-                          _validate2 = true;
-                        });
-
-                        final snackBar1 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar1);
-
-                      }else if(consumername.text == ""){
-
-                        setState(() {
-                          _validate3 = true;
-                        });
-
-                        final snackBar2 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                      }else if(bankname == "Select Your Bank"){
-
-                        final snackBar3 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar3);
-
-                      }else if(amountcont.text == "" || amountcont.text == "0"){
-
-
-                        setState(() {
-                          _amntvalidate = true;
-                        });
-
-                        final snackBar2 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-
-                      }else if(otpservisi == true){
-
-                        if(otpcontroller.text == "" || otp < 4) {
                           setState(() {
-                            _otpcont = true;
+                            _validate2 = true;
+                          });
+
+                          final snackBar1 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar1);
+
+                        }else if(amountcont.text == "" || amountcont.text == "0"){
+
+                          setState(() {
+                            _validate3 = true;
                           });
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid OTP" + " !!!",
-                                style: TextStyle(color: Colors.yellowAccent),
-                                textAlign: TextAlign.center),
+                            content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                        }else{
+
+                        } else {
+
+                          sendotp(amountcont.text, mobilenum.text);
+
+
+                        }
+
+
+                      },
+                      color: SecondaryColor,
+                      btnText:Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                              child: _isloading ? Center(child: SizedBox(
+                                height: 20,
+                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                              ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          ),
+                        ],
+                      ),
+                    ),
+                    replacement: MainButtonSecodn(
+                      onPressed:() async{
+
+                        FocusScopeNode currentFocus = FocusScope.of(context);
+                        currentFocus.unfocus();
+
+                        int aadhrnum = aadharnum.text.length;
+                        int mobile = mobilenum.text.length;
+                        int otp = otpcontroller.text.length;
+
+
+
+                        if(aadhrnum < 12) {
+
+                          setState(() {
+                            _validate = true;
+                          });
+
+                          final snackBar = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                        }else if(mobile < 10){
+
+                          setState(() {
+                            _validate2 = true;
+                          });
+
+                          final snackBar1 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar1);
+
+                        }else if(consumername.text == ""){
+
+                          setState(() {
+                            _validate3 = true;
+                          });
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                        }else if(bankname == "Select Your Bank"){
+
+                          final snackBar3 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar3);
+
+                        }else if(amountcont.text == "" || amountcont.text == "0"){
+
+
+                          setState(() {
+                            _amntvalidate = true;
+                          });
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+
+                        }else if(otpservisi == true){
+
+                          if(otpcontroller.text == "" || otp < 4) {
+                            setState(() {
+                              _otpcont = true;
+                            });
+
+                            final snackBar2 = SnackBar(
+                              backgroundColor: Colors.red[900],
+                              content: Text("Enter Valid OTP" + " !!!",
+                                  style: TextStyle(color: Colors.yellowAccent),
+                                  textAlign: TextAlign.center),
+                            );
+
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                          }else{
+
+                            setState(() {
+                              _isloading = true;
+                              showdetatis = false;
+                            });
+
+                            var uuid = Uuid();
+                            uniquid = uuid.v1().substring(0,16);
+
+                            DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                            AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                            imei = androidDeviceInfo.androidId;
+
+
+
+                            responseFromNativeCode2();
+
+                          }
+
+
+                        } else {
 
                           setState(() {
                             _isloading = true;
@@ -1157,108 +1216,119 @@ class _AadharpayState extends State<Aadharpay> {
                           imei = androidDeviceInfo.androidId;
 
 
-
                           responseFromNativeCode2();
 
                         }
 
 
-                      } else {
-
-                        setState(() {
-                          _isloading = true;
-                          showdetatis = false;
-                        });
-
-                        var uuid = Uuid();
-                        uniquid = uuid.v1().substring(0,16);
-
-                        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                        AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                        imei = androidDeviceInfo.androidId;
-
-
-                        responseFromNativeCode2();
-
-                      }
-
-
-                    },
-                    color: SecondaryColor,
-                    btnText:Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
-                        ),
-                      ],
+                      },
+                      color: SecondaryColor,
+                      btnText:Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                              child: _isloading ? Center(child: SizedBox(
+                                height: 20,
+                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(left: 10),
-                      alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
-                    ),
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: (){
+                Container(
+                  margin: EdgeInsets.only(left: 0),
+                  alignment: Alignment.center,
+                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
+                  height: 1,
+                  color: PrimaryColor,
+                ),
 
+                Container(
+                  margin: EdgeInsets.only(left: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        child: GestureDetector(
+                          onTap: (){
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
-                              padding: EdgeInsets.all(5),
+                              padding: EdgeInsets.only(left: 15,right: 15,top: 8,bottom: 8),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(3),
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: SecondaryColor
                               ),
-                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 10),)
+                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        GestureDetector(
-                          onTap: (){
+                      ),
 
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-                          },
-                          child: Container(
-                              margin: EdgeInsets.only(right: 10),
-                              padding: EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(3),
-                                  border: Border.all(
-                                      color: SecondaryColor
-                                  ),
-                                  color: Colors.white
-                              ),
-                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 10))
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 1),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                            ),
                           ),
-                        )
-                      ],
-                    )
-                  ],
+                          SizedBox(
+                            width: 5,
+                          ),
+                          GestureDetector(
+                            onTap: (){
+
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 10),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                            ),
+                          )
+                        ],
+                      ),
+
+                    ],
+                  ),
                 ),
+                SizedBox(height: 10,),
 
 
               ],

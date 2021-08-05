@@ -652,7 +652,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                         child: Center(
                           child: Column(
                             children: [
-                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
                             ],
                           ),
@@ -947,7 +947,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 Container(
                   margin: EdgeInsets.only(left: 0),
                   alignment: Alignment.center,
-                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
@@ -998,9 +998,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(3),
                                     border: Border.all(
-                                        color: SecondaryColor
+                                        color: PrimaryColor
                                     ),
-                                    color: SecondaryColor
+                                    color: PrimaryColor
                                 ),
                                 child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
                             ),
@@ -1022,9 +1022,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(3),
                                     border: Border.all(
-                                        color: SecondaryColor
+                                        color: PrimaryColor
                                     ),
-                                    color: SecondaryColor
+                                    color: PrimaryColor
                                 ),
                                 child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
                             ),

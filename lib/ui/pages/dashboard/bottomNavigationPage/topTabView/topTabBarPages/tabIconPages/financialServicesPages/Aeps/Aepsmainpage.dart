@@ -219,19 +219,22 @@ class _AepsmainState extends State<Aepsmain> {
     print(response);
 
     if (response.statusCode == 200) {
+      setState(() {
+        _isloading = false;
+      });
       var dataa = json.decode(response.body);
-      var result = dataa["RESULT"];
+      debugPrint('withchedhdhminisdataa$dataa');
+      var result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
       if(result == "0"){
 
         setState(() {
-          trnstatus = addinfo["TransactionStatus"];
-          trnbnkrrn = addinfo["BankRrn"];
-          trnsamount = addinfo["TransactionAmount"];
-          remamount = addinfo["BalanceAmount"];
-          _isloading = false;
-          showdetatis = true;
+          trnstatus = addinfo["TransactionStatus"].toString();
+          trnbnkrrn = addinfo["BankRrn"].toString();
+          trnsamount = addinfo["TransactionAmount"].toString();
+          remamount = addinfo["BalanceAmount"].toString();
+          aepsresponsedialog();
         });
 
       }else{
@@ -342,6 +345,108 @@ class _AepsmainState extends State<Aepsmain> {
       throw Exception('Failed to load themes');
     }
 
+  }
+
+
+  void aepsresponsedialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.all(0),
+              contentPadding: EdgeInsets.only(left: 10, right: 10),
+              title: Column(
+                children: [
+                  Container(
+                    color: PrimaryColor,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(
+                                top: 15, bottom: 15, left: 10, right: 10),
+                            child: Text(
+                              'Transaction Response',
+                              style:
+                              TextStyle(color: Colors.white, fontSize: 22),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.clear,
+                            color: Colors.white,
+                            size: 30,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              content: Container(
+                // Change as per your requirement
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                child: Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0XFFe8e8e8),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
+                      ],
+                    ),
+                    child: Container(
+                      color: Colors.white,
+                      padding: EdgeInsets.only(
+                          top: 10, bottom: 10, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          CustomerInfo(
+                            firstText: "Transcation Status",
+                            secondText: trnstatus,
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank RRN",
+                            secondText: trnbnkrrn,
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank Name",
+                            secondText: bankname,
+                          ),
+                          CustomerInfo(
+                              firstText: "Amount",
+                              secondText: "\u{20B9} $trnsamount"
+                          ),
+                          CustomerInfo(
+                            firstText: "Date & Time",
+                            secondText: datee,
+                          ),
+                          CustomerInfo(
+                            firstText: "Remain Amount",
+                            secondText: "\u{20B9} $remamount",
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        });
   }
 
   TextEditingController amountcont = TextEditingController();
@@ -625,9 +730,7 @@ class _AepsmainState extends State<Aepsmain> {
           child: SafeArea(
             child: Column(
               children: [
-
                 SizedBox(height: 10,),
-
                 Visibility(
                   visible: lodervisi,
                   child: Container(
@@ -668,9 +771,7 @@ class _AepsmainState extends State<Aepsmain> {
                       ),
                     ),
                   ),),
-
                 SizedBox(height: 5,),
-
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -755,6 +856,10 @@ class _AepsmainState extends State<Aepsmain> {
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String val){
 
+                      setState(() {
+                        servifee.text = "0";
+                      });
+
                     },
                   ),
                 ),
@@ -762,6 +867,7 @@ class _AepsmainState extends State<Aepsmain> {
                   child: InputTextField(
                     label: "Enter Service Fee",
                     obscureText: false,
+                    keyBordType: TextInputType.number,
                     controller: servifee,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -896,59 +1002,6 @@ class _AepsmainState extends State<Aepsmain> {
                           ),) : Text("Cash Withdrawl",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
-                  ),
-                ),
-                SizedBox(height: 10,),
-                Visibility(
-                  visible: showdetatis,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, top: 20),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0XFFe8e8e8),
-                            blurRadius: .5,
-                            spreadRadius: 1,
-                            offset:
-                            Offset(.0, .0), // shadow direction: bottom right
-                          )
-                        ],
-                      ),
-                      child: Container(
-                        color: Colors.white,
-                        padding: EdgeInsets.only(
-                            top: 10, bottom: 10, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            CustomerInfo(
-                              firstText: "Transcation Status",
-                              secondText: trnstatus,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank RRN",
-                              secondText: trnbnkrrn,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank Name",
-                              secondText: bankname,
-                            ),
-                            CustomerInfo(
-                                firstText: "Amount",
-                                secondText: "\u{20B9} $trnsamount"
-                            ),
-                            CustomerInfo(
-                              firstText: "Date & Time",
-                              secondText: datee,
-                            ),
-                            CustomerInfo(
-                              firstText: "Remain Amount",
-                              secondText: "\u{20B9} $remamount",
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ),
                 ),
                 SizedBox(height: 10,),
@@ -1088,6 +1141,7 @@ class CustomerInfo extends StatelessWidget {
         ),
         Container(
           height: 1,
+
           color: PrimaryColor.withOpacity(0.1),
         )
       ],

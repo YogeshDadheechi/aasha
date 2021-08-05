@@ -197,7 +197,6 @@ class _MinistatementState extends State<Ministatement> {
       "requestRemarks": "TN3000CA06532",
       "subMerchantId":"A2zsuvidhaa",
       "timestamp": datee,
-      "transactionType": "SAP",
       "name":consumername.text,
       "Address": address,
       "transactionAmount": "",
@@ -222,16 +221,22 @@ class _MinistatementState extends State<Ministatement> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
       var dataa = json.decode(response.body);
       debugPrint('chedhdhminisdataa$dataa');
       String result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
+
+
       if(result == "0"){
 
        setState(() {
          statment = addinfo;
-         showdetatis = true;
+         ministatementresponse();
        });
 
       }else{
@@ -435,6 +440,127 @@ class _MinistatementState extends State<Ministatement> {
       throw Exception('Failed to load themes');
     }
 
+  }
+
+  void ministatementresponse() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              insetPadding: EdgeInsets.only(right: 2, left: 0,top: 38,),
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.all(0),
+              contentPadding: EdgeInsets.only(left: 10, right: 10),
+              title: Column(
+                children: [
+                  Container(
+                    color: PrimaryColor,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(
+                                top: 15, bottom: 15, left: 10, right: 10),
+                            child: Text(
+                              'Mini Statement',
+                              style:
+                              TextStyle(color: Colors.white, fontSize: 22),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.clear,
+                            color: Colors.white,
+                            size: 30,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 5, right: 5),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            "Date",
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            "\u{20B9} Open",
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            "Type",
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            "\u{20B9} Amount",
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            "\u{20B9} Close",
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              content: Container(// Change as per your requirement
+                  width: MediaQuery.of(context).size.width,
+                  child: SingleChildScrollView(
+                    child: Container(
+                      child: ListView.builder(
+                        padding: EdgeInsets.all(0),
+                        shrinkWrap: true,
+                        controller: listSlide,
+                        itemCount: statment.length,
+                        itemBuilder: (context,  index) {
+                          return Container(
+                            margin: EdgeInsets.only(left: 10,right: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(child: Text(statment[index]["Date"].toString(),style: TextStyle(fontSize: 12),),),
+                                    Expanded(child: Text(statment[index]["openbal"].toString(),style: TextStyle(fontSize: 12),),),
+                                    Expanded(child: Text(statment[index]["Type"].toString(),style: TextStyle(fontSize: 12),),),
+                                    Expanded(child: Text(statment[index]["Amount"].toString(),style: TextStyle(fontSize: 12),),),
+                                    Expanded(child: Text(statment[index]["closebal"].toString(),style: TextStyle(fontSize: 12),),)
+                                  ],
+                                ),
+                                Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                              ],
+                            ),
+                          );
+
+
+                        },
+                      ),),
+                  )
+              ),
+            ),
+          );
+        });
   }
 
   void aepsbanklistdialog(){
@@ -826,7 +952,6 @@ class _MinistatementState extends State<Ministatement> {
 
                       setState(() {
                         _isloading = true;
-                        showdetatis = false;
                       });
 
                       var uuid = Uuid();
@@ -917,61 +1042,6 @@ class _MinistatementState extends State<Ministatement> {
                     )
                   ],
                 ),
-                SizedBox(height: 10,),
-                Visibility(
-                  visible: showdetatis,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("Date",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
-                        Text("\u{20B9} Open",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
-                        Text("Type",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
-                        Text("\u{20B9} Amount",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
-                        Text("\u{20B9} Close",style: TextStyle(fontWeight: FontWeight.bold,color: SecondaryColor,)),
-                      ],
-                    ),
-                  )
-                ),
-                SizedBox(height: 10,),
-                Visibility(
-                  visible: showdetatis,
-                  child: Container(// Change as per your requirement
-                    width: MediaQuery.of(context).size.width,
-                    child: SingleChildScrollView(
-                      child: Container(
-                        child: ListView.builder(
-                          padding: EdgeInsets.all(0),
-                          shrinkWrap: true,
-                          controller: listSlide,
-                          itemCount: statment.length,
-                          itemBuilder: (context,  index) {
-                            return Container(
-                              margin: EdgeInsets.only(left: 10,right: 10),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(statment[index]["Date"].toString()),
-                                      Text(statment[index]["openbal"].toString()),
-                                      Text(statment[index]["Type"].toString()),
-                                      Text(statment[index]["Amount"].toString()),
-                                      Text(statment[index]["closebal"].toString()),
-                                    ],
-                                  ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                                ],
-                              ),
-                            );
-
-
-                          },
-                        ),),
-                    )
-                ),)
               ],
             ),
           ),

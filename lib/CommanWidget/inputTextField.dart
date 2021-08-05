@@ -43,7 +43,7 @@ class InputTextField extends StatefulWidget {
     this.preText,
     this.onChange,
     this.checkenable,
-    this.inputFormatter, this.errorText,
+    this.inputFormatter, this.errorText, EdgeInsets contentPadding,
   }) : super(key: key);
 
   @override
@@ -69,7 +69,7 @@ class _InputTextFieldState extends State<InputTextField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
+      padding: EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(
           const Radius.circular(10.0),

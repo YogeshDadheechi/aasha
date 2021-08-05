@@ -154,7 +154,7 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       }else if (status == "Device"){
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30()));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
 
 
       }else if(status == "REGISTER"){
@@ -560,11 +560,6 @@ class _FinancialServicesState extends State<FinancialServices> {
                               });
                               vm30status();
 
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //         builder: (context) => MatmMainPage()));
-
 
                             },
                             icon:image5,
@@ -583,10 +578,6 @@ class _FinancialServicesState extends State<FinancialServices> {
                               });
                               vm30status();
 
-                            /*  Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => CashatposPage()));*/
                             },
                             icon:image6,
                             colors: Colors.white,
@@ -602,10 +593,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 pagename = "purchase";
                               });
                               vm30status();
-                             /* Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Purchasemainpage()));*/
+
                             },
                             icon:image7,
                             colors: Colors.white,
@@ -622,10 +610,6 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 pagename = "checkbalnce";
                               });
                               vm30status();
-                             /* Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => CheckbalancePage()));*/
 
                             },
                             icon:image8,

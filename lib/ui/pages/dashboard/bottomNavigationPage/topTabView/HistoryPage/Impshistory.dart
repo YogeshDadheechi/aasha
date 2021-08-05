@@ -915,6 +915,32 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                         ),
                                       ),
                                     ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 0.0),
+                                      child: Container(
+                                        margin: EdgeInsets.only(top: 5),
+                                        color:Colors.white.withOpacity(0.5),
+                                        padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+
+                                            Text(
+                                              'Transaction Type',
+                                              style: TextStyle(fontSize: 16),
+                                            ),
+
+
+                                            Text(
+                                              items[index]["TransactionType"],
+                                              style: TextStyle(fontSize: 16),
+                                              textAlign: TextAlign.end,
+                                            ),
+
+                                          ],
+                                        ),
+                                      ),
+                                    ),
 
                                   ],
                                 ),

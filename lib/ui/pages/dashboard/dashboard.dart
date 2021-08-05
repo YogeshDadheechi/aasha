@@ -78,6 +78,7 @@ class _DashboardState extends State<Dashboard> {
       var adminfirmnam = data["adminfarmname"];
       var passcode = data["passcodests"]["Status"];
 
+
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
 
@@ -86,21 +87,22 @@ class _DashboardState extends State<Dashboard> {
 
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
+
       final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+      final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
+      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+      final decrypted4 = encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
 
-      final decrypted1 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
-      final decrypted2 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
 
-      final decrypted4 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
+      if(photoo == null){
+         photoo = "";
+      }else{
+        final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+        photo = decrypted3.toString();
+      }
 
       firmname = decrypted1.toString();
       balance = decrypted2.toString();
-      photo = decrypted3.toString();
       adminfirmname = decrypted4.toString();
 
       allBalanceShow();
@@ -156,7 +158,6 @@ class _DashboardState extends State<Dashboard> {
       var dataa = json.decode(response.body);
       var dataa1 = dataa["data"];
       posBalance =  dataa1[0]["posremain"].toString();
-
 
 
       setState(() {
@@ -359,6 +360,8 @@ class AppBarWidget extends StatefulWidget {
 
 class _AppBarWidgetState extends State<AppBarWidget> {
   String balance = "";
+
+
   Future<void> userdetails() async {
 
     final storage = new FlutterSecureStorage();
@@ -416,6 +419,8 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     });
 
   }
+
+
   @override
   void initState() {
     // TODO: implement initState

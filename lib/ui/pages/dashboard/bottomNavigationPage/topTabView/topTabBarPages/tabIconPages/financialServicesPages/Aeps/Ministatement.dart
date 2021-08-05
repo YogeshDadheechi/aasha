@@ -23,6 +23,7 @@ import 'package:uuid/uuid.dart';
 
 import 'Aadharpay.dart';
 import 'Aepsmainpage.dart';
+import 'aepscheckbalance.dart';
 
 class Ministatement extends StatefulWidget {
   final String name,number,aadhrnum;
@@ -464,19 +465,19 @@ class _MinistatementState extends State<Ministatement> {
                           child: Container(
                             padding: EdgeInsets.only(
                                 top: 15, bottom: 15, left: 10, right: 10),
-                            child: Text(
-                              'Mini Statement',
-                              style:
-                              TextStyle(color: Colors.white, fontSize: 22),
+                            child: Row(
+                              children: [
+                                Icon(Icons.check_circle,color: Colors.green,),
+                                SizedBox(
+                                  width: 6,
+                                ),
+                                Text(
+                                  'Mini Statement Receipt',
+                                  style:
+                                  TextStyle(color: Colors.white, fontSize: 22),
+                                ),
+                              ],
                             ),
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: Icon(
-                            Icons.clear,
-                            color: Colors.white,
-                            size: 30,
                           ),
                         ),
                       ],
@@ -526,36 +527,104 @@ class _MinistatementState extends State<Ministatement> {
               content: Container(// Change as per your requirement
                   width: MediaQuery.of(context).size.width,
                   child: SingleChildScrollView(
-                    child: Container(
-                      child: ListView.builder(
-                        padding: EdgeInsets.all(0),
-                        shrinkWrap: true,
-                        controller: listSlide,
-                        itemCount: statment.length,
-                        itemBuilder: (context,  index) {
-                          return Container(
-                            margin: EdgeInsets.only(left: 10,right: 10),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    child: Column(
+                      children: [
+                        Container(
+                          child: ListView.builder(
+                            padding: EdgeInsets.all(0),
+                            shrinkWrap: true,
+                            controller: listSlide,
+                            itemCount: statment.length,
+                            itemBuilder: (context,  index) {
+                              return Container(
+                                margin: EdgeInsets.only(left: 10,right: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Expanded(child: Text(statment[index]["Date"].toString(),style: TextStyle(fontSize: 12),),),
-                                    Expanded(child: Text(statment[index]["openbal"].toString(),style: TextStyle(fontSize: 12),),),
-                                    Expanded(child: Text(statment[index]["Type"].toString(),style: TextStyle(fontSize: 12),),),
-                                    Expanded(child: Text(statment[index]["Amount"].toString(),style: TextStyle(fontSize: 12),),),
-                                    Expanded(child: Text(statment[index]["closebal"].toString(),style: TextStyle(fontSize: 12),),)
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(child: Text(statment[index]["Date"].toString(),style: TextStyle(fontSize: 12),),),
+                                        Expanded(child: Text(statment[index]["openbal"].toString(),style: TextStyle(fontSize: 12),),),
+                                        Expanded(child: Text(statment[index]["Type"].toString(),style: TextStyle(fontSize: 12),),),
+                                        Expanded(child: Text(statment[index]["Amount"].toString(),style: TextStyle(fontSize: 12),),),
+                                        Expanded(child: Text(statment[index]["closebal"].toString(),style: TextStyle(fontSize: 12),),)
+                                      ],
+                                    ),
+                                    Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                   ],
                                 ),
-                                Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                              ],
+                              );
+
+
+                            },
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: (){
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                              },
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 1),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.share,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                    ],
+                                  )
+                              ),
                             ),
-                          );
 
-
-                        },
-                      ),),
+                            GestureDetector(
+                              onTap: () => Navigator.of(context).pop(),
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 0),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.clear,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                    ],
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                      ],
+                    ),
                   )
               ),
             ),
@@ -740,8 +809,8 @@ class _MinistatementState extends State<Ministatement> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: AepsAppbarTitle(
+        svgImage: 'assets/pngImages/Mini-ststment.png',
         topText: "Aeps",
         selectedItemName: "Mini-Statement",
       ),
@@ -750,42 +819,75 @@ class _MinistatementState extends State<Ministatement> {
           child: SafeArea(
             child: Column(
               children: [
-                SizedBox(height: 10,),
+                SizedBox(height: 5,),
                 Visibility(
                   visible: lodervisi,
-                  child: Container(
-                    padding: EdgeInsets.only(bottom: 5),
-                    decoration: BoxDecoration(
-                        color: PrimaryColor
-                    ),
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Text("Device Connection in Progress",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          SizedBox(
-                            width: 220,
-                            child: LinearProgressIndicator(
-                              color: SecondaryColor,
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5,top: 5),
+                        decoration: BoxDecoration(
+                          color: PrimaryColor.withOpacity(0.2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: PrimaryColor.withOpacity(0.08),
+                              blurRadius: .5,
+                              spreadRadius: 1,
+                              offset:
+                              Offset(.0, .0), // shadow direction: bottom right
+                            )
+                          ],
+                        ),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: Column(
+                            children: [
+                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
-                            ),
-                          )
-                        ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: LinearProgressIndicator(
+                            color: SecondaryColor,
+
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   replacement:Container(
-                    padding: EdgeInsets.only(bottom: 5),
+                    padding: EdgeInsets.only(bottom: 5,left: 5,right: 5),
                     decoration: BoxDecoration(
-                        color: PrimaryColor
+                      color: PrimaryColor.withOpacity(0.2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: PrimaryColor.withOpacity(0.08),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
+                      ],
                     ),
                     margin: EdgeInsets.only(left: 10,right: 10),
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("DEVICE CONNECTED - ${devicename}",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          Icon(Icons.check_circle)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
+                            ],
+                          ),
+                          Icon(Icons.check_circle,color: Colors.green,),
+
 
                         ],
                       ),
@@ -863,7 +965,7 @@ class _MinistatementState extends State<Ministatement> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
+                SizedBox(height: 5,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -981,67 +1083,99 @@ class _MinistatementState extends State<Ministatement> {
                     ],
                   ),
                 ),
-                SizedBox(height: 10,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(left: 10),
-                      alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
-                    ),
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: (){
+                SizedBox(height: 5,),
+                Container(
+                  margin: EdgeInsets.only(left: 0),
+                  alignment: Alignment.center,
+                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
+                  height: 1,
+                  color: PrimaryColor,
+                ),
 
+                Container(
+                  margin: EdgeInsets.only(left: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        child: GestureDetector(
+                          onTap: (){
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-
+                                    builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
-                              padding: EdgeInsets.all(5),
+                              padding: EdgeInsets.only(left: 15,right: 15,top: 8,bottom: 8),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(3),
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: SecondaryColor
                               ),
-                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 10),)
+                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        GestureDetector(
-                          onTap: (){
+                      ),
 
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-                          },
-                          child: Container(
-                              margin: EdgeInsets.only(right: 10),
-                              padding: EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(3),
-                                  border: Border.all(
-                                      color: SecondaryColor
-                                  ),
-                                  color: Colors.white
-                              ),
-                              child: Text("Aadhar Pay",style: TextStyle(color: PrimaryColor,fontSize: 10))
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 1),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                            ),
                           ),
-                        )
-                      ],
-                    )
-                  ],
+                          SizedBox(
+                            width: 5,
+                          ),
+                          GestureDetector(
+                            onTap: (){
+
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 10),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                            ),
+                          )
+                        ],
+                      ),
+
+                    ],
+                  ),
                 ),
+                SizedBox(height: 10,),
               ],
             ),
           ),

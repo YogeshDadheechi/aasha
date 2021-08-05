@@ -347,7 +347,6 @@ class _AepsmainState extends State<Aepsmain> {
 
   }
 
-
   void aepsresponsedialog() {
     showDialog(
         context: context,
@@ -356,6 +355,7 @@ class _AepsmainState extends State<Aepsmain> {
             color: Colors.black.withOpacity(0.8),
             alignment: Alignment.topLeft,
             child: AlertDialog(
+              insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
               /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
               buttonPadding: EdgeInsets.all(0),
               titlePadding: EdgeInsets.all(0),
@@ -370,76 +370,133 @@ class _AepsmainState extends State<Aepsmain> {
                           child: Container(
                             padding: EdgeInsets.only(
                                 top: 15, bottom: 15, left: 10, right: 10),
-                            child: Text(
-                              'Transaction Response',
-                              style:
-                              TextStyle(color: Colors.white, fontSize: 22),
+                            child: Row(
+                              children: [
+                                Icon(Icons.check_circle,color: Colors.green,),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Text(
+                                  'Cash Withdrawal Receipt',
+                                  style:
+                                  TextStyle(color: Colors.white, fontSize: 20),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: Icon(
-                            Icons.clear,
-                            color: Colors.white,
-                            size: 30,
-                          ),
-                        ),
+
                       ],
                     ),
                   ),
                 ],
               ),
               content: Container(
-                // Change as per your requirement
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
+                height: 230,
+                margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
                 child: Container(
-                  margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0XFFe8e8e8),
+                        blurRadius: .5,
+                        spreadRadius: 1,
+                        offset:
+                        Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
                   child: Container(
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0XFFe8e8e8),
-                          blurRadius: .5,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
+                    color: Colors.white,
+                    padding: EdgeInsets.only(
+                        top: 10, bottom: 0, left: 5, right: 5),
+                    child: Column(
+                      children: [
+                        CustomerInfo(
+                          firstText: "Transaction Status",
+                          secondText: trnstatus,
+                        ),
+                        CustomerInfo(
+                          firstText: "Bank RRN",
+                          secondText: trnbnkrrn,
+                        ),
+                        CustomerInfo(
+                          firstText: "Date & Time",
+                          secondText: datee,
+                        ),
+                        CustomerInfo(
+                            firstText: "Amount",
+                            secondText: "\u{20B9} $trnsamount"
+                        ),
+                        CustomerInfo(
+                          firstText: "Remain Amount",
+                          secondText: "\u{20B9} $trnsamount",
+                        ),
+                        CustomerInfo(
+                          firstText: "Bank Name",
+                          secondText: bankname,
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: (){
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                              },
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 1),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.share,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                    ],
+                                  )
+                              ),
+                            ),
+
+                            GestureDetector(
+                              onTap: () => Navigator.of(context).pop(),
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 0),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.clear,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                    ],
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
                       ],
-                    ),
-                    child: Container(
-                      color: Colors.white,
-                      padding: EdgeInsets.only(
-                          top: 10, bottom: 10, left: 5, right: 5),
-                      child: Column(
-                        children: [
-                          CustomerInfo(
-                            firstText: "Transcation Status",
-                            secondText: trnstatus,
-                          ),
-                          CustomerInfo(
-                            firstText: "Bank RRN",
-                            secondText: trnbnkrrn,
-                          ),
-                          CustomerInfo(
-                            firstText: "Bank Name",
-                            secondText: bankname,
-                          ),
-                          CustomerInfo(
-                              firstText: "Amount",
-                              secondText: "\u{20B9} $trnsamount"
-                          ),
-                          CustomerInfo(
-                            firstText: "Date & Time",
-                            secondText: datee,
-                          ),
-                          CustomerInfo(
-                            firstText: "Remain Amount",
-                            secondText: "\u{20B9} $remamount",
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),
@@ -720,8 +777,8 @@ class _AepsmainState extends State<Aepsmain> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: AepsAppbarTitle(
+        svgImage: 'assets/pngImages/Aeps.png',
         topText: "Aeps",
         selectedItemName: "Cash Withdrawl",
       ),
@@ -730,48 +787,82 @@ class _AepsmainState extends State<Aepsmain> {
           child: SafeArea(
             child: Column(
               children: [
-                SizedBox(height: 10,),
+                SizedBox(height: 2,),
                 Visibility(
                   visible: lodervisi,
-                  child: Container(
-                    padding: EdgeInsets.only(bottom: 5),
-                    decoration: BoxDecoration(
-                        color: PrimaryColor
-                    ),
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Text("Device Connection in Progress",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          SizedBox(
-                            width: 220,
-                            child: LinearProgressIndicator(
-                              color: SecondaryColor,
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5,top: 5),
+                        decoration: BoxDecoration(
+                          color: PrimaryColor.withOpacity(0.2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: PrimaryColor.withOpacity(0.08),
+                              blurRadius: .5,
+                              spreadRadius: 1,
+                              offset:
+                              Offset(.0, .0), // shadow direction: bottom right
+                            )
+                          ],
+                        ),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: Column(
+                            children: [
+                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
-                            ),
-                          )
-                        ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
+                      Container(
+                        padding: EdgeInsets.only(bottom: 5),
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Center(
+                          child: LinearProgressIndicator(
+                            color: SecondaryColor,
+                            backgroundColor: PrimaryColor.withOpacity(0.4),
+
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   replacement:Container(
-                    padding: EdgeInsets.only(bottom: 5),
+                    padding: EdgeInsets.only(bottom: 5,left: 5,right: 5),
                     decoration: BoxDecoration(
-                        color: PrimaryColor
+                      color: PrimaryColor.withOpacity(0.2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: PrimaryColor.withOpacity(0.08),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
+                      ],
                     ),
                     margin: EdgeInsets.only(left: 10,right: 10),
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("DEVICE CONNECTED - ${devicename}",style: TextStyle(fontSize: 16,color: SecondaryColor),),
-                          Icon(Icons.check_circle)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
+                            ],
+                          ),
+                          Icon(Icons.check_circle,color: Colors.green,),
+
 
                         ],
                       ),
                     ),
                   ),),
-                SizedBox(height: 5,),
+                SizedBox(height: 0,),
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -800,6 +891,7 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
+
                   child: InputTextField(
                     label: "Enter Mobile Number",
                     errorText:  _validate2 ? '' : null,
@@ -829,6 +921,7 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
+
                   child: InputTextField(
                     label: "Enter Consumer Name",
                     controller: consumername,
@@ -844,6 +937,7 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
+
                   child: InputTextField(
                     label: "Enter Amount",
                     controller: amountcont,
@@ -864,6 +958,7 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
+
                   child: InputTextField(
                     label: "Enter Service Fee",
                     obscureText: false,
@@ -878,7 +973,7 @@ class _AepsmainState extends State<Aepsmain> {
                     },
                   ),
                 ),
-                SizedBox(height: 10,),
+                SizedBox(height: 8,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
@@ -905,117 +1000,127 @@ class _AepsmainState extends State<Aepsmain> {
                     ),
                   ),
                 ),
-                MainButtonSecodn(
-                  onPressed:() async{
+                Container(
+                  transform: Matrix4.translationValues(0.0, -10.0, 0.0),
+                  child: MainButtonSecodn(
+                    onPressed:() async{
 
-                    FocusScopeNode currentFocus = FocusScope.of(context);
-                    currentFocus.unfocus();
+                      FocusScopeNode currentFocus = FocusScope.of(context);
+                      currentFocus.unfocus();
 
-                    int aadhrnum = aadharnum.text.length;
-                    int mobile = mobilenum.text.length;
+                      int aadhrnum = aadharnum.text.length;
+                      int mobile = mobilenum.text.length;
 
-                    if(aadhrnum < 12) {
+                      if(aadhrnum < 12) {
 
-                      setState(() {
-                        _validate = true;
-                      });
-                      final snackBar = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
+                        setState(() {
+                          _validate = true;
+                        });
+                        final snackBar = SnackBar(
+                          backgroundColor: Colors.red[900],
+                          content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
-                    }else if(mobile < 10){
+                      }else if(mobile < 10){
 
-                      setState(() {
-                        _validate2 = true;
-                      });
+                        setState(() {
+                          _validate2 = true;
+                        });
 
-                      final snackBar1 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
+                        final snackBar1 = SnackBar(
+                          backgroundColor: Colors.red[900],
+                          content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar1);
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar1);
 
-                    }else if(consumername.text == ""){
+                      }else if(consumername.text == ""){
 
-                      setState(() {
-                        _validate3 = true;
-                      });
+                        setState(() {
+                          _validate3 = true;
+                        });
 
-                      final snackBar2 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
+                        final snackBar2 = SnackBar(
+                          backgroundColor: Colors.red[900],
+                          content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                    }else if(bankname == "Select Your Bank"){
+                      }else if(bankname == "Select Your Bank"){
 
-                      final snackBar3 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
+                        final snackBar3 = SnackBar(
+                          backgroundColor: Colors.red[900],
+                          content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar3);
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar3);
 
-                    }else if(amountcont.text == "" || amountcont.text == "0"){
+                      }else if(amountcont.text == "" || amountcont.text == "0"){
 
-                      setState(() {
-                        _amntvalidate = true;
-                      });
+                        setState(() {
+                          _amntvalidate = true;
+                        });
 
-                      final snackBar2 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
+                        final snackBar2 = SnackBar(
+                          backgroundColor: Colors.red[900],
+                          content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        );
 
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-                    }else {
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                      }else {
 
-                      setState(() {
-                        _isloading = true;
-                        showdetatis = false;
-                      });
+                        setState(() {
+                          _isloading = true;
+                          showdetatis = false;
+                        });
 
-                      var uuid = Uuid();
-                      uniquid = uuid.v1().substring(0,16);
+                        var uuid = Uuid();
+                        uniquid = uuid.v1().substring(0,16);
 
-                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                        AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
-                      imei = androidDeviceInfo.androidId;
+                        imei = androidDeviceInfo.androidId;
 
-                      responseFromNativeCode2();
-                    }
-                  },
-                  color: SecondaryColor,
-                  btnText:Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(
-                          child: _isloading ? Center(child: SizedBox(
-                            height: 20,
-                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text("Cash Withdrawl",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
-                      ),
-                    ],
+                        responseFromNativeCode2();
+                      }
+                    },
+                    color: SecondaryColor,
+                    btnText:Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                            child: _isloading ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),) : Text("Cash Withdrawl",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                SizedBox(height: 10,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      margin: EdgeInsets.only(left: 10),
-                      alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 12,fontWeight: FontWeight.w500),),
-                    ),
-                    Row(
-                      children: [
-                        GestureDetector(
+                SizedBox(height: 0,),
+                Container(
+                  margin: EdgeInsets.only(left: 0),
+                  alignment: Alignment.center,
+                  child: Text("!!  If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
+                  height: 1,
+                  color: PrimaryColor,
+                ),
+
+                Container(
+                  margin: EdgeInsets.only(left: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        child: GestureDetector(
                           onTap: (){
                             Navigator.push(
                                 context,
@@ -1024,45 +1129,72 @@ class _AepsmainState extends State<Aepsmain> {
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
-                              padding: EdgeInsets.all(5),
+                              padding: EdgeInsets.only(left: 15,right: 15,top: 8,bottom: 8),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(3),
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: SecondaryColor
                               ),
-                              child: Text("Mini-Statement",style: TextStyle(color: PrimaryColor,fontSize: 10),)
+                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        GestureDetector(
-                          onTap: (){
+                      ),
 
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-                          },
-                          child: Container(
-                              margin: EdgeInsets.only(right: 10),
-                              padding: EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(3),
-                                  border: Border.all(
-                                      color: SecondaryColor
-                                  ),
-                                  color: Colors.white
-                              ),
-                              child: Text("Check Balance",style: TextStyle(color: PrimaryColor,fontSize: 10))
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 1),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                            ),
                           ),
-                        )
-                      ],
-                    )
-                  ],
+                          SizedBox(
+                            width: 5,
+                          ),
+                          GestureDetector(
+                            onTap: (){
+
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                            },
+                            child: Container(
+                                margin: EdgeInsets.only(right: 10),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                            ),
+                          )
+                        ],
+                      ),
+
+                    ],
+                  ),
                 ),
+                SizedBox(height: 10,),
               ],
             ),
           ),
@@ -1134,7 +1266,7 @@ class CustomerInfo extends StatelessWidget {
                   child: Text(firstText)),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 16,),
                       textAlign: TextAlign.right))
             ],
           ),

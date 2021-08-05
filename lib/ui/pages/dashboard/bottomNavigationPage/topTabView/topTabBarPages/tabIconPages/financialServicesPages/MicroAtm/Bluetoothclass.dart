@@ -223,10 +223,16 @@ class _bluetoothState extends State<bluetooth> {
                     alignment: Alignment.centerLeft,
                     child: Text("1 Check your device's power on/off status.",),
                   ),
+                  SizedBox(
+                    height: 10,
+                  ),
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
                     alignment: Alignment.centerLeft,
                     child: Text("2 Check your device / mobile bluetooth network area.",),
+                  ),
+                  SizedBox(
+                    height: 10,
                   ),
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
@@ -238,7 +244,10 @@ class _bluetoothState extends State<bluetooth> {
                 children: [
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Text("* If you are showing two different numbers of same device, please try to connect both one by on"),
+                    child: Text("* If you are showing two different numbers of same device, please try to connect both one by on",style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
+                  ),
+                  SizedBox(
+                    height: 10,
                   ),
                   Container(
                     child: ListView.builder(

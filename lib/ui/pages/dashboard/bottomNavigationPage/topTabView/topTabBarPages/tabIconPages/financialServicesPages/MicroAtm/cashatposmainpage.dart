@@ -276,14 +276,14 @@ class _CashatposPageState extends State<CashatposPage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("IF your transaction amount between 200 to 2000 then use Cash & Pos its more beneficial for you.",textAlign: TextAlign.justify,),
+                  child: Text("1 CASH & POS is a better method of cash withdrawal of 200 to 2000 amount as compared to M-ATM and also its transactions are not counted in the ATM monthly limit.",textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("IF your transaction amount between 200 to 2000 then use Cash & Pos its more beneficial for you.",textAlign: TextAlign.justify,),
+                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,

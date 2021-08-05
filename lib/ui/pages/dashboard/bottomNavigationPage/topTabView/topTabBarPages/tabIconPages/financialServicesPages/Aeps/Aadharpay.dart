@@ -176,7 +176,7 @@ class _AadharpayState extends State<Aadharpay> {
     });
   }
 
-  Future<void> aadhapaycash(var captures, var cardnum) async {
+  Future<void> aadhapaycash(var captures, var cardnum, String otp) async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -192,7 +192,7 @@ class _AadharpayState extends State<Aadharpay> {
       "merchantTranId":uniquid,
       "merchantTransactionId":uniquid,
       "paymentType": "B",
-      "otpnum": otpcontroller.text,
+      "userotp": otp,
       "Charge": servifee.text,
       "requestRemarks": "TN3000CA06532",
       "subMerchantId":"A2zsuvidhaa",
@@ -206,8 +206,8 @@ class _AadharpayState extends State<Aadharpay> {
 
     String body = json.encode(map);
 
-
-    debugPrint('dddfdfef$body');
+    debugPrint('otppp:$otp');
+    debugPrint('dddfdfef:$body');
 
     http.Response response = await http.post(
       url,
@@ -339,7 +339,7 @@ class _AadharpayState extends State<Aadharpay> {
   bool _isloading = false;
   bool _amntvalidate = false;
   bool otpservisi = false;
-  bool paybtn = true;
+  bool paybtn = false;
   bool _otpcont = false;
   bool showdetatis = false;
   int id = 1;
@@ -387,7 +387,7 @@ class _AadharpayState extends State<Aadharpay> {
         var dddfe = json.decode(captureResponse);
         var dsdsd = json.decode(cardnumberORUID);
 
-        aadhapaycash(dddfe,dsdsd);
+        aadhapaycash(dddfe,dsdsd,otpcontroller.text);
       });
 
       response = result.toString();
@@ -920,6 +920,7 @@ class _AadharpayState extends State<Aadharpay> {
                       }else{
 
                         setState(() {
+                          paybtn = false;
                           otpservisi = false;
                           servifee.text = "0";
                         });
@@ -1155,6 +1156,8 @@ class _AadharpayState extends State<Aadharpay> {
 
                           imei = androidDeviceInfo.androidId;
 
+
+
                           responseFromNativeCode2();
 
                         }
@@ -1174,6 +1177,7 @@ class _AadharpayState extends State<Aadharpay> {
                         AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
                         imei = androidDeviceInfo.androidId;
+
 
                         responseFromNativeCode2();
 

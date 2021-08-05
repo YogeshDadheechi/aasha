@@ -1629,7 +1629,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
   Future<bool> backbtn() {
     Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => DealerDashboard()));
+        context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
   }
 
   @override

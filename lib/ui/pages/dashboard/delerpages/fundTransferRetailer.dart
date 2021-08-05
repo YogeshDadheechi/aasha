@@ -598,7 +598,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DealerDashboard()));
+                          builder: (context) => DealermaninDashboard()));
                 },
               );
             });

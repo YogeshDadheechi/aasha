@@ -201,7 +201,7 @@ class _CreateUserState extends State<CreateUser> {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DealerDashboard()));
+                          builder: (context) => DealermaninDashboard()));
 
                 },
               );

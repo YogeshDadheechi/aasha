@@ -1402,7 +1402,7 @@ class CustomerInfo extends StatelessWidget {
                   child: Text(firstText)),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 16,),
                       textAlign: TextAlign.right))
             ],
           ),

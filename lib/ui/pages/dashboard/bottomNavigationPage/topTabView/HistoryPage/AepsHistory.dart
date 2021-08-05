@@ -421,7 +421,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                         [],
                                                     onChanged: (String val) {
 
-                                                      if(val == "ALL"){
+                                                      if(val == "All"){
 
                                                         setState(() {
                                                           paymode = "ALL";
@@ -680,13 +680,14 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                               child: Text("Load More",style: TextStyle(color: Colors.black),),
                               onPressed: () {
                                 setState(() {
+
                                   if((present + perPage )> originalItems.length) {
                                     items.addAll(originalItems.getRange(present, originalItems.length));
                                   } else {
-                                    items.addAll(
-                                        originalItems.getRange(present, present + perPage));
+                                    items.addAll(originalItems.getRange(present, present + perPage));
                                   }
                                   present = present + perPage;
+
                                 });
                               },
                             ),
@@ -716,6 +717,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                 padding: EdgeInsets.all(4),
                                 child: Column(
                                   children: [
+
                                     Container(
                                       transform: Matrix4.translationValues(0.0, -2.0, 0.0),
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
@@ -908,10 +910,35 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                       ),
                                     ),
 
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 0.0),
+                                      child: Container(
+                                        margin: EdgeInsets.only(top: 5),
+                                        color:Colors.white.withOpacity(0.5),
+                                        padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+
+                                            Text(
+                                              'Transaction Type',
+                                              style: TextStyle(fontSize: 16),
+                                            ),
+
+
+                                            Text(
+                                              items[index]["TYPE"],
+                                              style: TextStyle(fontSize: 16),
+                                              textAlign: TextAlign.end,
+                                            ),
+
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-
 
                             ),
                             children: [
@@ -929,10 +956,9 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
-                                    child: Container(
-                                      margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                          top: 0.5,bottom: 0.5),
+                                      margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                      child: Container(
+                                      margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                                       child: Container(
                                         color:Colors.white.withOpacity(0.5),
                                         padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
@@ -957,7 +983,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                             'TXN ID',
                                                             style: TextStyle(fontSize: 16),
                                                           ),
-
 
                                                           Expanded(
                                                             child: Container(
@@ -1116,8 +1141,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                     ),
                                   ),
                                   SizedBox(
-                                    height: 5,
-                                  )
+                                    height: 5,)
                                 ],
                               ),
                             ],

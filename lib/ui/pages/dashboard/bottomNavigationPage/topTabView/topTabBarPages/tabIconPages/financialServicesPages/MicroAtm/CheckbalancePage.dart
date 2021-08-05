@@ -163,6 +163,20 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
+                  child: Text("1 Use check balance only when needed because it gets added to the monthly transaction of the bank,if you have done any transaction before then you can also check the outstanding amount from its history.",textAlign: TextAlign.justify,),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10),
+                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 10,right: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

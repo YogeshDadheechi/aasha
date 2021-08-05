@@ -283,14 +283,14 @@ class _MatmMainPageState extends State<MatmMainPage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("IF your transaction amount between 200 to 2000 then use Cash & Pos its more beneficial for you.",textAlign: TextAlign.justify,),
+                  child: Text("1 M-ATM is a better way to withdraw cash from 500 to 10,000 and its transactions are counted in monthly transactions at the ATM.The bank levies a transaction fee on the customer after the calculation of the monthly transaction is completed.",textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("IF your transaction amount between 200 to 2000 then use Cash & Pos its more beneficial for you.",textAlign: TextAlign.justify,),
+                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
                 ),
                 SizedBox(height: 20,),
                 Container(

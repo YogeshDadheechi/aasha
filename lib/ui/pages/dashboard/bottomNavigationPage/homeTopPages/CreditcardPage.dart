@@ -31,7 +31,8 @@ class _creditgatwayState extends State<creditgatway> {
     initPlatformState();
     MerchantConstants.setDetails(
         mId: widget.mercentid,
-        mKey: widget.merchkey,
+        mKey:
+        widget.merchkey,
         aggId: 'PAYGATE',
         environment: Environment.PRODUCTION);
   }

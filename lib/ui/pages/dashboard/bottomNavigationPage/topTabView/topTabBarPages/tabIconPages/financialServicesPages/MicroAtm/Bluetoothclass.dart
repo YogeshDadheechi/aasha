@@ -208,105 +208,139 @@ class _bluetoothState extends State<bluetooth> {
                   ],
                 ),
               ),
-              Expanded(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  controller:_listScroll ,
-                  itemCount: results.length,
-                  itemBuilder: (BuildContext context, index) {
-                    BluetoothDiscoveryResult result = results[index];
-                    return Container(
-                      height: 50,
-                      margin: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
-                      decoration: BoxDecoration(
-                          border: Border(top: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
-                      ),
-                      child: BluetoothDeviceListEntry(
-                        device: result.device,
-                        onTap: () async{
-                          try {
-                            bool bonded = false;
-                            if (result.device.isBonded) {
-                              print('Unbonding from ${result.device.address}...');
-                              await FlutterBluetoothSerial.instance.removeDeviceBondWithAddress(result.device.address);
-                              print('Unbonding from ${result.device.address} has succed');
-                            } else {
-                              print('Bonding with ${result.device.address}...');
-                              bonded = await FlutterBluetoothSerial.instance.bondDeviceAtAddress(result.device.address);
-                              print('Bonding with ${result.device.address} has ${bonded ? 'succed' : 'failed'}.');
-                            }
-                            setState(() {
-                              results[results.indexOf(result)] = BluetoothDiscoveryResult(
-                                  device: BluetoothDevice(
-                                    name: result.device.name ?? '',
-                                    address: result.device.address,
-                                    type: result.device.type,
-                                    bondState: bonded ?
-                                    BluetoothBondState.bonded :
-                                    BluetoothBondState.none,
-                                  ),
-                                  rssi: result.rssi);
-                                if(bonded == true){
-
-                                if(widget.pagenamee == "microatm"){
-
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => MatmMainPage()));
-
-                                }else if(widget.pagenamee == "cashpos"){
-
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => CashatposPage()));
-
-                                }else if(widget.pagenamee == "purchase"){
-
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => Purchasemainpage()));
-
-                                }else if(widget.pagenamee == "checkbalnce"){
-
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => CheckbalancePage()));
-
+              results.length == 0 ? Column(
+                children: [
+                  Center(
+                    child: Text("Your M-ATM device is currently not found",style: TextStyle(
+                        fontWeight: FontWeight.bold,color: SecondaryColor,fontSize: 18
+                    ),),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    alignment: Alignment.centerLeft,
+                    child: Text("1 Check your device's power on/off status.",),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    alignment: Alignment.centerLeft,
+                    child: Text("2 Check your device / mobile bluetooth network area.",),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    alignment: Alignment.centerLeft,
+                    child: Text("3 Properly check bluetooth sign on M-ATM device screen.",),
+                  ),
+                ],
+              ):Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(left: 10,right: 10),
+                    child: Text("* If you are showing two different numbers of same device, please try to connect both one by on"),
+                  ),
+                  Container(
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      controller:_listScroll ,
+                      itemCount: results.length,
+                      itemBuilder: (BuildContext context, index) {
+                        BluetoothDiscoveryResult result = results[index];
+                        return Container(
+                          height: 50,
+                          margin: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
+                          decoration: BoxDecoration(
+                              border: Border(top: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                          ),
+                          child: BluetoothDeviceListEntry(
+                            device: result.device,
+                            onTap: () async{
+                              try {
+                                bool bonded = false;
+                                if (result.device.isBonded) {
+                                  print('Unbonding from ${result.device.address}...');
+                                  await FlutterBluetoothSerial.instance.removeDeviceBondWithAddress(result.device.address);
+                                  print('Unbonding from ${result.device.address} has succed');
+                                } else {
+                                  print('Bonding with ${result.device.address}...');
+                                  bonded = await FlutterBluetoothSerial.instance.bondDeviceAtAddress(result.device.address);
+                                  print('Bonding with ${result.device.address} has ${bonded ? 'succed' : 'failed'}.');
                                 }
+                                setState(() {
+                                  results[results.indexOf(result)] = BluetoothDiscoveryResult(
+                                      device: BluetoothDevice(
+                                        name: result.device.name ?? '',
+                                        address: result.device.address,
+                                        type: result.device.type,
+                                        bondState: bonded ?
+                                        BluetoothBondState.bonded :
+                                        BluetoothBondState.none,
+                                      ),
+                                      rssi: result.rssi);
+                                  if(bonded == true){
 
-                              }else{
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                                    if(widget.pagenamee == "microatm"){
 
-                              }
-                            });
+                                      Navigator.push(context, MaterialPageRoute(builder: (context) => MatmMainPage()));
+
+                                    }else if(widget.pagenamee == "cashpos"){
+
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => CashatposPage()));
+
+                                    }else if(widget.pagenamee == "purchase"){
+
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => Purchasemainpage()));
+
+                                    }else if(widget.pagenamee == "checkbalnce"){
+
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => CheckbalancePage()));
+
+                                    }
+
+                                  }else{
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                                  }
+                                });
 
 
-                          } catch (ex) {
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  title: const Text('Error occured while bonding'),
-                                  content: Text("${ex.toString()}"),
-                                  actions: <Widget>[
-                                    new FlatButton(
-                                      child: new Text("Close"),
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                      },
-                                    ),
-                                  ],
+                              } catch (ex) {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      title: const Text('Error occured while bonding'),
+                                      content: Text("${ex.toString()}"),
+                                      actions: <Widget>[
+                                        new FlatButton(
+                                          child: new Text("Close"),
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                        ),
+                                      ],
+                                    );
+                                  },
                                 );
-                              },
-                            );
-                          }
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
+                              }
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              )
             ],
           )
         ),

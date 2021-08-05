@@ -45,11 +45,10 @@ class _MyDrawerState extends State<MyDrawer> {
   void refrcode()async{
 
     final prefs = await SharedPreferences.getInstance();
-    referlcode = prefs.getString("referlcode");
+    referlcode  = prefs.getString("referlcode");
+
     setState(() {
       referlcode;
-
-
     });
 
   }
@@ -75,6 +74,7 @@ class _MyDrawerState extends State<MyDrawer> {
 
   @override
   Widget build(BuildContext context) {
+
     setState(() {
       if(widget.firmname.length <1){
         blTest=true;
@@ -84,6 +84,7 @@ class _MyDrawerState extends State<MyDrawer> {
       }
 
     });
+
     return Container(
       width: 250,
       child: Drawer(
@@ -176,7 +177,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           blTest ? DoteLoaderWhiteColor():Text(
-                                            widget.firmname.toUpperCase(),
+                                            widget.firmname == null ? "":widget.firmname,
                                             style: TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 12,

@@ -206,6 +206,9 @@ class _AadharpayState extends State<Aadharpay> {
 
     String body = json.encode(map);
 
+
+    debugPrint('dddfdfef$body');
+
     http.Response response = await http.post(
       url,
       headers: {
@@ -221,18 +224,18 @@ class _AadharpayState extends State<Aadharpay> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var result = dataa["RESULT"];
+      debugPrint('dffaasha$dataa');
+      var result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
       if(result == "0"){
 
         setState(() {
-          trnstatus = addinfo["TransactionStatus"];
-          trnbnkrrn = addinfo["BankRrn"];
-          trnsamount = addinfo["TransactionAmount"];
-          remamount = addinfo["BalanceAmount"];
-          _isloading = false;
-          showdetatis = true;
+          trnstatus = addinfo["TransactionStatus"].toString();
+          trnbnkrrn = addinfo["BankRrn"].toString();
+          trnsamount = addinfo["TransactionAmount"].toString();
+          remamount = addinfo["BalanceAmount"].toString();
+          aadharresponsedialog();
         });
 
       }else{
@@ -663,6 +666,106 @@ class _AadharpayState extends State<Aadharpay> {
 
   }
 
+  void aadharresponsedialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.all(0),
+              contentPadding: EdgeInsets.only(left: 10, right: 10),
+              title: Column(
+                children: [
+                  Container(
+                    color: PrimaryColor,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(
+                                top: 15, bottom: 15, left: 10, right: 10),
+                            child: Text(
+                              'Transaction Response',
+                              style:
+                              TextStyle(color: Colors.white, fontSize: 22),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.clear,
+                            color: Colors.white,
+                            size: 30,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              content: Container(
+                // Change as per your requirement
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                child: Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0XFFe8e8e8),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
+                      ],
+                    ),
+                    child: Container(
+                      color: Colors.white,
+                      padding: EdgeInsets.only(
+                          top: 10, bottom: 10, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          CustomerInfo(
+                            firstText: "Transcation Status",
+                            secondText: trnstatus,
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank RRN",
+                            secondText: trnbnkrrn,
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank Name",
+                            secondText: bankname,
+                          ),
+                          CustomerInfo(
+                              firstText: "Amount",
+                              secondText: "\u{20B9} $trnsamount"
+                          ),
+                          CustomerInfo(
+                            firstText: "Date & Time",
+                            secondText: datee,
+                          ),
+                          CustomerInfo(
+                            firstText: "Remain Amount",
+                            secondText: "\u{20B9} $remamount",
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -812,11 +915,13 @@ class _AadharpayState extends State<Aadharpay> {
                         setState(() {
                           paybtn = true;
                           otpservisi = false;
+                          servifee.text = "0";
                         });
                       }else{
 
                         setState(() {
                           otpservisi = false;
+                          servifee.text = "0";
                         });
                       }
                     },
@@ -826,6 +931,7 @@ class _AadharpayState extends State<Aadharpay> {
                   child: InputTextField(
                     label: "Enter Service Fee",
                     obscureText: false,
+                    keyBordType: TextInputType.number,
                     controller: servifee,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -1018,18 +1124,40 @@ class _AadharpayState extends State<Aadharpay> {
 
 
 
-                      }else if(otpcontroller.text == "" || otp < 4){
+                      }else if(otpservisi == true){
 
-                        setState(() {
-                          _otpcont = true;
-                        });
+                        if(otpcontroller.text == "" || otp < 4) {
+                          setState(() {
+                            _otpcont = true;
+                          });
 
-                        final snackBar2 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid OTP" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Enter Valid OTP" + " !!!",
+                                style: TextStyle(color: Colors.yellowAccent),
+                                textAlign: TextAlign.center),
+                          );
 
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else{
+
+                          setState(() {
+                            _isloading = true;
+                            showdetatis = false;
+                          });
+
+                          var uuid = Uuid();
+                          uniquid = uuid.v1().substring(0,16);
+
+                          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                          imei = androidDeviceInfo.androidId;
+
+                          responseFromNativeCode2();
+
+                        }
 
 
                       } else {
@@ -1067,60 +1195,6 @@ class _AadharpayState extends State<Aadharpay> {
                     ),
                   ),
                 ),
-                SizedBox(height: 10,),
-                Visibility(
-                  visible: showdetatis,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, top: 20),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0XFFe8e8e8),
-                            blurRadius: .5,
-                            spreadRadius: 1,
-                            offset:
-                            Offset(.0, .0), // shadow direction: bottom right
-                          )
-                        ],
-                      ),
-                      child: Container(
-                        color: Colors.white,
-                        padding: EdgeInsets.only(
-                            top: 10, bottom: 10, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            CustomerInfo(
-                              firstText: "Transcation Status",
-                              secondText: trnstatus,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank RRN",
-                              secondText: trnbnkrrn,
-                            ),
-                            CustomerInfo(
-                              firstText: "Bank Name",
-                              secondText: bankname,
-                            ),
-                            CustomerInfo(
-                                firstText: "Amount",
-                                secondText: "\u{20B9} $trnsamount"
-                            ),
-                            CustomerInfo(
-                              firstText: "Date & Time",
-                              secondText: datee,
-                            ),
-                            CustomerInfo(
-                              firstText: "Remain Amount",
-                              secondText: "\u{20B9} $remamount",
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 10,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

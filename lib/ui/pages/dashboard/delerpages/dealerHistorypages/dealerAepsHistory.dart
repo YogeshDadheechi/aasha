@@ -750,7 +750,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
 
                                                 ),
                                                 child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
                                                     Text("Type",style: TextStyle(fontSize: 10),),
                                                     Text( delHistory[index]["Type"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
@@ -758,21 +758,22 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
                                                 ),
                                               ),
                                             ),
-
-
                                           ],
                                         ),
                                         SizedBox(
                                           height: 5,
                                         ),
                                         Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Text("Bank UTR",style: TextStyle(fontSize: 10,),),
-                                                  Text (delHistory[index]["BankRRN"] == "" ? "....." :delHistory[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                ]),
+                                            Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text("Bank UTR",style: TextStyle(fontSize: 10,),),
+                                                    Text (delHistory[index]["BankRRN"] == "" ? "....." :delHistory[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                  ],
+                                                )),
                                           ],
                                         ),
                                       ],

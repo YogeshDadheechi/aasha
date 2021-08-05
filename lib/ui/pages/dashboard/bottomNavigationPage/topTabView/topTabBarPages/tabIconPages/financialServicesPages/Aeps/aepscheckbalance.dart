@@ -507,7 +507,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     child: Column(
                       children: [
                         CustomerInfo(
-                          firstText: "Transcation Status",
+                          firstText: "Transaction Status",
                           secondText: trnstatus,
                         ),
                         CustomerInfo(
@@ -772,8 +772,8 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: AepsAppbarTitle(
+        svgImage: 'assets/pngImages/Check-Bal.png',
         topText: "Aeps",
         selectedItemName: "Balance Check",
       ),

@@ -674,6 +674,7 @@ class _AadharpayState extends State<Aadharpay> {
             color: Colors.black.withOpacity(0.8),
             alignment: Alignment.topLeft,
             child: AlertDialog(
+              insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
               /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
               buttonPadding: EdgeInsets.all(0),
               titlePadding: EdgeInsets.all(0),
@@ -688,76 +689,133 @@ class _AadharpayState extends State<Aadharpay> {
                           child: Container(
                             padding: EdgeInsets.only(
                                 top: 15, bottom: 15, left: 10, right: 10),
-                            child: Text(
-                              'Transaction Response',
-                              style:
-                              TextStyle(color: Colors.white, fontSize: 22),
+                            child: Row(
+                              children: [
+                                Icon(Icons.check_circle,color: Colors.green,),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Text(
+                                  'Aadhar Pay Receipt',
+                                  style:
+                                  TextStyle(color: Colors.white, fontSize: 20),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: Icon(
-                            Icons.clear,
-                            color: Colors.white,
-                            size: 30,
-                          ),
-                        ),
+
                       ],
                     ),
                   ),
                 ],
               ),
               content: Container(
-                // Change as per your requirement
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
+                height: 230,
+                margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
                 child: Container(
-                  margin: EdgeInsets.only(left: 10, right: 10, top: 20),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0XFFe8e8e8),
+                        blurRadius: .5,
+                        spreadRadius: 1,
+                        offset:
+                        Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
                   child: Container(
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0XFFe8e8e8),
-                          blurRadius: .5,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
+                    color: Colors.white,
+                    padding: EdgeInsets.only(
+                        top: 10, bottom: 0, left: 5, right: 5),
+                    child: Column(
+                      children: [
+                        CustomerInfo(
+                          firstText: "Transaction Status",
+                          secondText: trnstatus,
+                        ),
+                        CustomerInfo(
+                          firstText: "Bank RRN",
+                          secondText: trnbnkrrn,
+                        ),
+                        CustomerInfo(
+                          firstText: "Date & Time",
+                          secondText: datee,
+                        ),
+                        CustomerInfo(
+                            firstText: "Amount",
+                            secondText: "\u{20B9} $trnsamount"
+                        ),
+                        CustomerInfo(
+                          firstText: "Remain Amount",
+                          secondText: "\u{20B9} $trnsamount",
+                        ),
+                        CustomerInfo(
+                          firstText: "Bank Name",
+                          secondText: bankname,
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: (){
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                              },
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 1),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.share,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                    ],
+                                  )
+                              ),
+                            ),
+
+                            GestureDetector(
+                              onTap: () => Navigator.of(context).pop(),
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 0),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.clear,color: Colors.white,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                    ],
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
                       ],
-                    ),
-                    child: Container(
-                      color: Colors.white,
-                      padding: EdgeInsets.only(
-                          top: 10, bottom: 10, left: 5, right: 5),
-                      child: Column(
-                        children: [
-                          CustomerInfo(
-                            firstText: "Transcation Status",
-                            secondText: trnstatus,
-                          ),
-                          CustomerInfo(
-                            firstText: "Bank RRN",
-                            secondText: trnbnkrrn,
-                          ),
-                          CustomerInfo(
-                            firstText: "Bank Name",
-                            secondText: bankname,
-                          ),
-                          CustomerInfo(
-                              firstText: "Amount",
-                              secondText: "\u{20B9} $trnsamount"
-                          ),
-                          CustomerInfo(
-                            firstText: "Date & Time",
-                            secondText: datee,
-                          ),
-                          CustomerInfo(
-                            firstText: "Remain Amount",
-                            secondText: "\u{20B9} $remamount",
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),
@@ -770,8 +828,8 @@ class _AadharpayState extends State<Aadharpay> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: AepsAppbarTitle(
+        svgImage: 'assets/pngImages/Aadhaar-Pay.png',
         topText: "Aeps",
         selectedItemName: "Aadhar Pay",
       ),

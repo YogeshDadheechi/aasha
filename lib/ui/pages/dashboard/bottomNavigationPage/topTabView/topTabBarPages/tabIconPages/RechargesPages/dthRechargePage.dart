@@ -922,6 +922,54 @@ class CenterAppbarTitle extends StatelessWidget {
   }
 }
 
+class AepsAppbarTitle extends StatelessWidget {
+  final String topText, selectedItemName;
+  final svgImage;
+  const AepsAppbarTitle({
+    Key key, this.topText, this.selectedItemName, this.svgImage,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+                height: 25,
+                width: 25,
+                child: Image.asset(
+                  svgImage,
+                  width:20,
+
+                )
+            ),
+            SizedBox(width: 3,),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  topText,
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold
+                  ),),
+                SizedBox(height: 1,),
+                Text(selectedItemName,
+                  style: TextStyle(color: Colors.white,fontSize: 13),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+              ],
+            ),
+
+          ],
+        ));
+  }
+}
+
 class CustomerInfo extends StatelessWidget {
   final String firstText, secondText;
   final Widget test;

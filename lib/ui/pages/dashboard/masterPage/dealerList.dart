@@ -46,6 +46,15 @@ class _DealerListState extends State<DealerList> {
   String trasactionId = "";
   String retailerCredit = "";
   String newAmount = "";
+  String retailerMobile = "";
+
+
+
+
+
+
+
+
 
   Future<void> dealerList(String master) async {
     final storage = new FlutterSecureStorage();
@@ -88,6 +97,58 @@ class _DealerListState extends State<DealerList> {
       throw Exception('Failed to load themes');
     }
   }
+
+
+  Future<void> dealeInRetailerList(String dealer1) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/master/distibutorofremlist", {
+      "dlmid" :dealer1,
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+
+      setState(() {
+        retailer = data;
+
+        retailerListdialog();
+
+
+      });
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+
+
+
 
   Future<void> _launched;
   bool notLaunchUrl = false;
@@ -228,68 +289,33 @@ class _DealerListState extends State<DealerList> {
                     width: MediaQuery.of(context).size.width,
                     child: SingleChildScrollView(
                       child: Container(
-                        child: ListView.builder(
-                          padding: EdgeInsets.all(0),
-                          shrinkWrap: true,
-                          controller: listSlide,
-                          itemCount: retailer.length,
-                          itemBuilder: (context,  index) {
-                            if (_textController.text.isEmpty) {
-                              return Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: TextButton(
-                                      style: ButtonStyle(
-                                        overlayColor: MaterialStateProperty.all(Colors.transparent) ,
-                                        shadowColor: MaterialStateProperty.all(Colors.transparent),
-                                        backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
-                                        padding: MaterialStateProperty.all(EdgeInsets.all(0)),
-                                      ),
-                                      onPressed: (){
-
-                                        setState(() {
-
-                                          retailerName = retailer[index]["Name"];
-                                          retailerId  =  retailer[index]["UserID"];
-                                          retailerFirm = retailer[index]["firmName"];
-                                          retailerAmount = retailer[index]["RemainAmt"].toString();
-                                          retailerCredit = retailer[index]["currentcr"].toString();
-
-                                        });
-                                        Navigator.of(context).pop();
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.only(top: 5),
-                                        alignment: Alignment.centerLeft,
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else if (retailer[index]["Name"]
-                                .toLowerCase()
-                                .contains(_textController.text) || retailer[index]["Name"]
-                                .toUpperCase()
-                                .contains(_textController.text)) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
+                        child: retailer.length == 0?
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  child: Text("No Retailer",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
+                                )
+                              ],
+                            )
+                        :Column(
+                          children: [
+                            ListView.builder(
+                              padding: EdgeInsets.all(0),
+                              shrinkWrap: true,
+                              controller: listSlide,
+                              itemCount: retailer.length,
+                              itemBuilder: (context,  index) {
+                                if (_textController.text.isEmpty) {
+                                  return Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       Expanded(
                                         child: TextButton(
                                           style: ButtonStyle(
+                                            overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                            shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                            backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
@@ -301,35 +327,87 @@ class _DealerListState extends State<DealerList> {
                                               retailerFirm = retailer[index]["firmName"];
                                               retailerAmount = retailer[index]["RemainAmt"].toString();
                                               retailerCredit = retailer[index]["currentcr"].toString();
+                                              retailerMobile = retailer[index]["Mobile"].toString();
 
                                             });
-                                            _textController.clear();
                                             Navigator.of(context).pop();
                                           },
                                           child: Container(
+                                            padding: EdgeInsets.only(top: 5),
                                             alignment: Alignment.centerLeft,
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text("Mobile No. :" +retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                               ],
                                             ),
                                           ),
                                         ),
                                       ),
                                     ],
-                                  ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                                ],
-                              );
-                            } else {
-                              return Container(
-                              );
-                            }
+                                  );
+                                } else if (retailer[index]["Name"]
+                                    .toLowerCase()
+                                    .contains(_textController.text) || retailer[index]["Name"]
+                                    .toUpperCase()
+                                    .contains(_textController.text)) {
+                                  return Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            child: TextButton(
+                                              style: ButtonStyle(
+                                                padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                              ),
+                                              onPressed: (){
 
-                          },
+                                                setState(() {
+
+                                                  retailerName = retailer[index]["Name"];
+                                                  retailerId  =  retailer[index]["UserID"];
+                                                  retailerFirm = retailer[index]["firmName"];
+                                                  retailerAmount = retailer[index]["RemainAmt"].toString();
+                                                  retailerCredit = retailer[index]["currentcr"].toString();
+                                                  retailerMobile = retailer[index]["Mobile"].toString();
+
+                                                });
+                                                _textController.clear();
+                                                Navigator.of(context).pop();
+                                              },
+                                              child: Container(
+                                                alignment: Alignment.centerLeft,
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text("Mobile No."+retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                    ],
+                                  );
+                                } else {
+                                  return Container(
+                                  );
+                                }
+
+                              },
+                            ),
+                          ],
                         ),),
                     )
                 ),
@@ -538,7 +616,14 @@ class _DealerListState extends State<DealerList> {
                                               focusColor:PrimaryColor ,
                                               padding: EdgeInsets.only(top: 0,bottom: 0,left: 0,right: 0),
                                               borderSide: BorderSide(width: 1,color: PrimaryColor),
-                                              onPressed: retailerListdialog,
+                                              onPressed: (){
+
+                                                 String delid =  dealerlist[index]["UserID"].toString();
+
+
+                                                dealeInRetailerList(delid);
+
+                                              },
                                               child: Text("Show Retailer",style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 10),),
                                             ),
                                           ),

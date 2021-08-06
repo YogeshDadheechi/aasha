@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/dealerhometab.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterFundTransfer.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHomeTab.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterPurchaseOrder.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterToken.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterUser.dart';
@@ -119,7 +119,7 @@ class _MasterDashboardState extends State<MasterDashboard> {
               child: Container(
                 color: Colors.white,
                 margin: EdgeInsets.only(left: 4, right: 4),
-                child: DealerTab(),
+                child: MasterHomTab(),
               ),
             )
           ],

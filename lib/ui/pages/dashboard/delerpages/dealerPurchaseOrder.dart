@@ -21,7 +21,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
   var balance = "";
   bool errorText = false;
 
-  Future<void> userdetails() async {
+  Future<void> dealeruserdetails() async {
     List<dynamic> list;
 
     final storage = new FlutterSecureStorage();
@@ -219,7 +219,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    userdetails();
+    dealeruserdetails();
     showcharges();
   }
   Future<void> paymentgatewaycharge(String ammount2) async {
@@ -570,7 +570,7 @@ class SecondAppBarWidget extends StatefulWidget {
 class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
   String balance = "";
 
-  Future<void> userdetails() async {
+  Future<void> dealeruserdetails() async {
     List<dynamic> list;
 
     final storage = new FlutterSecureStorage();
@@ -697,7 +697,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
     // TODO: implement initState
     super.initState();
     allBalanceShow();
-    userdetails();
+    dealeruserdetails();
   }
 
   @override

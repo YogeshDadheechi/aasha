@@ -1,10 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
-import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/masterDashboard.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart' as http;
 
@@ -17,23 +18,22 @@ class MasterCreateUser extends StatefulWidget {
 }
 
 class _MasterCreateUserState extends State<MasterCreateUser> {
+
+
+
   TextEditingController nameController = TextEditingController();
   TextEditingController firmController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController numberController = TextEditingController();
+  TextEditingController mobileController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController panController = TextEditingController();
   TextEditingController aadharController = TextEditingController();
   TextEditingController gstController = TextEditingController();
-  TextEditingController cappingController = TextEditingController();
   TextEditingController pincodeController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
   TextEditingController addressController = TextEditingController();
 
   bool valuefirst = false;
   bool valuesecond = false;
-  bool _isVisible = false;
-  int _value = 1;
-  int _values = 1;
   List statename = [];
 
   String stname = "";
@@ -43,6 +43,10 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
   String _myState;
   String _mydis;
 
+  bool _obscureText = true;
+
+  bool _isloading = false;
+
   var status,msz;
 
   Future<void> statelist() async {
@@ -50,7 +54,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/statelist");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -80,7 +84,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
     String token = "";
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/api/data/districtList", {
+    var url1 = new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -107,10 +111,130 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
   }
 
-  bool _obscureText = true;
 
-  String _password;
-  bool _isloading = false;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    statelist();
+  }
+
+
+  Future<void> creteDealer(String name2,String firmname2,String mobile2,String email2,
+      String pan2,String aadhar2,String gst2, String state2,String district2,String pincode2,
+      String address2,) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/master/createDealer");
+    Map map = {
+      "Dealerid":"",
+      "Name": name2,
+      "Firm": firmname2,
+      "Mobile": mobile2,
+      "Email": email2,
+      "Pan": pan2,
+      "Adhaar": aadhar2,
+      "Gst": gst2,
+      "District": district2,
+      "State": state2,
+      "Pincode": pincode2,
+      "Address": address2,
+
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+      headers: {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"},
+      body: body,
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      _isloading = false;
+
+      var dataa = json.decode(response.body);
+      status = dataa["status"];
+      msz = dataa["Message"];
+
+      if(status == "Success"){
+        _isloading = false;
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: msz,
+                title: status,
+                icon: Icons.check_circle,
+                onpress: (){
+
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DealermaninDashboard()));
+
+                },
+              );
+
+
+            });
+
+      }else{
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: msz,
+                title: "Warning",
+                icon: Icons.dangerous,
+                onpress: (){
+
+                  setState(() {
+                    _isloading = false;
+                  });
+
+                  Navigator.of(context).pop();},
+              );
+
+            });
+
+      }
+
+    } else {
+      _isloading = false;
+      throw Exception('Failed');
+    }
+
+  }
+
+
 
   void _toggle() {
     setState(() {
@@ -119,6 +243,9 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
   }
 
   final _formKey = GlobalKey<FormState>();
+
+
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -148,7 +275,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
                     ),
                     SignInInput(
-                      controller: numberController,
+                      controller: mobileController,
                       labelName: "Mobile No.",
                     ),
                     SignInInput(
@@ -170,11 +297,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       labelName: "Gst Number",
 
                     ),
-                    SignInInput(
-                      controller: cappingController,
-                      labelName: "Capping",
 
-                    ),
                     Container(
                       padding: EdgeInsets.only(top: 10, left: 10, right: 10),
                       child: DropdownButtonFormField<String>(
@@ -228,26 +351,6 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       controller: pincodeController,
                       labelName: "Pin Code",
                     ),
-                    InputTextField(
-                      controller: passwordController,
-                      label: "Password",
-                      labelStyle: TextStyle(
-                        color: PrimaryColor,
-                      ),
-                      borderSide: BorderSide(width: 5, color: PrimaryColor),
-
-
-                      iButton: IconButton(
-                          onPressed: () {
-                            _toggle();
-                          },
-                          icon: Icon(_obscureText
-                              ? Icons.visibility_off
-                              : Icons.visibility)),
-                      suffixStyle: const TextStyle(color: Colors.blue),
-                      onSaved: (val) => _password = val,
-                      obscureText: _obscureText,
-                    ),
 
                     SignInInput(
                       controller: addressController,
@@ -280,6 +383,14 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       ),
                       onPressed:(){
 
+                        setState(() {
+                          _isloading = true;
+                        });
+
+                        creteDealer(nameController.text,firmController.text,mobileController.text,emailController.text,
+                            panController.text,aadharController.text,gstController.text,_myState,_mydis,pincodeController.text,
+                           addressController.text);
+
                       },
                       child: _isloading ? Center(child: SizedBox(height: 20, child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                       ),) : Text(
@@ -299,6 +410,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     BackButtons(
+
                       btnText: "Back",
                     ),
                   ],

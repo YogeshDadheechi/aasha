@@ -42,7 +42,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   var News = "";
 
 
-  Future<void> userdetails() async {
+  Future<void> dealeruserdetails() async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -136,7 +136,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    userdetails();
+    dealeruserdetails();
   }
 
   @override

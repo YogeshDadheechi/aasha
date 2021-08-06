@@ -7,6 +7,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart' as http;
@@ -201,7 +202,7 @@ class _CreateUserState extends State<CreateUser> {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DealerDashboard()));
+                          builder: (context) => DealermaninDashboard()));
 
                 },
               );

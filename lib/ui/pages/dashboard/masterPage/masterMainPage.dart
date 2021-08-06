@@ -40,10 +40,14 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
     final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
+    var b = await storage.read(key: "userId");
 
     String token = a;
+    String userid = b;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/RemainAmount?");
+    var url = new Uri.http("api.vastwebindia.com", "/api/master/RemainAmount",{
+      "ID":userid,
+    });
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -259,7 +263,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
   String balance = "";
 
-  Future<void> userdetails() async {
+  Future<void> masteruserdetails() async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -320,7 +324,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    userdetails();
+    masteruserdetails();
 
   }
 

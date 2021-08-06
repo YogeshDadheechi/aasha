@@ -7,7 +7,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdA
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/recentHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/tabBar.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/dealerhometab.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerhometab.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPurchaseOrder.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';

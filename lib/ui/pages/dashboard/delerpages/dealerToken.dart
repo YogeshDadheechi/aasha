@@ -1,12 +1,20 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUsedToken.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/purchaseToken.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+import 'package:http/http.dart'as http;
+import 'package:encrypt/encrypt.dart' as encrypt;
 
 
 class DealerToken extends StatefulWidget {
@@ -18,6 +26,151 @@ class DealerToken extends StatefulWidget {
 
 class _DealerTokenState extends State<DealerToken> {
 
+
+  String remainToken= "";
+
+  TextEditingController tokenController = TextEditingController();
+
+  Future<void> dealeruserdetails() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data = dataa["data"];
+       remainToken = data["creationtoken"].toString();
+
+
+       setState(() {
+
+         remainToken;
+
+       });
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+    setState(() {
+
+    });
+  }
+
+
+  Future<void> purchaseToken(String delTok) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/Dealer/token_Purchase_Dealer",{
+      "tokenCount":delTok,
+    });
+
+
+    http.Response response = await http.post(url,
+      headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var  status = data["success"];
+
+
+      if (status == "Token Debited Successfully.") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: status,
+                title: "Success",
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DealermaninDashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: status,
+                title: "Failed",
+                icon: Icons.dangerous,
+                onpress: () {
+                  setState(() {
+                  });
+
+                  Navigator.of(context).pop();
+
+
+                },
+              );
+            });
+      }
+    } else {
+
+      throw Exception('Failed');
+    }
+  }
+
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    dealeruserdetails();
+  }
 
 
   int selectedIndex = 0;
@@ -57,11 +210,11 @@ class _DealerTokenState extends State<DealerToken> {
       fontSize: 14,
     );
     Color color = PrimaryColor;
-    return AppBarWidget(
+    return SimpleAppBarWidget(
       title: LeftAppBar(
         topText: "Purchase Use Token",
         selectedItemName: "Now Remain",
-        sellName: "'50'",
+        sellName: remainToken.toString(),
       ),
 
       body: SingleChildScrollView(
@@ -78,6 +231,7 @@ class _DealerTokenState extends State<DealerToken> {
                   children: [
                     Expanded(
                       child: TextFormField(
+                        controller: tokenController,
                         maxLength: 10,
                         buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
                         inputFormatters: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -194,7 +348,10 @@ class _DealerTokenState extends State<DealerToken> {
                           ),
                           onPressed: () {
                             setState(() {
+
                               if (onTap == true) {
+
+                                purchaseToken(tokenController.text);
 
                               }
                             });

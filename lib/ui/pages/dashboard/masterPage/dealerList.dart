@@ -126,7 +126,8 @@ class _DealerListState extends State<DealerList> {
   void masterid() async{
 
     final storage = new FlutterSecureStorage();
-    userid = await storage.read(key: "userId");
+    var b = await storage.read(key: "userId");
+    userid = b;
 
     dealerList(userid);
 

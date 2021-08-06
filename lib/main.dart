@@ -186,9 +186,6 @@ class _permissionsState extends State<permissions> {
         }else if (role == "Dealer"){
 
           Navigator.push(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
-        }else if (role == "master"){
-
-          Navigator.push(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
         }
         else if (role == "master"){
 

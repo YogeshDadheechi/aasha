@@ -19,23 +19,7 @@ class DealerList extends StatefulWidget {
 
 class _DealerListState extends State<DealerList> {
 
-  _sendingMails() async {
-    const url = 'mailto:feedback@geeksforgeeks.org';
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
 
-  _sendingSMS() async {
-    const url = 'sms:9887990750';
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
 
 
   List dealerlist = [];
@@ -55,6 +39,11 @@ class _DealerListState extends State<DealerList> {
   String Photo = "";
   String Status = "ALL";
 
+
+  String retailerName = "";
+
+  String userid = "";
+
   Future<void> dealerList(String master) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -65,7 +54,7 @@ class _DealerListState extends State<DealerList> {
       "masterid" :master,
 
     });
-    final http.Response response = await http.post(
+    final http.Response response = await http.get(
       url,
       headers: {
         "Accept": "application/json",
@@ -112,10 +101,26 @@ class _DealerListState extends State<DealerList> {
   TextEditingController _textController = TextEditingController();
   TextEditingController _textController1 = TextEditingController();
 
-  String retailerName = "";
 
-  String userid = "";
 
+
+  _sendingMails() async {
+    const url = 'mailto:feedback@geeksforgeeks.org';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  _sendingSMS() async {
+    const url = 'sms:9887990750';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
 
 
   void masterid() async{
@@ -123,13 +128,10 @@ class _DealerListState extends State<DealerList> {
     final storage = new FlutterSecureStorage();
     userid = await storage.read(key: "userId");
 
-
     dealerList(userid);
 
 
   }
-
-
 
   @override
   void initState() {
@@ -139,12 +141,8 @@ class _DealerListState extends State<DealerList> {
     masterid();
 
 
+
   }
-
-
-
-
-
 
 
   @override
@@ -243,7 +241,7 @@ class _DealerListState extends State<DealerList> {
                                                       BorderRadius.circular(50),
                                                       child: Image(
                                                           fit: BoxFit.cover,
-                                                          image: dealerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
+                                                          image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
                                                               : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
                                                     ),
                                                   ),

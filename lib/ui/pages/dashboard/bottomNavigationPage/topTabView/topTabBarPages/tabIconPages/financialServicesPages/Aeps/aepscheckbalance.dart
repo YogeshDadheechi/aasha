@@ -1,15 +1,19 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -18,11 +22,13 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:safexpay/constants/constants.dart';
+import 'package:share/share.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
-
+import 'dart:ui' as ui;
 import 'Aepsmainpage.dart';
 import 'Ministatement.dart';
 
@@ -442,151 +448,176 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   }
 
   void aepsresponsedialog() {
+
     showDialog(
         context: context,
         builder: (BuildContext context) {
-          return Container(
-            color: Colors.black.withOpacity(0.8),
-            alignment: Alignment.topLeft,
-            child: AlertDialog(
-              insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
-              /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
-              buttonPadding: EdgeInsets.all(0),
-              titlePadding: EdgeInsets.all(0),
-              contentPadding: EdgeInsets.only(left: 10, right: 10),
-              title: Column(
-                children: [
-                  Container(
-                    color: PrimaryColor,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            padding: EdgeInsets.only(
-                                top: 15, bottom: 15, left: 10, right: 10),
-                            child: Row(
-                              children: [
-                                Icon(Icons.check_circle,color: Colors.green,),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  'Check Balance Receipt',
-                                  style:
-                                  TextStyle(color: Colors.white, fontSize: 20),
-                                ),
-                              ],
+          return RepaintBoundary(
+            key: previewContainer,
+            child: Container(
+              color: Colors.black.withOpacity(0.8),
+              alignment: Alignment.topLeft,
+              child: AlertDialog(
+                insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
+                /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Column(
+                  children: [
+                    Container(
+                      color: PrimaryColor,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                  top: 15, bottom: 15, left: 10, right: 10),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.check_circle,color: Colors.green,),
+                                  SizedBox(
+                                    width: 4,
+                                  ),
+                                  Text(
+                                    'Check Balance Receipt'.toUpperCase(),
+                                    style:
+                                    TextStyle(color: Colors.white, fontSize: 18),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
 
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                content: Container(
+                  height: 200,
+                  margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0XFFe8e8e8),
+                          blurRadius: .5,
+                          spreadRadius: 1,
+                          offset:
+                          Offset(.0, .0), // shadow direction: bottom right
+                        )
                       ],
                     ),
-                  ),
-                ],
-              ),
-              content: Container(
-                height: 200,
-                margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
-                child: Container(
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0XFFe8e8e8),
-                        blurRadius: .5,
-                        spreadRadius: 1,
-                        offset:
-                        Offset(.0, .0), // shadow direction: bottom right
-                      )
-                    ],
-                  ),
-                  child: Container(
-                    color: Colors.white,
-                    padding: EdgeInsets.only(
-                        top: 10, bottom: 0, left: 5, right: 5),
-                    child: Column(
-                      children: [
-                        CustomerInfo(
-                          firstText: "Transaction Status",
-                          secondText: trnstatus,
-                        ),
-                        CustomerInfo(
-                          firstText: "Bank RRN",
-                          secondText: trnbnkrrn,
-                        ),
-                        CustomerInfo(
-                          firstText: "Date & Time",
-                          secondText: datee,
-                        ),
-                        CustomerInfo(
-                          firstText: "Remain Amount",
-                          secondText: "\u{20B9} $trnsamount",
-                        ),
-                        CustomerInfo(
-                          firstText: "Bank Name",
-                          secondText: bankname,
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            GestureDetector(
-                              onTap: (){
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-                              },
-                              child: Container(
-                                  margin: EdgeInsets.only(right: 1),
-                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                          color: PrimaryColor
-                                      ),
-                                      color: PrimaryColor
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.share,color: Colors.white,size: 16,),
-                                      SizedBox(
-                                        width: 4,
-                                      ),
-                                      Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
-                                    ],
-                                  )
-                              ),
-                            ),
+                    child: Container(
+                      color: Colors.white,
+                      padding: EdgeInsets.only(
+                          top: 10, bottom: 0, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          CustomerInfo(
+                            firstText: "Transaction Status",
+                            secondText: trnstatus,
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank RRN",
+                            secondText: trnbnkrrn,
+                          ),
+                          CustomerInfo(
+                            firstText: "Date & Time",
+                            secondText: datee,
+                          ),
+                          CustomerInfo(
+                            firstText: "Remain Amount",
+                            secondText: "\u{20B9} $trnsamount",
+                          ),
+                          CustomerInfo(
+                            firstText: "Bank Name",
+                            secondText: bankname,
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              GestureDetector(
+                                onTap: ()async{
 
-                            GestureDetector(
-                              onTap: () => Navigator.of(context).pop(),
-                              child: Container(
-                                  margin: EdgeInsets.only(right: 0),
-                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                          color: PrimaryColor
-                                      ),
-                                      color: PrimaryColor
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.clear,color: Colors.white,size: 16,),
-                                      SizedBox(
-                                        width: 4,
-                                      ),
-                                      Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
-                                    ],
-                                  )
+                                  RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
+                                  ui.Image image = await boundary.toImage();
+                                  final directory = (await getApplicationDocumentsDirectory()).path;
+                                  ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+                                  Uint8List pngBytes = byteData.buffer.asUint8List();
+                                  print(pngBytes);
+                                  File imgFile =new File('$directory/ddd.png');
+                                  imgFile.writeAsBytes(pngBytes);
+
+                                  final result = await ImageGallerySaver.saveImage(pngBytes);
+
+                                  final imagePicker = ImagePicker();
+                                  final pickedFile = await imagePicker.getImage(
+                                    source: ImageSource.gallery,
+                                  );
+                                  if (pickedFile != null) {
+                                    setState(() {
+                                      imagePaths.add(pickedFile.path);
+                                    });
+                                  }
+
+                                  _onShareData(context);
+
+
+                                },
+                                child: Container(
+                                    margin: EdgeInsets.only(right: 1),
+                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                            color: PrimaryColor
+                                        ),
+                                        color: PrimaryColor
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.share,color: Colors.white,size: 16,),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                      ],
+                                    )
+                                ),
                               ),
-                            )
-                          ],
-                        ),
-                      ],
+
+                              GestureDetector(
+                                onTap: () => Navigator.of(context).pop(),
+                                child: Container(
+                                    margin: EdgeInsets.only(right: 0),
+                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                            color: PrimaryColor
+                                        ),
+                                        color: PrimaryColor
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.clear,color: Colors.white,size: 16,),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                      ],
+                                    )
+                                ),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -769,8 +800,31 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   }
 
+  List<String> imagePaths = [];
+  var scr= new GlobalKey();
+  static GlobalKey previewContainer = new GlobalKey();
+  _onShareData(BuildContext context) async {
+
+    final RenderBox box = context.findRenderObject();
+
+    if (imagePaths.isNotEmpty) {
+      await Share.shareFiles(imagePaths,
+          text: "",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    } else {
+      await Share.share("",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+
+    String pickedFile = imagePaths ==null?"":imagePaths.toString();
+    String trimmedFileName = pickedFile.split("/").last;
+
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Check-Bal.png',
@@ -818,6 +872,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                         child: Center(
                           child: LinearProgressIndicator(
                             color: SecondaryColor,
+                            backgroundColor: PrimaryColor.withOpacity(0.4),
 
                           ),
                         ),
@@ -857,7 +912,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                       ),
                     ),
                   ),),
-                SizedBox(height: 5,),
+                SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -933,7 +988,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: OutlineButton(
-                    onPressed:aepsresponsedialog,
+                    onPressed:aepsbanklistdialog,
                     shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
                     splashColor: Colors.transparent,
                     hoverColor: Colors.transparent,

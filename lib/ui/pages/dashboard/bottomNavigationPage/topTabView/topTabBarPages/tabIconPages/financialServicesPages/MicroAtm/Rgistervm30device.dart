@@ -68,23 +68,12 @@ class _registervm30State extends State<registervm30> {
 
       } else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: "ok",
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.dangerous,
-                onpress: (){
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + "!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
 
-                  Navigator.of(context).pop();
-
-                },
-              );
-
-            });
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       }
 
@@ -94,6 +83,13 @@ class _registervm30State extends State<registervm30> {
     } else {
       throw Exception('Failed');
     }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    devicenum.text = widget.deviceSerial;
   }
 
   @override
@@ -149,12 +145,14 @@ class _registervm30State extends State<registervm30> {
                 color: SecondaryColor,
                 onPressed: () {
 
+
+
                   if(devicenum.text == ""){
                     setState(() {
                       _validate = true;
                     });
                   }else{
-                    deviceregis(widget.deviceSerial);
+                    deviceregis(devicenum.text);
                   }
 
                 },

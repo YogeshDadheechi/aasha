@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/dealerList.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/masterCreateUser.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+import 'dealerList.dart';
+import 'masterCreateUser.dart';
 
 class MasterUserTabs extends StatefulWidget {
   const MasterUserTabs({Key key}) : super(key: key);
@@ -10,6 +11,7 @@ class MasterUserTabs extends StatefulWidget {
 }
 
 class _MasterUserTabsState extends State<MasterUserTabs> {
+
   int selectedIndex = 0;
   static List<StatefulWidget> _widgetOptions1 = [
     DealerList(),
@@ -40,16 +42,15 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
       });
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Container(
-
-
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.white.withOpacity(0.2),
             padding: EdgeInsets.only(bottom: 10,top: 10,right: 10,left: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -68,8 +69,9 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                       ),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
+                          color: PrimaryColor,
                           border: Border.all(
-                            color: Colors.red[500],
+                            color: PrimaryColor,
                           ),
                           borderRadius:
                           BorderRadius.all(Radius.circular(50))),
@@ -81,14 +83,16 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                                 ? Icons.check_circle
                                 : Icons.check_circle,
                             size: viewVisible ? 19 : 0,
+                            color: SecondaryColor,
                           ),
                           SizedBox(
                             width: viewVisible ? 5 : 0,
                           ),
                           Container(
                             child: Text(
-                              "Users".toUpperCase(),
+                              "Users List".toUpperCase(),
                               style: TextStyle(
+                                  color: SecondaryColor,
                                   fontWeight: viewVisible
                                       ? FontWeight.bold
                                       : viewVisible1
@@ -115,9 +119,11 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                         left: viewVisible ? 18 : 5,
                       ),
                       alignment: Alignment.center,
+
                       decoration: BoxDecoration(
+                          color: PrimaryColor,
                           border: Border.all(
-                            color: Colors.red[500],
+                            color: PrimaryColor,
                           ),
                           borderRadius:
                           BorderRadius.all(Radius.circular(50))),
@@ -129,6 +135,7 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                                 ? Icons.check_circle
                                 : Icons.check_circle,
                             size: viewVisible1 ? 19 : 0,
+                            color: SecondaryColor,
                           ),
                           SizedBox(
                             width: viewVisible1 ? 5 : 0,
@@ -137,6 +144,7 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                             child: Text(
                               "Create User".toUpperCase(),
                               style: TextStyle(
+                                  color: SecondaryColor,
                                   fontWeight: viewVisible1
                                       ? FontWeight.bold
                                       : viewVisible
@@ -159,3 +167,4 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
     );
   }
 }
+

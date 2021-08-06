@@ -156,7 +156,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
       });
   }
 
-  Future<void> Aepshistory(String pgrind ,String retailerid, String fromdate, String todate,String status, String trantypr) async {
+  Future<void> Aepshistory(String pgrind ,String retailerid, String fromdate, String todate,String status, String trantypr, String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -174,7 +174,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
         "BankId":"",
         "aadhar": "",
         "Type":trantypr,
-
+        "userserch_acc_mob":number
       });
       final http.Response response = await http.get(
         uri,
@@ -257,7 +257,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
     final storage = new FlutterSecureStorage();
     userid = await storage.read(key: "userId");
-    Aepshistory(pageIndex.toString(),userid, frmDate, toDate, "ALL","ALL");
+    Aepshistory(pageIndex.toString(),userid, frmDate, toDate, "ALL","ALL","ALL");
   }
 
 
@@ -635,7 +635,13 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
                                           originalItems.clear();
                                           items.clear();
-                                          Aepshistory(pageIndex.toString(),userid, frmDate, toDate, statuss,paymode);
+
+                                          if(_rechanumber.text == ""){
+
+                                            _rechanumber.text = "ALL";
+                                          }
+
+                                          Aepshistory(pageIndex.toString(),userid, frmDate, toDate, statuss,paymode,_rechanumber.text);
 
 
                                         },

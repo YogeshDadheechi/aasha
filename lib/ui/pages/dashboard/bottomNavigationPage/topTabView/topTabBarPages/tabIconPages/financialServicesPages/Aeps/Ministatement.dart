@@ -1,26 +1,33 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share/share.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
-
+import 'dart:ui' as ui;
 import 'Aadharpay.dart';
 import 'Aepsmainpage.dart';
 import 'aepscheckbalance.dart';
@@ -443,189 +450,231 @@ class _MinistatementState extends State<Ministatement> {
 
   }
 
+  List<String> imagePaths = [];
+  var scr= new GlobalKey();
+  static GlobalKey previewContainer = new GlobalKey();
+  _onShareData(BuildContext context) async {
+
+    final RenderBox box = context.findRenderObject();
+
+    if (imagePaths.isNotEmpty) {
+      await Share.shareFiles(imagePaths,
+          text: "",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    } else {
+      await Share.share("",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    }
+  }
+
   void ministatementresponse() {
     showDialog(
         context: context,
         builder: (BuildContext context) {
-          return Container(
-            color: Colors.black.withOpacity(0.8),
-            alignment: Alignment.topLeft,
-            child: AlertDialog(
-              insetPadding: EdgeInsets.only(right: 2, left: 0,top: 38,),
-              buttonPadding: EdgeInsets.all(0),
-              titlePadding: EdgeInsets.all(0),
-              contentPadding: EdgeInsets.only(left: 10, right: 10),
-              title: Column(
-                children: [
-                  Container(
-                    color: PrimaryColor,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            padding: EdgeInsets.only(
-                                top: 15, bottom: 15, left: 10, right: 10),
-                            child: Row(
-                              children: [
-                                Icon(Icons.check_circle,color: Colors.green,),
-                                SizedBox(
-                                  width: 6,
-                                ),
-                                Text(
-                                  'Mini Statement Receipt',
-                                  style:
-                                  TextStyle(color: Colors.white, fontSize: 22),
-                                ),
-                              ],
+          return RepaintBoundary(
+            key: previewContainer,
+            child: Container(
+              color: Colors.black.withOpacity(0.8),
+              alignment: Alignment.topLeft,
+              child: AlertDialog(
+                insetPadding: EdgeInsets.only(right: 2, left: 0,top: 38,),
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Column(
+                  children: [
+                    Container(
+                      color: PrimaryColor,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                  top: 15, bottom: 15, left: 10, right: 10),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.check_circle,color: Colors.green,),
+                                  SizedBox(
+                                    width: 6,
+                                  ),
+                                  Text(
+                                    'Mini Statement Receipt'.toUpperCase(),
+                                    style:
+                                    TextStyle(color: Colors.white, fontSize: 18),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 5, right: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "Date",
-                            style: TextStyle(fontSize: 12),
+                    Container(
+                      margin: EdgeInsets.only(left: 5, right: 5),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "Date",
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            "\u{20B9} Open",
-                            style: TextStyle(fontSize: 12),
+                          Expanded(
+                            child: Text(
+                              "\u{20B9} Open",
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            "Type",
-                            style: TextStyle(fontSize: 12),
+                          Expanded(
+                            child: Text(
+                              "Type",
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            "\u{20B9} Amount",
-                            style: TextStyle(fontSize: 12),
+                          Expanded(
+                            child: Text(
+                              "\u{20B9} Amount",
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            "\u{20B9} Close",
-                            style: TextStyle(fontSize: 12),
+                          Expanded(
+                            child: Text(
+                              "\u{20B9} Close",
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              content: Container(// Change as per your requirement
-                  width: MediaQuery.of(context).size.width,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Container(
-                          child: ListView.builder(
-                            padding: EdgeInsets.all(0),
-                            shrinkWrap: true,
-                            controller: listSlide,
-                            itemCount: statment.length,
-                            itemBuilder: (context,  index) {
-                              return Container(
-                                margin: EdgeInsets.only(left: 10,right: 10),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(child: Text(statment[index]["Date"].toString(),style: TextStyle(fontSize: 12),),),
-                                        Expanded(child: Text(statment[index]["openbal"].toString(),style: TextStyle(fontSize: 12),),),
-                                        Expanded(child: Text(statment[index]["Type"].toString(),style: TextStyle(fontSize: 12),),),
-                                        Expanded(child: Text(statment[index]["Amount"].toString(),style: TextStyle(fontSize: 12),),),
-                                        Expanded(child: Text(statment[index]["closebal"].toString(),style: TextStyle(fontSize: 12),),)
-                                      ],
-                                    ),
-                                    Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                                  ],
-                                ),
-                              );
+                  ],
+                ),
+                content: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Container(
+                            child: ListView.builder(
+                              padding: EdgeInsets.all(0),
+                              shrinkWrap: true,
+                              controller: listSlide,
+                              itemCount: statment.length,
+                              itemBuilder: (context,  index) {
+                                return Container(
+                                  margin: EdgeInsets.only(left: 10,right: 10),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text(statment[index]["Date"].toString(),style: TextStyle(fontSize: 12),),),
+                                          Expanded(child: Text(statment[index]["openbal"].toString(),style: TextStyle(fontSize: 12),),),
+                                          Expanded(child: Text(statment[index]["Type"].toString(),style: TextStyle(fontSize: 12),),),
+                                          Expanded(child: Text(statment[index]["Amount"].toString(),style: TextStyle(fontSize: 12),),),
+                                          Expanded(child: Text(statment[index]["closebal"].toString(),style: TextStyle(fontSize: 12),),)
+                                        ],
+                                      ),
+                                      Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                    ],
+                                  ),
+                                );
 
 
-                            },
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            GestureDetector(
-                              onTap: (){
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                               },
-                              child: Container(
-                                  margin: EdgeInsets.only(right: 1),
-                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                          color: PrimaryColor
-                                      ),
-                                      color: PrimaryColor
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.share,color: Colors.white,size: 16,),
-                                      SizedBox(
-                                        width: 4,
-                                      ),
-                                      Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
-                                    ],
-                                  )
-                              ),
                             ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              GestureDetector(
+                                onTap: ()async{
 
-                            GestureDetector(
-                              onTap: () => Navigator.of(context).pop(),
-                              child: Container(
-                                  margin: EdgeInsets.only(right: 0),
-                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                          color: PrimaryColor
-                                      ),
-                                      color: PrimaryColor
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.clear,color: Colors.white,size: 16,),
-                                      SizedBox(
-                                        width: 4,
-                                      ),
-                                      Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
-                                    ],
-                                  )
+                                  RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
+                                  ui.Image image = await boundary.toImage();
+                                  final directory = (await getApplicationDocumentsDirectory()).path;
+                                  ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+                                  Uint8List pngBytes = byteData.buffer.asUint8List();
+                                  print(pngBytes);
+                                  File imgFile =new File('$directory/ddd.png');
+                                  imgFile.writeAsBytes(pngBytes);
+
+                                  final result = await ImageGallerySaver.saveImage(pngBytes);
+
+                                  final imagePicker = ImagePicker();
+                                  final pickedFile = await imagePicker.getImage(
+                                  source: ImageSource.gallery,
+                                  );
+                                  if (pickedFile != null) {
+                                  setState(() {
+                                  imagePaths.add(pickedFile.path);
+                                  });
+                                  }
+
+                                  _onShareData(context);
+
+                                },
+                                child: Container(
+                                    margin: EdgeInsets.only(right: 1),
+                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                            color: PrimaryColor
+                                        ),
+                                        color: PrimaryColor
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.share,color: Colors.white,size: 16,),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                      ],
+                                    )
+                                ),
                               ),
-                            )
-                          ],
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                      ],
-                    ),
-                  )
+
+                              GestureDetector(
+                                onTap: () => Navigator.of(context).pop(),
+                                child: Container(
+                                    margin: EdgeInsets.only(right: 0),
+                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                            color: PrimaryColor
+                                        ),
+                                        color: PrimaryColor
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.clear,color: Colors.white,size: 16,),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                      ],
+                                    )
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                        ],
+                      ),
+                    )
+                ),
               ),
             ),
           );
@@ -806,8 +855,14 @@ class _MinistatementState extends State<Ministatement> {
 
   }
 
+
+
   @override
   Widget build(BuildContext context) {
+
+    String pickedFile = imagePaths ==null?"":imagePaths.toString();
+    String trimmedFileName = pickedFile.split("/").last;
+
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Mini-ststment.png',
@@ -854,6 +909,7 @@ class _MinistatementState extends State<Ministatement> {
                         child: Center(
                           child: LinearProgressIndicator(
                             color: SecondaryColor,
+                            backgroundColor: PrimaryColor.withOpacity(0.4),
 
                           ),
                         ),
@@ -893,7 +949,7 @@ class _MinistatementState extends State<Ministatement> {
                       ),
                     ),
                   ),),
-                SizedBox(height: 5,),
+                SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
                     label: "Enter Aadhar Number",
@@ -1078,7 +1134,7 @@ class _MinistatementState extends State<Ministatement> {
                           child: _isloading ? Center(child: SizedBox(
                             height: 20,
                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text("Check Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          ),) : Text("Check Mini-Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
                   ),
@@ -1094,7 +1150,6 @@ class _MinistatementState extends State<Ministatement> {
                   height: 1,
                   color: PrimaryColor,
                 ),
-
                 Container(
                   margin: EdgeInsets.only(left: 10),
                   child: Row(
@@ -1106,7 +1161,7 @@ class _MinistatementState extends State<Ministatement> {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                    builder: (context) => Aepshistorypage()));
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
@@ -1130,7 +1185,7 @@ class _MinistatementState extends State<Ministatement> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                      builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 1),
@@ -1142,7 +1197,7 @@ class _MinistatementState extends State<Ministatement> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                                child: Text("Cash Withdrawal",style: TextStyle(color: Colors.white,fontSize: 12),)
                             ),
                           ),
                           SizedBox(
@@ -1154,7 +1209,7 @@ class _MinistatementState extends State<Ministatement> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                      builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 10),
@@ -1166,7 +1221,7 @@ class _MinistatementState extends State<Ministatement> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text("Aadhar Pay",style: TextStyle(color: Colors.white,fontSize: 12))
                             ),
                           )
                         ],

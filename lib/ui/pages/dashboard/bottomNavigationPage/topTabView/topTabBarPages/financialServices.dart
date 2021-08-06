@@ -154,6 +154,7 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       }else if (status == "Device"){
 
+        devicesrn = data["devicesr"];
         Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
 
 
@@ -526,7 +527,6 @@ class _FinancialServicesState extends State<FinancialServices> {
                 ),
               ),
             ),
-
             /*Pos & Aadhaar Services================*/
             Container(
               margin: EdgeInsets.only(left: 8, right: 8, top: 12),

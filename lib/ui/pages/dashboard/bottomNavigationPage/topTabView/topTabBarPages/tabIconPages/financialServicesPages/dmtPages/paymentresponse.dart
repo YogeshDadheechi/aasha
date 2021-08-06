@@ -89,7 +89,7 @@ class _paymentresponseState extends State<paymentresponse> {
                             Container(
                               margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                               padding: EdgeInsets.only(top: 0,bottom: 0,right: 10,left: 10),
-                              child: Text("Transaction" + widget.status.toUpperCase(),style: TextStyle(fontSize: 32,fontWeight: FontWeight.bold,color:widget.status == "Failed" ? Colors.red:widget.status == "Success" ? Colors.green:Colors.yellow),),
+                              child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 32,fontWeight: FontWeight.bold,color:widget.status == "Failed" ? Colors.red:widget.status == "Success" ? Colors.green:Colors.yellow),),
                             ),
                             Container(
                               height: 2,

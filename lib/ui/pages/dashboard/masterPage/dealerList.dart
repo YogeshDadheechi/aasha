@@ -21,7 +21,7 @@ class _DealerListState extends State<DealerList> {
 
 
 
-
+  List retailer = [];
   List dealerlist = [];
 
   String firmName = "";
@@ -38,11 +38,14 @@ class _DealerListState extends State<DealerList> {
   String currentcr = "";
   String Photo = "";
   String Status = "ALL";
-
-
   String retailerName = "";
-
   String userid = "";
+  String retailerId = "";
+  String retailerFirm = "";
+  String retailerAmount = "";
+  String trasactionId = "";
+  String retailerCredit = "";
+  String newAmount = "";
 
   Future<void> dealerList(String master) async {
     final storage = new FlutterSecureStorage();
@@ -100,6 +103,7 @@ class _DealerListState extends State<DealerList> {
 
   TextEditingController _textController = TextEditingController();
   TextEditingController _textController1 = TextEditingController();
+  ScrollController listSlide = ScrollController();
 
 
 
@@ -144,7 +148,197 @@ class _DealerListState extends State<DealerList> {
 
 
   }
+  void retailerListdialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color:PrimaryColor,
+                        padding: EdgeInsets.only(top: 8,),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Text('Select Retailer'.toUpperCase(),
+                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
 
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {
+
+                            });
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText: "Search",
+                            hintText: "Search",
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            focusedBorder:  OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                          ),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: retailer.length,
+                          itemBuilder: (context,  index) {
+                            if (_textController.text.isEmpty) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: TextButton(
+                                      style: ButtonStyle(
+                                        overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                        shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                        backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
+                                        padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                      ),
+                                      onPressed: (){
+
+                                        setState(() {
+
+                                          retailerName = retailer[index]["Name"];
+                                          retailerId  =  retailer[index]["UserID"];
+                                          retailerFirm = retailer[index]["firmName"];
+                                          retailerAmount = retailer[index]["RemainAmt"].toString();
+                                          retailerCredit = retailer[index]["currentcr"].toString();
+
+                                        });
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5),
+                                        alignment: Alignment.centerLeft,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            } else if (retailer[index]["Name"]
+                                .toLowerCase()
+                                .contains(_textController.text) || retailer[index]["Name"]
+                                .toUpperCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              retailerName = retailer[index]["Name"];
+                                              retailerId  =  retailer[index]["UserID"];
+                                              retailerFirm = retailer[index]["firmName"];
+                                              retailerAmount = retailer[index]["RemainAmt"].toString();
+                                              retailerCredit = retailer[index]["currentcr"].toString();
+
+                                            });
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            } else {
+                              return Container(
+                              );
+                            }
+
+                          },
+                        ),),
+                    )
+                ),
+              ),
+            );
+          });
+        });
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -226,97 +420,131 @@ class _DealerListState extends State<DealerList> {
                                     alignment: Alignment.center,
                                     children: [
                                       Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Container(
-                                            margin: EdgeInsets.only(left: 5,top: 4, right: 0, bottom: 0),
-                                            child: Container(
-                                              child: Stack(
-                                                fit: StackFit.loose,
-                                                alignment: Alignment.center,
-                                                children: [
-                                                  Container(
-                                                    height: 30,
-                                                    width: 30,
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                      BorderRadius.circular(50),
-                                                      child: Image(
-                                                          fit: BoxFit.cover,
-                                                          image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
-                                                    ),
-                                                  ),
-                                                  Positioned(
-                                                    top: 1,
-                                                    right: 0,
-                                                    child: Container(
-                                                        decoration:BoxDecoration(
-                                                          borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                          color: Colors.white,
-                                                        ),
-                                                        child: dealerlist[index]["Status"] == "Y" ? Icon(
-                                                          Icons.check_circle,
-                                                          color: Colors.green,
-                                                          size: 10,
-                                                        )
-                                                            : Icon(Icons.cancel, color: Colors.red, size: 10,)
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                margin: EdgeInsets.only(left: 5,top: 4, right: 0, bottom: 0),
+                                                child: Container(
+                                                  child: Stack(
+                                                    fit: StackFit.loose,
+                                                    alignment: Alignment.center,
+                                                    children: [
+                                                      Container(
+                                                        height: 30,
+                                                        width: 30,
+                                                        child: ClipRRect(
+                                                          borderRadius:
+                                                          BorderRadius.circular(50),
+                                                          child: Image(
+                                                              fit: BoxFit.cover,
+                                                              image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
+                                                                  : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
+                                                        ),
+                                                      ),
+                                                      Positioned(
+                                                        top: 1,
+                                                        right: 0,
+                                                        child: Container(
+                                                            decoration:BoxDecoration(
+                                                              borderRadius: BorderRadius.all(Radius.circular(100),),
+                                                              color: Colors.white,
+                                                            ),
+                                                            child: dealerlist[index]["Status"] == "Y" ? Icon(
+                                                              Icons.check_circle,
+                                                              color: Colors.green,
+                                                              size: 10,
+                                                            )
+                                                                : Icon(Icons.cancel, color: Colors.red, size: 10,)
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              Column(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               dealerlist[index]["Status"] == "Y" ?
                                               Container(
-                                                padding: EdgeInsets.only(top: 5),
-                                                width: 245,
+                                                transform: Matrix4.translationValues(5, -7 , 0.0),
                                                 alignment: Alignment.center,
-                                                child: Text(dealerlist[index]["firmName"].toString(),
-                                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold,
+                                                width: 80,
+                                                decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(50),
+                                                    border: Border.all(width: 1, color: Colors.white),
+                                                    color: Colors.green),
+                                                child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                                ),
+                                              )
+                                                  : Container(
+                                                transform: Matrix4.translationValues(5, -7 , 0.0),
+                                                alignment: Alignment.center,
+                                                width: 80,
+                                                decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(50),
+                                                    border: Border.all(width: 1, color: Colors.white),
+                                                    color: Colors.red),
+                                                child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                                ),
+                                              ),
+
+                                              dealerlist[index]["Status"] == "Y" ?
+                                              Container(
+                                                width :200,
+                                                transform: Matrix4.translationValues(5, -3 , 0.0),
+                                                child: Expanded(
+                                                  child: Text(dealerlist[index]["firmName"].toString(),
+                                                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,),
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                               )
                                                   : Container(
-                                                width: 245,
+                                                width :200,
+                                                transform: Matrix4.translationValues(5, -3 , 0.0),
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
                                                     borderRadius: BorderRadius.circular(50),
                                                     border: Border.all(width: 1, color: Colors.red)),
                                                 child: Text(dealerlist[index]["firmName"].toString(),
-                                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,),
+                                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,),
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
                                                 ),
+
                                               ),
                                             ],
                                           ),
-                                          Container(child: Text("text"),),
+                                            ],
+                                          ),
+                                          Container(
+                                            height: 22,
+                                            width: 70,
+                                            margin: EdgeInsets.only(right: 5,top: 4),
+                                            child: OutlineButton(
+                                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(50) ),
+                                              splashColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              clipBehavior: Clip.none,
+                                              autofocus: false,
+                                              color:Colors.transparent ,
+                                              highlightColor:Colors.transparent ,
+                                              highlightedBorderColor: PrimaryColor,
+                                              focusColor:PrimaryColor ,
+                                              padding: EdgeInsets.only(top: 0,bottom: 0,left: 0,right: 0),
+                                              borderSide: BorderSide(width: 1,color: PrimaryColor),
+                                              onPressed: retailerListdialog,
+                                              child: Text("Show Retailer",style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 10),),
+                                            ),
+                                          ),
                                         ],
                                       ),
-                                      dealerlist[index]["Status"] == "Y" ?
-                                      Container(
-                                        transform: Matrix4.translationValues(0.0, -18, 0.0),
-                                        alignment: Alignment.center,
-                                        width: 80,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
-                                            color: Colors.green),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
-                                        ),
-                                      )
-                                          : Container(
-                                        transform: Matrix4.translationValues(0.0, -18, 0.0),
-                                        alignment: Alignment.center,
-                                        width: 80,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
-                                            color: Colors.red),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
-                                        ),
-                                      ),
+
                                     ],
                                   ),
                                 ],

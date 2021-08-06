@@ -154,7 +154,7 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       }else if (status == "Device"){
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30()));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
 
 
       }else if(status == "REGISTER"){

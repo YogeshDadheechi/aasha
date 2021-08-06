@@ -34,11 +34,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
   Future<void> userdetails() async {
 
-
     final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-
-    String token = a;
+    var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
@@ -69,9 +66,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       var firmnamee = data["frmanems"];
       var remainbal = data["remainbal"];
       var photoo = data["photoss"];
-      var passcode = data["passcodests"]["Status"];
       users = dataa["newservices"];
-
 
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
@@ -81,19 +76,20 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter = encrypt.Encrypter(
-          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
-      final decrypted1 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
-      final decrypted2 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+      final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
+      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+
+      if(photoo == null){
+        photoo = "";
+      }else{
+        final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
+        photo = decrypted3.toString();
+      }
 
       firmname = decrypted1.toString();
       balance = decrypted2.toString();
-      photo = decrypted3.toString();
 
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('dpPhoto', photo);

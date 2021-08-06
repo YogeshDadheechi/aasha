@@ -13,7 +13,9 @@ import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 
 class registervm30 extends StatefulWidget {
-  const registervm30({Key key}) : super(key: key);
+
+  final String deviceSerial ;
+  const registervm30({Key key, this.deviceSerial}) : super(key: key);
 
   @override
   _registervm30State createState() => _registervm30State();
@@ -124,7 +126,7 @@ class _registervm30State extends State<registervm30> {
             Container(
               margin: EdgeInsets.only(left: 10,right: 10),
               child: InputTextField(
-                label: "Enter Device Serial No.",
+                label: widget.deviceSerial,
                 errorText:  _validate ? '' : null,
                 obscureText: false,
                 controller: devicenum,
@@ -152,7 +154,7 @@ class _registervm30State extends State<registervm30> {
                       _validate = true;
                     });
                   }else{
-                    deviceregis(devicenum.text);
+                    deviceregis(widget.deviceSerial);
                   }
 
                 },

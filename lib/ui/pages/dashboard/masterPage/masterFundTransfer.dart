@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:uuid/uuid.dart';
+import 'package:http/http.dart'as http;
+import 'package:encrypt/encrypt.dart'as encrypt;
 
 class MasterFundTransfer extends StatefulWidget {
   const MasterFundTransfer({Key key}) : super(key: key);
@@ -15,10 +19,13 @@ class MasterFundTransfer extends StatefulWidget {
 }
 
 class _MasterFundTransferState extends State<MasterFundTransfer> {
-  List paymentMode = ["Cash","Credit","Branch/Cms Deposit","Online Transfer","Wallet"];
+
+
+
+  List paymentMode = ["Cash","Credit","Branch/Cms Deposit","Online Transfer","Wallet","Charge Back"];
   List paymenttype = ["NEFT","IMPS","RTGS","UPI","Same Bank"];
-  List dealerBankname;
-  List dealerwallet;
+  List masterBankname;
+  List masterwallet;
 
   String dealerwallet1 = "Select Wallet";
   String dealerwalletno;
@@ -32,9 +39,16 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
   String dropdownValue = "sikandr";
   int _value = 1;
   String paymentMode1 = "Select Payment Mode";
-  String Distributor1 = "Select Distributor";
   String paymentType1 = "Payment Type";
+  bool _validate = false;
 
+
+  ScrollController listSlide = ScrollController();
+  TextEditingController _textController = TextEditingController();
+
+
+  TextEditingController amountController = TextEditingController();
+  TextEditingController pinController = TextEditingController();
   TextEditingController collectionController = TextEditingController();
   TextEditingController commentController = TextEditingController();
   TextEditingController utrController = TextEditingController();
@@ -44,7 +58,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
   TextEditingController depositslipcontroller = TextEditingController();
   TextEditingController transactioncontroller = TextEditingController();
   TextEditingController walletbankController = TextEditingController();
-
+  TextEditingController subjectController = TextEditingController();
 
 
   int _ratingController;
@@ -60,12 +74,13 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
   bool paymentbank1 = false;
   bool paymenttrasaction = false;
   bool paymentwalletbank = false;
+  bool paymentSubject = false;
+
+  String userid = "";
+
 
   bool _isloading = false;
 
-
-  String roll = "Distributor";
-  String roll1 = "Retailer";
 
   void paymentModedialog() {
     showDialog(
@@ -95,6 +110,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                 child: ListView.builder(
                   padding: EdgeInsets.all(0),
                   shrinkWrap: true,
+                  itemCount: paymentMode.length,
                   itemBuilder: (context, index) {
                     return ListTile(
                       visualDensity: VisualDensity(vertical: 0, horizontal: 0),
@@ -104,6 +120,100 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                       horizontalTitleGap: 0,
                       onTap: () {
 
+                        setState(() {
+                          paymentMode1 = paymentMode[index];
+
+                          if(paymentMode1 == "Cash"){
+
+                            paymentcomment = true;
+                            paymentcollection = true;
+                            paymentslip = false;
+                            paymentbank = false;
+                            paymentaccount = false;
+                            paymentOptions = false;
+                            paymentutr = false;
+                            paymentwalletbank = false;
+                            paymentwallet = false;
+                            paymenttrasaction = false;
+                            paymentSubject = false;
+
+                          } else if (paymentMode1 == "Credit") {
+
+                            paymentcomment = true;
+                            paymentcollection = true;
+                            paymentslip = false;
+                            paymentbank = false;
+                            paymentaccount = false;
+                            paymentOptions = false;
+                            paymentutr = false;
+                            paymentwalletbank = false;
+                            paymentwallet = false;
+                            paymenttrasaction = false;
+                            paymentSubject = false;
+
+
+                          }else if (paymentMode1 == "Branch/Cms Deposit"){
+                            paymentslip = true;
+                            paymentbank = true;
+                            paymentaccount = true;
+                            paymentcollection = false;
+                            paymentcomment = true;
+                            paymentutr = false;
+                            paymentOptions = false;
+                            paymentwalletbank = false;
+                            paymentwallet = false;
+                            paymenttrasaction = false;
+                            paymentSubject = false;
+
+
+                          }else if (paymentMode1 == "Online Transfer"){
+
+                            paymentbank = true;
+                            paymentOptions = true;
+                            paymentslip = false;
+                            paymentaccount = true;
+                            paymentutr = true;
+                            paymentcollection = false;
+                            paymentcomment = false;
+                            paymentwalletbank = false;
+                            paymentwallet = false;
+                            paymenttrasaction = false;
+                            paymentSubject = false;
+
+                          }else if (paymentMode1 == "Wallet"){
+                            paymentwalletbank = true;
+                            paymentwallet = true;
+                            paymentOptions = false;
+                            paymenttrasaction = true;
+                            paymentcomment = true;
+                            paymentcollection = false;
+                            paymentaccount = false;
+                            paymentutr = false;
+                            paymentslip = false;
+                            paymentbank = false;
+                            paymentSubject = false;
+
+                          }else if(paymentMode1 == "Charge Back"){
+
+                            paymentcomment = true;
+                            paymentcollection = false;
+                            paymentslip = false;
+                            paymentbank = false;
+                            paymentaccount = false;
+                            paymentOptions = false;
+                            paymentutr = false;
+                            paymentwalletbank = false;
+                            paymentwallet = false;
+                            paymenttrasaction = false;
+                            paymentSubject = true;
+
+                          }else{
+
+                          }
+
+                        });
+
+                        Navigator.of(context).pop();
                       },
                       title: Container(
                         child: Column(
@@ -201,7 +311,6 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
         });
   }
 
-
   void dealerbankdialog() {
     showDialog(
         context: context,
@@ -230,7 +339,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                 child: ListView.builder(
                   padding: EdgeInsets.all(0),
                   shrinkWrap: true,
-                  itemCount: dealerBankname.length,
+                  itemCount: masterBankname.length,
                   itemBuilder: (context, index) {
                     return ListTile(
                       visualDensity: VisualDensity(vertical: 0, horizontal: 0),
@@ -241,8 +350,8 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                       onTap: () {
 
                         setState(() {
-                          dealerbank1 = dealerBankname[index]["banknm"];
-                          dealerbankacc = dealerBankname[index]["acno"];
+                          dealerbank1 = masterBankname[index]["banknm"];
+                          dealerbankacc = masterBankname[index]["acno"];
 
                           paymentaccount = true;
                         });
@@ -255,7 +364,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                           textBaseline: TextBaseline.alphabetic,
                           children: [
                             Text(
-                              dealerBankname[index]["banknm"],
+                              masterBankname[index]["banknm"],
                               textAlign: TextAlign.left,
                             ),
                             Container(
@@ -274,7 +383,6 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
           );
         });
   }
-
 
   void dealerwalletdialog() {
     showDialog(
@@ -304,7 +412,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                 child: ListView.builder(
                   padding: EdgeInsets.all(0),
                   shrinkWrap: true,
-                  itemCount: dealerwallet.length,
+                  itemCount: masterwallet.length,
                   itemBuilder: (context, index) {
                     return ListTile(
                       visualDensity: VisualDensity(vertical: 0, horizontal: 0),
@@ -315,8 +423,8 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                       onTap: () {
 
                         setState(() {
-                          dealerwallet1 = dealerwallet[index]["walletname"];
-                          dealerwalletno = dealerwallet[index]["walletno"];
+                          dealerwallet1 = masterwallet[index]["walletname"];
+                          dealerwalletno = masterwallet[index]["walletno"];
 
                           paymentwallet = true;
                         });
@@ -329,7 +437,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                           textBaseline: TextBaseline.alphabetic,
                           children: [
                             Text(
-                              dealerwallet[index]["walletname"],
+                              masterwallet[index]["walletname"],
                               textAlign: TextAlign.left,
                             ),
                             Container(
@@ -348,477 +456,1469 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
           );
         });
   }
+
+
+  Future<void> adminDealerBankList() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/ShowMasterBankList");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data1 = dataa["DealerBankwalletlist"];
+      var databind = data1["bindALLWallet"];
+      var databind1 = databind["channel"];
+      var distributerwallet = databind1["dealerbanklist"];
+      var distributerbank = databind1["DealerWalletlist"];
+
+      setState(() {
+        masterBankname = distributerbank;
+        masterwallet = distributerwallet;
+
+
+      });
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+
+  }
+
+  Future<void> fundTransferDealer(String alfa1,String mode2,String type2, String collection2,
+      String comment2, String deposit2, String utrno2, String account2, String walletno2,
+      String bank2,String transaction2, String subject1,String mdWallet2,String mdSettelment2,
+      String mdCreditDetails2,String userId2,String pinNo2,String transId2, String key, String vi) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/master/FundTransfer");
+
+    Map map = {
+      "hdMDDLM": userId2,
+      "hdPaymentMode": mode2,
+      "hdPaymentAmount": alfa1,
+      "hdMDDepositeSlipNo": deposit2,
+      "hdMDTransferType": type2,
+      "hdMDcollection": collection2,
+      "hdMDComments": comment2,
+      "hdMDaccountno": account2,
+      "hdMDutrno": utrno2,
+      "hdMDwallet": mdWallet2,
+      "hdMDwalletno": walletno2,
+      "hdMDtransationno":transaction2,
+      "hdMDsettelment": mdSettelment2,
+      "hdMDCreditDetail": mdCreditDetails2,
+      "hdMDsubject": subject1,
+      "hdMDBank": bank2,
+      "txtcode": pinNo2,
+      "transferid": transId2,
+      "value1": key,
+      "value2": vi,
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+      headers: {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        _isloading = false;
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+
+
+    print(response);
+
+
+    if (response.statusCode == 200) {
+
+      _isloading = false;
+
+      var data = json.decode(response.body);
+      var  status = data["Response"];
+      var  msz = data["Message"];
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.green,
+                description: msz,
+                title: status,
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => MasterManinDashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText: "ok",
+                color: Colors.red,
+                description: msz,
+                title: status,
+                icon: Icons.dangerous,
+                onpress: () {
+                  setState(() {
+                    _isloading = false;
+                  });
+
+                  Navigator.of(context).pop();
+
+
+                },
+              );
+            });
+      }
+    } else {
+
+      _isloading = false;
+
+      throw Exception('Failed');
+    }
+  }
+
+
+
+  List dealer = [];
+
+  String retailerName = "Select Dealer Name";
+  String retailerId = "";
+  String retailerFirm = "";
+  String retailerAmount = "";
+  String trasactionId = "";
+  String retailerCredit = "";
+  String newAmount = "";
+  bool inputVisible = true;
+  bool textVisible = false;
+
+
+
+  void retailerListdialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color:PrimaryColor,
+                        padding: EdgeInsets.only(top: 8,),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Text('Select Dealer'.toUpperCase(),
+                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {
+
+                            });
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText: "Search",
+                            hintText: "Search",
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                            focusedBorder:  OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: Colors.white)
+                            ),
+                          ),
+                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: dealer.length,
+                          itemBuilder: (context,  index) {
+                            if (_textController.text.isEmpty) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: TextButton(
+                                      style: ButtonStyle(
+                                        overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                        shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                        backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
+                                        padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                      ),
+                                      onPressed: (){
+
+                                        setState(() {
+
+                                          retailerName = dealer[index]["Name"];
+                                          retailerId  =  dealer[index]["UserID"];
+                                          retailerFirm = dealer[index]["firmName"];
+                                          retailerAmount = dealer[index]["RemainAmt"].toString();
+                                          retailerCredit = dealer[index]["currentcr"].toString();
+
+                                        });
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5),
+                                        alignment: Alignment.centerLeft,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text( "Name :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text("Current Amount :" +dealer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            } else if (dealer[index]["Name"]
+                                .toLowerCase()
+                                .contains(_textController.text) || dealer[index]["Name"]
+                                .toUpperCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              retailerName = dealer[index]["Name"];
+                                              retailerId  =  dealer[index]["UserID"];
+                                              retailerFirm = dealer[index]["firmName"];
+                                              retailerAmount = dealer[index]["RemainAmt"].toString();
+                                              retailerCredit = dealer[index]["currentcr"].toString();
+
+                                            });
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text( "Name" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( "FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text("Current Amount"+dealer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            } else {
+                              return Container(
+                              );
+                            }
+
+                          },
+                        ),),
+                    )
+                ),
+              ),
+            );
+          });
+        });
+
+  }
+
+  Future<void> dealerList(String master) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist",{
+      "masterid" :master,
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+
+
+      setState(() {
+        dealer = dataa1;
+
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> generateUniqueId() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/dlm_to_Rem_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var result = dataa1["Response"];
+      trasactionId = dataa1["Message"];
+
+      setState(() {
+
+        trasactionId;
+
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+
+  void masterid() async{
+
+    final storage = new FlutterSecureStorage();
+    var b = await storage.read(key: "userId");
+    userid = b;
+
+    dealerList(userid);
+
+
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    masterid();
+    adminDealerBankList();
+
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
-    return SimpleAppBarWidget(
-      title: CenterAppbarTitleSecond(
-        pngImage: "assets/pngImages/money-transfer.png",
-        topText: "Selected Info",
-        selectedItemName: "Fund Transfer",
-      ),
-      body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.only(left: 0, right: 0),
-          child: Column(
-            children: [
-              /*select Option=============*/
-              SizedBox(
-                height: 20,
-              ),
-
-              Container(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("Fund Transfer To Distributor"),
-                    Text("\u{20B9} " ,style: TextStyle(fontWeight: FontWeight.bold),),
-                  ],
-                ),
-              ),
-
-              Container(
-                margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                child: OutlineButton(
-                  shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                  splashColor: Colors.transparent,
-                  hoverColor: Colors.transparent,
-                  clipBehavior: Clip.none,
-                  autofocus: false,
-                  color:Colors.transparent ,
-                  highlightColor:Colors.transparent ,
-                  highlightedBorderColor: PrimaryColor,
-                  focusColor:PrimaryColor ,
-                  padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                  borderSide: BorderSide(width: 1,color: PrimaryColor),
-                  onPressed: paymentModedialog,
+    return Material(
+      child: Container(
+        color: Colors.white,
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Column(
+              children: [
+                Visibility(
+                  visible: inputVisible,
                   child: Container(
-                    child: Row(
+                    margin: EdgeInsets.only(left: 0, right: 0),
+                    child: Column(
                       children: [
-                        Expanded(child: Text(Distributor1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
-                        SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                        /*select Option=============*/
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                          child: OutlineButton(
+                            shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                            splashColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            clipBehavior: Clip.none,
+                            autofocus: false,
+                            color:Colors.transparent ,
+                            highlightColor:Colors.transparent ,
+                            highlightedBorderColor: PrimaryColor,
+                            focusColor:PrimaryColor ,
+                            padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                            borderSide: BorderSide(width: 1,color: PrimaryColor),
+                            onPressed: retailerListdialog,
+                            child: Container(
+                              child: Row(
+                                children: [
+                                  Expanded(child: Text(retailerName,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                          child: OutlineButton(
+                            shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                            splashColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            clipBehavior: Clip.none,
+                            autofocus: false,
+                            color:Colors.transparent ,
+                            highlightColor:Colors.transparent ,
+                            highlightedBorderColor: PrimaryColor,
+                            focusColor:PrimaryColor ,
+                            padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                            borderSide: BorderSide(width: 1,color: PrimaryColor),
+                            onPressed: paymentModedialog,
+                            child: Container(
+                              child: Row(
+                                children: [
+                                  Expanded(child: Text(paymentMode1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible:paymentOptions ,
+                          child: Container(
+                            margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                            child: OutlineButton(
+                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                              splashColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              clipBehavior: Clip.none,
+                              autofocus: false,
+                              color:Colors.transparent ,
+                              highlightColor:Colors.transparent ,
+                              highlightedBorderColor: PrimaryColor,
+                              focusColor:PrimaryColor ,
+                              padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                              borderSide: BorderSide(width: 1,color: PrimaryColor),
+                              onPressed: paymenttypedialog,
+                              child: Container(
+                                child: Row(
+                                  children: [
+                                    Expanded(child: Text(paymentType1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentwalletbank,
+                          child: Container(
+                            margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                            child: OutlineButton(
+                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                              splashColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              clipBehavior: Clip.none,
+                              autofocus: false,
+                              color:Colors.transparent ,
+                              highlightColor:Colors.transparent ,
+                              highlightedBorderColor: PrimaryColor,
+                              focusColor:PrimaryColor ,
+                              padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                              borderSide: BorderSide(width: 1,color: PrimaryColor),
+                              onPressed: dealerwalletdialog,
+                              child: Container(
+                                child: Row(
+                                  children: [
+                                    Expanded(child: Text(dealerwallet1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentwallet,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+
+                              controller: walletController,
+                              checkenable:  false,
+                              hint:  "Wallet No.",
+                              label: dealerwalletno,
+                              obscureText: false,
+
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentbank,
+                          child: Container(
+                            margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                            child: OutlineButton(
+                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                              splashColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              clipBehavior: Clip.none,
+                              autofocus: false,
+                              color:Colors.transparent ,
+                              highlightColor:Colors.transparent ,
+                              highlightedBorderColor: PrimaryColor,
+                              focusColor:PrimaryColor ,
+                              padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                              borderSide: BorderSide(width: 1,color: PrimaryColor),
+                              onPressed: dealerbankdialog,
+                              child: Container(
+                                child: Row(
+                                  children: [
+                                    Expanded(child: Text(dealerbank1 == null ? "" : dealerbank1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
+                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentaccount,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: accountController,
+                              checkenable: false,
+                              hint: "Account No.",
+                              label: dealerbankacc,
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentslip,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: depositslipcontroller,
+                              label: "Deposit Slip No.",
+                              obscureText: false,
+
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentutr,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: utrController,
+                              label: "UTR NO.",
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentbank1,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: bankController,
+                              label: "Bank",
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymenttrasaction,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: transactioncontroller,
+                              label: "transaction No.",
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(top: 10),
+                          child: InputTextField(
+                            controller: amountController,
+                            label: "Enter Amount",
+                            obscureText: false,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                            onChange: (String value) {
+                            },
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentcollection,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: collectionController,
+                              label: "Collection By",
+                              obscureText: false,
+                              errorText:  _validate ? '' : null,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+                              },
+
+                            ),
+                          ),
+                        ),
+
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentSubject,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: subjectController,
+                              label: "Subject (Reason)",
+                              errorText:  _validate ? '' : null,
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          maintainSize: false,
+                          visible: paymentcomment,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 10),
+                            child: InputTextField(
+                              controller: commentController,
+                              label: "Comment",
+                              errorText:  _validate ? '' : null,
+                              obscureText: false,
+                              labelStyle: TextStyle(
+                                color: PrimaryColor,
+                              ),
+                              borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                              onChange: (String value) {
+
+                              },
+
+                            ),
+                          ),
+                        ),
+
+                        MainButtonSecodn(
+                            onPressed:  () {
+
+                              setState(() {
+                                inputVisible = false;
+                                textVisible = true;
+                              });
+
+                              generateUniqueId();
+
+                            },
+                            color: SecondaryColor,
+                            btnText:Expanded(
+                                child:_isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) :
+                                Text("Submit",style: TextStyle(color: Colors.white),)
+                            )
+                        ),
+
                       ],
                     ),
                   ),
                 ),
-              ),
 
-              Container(
-                margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                child: OutlineButton(
-                  shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                  splashColor: Colors.transparent,
-                  hoverColor: Colors.transparent,
-                  clipBehavior: Clip.none,
-                  autofocus: false,
-                  color:Colors.transparent ,
-                  highlightColor:Colors.transparent ,
-                  highlightedBorderColor: PrimaryColor,
-                  focusColor:PrimaryColor ,
-                  padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                  borderSide: BorderSide(width: 1,color: PrimaryColor),
-                  onPressed: paymentModedialog,
+                Visibility(
+                  visible: textVisible,
                   child: Container(
-                    child: Row(
+                    margin: EdgeInsets.only(top: 10),
+                    child: Column(
                       children: [
-                        Expanded(child: Text(paymentMode1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
-                        SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Trasaction ID ",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text(trasactionId == null ? "" :trasactionId,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Payment Type",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text(paymentMode1,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Order Amount",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text("\u{20B9}" + amountController.text,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Old Credit",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text("\u{20B9}" + retailerCredit == null ? "" : "\u{20B9}" + retailerCredit,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Net Transfer",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text("\u{20B9}" + amountController.text,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+
+                              )
+                          ),
+                          child: Row(
+
+                            children: [
+                              Expanded(
+                                child: Text("Retailer Current Bal",style: TextStyle(fontSize: 14,),
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              Text( "\u{20B9}" + retailerAmount == null ? "" : "\u{20B9}" +retailerAmount,style: TextStyle(fontSize: 12,),
+                                overflow: TextOverflow.clip,
+                                textAlign: TextAlign.end,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          height: 50,
+                          child:InputTextField(
+                            keyBordType: TextInputType.number,
+                            controller: pinController,
+                            label: "Trans Pin",
+                            obscureText: false,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                            onChange: (String value) {
+
+                            },
+                          ),
+
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+
+                        MainButtonSecodn(
+                            onPressed: () {
+
+                              setState(() {
+
+                                _isloading = true;
+
+                              });
+
+                              if(paymentMode1 == "Cash"){
+
+                                fundTransferEncription(paymentMode1, collectionController.text,
+                                    commentController.text,retailerId,pinController.text,trasactionId);
+
+                              }else if (paymentMode1 == "Credit"){
+
+                                fundTransferEncription(paymentMode1, collectionController.text,
+                                    commentController.text, retailerId,pinController.text,trasactionId);
+
+                              }
+                              else if(paymentMode1 == "Charge Back") {
+
+                                fundTransferBackEncription(paymentMode1, subjectController.text,
+                                    commentController.text,retailerId,pinController.text,trasactionId);
+
+
+                              }
+                              else if (paymentMode1 == "Branch/Cms Deposit") {
+
+                                fundTransferBranchEncription(paymentMode1,dealerbank1,dealerbankacc,depositslipcontroller.text,
+                                    commentController.text, retailerId, pinController.text,trasactionId);
+
+                              } else if(paymentMode1 == "Online Transfer") {
+
+                                fundTransferOnlineEncription(paymentMode1,dealerbank1,paymentType1,utrController.text,dealerbankacc, retailerId, pinController.text,trasactionId);
+
+                              }else if (paymentMode1 == "Wallet") {
+
+                                fundTransferWalletEncription(paymentMode1,dealerwallet1,dealerwalletno,transactioncontroller.text,commentController.text,retailerId, pinController.text,trasactionId);
+
+                              }
+                            },
+                            color: SecondaryColor,
+                            btnText:Expanded(
+                                child:_isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) :
+                                Text("Confirm Transfer",style: TextStyle(color: Colors.white),)
+                            )
+                        ),
+                        Container(
+                          child: Row(
+                            children: [
+                              BackButtons(
+                                btnText: "back",
+                              ),
+                            ],
+                          ),
+                        )
+
                       ],
                     ),
                   ),
                 ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible:paymentOptions ,
-                child: Container(
-                  margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                  child: OutlineButton(
-                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                    splashColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    clipBehavior: Clip.none,
-                    autofocus: false,
-                    color:Colors.transparent ,
-                    highlightColor:Colors.transparent ,
-                    highlightedBorderColor: PrimaryColor,
-                    focusColor:PrimaryColor ,
-                    padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                    borderSide: BorderSide(width: 1,color: PrimaryColor),
-                    onPressed: paymenttypedialog,
-                    child: Container(
-                      child: Row(
-                        children: [
-                          Expanded(child: Text(paymentType1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
-                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentwalletbank,
-                child: Container(
-                  margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                  child: OutlineButton(
-                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                    splashColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    clipBehavior: Clip.none,
-                    autofocus: false,
-                    color:Colors.transparent ,
-                    highlightColor:Colors.transparent ,
-                    highlightedBorderColor: PrimaryColor,
-                    focusColor:PrimaryColor ,
-                    padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                    borderSide: BorderSide(width: 1,color: PrimaryColor),
-                    onPressed: dealerwalletdialog,
-                    child: Container(
-                      child: Row(
-                        children: [
-                          Expanded(child: Text(dealerwallet1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
-                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentwallet,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-
-                    controller: walletController,
-                    checkenable:  false,
-                    hint:  "Wallet No.",
-                    label: dealerwalletno,
-                    obscureText: false,
-
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentbank,
-                child: Container(
-                  margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
-                  child: OutlineButton(
-                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                    splashColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    clipBehavior: Clip.none,
-                    autofocus: false,
-                    color:Colors.transparent ,
-                    highlightColor:Colors.transparent ,
-                    highlightedBorderColor: PrimaryColor,
-                    focusColor:PrimaryColor ,
-                    padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                    borderSide: BorderSide(width: 1,color: PrimaryColor),
-                    onPressed: dealerbankdialog,
-                    child: Container(
-                      child: Row(
-                        children: [
-                          Expanded(child: Text(dealerbank1,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal),)),
-                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentaccount,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: accountController,
-                    checkenable: false,
-                    hint: "Account No.",
-                    label: dealerbankacc,
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentslip,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: depositslipcontroller,
-                    label: "Deposit Slip No.",
-                    obscureText: false,
-
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentutr,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: utrController,
-                    label: "UTR NO.",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentbank1,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: bankController,
-                    label: "Bank",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymenttrasaction,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: transactioncontroller,
-                    label: "transaction No.",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentcollection,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: collectionController,
-                    label: "Enter Amount",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentcollection,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: collectionController,
-                    label: "Collection By",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-                    },
-                  ),
-                ),
-              ),
-
-              Visibility(
-                maintainSize: false,
-                visible: paymentcomment,
-                child: Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: InputTextField(
-                    controller: commentController,
-                    label: "Comment",
-                    obscureText: false,
-                    labelStyle: TextStyle(
-                      color: PrimaryColor,
-                    ),
-                    borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                    onChange: (String value) {
-
-                    },
-                  ),
-                ),
-              ),
-
-              MainButtonSecodn(
-                  onPressed: () {
-
-                    setState(() {
-                      _isloading = true;
-
-                    });
-
-                    if(paymentMode1 == "Cash"){
-
-                      requestdealer(paymentMode1, collectionController.text,
-                          commentController.text, roll1, roll);
-
-                    }else if (paymentMode1 == "Credit"){
-
-                      requestdealer(paymentMode1, collectionController.text,
-                          commentController.text, roll1, roll);
-
-                    }else if (paymentMode1 == "Branch/Cms Deposit") {
-
-                      requestdealerbranch(paymentMode1,dealerbank1,dealerbankacc,depositslipcontroller.text,
-                          commentController.text, roll1, roll);
-
-                    } else if(paymentMode1 == "Online Transfer") {
-
-                      requestdealerOnline(paymentMode1,dealerbank1,paymentType1,utrController.text,dealerbankacc, roll1, roll);
 
 
-                    }
-                  },
-                  color: SecondaryColor,
-                  btnText:Expanded(
-                      child:_isloading ? Center(child: SizedBox(
-                        height: 20,
-                        child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                      ),) :
-                      Text("Submit",style: TextStyle(color: Colors.white),)
-                  )
-              ),
+              ],
+            ),
 
-              Container(
-                child: Row(
-                  children: [
-                    BackButtons(
-                      btnText: "back",
-                    ),
-                  ],
-                ),
-              )
-            ],
+
+
+
+
           ),
         ),
-      ),
 
+      ),
     );
   }
+
+
+  void fundTransferEncription(String mode,String collection, String comment,String userId,String pinNo,String transId) async{
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted3 =encrypter.encrypt(collection, iv: iv);
+    final encrypted4 =encrypter.encrypt(comment, iv: iv);
+    final encrypted12 =encrypter.encrypt(userId, iv: iv);
+    final encrypted13 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+    String mode1 = encrypted1.base64;
+    String collection1 = encrypted3.base64;
+    String comment1 = encrypted4.base64;
+    String userId1 = encrypted12.base64;
+    String pinNo1 = encrypted13.base64;
+    String transId1 = encrypted14.base64;
+
+
+    String alfa = amountController.text;
+    String type1 = "";
+    String deposit1 = "";
+    String utrno1 = "";
+    String account1 = "";
+    String walletno1 = "";
+    String bank1 = "";
+    String transaction1 = "";
+    String subject = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+
+
+    fundTransferDealer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+
+  void fundTransferBackEncription(String mode,String subject2, String comment,String userId,String pinNo,String transId) async{
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted3 =encrypter.encrypt(subject2, iv: iv);
+    final encrypted4 =encrypter.encrypt(comment, iv: iv);
+    final encrypted12 =encrypter.encrypt(userId, iv: iv);
+    final encrypted13 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+    String mode1 = encrypted1.base64;
+    String subject = encrypted3.base64;
+    String comment1 = encrypted4.base64;
+    String userId1 = encrypted12.base64;
+    String pinNo1 = encrypted13.base64;
+    String transId1 = encrypted14.base64;
+
+
+    String alfa = amountController.text;
+    String type1 = "";
+    String deposit1 = "";
+    String utrno1 = "";
+    String account1 = "";
+    String walletno1 = "";
+    String bank1 = "";
+    String transaction1 = "";
+    String collection1 = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+
+
+    fundTransferDealer(alfa, mode1,type1,subject,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+
+
+  void fundTransferBranchEncription(String mode,String bank,String account, String deposit, String comment,String userId,String pinNo,String transId) async{
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted2 =encrypter.encrypt(bank, iv: iv);
+    final encrypted3 =encrypter.encrypt(account, iv: iv);
+    final encrypted4 =encrypter.encrypt(deposit, iv: iv);
+    final encrypted5 =encrypter.encrypt(comment, iv: iv);
+    final encrypted6 =encrypter.encrypt(userId, iv: iv);
+    final encrypted7 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+
+    String mode1 = encrypted1.base64;
+    String bank1 = encrypted2.base64;
+    String account1 = encrypted3.base64;
+    String deposit1 = encrypted4.base64;
+    String comment1 = encrypted5.base64;
+    String userId1 = encrypted6.base64;
+    String pinNo1 = encrypted7.base64;
+    String transId1 = encrypted14.base64;
+
+    String alfa = amountController.text;
+
+    String type1 = "";
+    String collection1 = "";
+    String utrno1 = "";
+    String walletno1 = "";
+    String transaction1 = "";
+    String walletbank1 = "";
+    String subject = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+
+
+
+    fundTransferDealer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+
+
+  void fundTransferOnlineEncription(String mode,String bank, String type,String utrno , String account,String userId,String pinNo,String transId ) async{
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted2 =encrypter.encrypt(bank, iv: iv);
+    final encrypted3 =encrypter.encrypt(type, iv: iv);
+    final encrypted4 =encrypter.encrypt(utrno, iv: iv);
+    final encrypted5 =encrypter.encrypt(account, iv: iv);
+    final encrypted6 =encrypter.encrypt(userId, iv: iv);
+    final encrypted7 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+
+    String mode1 = encrypted1.base64;
+    String bank1 = encrypted2.base64;
+    String type1 = encrypted3.base64;
+    String utrno1 = encrypted4.base64;
+    String account1 = encrypted5.base64;
+    String userId1 = encrypted6.base64;
+    String pinNo1 = encrypted7.base64;
+    String transId1 = encrypted14.base64;
+
+    String alfa = amountController.text;
+
+    String deposit1 = "";
+    String walletno1 = "";
+    String transaction1 = "";
+    String walletbank1 = "";
+    String collection1 = "";
+    String comment1 = "";
+    String subject = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+
+
+
+    fundTransferDealer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+
+  void fundTransferWalletEncription(String mode,String walletbank, String walletno,String transaction,String comment,String userId,String pinNo,String transId) async{
+
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted2 =encrypter.encrypt(walletbank, iv: iv);
+    final encrypted3 =encrypter.encrypt(walletno, iv: iv);
+    final encrypted4 =encrypter.encrypt(transaction, iv: iv);
+    final encrypted5 =encrypter.encrypt(comment, iv: iv);
+    final encrypted6 =encrypter.encrypt(userId, iv: iv);
+    final encrypted7 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+
+
+    String mode1 = encrypted1.base64;
+    String walletbank1 = encrypted2.base64;
+    String walletno1 = encrypted3.base64;
+    String transaction1 = encrypted4.base64;
+    String comment1 = encrypted5.base64;
+    String userId1 = encrypted6.base64;
+    String pinNo1 = encrypted7.base64;
+    String transId1 = encrypted14.base64;
+
+
+    String alfa = amountController.text;
+
+    String type1 = "";
+    String deposit1 = "";
+    String utrno1 = "";
+    String account1 = "";
+    String bank1 = "";
+    String collection1 = "";
+    String subject = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+
+
+    fundTransferDealer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+
 }
 
 
-void requestdealer(String mode,String collection, String comment,String retailerroll,String dealerroll) async{
-
-
-
-  var uuid = Uuid();
-  var keyst = uuid.v1().substring(0,16);
-  var ivstr = uuid.v4().substring(0,16);
-
-  String keySTR = keyst.toString(); //16 byte
-  String ivSTR =  ivstr.toString(); //16 byte
-
-
-
-
-
-
-
-
-  String type1 = "";
-  String deposit1 = "";
-  String utrno1 = "";
-  String account1 = "";
-  String walletno1 = "";
-  String bank1 = "";
-  String transaction1 = "";
-  String walletbank1 = "";
-
-
-
-}
-
-
-void requestdealerbranch(String mode,String bank,String account, String deposit, String comment,String retailerroll,String dealerroll) async{
-
-
-
-  var uuid = Uuid();
-  var keyst = uuid.v1().substring(0,16);
-  var ivstr = uuid.v4().substring(0,16);
-
-  String keySTR = keyst.toString(); //16 byte
-  String ivSTR =  ivstr.toString(); //16 byte
-
-
-
-
-
-  String type1 = "";
-  String collection1 = "";
-  String utrno1 = "";
-  String walletno1 = "";
-  String transaction1 = "";
-  String walletbank1 = "";
-
-
-
-}
-
-
-void requestdealerOnline(String mode,String bank, String type,String utrno , String account,String retailerroll,String dealerroll) async{}

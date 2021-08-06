@@ -13,6 +13,8 @@ class RetailerOperatorCommision extends StatefulWidget {
 }
 
 class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
+
+
   List operatorInfoList = [];
   String receive = "Select Operator";
   String fff;
@@ -29,6 +31,9 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
   bool moneyVisible = false;
   bool aepsVisible = false;
   bool panCardVisible = false;
+
+
+
   Future<void> retailerOperatorCommision(String operator) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");

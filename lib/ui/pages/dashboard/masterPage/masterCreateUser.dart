@@ -6,6 +6,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart' as http;
 
@@ -195,7 +196,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DealermaninDashboard()));
+                          builder: (context) => MasterManinDashboard()));
 
                 },
               );

@@ -4,6 +4,9 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToDistributor.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+
+import 'masterRequestToAdmin.dart';
 
 class MasterPaymentOption extends StatefulWidget {
   final String amount;
@@ -495,11 +498,8 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                   margin: EdgeInsets.only(top: 15),
                   child: MainButton(
                     onPressed: (){
-                      check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
-                      check1? Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,))):
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
-                        distributeramount: widget.amount,
-                      )));
+                      check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRequestAdmin(adminamount: widget.amount,))):
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon()));
 
                     },
                     btnText: check ? "Pay By UPI":

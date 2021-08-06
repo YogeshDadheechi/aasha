@@ -139,8 +139,6 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
   }
 
 
-
-
   Future<void> purchasemaster(String alfa1,String mode2,String type2, String collection2, String comment2, String deposit2, String utrno2, String account2, String walletno2,
       String bank2,String transaction2, String walletbank2,String retailerroll2, String dealerroll2, String key, String vi) async {
     final storage = new FlutterSecureStorage();

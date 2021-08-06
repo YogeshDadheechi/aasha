@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerRechargeHistory.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/masterBankAdd.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/masterRechargeHistory.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/testPageList.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFund%20TransferReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFundReceive.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterOutStanding.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+import 'masterAccountPage/masterIncomeReport.dart';
+import 'masterAccountPage/masterOperatorCommission.dart';
 
 class MasterAccount extends StatefulWidget {
   final String amount;
@@ -411,7 +411,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Tax Invoice",textAlign: TextAlign.center,style: style,),
+                                                Text("Fund Receive",textAlign: TextAlign.center,style: style,),
                                               ],
                                             ),
                                           ),
@@ -435,7 +435,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("TDS Report",style: style,textAlign: TextAlign.center,),
+                                                Text("OutStanding",style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -458,7 +458,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Rewards",style: style,textAlign: TextAlign.center,),
+                                                Text("Commission",style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -474,14 +474,12 @@ class _MasterAccountState extends State<MasterAccount> {
                               margin: EdgeInsets.only(top: 15),
                               child: MainButton(
                                 onPressed: (){
-                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
-                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                  check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterBankAdd())):
-                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MyHomePage8())):
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) =>  DealerRechargeHistory()));
+                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterIncomeReport())):
+                                  check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundTraReport())):
+                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundReceive())):
+                                  check7? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOutStanding())):
+                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOperatorCommission())):
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
 
                                 },
                                 btnText: check ? "Day & Month Book":
@@ -490,9 +488,9 @@ class _MasterAccountState extends State<MasterAccount> {
                                 check3 ? "Add Money History":
                                 check4 ? "Fund Transfer History":
                                 check5 ? "Add & Manage Account":
-                                check6 ? "Tax Invoice":
-                                check7 ? "TDS Report":
-                                check8 ? "Rewards": "Day & Month Book",
+                                check6 ? "Fund Receive":
+                                check7 ? "OutStanding":
+                                check8 ? "Commission": "Day & Month Book",
                                 color: SecondaryColor,
                               ),
                             ),

@@ -31,7 +31,7 @@ class _DealerTokenState extends State<DealerToken> {
 
   TextEditingController tokenController = TextEditingController();
 
-  Future<void> userdetails() async {
+  Future<void> dealeruserdetails() async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -169,7 +169,7 @@ class _DealerTokenState extends State<DealerToken> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    userdetails();
+    dealeruserdetails();
   }
 
 

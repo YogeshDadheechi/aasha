@@ -18,6 +18,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
@@ -1176,7 +1177,7 @@ class _AepsmainState extends State<Aepsmain> {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                    builder: (context) => Aepshistorypage()));
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),

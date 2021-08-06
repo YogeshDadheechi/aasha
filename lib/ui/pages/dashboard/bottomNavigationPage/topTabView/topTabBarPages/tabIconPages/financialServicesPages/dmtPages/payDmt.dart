@@ -785,7 +785,7 @@ class _DmtPayState extends State<DmtPay> {
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
                                 content: Text(
-                                    "Aadhar or Pan Number is Required When Amount is Greater than Rs 24999 -/",
+                                    "Aadhar or Pan Number is Required When Amount is Greater than \u{20B9} 24999 /-",
                                     style: TextStyle(
                                         color: Colors.yellowAccent),
                                     textAlign: TextAlign.center),

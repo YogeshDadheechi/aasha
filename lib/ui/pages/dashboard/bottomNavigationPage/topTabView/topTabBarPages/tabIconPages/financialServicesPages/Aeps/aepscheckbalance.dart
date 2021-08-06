@@ -18,6 +18,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
@@ -1125,7 +1126,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                    builder: (context) => Aepshistorypage()));
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
@@ -1149,7 +1150,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                      builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 1),
@@ -1161,7 +1162,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                                child: Text("Cash Withdrawal",style: TextStyle(color: Colors.white,fontSize: 12),)
                             ),
                           ),
                           SizedBox(
@@ -1173,7 +1174,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                      builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 10),
@@ -1185,7 +1186,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text("Aadhar Pay",style: TextStyle(color: Colors.white,fontSize: 12))
                             ),
                           )
                         ],

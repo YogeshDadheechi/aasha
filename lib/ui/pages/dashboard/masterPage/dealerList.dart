@@ -290,6 +290,7 @@ class _DealerListState extends State<DealerList> {
                                               ),
                                             ],
                                           ),
+                                          Container(child: Text("text"),),
                                         ],
                                       ),
                                       dealerlist[index]["Status"] == "Y" ?

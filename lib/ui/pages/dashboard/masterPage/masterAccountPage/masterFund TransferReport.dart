@@ -714,34 +714,6 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                   ),
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                      Text("Commission",style: TextStyle(fontSize: 10,),),
-                                                      Text( delHistory[index]["Commission"].toString() == null ? "": delHistory[index]["Commission"].toString(),
-                                                        overflow: TextOverflow.ellipsis,
-                                                        maxLines: 1,
-                                                        style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),
-                                                        textAlign: TextAlign.center,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            Container(
-                                              padding: EdgeInsets.only(top: 3,bottom: 3),
-                                              decoration: BoxDecoration(
-                                                  border: Border(
-                                                      bottom: BorderSide(
-                                                        color: PrimaryColor.withOpacity(0.3),
-                                                        width: 1,
-                                                      ))
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
                                                       Text("Amount",style: TextStyle(fontSize: 10,),),
                                                       Text("\u{20B9}"+ delHistory[index]["Amount"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Amount"].toString(),
@@ -752,6 +724,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                       ),
                                                     ],
                                                   ),
+
                                                 ],
                                               ),
                                             ),
@@ -776,16 +749,18 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                   ),
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
+                                                    mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Text("Charge",style: TextStyle(fontSize: 10,),),
-                                                      Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
+                                                      Text("Commission",style: TextStyle(fontSize: 10,),),
+                                                      Text( delHistory[index]["Commission"].toString() == null ? "": delHistory[index]["Commission"].toString(),
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLines: 1,
-                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                        style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.center,
                                                       ),
                                                     ],
                                                   ),
+
                                                 ],
                                               ),
                                             ),
@@ -807,13 +782,31 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                   ),
                                                   Expanded(
                                                     child: Container(
+                                                      alignment: Alignment.center,
                                                       margin: EdgeInsets.only(top: 3,bottom: 3),
-                                                      decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                      decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)),right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
                                                           Text("Post Bal",style: TextStyle(fontSize: 10,),),
                                                           Text("\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString(),
+                                                            overflow: TextOverflow.ellipsis,
+                                                            maxLines: 1,
+                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                            textAlign: TextAlign.center,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: Container(
+                                                      margin: EdgeInsets.only(top: 3,bottom: 3),
+                                                      child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                                        children: [
+                                                          Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                          Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
                                                             overflow: TextOverflow.ellipsis,
                                                             maxLines: 1,
                                                             style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),

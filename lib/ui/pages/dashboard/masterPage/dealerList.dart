@@ -107,7 +107,6 @@ class _DealerListState extends State<DealerList> {
     var url =
     new Uri.http("api.vastwebindia.com", "/api/master/distibutorofremlist", {
       "dlmid" :dealer1,
-
     });
     final http.Response response = await http.get(
       url,
@@ -135,9 +134,7 @@ class _DealerListState extends State<DealerList> {
 
       setState(() {
         retailer = data;
-
         retailerListdialog();
-
 
       });
     } else {
@@ -160,6 +157,100 @@ class _DealerListState extends State<DealerList> {
       notLaunchUrl = true;
       throw 'Could not launch $url';
     }
+  }
+
+  Future<void> retailerList() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+
+
+      setState(() {
+        retailer = dataa1;
+
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> generateUniqueId() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/dlm_to_Rem_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var result = dataa1["Response"];
+      trasactionId = dataa1["Message"];
+
+      setState(() {
+
+        trasactionId;
+
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
   }
 
   TextEditingController _textController = TextEditingController();
@@ -261,21 +352,9 @@ class _DealerListState extends State<DealerList> {
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
                             suffixIcon:Icon(Icons.search,color: Colors.white,) ,
-                            border: OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
-                            focusedBorder:  OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
+                            border: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
+                            enabledBorder: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
+                            focusedBorder:  OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
                           ),
                           style: TextStyle(color: Colors.white,fontSize: 20),
                           cursorColor: Colors.white,
@@ -601,7 +680,7 @@ class _DealerListState extends State<DealerList> {
                                             ],
                                           ),
                                           Container(
-                                            height: 22,
+                                            height: 24,
                                             width: 70,
                                             margin: EdgeInsets.only(right: 5,top: 4),
                                             child: OutlineButton(

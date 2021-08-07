@@ -223,7 +223,6 @@ class _DmtPayState extends State<DmtPay> {
 
   }
 
-
   Future<void> uploadpic(String imagepath) async {
 
     final storage = new FlutterSecureStorage();
@@ -237,6 +236,7 @@ class _DmtPayState extends State<DmtPay> {
       "Imps_photo_images" : imagepath,
       "txtretailerid" : userid,
       "txn_ids" : "A210807100741SSYD",
+      "currentrole":"Retailer"
 
     };
 
@@ -246,7 +246,7 @@ class _DmtPayState extends State<DmtPay> {
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json",
-          "Authorization": "Bearer $token",
+          "Authorization": "Bearer ",
         },
         body: body).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
@@ -270,6 +270,118 @@ class _DmtPayState extends State<DmtPay> {
 
     } else {
       throw Exception('Failed');
+    }
+  }
+
+  Future<void> checkaadhar(String aadharnum) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+      "aadharnumber": aadharnum,
+    });
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+      if(status == true){
+
+        sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+  Future<void> checkpannumr(String pannum) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+      "pannumber": pannum,
+    });
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+      if(status == true){
+
+        sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Pan Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
     }
   }
 
@@ -891,7 +1003,8 @@ class _DmtPayState extends State<DmtPay> {
                                 _isloading = true;
                                 _validate = false;
                               });
-                              sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
+                              checkaadhar(aadharcard.text);
 
                             }else if(pancc == "true" && pannummm == 10){
 
@@ -899,7 +1012,8 @@ class _DmtPayState extends State<DmtPay> {
                                 _isloading = true;
                                 _validate = false;
                               });
-                              sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
+                              checkpannumr(pancard.text);
 
                             }else {
 

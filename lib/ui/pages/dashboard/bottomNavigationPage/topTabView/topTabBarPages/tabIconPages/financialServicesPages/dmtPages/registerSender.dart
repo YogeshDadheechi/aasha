@@ -717,7 +717,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                           itemCount: benificiarylist.length,
                           itemBuilder: (context, index) {
                             return Container(
-                              decoration: BoxDecoration(
+                                  decoration: BoxDecoration(
                                 boxShadow: [
                                   BoxShadow(
                                     color: PrimaryColor.withOpacity(0.08),
@@ -726,22 +726,21 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                     offset: Offset(.0,
                                         .0), // shadow direction: bottom right
                                   )
-                                ],
-                              ),
-                              margin: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 10),
-                              child: Container(
-                                margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                                child: Container(
+                                  ],
+                                  ),
+                                  margin: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 10),
+                                  child: Container(
+                                  margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                                  child: Container(
                                   color: Colors.white.withOpacity(0.5),
                                   padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                                   child: Column(
                                     children: [
+
                                       SizedBox(
                                         height: 45,
                                         child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment
-                                              .spaceBetween,
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1034,6 +1033,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                         color:
                                         PrimaryColor.withOpacity(0.1),
                                       ),
+
                                     ],
                                   ),
                                 ),

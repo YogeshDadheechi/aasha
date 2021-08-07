@@ -812,7 +812,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                     ],
                                                   ),
                                                   SizedBox(height: 1,),
-                                                  Text("\u{20B9} "+items[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                  Text("\u{20B9} "+items[index]["current_remain"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
                                             )

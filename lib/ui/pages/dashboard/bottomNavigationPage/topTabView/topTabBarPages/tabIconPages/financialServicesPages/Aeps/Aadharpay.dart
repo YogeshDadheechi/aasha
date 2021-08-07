@@ -422,6 +422,60 @@ class _AadharpayState extends State<Aadharpay> {
 
   }
 
+  Future<void> checkaadhar(String aadharnum) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+      "aadharnumber": aadharnum,
+    });
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+      if(status == true){
+
+        responseFromNativeCode2();
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
   Future<void> sendotp(String amount, String mobi) async {
 
     final storage = new FlutterSecureStorage();
@@ -1307,7 +1361,7 @@ class _AadharpayState extends State<Aadharpay> {
 
 
 
-                            responseFromNativeCode2();
+                            checkaadhar(aadharnum.text);
 
                           }
 
@@ -1328,7 +1382,7 @@ class _AadharpayState extends State<Aadharpay> {
                           imei = androidDeviceInfo.androidId;
 
 
-                          responseFromNativeCode2();
+                          checkaadhar(aadharnum.text);
 
                         }
 

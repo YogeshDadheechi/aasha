@@ -458,7 +458,7 @@ class _CashatposPageState extends State<CashatposPage> {
     Apitransitions(trnstpee, amnt, ipadde, typee, latt, longg, modell, city1, pinn, inttypee, addrsss, keyencoded, viencoded);
   }
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator
         .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {

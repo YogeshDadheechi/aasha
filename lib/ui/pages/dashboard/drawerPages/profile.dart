@@ -382,10 +382,8 @@ class _ProfileState extends State<Profile> {
   }
 
   final aadharFrontCameraPicker = ImagePicker();
-  _pickImageFromCamera() async {
+   _pickImageFromCamera() async {
     PickedFile pickedFile = await aadharFrontCameraPicker.getImage(source: ImageSource.camera, imageQuality: 50);
-
-    /*File image = File(pickedFile.path);*/
 
     final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
 
@@ -396,16 +394,12 @@ class _ProfileState extends State<Profile> {
       dialogName = "Upload aadhar Back Pic";
       uploadAadhardialog();
 
-
-
-
-
     });
   }
 
   final aadharBackGalleryPicker = ImagePicker();
   _pickImageFromGallery2() async {
-    PickedFile pickedFile = await aadharBackGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50);
+    PickedFile pickedFile = await aadharBackGalleryPicker.getImage(source: ImageSource.gallery);
 
     /* File image = File(pickedFile.path);*/
 
@@ -443,7 +437,7 @@ class _ProfileState extends State<Profile> {
 
   final panGalleryPicker = ImagePicker();
   _pickImageFromGallery3() async {
-    PickedFile pickedFile = await panGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50);
+    PickedFile pickedFile = await panGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50,);
 
     /* File image = File(pickedFile.path);*/
 
@@ -788,7 +782,6 @@ class _ProfileState extends State<Profile> {
       "Registrationcertificatepath" : pan1,
       "txtretailerid" : id,
       "currentrole" : roll,
-
     };
 
     String body = json.encode(map);
@@ -800,7 +793,8 @@ class _ProfileState extends State<Profile> {
           "Authorization": "Bearer $token",
         },
         body: body).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
+
+        setState(() {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
@@ -810,6 +804,7 @@ class _ProfileState extends State<Profile> {
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       });
+
     });
     print(response);
 
@@ -886,17 +881,18 @@ class _ProfileState extends State<Profile> {
           "Authorization": "Bearer $token",
         },
         body: body).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
 
+        setState(() {
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+        });
 
-      });
     });
+
+
     print(response);
 
     if (response.statusCode == 201) {
@@ -2383,6 +2379,7 @@ class _ProfileState extends State<Profile> {
                                         overflow: TextOverflow.clip,
                                       ),
                                     ),
+
                                     Expanded(
                                       child:dobDate1.length <1  ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,

@@ -42,9 +42,7 @@ class _DmtPayState extends State<DmtPay> {
   bool panvisi = false;
   bool btnclick = false;
   bool _isloading = false;
-
   bool _validate = false;
-
   bool idpr = true;
   int aadharnaun,pannummm;
   bool amnt = false;
@@ -55,10 +53,9 @@ class _DmtPayState extends State<DmtPay> {
   var imagepath;
   Position _currentPosition;
   String adhrrr,pancc;
-
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
   String sendnum;
-
+  var acccno,ifscodee,amountt,bnknamee,dateortime,statuss,bnkrrid,txnidd;
   TextEditingController amount = TextEditingController();
   TextEditingController reamount = TextEditingController();
   TextEditingController servicefee = TextEditingController();
@@ -71,9 +68,7 @@ class _DmtPayState extends State<DmtPay> {
     var token = await storage.read(key: "accessToken");
 
     try{
-
-      var uri =
-      new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
+      var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
         "umm": userid,
         "snn": num,
         "fggg": ifsc,
@@ -117,23 +112,21 @@ class _DmtPayState extends State<DmtPay> {
 
       if (response.statusCode == 200) {
 
+        setState(() {
+          _isloading = false;
+        });
 
         var data = json.decode(response.body);
-        var accno = data["Accountno"];
-        var ifscode = data["Ifsccode"];
-        var amount = data["TotalAmount"].toString();
-        var bnkname = data["BankName"];
-        var dateortime = data["Time"];
+        acccno = data["Accountno"];
+        ifscodee = data["Ifsccode"];
+        amountt = data["TotalAmount"].toString();
+        bnknamee = data["BankName"];
+        dateortime = data["Time"];
         var detsils = data["data"];
-        var status = detsils[0]["Status"];
-        var bnkrrid = detsils[0]["bankrefid"];;
+        statuss = detsils[0]["Status"];
+        bnkrrid = detsils[0]["bankrefid"];
 
-        _isloading = false;
-
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnkname,accnum:accno ,bankrrn: bnkrrid,status: status,ifsc: ifscode,date: dateortime,mode: widget.mode,amount: amount,sservicefee: servicefee.text,name: widget.name,)),);
-
-
+        Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
       } else {
         _isloading = false;
@@ -145,6 +138,139 @@ class _DmtPayState extends State<DmtPay> {
 
     }
 
+  }
+
+  Future<void> sendmoneyapi2(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+      var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
+        "umm": userid,
+        "snn": num,
+        "fggg": ifsc,
+        "eee": benefiid,
+        "ttt":amunt,
+        "nnn": dmtpin,
+        "nttt": accno,
+        "peee": mode,
+        "nbb": devicid,
+        "bnm":bnkname,
+        "kyc": aadharcard.text,
+        "ip": ipaddr,
+        "mac": pancard.text,
+        "ottp": servicefee.text,
+        "Devicetoken": city,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": model,
+        "Address":address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":intype,
+        "value1":key,
+        "value2":iv
+      });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 12), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+
+        setState(() {
+          _isloading = false;
+        });
+
+        var data = json.decode(response.body);
+        acccno = data["Accountno"];
+        ifscodee = data["Ifsccode"];
+        amountt = data["TotalAmount"].toString();
+        bnknamee = data["BankName"];
+        dateortime = data["Time"];
+        var detsils = data["data"];
+        statuss = detsils[0]["Status"];
+        bnkrrid = detsils[0]["bankrefid"];
+        txnidd = detsils[0]["txnids"];
+
+
+
+
+        _pickImageFromCamera3();
+
+        /*Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+*/
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+    }
+
+  }
+
+
+  Future<void> uploadpic(String imagepath) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var userid = await storage.read(key: "userId");
+
+
+    var url =
+    new Uri.https("test.vastwebindia.com", "/api/user/MoneyTransfer_Image_Upload");
+    Map map = {
+      "Imps_photo_images" : imagepath,
+      "txtretailerid" : userid,
+      "txn_ids" : "A210807100741SSYD",
+
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token",
+        },
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+    print(response);
+
+    if (response.statusCode == 201) {
+      var dataa = json.decode(response.body);
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+
+
+    } else {
+      throw Exception('Failed');
+    }
   }
 
   void getdata()async{
@@ -169,6 +295,7 @@ class _DmtPayState extends State<DmtPay> {
   final uploadimage = ImagePicker();
 
   _pickImageFromCamera3() async {
+
     PickedFile pickedFile = await uploadimage.getImage(source: ImageSource.camera, imageQuality: 50);
 
    try{
@@ -176,7 +303,7 @@ class _DmtPayState extends State<DmtPay> {
      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
      imagepath = base64Encode(bytes1);
 
-     sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+     uploadpic(imagepath);
 
    }catch(e){
 
@@ -208,7 +335,7 @@ class _DmtPayState extends State<DmtPay> {
 
     return AppBarWidget(
         title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/BBPS.png',
+          svgImage: 'assets/pngImages/money-transfer.png',
           topText: "Selected Information",
           selectedItemName: "Money Transfer",
         ),
@@ -242,7 +369,7 @@ class _DmtPayState extends State<DmtPay> {
                                     SizedBox(
                                       width: 24,
                                       child: widget.mode == "IMPS" ? Image(
-                                        image: AssetImage("assets/pngImages/UPI.png",),
+                                        image: AssetImage("assets/pngImages/money-transfer.png",),
                                       ): Icon(Icons.account_balance_sharp,color: PrimaryColor,size: 22,),
                                     ),
                                     Text(widget.mode,textAlign: TextAlign.left,
@@ -580,7 +707,6 @@ class _DmtPayState extends State<DmtPay> {
                         onChange: (String val){
 
                           if(val.length > 4){
-
                             setState(() {
                               trnoin = true;
                             });
@@ -588,8 +714,8 @@ class _DmtPayState extends State<DmtPay> {
                             setState(() {
                               trnoin = false;
                             });
-
                           }
+
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -765,7 +891,7 @@ class _DmtPayState extends State<DmtPay> {
                                 _isloading = true;
                                 _validate = false;
                               });
-                              _pickImageFromCamera3();
+                              sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
                             }else if(pancc == "true" && pannummm == 10){
 
@@ -773,7 +899,7 @@ class _DmtPayState extends State<DmtPay> {
                                 _isloading = true;
                                 _validate = false;
                               });
-                              _pickImageFromCamera3();
+                              sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
                             }else {
 
@@ -893,6 +1019,71 @@ class _DmtPayState extends State<DmtPay> {
 
 
     sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
+
+  }
+
+  void sendmoneydetails2(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
+
+
+    final storage = new FlutterSecureStorage();
+    var userid = await storage.read(key: "userId");
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(userid, iv: iv);
+    final encrypted2 =encrypter.encrypt(num, iv: iv);
+    final encrypted3 =encrypter.encrypt(ifsc, iv: iv);
+    final encrypted4 =encrypter.encrypt(benefiid, iv: iv);
+    final encrypted5 =encrypter.encrypt(dmtpin, iv: iv);
+    final encrypted6 =encrypter.encrypt(accno, iv: iv);
+    final encrypted7 =encrypter.encrypt(mode, iv: iv);
+    final encrypted8 =encrypter.encrypt(devicid, iv: iv);
+    final encrypted9 =encrypter.encrypt(bnkname, iv: iv);
+    final encrypted10 =encrypter.encrypt(ipaddr, iv: iv);
+    final encrypted11 =encrypter.encrypt(lat, iv: iv);
+    final encrypted12 =encrypter.encrypt(long, iv: iv);
+    final encrypted13 =encrypter.encrypt(model, iv: iv);
+    final encrypted14 =encrypter.encrypt(address, iv: iv);
+    final encrypted15 =encrypter.encrypt(city, iv: iv);
+    final encrypted16 =encrypter.encrypt(postcode, iv: iv);
+    final encrypted17 =encrypter.encrypt(intype, iv: iv);
+
+
+
+    String useridd = encrypted1.base64;
+    String numberr = encrypted2.base64;
+    String ifscc = encrypted3.base64;
+    String benefiiddd = encrypted4.base64;
+    String dmtpinnn = encrypted5.base64;
+    String accnooo = encrypted6.base64;
+    String modeee = encrypted7.base64;
+    String deviceiddd = encrypted8.base64;
+    String bnknameee = encrypted9.base64;
+    String ipadddrrr = encrypted10.base64;
+    String lattt = encrypted11.base64;
+    String longgg = encrypted12.base64;
+    String modellll = encrypted13.base64;
+    String adresss = encrypted14.base64;
+    String cityyyy = encrypted15.base64;
+    String postall = encrypted16.base64;
+    String intttyp = encrypted17.base64;
+
+
+    sendmoneyapi2(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
 
   }
 

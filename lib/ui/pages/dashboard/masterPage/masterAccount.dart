@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFund%20TransferReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFundReceive.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterOutStanding.dart';
@@ -284,7 +285,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Ledger",style: style,),
+                                                Text("Credit Report",style: style,),
                                               ],
                                             ),
                                           ),
@@ -474,6 +475,7 @@ class _MasterAccountState extends State<MasterAccount> {
                               margin: EdgeInsets.only(top: 15),
                               child: MainButton(
                                 onPressed: (){
+                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterCreditReport())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterIncomeReport())):
                                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundTraReport())):
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundReceive())):
@@ -483,7 +485,7 @@ class _MasterAccountState extends State<MasterAccount> {
 
                                 },
                                 btnText: check ? "Day & Month Book":
-                                check1 ? "Ledger":
+                                check1 ? "Credit Report":
                                 check2 ? "Day Earn":
                                 check3 ? "Add Money History":
                                 check4 ? "Fund Transfer History":

@@ -75,9 +75,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     String token = a;
 
 
-
     try{
-
 
       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;

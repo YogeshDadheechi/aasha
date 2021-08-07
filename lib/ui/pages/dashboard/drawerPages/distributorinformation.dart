@@ -7,7 +7,6 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:url_launcher/url_launcher.dart';
 
-import '../DealerMainPage.dart';
 import '../dashboard.dart';
 
 class DistributorInformation extends StatefulWidget {

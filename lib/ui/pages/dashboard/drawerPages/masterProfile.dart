@@ -139,7 +139,7 @@ class _MasterProfileState extends State<MasterProfile> {
     String token = a;
 
     var url = new Uri.http("api.vastwebindia.com", "/api/master/Profile", {
-      "dlmid": masterid,
+      "MDID": masterid,
     });
     final http.Response response = await http.get(
       url,
@@ -258,7 +258,7 @@ class _MasterProfileState extends State<MasterProfile> {
     String token = a;
 
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/UpdateDealerProfile");
+    new Uri.http("api.vastwebindia.com", "/api/data/UpdateMasterProfile");
 
     Map map = {
       "Name": name3,

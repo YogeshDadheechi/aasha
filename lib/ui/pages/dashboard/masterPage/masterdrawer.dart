@@ -5,7 +5,6 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
-import 'package:myapp/ui/pages/dashboard/drawerPages/distributorinformation.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/masterProfile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
@@ -27,8 +26,8 @@ ScrollController scroll = ScrollController();
 
 class _MyDrawerMasterState extends State<MyDrawerMaster> {
 
-  /* String referlcode = "";
-  String dpPicture = "";
+  String masterReferlcode = "";
+  String masterDpPicture = "";
 
 
   @override
@@ -36,32 +35,40 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
     // TODO: implement initState
     super.initState();
     refrcode();
-    dpPhoto();
+    masterDpPhoto();
   }
 
   void refrcode()async{
 
     final prefs = await SharedPreferences.getInstance();
-    referlcode = prefs.getString("referlcode");
+    masterReferlcode = prefs.getString("referlcode");
     setState(() {
-      referlcode;
+      masterReferlcode;
 
 
     });
 
   }
 
-  void dpPhoto()async{
 
-    final prefs = await SharedPreferences.getInstance();
-    dpPicture = prefs.getString('dpPhoto');
+  void masterDpPhoto()async{
     setState(() {
-      dpPicture;
+      blTest1 = true;
+    });
+    await Future.delayed(const Duration(seconds: 1), ()
+    async {
 
-
+      final prefs = await SharedPreferences.getInstance();
+      masterDpPicture = prefs.getString('masterDpPhoto');
+      setState(() {
+        masterDpPicture;
+      });
+      blTest1 = false;
     });
 
-  }*/
+  }
+
+  bool blTest1 = false;
 
 
   @override
@@ -140,13 +147,16 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                   Container(
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(50),
-                                      child: Image(
+                                      child:blTest1 ? SizedBox(
+                                          height:30,width: 30,child: CircularProgressIndicator(color: SecondaryColor,)):Image(
                                         height: 50,
                                         width: 50,
                                         fit: BoxFit.cover,
-                                        image: AssetImage('assets/pngImages/mobile-phone.png'),
+                                        image: NetworkImage(
+                                            "https://test.vastwebindia.com/" + masterDpPicture,scale: 1),
                                       ),
                                     ),
+
                                   ),
                                   Expanded(
                                     child: Container(
@@ -297,29 +307,6 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text("Company Info",
-                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
-                                  ),
-                                ),
-                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        Divider(height: 1,),
-                        TextButton(
-                          onPressed: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (_) => DistributorInformation()));
-
-                          },
-                          child: Container(
-                            margin: EdgeInsets.only(left: 8),
-                            child: Row(
-                              children: [
-                                Icon(Icons.account_box,color: SecondaryColor,),
-                                SizedBox(width: 14,),
-                                Expanded(
-                                  child: Text("Distributor Info",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

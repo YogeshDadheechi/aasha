@@ -193,7 +193,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Bank",{
+    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Wallet",{
       "walletnm" : walletname,
       "walletno" : walletno,
       "walletholdername" : walletHolder,

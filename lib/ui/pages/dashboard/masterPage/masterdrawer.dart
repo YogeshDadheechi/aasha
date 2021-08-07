@@ -1,16 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/distributorinformation.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
-import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/masterProfile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
 import 'package:myapp/ui/pages/login/login.dart';
@@ -131,7 +128,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                             ),
                             onPressed: (){
                               Navigator.push(context,
-                                  MaterialPageRoute(builder: (_) => Profile())
+                                  MaterialPageRoute(builder: (_) => MasterProfile())
                               );
                             },
                             child: Container(

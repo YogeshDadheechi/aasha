@@ -35,19 +35,14 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
 
 
-  Future<void> masterdetails() async {
+  String mainBalance = "";
 
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> masteruserdetails() async {
+
     final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-    var b = await storage.read(key: "userId");
+    var token = await storage.read(key: "accessToken");
 
-    String token = a;
-    String userid = b;
-
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/RemainAmount",{
-      "ID":userid,
-    });
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -70,16 +65,58 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      balance = dataa["RemainBal"].toString();
+      var data = dataa["data"];
+      var keyy = data["kkkk"];
+      var vii = data["vvvv"];
+      var remainbal = data["remainbal"];
+      var firm = data["frmanems"];
+      var photto = data["photo"];
+
+      var keee = base64.decode(keyy);
+      var viii = base64.decode(vii);
+
+      String keySTR = utf8.decode(keee);
+      String ivSTR = utf8.decode(viii);
+
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypter = encrypt.Encrypter(
+          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+      final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firm), iv: iv);
+
+      if(photto == null){
+        photto = "";
+      }else{
+
+        final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photto), iv: iv);
+        setState(() {
+          photo = decrypted3.toString();
+        });
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+      prefs.setString('masterDpPhoto', photo);
 
 
-      setState(() {
-        balance;
-      });
-
+      mainBalance = decrypted2.toString();
+      firmname = decrypted1.toString();
     } else {
       throw Exception('Failed to load themes');
     }
+
+    setState(() {
+      mainBalance;
+      firmname;
+    });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    masteruserdetails();
 
   }
 
@@ -88,12 +125,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    masterdetails();
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -151,36 +183,9 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
                               fontSize: 8
                           ),),
                         SizedBox(height: 2,),
-                        Text(balance,style: TextStyle(color: Colors.white,fontSize: 12),),
+                        Text(mainBalance.toString(),style: TextStyle(color: Colors.white,fontSize: 12),),
                       ],
                     ),
-                  ),
-                ),
-                Container(
-                  width: 1,
-                  color: Colors.white,
-                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),),
-                Container(
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.all(5),
-                  margin: EdgeInsets.only(top: 2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Pos Wallet",
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 8
-                        ),),
-                      SizedBox(height: 2,),
-                      Text(
-                        "300",
-                        style: TextStyle(
-                            color: Colors.white,fontSize: 12
-                        ),
-                        textAlign: TextAlign.center,),
-                    ],
                   ),
                 ),
               ],
@@ -363,7 +368,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                               fontWeight: FontWeight.bold
                           ),),
                         SizedBox(height: 1,),
-                        Text(balance,style: TextStyle(color: Colors.white,fontSize: 12,fontWeight: FontWeight.bold),),
+                        Text(balance.toString(),style: TextStyle(color: Colors.white,fontSize: 12,fontWeight: FontWeight.bold),),
                       ],
                     ),
                   ),

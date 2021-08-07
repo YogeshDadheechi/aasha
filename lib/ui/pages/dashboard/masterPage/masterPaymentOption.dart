@@ -10,29 +10,8 @@ import 'masterRequestToAdmin.dart';
 
 class MasterPaymentOption extends StatefulWidget {
   final String amount;
-  final String debitcharge2;
-  final String debitnet2;
-  final String prepaidcharge2;
-  final String prepaidnet2;
-  final String rupaycharge2;
-  final String rupaynet2;
-  final String creditcharge2;
-  final String creditnet2;
-  final String netbankingcharge2;
-  final String netbankingnet2;
-  final String amexcharge2;
-  final String amexnet2;
-  final String internationalcharge2;
-  final String internationalnet2;
-  final String walletcharge2;
-  final String walletnet2;
-  final String gatewaycharge2;
-  final String gatewaynet2;
-  final String upicharge2;
-  final String upinet3;
 
-
-  const MasterPaymentOption({Key key, this.amount, this.debitcharge2, this.debitnet2, this.prepaidcharge2, this.prepaidnet2, this.rupaycharge2, this.rupaynet2, this.creditcharge2, this.creditnet2, this.netbankingcharge2, this.netbankingnet2, this.amexcharge2, this.amexnet2, this.internationalcharge2, this.internationalnet2, this.walletcharge2, this.walletnet2, this.gatewaycharge2, this.gatewaynet2, this.upicharge2, this.upinet3, }) : super(key: key);
+  const MasterPaymentOption({Key key, this.amount, }) : super(key: key);
 
 
   @override
@@ -212,68 +191,6 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                             ),
                           ],
                         ),
-                      ),
-                    ),
-
-                    Container(
-                      color: PrimaryColor.withOpacity(0.8),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    "Transaction Charges",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12
-                                    ),
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                      Text(check ? widget.upicharge2:check1 ? widget.upicharge2:check2 ? widget.creditcharge2 : check3 ? widget.debitcharge2
-                                          : check4 ? widget.netbankingcharge2 : check5 ? widget.walletcharge2 : check6 ? widget.prepaidcharge2 :"0.0" ,
-                                        style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                          ),
-
-                          Container(height: 35,width: 1,color: Colors.white,),
-
-                          Expanded(
-                            child: Container(
-                              padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    "Net Amount ",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.white
-                                    ),
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
-                                      Text(check ? widget.upinet3:check1 ? widget.upinet3:check2 ? widget.creditnet2 : check3 ? widget.debitnet2
-                                          : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white,fontSize: 16),),
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                          )
-                        ],
                       ),
                     ),
 
@@ -509,7 +426,8 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                     check4 ? "Pay By Net Banking":
                     check5 ? "Pay By Wallets":
                     check6 ? "Pay By International Card":
-                    check7 ? "Request to Admin": "Pay By UPI",
+                    check7 ? "Request to Admin":
+                    check8 ? "Request to Admin":"Pay By UPI",
                     color: SecondaryColor,
                   ),
                 ),

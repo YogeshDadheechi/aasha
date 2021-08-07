@@ -81,7 +81,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/AdminMasterBankList");
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/AdminBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -107,8 +107,6 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
       var databind1 = json.decode(response.body);
       var adminacc = databind1["adminbankllist"];
       var adminwallet = databind1["adminwalletlist"];
-      var distributerwallet = databind1["masterwalletlist"];
-      var distributerbank = databind1["masterbanklistss"];
 
       setState(() {
         masterBankname = adminacc;
@@ -458,7 +456,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
         });
   }
 
-  void dealerbankdialog() {
+  void masterbankdialog() {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -483,47 +481,60 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
               content: Container(
                 // Change as per your requirement
                 width: MediaQuery.of(context).size.width,
-                child: ListView.builder(
-                  padding: EdgeInsets.all(0),
-                  shrinkWrap: true,
-                  itemCount: masterBankname.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      visualDensity: VisualDensity(vertical: 0, horizontal: 0),
-                      isThreeLine: false,
-                      contentPadding: EdgeInsets.all(0),
-                      minVerticalPadding: 2,
-                      horizontalTitleGap: 0,
-                      onTap: () {
+                child:masterBankname.length == 0?
+                    Column(
+                      children: [
+                        Container(
+                          child: Text("No Data",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
 
-                        setState(() {
-                          masterBank1 = masterBankname[index]["banknm"];
-                          masterBankAcc = masterBankname[index]["acno"];
+                        )
+                      ],
+                    )
+                    :Column(
+                  children: [
+                    ListView.builder(
+                      padding: EdgeInsets.all(0),
+                      shrinkWrap: true,
+                      itemCount: masterBankname.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          visualDensity: VisualDensity(vertical: 0, horizontal: 0),
+                          isThreeLine: false,
+                          contentPadding: EdgeInsets.all(0),
+                          minVerticalPadding: 2,
+                          horizontalTitleGap: 0,
+                          onTap: () {
 
-                          paymentaccount = true;
-                        });
+                            setState(() {
+                              masterBank1 = masterBankname[index]["banknm"];
+                              masterBankAcc = masterBankname[index]["acno"];
 
-                        Navigator.of(context).pop();
-                      },
-                      title: Container(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text(
-                              masterBankname[index]["banknm"],
-                              textAlign: TextAlign.left,
+                              paymentaccount = true;
+                            });
+
+                            Navigator.of(context).pop();
+                          },
+                          title: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  masterBankname[index]["banknm"],
+                                  textAlign: TextAlign.left,
+                                ),
+                                Container(
+                                  height: 1,
+                                  color: PrimaryColor,
+                                  margin: EdgeInsets.only(top: 8, bottom: 0),
+                                )
+                              ],
                             ),
-                            Container(
-                              height: 1,
-                              color: PrimaryColor,
-                              margin: EdgeInsets.only(top: 8, bottom: 0),
-                            )
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -556,47 +567,59 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
               content: Container(
                 // Change as per your requirement
                 width: MediaQuery.of(context).size.width,
-                child: ListView.builder(
-                  padding: EdgeInsets.all(0),
-                  shrinkWrap: true,
-                  itemCount: masterwallet.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      visualDensity: VisualDensity(vertical: 0, horizontal: 0),
-                      isThreeLine: false,
-                      contentPadding: EdgeInsets.all(0),
-                      minVerticalPadding: 2,
-                      horizontalTitleGap: 0,
-                      onTap: () {
+                child: masterwallet.length == 0?
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          child: Text("No Data",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                        )
+                      ],
+                    ):Column(
+                  children: [
+                    ListView.builder(
+                      padding: EdgeInsets.all(0),
+                      shrinkWrap: true,
+                      itemCount: masterwallet.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          visualDensity: VisualDensity(vertical: 0, horizontal: 0),
+                          isThreeLine: false,
+                          contentPadding: EdgeInsets.all(0),
+                          minVerticalPadding: 2,
+                          horizontalTitleGap: 0,
+                          onTap: () {
 
-                        setState(() {
-                          masterwallet1 = masterwallet[index]["walletname"];
-                          masterwalletno = masterwallet[index]["walletno"];
+                            setState(() {
+                              masterwallet1 = masterwallet[index]["walletname"];
+                              masterwalletno = masterwallet[index]["walletno"];
 
-                          paymentwallet = true;
-                        });
+                              paymentwallet = true;
+                            });
 
-                        Navigator.of(context).pop();
-                      },
-                      title: Container(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text(
-                              masterwallet[index]["walletname"],
-                              textAlign: TextAlign.left,
+                            Navigator.of(context).pop();
+                          },
+                          title: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  masterwallet[index]["walletname"],
+                                  textAlign: TextAlign.left,
+                                ),
+                                Container(
+                                  height: 1,
+                                  color: PrimaryColor,
+                                  margin: EdgeInsets.only(top: 8, bottom: 0),
+                                )
+                              ],
                             ),
-                            Container(
-                              height: 1,
-                              color: PrimaryColor,
-                              margin: EdgeInsets.only(top: 8, bottom: 0),
-                            )
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -795,7 +818,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                       focusColor:PrimaryColor ,
                       padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
                       borderSide: BorderSide(width: 1,color: PrimaryColor),
-                      onPressed: dealerbankdialog,
+                      onPressed: masterbankdialog,
                       child: Container(
                         child: Row(
                           children: [

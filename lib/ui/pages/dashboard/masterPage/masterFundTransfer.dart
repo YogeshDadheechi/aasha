@@ -891,7 +891,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dlm_to_Rem_Generate_Unique_ID");
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/MD_to_DLM_Generate_Unique_ID");
     final http.Response response = await http.get(
       url,
       headers: {

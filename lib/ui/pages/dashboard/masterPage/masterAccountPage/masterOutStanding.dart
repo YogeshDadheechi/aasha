@@ -170,22 +170,28 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Container(
+                                            margin: EdgeInsets.only(bottom: 5),
                                             padding: EdgeInsets.only(bottom: 5),
+                                            decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                             child:Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text("Firm Name",style: TextStyle(fontSize: 10,),),
-                                                      Text (masterInfoReport[index]["FarmName"] == null ? "....." :masterInfoReport[index]["FarmName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                    ]),
-                                                Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text ("Date",style: TextStyle(fontSize: 10,),),
-                                                      Text (masterInfoReport[index]["date_dlm"] == null ? "0 0 0" :masterInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
-                                                    ]),
+                                                Expanded(
+                                                  child: Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Text("Firm Name",style: TextStyle(fontSize: 10,),),
+                                                        Text (masterInfoReport[index]["FarmName"] == null ? "....." :masterInfoReport[index]["FarmName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                      ]),
+                                                ),
+                                                Expanded(
+                                                  child: Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                                      children: [
+                                                        Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                        Text (masterInfoReport[index]["date_dlm"] == null ? "0 0 0" :masterInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                      ]),
+                                                ),
 
                                               ],
                                             ),
@@ -195,11 +201,8 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                             children: [
                                               Expanded(
                                                 child: Container(
-                                                  decoration: BoxDecoration(
-                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),),
-                                                  ),
                                                   child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
                                                       Text("Post Balance",style: TextStyle(fontSize: 10),),
                                                       Text("\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)

@@ -11,8 +11,6 @@ import 'package:myapp/ui/pages/dashboard/masterPage/masterTokenPurchase.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 
-import '../DealerMainPage.dart';
-
 class MasterToken extends StatefulWidget {
   const MasterToken({Key key}) : super(key: key);
 

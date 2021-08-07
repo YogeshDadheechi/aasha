@@ -422,18 +422,22 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                               child:Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: [
-                                                  Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
-                                                        Text (masterInfoReport[index]["SenderId"] == null ? "....." :masterInfoReport[index]["SenderId"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                      ]),
-                                                  Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.end,
-                                                      children: [
-                                                        Text ("Date",style: TextStyle(fontSize: 10,),),
-                                                        Text (masterInfoReport[index]["Date"] == null ? "0 0 0" :masterInfoReport[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
-                                                      ]),
+                                                  Expanded(
+                                                    child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Text("Name",style: TextStyle(fontSize: 10,),),
+                                                          Text (masterInfoReport[index]["SenderId"] == null ? "....." :masterInfoReport[index]["SenderId"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                        ]),
+                                                  ),
+                                                  Expanded(
+                                                    child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                                        children: [
+                                                          Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                          Text (masterInfoReport[index]["Date"] == null ? "0 0 0" :masterInfoReport[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                        ]),
+                                                  ),
 
                                                 ],
                                               ),

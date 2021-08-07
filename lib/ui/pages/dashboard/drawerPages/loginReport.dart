@@ -34,7 +34,9 @@ class _LoginInformationState extends State<LoginInformation> {
 
       if (userroll == "Dealer") {
         dealerLoginInfo(frmDate, toDate, spStatus);
-      } else {
+      } else if(userroll == "master") {
+        masterLoginInfo(frmDate, toDate, spStatus);
+      }else {
         loginInfoReport(frmDate, toDate, spStatus);
       }
     });
@@ -200,6 +202,52 @@ class _LoginInformationState extends State<LoginInformation> {
     String token = a;
     var url = new Uri.http(
         "api.vastwebindia.com", "/Retailer/api/data/LoginDetailsRetailer", {
+      "txt_frm_date": frmDate,
+      "txt_to_date": toDate,
+      "ddltop": spStatus,
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var report = data["Report"];
+
+      setState(() {
+        inforeport = report;
+      });
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+
+  Future<void> masterLoginInfo(String frmDate, String toDate,
+      String spStatus) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/LoginDetailsMaster", {
       "txt_frm_date": frmDate,
       "txt_to_date": toDate,
       "ddltop": spStatus,
@@ -460,9 +508,11 @@ class _LoginInformationState extends State<LoginInformation> {
                                               .split(' ')[0];
 
                                           if (userroll == "Dealer") {
-                                            dealerLoginInfo(
-                                                frmDate, toDate, spStatus);
-                                          } else {
+                                            dealerLoginInfo(frmDate, toDate, spStatus);
+                                          }else if(userroll == "master"){
+                                            masterLoginInfo(frmDate, toDate, spStatus);
+                                          }
+                                          else {
                                             loginInfoReport(
                                                 frmDate, toDate, spStatus);
                                           }

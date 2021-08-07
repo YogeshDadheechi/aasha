@@ -667,177 +667,131 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                           return Column(
                             children: [
                               Container(
+                                padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
                                 decoration: BoxDecoration(
+                                  color:Colors.white.withOpacity(0.5),
+                                  border: Border.all(width: 1,color: PrimaryColor.withOpacity(0.2)),
+                                  borderRadius: BorderRadius.circular(3),
                                   boxShadow: [
-                                    BoxShadow(
-                                      color: PrimaryColor.withOpacity(0.08),
-                                      blurRadius: .5,
-                                      spreadRadius: 1,
-                                      offset:
-                                      Offset(.0, .0), // shadow direction: bottom right
-                                    )
+                                    BoxShadow(color: PrimaryColor.withOpacity(0.2), spreadRadius: 3, blurRadius: 5, offset: Offset(0, 1),),
                                   ],
                                 ),
-                                margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                                child: Container(
-                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                      top: 0.5,bottom: 0.5),
-                                  child: Container(
-                                    color:Colors.white.withOpacity(0.5),
-                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:CrossAxisAlignment.start,
                                       children: [
-                                        Column(
-                                          crossAxisAlignment:CrossAxisAlignment.start,
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Container(
-                                              padding: EdgeInsets.only(top: 0,bottom: 5),
-                                              decoration: BoxDecoration(
-                                                  border: Border(
-                                                      bottom: BorderSide(
-                                                        color: PrimaryColor.withOpacity(0.3),
-                                                        width: 1,
-                                                      ))
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                      Text("Firm Name",style: TextStyle(fontSize: 10,),),
-                                                      Text(delHistory[index]["DealerId"] == null ? "":delHistory[index]["DealerId"],style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),)
-                                                    ],
-                                                  ),
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                      Text("Commission",style: TextStyle(fontSize: 10,),),
-                                                      Text( delHistory[index]["Commission"].toString() == null ? "": delHistory[index]["Commission"].toString(),
-                                                        overflow: TextOverflow.ellipsis,
-                                                        maxLines: 1,
-                                                        style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),
-                                                        textAlign: TextAlign.center,
-                                                      ),
-                                                    ],
-                                                  ),
+                                                  Text("Firm Name",style: TextStyle(fontSize: 10,),),
+                                                  Text(delHistory[index]["DealerId"] == null ? "":delHistory[index]["DealerId"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
                                             ),
-                                            Container(
-                                              padding: EdgeInsets.only(top: 3,bottom: 3),
-                                              decoration: BoxDecoration(
-                                                  border: Border(
-                                                      bottom: BorderSide(
-                                                        color: PrimaryColor.withOpacity(0.3),
-                                                        width: 1,
-                                                      ))
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text("Amount",style: TextStyle(fontSize: 10,),),
-                                                      Text("\u{20B9}"+ delHistory[index]["Amount"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Amount"].toString(),
-                                                        overflow: TextOverflow.ellipsis,
-                                                        maxLines: 1,
-                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                        textAlign: TextAlign.center,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            Container(
-                                              padding: EdgeInsets.only(top: 3,bottom: 3),
-                                              decoration: BoxDecoration(
-                                                  border: Border(
-                                                      bottom: BorderSide(
-                                                        color: PrimaryColor.withOpacity(0.3),
-                                                        width: 1,
-                                                      ))
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text("Date",style: TextStyle(fontSize: 10,),),
-                                                      Text( delHistory[index]["Date"].toString() == null ? "":delHistory[index]["Date"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
-                                                    ],
-                                                  ),
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text("Charge",style: TextStyle(fontSize: 10,),),
-                                                      Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
-                                                        overflow: TextOverflow.ellipsis,
-                                                        maxLines: 1,
-                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                        textAlign: TextAlign.center,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            Container(
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: Container(
-                                                      margin: EdgeInsets.only(top: 3,bottom: 3),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: [
-                                                          Text("Pre Bal",style: TextStyle(fontSize: 10,),),
-                                                          Text("\u{20B9} "+ delHistory[index]["DealerOldBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerOldBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      margin: EdgeInsets.only(top: 3,bottom: 3),
-                                                      decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                                        children: [
-                                                          Text("Post Bal",style: TextStyle(fontSize: 10,),),
-                                                          Text("\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString(),
-                                                            overflow: TextOverflow.ellipsis,
-                                                            maxLines: 1,
-                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                                            textAlign: TextAlign.center,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-
+                                                  Text("Date",style: TextStyle(fontSize: 10,),),
+                                                  Text( delHistory[index]["Date"].toString() == null ? "":delHistory[index]["Date"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
                                             ),
 
-                                            // CustomerInfo1(
-                                            //   firstText: "ID",
-                                            //   secondText: inforeport[index]["RequestId"].toString() == null ? "..." :inforeport[index]["RequestId"].toString(),
-                                            // ),
+                                          ],
+                                        ),
+                                        SizedBox(height: 1,child: Container(padding: EdgeInsets.only(top: 5,bottom: 5),color: PrimaryColor.withOpacity(0.3),),),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Expanded(
+                                              child: Container(
+                                                margin: EdgeInsets.only(top: 3,bottom: 3),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text("Pre Bal",style: TextStyle(fontSize: 10,),),
+                                                    Text("\u{20B9} "+ delHistory[index]["DealerOldBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerOldBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                alignment: Alignment.center,
+                                                margin: EdgeInsets.only(top: 3,bottom: 3),
+                                                decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)),)),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text("Post Bal",style: TextStyle(fontSize: 10,),),
+                                                    Text("\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString(),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                alignment: Alignment.center,
+                                                margin: EdgeInsets.only(top: 3,bottom: 3),
+                                                decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                child: Column(
+                                                  children: [
+                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text("\u{20B9}"+ delHistory[index]["Amount"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Amount"].toString(),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                margin: EdgeInsets.only(top: 3,bottom: 3),
+                                                decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                    Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                      style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+
                                           ],
                                         ),
 
+                                        // CustomerInfo1(
+                                        //   firstText: "ID",
+                                        //   secondText: inforeport[index]["RequestId"].toString() == null ? "..." :inforeport[index]["RequestId"].toString(),
+                                        // ),
                                       ],
                                     ),
-                                  ),
+
+                                  ],
                                 ),
                               ),
                               SizedBox(

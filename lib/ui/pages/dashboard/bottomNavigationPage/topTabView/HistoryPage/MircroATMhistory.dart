@@ -249,6 +249,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
 
     retid();
   }
+
   void retid() async{
 
     final storage = new FlutterSecureStorage();
@@ -298,7 +299,6 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                     color: PrimaryColor.withOpacity(0.8),
                                     padding: EdgeInsets.only(top: 5,bottom: 2,right: 10,left: 10), child: Column(
                                     children: [
-
                                       Container(
                                         padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                                         decoration: BoxDecoration(
@@ -409,7 +409,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                       labelText: "Service Mode",
                                                       labelStyle: TextStyle(color: Colors.white),
                                                     ),
-                                                    items:["All Transaction","Ac/c Verification","IMPS","NEFT","UPI","Wallet"].map((item) {
+                                                    items:["All","Microatm","Cash & Pos","Purchase","Balance Check"].map((item) {
                                                       return new DropdownMenuItem(
                                                         child:   Text(item,style: TextStyle(color: Colors.white),),
                                                         value: item,
@@ -418,32 +418,32 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                         [],
                                                     onChanged: (String val) {
 
-                                                      if(val == "All Transaction"){
+                                                      if(val == "All"){
 
                                                         setState(() {
                                                           paymode = "ALL";
                                                         });
 
-                                                      }else if(val == "Ac/c Verification"){
+                                                      }else if(val == "Microatm"){
 
                                                         setState(() {
-                                                          paymode = "IMPS_VERIFY";
+                                                          paymode = "microatm";
                                                         });
 
-                                                      }else if(val == "IMPS"){
+                                                      }else if(val == "Cash & Pos"){
 
                                                         setState(() {
-                                                          paymode = "IMPS";
+                                                          paymode = "cash";
                                                         });
-                                                      }else if(val == "NEFT"){
+                                                      }else if(val == "Purchase"){
 
                                                         setState(() {
-                                                          paymode = "Online";
+                                                          paymode = "purchase";
                                                         });
-                                                      }else if(val == "Wallet"){
+                                                      }else if(val == "Balance Check"){
 
                                                         setState(() {
-                                                          paymode = "Wallet";
+                                                          paymode = "balance";
                                                         });
                                                       }
 

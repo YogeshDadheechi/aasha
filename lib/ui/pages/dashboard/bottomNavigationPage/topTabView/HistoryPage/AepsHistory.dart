@@ -803,7 +803,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                   Row(
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      items[index]["Status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "M_Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "Failed" ?Icon(Icons.dangerous,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/Check-Bal.png', height:16,width: 16,),
+                                                      items[index]["Status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "M_Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "Failed" ?Icon(Icons.dangerous,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/balanceinq.png', height:16,width: 16,),
 
                                                       Padding(
                                                         padding: const EdgeInsets.only(left: 3),

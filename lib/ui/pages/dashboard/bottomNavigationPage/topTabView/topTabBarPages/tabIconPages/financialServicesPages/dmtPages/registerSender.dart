@@ -248,144 +248,144 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                 children: [
                   StickyHeader(
                     header: Container(
-                      color: Colors.white,
-                      child: Container(
-                        color: PrimaryColor.withOpacity(0.9),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                border:
-                                    Border.all(width: 1, color: PrimaryColor),
-                                color: PrimaryColor.withOpacity(0.5),
-                                borderRadius: BorderRadius.only(
-                                  bottomRight: Radius.circular(2),
-                                  bottomLeft: Radius.circular(2),
-                                ),
+                    color: Colors.white,
+                    child: Container(
+                      color: PrimaryColor.withOpacity(0.9),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              border:
+                              Border.all(width: 1, color: PrimaryColor),
+                              color: PrimaryColor.withOpacity(0.5),
+                              borderRadius: BorderRadius.only(
+                                bottomRight: Radius.circular(2),
+                                bottomLeft: Radius.circular(2),
                               ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      alignment: Alignment.centerLeft,
-                                      child: TextButton(
-                                        onPressed: () =>
-                                            Navigator.of(context).pop(),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              children: [
-                                                SizedBox(
+                            ),
+                            child: Row(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton(
+                                      onPressed: () =>
+                                          Navigator.of(context).pop(),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                            children: [
+                                              SizedBox(
                                                   width: 16,
-                                                    child: Image(image: AssetImage("assets/pngImages/back.png"))),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Hi",
-                                                  style: TextStyle(
-                                                      color: SecondaryColor,
-                                                      fontSize: 14,fontWeight: FontWeight.bold),
-                                                )
-                                              ],
-                                            ),
-                                            Container(
-                                              width: 160,
-                                              child: Text(
-                                                sendname,
-                                                style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 16),
-                                                overflow: TextOverflow.ellipsis,
+                                                  child: Image(image: AssetImage("assets/pngImages/back.png"))),
+                                              SizedBox(
+                                                width: 3,
                                               ),
+                                              Text(
+                                                "Hi",
+                                                style: TextStyle(
+                                                    color: SecondaryColor,
+                                                    fontSize: 14,fontWeight: FontWeight.bold),
+                                              )
+                                            ],
+                                          ),
+                                          Container(
+                                            width: 160,
+                                            child: Text(
+                                              sendname,
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 16),
+                                              overflow: TextOverflow.ellipsis,
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
-                                  Expanded(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          width: 1,
-                                          height: 48,
-                                          color: color,
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            padding: EdgeInsets.only(
-                                              top: 10,
-                                              bottom: 0,
-                                            ),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                Text(
-                                                  "Monthly Limit".toUpperCase(),
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: 1,
+                                        height: 48,
+                                        color: color,
+                                      ),
+                                      Expanded(
+                                        child: Container(
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                            bottom: 0,
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                "Monthly Limit".toUpperCase(),
+                                                style: TextStyle(
+                                                    color: colorWhite,
+                                                    fontSize: 9),
+                                              ),
+                                              Text(consumelimit,
                                                   style: TextStyle(
                                                       color: colorWhite,
-                                                      fontSize: 9),
-                                                ),
-                                                Text(consumelimit,
-                                                    style: TextStyle(
-                                                        color: colorWhite,
-                                                        fontSize: 18))
-                                              ],
-                                            ),
+                                                      fontSize: 18))
+                                            ],
                                           ),
                                         ),
-                                        Container(
-                                          width: 1,
-                                          height: 48,
-                                          color: color,
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            alignment: Alignment.centerRight,
-                                            padding: EdgeInsets.only(
-                                              top: 10,
-                                              bottom: 0,
-                                            ),
-                                            margin: EdgeInsets.only(right: 10),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  "Remain Limit".toUpperCase(),
+                                      ),
+                                      Container(
+                                        width: 1,
+                                        height: 48,
+                                        color: color,
+                                      ),
+                                      Expanded(
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                            bottom: 0,
+                                          ),
+                                          margin: EdgeInsets.only(right: 10),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                "Remain Limit".toUpperCase(),
+                                                style: TextStyle(
+                                                    color: colorWhite,
+                                                    fontSize: 9),
+                                              ),
+                                              Text(remainlimit,
                                                   style: TextStyle(
                                                       color: colorWhite,
-                                                      fontSize: 9),
-                                                ),
-                                                Text(remainlimit,
-                                                    style: TextStyle(
-                                                        color: colorWhite,
-                                                        fontSize: 18))
-                                              ],
-                                            ),
+                                                      fontSize: 18))
+                                            ],
                                           ),
-                                        )
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
                             ),
-                            /*Container(
+                          ),
+                          /*Container(
                             alignment: Alignment.centerLeft,
                             margin: EdgeInsets.only(top: 10,left: 10, right: 10),
                             child: Text(
@@ -393,659 +393,662 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                               style: TextStyle(color: Colors.white, fontSize: 16),
                             ),
                           ),*/
-                            Container(
-                              child: Column(
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(
-                                        left: 10, right: 10, top: 20),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: editText
-                                              ? Container(
-                                                  color: PrimaryColor,
-                                                  child: TextFormField(
-                                                    maxLength: 10,
-                                                    controller: editsennumber,
-                                                    cursorColor: Colors.white,
-                                                    keyboardType:
-                                                        TextInputType.number,
-                                                    buildCounter: (BuildContext
-                                                                context,
-                                                            {int currentLength,
-                                                            int maxLength,
-                                                            bool isFocused}) =>
-                                                        null,
-                                                    textCapitalization:
-                                                        TextCapitalization
-                                                            .words,
-                                                    decoration: InputDecoration(
-                                                      focusedBorder:
-                                                          OutlineInputBorder(
-                                                        borderSide: BorderSide(
-                                                            width: 1,
-                                                            color: color),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(2),
-                                                      ),
-                                                      border:
-                                                          OutlineInputBorder(
-                                                        borderSide: BorderSide(
-                                                            width: 1,
-                                                            color: color),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(2),
-                                                      ),
-                                                      enabledBorder:
-                                                          OutlineInputBorder(
-                                                        borderSide: BorderSide(
-                                                            width: 1,
-                                                            color: color),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(2),
-                                                      ),
-                                                      disabledBorder:
-                                                          OutlineInputBorder(
-                                                        borderSide: BorderSide(
-                                                            width: 1,
-                                                            color: color),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(2),
-                                                      ),
-                                                      contentPadding:
-                                                          EdgeInsets.only(
-                                                              left: 10,
-                                                              right: 16,
-                                                              top: 15,
-                                                              bottom: 15),
-                                                      hintText:
-                                                          "Enter Mobile No",
-                                                      labelStyle: labelStyle,
-                                                      fillColor: Colors.white,
-                                                      hintStyle: labelStyle,
-                                                      suffixIcon: SizedBox(
-                                                        height: 20,
-                                                        width: 30,
-                                                        child: Container(
-                                                          margin:
-                                                              EdgeInsets.only(
-                                                                  right: 10,
-                                                                  top: 10,
-                                                                  bottom: 10,
-                                                                  left: 5),
-                                                          color: Colors.white
-                                                              .withOpacity(0.3),
-                                                          child: TextButton(
-                                                            style: ButtonStyle(
-                                                              shape: MaterialStateProperty
-                                                                  .all<
-                                                                      RoundedRectangleBorder>(
-                                                                RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              30),
-                                                                ),
-                                                              ),
-                                                              padding:
-                                                                  MaterialStateProperty.all(
-                                                                      EdgeInsets
-                                                                          .zero),
-                                                            ),
-                                                            child: loader
-                                                                ? SizedBox(
-                                                                    width: 15,
-                                                                    height: 15,
-                                                                    child:
-                                                                        CircularProgressIndicator(
-                                                                      valueColor:
-                                                                          AlwaysStoppedAnimation<Color>(
-                                                                              SecondaryColor),
-                                                                      strokeWidth:
-                                                                          2,
-                                                                    ),
-                                                                  )
-                                                                : Icon(
-                                                                    Icons
-                                                                        .swap_horiz_outlined,
-                                                                    color: Colors
-                                                                        .white,
-                                                                    size: 30,
-                                                                  ),
-                                                            onPressed: () {
-                                                              setState(() {
-                                                                editText =
-                                                                    false;
-                                                              });
-                                                            },
-                                                          ),
+                          Container(
+                            child: Column(
+                              children: [
+                                Container(
+                                  margin: EdgeInsets.only(
+                                      left: 10, right: 10, top: 20),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                        child: editText
+                                            ? Container(
+                                          color: PrimaryColor,
+                                          child: TextFormField(
+                                            maxLength: 10,
+                                            controller: editsennumber,
+                                            cursorColor: Colors.white,
+                                            keyboardType:
+                                            TextInputType.number,
+                                            buildCounter: (BuildContext
+                                            context,
+                                                {int currentLength,
+                                                  int maxLength,
+                                                  bool isFocused}) =>
+                                            null,
+                                            textCapitalization:
+                                            TextCapitalization
+                                                .words,
+                                            decoration: InputDecoration(
+                                              focusedBorder:
+                                              OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                    width: 1,
+                                                    color: color),
+                                                borderRadius:
+                                                BorderRadius
+                                                    .circular(2),
+                                              ),
+                                              border:
+                                              OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                    width: 1,
+                                                    color: color),
+                                                borderRadius:
+                                                BorderRadius
+                                                    .circular(2),
+                                              ),
+                                              enabledBorder:
+                                              OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                    width: 1,
+                                                    color: color),
+                                                borderRadius:
+                                                BorderRadius
+                                                    .circular(2),
+                                              ),
+                                              disabledBorder:
+                                              OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                    width: 1,
+                                                    color: color),
+                                                borderRadius:
+                                                BorderRadius
+                                                    .circular(2),
+                                              ),
+                                              contentPadding:
+                                              EdgeInsets.only(
+                                                  left: 10,
+                                                  right: 16,
+                                                  top: 15,
+                                                  bottom: 15),
+                                              hintText:
+                                              "Enter Mobile No",
+                                              labelStyle: labelStyle,
+                                              fillColor: Colors.white,
+                                              hintStyle: labelStyle,
+                                              suffixIcon: SizedBox(
+                                                height: 20,
+                                                width: 30,
+                                                child: Container(
+                                                  margin:
+                                                  EdgeInsets.only(
+                                                      right: 10,
+                                                      top: 10,
+                                                      bottom: 10,
+                                                      left: 5),
+                                                  color: Colors.white
+                                                      .withOpacity(0.3),
+                                                  child: TextButton(
+                                                    style: ButtonStyle(
+                                                      shape: MaterialStateProperty
+                                                          .all<
+                                                          RoundedRectangleBorder>(
+                                                        RoundedRectangleBorder(
+                                                          borderRadius:
+                                                          BorderRadius
+                                                              .circular(
+                                                              30),
                                                         ),
                                                       ),
+                                                      padding:
+                                                      MaterialStateProperty.all(
+                                                          EdgeInsets
+                                                              .zero),
                                                     ),
-                                                    onChanged: (value) {
-                                                      if (value.length == 10) {
-                                                        setState(() {
-                                                          loader = true;
-                                                        });
-                                                        checksendernumber(
-                                                            editsennumber.text);
-                                                      } else {
-                                                        setState(() {
-                                                          loader = false;
-                                                        });
-                                                      }
+                                                    child: loader
+                                                        ? SizedBox(
+                                                      width: 15,
+                                                      height: 15,
+                                                      child:
+                                                      CircularProgressIndicator(
+                                                        valueColor:
+                                                        AlwaysStoppedAnimation<Color>(
+                                                            SecondaryColor),
+                                                        strokeWidth:
+                                                        2,
+                                                      ),
+                                                    )
+                                                        : Icon(
+                                                      Icons
+                                                          .swap_horiz_outlined,
+                                                      color: Colors
+                                                          .white,
+                                                      size: 30,
+                                                    ),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                        editText =
+                                                        false;
+                                                      });
                                                     },
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            onChanged: (value) {
+                                              if (value.length == 10) {
+                                                setState(() {
+                                                  loader = true;
+                                                });
+                                                checksendernumber(
+                                                    editsennumber.text);
+                                              } else {
+                                                setState(() {
+                                                  loader = false;
+                                                });
+                                              }
+                                            },
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 16,
+                                                letterSpacing: 1),
+                                          ),
+                                        )
+                                            : Container(
+                                          padding: EdgeInsets.only(
+                                              left: 10,
+                                              right: 0,
+                                              top: 1,
+                                              bottom: 1),
+                                          color: PrimaryColor,
+                                          child: Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                  child: Text(
+                                                    sendnum,
                                                     style: TextStyle(
                                                         color: Colors.white,
                                                         fontSize: 16,
                                                         letterSpacing: 1),
-                                                  ),
-                                                )
-                                              : Container(
-                                                  padding: EdgeInsets.only(
-                                                      left: 10,
-                                                      right: 0,
-                                                      top: 1,
-                                                      bottom: 1),
-                                                  color: PrimaryColor,
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                          child: Text(
-                                                        sendnum,
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 16,
-                                                            letterSpacing: 1),
-                                                      )),
-                                                      Container(
-                                                        margin: EdgeInsets.only(
-                                                            right: 10,
-                                                            top: 10,
-                                                            bottom: 10),
-                                                        child: Container(
-                                                          height: 28,
-                                                          width: 33,
-                                                          color: Colors.white
-                                                              .withOpacity(0.2),
-                                                          child: TextButton(
-                                                            style: ButtonStyle(
-                                                              shape: MaterialStateProperty
-                                                                  .all<
-                                                                      RoundedRectangleBorder>(
-                                                                RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              30),
-                                                                ),
-                                                              ),
-                                                              padding:
-                                                                  MaterialStateProperty.all(
-                                                                      EdgeInsets
-                                                                          .zero),
-                                                            ),
-                                                            child: Icon(
-                                                              Icons
-                                                                  .swap_horiz_outlined,
-                                                              color:
-                                                                  Colors.white,
-                                                              size: 30,
-                                                            ),
-                                                            onPressed: () {
-                                                              setState(() {
-                                                                editText = true;
-                                                                loader = false;
-                                                              });
-                                                            },
-                                                          ),
+                                                  )),
+                                              Container(
+                                                margin: EdgeInsets.only(
+                                                    right: 10,
+                                                    top: 10,
+                                                    bottom: 10),
+                                                child: Container(
+                                                  height: 28,
+                                                  width: 33,
+                                                  color: Colors.white
+                                                      .withOpacity(0.2),
+                                                  child: TextButton(
+                                                    style: ButtonStyle(
+                                                      shape: MaterialStateProperty
+                                                          .all<
+                                                          RoundedRectangleBorder>(
+                                                        RoundedRectangleBorder(
+                                                          borderRadius:
+                                                          BorderRadius
+                                                              .circular(
+                                                              30),
                                                         ),
+                                                      ),
+                                                      padding:
+                                                      MaterialStateProperty.all(
+                                                          EdgeInsets
+                                                              .zero),
+                                                    ),
+                                                    child: Icon(
+                                                      Icons
+                                                          .swap_horiz_outlined,
+                                                      color:
+                                                      Colors.white,
+                                                      size: 30,
+                                                    ),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                        editText = true;
+                                                        loader = false;
+                                                      });
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 8,
+                                      ),
+                                      Container(
+                                          color: SecondaryColor,
+                                          child: TextButton(
+                                            style: ButtonStyle(
+                                              shape:
+                                              MaterialStateProperty.all<
+                                                  RoundedRectangleBorder>(
+                                                RoundedRectangleBorder(
+                                                    borderRadius:
+                                                    BorderRadius.zero,
+                                                    side: BorderSide(
+                                                        width: 0,
+                                                        color: Colors
+                                                            .transparent)),
+                                              ),
+                                              padding:
+                                              MaterialStateProperty.all(
+                                                  EdgeInsets.zero),
+                                            ),
+                                            child: Visibility(
+                                              maintainSize: false,
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                    children: [
+                                                      Icon(
+                                                        Icons.add_box_sharp,
+                                                        color: Colors.white,
+                                                        size: 14,
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1,
+                                                      ),
+                                                      Text(
+                                                        "Add".toUpperCase(),
+                                                        style: TextStyle(
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                            FontWeight
+                                                                .bold,
+                                                            color:
+                                                            Colors.white),
                                                       ),
                                                     ],
                                                   ),
-                                                ),
-                                        ),
-                                        SizedBox(
-                                          width: 8,
-                                        ),
-                                        Container(
-                                            color: SecondaryColor,
-                                            child: TextButton(
-                                              style: ButtonStyle(
-                                                shape:
-                                                    MaterialStateProperty.all<
-                                                        RoundedRectangleBorder>(
-                                                  RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.zero,
-                                                      side: BorderSide(
-                                                          width: 0,
-                                                          color: Colors
-                                                              .transparent)),
-                                                ),
-                                                padding:
-                                                    MaterialStateProperty.all(
-                                                        EdgeInsets.zero),
+                                                  Text(
+                                                    "Account".toUpperCase(),
+                                                    style: TextStyle(
+                                                        fontSize: 9,
+                                                        color: Colors.white),
+                                                  ),
+                                                ],
                                               ),
-                                              child: Visibility(
-                                                maintainSize: false,
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Icon(
-                                                          Icons.add_box_sharp,
-                                                          color: Colors.white,
-                                                          size: 14,
-                                                        ),
-                                                        SizedBox(
-                                                          width: 1,
-                                                        ),
-                                                        Text(
-                                                          "Add".toUpperCase(),
-                                                          style: TextStyle(
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              color:
-                                                                  Colors.white),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    Text(
-                                                      "Account".toUpperCase(),
-                                                      style: TextStyle(
-                                                          fontSize: 9,
-                                                          color: Colors.white),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              onPressed: () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          Addnewbeneficiary()),
-                                                );
-                                              },
-                                            )),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                    content: Container(
-                        margin: EdgeInsets.only(top: 10),
-                        child: Container(
-                          child: ListView.builder(
-                              padding: EdgeInsets.all(0),
-                              shrinkWrap: true,
-                              controller: scollable,
-                              itemCount: benificiarylist.length,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  decoration: BoxDecoration(
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: PrimaryColor.withOpacity(0.08),
-                                        blurRadius: .5,
-                                        spreadRadius: 1,
-                                        offset: Offset(.0,
-                                            .0), // shadow direction: bottom right
-                                      )
+                                            ),
+                                            onPressed: () {
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        Addnewbeneficiary()),
+                                              );
+                                            },
+                                          )),
                                     ],
                                   ),
-                                  margin: EdgeInsets.only(
-                                      left: 10, right: 10, top: 0, bottom: 10),
-                                  child: Container(
-                                    margin: EdgeInsets.only(
-                                        left: 0.5,
-                                        right: 0.5,
-                                        top: 0.5,
-                                        bottom: 0.5),
-                                    child: Container(
-                                      color: Colors.white.withOpacity(0.5),
-                                      padding: EdgeInsets.only(
-                                          top: 5, bottom: 0, left: 5, right: 5),
-                                      child: Column(
-                                        children: [
-                                          SizedBox(
-                                            height: 45,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: 20,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                    content: benificiarylist.length == 0 ? Container(
+                    margin: EdgeInsets.only(top: 50),
+                    child: Center(child: CircularProgressIndicator(
+                      valueColor:
+                      AlwaysStoppedAnimation<Color>(
+                          SecondaryColor),
+                      strokeWidth: 2,
+                    )),
+                  ) :
+                     Container(
+                      margin:EdgeInsets.only(top: 10),
+                      child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: scollable,
+                          itemCount: benificiarylist.length,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: PrimaryColor.withOpacity(0.08),
+                                    blurRadius: .5,
+                                    spreadRadius: 1,
+                                    offset: Offset(.0,
+                                        .0), // shadow direction: bottom right
+                                  )
+                                ],
+                              ),
+                              margin: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 10),
+                              child: Container(
+                                margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                                child: Container(
+                                  color: Colors.white.withOpacity(0.5),
+                                  padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: 45,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment
+                                              .spaceBetween,
+                                          children: [
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      children: [
-                                                        benificiarylist[index]["isverified"] == false ? Text(
-                                                          "Name",
-                                                          style: TextStyle(
-                                                              fontWeight: FontWeight.bold),
-                                                          textAlign: TextAlign.left,
-                                                        )
+                                                    benificiarylist[index]["isverified"] == false ? Text(
+                                                      "Name",
+                                                      style: TextStyle(
+                                                          fontWeight: FontWeight.bold),
+                                                      textAlign: TextAlign.left,
+                                                    )
                                                         :Row(
-                                                          children: [
-                                                            Icon(Icons.check_circle,color: Colors.green,size: 18,),
-                                                            SizedBox(width: 5,),
-                                                            Text(
-                                                              "Verified",
-                                                              style: TextStyle(
-                                                                  color: Colors.green,
-                                                                  fontSize: 14),
-                                                            )
-                                                          ],
-                                                        ),
+                                                      children: [
+                                                        Icon(Icons.check_circle,color: Colors.green,size: 18,),
+                                                        SizedBox(width: 5,),
+                                                        Text(
+                                                          "Verified",
+                                                          style: TextStyle(
+                                                              color: Colors.green,
+                                                              fontSize: 14),
+                                                        )
                                                       ],
                                                     ),
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                    Text(benificiarylist[index]
-                                                        ["name"]),
                                                   ],
                                                 ),
-                                                Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    Text("Bank A/C No",
-                                                        style: TextStyle(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),textAlign: TextAlign.right,),
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                    Text(benificiarylist[index]
-                                                        ["account"]),
-                                                  ],
+                                                SizedBox(
+                                                  height: 5,
                                                 ),
+                                                Text(benificiarylist[index]
+                                                ["name"]),
                                               ],
                                             ),
-                                          ),
-                                          Container(
-                                            height: 1,
-                                            color:
-                                                PrimaryColor.withOpacity(0.1),
-                                          ),
-                                          SizedBox(
-                                            height: 40,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text("Bank",
-                                                    style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                                Expanded(
-                                                    child: Text(
+                                                Text("Bank A/C No",
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .bold),textAlign: TextAlign.right,),
+                                                SizedBox(
+                                                  height: 5,
+                                                ),
+                                                Text(benificiarylist[index]
+                                                ["account"]),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Container(
+                                        height: 1,
+                                        color:
+                                        PrimaryColor.withOpacity(0.1),
+                                      ),
+                                      SizedBox(
+                                        height: 40,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment
+                                              .spaceBetween,
+                                          children: [
+                                            Text("Bank",
+                                                style: TextStyle(
+                                                    fontWeight:
+                                                    FontWeight.bold)),
+                                            Expanded(
+                                                child: Text(
                                                   benificiarylist[index]
-                                                      ["bank"],
+                                                  ["bank"],
                                                   textAlign: TextAlign.right,
                                                 )),
+                                          ],
+                                        ),
+                                      ),
+                                      Container(
+                                        height: 1,
+                                        color:
+                                        PrimaryColor.withOpacity(0.1),
+                                      ),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text("IFS Code",
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                      FontWeight.bold)),
+                                              Text(benificiarylist[index]
+                                              ["ifsc"]),
+                                            ],
+                                          ),
+                                          TextButton(
+                                            style: ButtonStyle(
+                                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                    RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.zero,
+                                                        side: BorderSide(color:PrimaryColor)
+                                                    )
+                                                ),
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                backgroundColor: MaterialStateProperty.all(Colors.white)
+                                            ),
+                                            onPressed: () {
+
+                                              mode = "IMPS";
+                                              String name = benificiarylist[index]["name"];
+                                              String bnkname = benificiarylist[index]["bank"];
+                                              String acn = benificiarylist[index]["account"];
+                                              String ifccode = benificiarylist[index]["ifsc"];
+                                              String remid = benificiarylist[index]["id"];
+
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      DmtPay(
+                                                        name: name,
+                                                        bankname: bnkname,
+                                                        accnum: acn,
+                                                        ifscc: ifccode,
+                                                        remid: remid,
+                                                        mode: mode,
+                                                      ),
+                                                ),
+                                              );
+                                            },
+                                            child: Column(
+                                              children: [
+                                                SizedBox(
+                                                  width: 16,
+                                                  child: Image(
+                                                    image: AssetImage("assets/pngImages/money-transfer.png",),
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "IMPS",
+                                                  style: TextStyle(
+                                                      color: color,
+                                                      fontSize: 12),
+                                                )
                                               ],
                                             ),
                                           ),
-                                          Container(
-                                            height: 1,
-                                            color:
-                                                PrimaryColor.withOpacity(0.1),
-                                          ),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                mainAxisAlignment:MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Text("IFS Code",
-                                                      style: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold)),
-                                                  Text(benificiarylist[index]
-                                                      ["ifsc"]),
-                                                ],
-                                              ),
-                                              TextButton(
-                                                style: ButtonStyle(
-                                                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                        RoundedRectangleBorder(
-                                                            borderRadius: BorderRadius.zero,
-                                                            side: BorderSide(color:PrimaryColor)
-                                                        )
-                                                    ),
-                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                  backgroundColor: MaterialStateProperty.all(Colors.white)
-                                                ),
-                                                onPressed: () {
-
-                                                  mode = "IMPS";
-                                                  String name = benificiarylist[index]["name"];
-                                                  String bnkname = benificiarylist[index]["bank"];
-                                                  String acn = benificiarylist[index]["account"];
-                                                  String ifccode = benificiarylist[index]["ifsc"];
-                                                  String remid = benificiarylist[index]["id"];
-
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            DmtPay(
-                                                              name: name,
-                                                              bankname: bnkname,
-                                                              accnum: acn,
-                                                              ifscc: ifccode,
-                                                              remid: remid,
-                                                              mode: mode,
-                                                            ),
-                                                    ),
-                                                  );
-                                                },
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
-                                                        width: 16,
-                                                        child: Image(
-                                                            image: AssetImage("assets/pngImages/UPI.png",),
-                                                        ),
-                                                    ),
-                                                    Text(
-                                                      "IMPS",
-                                                      style: TextStyle(
-                                                          color: color,
-                                                          fontSize: 12),
+                                          TextButton(
+                                            style: ButtonStyle(
+                                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                    RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.zero,
+                                                        side: BorderSide(color:PrimaryColor)
                                                     )
-                                                  ],
                                                 ),
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                backgroundColor: MaterialStateProperty.all(Colors.white)
+                                            ),
+                                            onPressed: () {
+
+                                              mode = "NEFT";
+                                              String name = benificiarylist[index]["name"];
+                                              String bnkname = benificiarylist[index]["bank"];
+                                              String acn = benificiarylist[index]["account"];
+                                              String ifccode = benificiarylist[index]["ifsc"];
+                                              String remid = benificiarylist[index]["id"];
+
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        DmtPay(
+                                                          name: name,
+                                                          bankname: bnkname,
+                                                          accnum: acn,
+                                                          ifscc: ifccode,
+                                                          remid: remid,
+                                                          mode: mode,
+                                                        )),
+                                              );
+
+                                            },
+                                            child: Column(
+                                              children: [
+                                                SizedBox(
+                                                  width: 16,
+                                                  child: Icon(
+                                                    Icons.account_balance_sharp,
+                                                    color: Colors.black,size: 16,),
+                                                ),
+                                                Text(
+                                                  "NEFT",
+                                                  style: TextStyle(
+                                                      color: color,
+                                                      fontSize: 12),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                          Visibility(
+                                            replacement: TextButton(
+                                              style: ButtonStyle(
+                                                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                      RoundedRectangleBorder(
+                                                          borderRadius: BorderRadius.zero,
+                                                          side: BorderSide(color:Colors.red)
+                                                      )
+                                                  ),
+                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                  backgroundColor: MaterialStateProperty.all(Colors.red)
                                               ),
-                                              TextButton(
-                                                style: ButtonStyle(
-                                                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                        RoundedRectangleBorder(
-                                                            borderRadius: BorderRadius.zero,
-                                                            side: BorderSide(color:PrimaryColor)
-                                                        )
-                                                    ),
-                                                    padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                    backgroundColor: MaterialStateProperty.all(Colors.white)
-                                                ),
-                                                onPressed: () {
+                                              onPressed: () {
 
-                                                  mode = "NEFT";
-                                                  String name = benificiarylist[index]["name"];
-                                                  String bnkname = benificiarylist[index]["bank"];
-                                                  String acn = benificiarylist[index]["account"];
-                                                  String ifccode = benificiarylist[index]["ifsc"];
-                                                  String remid = benificiarylist[index]["id"];
+                                                String ifccode = benificiarylist[index]["ifsc"];
+                                                benefid = benificiarylist[index]["id"];
+                                                deletebeneficiary(sendnum, ifccode, remid, benefid);
 
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            DmtPay(
-                                                              name: name,
-                                                              bankname: bnkname,
-                                                              accnum: acn,
-                                                              ifscc: ifccode,
-                                                              remid: remid,
-                                                              mode: mode,
-                                                            )),
-                                                  );
 
-                                                },
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
+                                              },
+                                              child: Column(
+                                                children: [
+                                                  SizedBox(
                                                       width: 16,
                                                       child: Icon(
-                                                        Icons.account_balance_sharp,
-                                                        color: Colors.black,size: 16,),
-                                                    ),
-                                                    Text(
-                                                      "NEFT",
-                                                      style: TextStyle(
-                                                          color: color,
-                                                          fontSize: 12),
-                                                    )
-                                                  ],
-                                                ),
+                                                        Icons.delete_outline_outlined,
+                                                        size: 16,
+                                                        color: Colors.white,
+                                                      )),
+                                                  Text(
+                                                    "SURE ?",
+                                                    style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize: 12),
+                                                  )
+                                                ],
                                               ),
-                                              Visibility(
-                                                replacement: TextButton(
-                                                  style: ButtonStyle(
-                                                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                          RoundedRectangleBorder(
-                                                              borderRadius: BorderRadius.zero,
-                                                              side: BorderSide(color:Colors.red)
-                                                          )
-                                                      ),
-                                                      padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                      backgroundColor: MaterialStateProperty.all(Colors.red)
-                                                  ),
-                                                  onPressed: () {
-
-                                                    String ifccode = benificiarylist[index]["ifsc"];
-                                                    benefid = benificiarylist[index]["id"];
-                                                    deletebeneficiary(sendnum, ifccode, remid, benefid);
-
-
-                                                  },
-                                                  child: Column(
-                                                    children: [
-                                                      SizedBox(
-                                                          width: 16,
-                                                          child: Icon(
-                                                            Icons.delete_outline_outlined,
-                                                            size: 16,
-                                                            color: Colors.white,
-                                                          )),
-                                                      Text(
-                                                        "SURE ?",
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 12),
+                                            ),
+                                            maintainSize: false,
+                                            visible: buttonFirst,
+                                            child: TextButton(
+                                              style: ButtonStyle(
+                                                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                      RoundedRectangleBorder(
+                                                          borderRadius: BorderRadius.zero,
+                                                          side: BorderSide(color:Colors.red)
                                                       )
-                                                    ],
                                                   ),
-                                                ),
-                                                maintainSize: false,
-                                                visible: buttonFirst,
-                                                child: TextButton(
-                                                  style: ButtonStyle(
-                                                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                          RoundedRectangleBorder(
-                                                              borderRadius: BorderRadius.zero,
-                                                              side: BorderSide(color:Colors.red)
-                                                          )
-                                                      ),
-                                                      padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                      backgroundColor: MaterialStateProperty.all(Colors.white)
-                                                  ),
-                                                  onPressed: () {
-                                                    setState(() {
-
-                                                      String aa = index.toString();
-                                                      buttonSecond = true;
-                                                      buttonFirst = false;
-                                                    });
-
-                                                  },
-                                                  child: Column(
-                                                    children: [
-                                                      SizedBox(
-                                                          width: 16,
-                                                          child: Icon(
-                                                            Icons.delete,
-                                                            size: 16,
-                                                            color: Colors.red,
-                                                          )),
-                                                      Text(
-                                                        "DELETE",
-                                                        style: TextStyle(
-                                                            color: Colors.red,
-                                                            fontSize: 12),
-                                                      )
-                                                    ],
-                                                  ),
-                                                ),
+                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                  backgroundColor: MaterialStateProperty.all(Colors.white)
                                               ),
-                                              /*Visibility(
-                                                maintainSize: false,
-                                                visible: buttonSecond,
-                                                child:
-                                              )*/
-                                            ],
+                                              onPressed: () {
+                                                setState(() {
+
+                                                  String aa = index.toString();
+                                                  buttonSecond = true;
+                                                  buttonFirst = false;
+                                                });
+
+                                              },
+                                              child: Column(
+                                                children: [
+                                                  SizedBox(
+                                                      width: 16,
+                                                      child: Icon(
+                                                        Icons.delete,
+                                                        size: 16,
+                                                        color: Colors.red,
+                                                      )),
+                                                  Text(
+                                                    "DELETE",
+                                                    style: TextStyle(
+                                                        color: Colors.red,
+                                                        fontSize: 12),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
                                           ),
-                                          Container(
-                                            height: 1,
-                                            color:
-                                                PrimaryColor.withOpacity(0.1),
-                                          ),
+                                          /*Visibility(
+                                          maintainSize: false,
+                                          visible: buttonSecond,
+                                          child:
+                                        )*/
                                         ],
                                       ),
-                                    ),
+                                      Container(
+                                        height: 1,
+                                        color:
+                                        PrimaryColor.withOpacity(0.1),
+                                      ),
+                                    ],
                                   ),
-                                );
-                              }),
-                        )),
-                  )
+                                ),
+                              ),
+                            );
+                          })
+                  ),)
+
+
+
                 ],
               ),
             ),
           ),
         ),
-      ),
-    );
+      ),    );
   }
 }

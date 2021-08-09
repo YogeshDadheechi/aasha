@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/fundTransferRetailer.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/retailerFundRequestToDealer.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundTransferRetailer.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerFundRequestToDealer.dart';
 
 
 class FundTrasnferTab extends StatefulWidget {

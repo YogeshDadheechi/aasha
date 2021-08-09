@@ -107,11 +107,9 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
 
                         child: Column(
                           children: [
-
                             Container(
                               transform: Matrix4.translationValues(0.0, 0.0, 0.0),
                               padding: EdgeInsets.only(top: 0),
-
                               child: Padding(
                                 padding: const EdgeInsets.only(top: 0.0),
 

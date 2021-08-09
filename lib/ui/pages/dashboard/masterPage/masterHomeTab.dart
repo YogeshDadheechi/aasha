@@ -11,41 +11,11 @@ class MasterHomTab extends StatefulWidget {
 }
 
 class _MasterHomTabState extends State<MasterHomTab> {
-
-
-
   int selectedIndex = 0;
   static List<StatefulWidget> _widgetOptions = [
+
     MasterRecentTra(),
   ];
-
-  bool firstTap = false;
-  bool secondTap = true;
-  bool viewVisible = true;
-  bool viewVisible1 = true;
-
-  void changelay(int number) {
-    if (number == 1) {
-      setState(() {
-        firstTap = true;
-        secondTap = true;
-        viewVisible = true;
-        viewVisible1 = true;
-        selectedIndex = 0;
-      });
-    } else if (number == 2) {
-      setState(() {
-        secondTap = true;
-        firstTap = true;
-        viewVisible = true;
-        viewVisible1 = true;
-        selectedIndex = 1;
-      });
-    }
-  }
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +32,6 @@ class _MasterHomTabState extends State<MasterHomTab> {
                 Container(
                   padding: EdgeInsets.all(10),
                   alignment: Alignment.center,
-                  // decoration: BoxDecoration(
-                  //     color: PrimaryColor,
-                  //     border: Border.all(
-                  //       color: PrimaryColor,
-                  //     ),
-                  //     borderRadius:
-                  //     BorderRadius.all(Radius.circular(50))),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -79,11 +42,7 @@ class _MasterHomTabState extends State<MasterHomTab> {
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 18,
-                              fontWeight: viewVisible1
-                                  ? FontWeight.bold
-                                  : viewVisible
-                                  ? FontWeight.normal
-                                  : FontWeight.normal),
+                              fontWeight:FontWeight.bold),
                         ),
                       )
                     ],
@@ -94,8 +53,14 @@ class _MasterHomTabState extends State<MasterHomTab> {
           ),
 
 
-
-          Expanded(child: _widgetOptions.elementAt(selectedIndex))
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _widgetOptions.elementAt(selectedIndex),
+              ],
+            ),
+          )
         ],
       ),
     );

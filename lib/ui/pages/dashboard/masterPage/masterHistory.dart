@@ -288,461 +288,171 @@ class _MasterHistoryState extends State<MasterHistory> {
     }
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
 
-
     return Material(
       child: SafeArea(
-        child: SingleChildScrollView(
-          child: Container(
-            child: Container(
-              color: Colors.white,
-              child: StickyHeader(
-                  header: Container(
-                    color: Colors.white,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Container(
-                          color: PrimaryColor,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                color: Colors.white.withOpacity(0.1),
-                                padding: EdgeInsets.only(top: 5),
-
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(3),
-                                              border: Border.all(
-                                                color: PrimaryColor,
-                                              )
-                                          ),
-                                          margin: EdgeInsets.only(left: 10),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: (){
-                                                    _selectDate2(context);
-                                                  },
-                                                  child:Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        "From Date",
-                                                        style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
-                                                      ),
-                                                      Text(
-                                                        "${selectedDate2.toLocal()}".split(' ')[0],
-                                                        style: TextStyle(
-                                                            fontSize: 14, color: Colors.white),
-
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(3),
-                                              border: Border.all(
-                                                color: PrimaryColor,
-                                              )
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: (){
-                                                    _selectDate(context);
-                                                  },
-                                                  child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        "To Date",
-                                                        style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
-                                                      ),
-                                                      Text(
-                                                        "${selectedDate.toLocal()}".split(' ')[0],
-                                                        style: TextStyle(
-                                                            fontSize: 14, color: Colors.white),
-
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-
-                                        Container(
-                                          margin: EdgeInsets.only(right: 10),
-                                          height: 40,
-                                          width: 70,
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(3),
-                                              border: Border.all(
-                                                color: PrimaryColor,
-                                              ),
-                                              color: SecondaryColor
-                                          ),
-                                          alignment: Alignment.center,
-                                          child:IconButton(
-                                            icon: Icon(
-                                              Icons.search,
-                                            ),
-                                            iconSize: 25,
-                                            color: Colors.white,
-                                            splashColor: Colors.purple,
-                                            onPressed: () {},
-                                          ),
-
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      height: 45,
-                                      margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: PrimaryColor,
-                                      ),
-
-                                      child: DropdownButtonFormField<String>(
-                                        value: dropdownValue,
-                                        decoration: InputDecoration(
-                                          border: OutlineInputBorder(),
-                                          contentPadding: EdgeInsets.fromLTRB(10, 1, 1, 1),
-                                        ),
-
-                                        onChanged: (String newValue) {
-                                          setState(() {
-                                            dropdownValue = newValue;
-                                          });
-                                        },
-                                        style: const TextStyle(color: PrimaryColor),
-                                        selectedItemBuilder: (BuildContext context) {
-                                          return options.map((String value) {
-                                            return Text(
-                                              dropdownValue,
-                                              style: const TextStyle(color: Colors.white),
-                                            );
-                                          }).toList();
-                                        },
-                                        items: options.map<DropdownMenuItem<String>>((String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
-                                            child: Text(value),
-                                          );
-                                        }).toList(),
-                                      ),
-                                    ),
-
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                      ],
-                    ),
-                  ),
-                  content: Column(
+        child: Column(
+          children: [
+                Container(
+                  color: Colors.white,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
+                        color: PrimaryColor,
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-
-                                Container(
-                                  margin: EdgeInsets.only(top: 20,left: 10,right: 10),
-                                  child: Column(
+                            Container(
+                              color: Colors.white.withOpacity(0.1),
+                              padding: EdgeInsets.only(top: 5),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap();
-                                                    },
-                                                    color1: check ? Colors.white: Colors.transparent,
-                                                    color2:check ? Colors.green: Colors.black38,
-                                                    color3: check ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
-                                                  ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(3),
+                                            border: Border.all(
+                                              color: PrimaryColor,
+                                            )
+                                        ),
+                                        margin: EdgeInsets.only(left: 10),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.all(4.0),
+                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              ),
+                                              GestureDetector(
+                                                onTap: (){
+                                                  _selectDate2(context);
+                                                },
+                                                child:Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "From Date",
+                                                      style: TextStyle(
+                                                          fontSize: 10, color: Colors.white),
+                                                    ),
+                                                    Text(
+                                                      "${selectedDate2.toLocal()}".split(' ')[0],
+                                                      style: TextStyle(
+                                                          fontSize: 14, color: Colors.white),
+                                                    ),
+                                                  ],
                                                 ),
-                                                SizedBox(height: 5,),
-                                                Text("Recharge",style: style,),
-                                              ],
-                                            ),
+                                              )
+                                            ],
                                           ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap1();
-                                                    },
-                                                    color1: check1 ? Colors.white: Colors.transparent,
-                                                    color2:check1 ? Colors.green: Colors.black38,
-                                                    color3: check1 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/Electricity.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Utility",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap2();
-                                                    },
-                                                    color1: check2 ? Colors.white: Colors.transparent,
-                                                    color2:check2 ? Colors.green: Colors.black38,
-                                                    color3: check2 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Money \n Transfer",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
-                                      SizedBox(height: 20,),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap3();
-                                                    },
-                                                    color1: check3 ? Colors.white: Colors.transparent,
-                                                    color2:check3 ? Colors.green: Colors.black38,
-                                                    color3: check3 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/qr-code.png',),
-                                                  ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(3),
+                                            border: Border.all(
+                                              color: PrimaryColor,
+                                            )
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.all(4.0),
+                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              ),
+                                              GestureDetector(
+                                                onTap: (){
+                                                  _selectDate(context);
+                                                },
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "To Date",
+                                                      style: TextStyle(
+                                                          fontSize: 10, color: Colors.white),
+                                                    ),
+                                                    Text(
+                                                      "${selectedDate.toLocal()}".split(' ')[0],
+                                                      style: TextStyle(
+                                                          fontSize: 14, color: Colors.white),
+                                                    ),
+                                                  ],
                                                 ),
-                                                SizedBox(height: 5,),
-                                                Text("Aadhar",style: style,),
-                                              ],
-                                            ),
+                                              )
+                                            ],
                                           ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap6();
-                                                    },
-                                                    color1: check6 ? Colors.white: Colors.transparent,
-                                                    color2:check6 ? Colors.green: Colors.black38,
-                                                    color3: check6 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Pos \n ATM",textAlign: TextAlign.center,style: style,),
-                                              ],
-                                            ),
-                                          ),
-
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap5();
-                                                    },
-                                                    color1: check5 ? Colors.white: Colors.transparent,
-                                                    color2:check5 ? Colors.green: Colors.black38,
-                                                    color3: check5 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("PanCard",style: style,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
-                                      SizedBox(height: 20,),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap4();
-                                                    },
-                                                    color1: check4 ? Colors.white: Colors.transparent,
-                                                    color2:check4 ? Colors.green: Colors.black38,
-                                                    color3: check4 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/bus.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Travel",style: style,),
-                                              ],
+                                      Container(
+                                        margin: EdgeInsets.only(right: 10),
+                                        height: 40,
+                                        width: 70,
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(3),
+                                            border: Border.all(
+                                              color: PrimaryColor,
                                             ),
+                                            color: SecondaryColor
+                                        ),
+                                        alignment: Alignment.center,
+                                        child:IconButton(
+                                          icon: Icon(
+                                            Icons.search,
                                           ),
+                                          iconSize: 25,
+                                          color: Colors.white,
+                                          splashColor: Colors.purple,
+                                          onPressed: () {},
+                                        ),
 
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap7();
-                                                    },
-                                                    color1: check7 ? Colors.white: Colors.transparent,
-                                                    color2:check7 ? Colors.green: Colors.black38,
-                                                    color3: check7 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Security",style: style,textAlign: TextAlign.center,),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 60,
-                                                  width: 60,
-                                                  child: PaymentsButtons(
-                                                    onPressed: (){
-                                                      onTap8();
-                                                    },
-                                                    color1: check8 ? Colors.white: Colors.transparent,
-                                                    color2:check8 ? Colors.green: Colors.black38,
-                                                    color3: check8 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5,),
-                                                Text("Other",style: style,textAlign: TextAlign.center,),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
                                       ),
                                     ],
                                   ),
-                                ),
-                              ],
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(top: 15),
-                              child: MainButton(
-                                onPressed: (){
-                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory(
+                                  Container(
+                                    height: 45,
+                                    margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(5),
+                                      color: PrimaryColor,
+                                    ),
+                                    child: DropdownButtonFormField<String>(
+                                      value: dropdownValue,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(),
+                                        contentPadding: EdgeInsets.fromLTRB(10, 1, 1, 1),
+                                      ),
 
-                                  )));
-
-                                },
-                                btnText: check ? "Recharge History":
-                                check1 ? "Utility History":
-                                check2 ? "Money Transfer History":
-                                check3 ? "Aadhar History":
-                                check4 ? "Pos ATM History":
-                                check5 ? "PanCard History":
-                                check6 ? "Travel History":
-                                check7 ? "Security History":
-                                check8 ? "Others History": "Recharge History",
-                                color: SecondaryColor,
-                              ),
-                            ),
-                            Container(
-                              height: 20,
-                              child: Row(
-                                children: [
-
+                                      onChanged: (String newValue) {
+                                        setState(() {
+                                          dropdownValue = newValue;
+                                        });
+                                      },
+                                      style: const TextStyle(color: PrimaryColor),
+                                      selectedItemBuilder: (BuildContext context) {
+                                        return options.map((String value) {
+                                          return Text(
+                                            dropdownValue,
+                                            style: const TextStyle(color: Colors.white),
+                                          );
+                                        }).toList();
+                                      },
+                                      items: options.map<DropdownMenuItem<String>>((String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(value),
+                                        );
+                                      }).toList(),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -750,10 +460,282 @@ class _MasterHistoryState extends State<MasterHistory> {
                         ),
                       ),
                     ],
-                  )
-              ),
+                  ),
+                ),
+                Column(
+                  children: [
+                    Container(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap();
+                                                  },
+                                                  color1: check ? Colors.white: Colors.transparent,
+                                                  color2:check ? Colors.green: Colors.black38,
+                                                  color3: check ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Recharge",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap1();
+                                                  },
+                                                  color1: check1 ? Colors.white: Colors.transparent,
+                                                  color2:check1 ? Colors.green: Colors.black38,
+                                                  color3: check1 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/Electricity.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Utility",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap2();
+                                                  },
+                                                  color1: check2 ? Colors.white: Colors.transparent,
+                                                  color2:check2 ? Colors.green: Colors.black38,
+                                                  color3: check2 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Money \n Transfer",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20,),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap3();
+                                                  },
+                                                  color1: check3 ? Colors.white: Colors.transparent,
+                                                  color2:check3 ? Colors.green: Colors.black38,
+                                                  color3: check3 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/qr-code.png',),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Aadhar",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap6();
+                                                  },
+                                                  color1: check6 ? Colors.white: Colors.transparent,
+                                                  color2:check6 ? Colors.green: Colors.black38,
+                                                  color3: check6 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Pos \n ATM",textAlign: TextAlign.center,style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap5();
+                                                  },
+                                                  color1: check5 ? Colors.white: Colors.transparent,
+                                                  color2:check5 ? Colors.green: Colors.black38,
+                                                  color3: check5 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("PanCard",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20,),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap4();
+                                                  },
+                                                  color1: check4 ? Colors.white: Colors.transparent,
+                                                  color2:check4 ? Colors.green: Colors.black38,
+                                                  color3: check4 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/bus.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Travel",style: style,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap7();
+                                                  },
+                                                  color1: check7 ? Colors.white: Colors.transparent,
+                                                  color2:check7 ? Colors.green: Colors.black38,
+                                                  color3: check7 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Security",style: style,textAlign: TextAlign.center,),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap8();
+                                                  },
+                                                  color1: check8 ? Colors.white: Colors.transparent,
+                                                  color2:check8 ? Colors.green: Colors.black38,
+                                                  color3: check8 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Other",style: style,textAlign: TextAlign.center,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(top: 15),
+                            child: MainButton(
+                              onPressed: (){
+                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
+                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory(
+                                )));
+                              },
+                              btnText: check ? "Recharge History":
+                              check1 ? "Utility History":
+                              check2 ? "Money Transfer History":
+                              check3 ? "Aadhar History":
+                              check4 ? "Pos ATM History":
+                              check5 ? "PanCard History":
+                              check6 ? "Travel History":
+                              check7 ? "Security History":
+                              check8 ? "Others History": "Recharge History",
+                              color: SecondaryColor,
+                            ),
+                          ),
+                          Container(
+                            height: 20,
+                            child: Row(
+                              children: [
+
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
             ),
-          ),
+          ],
         ),
       ),
     );

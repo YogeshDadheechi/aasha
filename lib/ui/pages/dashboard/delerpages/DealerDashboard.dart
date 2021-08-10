@@ -12,10 +12,10 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPurchaseOrder.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUsers.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/fundTransferRetailer.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundTransferRetailer.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/fundtransferuser.dart';
 
-import 'dealerToken.dart';
+import 'delerHomeTopPages/dealerToken.dart';
 import 'fundTrasferTab.dart';
 
 class DealerDashboard extends StatefulWidget {

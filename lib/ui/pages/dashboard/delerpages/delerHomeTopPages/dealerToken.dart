@@ -10,8 +10,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerUsedToken.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/purchaseToken.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerUsedToken.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/purchaseToken.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;

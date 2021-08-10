@@ -118,7 +118,7 @@ class _MasterDashboardState extends State<MasterDashboard> {
             Expanded(
               child: Container(
                 color: Colors.white,
-                margin: EdgeInsets.only(left: 4, right: 4),
+                margin: EdgeInsets.only(left: 0, right: 0),
                 child: MasterHomTab(),
               ),
             )

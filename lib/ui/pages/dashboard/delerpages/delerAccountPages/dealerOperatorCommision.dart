@@ -7,7 +7,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 
-import '../dashboard.dart';
+import '../../dashboard.dart';
 
 class DealerOperatorCommision extends StatefulWidget {
   const DealerOperatorCommision({Key key}) : super(key: key);

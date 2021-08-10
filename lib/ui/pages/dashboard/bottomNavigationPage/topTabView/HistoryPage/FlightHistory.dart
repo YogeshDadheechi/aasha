@@ -731,7 +731,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                     Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
-                                                        items[index]["TicketStatus"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["TicketStatus"] == "Proccessed" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["TicketStatus"] == "FAILED" ? Icon(Icons.dangerous,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
+                                                        items[index]["TicketStatus"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["TicketStatus"] == "Proccessed" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["TicketStatus"] == "FAILED" ? Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
 
                                                         Padding(
                                                           padding: const EdgeInsets.only(left: 3),

@@ -44,7 +44,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
   var userid;
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+  DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   TextEditingController _rechanumber = TextEditingController();
 
@@ -723,20 +723,19 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                 padding: EdgeInsets.all(4),
                                 child: Column(
                                   children: [
-
                                     Container(
                                       transform: Matrix4.translationValues(0.0, -2.0, 0.0),
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                                       child: Padding(
-                                        padding: const EdgeInsets.only(top: 0.0),
+                                        padding:EdgeInsets.only(top: 0.0),
                                         child: Row(
-                                          children: [
+                                          children:[
                                             Expanded(
                                               child: Container(
                                                 margin: EdgeInsets.only(bottom: 5),
                                                 child: Row(
                                                   mainAxisAlignment: MainAxisAlignment.start,
-                                                  children: [
+                                                  children:[
                                                     Container(
                                                       height: 30,
                                                       width: 30,
@@ -790,7 +789,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           ],
                                                         ),
                                                       ),
-                                                    )
+                                                    ),
                                                   ],
                                                 ),
                                               ),
@@ -803,7 +802,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                   Row(
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      items[index]["Status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "M_Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "Failed" ?Icon(Icons.dangerous,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/balanceinq.png', height:16,width: 16,),
+                                                      items[index]["Status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "M_Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "Failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/balanceinq.png', height:16,width: 16,),
 
                                                       Padding(
                                                         padding: const EdgeInsets.only(left: 3),
@@ -812,7 +811,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                     ],
                                                   ),
                                                   SizedBox(height: 1,),
-                                                  Text("\u{20B9} "+items[index]["current_remain"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                  Text("\u{20B9} "+items[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
                                             )
@@ -820,15 +819,11 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         ),
                                       ),
                                     ),
-
                                     Container(
                                       transform: Matrix4.translationValues(0.0, -2.0, 0.0),
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-
-
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 0.0),
-
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [

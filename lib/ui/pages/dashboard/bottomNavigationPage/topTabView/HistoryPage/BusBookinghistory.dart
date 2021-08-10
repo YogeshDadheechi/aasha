@@ -726,7 +726,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                     Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
-                                                        items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "Proccessed" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["Status"] == "FAILED" ? Icon(Icons.dangerous,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
+                                                        items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "Proccessed" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["Status"] == "FAILED" ? Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
 
                                                         Padding(
                                                           padding: const EdgeInsets.only(left: 3),

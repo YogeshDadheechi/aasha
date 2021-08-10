@@ -717,7 +717,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      items[index]["status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 16,) : items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["status"] == "Failed" ? Icon(Icons.dangerous,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
+                                                      items[index]["status"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 16,) : items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) : items[index]["status"] == "Failed" ? Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.deepOrangeAccent,size: 16,),
 
                                                       Flexible(
                                                         child: Padding(

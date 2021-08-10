@@ -112,44 +112,52 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                       children: [
                         Container(
                           color: PrimaryColor,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                margin: EdgeInsets.only(
-                                    left: 10, right: 10, top: 10, bottom: 5),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(width: 80,alignment: Alignment.centerLeft,child: BackButton(color:SecondaryColor,)),
-                                        Container(
-                                          margin: EdgeInsets.only(left: 20),
-                                          child: Text(
-                                            "My Current Credit",
-                                            style: TextStyle(
-                                                fontSize: 18, color: Colors.white),
+                          child: Container(
+                            margin: EdgeInsets.only(
+                                left: 10, right: 10, top: 10, bottom: 5),
+                            child: Container(
+                              child: Stack(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Container(
+                                            child: Text(
+                                              "My Current Credit",
+                                              style: TextStyle(
+                                                  fontSize: 18, color: Colors.white),
+                                            ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(
-                                        top: 5,
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                              top: 5,
+                                            ),
+                                            child: creditBalance == null ? DoteLoaderWhiteColor():Text(
+                                              "\u{20B9}" + creditBalance.toString(),
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 50,
+                                                  color: Colors.white),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      child: creditBalance == null ? DoteLoaderWhiteColor():Text(
-                                        "\u{20B9}" + creditBalance.toString(),
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 50,
-                                            color: Colors.white),
-                                      ),
+                                    ],
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    child: Container(
+                                        width: 80,alignment: Alignment.centerLeft,
+                                        child: BackButton(color:SecondaryColor,)
                                     ),
-                                  ],
-                                ),
+                                  ),
+
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                         Container(

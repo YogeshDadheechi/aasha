@@ -291,7 +291,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Recharge",
+                              "Utility",
                               style: style,
                             ),
                           ],

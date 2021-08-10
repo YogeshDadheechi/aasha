@@ -798,7 +798,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                     Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
-                                                        items[index]["status"] == "Success" || items[index]["status"] == "success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.dangerous,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
+                                                        items[index]["status"] == "Success" || items[index]["status"] == "success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
                                                         Padding(
                                                           padding: const EdgeInsets.only(left: 3),
                                                           child: Text(items[index]["status"],style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),

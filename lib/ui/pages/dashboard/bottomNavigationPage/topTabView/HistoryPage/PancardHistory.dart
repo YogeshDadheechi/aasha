@@ -678,7 +678,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                       Row(
                                                         mainAxisAlignment: MainAxisAlignment.end,
                                                         children: [
-                                                          items[index]["Particulars"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Particulars"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Particulars"] == "Failed" ?Icon(Icons.dangerous,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.indigo,size: 16,),
+                                                          items[index]["Particulars"] == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Particulars"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Particulars"] == "Failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.refresh,color: Colors.indigo,size: 16,),
 
                                                           Padding(
                                                             padding: const EdgeInsets.only(left: 3),

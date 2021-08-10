@@ -1,17 +1,12 @@
 import 'dart:convert';
-
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
-import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -1021,12 +1016,17 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                       }
                     },
                     color: SecondaryColor,
-                    btnText:Expanded(
-                        child:_isloading ? Center(child: SizedBox(
-                          height: 20,
-                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                        ),) :
-                        Text("Submit",style: TextStyle(color: Colors.white),)
+                    btnText:Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                            child:_isloading ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),) :
+                            Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                        ),
+                      ],
                     )
                 ),
 

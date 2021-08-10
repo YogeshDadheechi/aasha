@@ -2133,8 +2133,7 @@ class _ProfileState extends State<Profile> {
                                             padding: EdgeInsets.only(left: 0,right: 0,),
                                             margin: EdgeInsets.only(right: 4,),
                                             child: IconButton(
-                                              onPressed: () => Navigator.pushReplacement(context,
-                                                  MaterialPageRoute(builder: (context) => Dashboard())),
+                                              onPressed: () => Navigator.pop(context),
                                               icon: Icon(
                                                 Icons.arrow_back,
                                                 size: 18,

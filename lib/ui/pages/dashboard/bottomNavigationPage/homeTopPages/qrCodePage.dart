@@ -7,12 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
-import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/main.dart';
 import 'package:http/http.dart' as http;
-import 'package:myapp/ui/pages/testing.dart';
 import 'package:path_provider/path_provider.dart';
 
 
@@ -181,8 +178,13 @@ class _QRCodePageState extends State<QRCodePage> {
                       },
                       color: SecondaryColor,
 
-                      btnText:Expanded(
-                          child:Text("Scan QR Code",style: TextStyle(color: Colors.white),)
+                      btnText:Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                              child:Text("Scan QR Code",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                          ),
+                        ],
                       )
                   ),
 

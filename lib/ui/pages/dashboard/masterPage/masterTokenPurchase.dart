@@ -5,10 +5,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 
-
-
-
-
 class MasterPurchaseToken extends StatefulWidget {
   const MasterPurchaseToken({Key key}) : super(key: key);
 
@@ -66,9 +62,6 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
       throw Exception('Failed to load themes');
     }
 
-    setState(() {
-
-    });
   }
 
 
@@ -79,7 +72,6 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
     super.initState();
     tokenReport();
   }
-
 
 
 
@@ -105,7 +97,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                     ) :Column(
                   children: [
                     ListView.builder(
-                        itemCount: tokenList.length,
+                        itemCount: 1,
                         itemBuilder: (BuildContext context, int index) {
                           return Column(
                             children: [
@@ -234,7 +226,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                                       children: [
                                                         Text("Firm".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                         SizedBox(height: 1,),
-                                                        Text(tokenList[index]["FarmName"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                        Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],
                                                     ),
                                                   ),
@@ -243,9 +235,6 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                             ),
                                           ),
                                         ),
-
-
-
                                       ],
                                     ),
                                   ),

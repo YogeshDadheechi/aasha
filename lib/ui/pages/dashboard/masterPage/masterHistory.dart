@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterAepsReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMoneyTransferReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMpossReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterRechargeReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterRechargeHistory.dart';
 
 class MasterHistory extends StatefulWidget {
@@ -290,176 +295,6 @@ class _MasterHistoryState extends State<MasterHistory> {
       child: SafeArea(
         child: Column(
           children: [
-                Container(
-                  color: Colors.white,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        color: PrimaryColor,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              color: Colors.white.withOpacity(0.1),
-                              padding: EdgeInsets.only(top: 5),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: PrimaryColor,
-                                            )
-                                        ),
-                                        margin: EdgeInsets.only(left: 10),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.all(4.0),
-                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                              ),
-                                              GestureDetector(
-                                                onTap: (){
-                                                  _selectDate2(context);
-                                                },
-                                                child:Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "From Date",
-                                                      style: TextStyle(
-                                                          fontSize: 10, color: Colors.white),
-                                                    ),
-                                                    Text(
-                                                      "${selectedDate2.toLocal()}".split(' ')[0],
-                                                      style: TextStyle(
-                                                          fontSize: 14, color: Colors.white),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: PrimaryColor,
-                                            )
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(top: 2,left: 10,right: 17,bottom: 2),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.all(4.0),
-                                                child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
-                                              ),
-                                              GestureDetector(
-                                                onTap: (){
-                                                  _selectDate(context);
-                                                },
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "To Date",
-                                                      style: TextStyle(
-                                                          fontSize: 10, color: Colors.white),
-                                                    ),
-                                                    Text(
-                                                      "${selectedDate.toLocal()}".split(' ')[0],
-                                                      style: TextStyle(
-                                                          fontSize: 14, color: Colors.white),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      Container(
-                                        margin: EdgeInsets.only(right: 10),
-                                        height: 40,
-                                        width: 70,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                              color: PrimaryColor,
-                                            ),
-                                            color: SecondaryColor
-                                        ),
-                                        alignment: Alignment.center,
-                                        child:IconButton(
-                                          icon: Icon(
-                                            Icons.search,
-                                          ),
-                                          iconSize: 25,
-                                          color: Colors.white,
-                                          splashColor: Colors.purple,
-                                          onPressed: () {},
-                                        ),
-
-                                      ),
-                                    ],
-                                  ),
-                                  Container(
-                                    height: 45,
-                                    margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: PrimaryColor,
-                                    ),
-                                    child: DropdownButtonFormField<String>(
-                                      value: dropdownValue,
-                                      decoration: InputDecoration(
-                                        border: OutlineInputBorder(),
-                                        contentPadding: EdgeInsets.fromLTRB(10, 1, 1, 1),
-                                      ),
-
-                                      onChanged: (String newValue) {
-                                        setState(() {
-                                          dropdownValue = newValue;
-                                        });
-                                      },
-                                      style: const TextStyle(color: PrimaryColor),
-                                      selectedItemBuilder: (BuildContext context) {
-                                        return options.map((String value) {
-                                          return Text(
-                                            dropdownValue,
-                                            style: const TextStyle(color: Colors.white),
-                                          );
-                                        }).toList();
-                                      },
-                                      items: options.map<DropdownMenuItem<String>>((String value) {
-                                        return DropdownMenuItem<String>(
-                                          value: value,
-                                          child: Text(value),
-                                        );
-                                      }).toList(),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
                 Column(
                   children: [
                     Container(
@@ -494,7 +329,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Recharge",style: style,),
+                                              Text("Recharge Utility ",style: style,),
                                             ],
                                           ),
                                         ),
@@ -513,11 +348,11 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                   color1: check1 ? Colors.white: Colors.transparent,
                                                   color2:check1 ? Colors.green: Colors.black38,
                                                   color3: check1 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Electricity.png',height: 35,),
+                                                  widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Utility",style: style,),
+                                              Text("Pos ATM History",style: style,),
                                             ],
                                           ),
                                         ),
@@ -638,7 +473,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                   color1: check4 ? Colors.white: Colors.transparent,
                                                   color2:check4 ? Colors.green: Colors.black38,
                                                   color3: check4 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/bus.png',height: 35,),
+                                                  widget: Image.asset('assets/pngImages/airplane',height: 35,),
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
@@ -703,16 +538,18 @@ class _MasterHistoryState extends State<MasterHistory> {
                             margin: EdgeInsets.only(top: 15),
                             child: MainButton(
                               onPressed: (){
-                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory(
+                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterMpossReport())):
+                                check?  Navigator.push(context,  MaterialPageRoute(builder: (_) => MasterRechargeReport())):
+                                check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterMoneyTransferReport())):
+                                check3? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAepsReport())):
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
                                 )));
                               },
-                              btnText: check ? "Recharge History":
-                              check1 ? "Utility History":
+                              btnText: check ? "Recharge Utility History":
+                              check1 ? "Pos ATM History":
                               check2 ? "Money Transfer History":
                               check3 ? "Aadhar History":
-                              check4 ? "Pos ATM History":
+                              check4 ? "histoy":
                               check5 ? "PanCard History":
                               check6 ? "Travel History":
                               check7 ? "Security History":

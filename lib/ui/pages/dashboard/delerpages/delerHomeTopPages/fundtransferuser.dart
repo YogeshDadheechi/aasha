@@ -4,8 +4,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSel
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/fundTrasferTab.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/userTabs.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundTrasferTab.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/userTabs.dart';
 
 
 class FundTransferUser extends StatefulWidget {

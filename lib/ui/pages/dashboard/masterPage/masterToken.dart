@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -10,35 +9,22 @@ import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterTokenPurchase.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
-
 class MasterToken extends StatefulWidget {
   const MasterToken({Key key}) : super(key: key);
-
   @override
   _MasterTokenState createState() => _MasterTokenState();
 }
-
 class _MasterTokenState extends State<MasterToken> {
-
-
   String remainToken= "";
-
   List  dealer = [];
-
   String userid = "";
-
-
   String retailerName = "Select Dealer Name";
   String retailerId = "";
   String retailerFirm = "";
   String retailerAmount = "";
-
-
   ScrollController listSlide = ScrollController();
   TextEditingController _textController = TextEditingController();
-
   TextEditingController tokenController = TextEditingController();
-
   Future<void> masteruserdetails() async {
 
     final storage = new FlutterSecureStorage();
@@ -86,8 +72,6 @@ class _MasterTokenState extends State<MasterToken> {
 
     });
   }
-
-
   Future<void> masterPurchaseToken(String dealer1,String delTok,) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -170,9 +154,6 @@ class _MasterTokenState extends State<MasterToken> {
       throw Exception('Failed');
     }
   }
-
-
-
   void retailerListdialog(){
     showDialog(
         barrierDismissible: false,
@@ -272,14 +253,10 @@ class _MasterTokenState extends State<MasterToken> {
                                         padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                       ),
                                       onPressed: (){
-
                                         setState(() {
-
                                           retailerName = dealer[index]["Name"];
                                           retailerFirm = dealer[index]["firmName"];
                                           retailerId = dealer[index]["UserID"].toString();
-
-
                                         });
                                         Navigator.of(context).pop();
                                       },
@@ -291,7 +268,6 @@ class _MasterTokenState extends State<MasterToken> {
                                           children: [
                                             Text( "Name :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
                                       ),
@@ -316,14 +292,10 @@ class _MasterTokenState extends State<MasterToken> {
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
-
                                             setState(() {
-
                                               retailerName = dealer[index]["Name"];
                                               retailerFirm = dealer[index]["firmName"];
                                               retailerId = dealer[index]["UserID"].toString();
-
-
                                             });
                                             _textController.clear();
                                             Navigator.of(context).pop();
@@ -342,14 +314,12 @@ class _MasterTokenState extends State<MasterToken> {
                                       ),
                                     ],
                                   ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                 ],
                               );
                             } else {
                               return Container(
                               );
                             }
-
                           },
                         ),),
                     )
@@ -358,16 +328,11 @@ class _MasterTokenState extends State<MasterToken> {
             );
           });
         });
-
   }
-
   Future<void> dealerList(String master) async {
-
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
-
     String token = a;
-
     var url = new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist",{
       "masterid" :master,
     });
@@ -379,50 +344,28 @@ class _MasterTokenState extends State<MasterToken> {
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
     print(response);
-
     if (response.statusCode == 200) {
       var dataa1 = json.decode(response.body);
-
-
-      setState(() {
-        dealer = dataa1;
-
-      });
-
-
+      setState(() {dealer = dataa1;});
     } else {
       throw Exception('Failed to load themes');
     }
-
-
   }
-
-
   void masterid() async{
-
     final storage = new FlutterSecureStorage();
     var b = await storage.read(key: "userId");
     userid = b;
-
     dealerList(userid);
-
-
   }
-
-
-
   @override
   void initState() {
     // TODO: implement initState
@@ -431,12 +374,8 @@ class _MasterTokenState extends State<MasterToken> {
     masteruserdetails();
     dealerList(userid);
   }
-
-
   bool isVisible = true ;
   bool issVisible = true ;
-
-
   int selectedIndex = 0;
   static List<StatefulWidget> _widgetOptions = [
     MasterPurchaseToken(),
@@ -445,7 +384,6 @@ class _MasterTokenState extends State<MasterToken> {
   bool secondTap = false;
   bool onTap = true;
   bool onTap1 = false;
-
   void changeLay(int number) {
     if (number == 1) {
       setState(() {
@@ -461,7 +399,6 @@ class _MasterTokenState extends State<MasterToken> {
       });
     }
   }
-
   TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
   TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
   @override
@@ -478,17 +415,14 @@ class _MasterTokenState extends State<MasterToken> {
         selectedItemName: "Now Remain",
         sellName: remainToken.toString(),
       ),
-
       body: SingleChildScrollView(
         child: StickyHeader(
             header: Container(
-              color: PrimaryColor.withOpacity(0.8),
               child: Column(
                 children: [
-
-
                   Container(
-                    margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                    height: 45,
+                    margin: EdgeInsets.only(left: 10,right: 10,top: 15,bottom: 10),
                     child: OutlineButton(
                       shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
                       splashColor: Colors.transparent,
@@ -499,7 +433,7 @@ class _MasterTokenState extends State<MasterToken> {
                       highlightColor:Colors.transparent ,
                       highlightedBorderColor: PrimaryColor,
                       focusColor:PrimaryColor ,
-                      padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                      padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
                       borderSide: BorderSide(width: 1,color: PrimaryColor),
                       onPressed: retailerListdialog,
                       child: Container(
@@ -512,93 +446,84 @@ class _MasterTokenState extends State<MasterToken> {
                       ),
                     ),
                   ),
-
-
                   Container(
                     clipBehavior: Clip.none,
+                    height: 45,
                     margin: EdgeInsets.only(
-                        left: 10, right: 10, top: 5, bottom: 20),
+                        left: 10, right: 5, top: 5, bottom: 20),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
                     child: Row(
                       children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: tokenController,
-                            maxLength: 10,
-                            buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                            inputFormatters: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              filled: true,
-                              focusedBorder: OutlineInputBorder(
-                                borderSide:
-                                BorderSide(width: 1, color: SecondaryColor),
-                                borderRadius: BorderRadius.circular(0),
+                        Container(
+                          child: Expanded(
+                            child: TextFormField(
+                              controller: tokenController,
+                              maxLength: 10,
+                              buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                              inputFormatters: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                filled: true,
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(width: 1, color: SecondaryColor),
+                                  borderRadius: BorderRadius.circular(0),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(width: 1, color: SecondaryColor),
+                                  borderRadius: BorderRadius.circular(0),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(width: 1, color: SecondaryColor),
+                                  borderRadius: BorderRadius.circular(0),
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(width: 1, color: SecondaryColor),
+                                  borderRadius: BorderRadius.circular(0),),
+                                contentPadding: EdgeInsets.only(left: 10, right: 16,),
+                                hintText: "Enter Token",
+                                labelStyle: labelStyle,
+                                fillColor: Colors.white,
+                                hintStyle: labelStyle,
                               ),
-                              border: OutlineInputBorder(
-                                borderSide:
-                                BorderSide(width: 1, color: SecondaryColor),
-                                borderRadius: BorderRadius.circular(0),
+                              style: TextStyle(
+                                color: PrimaryColor,
+                                fontSize: 18,
                               ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide:
-                                BorderSide(width: 1, color: SecondaryColor),
-                                borderRadius: BorderRadius.circular(0),
-                              ),
-                              disabledBorder: OutlineInputBorder(
-                                borderSide:
-                                BorderSide(width: 1, color: SecondaryColor),
-                                borderRadius: BorderRadius.circular(0),
-                              ),
-                              contentPadding: EdgeInsets.only(
-                                  left: 10,
-                                  right: 16,
-                                  top: 14.5,
-                                  bottom: 14.5),
-                              hintText: "Enter Token",
-                              labelStyle: labelStyle,
-                              fillColor: Colors.white,
-                              hintStyle: labelStyle,
+                              onChanged: (value){
+                                setState(() {
+                                  if(value.length > 9){
+                                    setState(() {
+                                      if (onTap == true) {
+                                        setState(() {});
+                                      }
+                                    });
+                                  }
+                                  else if(value.length < 11){
+                                    setState(() {
+                                      if (onTap1 == true) {
+                                        setState(() {
+                                          onTap1 = false;
+                                          onTap = true;
+                                        });
+                                      }
+                                    });
+                                  }
+                                });
+                              },
                             ),
-                            style: TextStyle(
-                              color: PrimaryColor,
-                              fontSize: 18,
-                            ),
-                            onChanged: (value){
-                              setState(() {
-                                if(value.length > 9){
-                                  setState(() {
-                                    if (onTap == true) {
-                                      setState(() {
-
-                                      });
-                                    }
-                                  });
-                                }
-                                else if(value.length < 11){
-                                  setState(() {
-                                    if (onTap1 == true) {
-                                      setState(() {
-                                        onTap1 = false;
-                                        onTap = true;
-                                      });
-                                    }
-                                  });
-                                }
-                              });
-
-                            },
                           ),
                         ),
                         Container(
-                            width: 150,
+                            transform: Matrix4.translationValues(-2.0, 0.0, 0.0),
+                            width: 130,
                             margin: EdgeInsets.only(
-                              right: 2,
-                              top: 1,
-                              bottom: 1,
+                              right: 3,
                             ),
                             decoration: BoxDecoration(
                               border:
-                              Border.all(width: 1, color: SecondaryColor),
+                              Border(top: BorderSide(width: 1, color: PrimaryColor),
+                                bottom: BorderSide(width: 1, color: PrimaryColor),
+                                right: BorderSide(width: 1, color: PrimaryColor),),
                               color: SecondaryColor,
                             ),
                             child: TextButton(
@@ -620,18 +545,13 @@ class _MasterTokenState extends State<MasterToken> {
                                   ),
                               onPressed: () {
                                 setState(() {
-
                                   masterPurchaseToken(retailerId,tokenController.text);
-
-
-
                                 });
                               },
                             )),
                       ],
                     ),
                   ),
-
                   Container(
                     child: Container(
                       color: Colors.white,
@@ -643,7 +563,6 @@ class _MasterTokenState extends State<MasterToken> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-
                             Expanded(
                               child: Container(
                                 decoration: BoxDecoration(
@@ -657,11 +576,7 @@ class _MasterTokenState extends State<MasterToken> {
                                   shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
                                   padding: EdgeInsets.all(0),
                                   onPressed: () {
-                                    setState(() {
-
-
-                                    });
-
+                                    setState(() {});
                                   },
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -677,7 +592,6 @@ class _MasterTokenState extends State<MasterToken> {
                                 ),
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -686,8 +600,6 @@ class _MasterTokenState extends State<MasterToken> {
                 ],
               ),
             ),
-
-
             content: Container(
               color: Colors.white,
               child: Container(
@@ -697,7 +609,6 @@ class _MasterTokenState extends State<MasterToken> {
             )
         ),
       ),
-
     );
   }
 }

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/Dealer_AddWallet&AddAccount.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerAddMoney.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerDayBook.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerEarn.dart';
@@ -11,12 +10,7 @@ import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerFund
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerFundTransferHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerLedger.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerOperatorCommision.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerOperatorStatus.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerOpertor.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerTaxInvoice.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
-
 import 'dealerHistorypages/dealerRechargeHistory.dart';
 
 class DealerAccount extends StatefulWidget {

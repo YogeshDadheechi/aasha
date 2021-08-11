@@ -6,7 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
-import '../dashboard.dart';
+import '../../dashboard.dart';
 
 class AddAccountAndWallet extends StatefulWidget {
   @override

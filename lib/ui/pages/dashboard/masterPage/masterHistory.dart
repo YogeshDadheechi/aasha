@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerUtility.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterRechargeHistory.dart';
-import 'package:sticky_headers/sticky_headers/widget.dart';
 
 class MasterHistory extends StatefulWidget {
   final String amount;
@@ -706,7 +704,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                             child: MainButton(
                               onPressed: (){
                                 check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
-                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUtilityHistory())):
+                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRechargeHistory(
                                 )));
                               },

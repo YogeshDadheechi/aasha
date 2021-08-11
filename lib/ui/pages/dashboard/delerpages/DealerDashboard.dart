@@ -1,22 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/CommanWidget/buttons.dart';
-import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdAndCreditPage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/recentHistory.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/tabBar.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerhometab.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistory.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerPurchaseOrder.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecharge.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerPurchaseOrder.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerUsers.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundTransferRetailer.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/fundtransferuser.dart';
-
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundtransferuser.dart';
 import 'delerHomeTopPages/dealerToken.dart';
-import 'fundTrasferTab.dart';
 
 class DealerDashboard extends StatefulWidget {
   const DealerDashboard({Key key}) : super(key: key);

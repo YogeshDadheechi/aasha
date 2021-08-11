@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/createUser.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/dealerRecentTr.dart';
-import 'package:myapp/ui/pages/dashboard/delerpages/retailerList.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerRecentTr.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
 
 class UserTab extends StatefulWidget {
   const UserTab({Key key}) : super(key: key);

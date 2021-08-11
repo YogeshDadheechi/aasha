@@ -6,7 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
-import 'package:myapp/ui/pages/dashboard/delerpages/retailerList.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers/widget.dart';

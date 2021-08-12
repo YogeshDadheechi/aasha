@@ -185,9 +185,27 @@ class _DashboardState extends State<Dashboard> {
   bool blTest = false;
   bool blTest1 = false;
 
+  DateTime backbuttonpressedTime;
+
+  Future<bool> _onbackpress() async {
+
+    DateTime currentTime = DateTime.now();
+
+    //Statement 1 Or statement2
+    bool backButton = backbuttonpressedTime == null ||
+        currentTime.difference(backbuttonpressedTime) > Duration(seconds: 3);
+
+    if (backButton) {
+      backbuttonpressedTime = currentTime;
+      // ignore: unnecessary_statements
+      return false;
+    }
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
+
     setState(() {
       if(balance.length <1){
         blTest=true;
@@ -562,8 +580,3 @@ class DoteLoaderWhiteColor extends StatelessWidget {
     );
   }
 }
-
-
-
-
-

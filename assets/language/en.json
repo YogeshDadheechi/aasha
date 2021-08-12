@@ -1,5 +1,27 @@
 {
-  "player_name": "Player Name",
-  "club_name": "Club Name",
-  "country": "Country"
+  "home_page": "Home Page",
+  "personal_information": "Personal Information",
+  "name": "Name",
+  "name_hint": "Enter your name",
+  "email": "Email",
+  "email_hint": "Enter your email",
+  "date_of_birth": "Date of Birth",
+  "required_field": "Required Field",
+  "submit_info": "Submit Info",
+  "about_us": "About Us",
+  "settings": "Settings",
+  "change_language": "Change Language",
+  "Main Wallet": "Main Wallet",
+  "Pos Wallet": "Pos Wallet",
+  "Add Money": "Add Money",
+  "To Self": "To Self",
+  "Hold & Credit": "Hold & Credit",
+  "Recent hi": "Recent hi",
+  "Recharge & Utilities": "Recharge \n& Utilities",
+  "Financial Services": "Financial \n Services",
+  "Travels & others": "Travels & \n others",
+  "Recharges & Bills": "Recharges & Bills",
+  "Other Utility Services" : "Other Utility Services",
+  "Mobile":"Mobile"
+
 }

@@ -426,6 +426,7 @@ class _State extends State<LoginPage> {
     prefs.setString('passwordd', "");
 
   }
+
   void forgotPassworddialoge(){
     showDialog(
         barrierDismissible: false,
@@ -880,7 +881,6 @@ class _State extends State<LoginPage> {
       ), );
 
   }
-
 
 
   getCurrentLocation() {

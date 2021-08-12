@@ -1,11 +1,14 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoder/geocoder.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/IntroSliderPages/IntroSlider.dart';
+import 'package:myapp/ui/pages/Languages/localization/demo_localization.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/SplashScreen.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -19,23 +22,89 @@ import 'ThemeColor/themes.dart';
 
 
 
-/*void main() {
-  runApp(MyApp());
+void main() => runApp(MyApp());
 
-}*/
-
-
-Future<void> main() async {
+/*Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final storage = new FlutterSecureStorage();
   var token = await storage.read(key: "accessToken");
 
 
-  runApp(MaterialApp(debugShowCheckedModeBanner:false,
+  runApp(
+      MaterialApp(
+          debugShowCheckedModeBanner:false,
       themeMode: ThemeMode.system,
       theme: MyThemes.lightTheme,
       darkTheme: MyThemes.lightTheme,
       home: permissions()));
+}*/
+
+class MyApp extends StatefulWidget {
+  const MyApp({Key key}) : super(key: key);
+
+
+  static void setLocale(BuildContext context, Locale newLocale) {
+    _MyAppState state = context.findAncestorStateOfType<_MyAppState>();
+    state.setLocale(newLocale);
+  }
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  Locale _locale;
+  setLocale(Locale locale) {
+    setState(() {
+      _locale = locale;
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    getLocale().then((locale) {
+      setState(() {
+        this._locale = locale;
+      });
+    });
+    super.didChangeDependencies();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    return MaterialApp(
+      debugShowCheckedModeBanner:false,
+      themeMode: ThemeMode.system,
+      theme: MyThemes.lightTheme,
+      darkTheme: MyThemes.lightTheme,
+      locale: _locale,
+      supportedLocales: [
+        Locale("en", "US"),
+        Locale("fa", "IR"),
+        Locale("ar", "SA"),
+        Locale("hi", "IN")
+      ],
+      localizationsDelegates: [
+        DemoLocalization.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      localeResolutionCallback: (locale, supportedLocales) {
+        for (var supportedLocale in supportedLocales) {
+          if (supportedLocale.languageCode == locale.languageCode &&
+              supportedLocale.countryCode == locale.countryCode) {
+            return supportedLocale;
+          }
+        }
+        return supportedLocales.first;
+      },
+      home: permissions(),
+    );
+
+  }
 }
 
 class permissions extends StatefulWidget {
@@ -251,9 +320,7 @@ class _permissionsState extends State<permissions> {
   }
   @override
   Widget build(BuildContext context) {
-    return Container(
-
-    );
+    return Container();
   }
 
 

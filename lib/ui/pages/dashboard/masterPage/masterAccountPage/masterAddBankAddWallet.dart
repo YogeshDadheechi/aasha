@@ -277,7 +277,6 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
     }
   }
 
-
   Future<void> masterDeleatWalletAcc(String delete) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");

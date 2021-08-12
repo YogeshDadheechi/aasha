@@ -70,8 +70,6 @@ class _MasterTokenState extends State<MasterToken> {
 
   }
 
-
-
   Future<void> masterPurchaseToken(String dealer1,String delTok,) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");

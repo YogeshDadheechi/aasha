@@ -1,5 +1,30 @@
 {
-  "player_name": "नाम",
-  "club_name": "अपना ईमेल दर्ज करें",
-  "country": "जानकारी जमा करें"
+  "home_page": "मुख पृष्ठ",
+  "personal_information": "व्यक्तिगत जानकारी",
+  "name": "नाम",
+  "name_hint": "अपना नाम दर्ज करें",
+  "email": "ईमेल",
+  "email_hint": "अपना ईमेल दर्ज करें",
+  "date_of_birth": "जन्म की तारीख",
+  "required_field": "आवश्यक क्षेत्र",
+  "submit_info": "जानकारी जमा करें",
+  "about_us": "हमारे बारे में",
+  "settings": "समायोजन",
+  "change_language": "भाषा बदलो",
+  "Main Wallet": "मुख्य वॉलेट",
+  "Pos Wallet": "स्थिति वॉलेट",
+  "Add Money": "पैसे जोड़ें",
+  "To Self": "आत्म के लिए",
+  "Hold & Credit":"होल्ड और क्रेडिट",
+  "Recent hi": "ताज़ा इतिहास",
+  "Recharge & Utilities": "रिचार्ज और\nउपयोगिताएँ",
+  "Financial Services": "वित्तीय \nसेवाएं",
+  "Travels & others": "यात्राएं \nऔर अन्य",
+  "Recharges & Bills":"रिचार्ज और बिल",
+  "Other Utility Services" : "अन्य उपयोगिता सेवाएं",
+  "Mobile": "मोबाइल"
+
+
+
+
 }

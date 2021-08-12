@@ -117,15 +117,6 @@ class _AppSettingsState extends State<AppSettings> {
     setState(() {
       userroll = rollUser;
 
-      if(userroll == "Dealer"){
-
-
-
-      }else{
-
-
-      }
-
 
 
     });
@@ -374,6 +365,7 @@ class _AppSettingsState extends State<AppSettings> {
     super.initState();
     locationAndStatus();
     checkLoginStatus();
+    userRoll();
   }
 
   bool loading = false;
@@ -746,123 +738,129 @@ class _AppSettingsState extends State<AppSettings> {
                     content: Container(
                       child: Column(
                         children: [
-                          Container(
+                          Visibility(
+                            visible: userroll == "master" ?false:true,
                             child: Container(
-                              padding: EdgeInsets.only(bottom: 0,top: 0),
                               child: Container(
-                                height: 40,
-                                margin: EdgeInsets.only(left: 0,right: 0,top: 0),
-                                padding: EdgeInsets.all(0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Expanded(
-                                      child: Container(
+                                padding: EdgeInsets.only(bottom: 0,top: 0),
+                                child: Container(
+                                  height: 40,
+                                  margin: EdgeInsets.only(left: 0,right: 0,top: 0),
+                                  padding: EdgeInsets.all(0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              width: .5,
+                                              color:secondTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor,
+                                            ),
+                                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                                            color:secondTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9): PrimaryColor,
+                                          ),
+                                          child: FlatButton(
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              changelay(1);
+                                            },
+                                            child:firstTap ? Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                                SizedBox(width: 2,),
+                                                Text(
+                                                  "Change Password".toUpperCase(),
+                                                  style: tabTextStyle,
+                                                ),
+                                              ],
+                                            ): Text("Change Password".toUpperCase(),
+                                              style: tabTextStyle,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        padding: EdgeInsets.only(left: 8,right: 8),
                                         decoration: BoxDecoration(
-                                          border: Border.all(
-                                            width: .5,
-                                            color:secondTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor,
+                                          border: Border(
+                                            top: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
+                                            bottom: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
+                                            left: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
+                                            right: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
+
                                           ),
                                           borderRadius: BorderRadius.all(Radius.circular(0)),
-                                          color:secondTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9): PrimaryColor,
+                                          color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9) : PrimaryColor,
                                         ),
                                         child: FlatButton(
                                           shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
-                                            changelay(1);
+                                            changelay(2);
                                           },
-                                          child:firstTap ? Row(
+                                          child:secondTap ? Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
                                               Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                               SizedBox(width: 2,),
                                               Text(
-                                                "Change Password".toUpperCase(),
+                                                "Change Pin".toUpperCase(),
                                                 style: tabTextStyle,
                                               ),
                                             ],
-                                          ): Text("Change Password".toUpperCase(),
+                                          ):Text(
+                                            "Change Pin".toUpperCase(),
                                             style: tabTextStyle,
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    Container(
-                                      padding: EdgeInsets.only(left: 8,right: 8),
-                                      decoration: BoxDecoration(
-                                        border: Border(
-                                          top: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
-                                          bottom: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
-                                          left: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
-                                          right: BorderSide(width: 0.5,color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9):PrimaryColor),
-
+                                      Container(
+                                        padding: EdgeInsets.only(left: 8,right: 8),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                            width: 0.5,
+                                            color:secondTap ? PrimaryColor.withOpacity(0.9):firstTap ? PrimaryColor.withOpacity(0.9):PrimaryColor,
+                                          ),
+                                          borderRadius: BorderRadius.all(Radius.circular(0)),
+                                          color: secondTap ? PrimaryColor.withOpacity(0.9):firstTap? PrimaryColor.withOpacity(0.9) : PrimaryColor,
                                         ),
-                                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                                        color: firstTap ? PrimaryColor.withOpacity(0.9):thirdTap ? PrimaryColor.withOpacity(0.9) : PrimaryColor,
-                                      ),
-                                      child: FlatButton(
-                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                                        padding: EdgeInsets.all(0),
-                                        onPressed: () {
-                                          changelay(2);
-                                        },
-                                        child:secondTap ? Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.check_circle,size: 18,color: Colors.white,),
-                                            SizedBox(width: 2,),
-                                            Text(
-                                              "Change Pin".toUpperCase(),
-                                              style: tabTextStyle,
-                                            ),
-                                          ],
-                                        ):Text(
-                                          "Change Pin".toUpperCase(),
-                                          style: tabTextStyle,
+                                        child: FlatButton(
+                                          shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
+                                          padding: EdgeInsets.all(0),
+                                          onPressed: (){
+                                            changelay(3);
+                                          },
+                                          child:thirdTap ? Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                              SizedBox(width: 2,),
+                                              Text(
+                                                "Forgot Pin".toUpperCase(),
+                                                style: tabTextStyle,
+                                              ),
+                                            ],
+                                          ):Text(
+                                            "Forgot Pin".toUpperCase(),
+                                            style: tabTextStyle,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    Container(
-                                      padding: EdgeInsets.only(left: 8,right: 8),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                          width: 0.5,
-                                          color:secondTap ? PrimaryColor.withOpacity(0.9):firstTap ? PrimaryColor.withOpacity(0.9):PrimaryColor,
-                                        ),
-                                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                                        color: secondTap ? PrimaryColor.withOpacity(0.9):firstTap? PrimaryColor.withOpacity(0.9) : PrimaryColor,
-                                      ),
-                                      child: FlatButton(
-                                        shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
-                                        padding: EdgeInsets.all(0),
-                                        onPressed: (){
-                                          changelay(3);
-                                        },
-                                        child:thirdTap ? Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.check_circle,size: 18,color: Colors.white,),
-                                            SizedBox(width: 2,),
-                                            Text(
-                                              "Forgot Pin".toUpperCase(),
-                                              style: tabTextStyle,
-                                            ),
-                                          ],
-                                        ):Text(
-                                          "Forgot Pin".toUpperCase(),
-                                          style: tabTextStyle,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
 
-                          Container(
-                              child: _widgetOptions1.elementAt(selectedIndex)),
+                          Visibility(
+                            visible: userroll == "master"?false:true,
+                            child: Container(
+                                child: _widgetOptions1.elementAt(selectedIndex)),
+                          ),
 
                           Column(
                             children: [

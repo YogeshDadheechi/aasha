@@ -53,13 +53,13 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
   String businessTypeCode1 = "";
 
 
-  Future<void> dealerAccountWalletInfo() async {
+  Future<void> masterAccountWalletInfo() async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/ShowMasterBankList");
+    new Uri.http("api.vastwebindia.com", "/api/data/master_BankInfo");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -83,8 +83,8 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      var bankAccount = data["masterbankllist"];
-      var bankWallet = data["masterwalletlist"];
+      var bankAccount = data["banklist"];
+      var bankWallet = data["Walletlis"];
 
 
       setState(() {
@@ -99,7 +99,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
     }
   }
 
-  Future<void> dealerAddBankAccount(String bankName,String branch,String ifscCode,
+  Future<void> masterAddBankAccount(String bankName,String branch,String ifscCode,
       String accNumber,String accType,String accHolder,String city) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -190,7 +190,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
   }
 
 
-  Future<void> dealerAddBankWallet(String walletname,String walletno,String walletHolder,) async {
+  Future<void> masterAddBankWallet(String walletname,String walletno,String walletHolder,) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
@@ -278,13 +278,13 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
   }
 
 
-  Future<void> dealerDeleatWalletAcc(String delete) async {
+  Future<void> masterDeleatWalletAcc(String delete) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Delet_dealer_bank",{
+    new Uri.http("api.vastwebindia.com", "/api/data/Delet_master_bank",{
       "id":delete,
 
     });
@@ -369,7 +369,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
     // TODO: implement initState
     super.initState();
 
-    dealerAccountWalletInfo();
+    masterAccountWalletInfo();
 
   }
 
@@ -654,7 +654,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
                                           accountId = dealerAccountList[index]["idno"].toString();
 
-                                          dealerDeleatWalletAcc(accountId);
+                                          masterDeleatWalletAcc(accountId);
 
 
 
@@ -729,7 +729,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                               editbtn = true;
                                               savebtn = false;
 
-                                              dealerAddBankAccount(bankNameController.text,branchController.text,
+                                              masterAddBankAccount(bankNameController.text,branchController.text,
                                                   ifscCodeController.text,accNumberController.text,acctypeController.text,
                                                   accHoldername.text,cityController.text);
 
@@ -1128,15 +1128,15 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Company Name: ",
+                                                      "Wallet Name: ",
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Expanded(
-                                                      child:name1 == null ? DoteLoader():  Container(
+                                                      child:dealerWalletList[index]["walletname"] == null ? DoteLoader():  Container(
                                                         alignment: Alignment.centerRight,
-                                                        child: Text(name1,
+                                                        child: Text(dealerWalletList[index]["walletname"],
                                                           style: TextStyle(
                                                               fontSize: 14,fontWeight: FontWeight.bold),
                                                           textAlign: TextAlign.left,
@@ -1176,7 +1176,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Expanded(
-                                                      child: mobile1 == null ? DoteLoader(): Text(mobile1,
+                                                      child: dealerWalletList[index]["walletno"].toString() == null ? DoteLoader(): Text(dealerWalletList[index]["walletno"].toString(),
                                                         style: TextStyle(
                                                             fontSize: 14,fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.left,
@@ -1184,7 +1184,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                                       ),
                                                     ),
                                                     Expanded(
-                                                      child:email1 == null ? DoteLoader():  Text(email1,
+                                                      child:dealerWalletList[index]["walletholdername"].toString() == null ? DoteLoader():  Text(dealerWalletList[index]["walletholdername"].toString(),
                                                         style: TextStyle(
                                                             fontSize: 14,fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.right,
@@ -1213,7 +1213,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
                                           accountId = dealerWalletList[index]["walletid"].toString();
 
-                                          dealerDeleatWalletAcc(accountId);
+                                          masterDeleatWalletAcc(accountId);
 
 
 
@@ -1288,7 +1288,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                               editbtn2 = true;
                                               savebtn2 = false;
 
-                                              dealerAddBankWallet(walletNameController.text, walletNumberController.text,
+                                              masterAddBankWallet(walletNameController.text, walletNumberController.text,
                                                   walletHolderController.text);
 
                                             });

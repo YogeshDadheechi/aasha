@@ -1128,15 +1128,15 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Company Name: ",
+                                                      "Wallet Name: ",
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Expanded(
-                                                      child:name1 == null ? DoteLoader():  Container(
+                                                      child:dealerWalletList[index]["walletname"] == null ? DoteLoader():  Container(
                                                         alignment: Alignment.centerRight,
-                                                        child: Text(name1,
+                                                        child: Text(dealerWalletList[index]["walletname"],
                                                           style: TextStyle(
                                                               fontSize: 14,fontWeight: FontWeight.bold),
                                                           textAlign: TextAlign.left,
@@ -1176,7 +1176,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Expanded(
-                                                      child: mobile1 == null ? DoteLoader(): Text(mobile1,
+                                                      child: dealerWalletList[index]["walletno"].toString() == null ? DoteLoader(): Text(dealerWalletList[index]["walletno"].toString(),
                                                         style: TextStyle(
                                                             fontSize: 14,fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.left,
@@ -1184,7 +1184,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                       ),
                                                     ),
                                                     Expanded(
-                                                      child:email1 == null ? DoteLoader():  Text(email1,
+                                                      child:dealerWalletList[index]["walletholdername"].toString() == null ? DoteLoader():  Text(dealerWalletList[index]["walletholdername"].toString(),
                                                         style: TextStyle(
                                                             fontSize: 14,fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.right,

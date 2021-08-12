@@ -149,114 +149,193 @@ class _PancardpageState extends State<Pancardpage> {
 
   @override
   Widget build(BuildContext context) {
-    return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Pancard",
-        selectedItemName: "Pancard",
-      ),
-      body: Scaffold(
-        backgroundColor: Colors.white,
-        body: Container(
-          child: SingleChildScrollView(
-            child: SafeArea(
-              child: Column(
-                children: [
-
-                  Container(
-                    padding: EdgeInsets.only(bottom: 5),
-                    color: PrimaryColor.withOpacity(0.8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            padding: EdgeInsets.only(top: 10, left: 5, right: 5,bottom: 10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Container(
-                                    height: 50,
-                                      alignment: Alignment.centerLeft,
-                                      margin: EdgeInsets.only(left: 5,right: 0,top: 0),
-                                      padding: EdgeInsets.only(top: 4,bottom: 4,right: 10,left: 10),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(width: 1,color: PrimaryColor),
-                                        borderRadius: BorderRadius.circular(0),
-                                        color: Colors.white.withOpacity(0.8),
-                                      ),
-                                      child: Expanded(
-                                        child: Container(
-                                          child: Row(
-                                            children: [
-                                              Text("PSA ID : ",style: style,),
-                                              Text(widget.psaid,style: TextStyle(
-                                                  fontSize: 14,fontWeight: FontWeight.bold
-                                              ),),
-                                            ],
+    return Material(
+      child: AppBarWidget(
+        title: CenterAppbarTitle(
+          svgImage: 'assets/pngImages/BBPS.png',
+          topText: "Pancard",
+          selectedItemName: "Pancard",
+        ),
+        body: SafeArea(
+          child: Container(
+            child: SingleChildScrollView(
+              child: Container(
+                child: Column(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(bottom: 5),
+                      color: PrimaryColor.withOpacity(0.8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.only(top: 10, left: 5, right: 5,bottom: 10),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                              height: 50,
+                                              alignment: Alignment.centerLeft,
+                                              margin: EdgeInsets.only(left: 5,right: 0,top: 0),
+                                              padding: EdgeInsets.only(top: 4,bottom: 4,right: 10,left: 10),
+                                              decoration: BoxDecoration(
+                                                border: Border.all(width: 1,color: PrimaryColor),
+                                                borderRadius: BorderRadius.circular(0),
+                                                color: Colors.white.withOpacity(0.8),
+                                              ),
+                                              child: Container(
+                                                child: Row(
+                                                  children: [
+                                                    Text("PSA ID : ",style: style,),
+                                                    Text(widget.psaid,style: TextStyle(
+                                                        fontSize: 14,fontWeight: FontWeight.bold
+                                                    ),),
+                                                  ],
+                                                ),
+                                              )
                                           ),
                                         ),
-                                      )
+                                      ],
                                     ),
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                      color: SecondaryColor,
-                                      border: Border.all(
-                                          width: 1,
-                                          color: PrimaryColor
-                                      )
                                   ),
-                                  child: FlatButton(
-                                    onPressed: (){
-                                      _launchURL();
-                                    },
-                                    child: Text("Login UTR",style: TextStyle(color: Colors.white),),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: SecondaryColor,
+                                        border: Border.all(
+                                            width: 1,
+                                            color: PrimaryColor
+                                        )
+                                    ),
+                                    child: FlatButton(
+                                      onPressed: (){
+                                        _launchURL();
+                                      },
+                                      child: Text("Login UTR",style: TextStyle(color: Colors.white),),
+                                    ),
                                   ),
-                                ),
 
-                              ],
+                                ],
+                              ),
                             ),
                           ),
+
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(left: 5,right: 5),
+                      alignment: Alignment.centerLeft,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                              padding: EdgeInsets.only(top: 5,bottom: 5),
+                              child: Text("1 " + " Your PSA Service is Active. Enjoy With PSA Services.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)),
+                          Container(
+                              padding: EdgeInsets.only(top: 5,bottom: 5),
+                              child: Text("2 " + " After buying tokens, visit the UTI website.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold))),
+                          Container(
+                              padding: EdgeInsets.only(top: 5,bottom: 5),
+                              child: Text("3 " + " PAN card application will be filled on UTI portal.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold)))
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.only(left: 20,right: 20),
+                          alignment: Alignment.centerLeft,
+                          child: Text("Physical Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                        ),
+                        Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                                color: SecondaryColor,
+                                border: Border.all(
+                                    width: 1,
+                                    color: PrimaryColor
+                                )
+                            ),
+                            child: Center(
+                              child: FlatButton(
+                                  onPressed: (){
+                                    setState(() {
+                                      setState(() {
+                                        phytoken--;
+                                      });
+                                    });
+                                  },
+                                  child: Icon(Icons.remove,color: Colors.black,size: 20,)
+                              ),
+                            )
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 1,
+                                )
+                            ),
+                            child: Center(
+                              child: Text(phytoken.toString()),
+                            )
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                                color: SecondaryColor,
+                                border: Border.all(
+                                    width: 1,
+                                    color: PrimaryColor
+                                )
+                            ),
+                            child: Center(
+                              child: FlatButton(
+                                onPressed: (){
+
+                                  setState(() {
+                                    phytoken++;
+                                  });
+                                },
+                                child: Icon(Icons.add,color: Colors.black,size: 20,),
+                              ),
+                            )
                         ),
 
                       ],
                     ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    padding: EdgeInsets.only(left: 5,right: 5),
-                    alignment: Alignment.centerLeft,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
                       children: [
                         Container(
-                            padding: EdgeInsets.only(top: 5,bottom: 5),
-                            child: Text("1 " + " Your PSA Service is Active. Enjoy With PSA Services.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)),
+                          padding: EdgeInsets.only(left: 20),
+                          alignment: Alignment.centerLeft,
+                          child: Text("Digital Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                        ),
                         Container(
-                            padding: EdgeInsets.only(top: 5,bottom: 5),
-                            child: Text("2 " + " After buying tokens, visit the UTI website.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold))),
-                        Container(
-                            padding: EdgeInsets.only(top: 5,bottom: 5),
-                            child: Text("3 " + " PAN card application will be filled on UTI portal.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold)))
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 30,
-                  ),
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.only(left: 20,right: 20),
-                            alignment: Alignment.centerLeft,
-                            child: Text("Physical Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
-                          ),
-                          Container(
+                          padding: EdgeInsets.only(left: 40),
+                          child: Container(
                               height: 50,
                               width: 50,
                               decoration: BoxDecoration(
@@ -271,7 +350,7 @@ class _PancardpageState extends State<Pancardpage> {
                                     onPressed: (){
                                       setState(() {
                                         setState(() {
-                                          phytoken--;
+                                          digtoken--;
                                         });
                                       });
                                     },
@@ -279,200 +358,117 @@ class _PancardpageState extends State<Pancardpage> {
                                 ),
                               )
                           ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 1,
-                                  )
-                              ),
-                              child: Center(
-                                child: Text(phytoken.toString()),
-                              )
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  color: SecondaryColor,
-                                  border: Border.all(
-                                      width: 1,
-                                      color: PrimaryColor
-                                  )
-                              ),
-                              child: Center(
-                                child: FlatButton(
-                                  onPressed: (){
-
-                                    setState(() {
-                                      phytoken++;
-                                    });
-                                  },
-                                  child: Icon(Icons.add,color: Colors.black,size: 20,),
-                                ),
-                              )
-                          ),
-
-                        ],
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.only(left: 20),
-                            alignment: Alignment.centerLeft,
-                            child: Text("Digital Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
-                          ),
-                          Container(
-                            padding: EdgeInsets.only(left: 40),
-                            child: Container(
-                                height: 50,
-                                width: 50,
-                                decoration: BoxDecoration(
-                                    color: SecondaryColor,
-                                    border: Border.all(
-                                        width: 1,
-                                        color: PrimaryColor
-                                    )
-                                ),
-                                child: Center(
-                                  child: FlatButton(
-                                      onPressed: (){
-                                        setState(() {
-                                          setState(() {
-                                            digtoken--;
-                                          });
-                                        });
-                                      },
-                                      child: Icon(Icons.remove,color: Colors.black,size: 20,)
-                                  ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 1,
                                 )
                             ),
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  border: Border.all(
+                            child: Center(
+                              child: Text(digtoken.toString()),
+                            )
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                                color: SecondaryColor,
+                                border: Border.all(
                                     width: 1,
-                                  )
+                                    color: PrimaryColor
+                                )
+                            ),
+                            child: Center(
+                              child: FlatButton(
+                                onPressed: (){
+
+                                  setState(() {
+                                    digtoken++;
+                                  });
+                                },
+                                child: Icon(Icons.add,color: Colors.black,size: 20,),
                               ),
-                              child: Center(
-                                child: Text(digtoken.toString()),
-                              )
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  color: SecondaryColor,
-                                  border: Border.all(
-                                      width: 1,
-                                      color: PrimaryColor
-                                  )
-                              ),
-                              child: Center(
-                                child: FlatButton(
-                                  onPressed: (){
+                            )
+                        ),
 
-                                    setState(() {
-                                      digtoken++;
-                                    });
-                                  },
-                                  child: Icon(Icons.add,color: Colors.black,size: 20,),
-                                ),
-                              )
-                          ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    MainButtonSecodn(
+                        onPressed: () async {
 
-                        ],
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  MainButtonSecodn(
-                      onPressed: () async {
+                          if(phytoken == 0 || phytoken < 0){
 
-                        if(phytoken == 0 || phytoken < 0){
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                          }else if(digtoken < 0){
 
-                        }else if(digtoken < 0){
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                          }else{
+                            setState(() {
 
-                        }else{
-                          setState(() {
+                              _isloading = true;
+                            });
 
-                            _isloading = true;
-                          });
+                            final prefs = await SharedPreferences.getInstance();
+                            var dd= IpHelper().getCurrentLocation();
+                            var hu= IpHelper().getconnectivity();
+                            var hdddu= IpHelper().getLocalIpAddress();
 
-                          final prefs = await SharedPreferences.getInstance();
-                          var dd= IpHelper().getCurrentLocation();
-                          var hu= IpHelper().getconnectivity();
-                          var hdddu= IpHelper().getLocalIpAddress();
+                            DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                            AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
-                          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                            modelname = androidDeviceInfo.model;
+                            androidid = androidDeviceInfo.androidId;
 
-                          modelname = androidDeviceInfo.model;
-                          androidid = androidDeviceInfo.androidId;
-
-                          lat = prefs.getString('lat2');
-                          long = prefs.getString('long2');
-                          city = prefs.getString('city2');
-                          address = prefs.getString('add2');
-                          postcode = prefs.getString('post2');
-                          netname = prefs.getString('conntype');
-                          ipadd = prefs.getString('ipaddress');
+                            lat = prefs.getString('lat2');
+                            long = prefs.getString('long2');
+                            city = prefs.getString('city2');
+                            address = prefs.getString('add2');
+                            postcode = prefs.getString('post2');
+                            netname = prefs.getString('conntype');
+                            ipadd = prefs.getString('ipaddress');
 
 
-                          tokenpur(digtoken.toString(), phytoken.toString(), ipadd, lat, long, modelname, city, postcode, netname, address);
+                            tokenpur(digtoken.toString(), phytoken.toString(), ipadd, lat, long, modelname, city, postcode, netname, address);
 
-                        }
+                          }
 
 
-                      },
-                      color: SecondaryColor,
-                      btnText:Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                              child: _isloading ? Center(child: SizedBox(
-                                height: 20,
-                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Purchase",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
-                          ),
-                        ],
-                      )
-                  ),
+                        },
+                        color: SecondaryColor,
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child: _isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) : Text("Purchase",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                            ),
+                          ],
+                        )
+                    ),
 
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      )
+      ),
     );
   }
 

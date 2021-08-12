@@ -10,6 +10,7 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
@@ -185,15 +186,34 @@ class _DashboardState extends State<Dashboard> {
   bool blTest = false;
   bool blTest1 = false;
 
+  DateTime backbuttonpressedTime;
+
+  Future<bool> _onbackpress() async {
+
+    DateTime currentTime = DateTime.now();
+
+    //Statement 1 Or statement2
+    bool backButton = backbuttonpressedTime == null ||
+        currentTime.difference(backbuttonpressedTime) > Duration(seconds: 3);
+
+    if (backButton) {
+      backbuttonpressedTime = currentTime;
+      // ignore: unnecessary_statements
+      return false;
+    }
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
+
     setState(() {
       if(balance.length <1){
         blTest=true;
       }
       else{
         blTest=false;
+
       }
       if(posBalance.length  < 1){
         blTest1 = true;
@@ -249,7 +269,7 @@ class _DashboardState extends State<Dashboard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Main Wallet",
+                          getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8
@@ -271,7 +291,7 @@ class _DashboardState extends State<Dashboard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Pos Wallet",
+                      Text(getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8
@@ -562,8 +582,3 @@ class DoteLoaderWhiteColor extends StatelessWidget {
     );
   }
 }
-
-
-
-
-

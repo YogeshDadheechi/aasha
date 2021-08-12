@@ -168,6 +168,7 @@ class _DmtPayState extends State<DmtPay> {
         "City": city,
         "PostalCode": postcode,
         "InternetTYPE":intype,
+        "impsphotocaptures":imagepath,
         "value1":key,
         "value2":iv
       });
@@ -204,73 +205,17 @@ class _DmtPayState extends State<DmtPay> {
         bnkrrid = detsils[0]["bankrefid"];
         txnidd = detsils[0]["txnids"];
 
+        Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
-
-
-        _pickImageFromCamera3();
-
-        /*Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-*/
       } else {
         _isloading = false;
         throw Exception('Failed');
       }
 
-
     }catch(e){
 
     }
 
-  }
-
-  Future<void> uploadpic(String imagepath) async {
-
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
-    var userid = await storage.read(key: "userId");
-
-
-    var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/MoneyTransfer_Image_Upload");
-    Map map = {
-      "Imps_photo_images" : imagepath,
-      "txtretailerid" : userid,
-      "txn_ids" : "A210807100741SSYD",
-      "currentrole":"Retailer"
-
-    };
-
-    String body = json.encode(map);
-
-    http.Response response = await http.post(url,
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Authorization": "Bearer ",
-        },
-        body: body).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
-
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-      });
-    });
-    print(response);
-
-    if (response.statusCode == 201) {
-      var dataa = json.decode(response.body);
-
-      Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-
-
-    } else {
-      throw Exception('Failed');
-    }
   }
 
   Future<void> checkaadhar(String aadharnum) async {
@@ -303,8 +248,7 @@ class _DmtPayState extends State<DmtPay> {
 
       if(status == true){
 
-        sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
-
+        _pickImageFromCamera3();
 
       }else{
 
@@ -359,8 +303,7 @@ class _DmtPayState extends State<DmtPay> {
 
       if(status == true){
 
-        sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
-
+        _pickImageFromCamera3();
 
       }else{
 
@@ -415,7 +358,8 @@ class _DmtPayState extends State<DmtPay> {
      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
      imagepath = base64Encode(bytes1);
 
-     uploadpic(imagepath);
+     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+
 
    }catch(e){
 

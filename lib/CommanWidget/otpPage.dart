@@ -9,7 +9,9 @@ import 'package:myapp/CommanWidget/numeric_pad.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -30,6 +32,38 @@ class _VerifyPhoneState extends State<VerifyPhone> {
   String code = "";
   bool _isloading = false;
   String netname,ipadd;
+
+
+  String roll1 = "";
+
+
+  void userRoll() async{
+
+    final storage = new FlutterSecureStorage();
+    var b = await storage.read(key: "role");
+    roll1 = b;
+
+    setState(() {
+      roll1;
+    });
+
+
+
+  }
+
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    userRoll();
+
+  }
+
+
+
+
 
   Future<void> _executeLogin(String otp) async {
     Map body = {
@@ -137,8 +171,16 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
             if (message == "BOXNOTOPEN") {
               _isloading = false;
-              Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+              if(roll1 == "Retailer"){
+
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+              }else if(roll1 == "Dealer"){
+
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }
+
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
             } else {}
 
           }else{

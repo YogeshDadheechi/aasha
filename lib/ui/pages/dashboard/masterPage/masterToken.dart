@@ -6,9 +6,9 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/masterTokenPurchase.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
 class MasterToken extends StatefulWidget {
   const MasterToken({Key key}) : super(key: key);
   @override
@@ -430,7 +430,7 @@ class _MasterTokenState extends State<MasterToken> {
 
   }
 
-
+  ScrollController listScroll = ScrollController();
   TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
   TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
   @override
@@ -566,7 +566,7 @@ class _MasterTokenState extends State<MasterToken> {
                   ),
                   Container(
                     child: Container(
-                      color: Colors.white,
+                      color: PrimaryColor,
                       padding: EdgeInsets.only(bottom: 0,top: 0),
                       child: Container(
                         height: 40,
@@ -580,7 +580,6 @@ class _MasterTokenState extends State<MasterToken> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                     SizedBox(width: 2,),
                                     Text(
                                       "Token Report".toUpperCase(),
@@ -595,187 +594,177 @@ class _MasterTokenState extends State<MasterToken> {
                       ),
                     ),
                   ),
+
                 ],
               ),
             ),
-            content: Container(
-              child: Column(
-                children: [
-                  Container(
-                    height: double.maxFinite,
-                    width: double.infinity,
-                    alignment: Alignment.center,
-                    color: Colors.white,
-                    child: tokenList.length == 0?
-                    Column(
-                      children: [
-                        Container(
-                          child: Text("No DaTa",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
-                        )
-                      ],
-                    ) :Column(
-                      children: [
-                        ListView.builder(
-                            itemCount: 1,
-                            itemBuilder: (BuildContext context, int index) {
-                              return Column(
-                                children: [
-                                  ListTile(
-                                    title:Container(
-                                      decoration: BoxDecoration(
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: PrimaryColor.withOpacity(0.08),
-                                            blurRadius: .5,
-                                            spreadRadius: 1,
-                                            offset:
-                                            Offset(.0, .0), // shadow direction: bottom right
-                                          )
-                                        ],
-                                      ),
-                                      margin:
-                                      EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
-                                      padding: EdgeInsets.all(1.0),
+            content: SingleChildScrollView(
+              child: Container(
+                alignment: Alignment.center,
+                color: Colors.white,
+                child: tokenList.length == 0 ? Container(
+                    child: Text("No DATA",style: TextStyle(fontSize: 16),)) : Container(
+                      child: ListView.builder(
+                      controller: listScroll,
+                      shrinkWrap: true,
+                      scrollDirection: Axis.vertical,
+                      itemCount: tokenList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return Column(
+                          children: [
+                            ListTile(
+                              title:Container(
+                                decoration: BoxDecoration(
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: PrimaryColor.withOpacity(0.08),
+                                      blurRadius: .5,
+                                      spreadRadius: 1,
+                                      offset:
+                                      Offset(.0, .0), // shadow direction: bottom right
+                                    )
+                                  ],
+                                ),
+                                margin:
+                                EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                                padding: EdgeInsets.all(1.0),
 
-                                      child: Container(
-                                        color:Colors.white.withOpacity(0.5),
-                                        padding: EdgeInsets.all(4),
+                                child: Container(
+                                  color:Colors.white.withOpacity(0.5),
+                                  padding: EdgeInsets.all(4),
 
-                                        child: Column(
-                                          children: [
+                                  child: Column(
+                                    children: [
 
-                                            Container(
-                                              transform: Matrix4.translationValues(0.0, -2.0, 0.0),
-                                              padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+                                      Container(
+                                        transform: Matrix4.translationValues(0.0, -2.0, 0.0),
+                                        padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
 
 
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(top: 0.0),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top: 0.0),
 
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Container(
-                                                        margin: EdgeInsets.only(bottom: 5),
-                                                        child: Row(
-                                                          mainAxisAlignment: MainAxisAlignment.start,
-                                                          children: [
-                                                            Container(
-                                                              height: 37,
-                                                              width: 37,
-                                                              alignment: Alignment.center,
-                                                              decoration: BoxDecoration(
-                                                                  border: Border.all(
-                                                                    color: SecondaryColor,
-                                                                  ),
-                                                                  borderRadius: BorderRadius.all(Radius.circular(50)),
-                                                                  color: Colors.white
-                                                              ),
-                                                              child: Text(tokenList[index]["RemainTokenPost"].toString(),
-                                                                style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
-
-                                                            ),
-                                                            SizedBox(
-                                                              width: 8,
-                                                            ),
-                                                            Flexible(
-                                                              flex: 1,
-                                                              child: Container(
-                                                                margin: EdgeInsets.only(top: 4),
-                                                                child: Column(
-                                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                                  children: [
-                                                                    Text(
-                                                                      "TOKEN",
-                                                                      softWrap: true,
-                                                                      style: TextStyle(fontSize: 12),
-                                                                      textAlign: TextAlign.left,
-                                                                    ),
-                                                                    SizedBox(height: 1,),
-                                                                    Text(
-                                                                      'QTY',
-                                                                      overflow: TextOverflow.ellipsis,
-                                                                      maxLines: 1,
-                                                                      style: TextStyle(fontWeight: FontWeight.bold),
-                                                                      textAlign: TextAlign.left,
-                                                                    ),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                            )
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 2,
-                                                      height: 28,
-                                                      child: Container(
-                                                        width: 2,
-                                                        color: Colors.black12,
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Container(
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  margin: EdgeInsets.only(bottom: 5),
+                                                  child: Row(
+                                                    mainAxisAlignment: MainAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        height: 37,
+                                                        width: 37,
                                                         alignment: Alignment.center,
-                                                        child: Column(
-                                                          children: [
-                                                            Text("Dealer Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                            SizedBox(height: 1,),
-                                                            Text(tokenList[index]["DealerName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                          ],
+                                                        decoration: BoxDecoration(
+                                                            border: Border.all(
+                                                              color: SecondaryColor,
+                                                            ),
+                                                            borderRadius: BorderRadius.all(Radius.circular(50)),
+                                                            color: Colors.white
                                                         ),
+                                                        child: Text(tokenList[index]["RemainTokenPost"].toString(),
+                                                          style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
+
                                                       ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 2,
-                                                      height: 25,
-                                                      child: Container(
-                                                        width: 2,
-                                                        color: Colors.black12,
+                                                      SizedBox(
+                                                        width: 8,
                                                       ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Container(
-                                                        alignment: Alignment.centerRight,
-                                                        child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.end,
-                                                          children: [
-                                                            Text("Firm".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
-                                                            SizedBox(height: 1,),
-                                                            Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                          ],
+                                                      Flexible(
+                                                        flex: 1,
+                                                        child: Container(
+                                                          margin: EdgeInsets.only(top: 4),
+                                                          child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                            children: [
+                                                              Text(
+                                                                "TOKEN",
+                                                                softWrap: true,
+                                                                style: TextStyle(fontSize: 12),
+                                                                textAlign: TextAlign.left,
+                                                              ),
+                                                              SizedBox(height: 1,),
+                                                              Text(
+                                                                'QTY',
+                                                                overflow: TextOverflow.ellipsis,
+                                                                maxLines: 1,
+                                                                style: TextStyle(fontWeight: FontWeight.bold),
+                                                                textAlign: TextAlign.left,
+                                                              ),
+                                                            ],
+                                                          ),
                                                         ),
-                                                      ),
-                                                    )
-                                                  ],
+                                                      )
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ],
+                                              SizedBox(
+                                                width: 2,
+                                                height: 28,
+                                                child: Container(
+                                                  width: 2,
+                                                  color: Colors.black12,
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.center,
+                                                  child: Column(
+                                                    children: [
+                                                      Text("Dealer Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                      SizedBox(height: 1,),
+                                                      Text(tokenList[index]["DealerName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 2,
+                                                height: 25,
+                                                child: Container(
+                                                  width: 2,
+                                                  color: Colors.black12,
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.centerRight,
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                                    children: [
+                                                      Text("Firm Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                      SizedBox(height: 1,),
+                                                      Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                    ],
+                                                  ),
+                                                ),
+                                              )
+                                            ],
+                                          ),
                                         ),
                                       ),
+                                      
 
-
-                                    ),
-                                    onTap: (){
-                                      /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
-                                    },
+                                    ],
                                   ),
+                                ),
 
-                                ],
 
-                              );
+                              ),
+                              onTap: (){
+                                /*Navigator.push(context, MaterialPageRoute(builder: (context) =>RetailerDetail()));*/
+                              },
+                            ),
 
-                            }),
-                      ],
+                          ],
+
+                        );
+
+                      }),
                     ),
-                  ),
-
-
-                ],
               ),
             ),
         ),

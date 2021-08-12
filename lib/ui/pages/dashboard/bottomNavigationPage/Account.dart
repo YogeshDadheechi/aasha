@@ -14,6 +14,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/account
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundTransfer.dart';
 
+import '../comingSoonPage.dart';
 import 'homeTopPages/paymentOptions.dart';
 
 class Account extends StatefulWidget {
@@ -666,12 +667,10 @@ class _AccountState extends State<Account> {
                                   widget: Stack(
                                     children: [
                                       Positioned(left: -2, right: 0, top: -2,bottom: 0, child: Icon(Icons.data_saver_on, size: 32, color: Colors.green,))
-
                                     ],
                                   )),
                             ),
                             SizedBox(height: 5,),
-
                             Text("pos", style: style,),
                           ],
                         ),
@@ -764,8 +763,6 @@ class _AccountState extends State<Account> {
               margin: EdgeInsets.only(top: 15, bottom: 15),
               child: MainButton(
                 onPressed: () {
-
-
                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerLedgerReport())):
                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerIncomeReport())):
                   check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerAddMoney())):
@@ -774,7 +771,9 @@ class _AccountState extends State<Account> {
                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFund())):
                   check7? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerOperatorCommision())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
+                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerDisputList())):
+                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => RetailerDayBook())

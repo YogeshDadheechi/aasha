@@ -104,7 +104,7 @@ class _UserInputPageState extends State<UserInputPage>
     String email = prefs.getString("email");
     String mobile = prefs.getString("mobi");
 
-    SafeXPayGateway safeXPayGateway = SafeXPayGateway(
+    /*SafeXPayGateway safeXPayGateway = SafeXPayGateway(
         orderNo: '${Random().nextInt(1000)}',
         amount: double.parse(widget.amount),
         currency: 'INR',
@@ -123,25 +123,25 @@ class _UserInputPageState extends State<UserInputPage>
         allowCardPayment: true,
         allowNetBankingPayment: false,
         allowWalletPayment: false,
-        allowUPIPayment: false);
+        allowUPIPayment: false);*/
 
-    /*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
+    MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
                       orderNo: '${Random().nextInt(1000)}',
-                      amount: double.parse(controller.text),
+                      amount: double.parse(widget.amount),
                       currency: 'INR',
                       transactionType: 'SALE',
                       channel: 'MOBILE',
-                      successUrl: 'http://localhost/safexpay/response.php',
-                      failureUrl: 'http://localhost/safexpay/response.php',
+                      successUrl: widget.succurl,
+                      failureUrl: widget.failurl,
                       countryCode: 'IND',
-                      pgDetails:'pg_id|paymode|scheme_id|emi_months',
-                      customerDetails:'Customer_Name|Customer_Mail_ID|Customer_Number|Unique_id|Logged-in(Y/N)',
+                      pgDetails:'|CC||',
+                      customerDetails:'$name|$email|$mobile|Unique_id|Y',
                       cardDetails:'||||',
                       billDetails:'||||',
                       shipDetails:'||||||',
                       itemDetails:'||',
                       upiDetails:'',
-                      otherDetails:'||||');*/
+                      otherDetails:'||||');
 
     MaterialPageRoute route =
     MaterialPageRoute(builder: (context) => safeXPayGateway);

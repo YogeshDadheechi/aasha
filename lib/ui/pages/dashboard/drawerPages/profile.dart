@@ -2214,7 +2214,41 @@ class _ProfileState extends State<Profile> {
                                   Container(
                                     alignment: Alignment.center,
                                     padding: const EdgeInsets.all(0),
-                                    child:Stack(
+                                    child:retailerPhoto1 == "null" ? Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 80,
+                                              width: 80,
+                                              fit: BoxFit.cover,
+                                              color: Colors.white,
+                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 2,
+                                            top: 2,
+                                            child:  Container(
+                                              height: 20,
+                                              width: 20,
+                                              child: FlatButton(
+                                                color: Colors.white,
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                  borderRadius: new BorderRadius.circular(50),),
+                                                padding: EdgeInsets.all(0),
+                                                child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
+                                                onPressed: (){
+                                                  setState(() {
+                                                    uploadType = "Select Picture";
+                                                  });
+                                                  uploaddialog();{}
+                                                },
+                                              ),
+                                            ),
+                                          )
+                                        ]
+                                    ):Stack(
                                         children: [
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(50),

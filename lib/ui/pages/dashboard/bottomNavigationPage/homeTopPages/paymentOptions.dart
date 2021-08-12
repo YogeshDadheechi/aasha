@@ -1,7 +1,10 @@
 import 'dart:convert';
 
+import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/DebitcardPage.dart';
@@ -9,7 +12,9 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/Netba
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/UpiPage.dart';
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../dashboard.dart';
 import 'CreditcardPage.dart';
@@ -69,6 +74,13 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String  name1 = "";
   String mobile1 = "";
   String email1  = "";
+
+  String typee;
+  var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl;
+
+  Position _currentPosition;
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+
 
   Future<void> remProfile() async {
 
@@ -178,25 +190,136 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         var msz = data["Message"];
 
         if(resp == "Success"){
-          var Merchantkey = data["Merchantkey"];
-          var Merchantid = data["Merchantid"];
-          var USERID = data["USERID"];
-          var Privatekey = data["Privatekey"];
-          var txnsuccessUrl = data["txnsuccessUrl"];
-          var txnfailureUrl = data["txnfailureUrl"];
+           Merchantkey = data["Merchantkey"];
+           Merchantid = data["Merchantid"];
+           USERID = data["USERID"];
+           Privatekey = data["Privatekey"];
+           txnsuccessUrl = data["txnsuccessUrl"];
+           txnfailureUrl = data["txnfailureUrl"];
 
           if(type == "CC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            setState(() {
+              typee = "CC";
+            });
+
+             Apitransitionsencrypt(widget.amount, "CC", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+
           }else if(type == "DC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            setState(() {
+              typee = "DC";
+            });
+
+            Apitransitionsencrypt(widget.amount, "DC", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
 
           }else if(type == "WA"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            setState(() {
+              typee = "WA";
+            });
+
+            Apitransitionsencrypt(widget.amount, "WA", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
 
           }else if(type == "NB"){
+
+            setState(() {
+              typee = "NB";
+            });
+
+            Apitransitionsencrypt(widget.amount, "NB", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+
+          }
+
+        }else{
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        }
+
+
+
+      } else {
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      print(e);
+    }
+
+  }
+
+  Future<void> paymodegate(String amount, String type, String devtoke,String lat, String long,String model, String city, String post, String InternetTYPE, String ip, String addesss, String value1, String value2) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+
+      var uri = new Uri.http("api.vastwebindia.com", "/PaymentGateway/api/data/sendgateway_request", {
+        "txtamt": amount,
+        "ddltypes": type,
+        "Devicetoken": devtoke,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": model,
+        "City": city,
+        "PostalCode": post,
+        "InternetTYPE": InternetTYPE,
+        "IP": ip,
+        "Addresss": addesss,
+        "value1": value1,
+        "value2": value2,
+
+      });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+        var resp = data["Status"];
+        var msz = data["txnid"];
+
+        if(resp == "Success"){
+
+          if(typee == "CC"){
+
+            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+
+          }else if(typee == "DC"){
+
+            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+
+          }else if(typee == "WA"){
+
+            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+
+          }else if(typee == "NB"){
 
             Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
 
@@ -344,10 +467,29 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
   }
 
+  void detailss()async{
+
+
+    final prefs = await SharedPreferences.getInstance();
+
+    var hu = IpHelper().getconnectivity();
+    var hdddu = IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    modelname = androidDeviceInfo.model;
+    androidid = androidDeviceInfo.androidId;
+    netname = prefs.getString('conntype');
+    ipadd = prefs.getString('ipaddress');
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    getCurrentLocation();
+    detailss();
     remProfile();
   }
 
@@ -859,6 +1001,94 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     );
 
   }
+
+  void Apitransitionsencrypt(String amount, String type, String devtoke, String lat, String long,String model, String city, String post, String InternetTYPE, String ip, String addesss) async{
+
+
+    final storage = new FlutterSecureStorage();
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(type, iv: iv);
+    final encrypted2 =encrypter.encrypt(devtoke, iv: iv);
+    final encrypted3 =encrypter.encrypt(lat, iv: iv);
+    final encrypted4 =encrypter.encrypt(long, iv: iv);
+    final encrypted5 =encrypter.encrypt(model, iv: iv);
+    final encrypted6 =encrypter.encrypt(city, iv: iv);
+    final encrypted7 =encrypter.encrypt(post, iv: iv);
+    final encrypted8 =encrypter.encrypt(InternetTYPE, iv: iv);
+    final encrypted9 =encrypter.encrypt(ip, iv: iv);
+    final encrypted10 =encrypter.encrypt(addesss, iv: iv);
+
+
+
+    String trnstpee = encrypted1.base64;
+    String ipadde = encrypted2.base64;
+    String typee = encrypted3.base64;
+    String latt = encrypted4.base64;
+    String longg = encrypted5.base64;
+    String modell = encrypted6.base64;
+    String city1 = encrypted7.base64;
+    String pinn = encrypted8.base64;
+    String inttypee = encrypted9.base64;
+    String addrsss = encrypted10.base64;
+
+
+
+    paymodegate(amount,trnstpee, ipadde, typee, latt, longg, modell, city1, pinn, inttypee, addrsss, keyencoded, viencoded);
+  }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+
+
+      });
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
 }
 
 class PaymentsButtons extends StatelessWidget {

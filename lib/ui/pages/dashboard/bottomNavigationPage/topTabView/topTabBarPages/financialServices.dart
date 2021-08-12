@@ -53,7 +53,7 @@ class _FinancialServicesState extends State<FinancialServices> {
   Image image13;
 
   var devicesrn;
-  String pagename;
+  String pagename,aepspag;
   String upiid = "";
   String minamnt = "1";
   String maxamnt = "10";
@@ -345,7 +345,23 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       if(status == "Success"){
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => Aepscheckbalance()));
+        if(aepspag == "aepsmain"){
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
+
+        }else if(aepspag == "aadhrpay"){
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => Aadharpay()));
+
+        }else if(aepspag == "minstm") {
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => Ministatement()));
+
+        }else if(aepspag == "chkblnc"){
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => Aepscheckbalance()));
+
+        }
 
       }else if(status == "BOTHNOTDONE"){
 
@@ -627,7 +643,10 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: (){
-                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
+                              setState(() {
+                                aepspag = "aepsmain";
+                              });
+                              aepsstatuscheck();
                             },
                             icon:image9,
                             colors: Colors.white,
@@ -639,9 +658,10 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: (){
-
-                              Navigator.push(context, MaterialPageRoute(builder: (_) => Aadharpay()));
-
+                              setState(() {
+                                aepspag = "aadhrpay";
+                              });
+                              aepsstatuscheck();
                             },
                             icon:image10,
                             colors: Colors.white,
@@ -654,8 +674,11 @@ class _FinancialServicesState extends State<FinancialServices> {
                           child: IconButtonInk1(
                             onPressed: (){
 
-                              Navigator.push(context, MaterialPageRoute(builder: (_) => Ministatement()));
+                              setState(() {
+                                aepspag = "minstm";
+                              });
 
+                              aepsstatuscheck();
                             },
                             icon:image11,
                             colors: Colors.white,
@@ -667,6 +690,9 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: (){
+                              setState(() {
+                                aepspag = "chkblnc";
+                              });
                               aepsstatuscheck();
                             },
                             icon:image12,

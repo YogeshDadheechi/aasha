@@ -63,21 +63,18 @@ dependencies:
   share: ^2.0.4
   flutter_bluetooth_serial: ^0.3.0
   upi_india: ^3.0.1
-  safexpay: ^0.0.6
+  safexpay: ^0.0.7
   usb_serial: ^0.3.0
-
-
-
+  flutter_localizations:
+    sdk: flutter
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
-
 # The following section is specific to Flutter.
 flutter:
 
@@ -97,6 +94,11 @@ flutter:
     - assets/icons/news.png
     - assets/pngImages/warningg.png
     - assets/aashalogo.png
+    - assets/language/en.json
+    - assets/language/es.json
+    - assets/language/fr.json
+    - assets/language/hi.json
+    - assets/language/mr.json
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

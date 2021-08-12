@@ -31,7 +31,8 @@ Future<void> main() async {
   var token = await storage.read(key: "accessToken");
 
 
-  runApp(MaterialApp(debugShowCheckedModeBanner:false,themeMode: ThemeMode.system,
+  runApp(MaterialApp(debugShowCheckedModeBanner:false,
+      themeMode: ThemeMode.system,
       theme: MyThemes.lightTheme,
       darkTheme: MyThemes.lightTheme,
       home: permissions()));

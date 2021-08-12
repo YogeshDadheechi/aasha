@@ -56,6 +56,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   String trnsamount = "";
   String trnbnkrrn = "";
   String trnsdatee = "";
+  
   var uniquid;
 
   Future<bool> _connectTo(device) async {

@@ -1,3 +1,4 @@
+/*
 import 'dart:async';
 import 'dart:math';
 
@@ -27,7 +28,8 @@ class _MyAppState extends State<MyApp> {
         mId: 'HERE-MERCHANT-ID',
         mKey: 'HERE-MERCHANT-KEY',
         aggId: 'HERE-AGGREGATOR-ID',
-        environment: Environment.PRODUCTION); //Environment.PRODUCTION
+
+        environment: Environment.TEST); //Environment.PRODUCTION
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
@@ -68,7 +70,7 @@ class _UserInputPageState extends State<UserInputPage>
     implements SafeXPayPaymentCallback {
   TextEditingController controller = TextEditingController();
   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  SafeXPayPaymentCallbackObservable _safeXPayPaymentCallbackObservable;
+  late SafeXPayPaymentCallbackObservable _safeXPayPaymentCallbackObservable;
 
   @override
   void initState() {
@@ -109,7 +111,7 @@ class _UserInputPageState extends State<UserInputPage>
                 String amount = controller.text.toString().trim();
                 if (amount.isEmpty) {
                   Utility.showSnackBarMessage(
-                      state: _scaffoldKey.currentState,
+                      state: _scaffoldKey.currentState!,
                       message: 'Please enter amount to pay');
                 } else {
                   SafeXPayGateway safeXPayGateway = SafeXPayGateway(
@@ -125,7 +127,7 @@ class _UserInputPageState extends State<UserInputPage>
                   safeXPayGateway.setUserDetails(
                       name: 'Customer Name',
                       emailId: 'Customer MailId',
-                      mobile: 'Customer Mobile ');
+                      mobile: 'Customer Mobile');
 
                   safeXPayGateway.allowedPaymentMethods(
                       allowCardPayment: true,
@@ -133,7 +135,16 @@ class _UserInputPageState extends State<UserInputPage>
                       allowWalletPayment: true,
                       allowUPIPayment: true);
 
-                  /*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
+                  */
+/*  safeXPayGateway.setUdf(
+                      UDF1: '73432653',
+                      UDF2: '',
+                      UDF3: '5215241',
+                      UDF4: '',
+                      UDF5: '');*//*
+
+                  */
+/*MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
                       orderNo: '${Random().nextInt(1000)}',
                       amount: double.parse(controller.text),
                       currency: 'INR',
@@ -149,7 +160,8 @@ class _UserInputPageState extends State<UserInputPage>
                       shipDetails:'||||||',
                       itemDetails:'||',
                       upiDetails:'',
-                      otherDetails:'||||');*/
+                      otherDetails:'||||');*//*
+
 
                   MaterialPageRoute route =
                   MaterialPageRoute(builder: (context) => safeXPayGateway);
@@ -181,26 +193,32 @@ class _UserInputPageState extends State<UserInputPage>
       String paymentStatus,
       String date,
       String time,
-      String paymode) {
+      String paymode,
+      String amount ,
+      String udf1 ,
+      String udf2 ,
+      String udf3 ,
+      String udf4 ,
+      String udf5 ) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState,
+        state: _scaffoldKey.currentState!,
         message:
-        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
   }
 
   @override
   void onPaymentCancelled() {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState, message: 'Transaction Cancelled');
+        state: _scaffoldKey.currentState!, message: 'Transaction Cancelled');
   }
 
   @override
   void onPaymentComplete(String orderID, String transactionID, String paymentID,
-      String paymentStatus, String date, String time, String paymode) {
+      String paymentStatus, String date, String time, String paymode ,String amount , String udf1 , String udf2 , String udf3 , String udf4 , String udf5 ) {
     Utility.showSnackBarMessage(
-        state: _scaffoldKey.currentState,
+        state: _scaffoldKey.currentState!,
         message:
-        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode -- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
   }
 }
 
@@ -219,4 +237,4 @@ class NextPage extends StatelessWidget {
       ],
     );
   }
-}
+}*/

@@ -159,7 +159,8 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
             child: SafeArea(
               child: Column(
                 children: [
-                 Visibility(
+
+                  Visibility(
                      visible: visivle1,
                      child: Column(
                      children: [
@@ -173,7 +174,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                        height: 10,
                      ),
                      Container(
-                       child: Text("Pancard Service is Expaired",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.red,fontSize: 16),),
+                       child: Text("Your Service is Expaired",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.red,fontSize: 16),),
                      ),
                      SizedBox(
                        height: 10,
@@ -198,10 +199,11 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                              child:
                              Row(
 
+
                                  children: [
-                               Container(
-                                 width: 150,
-                                 child: OutlinedButton(
+                                   Container(
+                                   width: 150,
+                                   child: OutlinedButton(
                                    style: OutlinedButton.styleFrom(
                                      padding: EdgeInsets.all(15),
                                      backgroundColor:SecondaryColor ,
@@ -291,26 +293,18 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                       SizedBox(
                         height: 10,
                       ),
+
                       MainButtonSecodn(
-
-
                           onPressed:() async{
-
                             setState(() {
-
                               _isloading = true;
                             });
-
-
-
                             Servicepurchase(typee);
-
-
                           },
                           color: SecondaryColor,
                           btnText:Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
                           Expanded(
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
@@ -322,9 +316,6 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                       ),
                     ],
                   ))
-
-
-
 
                 ],
               )

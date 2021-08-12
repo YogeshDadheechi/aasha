@@ -159,18 +159,24 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-   void onInitiatePaymentFailure(
+  void onInitiatePaymentFailure(
       String orderID,
       String transactionID,
       String paymentID,
       String paymentStatus,
       String date,
       String time,
-      String paymode) {
+      String paymode,
+      String amount ,
+      String udf1 ,
+      String udf2 ,
+      String udf3 ,
+      String udf4 ,
+      String udf5 ) {
     Utility.showSnackBarMessage(
         state: _scaffoldKey.currentState,
         message:
-        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
   }
 
   @override
@@ -180,12 +186,12 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-   void onPaymentComplete(String orderID, String transactionID, String paymentID,
-      String paymentStatus, String date, String time, String paymode) {
+  void onPaymentComplete(String orderID, String transactionID, String paymentID,
+      String paymentStatus, String date, String time, String paymode ,String amount , String udf1 , String udf2 , String udf3 , String udf4 , String udf5 ) {
     Utility.showSnackBarMessage(
         state: _scaffoldKey.currentState,
         message:
-        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode');
+        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode -- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
   }
 }
 

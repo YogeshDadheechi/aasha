@@ -1295,13 +1295,14 @@ class SignInInput extends StatefulWidget {
   final TextEditingController controller;
   final TextInputType keyBordType;
   final Widget sideicon;
+  final int maxlng;
 
   const SignInInput({
     Key key,
     this.nameController,
     this.labelName,
     this.controller,
-    this.errorText, this.keyBordType, this.sideicon,
+    this.errorText, this.keyBordType, this.sideicon, this.maxlng,
   }) : super(key: key);
 
   final TextEditingController nameController;
@@ -1317,6 +1318,7 @@ class _SignInInputState extends State<SignInInput> {
       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[A-Z a-z 0-9 @ .]")),],
       keyBordType:widget.keyBordType ,
       controller: widget.controller,
+      maxLength: widget.maxlng,
       label: widget.labelName,
       iButton: widget.sideicon,
       labelStyle: TextStyle(
@@ -1327,7 +1329,10 @@ class _SignInInputState extends State<SignInInput> {
       ),
       errorText: widget.errorText,
       obscureText: false,
-      onChange: (String val) {},
+      onChange: (String val) {
+
+
+      },
     );
   }
 }

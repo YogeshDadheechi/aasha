@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/recentHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/RechargeAndBill.dart';
@@ -193,7 +194,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                         },
                                         icon: Icons.account_balance_wallet,
                                         colors: Colors.white,
-                                        text: "Add Money",
+                                        text: getTranslated(context, 'Add Money'),
                                         textStyle:
                                         TextStyle(color: Colors.white, fontSize: 11),
                                         iconSize: 20.0,
@@ -209,7 +210,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                         },
                                         icon: Icons.replay_circle_filled,
                                         colors: Colors.white,
-                                        text: "To Self",
+                                        text: getTranslated(context, 'To Self'),
                                         textStyle:
                                         TextStyle(color: Colors.white, fontSize: 11),
                                         iconSize: 20.0,
@@ -225,7 +226,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                         },
                                         icon: Icons.motion_photos_pause_sharp ,
                                         colors: Colors.white,
-                                        text: "Hold & Credit",
+                                        text: getTranslated(context, 'Hold & Credit'),
                                         textStyle:
                                         TextStyle(color: Colors.white, fontSize: 11),
                                         iconSize: 20.0,
@@ -241,7 +242,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                         },
                                         icon: Icons.update,
                                         colors: Colors.white,
-                                        text: "Resent Hi",
+                                        text: getTranslated(context, 'Recent hi'),
                                         textStyle:
                                         TextStyle(color: Colors.white, fontSize: 11),
                                         iconSize: 20.0,
@@ -307,7 +308,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                               width: 5,
                                             ),
                                             Text(
-                                              "Recharge \n& Utilities",
+                                              getTranslated(context, 'Recharge & Utilities'),
                                               style: TextStyle(fontSize: 12, color: Colors.white),
                                             )
                                           ],
@@ -343,7 +344,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           SizedBox(
                                             width: 5,
                                           ),
-                                          Text("Financial \nServices",
+                                          Text(getTranslated(context, 'Financial Services'),
                                               style: TextStyle(fontSize: 12,color: Colors.white))
                                         ],
                                       ),
@@ -375,7 +376,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           SizedBox(
                                             width: 5,
                                           ),
-                                          Text("Travels\n& Other",
+                                          Text(getTranslated(context, 'Travels & others'),
                                               style: TextStyle(fontSize: 12,color: Colors.white))
                                         ],
                                       ),

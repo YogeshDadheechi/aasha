@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/otpPage.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/Club&AssPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/CreditCardPage.dart';
@@ -145,7 +146,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           child: Container(
                               margin: EdgeInsets.only(left: 5, top: 6, bottom: 6),
                               child: Text(
-                                "Recharge & Important Bills",
+                                getTranslated(context, 'Recharges & Bills'),
                                 style:
                                 TextStyle(fontSize: 12, color: Colors.white),
                               )))
@@ -163,7 +164,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image1,
                           colors: Colors.white,
-                          text: "Mobile",
+                          text: getTranslated(context, 'Mobile'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -230,6 +231,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -245,6 +247,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -298,7 +301,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           child: Container(
                               margin: EdgeInsets.only(left: 5, top: 6, bottom: 6),
                               child: Text(
-                                "Other Utility Services",
+                                getTranslated(context, 'Other Utility Services'),
                                 style:
                                 TextStyle(fontSize: 12, color: Colors.white),
                               )))
@@ -350,6 +353,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                         child: IconButtonInk1(
                           onPressed: () {
 
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
 
                           },
                           icon:image12,
@@ -393,10 +397,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => Broadbandpage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => Broadbandpage()));
                           },
                           icon:image15,
                           colors: Colors.white,
@@ -427,10 +428,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => HousingPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => HousingPage()));
                           },
                           icon:image17,
                           colors: Colors.white,
@@ -442,10 +440,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => CreditcardPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => CreditcardPage()));
                           },
                           icon:image18,
                           colors: Colors.white,
@@ -457,10 +452,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => SubscriptionPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionPage()));
                           },
                           icon:image19,
                           colors: Colors.white,
@@ -472,10 +464,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => ClubPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => ClubPage()));
                           },
                           icon:image20,
                           colors: Colors.white,

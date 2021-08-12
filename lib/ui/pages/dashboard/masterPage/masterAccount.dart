@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterAddBankAddWallet.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFund%20TransferReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFundReceive.dart';
@@ -474,6 +475,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                 check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundReceive())):
                                 check7? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOutStanding())):
                                 check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOperatorCommission())):
+                                check5? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAddWalletAddBank())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
 
                               },

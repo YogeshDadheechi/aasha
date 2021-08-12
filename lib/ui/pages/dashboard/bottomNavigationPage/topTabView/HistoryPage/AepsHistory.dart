@@ -276,7 +276,13 @@ class _AepshistorypageState extends State<Aepshistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.3, 0),
-                child: Text("Aeps History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(
+                  "Aeps History",
+                  style: TextStyle(
+                      color: Colors.white
+                  ),
+                  textAlign: TextAlign.center,),
+            ),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -712,7 +718,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                     blurRadius: .5,
                                     spreadRadius: 1,
                                     offset:
-                                    Offset(.0, .0), // shadow direction: bottom right
+                                    Offset(.0, .0),
                                   )
                                 ],
                               ),
@@ -883,7 +889,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         ),
                                       ),
                                     ),
-
                                     Padding(
                                       padding: const EdgeInsets.only(top: 0.0),
                                       child: Container(
@@ -893,13 +898,10 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-
                                             Text(
                                               'Date',
                                               style: TextStyle(fontSize: 16),
                                             ),
-
-
                                             Text(
                                               items[index]["Reqesttime"],
                                               style: TextStyle(fontSize: 16),
@@ -910,7 +912,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         ),
                                       ),
                                     ),
-
                                     Padding(
                                       padding: const EdgeInsets.only(top: 0.0),
                                       child: Container(
@@ -940,7 +941,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                   ],
                                 ),
                               ),
-
                             ),
                             children: [
                               Column(

@@ -116,6 +116,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
     masteruserdetails();
 
   }

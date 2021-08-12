@@ -132,8 +132,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
       var data2 = json.decode(decrypted1);
 
-
-
       name1 = data2["Name"];
       mobile1 = data2["Mobile"];
       email1 = data2["Email"];
@@ -143,7 +141,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       prefs.setString("name", name1);
       prefs.setString("email", email1);
       prefs.setString("mobi", mobile1);
-
 
     } else {
       throw Exception('Failed to load themes');

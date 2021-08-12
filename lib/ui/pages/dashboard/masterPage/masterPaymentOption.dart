@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToDistributor.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 
 import 'masterRequestToAdmin.dart';

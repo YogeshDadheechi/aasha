@@ -1,4 +1,6 @@
 
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -17,7 +19,8 @@ import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
+import 'CommanWidget/dialogBox.dart';
 import 'ThemeColor/themes.dart';
 
 
@@ -243,11 +246,7 @@ class _permissionsState extends State<permissions> {
 
         Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSlider()));
 
-      }/*else if(kycvideosts == "VideoKYCNOTDONE" || kycvideosts == null){
-
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
-      }*/ else{
+      } else{
 
         if(role == "Retailer") {
 
@@ -312,11 +311,75 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+  Future<void> checkversion() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
+    {
+      "vs_no":"1.0.0"
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+      var msz = data["msg"];
+
+      if(status == "Success"){
+
+        getlocation();
+
+      }else{
+
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return updatedialog(
+                buttonText: "Update",
+                color: Colors.red,
+                description: "You have old version app so please update your app ",
+                title: "Failed",
+                icon: Icons.cancel,
+                newversion: "New v 1.0.1",
+                oldversion: "Old v 1.0.0",
+                /*onpress: () => Navigator.of(context).pop(),*/
+                onpress: () {
+                  /*Navigator.of(context).pop();*/
+                },
+              );
+            });
+
+       /* final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    getlocation();
+    checkversion();
   }
   @override
   Widget build(BuildContext context) {

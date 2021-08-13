@@ -144,47 +144,53 @@ class _DmtPayState extends State<DmtPay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    try{
-      var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
-        "umm": userid,
-        "snn": num,
-        "fggg": ifsc,
-        "eee": benefiid,
-        "ttt":amunt,
-        "nnn": dmtpin,
-        "nttt": accno,
-        "peee": mode,
-        "nbb": devicid,
-        "bnm":bnkname,
-        "kyc": aadharcard.text,
-        "ip": ipaddr,
-        "mac": pancard.text,
-        "ottp": servicefee.text,
-        "Devicetoken": city,
-        "Latitude": lat,
-        "Longitude": long,
-        "ModelNo": model,
-        "Address":address,
-        "City": city,
-        "PostalCode": postcode,
-        "InternetTYPE":intype,
-        "impsphotocaptures":imagepath,
-        "value1":key,
-        "value2":iv
-      });
-      final http.Response response = await http.post(
-        uri,
-        headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        // ignore: missing_return
-      ).timeout(Duration(seconds: 12), onTimeout: (){
-        setState(() {
-          _isloading = false;
+    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
 
-        });
+    Map map = {
+
+      "umm": userid,
+      "snn": num,
+      "fggg": ifsc,
+      "eee": benefiid,
+      "ttt":amunt,
+      "nnn": dmtpin,
+      "nttt": accno,
+      "peee": mode,
+      "nbb": devicid,
+      "bnm":bnkname,
+      "kyc": aadharcard.text,
+      "ip": ipaddr,
+      "mac": pancard.text,
+      "ottp": servicefee.text,
+      "Devicetoken": city,
+      "Latitude": lat,
+      "Longitude": long,
+      "ModelNo": model,
+      "Address":address,
+      "City": city,
+      "PostalCode": postcode,
+      "InternetTYPE":intype,
+      "impsphotocaptures":imagepath,
+      "value1":key,
+      "value2":iv
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+      headers: {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+
+    ).timeout(Duration(seconds: 10), onTimeout: () {
+
+      setState(() {
+        _isloading = false;
       });
+    });
 
       print(response);
 
@@ -203,7 +209,7 @@ class _DmtPayState extends State<DmtPay> {
         var detsils = data["data"];
         statuss = detsils[0]["Status"];
         bnkrrid = detsils[0]["bankrefid"];
-        txnidd = detsils[0]["txnids"];
+       /* txnidd = detsils[0]["txnids"];*/
 
         Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
@@ -212,9 +218,6 @@ class _DmtPayState extends State<DmtPay> {
         throw Exception('Failed');
       }
 
-    }catch(e){
-
-    }
 
   }
 

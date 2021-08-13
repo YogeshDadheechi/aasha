@@ -70,6 +70,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
       var vii = data["vvvv"];
       var remainbal = data["remainbal"];
       var firm = data["frmanems"];
+      var admin = data["adminfarmname"];
       var photto = data["photo"];
 
       var keee = base64.decode(keyy);
@@ -85,6 +86,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
       final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
       final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firm), iv: iv);
+      final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(admin), iv: iv);
 
       if(photto == null){
         photto = "";
@@ -102,6 +104,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
       mainBalance = decrypted2.toString();
       firmname = decrypted1.toString();
+      adminfirmname = decrypted3.toString();
     } else {
       throw Exception('Failed to load themes');
     }
@@ -109,6 +112,7 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
     setState(() {
       mainBalance;
       firmname;
+      adminfirmname;
     });
   }
 

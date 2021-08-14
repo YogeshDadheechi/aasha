@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -133,7 +134,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Beneficiary Add Successfully",
                 title: "Success",
@@ -150,7 +151,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: result,
@@ -215,7 +216,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: addinfo,
                   title: result,
@@ -321,7 +322,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: "Account Verify Successfully",
                   title: "Success",
@@ -353,7 +354,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: "Failed",
@@ -433,7 +434,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: "Account Verify Successfully",
                   title: "Success",
@@ -462,7 +463,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: result,

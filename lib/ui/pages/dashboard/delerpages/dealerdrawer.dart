@@ -151,7 +151,21 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Container(
-                                    child: ClipRRect(
+                                    child:dealerDpPicture == "" ? Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 50,
+                                              width: 50,
+                                              fit: BoxFit.cover,
+                                              color: Colors.white,
+                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                            ),
+                                          ),
+
+                                        ]
+                                    ) : ClipRRect(
                                       borderRadius: BorderRadius.circular(50),
                                       child:blTest1 ? SizedBox(
                                           height:30,width: 30,child: CircularProgressIndicator(color: SecondaryColor,)):Image(
@@ -182,7 +196,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Telecom 000000".toUpperCase(),
+                                              "4G Solutions".toUpperCase(),
                                               style: TextStyle(
                                                 color: Colors.white,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -420,7 +434,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
                             prefs.clear();
-                            Navigator.push(
+                            Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(builder: (context) => LoginPage()),
                             );

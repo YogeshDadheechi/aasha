@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aadharpay.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkyc.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkycScan.dart';
@@ -474,7 +475,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 margin: EdgeInsets.only(
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
-                                  "Money Transfer Services",
+                                  getTranslated(context, 'Money Transfer Services'),
                                   style: TextStyle(fontSize: 12,color: Colors.white),)))
                       ],
                     ),
@@ -490,7 +491,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image1,
                             colors: Colors.white,
-                            text: "To Account",
+                            text:getTranslated(context, 'To Account'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -503,7 +504,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image2,
                             colors: Colors.white,
-                            text: "To UPI",
+                            text:getTranslated(context, 'To UPI'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -517,7 +518,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image3,
                             colors: Colors.white,
-                            text: "To Wallet",
+                            text:getTranslated(context, 'To Wallet'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -531,7 +532,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image4,
                             colors: Colors.white,
-                            text: "Cash Deposit",
+                            text:getTranslated(context, 'Cash Deposit') ,
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -562,7 +563,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 margin: EdgeInsets.only(
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
-                                  "Pos & Aadhaar Services",
+                                  getTranslated(context, 'Pos & Aadhaar Services'),
                                   style: TextStyle(fontSize: 12,color: Colors.white),)))
                       ],
                     ),
@@ -580,7 +581,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image5,
                             colors: Colors.white,
-                            text: "Micro ATM",
+                            text:getTranslated(context, 'Micro ATM'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -597,7 +598,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image6,
                             colors: Colors.white,
-                            text: "Cash & Pos",
+                            text:getTranslated(context, 'CashPos'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -613,7 +614,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image7,
                             colors: Colors.white,
-                            text: "Purchase",
+                            text:getTranslated(context, 'Purchase'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -630,7 +631,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image8,
                             colors: Colors.white,
-                            text: "Check Balance",
+                            text:getTranslated(context, 'Check Balance'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -650,7 +651,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image9,
                             colors: Colors.white,
-                            text: "Aeps",
+                            text:getTranslated(context, 'Aeps'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -665,7 +666,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image10,
                             colors: Colors.white,
-                            text: "Aadhaar Pay",
+                            text:getTranslated(context, 'Aadhaar Pay'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -682,7 +683,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image11,
                             colors: Colors.white,
-                            text: "Mini Statement",
+                            text:getTranslated(context, 'Mini Statement'),
                             textStyle:
                             TextStyle(color: Colors.white, fontSize: 10),
                           ),
@@ -697,7 +698,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image12,
                             colors: Colors.white,
-                            text: "Check balance",
+                            text:getTranslated(context, 'Check Balance'),
                             textStyle: TextStyle(color: Colors.white, fontSize: 10),
                           ),
                         ),
@@ -726,7 +727,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 margin: EdgeInsets.only(
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
-                                  "Other services",
+                                  getTranslated(context, 'Other services'),
                                   style: TextStyle(fontSize: 12,color: Colors.white),)))
                       ],
                     ),
@@ -741,7 +742,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             },
                             icon:image13,
                             colors: Colors.white,
-                            text: "Pan Card",
+                            text:getTranslated(context, 'Pan Card'),
                             textStyle: TextStyle(color: Colors.white, fontSize: 10),
                           ),
 

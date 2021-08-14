@@ -6,6 +6,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -421,7 +422,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz1,
                 title: status1,
@@ -513,7 +514,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz3,
                 title: "Success",
@@ -530,7 +531,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz3,
                 title: status3,
@@ -646,7 +647,7 @@ class _CashDepositState extends State<CashDeposit> {
               child:InputTextField(
                 controller: amountController,
                 keyBordType: TextInputType.number,
-                label: "Amount",
+                label: getTranslated(context, 'Enter Amount'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,

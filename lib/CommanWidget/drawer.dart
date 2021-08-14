@@ -76,7 +76,7 @@ class _MyDrawerState extends State<MyDrawer> {
   Widget build(BuildContext context) {
 
     setState(() {
-      if(widget.firmname.length <1){
+      if(widget.firmname== null){
         blTest=true;
       }
       else{
@@ -157,7 +157,21 @@ class _MyDrawerState extends State<MyDrawer> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Container(
-                                    child: ClipRRect(
+                                    child:dpPicture == "" ? Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 50,
+                                              width: 50,
+                                              fit: BoxFit.cover,
+                                              color: Colors.white,
+                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                            ),
+                                          ),
+
+                                        ]
+                                    ) : ClipRRect(
                                       borderRadius: BorderRadius.circular(50),
                                       child:blTest1 ? SizedBox(
                                           height:30,width: 30,child: CircularProgressIndicator(color: SecondaryColor,)):Image(
@@ -188,7 +202,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Telecom 000000".toUpperCase(),
+                                              "4G Solutions".toUpperCase(),
                                               style: TextStyle(
                                                 color: Colors.white,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -424,7 +438,7 @@ class _MyDrawerState extends State<MyDrawer> {
                           onPressed:()async {
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
-                            Navigator.push(
+                            Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(builder: (context) => LoginPage()),
                             );

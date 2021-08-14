@@ -15,6 +15,7 @@ import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
@@ -86,7 +87,7 @@ class _State extends State<LoginPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: "Warning",
@@ -116,7 +117,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: message.toUpperCase(),
                 title: "Warning",
@@ -158,7 +159,7 @@ class _State extends State<LoginPage> {
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Service Error",
               title: "Warning",
@@ -295,7 +296,7 @@ class _State extends State<LoginPage> {
                 context: context,
                 builder: (BuildContext context) {
                   return CustomDialog(
-                    buttonText: "ok",
+                    buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
                     description: loginsts,
                     title: "Warning",
@@ -323,7 +324,7 @@ class _State extends State<LoginPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: "Warning",
@@ -389,6 +390,7 @@ class _State extends State<LoginPage> {
 
 
   DateTime backbuttonpressedTime;
+
   Future<bool> _onbackpress() async {
 
     DateTime currentTime = DateTime.now();
@@ -555,7 +557,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Forgot SuccessFully",
                 title: "Success",
@@ -572,7 +574,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Something Went Wrong",
                 title: "Failed",
@@ -818,12 +820,6 @@ class _State extends State<LoginPage> {
 
                                           modelname = androidDeviceInfo.model;
                                           androidid = androidDeviceInfo.androidId;
-
-                                          lat = prefs.getString('lat');
-                                          long = prefs.getString('long');
-                                          city = prefs.getString('city');
-                                          address = prefs.getString('add');
-                                          postcode = prefs.getString('post');
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
 
@@ -904,18 +900,11 @@ class _State extends State<LoginPage> {
 
       Placemark place = p[0];
 
-      String late = _currentPosition.latitude.toString();
-      String long = _currentPosition.longitude.toString();
-      String address = place.street;
-      String city = place.locality;
-      String postalcode = place.postalCode;
-
-      final prefs = await SharedPreferences.getInstance();
-      prefs.setString('lat', late);
-      prefs.setString('long', long);
-      prefs.setString('add', address);
-      prefs.setString('city', city);
-      prefs.setString('post', postalcode);
+      lat = _currentPosition.latitude.toString();
+      long = _currentPosition.longitude.toString();
+      address = place.street;
+      city = place.locality;
+      postcode = place.postalCode;
 
 
     } catch (e) {

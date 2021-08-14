@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 
@@ -64,7 +65,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -150,7 +151,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msg,
                 title: status,
@@ -167,7 +168,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msg,
                 title: status,

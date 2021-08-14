@@ -11,6 +11,7 @@ import 'package:myapp/IntroSliderPages/IntroSlider.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/login/OtpTest.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'dart:convert';
@@ -179,7 +180,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -200,7 +201,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: "Warning",
@@ -237,7 +238,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Service Error",
               title: "Warning",

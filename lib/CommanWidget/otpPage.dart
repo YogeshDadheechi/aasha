@@ -9,6 +9,7 @@ import 'package:myapp/CommanWidget/numeric_pad.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
@@ -90,7 +91,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Invalid OTP",
               title: "Warning",
@@ -189,7 +190,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                 context: context,
                 builder: (BuildContext context) {
                   return CustomDialog(
-                    buttonText: "ok",
+                    buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
                     description: loginsts,
                     title: "Warning",
@@ -216,7 +217,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: "Warning",

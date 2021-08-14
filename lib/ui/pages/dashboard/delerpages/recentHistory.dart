@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdAndCreditPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:sticky_headers/sticky_headers.dart';
@@ -83,8 +84,7 @@ class _RecentHistoryState extends State<RecentHistory> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Selected Information",
+                Text(getTranslated(context, 'Selected Info'),
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 8,
@@ -103,7 +103,7 @@ class _RecentHistoryState extends State<RecentHistory> {
       ),
       /*CenterAppbarTitle(
         svgImage: 'assets/pngImages/wallet.svg',
-        topText: "Selected Information",
+        topText: getTranslated(context, 'Selected Info'),
         selectedItemName: "Recent History",
       ),*/
       body: Container(

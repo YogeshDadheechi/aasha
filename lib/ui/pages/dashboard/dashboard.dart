@@ -229,7 +229,6 @@ class _DashboardState extends State<Dashboard> {
       else{
         blTest1 = false;
       }
-
     });
 
     return Container(
@@ -326,7 +325,7 @@ class _DashboardState extends State<Dashboard> {
               items: <BottomNavyBarItem>[
                 BottomNavyBarItem(
                   icon: Icon(Icons.home),
-                  title: Text('Home'),
+                  title: Text(getTranslated(context, 'Home'),),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
@@ -334,30 +333,28 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.person),
-                  title: Text('Account'),
+                  title:Text(getTranslated(context, 'Account'),),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.shopping_cart),
-                  title: Text(
-                    'E Commerce ',
-                  ),
+                  title: Text(getTranslated(context, 'E-commerce'),),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.wallet_giftcard),
-                  title: Text('Services'),
+                  title:Text(getTranslated(context, 'Services'),),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.history),
-                  title: Text('History'),
+                  title:Text(getTranslated(context, 'History'),),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
@@ -493,14 +490,13 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          "Main Wallet",
+                        Text(getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8,
                               fontWeight: FontWeight.bold
                           ),),
-                        SizedBox( height: blTest ? 8 : 3,),
+                        SizedBox( height: blTest ? 8 : 2,),
                         blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: Colors.white,fontSize: 12,fontWeight: FontWeight.bold),),
                       ],
                     ),

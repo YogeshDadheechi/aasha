@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart' as http;
@@ -80,14 +81,14 @@ class _RecentHistoryState extends State<RecentHistory> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Selected Information",
-                  style: TextStyle(
+                  getTranslated(context, 'Selected Info'),
+                  style: TextStyle (
                       color: Colors.white,
                       fontSize: 8,
                       fontWeight: FontWeight.bold
                   ),),
                 SizedBox(height: 1,),
-                Text("Recent History",
+                Text(getTranslated(context, 'Recent history'),
                   style: TextStyle(color: Colors.white,fontSize: 13),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
@@ -99,7 +100,7 @@ class _RecentHistoryState extends State<RecentHistory> {
       ),
       /*CenterAppbarTitle(
         svgImage: 'assets/pngImages/wallet.svg',
-        topText: "Selected Information",
+        topText: getTranslated(context, 'Selected Info'),
         selectedItemName: "Recent History",
       ),*/
       body: Container(
@@ -140,12 +141,14 @@ class _RecentHistoryState extends State<RecentHistory> {
                                   Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Top 10".toUpperCase(),
+                                    getTranslated(context, 'Top').toUpperCase()+
+                                    " 10".toUpperCase(),
                                     style: tabTextStyle2,
                                   ),
                                 ],
                               ):Text(
-                                "Top 10".toUpperCase(),
+                                getTranslated(context, 'Top').toUpperCase()+
+                                " 10".toUpperCase(),
                                 style: tabTextStyle,
                               ),
                             ),
@@ -173,11 +176,13 @@ class _RecentHistoryState extends State<RecentHistory> {
                                   Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Top 50".toUpperCase(),
+                                    getTranslated(context, 'Top').toUpperCase()+
+                                    " 50".toUpperCase(),
                                     style: tabTextStyle2,
                                   ),
                                 ],
-                              ): Text("Top 50".toUpperCase(),
+                              ): Text(getTranslated(context, 'Top').toUpperCase()+
+                                  " 50".toUpperCase(),
                                   style: tabTextStyle
                               ),
                             ),
@@ -205,11 +210,14 @@ class _RecentHistoryState extends State<RecentHistory> {
                                   Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Top 100".toUpperCase(),
+                                    getTranslated(context, 'Top').toUpperCase()+
+                                    " 100".toUpperCase(),
                                     style: tabTextStyle2,
                                   ),
                                 ],
-                              ):Text("Top 100".toUpperCase(),
+                              ):Text(
+                                getTranslated(context, 'Top').toUpperCase()+
+                                " 100".toUpperCase(),
                                 style:tabTextStyle,
                               ),
                             ),
@@ -427,7 +435,7 @@ bool tttF = false;
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              "Type",
+                                              getTranslated(context, 'Type').toUpperCase(),
                                               softWrap: true,
                                               style: TextStyle(fontSize: 12),
                                               textAlign: TextAlign.left,
@@ -461,7 +469,8 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(
+                                      getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -482,7 +491,7 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(getTranslated(context, 'Commission'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -495,7 +504,7 @@ bool tttF = false;
                           child:Column(
                             children: [
                               CustomerInfo1(
-                                firstText: "Description",
+                                firstText:getTranslated(context, 'Description'),
                                 secondText: recentTenList[index]["Description"],
                               ),
                               Container(
@@ -503,7 +512,7 @@ bool tttF = false;
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText:getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -535,7 +544,8 @@ bool tttF = false;
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Pre \u{20B9}",
+                                            getTranslated(context, 'Pre')+
+                                            " \u{20B9}",
                                             softWrap: true,
                                             style: TextStyle(fontSize: 12),
                                             textAlign: TextAlign.left,
@@ -568,7 +578,8 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("Post \u{20B9}",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'Post')+
+                                      " \u{20B9}",style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     Text("\u{20B9} " +recentTenList[index]["UserPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -590,7 +601,9 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    recentTenList[index]["Dr"] == 0.00 ? Text("Credit \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    recentTenList[index]["Dr"] == 0.00 ? Text(
+                                      getTranslated(context, 'Credit')+
+                                      " \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit') + " \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                                     SizedBox(height: 1,),
                                     recentTenList[index]["Dr"] ==  0.00 ?Text("\u{20B9} " + recentTenList[index]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + recentTenList[index]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
@@ -801,7 +814,7 @@ bool tttF = false;
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              "Type",
+                                              getTranslated(context, 'Type'),
                                               softWrap: true,
                                               style: TextStyle(fontSize: 12),
                                               textAlign: TextAlign.left,
@@ -835,7 +848,8 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(
+                                    getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -856,7 +870,8 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(
+                                    getTranslated(context, 'Commission'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -869,7 +884,7 @@ bool tttF = false;
                           child:Column(
                             children: [
                               CustomerInfo1(
-                                firstText: "Description",
+                                firstText: getTranslated(context, 'Description'),
                                 secondText: recentTenList[index]["Description"],
                               ),
                               Container(
@@ -877,7 +892,7 @@ bool tttF = false;
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -909,7 +924,8 @@ bool tttF = false;
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Pre \u{20B9}",
+                                            getTranslated(context, 'Pre')+
+                                            " \u{20B9}",
                                             softWrap: true,
                                             style: TextStyle(fontSize: 12),
                                             textAlign: TextAlign.left,
@@ -942,7 +958,9 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("Post \u{20B9}",style: TextStyle(fontSize: 12),),
+                                    Text(
+                                      getTranslated(context, 'Post')+
+                                      " \u{20B9}",style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     Text("\u{20B9} " +recentTenList[index]["UserPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -964,7 +982,10 @@ bool tttF = false;
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          recentTenList[index]["Dr"] == 0.00 ? Text("Credit \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                          recentTenList[index]["Dr"] == 0.00 ? Text(
+                          getTranslated(context, 'Credit')+
+                            " \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit')+
+                            " \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                           /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                           SizedBox(height: 1,),
                           recentTenList[index]["Dr"] ==  0.00 ?Text("\u{20B9} " + recentTenList[index]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + recentTenList[index]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
@@ -1171,7 +1192,7 @@ bool tttF = false;
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              "Type",
+                                              getTranslated(context, 'Type'),
                                               softWrap: true,
                                               style: TextStyle(fontSize: 12),
                                               textAlign: TextAlign.left,
@@ -1205,7 +1226,8 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(
+                                    getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -1226,7 +1248,8 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(
+                                    getTranslated(context, 'Commission'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -1239,7 +1262,7 @@ bool tttF = false;
                           child:Column(
                             children: [
                               CustomerInfo1(
-                                firstText: "Description",
+                                firstText: getTranslated(context, 'Description'),
                                 secondText: recentTenList[index]["Description"],
                               ),
                               Container(
@@ -1247,7 +1270,7 @@ bool tttF = false;
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -1279,7 +1302,8 @@ bool tttF = false;
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Pre \u{20B9}",
+                                            getTranslated(context, 'Pre')+
+                                            " \u{20B9}",
                                             softWrap: true,
                                             style: TextStyle(fontSize: 12),
                                             textAlign: TextAlign.left,
@@ -1312,7 +1336,9 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("Post \u{20B9}",style: TextStyle(fontSize: 12),),
+                                    Text(
+                                      getTranslated(context, 'Post')+
+                                      " \u{20B9}",style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     Text("\u{20B9} " +recentTenList[index]["UserPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -1334,7 +1360,9 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    recentTenList[index]["Dr"] == 0.00 ? Text("Credit \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    recentTenList[index]["Dr"] == 0.00 ? Text(
+                                    getTranslated(context, 'Credit')+
+                                      " \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit')+" \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                                     SizedBox(height: 1,),
                                     recentTenList[index]["Dr"] ==  0.00 ?Text("\u{20B9} " + recentTenList[index]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + recentTenList[index]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
@@ -1478,7 +1506,9 @@ class _Top10State extends State<Top10> {
                                   alignment: Alignment.center,
                                   child: Column(
                                     children: [
-                                      Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                      Text(
+                                        getTranslated(context, 'AMOUNT')
+                                        ,style: TextStyle(fontSize: 12),),
                                       SizedBox(height: 1,),
                                       Text(widget.amount,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                     ],
@@ -1499,7 +1529,9 @@ class _Top10State extends State<Top10> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                      Text(
+                                        getTranslated(context, 'AMOUNT')
+                                        ,style: TextStyle(fontSize: 12),),
                                       SizedBox(height: 1,),
                                       Text(widget.amount1,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                     ],

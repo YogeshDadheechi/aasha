@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart' as http;
@@ -42,10 +43,10 @@ class _ToSelfState extends State<ToSelf> {
 
   void changeText() {
     setState(() {
-      if (btnTextChange == "IMPS") {
-        btnTextChange = "NEFT";
-      } else if (btnTextChange == "NEFT") {
-        btnTextChange = "IMPS";
+      if (btnTextChange == 'IMPS') {
+        btnTextChange = 'NEFT';
+      } else if (btnTextChange =='NEFT') {
+        btnTextChange = 'IMPS';
       }
     });
   }
@@ -183,10 +184,10 @@ class _ToSelfState extends State<ToSelf> {
             color: Colors.black.withOpacity(0.8),
             alignment: Alignment.topLeft,
             child: AlertDialog(
-              /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+              insetPadding: EdgeInsets.only(right: 5, left: 5,),
               buttonPadding: EdgeInsets.all(0),
               titlePadding: EdgeInsets.all(0),
-              contentPadding: EdgeInsets.only(left: 10, right: 10),
+              contentPadding: EdgeInsets.only(left: 5, right: 5),
               title: Column(
                 children: [
                   Container(
@@ -198,7 +199,7 @@ class _ToSelfState extends State<ToSelf> {
                             padding: EdgeInsets.only(
                                 top: 15, bottom: 15, left: 10, right: 10),
                             child: Text(
-                              'Wallet Charges',
+                              getTranslated(context, 'Wallet Charges'),
                               style:
                               TextStyle(color: Colors.white, fontSize: 22),
                             ),
@@ -216,20 +217,20 @@ class _ToSelfState extends State<ToSelf> {
                     ),
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 10, right: 10),
+                    margin: EdgeInsets.only(left: 5, right: 5),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
                         Expanded(
                           child: Text(
-                            "Min \u{20B9}",
+                            getTranslated(context, 'min'),
                             textAlign: TextAlign.center,
                           ),
                         ),
                         Expanded(
                           child: Text(
-                            "Max \u{20B9}",
+                            getTranslated(context, 'max'),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -241,7 +242,8 @@ class _ToSelfState extends State<ToSelf> {
                         ),
                         Expanded(
                           child: Text(
-                            "NEFT \u{20B9}",
+                            getTranslated(context, 'NEFT')+
+                            " \u{20B9}",
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -372,8 +374,8 @@ class _ToSelfState extends State<ToSelf> {
       child: AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Selected Info",
-          selectedItemName: viewVisible1 ? "To Main Wallet" : "To Bank Account ",
+          topText:getTranslated(context, 'Selected Info'),
+          selectedItemName: viewVisible1 ? getTranslated(context, 'To Main Wallet') :getTranslated(context, 'To Bank Account') ,
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -406,7 +408,7 @@ class _ToSelfState extends State<ToSelf> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                "Available Pos Balance",
+                                getTranslated(context, 'Available Pos Balance'),
                                 style: TextStyle(fontSize: 16),
                               ),
                               SizedBox(
@@ -464,7 +466,7 @@ class _ToSelfState extends State<ToSelf> {
                                     ),
                                     Container(
                                       child: Text(
-                                        "To Bank A/c".toUpperCase(),
+                                          getTranslated(context, 'To Bank Ac').toUpperCase(),
                                         style: TextStyle(
                                             fontWeight: viewVisible
                                                 ? FontWeight.bold
@@ -509,7 +511,7 @@ class _ToSelfState extends State<ToSelf> {
                                     ),
                                     Container(
                                       child: Text(
-                                        "To Main Wallet".toUpperCase(),
+                                          getTranslated(context, 'To Main Wallet').toUpperCase(),
                                         style: TextStyle(
                                             fontWeight: viewVisible1
                                                 ? FontWeight.bold
@@ -580,16 +582,16 @@ class _ToSelfState extends State<ToSelf> {
                                           child: Column(
                                             children: [
                                               CustomerInfo(
-                                                firstText: "Bank name",
+                                                firstText:getTranslated(context, 'Bank name'),
                                                 secondText: bankname == null ? "": bankname,
 
                                               ),
                                               CustomerInfo(
-                                                firstText: "Account Number",
+                                                firstText:getTranslated(context, 'Account Number'),
                                                 secondText: bankacc == null ? "": bankacc,
                                               ),
                                               CustomerInfo(
-                                                firstText: "IFSC Code",
+                                                firstText:getTranslated(context, 'IFSC Code'),
                                                 secondText: bankifse == null ? "" : bankifse,
                                               ),
                                             ],
@@ -614,7 +616,7 @@ class _ToSelfState extends State<ToSelf> {
                                 obscureText: false,
                                 keyBordType: TextInputType.number,
                                 controller: amountController,
-                                label: "Enter Amount",
+                                label: getTranslated(context, 'Enter Amount'),
                                 labelStyle: TextStyle(color: PrimaryColor),
                                 iButton: SizedBox(
                                     height: 10,
@@ -719,7 +721,7 @@ class _ToSelfState extends State<ToSelf> {
                                 controller: pinController,
                                 obscureText: false,
                                 keyBordType: TextInputType.number,
-                                label: "Enter Trans Pin",
+                                label:getTranslated(context, 'Enter Trans Pin'),
                                 labelStyle: TextStyle(color: PrimaryColor),
                               ),
                             ),
@@ -765,7 +767,7 @@ class _ToSelfState extends State<ToSelf> {
                                             ),
                                           )
                                               : Text(
-                                            "Submit",
+                                            getTranslated(context, 'Submit'),
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontWeight:
@@ -799,7 +801,7 @@ class _ToSelfState extends State<ToSelf> {
                                 obscureText: false,
                                 keyBordType: TextInputType.number,
                                 labelStyle: TextStyle(color: PrimaryColor),
-                                label: "Enter Amount",
+                                label:getTranslated(context, 'Enter Amount'),
                                 onChange: (String val) {
                                   if (val.length > 0) {
                                     setState(() {
@@ -816,7 +818,7 @@ class _ToSelfState extends State<ToSelf> {
                                 margin: EdgeInsets.only(left: 10, top: 10),
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                  "Your Pos Blance is Low",
+                                  getTranslated(context, 'Your Pos Blance is Low'),
                                   style: TextStyle(
                                       fontSize: 18, color: Colors.red),
                                 ),
@@ -889,7 +891,7 @@ class _ToSelfState extends State<ToSelf> {
                                             ),
                                           )
                                               : Text(
-                                            "Submit",
+                                            getTranslated(context, 'Submit'),
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontWeight:
@@ -958,7 +960,7 @@ class _ToSelfState extends State<ToSelf> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText: getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -974,7 +976,7 @@ class _ToSelfState extends State<ToSelf> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText: getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -1031,7 +1033,7 @@ class _ToSelfState extends State<ToSelf> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText: getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -1047,7 +1049,7 @@ class _ToSelfState extends State<ToSelf> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText: getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,

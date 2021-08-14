@@ -133,7 +133,7 @@ class _UserInputPageState extends State<UserInputPage>
         failureUrl: widget.failurl,
         countryCode: 'IND',
         pgDetails:'|WA||',
-        customerDetails:'$name|$email|$mobile|Unique_id|Y',
+        customerDetails:'$name|$email|$mobile| |Y',
         cardDetails:'||||',
         billDetails:'||||',
         shipDetails:'||||||',

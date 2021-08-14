@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -151,7 +152,7 @@ class _LandLinePageState extends State<LandLinePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -168,7 +169,7 @@ class _LandLinePageState extends State<LandLinePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -547,8 +548,8 @@ class _LandLinePageState extends State<LandLinePage> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Information",
-        selectedItemName: "LandLine Bill",
+        topText:getTranslated(context, 'Selected Info'),
+        selectedItemName:getTranslated(context, 'LandLine Bill'),
       ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -667,7 +668,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: landamount,
-                    label: "Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(
@@ -732,17 +733,16 @@ class _LandLinePageState extends State<LandLinePage> {
                           builder: (BuildContext
                           context) {
                             return CustomDialogWidget(
-                              buttonText: "Pay Now",
-                              description: "Number",
+                              buttonText:getTranslated(context, 'Pay Now'),
+                              description: getTranslated(context, 'Number'),
                               description0: landconsumernumber.text ,
-                              description1: "Operator Name",
+                              description1:getTranslated(context, 'Operator Name'),
                               description01: landlineopt ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
-                              description2: "Recharge Amount ",
+                              description2:getTranslated(context, 'Recharge Amount'),
                               description02: landamount.text,
-                              title:
-                              "Please Verify Below Details",
+                              title: getTranslated(context, 'Please Verify Below Details'),
                               icon: Icons.help,
-                              buttonText1: "Cancel",
+                              buttonText1:getTranslated(context, 'Cancel'),
                               buttonColor1: PrimaryColor,
                               buttonColor: SecondaryColor,
                               onpress2: (){
@@ -773,7 +773,7 @@ class _LandLinePageState extends State<LandLinePage> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Pay",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                         ),
                       ],
                     ),
@@ -801,11 +801,11 @@ class _LandLinePageState extends State<LandLinePage> {
                           child: Column(
                             children: [
                               CustomerInfo(
-                                firstText: "Customer  Name",
+                                firstText:getTranslated(context, 'Customer  Name'),
                                 secondText: customername,
                               ),
                               CustomerInfo(
-                                firstText: "Bill Amount",
+                                firstText:getTranslated(context, 'Bill Amount'),
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(

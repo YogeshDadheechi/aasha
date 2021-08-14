@@ -10,6 +10,7 @@ import 'package:safexpay/constants/strings.dart';
 import 'package:safexpay/constants/utility.dart';
 import 'package:safexpay/safexpay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 void main() {
   runApp(debitgetway());
@@ -134,7 +135,7 @@ class _UserInputPageState extends State<UserInputPage>
         failureUrl: widget.failurl,
         countryCode: 'IND',
         pgDetails:'|DC||',
-        customerDetails:'$name|$email|$mobile|Unique_id|Y',
+        customerDetails:'$name|$email|$mobile| |Y',
         cardDetails:'||||',
         billDetails:'||||',
         shipDetails:'||||||',
@@ -142,8 +143,7 @@ class _UserInputPageState extends State<UserInputPage>
         upiDetails:'',
         otherDetails:'||||');
 
-    MaterialPageRoute route =
-    MaterialPageRoute(builder: (context) => safeXPayGateway);
+    MaterialPageRoute route = MaterialPageRoute(builder: (context) => safeXPayGateway);
     Navigator.push(context, route);
 
   }

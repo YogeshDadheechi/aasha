@@ -391,7 +391,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
                             prefs.clear();
-                            Navigator.push(
+                            Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(builder: (context) => LoginPage()),
                             );

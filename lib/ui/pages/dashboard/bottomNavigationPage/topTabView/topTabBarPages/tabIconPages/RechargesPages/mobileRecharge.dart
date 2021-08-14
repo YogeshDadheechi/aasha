@@ -13,7 +13,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,23 +81,6 @@ class _MobileRechargeState extends State<MobileRecharge>
   List planlist6 = [];
   List planlist7 = [];
   List planlist8 = [];
-
-
-  Future<String> dataconnection() async{
-
-    try {
-      final result = await InternetAddress.lookup('example.com');
-      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        print('connected');
-      }
-    } on SocketException catch (_) {
-
-      Navigator.pushReplacement(context,
-          MaterialPageRoute(builder: (context) => DataConnectionLost()));
-
-
-    }
-  }
 
   Future<void> Checkcircle(String number) async {
     final storage = new FlutterSecureStorage();
@@ -668,7 +651,7 @@ class _MobileRechargeState extends State<MobileRecharge>
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -686,7 +669,7 @@ class _MobileRechargeState extends State<MobileRecharge>
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -1096,8 +1079,6 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   @override
   void initState() {
-
-    dataconnection();
     // TODO: implement initState
     _tabController =
         TabController(length: 9, vsync: this, initialIndex: 0);
@@ -1208,8 +1189,8 @@ class _MobileRechargeState extends State<MobileRecharge>
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Information",
-        selectedItemName: "Mobile Recharge",
+        topText:getTranslated(context, 'Selected Info'),
+        selectedItemName:getTranslated(context, 'Mobile Recharge'),
       ),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -1269,7 +1250,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               ),
                               Container(
                                 child: Text(
-                                  "Prepaid".toUpperCase(),
+                                    getTranslated(context, 'Prepaid').toUpperCase(),
                                   style: TextStyle(
                                       fontWeight: viewVisible
                                           ? FontWeight.bold
@@ -1322,7 +1303,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               ),
                               Container(
                                 child: Text(
-                                  "Postpaid".toUpperCase(),
+                                    getTranslated(context, 'Postpaid'),
                                   style: TextStyle(
                                       fontWeight: viewVisible1
                                           ? FontWeight.bold
@@ -1425,7 +1406,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   ),
                                                 ),
                                                 prefixText: "+91 ",
-                                                labelText: 'Mobile Number',
+                                                labelText:getTranslated(context, 'Mobile Number'),
                                                 suffixIcon: IconButton(
                                                   icon: _isloading
                                                       ? Center(
@@ -1627,7 +1608,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           color: PrimaryColor,
                                                         ),
                                                       ),
-                                                      labelText: 'Amount',
+                                                      labelText:getTranslated(context, 'Enter Amount'),
                                                     ),
                                                     maxLength: 4,
                                                     onChanged: (String value) {
@@ -1741,17 +1722,17 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                     context: context,
                                                                     builder: (BuildContext context) {
                                                                       return CustomDialogWidget(
-                                                                        buttonText: "Pay Now",
-                                                                        description: "Mobile Number",
+                                                                        buttonText:getTranslated(context, 'Pay Now'),
+                                                                        description:getTranslated(context, 'Mobile Number'),
                                                                         description0: controller.text,
-                                                                        description1: "Operator Name",
+                                                                        description1:getTranslated(context, 'Operator Name'),
                                                                         description01: operator,
                                                                         textStyle: TextStyle(fontSize: 32.0, fontWeight: FontWeight.w800),
-                                                                        description2: "Recharge Amount ",
+                                                                        description2:getTranslated(context, 'Recharge Amount'),
                                                                         description02: amntcontroller.text,
-                                                                        title: "Please Verify Below Details",
+                                                                        title:getTranslated(context, 'Please Verify Below Details'),
                                                                         icon: Icons.help,
-                                                                        buttonText1: "Cancel",
+                                                                        buttonText1:getTranslated(context, 'Cancel'),
                                                                         buttonColor1: PrimaryColor,
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
@@ -1783,7 +1764,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   ),
                                                                 ),
                                                               )
-                                                                  : Text("Pay",
+                                                                  : Text(getTranslated(context, 'Pay'),
                                                                   style:
                                                                   TextStyle(
                                                                     color: Colors
@@ -1851,31 +1832,31 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                               tabs: [
 
                                                                 Container(
-                                                                  child: operator == "JIO" ? Text("Special"):Text("Best Offer"),
+                                                                  child: operator == "JIO" ? Text(getTranslated(context, 'Special')):Text(getTranslated(context, 'Best Offer')),
                                                                 ),
                                                                 Container(
-                                                                  child:operator == "JIO" ? Text("SmartPhone"): Text("TalkTime"),
+                                                                  child:operator == "JIO" ? Text(getTranslated(context, 'SmartPhone')): Text(getTranslated(context, 'TalkTime')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("TOPUP"),
+                                                                  child: Text(getTranslated(context, 'TOPUP')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("DATA"),
+                                                                  child: Text(getTranslated(context, 'DATA')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("SMS"),
+                                                                  child: Text(getTranslated(context, 'SMS')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("Romaing"),
+                                                                  child: Text(getTranslated(context, 'Romaing')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("FRC"),
+                                                                  child: Text(getTranslated(context, 'FRC')),
                                                                 ),
                                                                 Container(
-                                                                  child: Text("STV"),
+                                                                  child: Text(getTranslated(context, 'STV')),
                                                                 ),
                                                                 Container(
-                                                                  child:operator == "JIO" ? Text("JioPhone") :Text(""),
+                                                                  child:operator == "JIO" ? Text(getTranslated(context, 'JioPhone')) :Text(""),
                                                                 ),
                                                               ]),
                                                         ),
@@ -2757,7 +2738,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   ),
                                                 ),
                                                 prefixText: "+91 ",
-                                                labelText: 'Mobile Number',
+                                                labelText:getTranslated(context, 'Mobile Number'),
                                                 suffixIcon: IconButton(
                                                   icon: _isloading
                                                       ? Center(
@@ -2971,7 +2952,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     color: PrimaryColor,
                                                   ),
                                                 ),
-                                                labelText: 'Amount',
+                                                labelText: getTranslated(context, 'Enter Amount'),
                                               ),
                                               maxLength: 4,
                                               onChanged: (String value) {
@@ -3098,32 +3079,19 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   (BuildContext
                                                               context) {
                                                                 return CustomDialogWidget(
-                                                                  buttonText:
-                                                                  "Pay Now",
-                                                                  description:
-                                                                  "Mobile Number",
-                                                                  description0:
-                                                                  postnumber.text,
-                                                                  description1:
-                                                                  "Operator Name",
-                                                                  description01:
-                                                                  operator,
-                                                                  textStyle:
-                                                                  TextStyle(fontSize: 32.0, fontWeight: FontWeight.w800),
-                                                                  description2:
-                                                                  "Recharge Amount ",
-                                                                  description02:
-                                                                  postamntcontroller.text,
-                                                                  title:
-                                                                  "Please Verify Below Details",
-                                                                  icon:
-                                                                  Icons.help,
-                                                                  buttonText1:
-                                                                  "Cancel",
-                                                                  buttonColor1:
-                                                                  PrimaryColor,
-                                                                  buttonColor:
-                                                                  SecondaryColor,
+                                                                  buttonText: getTranslated(context, 'Pay Now'),
+                                                                  description:getTranslated(context, 'Mobile Number'),
+                                                                  description0:postnumber.text,
+                                                                  description1:getTranslated(context, 'Operator Name'),
+                                                                  description01:operator,
+                                                                  textStyle:TextStyle(fontSize: 32.0, fontWeight: FontWeight.w800),
+                                                                  description2:getTranslated(context, 'Recharge Amount'),
+                                                                  description02:postamntcontroller.text,
+                                                                  title:getTranslated(context, 'Please Verify Below Details'),
+                                                                  icon:Icons.help,
+                                                                  buttonText1:getTranslated(context, 'Cancel'),
+                                                                  buttonColor1: PrimaryColor,
+                                                                  buttonColor: SecondaryColor,
                                                                   onpress2:
                                                                       () {
                                                                     Navigator.of(context).pop();
@@ -3156,7 +3124,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           ),
                                                         )
                                                             : Text(
-                                                          "Pay",
+                                                          getTranslated(context, 'Pay'),
                                                           style:
                                                           TextStyle(
                                                             color: Colors

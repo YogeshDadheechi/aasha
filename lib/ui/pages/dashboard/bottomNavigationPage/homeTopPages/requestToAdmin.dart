@@ -6,6 +6,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
@@ -24,8 +25,7 @@ bool textButton1 = false;
 class _RequestToAdminState extends State<RequestToAdmin> {
 
 
-  List paymentMode = ["Cash","Credit","Branch/Cms Deposit","Online Transfer","Wallet"];
-  List paymenttype = ["NEFT","IMPS","RTGS","UPI","Same Bank"];
+
   List dealerBankname;
   List dealerwallet;
 
@@ -236,7 +236,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -252,7 +252,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -276,6 +276,13 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
 
   void paymentModedialog() {
+    List paymentMode = [
+      getTranslated(context, 'Cash'),
+      getTranslated(context, 'Credit'),
+      getTranslated(context, 'Branch Deposit'),
+      getTranslated(context, 'Online Transfer'),
+      getTranslated(context, 'Wallet'),
+    ];
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -293,7 +300,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
                 child: Text(
-                  'Select Payment Mode',
+                    getTranslated(context, 'Select Payment Mode'),
                   style: TextStyle(color: Colors.white, fontSize: 22),
                 ),
               ),
@@ -316,7 +323,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                         setState(() {
                           paymentMode1 = paymentMode[index];
 
-                          if(paymentMode1 == "Cash"){
+                          if(paymentMode1 == getTranslated(context, 'Cash')){
                             paymentcomment = true;
                             paymentcollection = true;
                             paymentslip = false;
@@ -329,7 +336,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                             paymenttrasaction = false;
 
 
-                          } else if (paymentMode1 == "Credit") {
+                          } else if (paymentMode1 ==getTranslated(context, 'Credit')) {
 
                             paymentcomment = true;
                             paymentcollection = true;
@@ -343,7 +350,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                             paymenttrasaction = false;
 
 
-                          }else if (paymentMode1 == "Branch/Cms Deposit"){
+                          }else if (paymentMode1 == getTranslated(context, 'Branch Deposit')){
                             paymentslip = true;
                             paymentbank = true;
                             paymentaccount = true;
@@ -356,7 +363,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                             paymenttrasaction = false;
 
 
-                          }else if (paymentMode1 == "Online Transfer"){
+                          }else if (paymentMode1 == getTranslated(context, 'Online Transfer')){
 
                             paymentbank = true;
                             paymentOptions = true;
@@ -369,7 +376,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                             paymentwallet = false;
                             paymenttrasaction = false;
 
-                          }else if (paymentMode1 == "Wallet"){
+                          }else if (paymentMode1 == getTranslated(context, 'Wallet')){
                             paymentwalletbank = true;
                             paymentwallet = true;
                             paymentOptions = false;
@@ -416,6 +423,13 @@ class _RequestToAdminState extends State<RequestToAdmin> {
   }
 
   void paymenttypedialog() {
+    List paymenttype = [
+      getTranslated(context, 'NEFT'),
+      getTranslated(context, 'IMPS'),
+      getTranslated(context, 'RTGS'),
+      getTranslated(context, 'UPI'),
+      getTranslated(context, 'Same Bank'),
+    ];
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -433,7 +447,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
                 child: Text(
-                  'Select Payment Type',
+                  getTranslated(context, 'Select Payment Type'),
                   style: TextStyle(color: Colors.white, fontSize: 22),
                 ),
               ),
@@ -503,7 +517,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
                 child: Text(
-                  'Select Admin Bank',
+                  getTranslated(context, 'Select Admin Bank'),
                   style: TextStyle(color: Colors.white, fontSize: 22),
                 ),
               ),
@@ -576,7 +590,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
                 child: Text(
-                  'Select Wallet',
+                  getTranslated(context, 'Select Wallet'),
                   style: TextStyle(color: Colors.white, fontSize: 22),
                 ),
               ),
@@ -691,8 +705,8 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Request to Admin "),
-                      Text("\u{20B9}" + widget.adminamount,style: TextStyle(fontWeight: FontWeight.bold),),
+                      Text(getTranslated(context, 'Request to Admin'),),
+                      Text(" \u{20B9}" + widget.adminamount,style: TextStyle(fontWeight: FontWeight.bold),),
                     ],
                   ),
                 ),
@@ -815,7 +829,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                       controller: walletController,
                       checkenable:  false,
-                      hint:  "Wallet No.",
+                      hint:getTranslated(context, 'Wallet No'),
                       label: dealerwalletno,
                       obscureText: false,
 
@@ -876,7 +890,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                     child: InputTextField(
                       controller: accountController,
                       checkenable: false,
-                      hint: "Account No.",
+                      hint:getTranslated(context, 'Account No'),
                       label: dealerbankacc,
                       obscureText: false,
                       labelStyle: TextStyle(
@@ -896,7 +910,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     child: InputTextField(
                       controller: depositslipcontroller,
-                      label: "Deposit Slip No.",
+                      label:getTranslated(context, 'Deposit Slip No'),
                       obscureText: false,
 
                       labelStyle: TextStyle(
@@ -916,7 +930,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     child: InputTextField(
                       controller: utrController,
-                      label: "UTR NO.",
+                      label:getTranslated(context, 'UTR NO'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -935,7 +949,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     child: InputTextField(
                       controller: bankController,
-                      label: "Bank",
+                      label:getTranslated(context, 'Bank'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -954,7 +968,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     child: InputTextField(
                       controller: transactioncontroller,
-                      label: "transaction No.",
+                      label:getTranslated(context, 'transaction No'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -975,7 +989,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                     child: InputTextField(
 
                       controller: collectionController,
-                      label: "Collection By",
+                      label:getTranslated(context, 'Collection By'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -993,7 +1007,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   child: Container(
                     child: InputTextField(
                       controller: commentController,
-                      label: "Comment",
+                      label:getTranslated(context, 'Comment'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -1013,26 +1027,26 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                         _isloading = true;
                       });
 
-                      if(paymentMode1 == "Cash"){
+                      if(paymentMode1 == getTranslated(context, 'Cash')){
 
                         requestdealer(paymentMode1, collectionController.text,
                             commentController.text, roll1, roll);
 
-                      }else if (paymentMode1 == "Credit"){
+                      }else if (paymentMode1 == getTranslated(context, 'Credit')){
 
                         requestdealer(paymentMode1, collectionController.text,
                             commentController.text, roll1, roll);
 
-                      }else if (paymentMode1 == "Branch/Cms Deposit") {
+                      }else if (paymentMode1 == getTranslated(context, 'Branch Deposit')) {
 
                         requestdealerbranch(paymentMode1,dealerbank1,dealerbankacc,depositslipcontroller.text,
                             commentController.text, roll1, roll);
 
-                      } else if(paymentMode1 == "Online Transfer") {
+                      } else if(paymentMode1 ==getTranslated(context, 'Online Transfer')) {
 
                         requestdealerOnline(paymentMode1,dealerbank1,paymentType1,utrController.text,dealerbankacc, roll1, roll);
 
-                      } else if (paymentMode1 == "Wallet") {
+                      } else if (paymentMode1 == getTranslated(context, 'Wallet')) {
 
                         requestdealerWallet(paymentMode1,dealerwallet1,dealerwalletno,transactioncontroller.text,commentController.text, roll1, roll);
 
@@ -1049,7 +1063,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),) :
-                            Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                         ),
                       ],
                     )
@@ -1058,9 +1072,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 Container(
                   child: Row(
                     children: [
-                      BackButtons(
-                        btnText: "back",
-                      ),
+                      BackButtons(),
                     ],
                   ),
                 )

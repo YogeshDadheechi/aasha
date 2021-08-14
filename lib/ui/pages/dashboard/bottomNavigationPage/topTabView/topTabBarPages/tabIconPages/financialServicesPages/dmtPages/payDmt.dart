@@ -12,6 +12,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/paymentresponse.dart';
@@ -395,7 +396,7 @@ class _DmtPayState extends State<DmtPay> {
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/money-transfer.png',
-          topText: "Selected Information",
+          topText: getTranslated(context, 'Selected Info'),
           selectedItemName: "Money Transfer",
         ),
         body: SingleChildScrollView(
@@ -649,7 +650,6 @@ class _DmtPayState extends State<DmtPay> {
                       onChange: (String val){
 
                         if(val.length > 0){
-
                           setState(() {
                             trnoin = true;
                           });
@@ -736,7 +736,6 @@ class _DmtPayState extends State<DmtPay> {
                           setState(() {
                             _validate = true;
                           });
-
                         }
 
                       },
@@ -847,7 +846,6 @@ class _DmtPayState extends State<DmtPay> {
                           setState(() {
                             btnclick = false;
                           });
-
                         }
 
                       },
@@ -885,9 +883,6 @@ class _DmtPayState extends State<DmtPay> {
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-
                         }else if(pancc == "true" && pannummm < 10){
 
                           final snackBar2 = SnackBar(
@@ -912,7 +907,6 @@ class _DmtPayState extends State<DmtPay> {
 
                             ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-
                           }else if(amount.text == "0" || amount.text == ""){
 
                             final snackBar2 = SnackBar(
@@ -924,8 +918,7 @@ class _DmtPayState extends State<DmtPay> {
 
                           }else if(amnt > 24999){
 
-
-                            if(adhrrr == "true"  && aadharnaun < 12){
+                            if(adhrrr == "true" && aadharnaun < 12){
 
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
@@ -933,7 +926,6 @@ class _DmtPayState extends State<DmtPay> {
                               );
 
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
 
                             }else if(pancc == "true" && pannummm < 10){
 
@@ -978,8 +970,8 @@ class _DmtPayState extends State<DmtPay> {
                                     textAlign: TextAlign.center),
                               );
 
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  snackBar2);
+                              ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
                             }
                           } else{
 
@@ -991,12 +983,9 @@ class _DmtPayState extends State<DmtPay> {
                             sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
-
                         }
 
                       },
-
-
                       color: SecondaryColor,
                       btnText:Row(
                         mainAxisAlignment: MainAxisAlignment.center,

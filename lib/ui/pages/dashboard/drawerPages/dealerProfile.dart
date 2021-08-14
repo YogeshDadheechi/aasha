@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
@@ -211,7 +212,6 @@ class _DealerProfileState extends State<DealerProfile> {
 
       setState(() {
         checkAadharFrontPath1;
-
         JoindateController.text = joinDate1;
         FirmnameController.text = firmName1;
         NameController.text = name1;
@@ -259,7 +259,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = a;
 
     var url =
-        new Uri.http("api.vastwebindia.com", "/api/data/UpdateDealerProfile");
+    new Uri.http("api.vastwebindia.com", "/api/data/UpdateDealerProfile");
 
     Map map = {
       "Name": name3,
@@ -306,7 +306,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -323,7 +323,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -493,7 +493,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = "";
 
     var url =
-        new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -519,7 +519,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = "";
 
     var url1 =
-        new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+    new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -579,7 +579,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -596,7 +596,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -647,7 +647,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -664,7 +664,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -715,7 +715,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -732,7 +732,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -782,7 +782,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -799,7 +799,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -851,7 +851,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -868,7 +868,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -891,7 +891,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url =
-        new Uri.https("test.vastwebindia.com", "/api/user/UploadUserImages");
+    new Uri.https("test.vastwebindia.com", "/api/user/UploadUserImages");
     Map map = {
       "ProfileImagess": image,
       "txtretailerid": id,
@@ -919,7 +919,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -936,7 +936,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -1549,47 +1549,47 @@ class _DealerProfileState extends State<DealerProfile> {
                           border: Border.all(width: 5, color: PrimaryColor)),
                       child: viewType == "View panCard pic"
                           ? Image(
-                              width: 290,
-                              height: 200,
-                              fit: BoxFit.fill,
-                              image: NetworkImage(
-                                  "https://test.vastwebindia.com/" +
-                                      checkPanPath1),
-                            )
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage(
+                            "https://test.vastwebindia.com/" +
+                                checkPanPath1),
+                      )
                           : viewType == "Selfie View"
-                              ? Image(
-                                  width: 290,
-                                  height: 200,
-                                  fit: BoxFit.fill,
-                                  image: NetworkImage(
-                                      "https://test.vastwebindia.com/" +
-                                          checkSelfieShop1),
-                                )
-                              : viewType == "View Gst pic"
-                                  ? Image(
-                                      width: 290,
-                                      height: 200,
-                                      fit: BoxFit.fill,
-                                      image: NetworkImage(
-                                          "https://test.vastwebindia.com/" +
-                                              checkRegisterPath1),
-                                    )
-                                  : viewType == "View Service Agreement"
-                                      ? Image(
-                                          width: 290,
-                                          height: 200,
-                                          fit: BoxFit.fill,
-                                          image: NetworkImage(
-                                              "https://test.vastwebindia.com/" +
-                                                  checkServiceAgrementPath1),
-                                        )
-                                      : Image(
-                                          width: 290,
-                                          height: 200,
-                                          fit: BoxFit.fill,
-                                          image: NetworkImage(
-                                              "https://www.planetware.com/wpimages/2020/02/france-in-pictures-beautiful-places-to-photograph-eiffel-tower.jpg"),
-                                        ),
+                          ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage(
+                            "https://test.vastwebindia.com/" +
+                                checkSelfieShop1),
+                      )
+                          : viewType == "View Gst pic"
+                          ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage(
+                            "https://test.vastwebindia.com/" +
+                                checkRegisterPath1),
+                      )
+                          : viewType == "View Service Agreement"
+                          ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage(
+                            "https://test.vastwebindia.com/" +
+                                checkServiceAgrementPath1),
+                      )
+                          : Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage(
+                            "https://www.planetware.com/wpimages/2020/02/france-in-pictures-beautiful-places-to-photograph-eiffel-tower.jpg"),
+                      ),
                     ),
                     /* Expanded(
                       child: Column(
@@ -1646,7 +1646,7 @@ class _DealerProfileState extends State<DealerProfile> {
                   visible: editbtnup,
                   child: Container(
                     padding:
-                        EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
+                    EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
                     decoration: BoxDecoration(
                       color: PrimaryColor.withOpacity(0.9),
                     ),
@@ -1683,17 +1683,17 @@ class _DealerProfileState extends State<DealerProfile> {
                                     ),
                                     Container(
                                       padding:
-                                          EdgeInsets.only(top: 0, bottom: 0),
+                                      EdgeInsets.only(top: 0, bottom: 0),
                                       child: firmName1 == null
                                           ? DoteLoaderWhiteColor()
                                           : Text(
-                                              firmName1,
-                                              style: TextStyle(
-                                                  fontSize: 20,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold),
-                                              overflow: TextOverflow.clip,
-                                            ),
+                                        firmName1,
+                                        style: TextStyle(
+                                            fontSize: 20,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold),
+                                        overflow: TextOverflow.clip,
+                                      ),
                                     ),
                                     SizedBox(
                                       height: 10,
@@ -1703,33 +1703,33 @@ class _DealerProfileState extends State<DealerProfile> {
                                         Row(
                                           children: [
                                             Container(
-                                              height: 33,
-                                              width: 33,
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                color: PrimaryColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(50),
-                                              ),
-                                              padding: EdgeInsets.only(
-                                                left: 0,
-                                                right: 0,
-                                              ),
-                                              margin: EdgeInsets.only(
-                                                right: 4,
-                                              ),
-                                              child: IconButton(
-                                                onPressed: () {
+                                                height: 33,
+                                                width: 33,
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  color: PrimaryColor,
+                                                  borderRadius:
+                                                  BorderRadius.circular(50),
+                                                ),
+                                                padding: EdgeInsets.only(
+                                                  left: 0,
+                                                  right: 0,
+                                                ),
+                                                margin: EdgeInsets.only(
+                                                  right: 4,
+                                                ),
+                                                child: IconButton(
+                                                  onPressed: () {
 
                                                     Navigator.maybePop(context);
 
-                                                },
-                                                icon: Icon(
-                                                  Icons.arrow_back,
-                                                  size: 18,
-                                                  color: SecondaryColor,
-                                                ),
-                                              )
+                                                  },
+                                                  icon: Icon(
+                                                    Icons.arrow_back,
+                                                    size: 18,
+                                                    color: SecondaryColor,
+                                                  ),
+                                                )
                                             ),
                                             Container(
                                               alignment: Alignment.center,
@@ -1745,10 +1745,10 @@ class _DealerProfileState extends State<DealerProfile> {
                                                         color: PrimaryColor,
                                                         width: 1,
                                                         style:
-                                                            BorderStyle.solid),
+                                                        BorderStyle.solid),
                                                     borderRadius:
-                                                        new BorderRadius
-                                                            .circular(50),
+                                                    new BorderRadius
+                                                        .circular(50),
                                                   ),
                                                   padding: EdgeInsets.all(0),
                                                   onPressed: () {
@@ -1772,11 +1772,11 @@ class _DealerProfileState extends State<DealerProfile> {
                                               decoration: BoxDecoration(
                                                 color: PrimaryColor,
                                                 borderRadius:
-                                                    BorderRadius.circular(50),
+                                                BorderRadius.circular(50),
                                               ),
                                               child: Column(
                                                 crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
+                                                CrossAxisAlignment.center,
                                                 children: [
                                                   Row(
                                                     children: [
@@ -1790,19 +1790,19 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       ),
                                                       Container(
                                                         padding:
-                                                            EdgeInsets.only(
-                                                                top: 2),
+                                                        EdgeInsets.only(
+                                                            top: 2),
                                                         child: Text(
                                                           "JOINING DATE",
                                                           style: TextStyle(
                                                               fontSize: 9,
                                                               color:
-                                                                  SecondaryColor,
+                                                              SecondaryColor,
                                                               fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
+                                                              FontWeight
+                                                                  .bold),
                                                           overflow:
-                                                              TextOverflow.clip,
+                                                          TextOverflow.clip,
                                                         ),
                                                       ),
                                                     ],
@@ -1811,25 +1811,25 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     children: [
                                                       Container(
                                                         padding:
-                                                            EdgeInsets.only(
-                                                                top: 0,
-                                                                bottom: 0),
+                                                        EdgeInsets.only(
+                                                            top: 0,
+                                                            bottom: 0),
                                                         child: dateNow == null
                                                             ? DoteLoader()
                                                             : Text(
-                                                                dateNow,
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        12,
-                                                                    color:
-                                                                        SecondaryColor,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold),
-                                                                overflow:
-                                                                    TextOverflow
-                                                                        .clip,
-                                                              ),
+                                                          dateNow,
+                                                          style: TextStyle(
+                                                              fontSize:
+                                                              12,
+                                                              color:
+                                                              SecondaryColor,
+                                                              fontWeight:
+                                                              FontWeight
+                                                                  .bold),
+                                                          overflow:
+                                                          TextOverflow
+                                                              .clip,
+                                                        ),
                                                       ),
                                                     ],
                                                   )
@@ -1851,58 +1851,92 @@ class _DealerProfileState extends State<DealerProfile> {
                                     Container(
                                       alignment: Alignment.center,
                                       padding: const EdgeInsets.all(0),
-                                      child: retailerPhoto1 == null
-                                          ? DoteLoader()
-                                          : Stack(children: [
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(50),
-                                                child: Image(
-                                                  height: 80,
-                                                  width: 80,
-                                                  fit: BoxFit.cover,
-                                                  image: NetworkImage(
-                                                      "https://test.vastwebindia.com/" +
-                                                          retailerPhoto1),
+                                      child: retailerPhoto1 == ""
+                                          ? Stack(
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius: BorderRadius.circular(50),
+                                              child:Image(
+                                                height: 80,
+                                                width: 80,
+                                                fit: BoxFit.cover,
+                                                color: Colors.white,
+                                                image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                              ),
+                                            ),
+                                            Positioned(
+                                              right: 2,
+                                              top: 2,
+                                              child:  Container(
+                                                height: 20,
+                                                width: 20,
+                                                child: FlatButton(
+                                                  color: Colors.white,
+                                                  shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                    borderRadius: new BorderRadius.circular(50),),
+                                                  padding: EdgeInsets.all(0),
+                                                  child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
+                                                  onPressed: (){
+                                                    setState(() {
+                                                      uploadType = "Select Picture";
+                                                    });
+                                                    uploaddialog();{}
+                                                  },
                                                 ),
                                               ),
-                                              Positioned(
-                                                right: 2,
-                                                top: 2,
-                                                child: Container(
-                                                  height: 20,
-                                                  width: 20,
-                                                  child: FlatButton(
+                                            )
+                                          ]
+                                      )
+                                          : Stack(children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                          BorderRadius.circular(50),
+                                          child: Image(
+                                            height: 80,
+                                            width: 80,
+                                            fit: BoxFit.cover,
+                                            image: NetworkImage(
+                                                "https://test.vastwebindia.com/" +
+                                                    retailerPhoto1),
+                                          ),
+                                        ),
+                                        Positioned(
+                                          right: 2,
+                                          top: 2,
+                                          child: Container(
+                                            height: 20,
+                                            width: 20,
+                                            child: FlatButton(
+                                              color: Colors.white,
+                                              shape:
+                                              RoundedRectangleBorder(
+                                                side: BorderSide(
                                                     color: Colors.white,
-                                                    shape:
-                                                        RoundedRectangleBorder(
-                                                      side: BorderSide(
-                                                          color: Colors.white,
-                                                          width: 1,
-                                                          style: BorderStyle
-                                                              .solid),
-                                                      borderRadius:
-                                                          new BorderRadius
-                                                              .circular(50),
-                                                    ),
-                                                    padding: EdgeInsets.all(0),
-                                                    child: Icon(
-                                                      Icons.camera_alt_rounded,
-                                                      size: 12,
-                                                      color: SecondaryColor,
-                                                    ),
-                                                    onPressed: () {
-                                                      setState(() {
-                                                        uploadType =
-                                                            "Select Picture";
-                                                      });
-                                                      uploaddialog();
-                                                      {}
-                                                    },
-                                                  ),
-                                                ),
-                                              )
-                                            ]),
+                                                    width: 1,
+                                                    style: BorderStyle
+                                                        .solid),
+                                                borderRadius:
+                                                new BorderRadius
+                                                    .circular(50),
+                                              ),
+                                              padding: EdgeInsets.all(0),
+                                              child: Icon(
+                                                Icons.camera_alt_rounded,
+                                                size: 12,
+                                                color: SecondaryColor,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  uploadType =
+                                                  "Select Picture";
+                                                });
+                                                uploaddialog();
+                                                {}
+                                              },
+                                            ),
+                                          ),
+                                        )
+                                      ]),
                                     ),
                                   ],
                                 ),
@@ -1918,7 +1952,7 @@ class _DealerProfileState extends State<DealerProfile> {
                   visible: savebtnup,
                   child: Container(
                     padding:
-                        EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
+                    EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
                     decoration: BoxDecoration(
                       color: PrimaryColor.withOpacity(0.9),
                     ),
@@ -1994,7 +2028,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                             decoration: BoxDecoration(
                                               color: PrimaryColor,
                                               borderRadius:
-                                                  BorderRadius.circular(50),
+                                              BorderRadius.circular(50),
                                             ),
                                             padding: EdgeInsets.only(
                                               left: 0,
@@ -2032,8 +2066,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       width: 1,
                                                       style: BorderStyle.solid),
                                                   borderRadius:
-                                                      new BorderRadius.circular(
-                                                          50),
+                                                  new BorderRadius.circular(
+                                                      50),
                                                 ),
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
@@ -2079,11 +2113,11 @@ class _DealerProfileState extends State<DealerProfile> {
                                             decoration: BoxDecoration(
                                               color: PrimaryColor,
                                               borderRadius:
-                                                  BorderRadius.circular(50),
+                                              BorderRadius.circular(50),
                                             ),
                                             child: Column(
                                               crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
+                                              CrossAxisAlignment.center,
                                               children: [
                                                 Row(
                                                   children: [
@@ -2103,12 +2137,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                                         style: TextStyle(
                                                             fontSize: 9,
                                                             color:
-                                                                SecondaryColor,
+                                                            SecondaryColor,
                                                             fontWeight:
-                                                                FontWeight
-                                                                    .bold),
+                                                            FontWeight
+                                                                .bold),
                                                         overflow:
-                                                            TextOverflow.clip,
+                                                        TextOverflow.clip,
                                                       ),
                                                     ),
                                                   ],
@@ -2119,39 +2153,39 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       decoration: BoxDecoration(
                                                         border: Border.all(
                                                             color:
-                                                                SecondaryColor,
+                                                            SecondaryColor,
                                                             width: 1),
                                                         borderRadius:
-                                                            BorderRadius
-                                                                .circular(5),
+                                                        BorderRadius
+                                                            .circular(5),
                                                       ),
                                                       height: 16,
                                                       width: 105,
                                                       child: TextFormField(
                                                         controller:
-                                                            JoindateController,
+                                                        JoindateController,
                                                         style: TextStyle(
                                                           fontSize: 14,
                                                           color: Colors.white,
                                                         ),
                                                         cursorColor:
-                                                            Colors.white,
+                                                        Colors.white,
                                                         cursorWidth: 1,
                                                         decoration:
-                                                            InputDecoration(
+                                                        InputDecoration(
                                                           contentPadding:
-                                                              EdgeInsets.only(
+                                                          EdgeInsets.only(
                                                             top: 0,
                                                             bottom: 0,
                                                             left: 10,
                                                             right: 10,
                                                           ),
                                                           disabledBorder:
-                                                              OutlineInputBorder(
+                                                          OutlineInputBorder(
                                                             borderSide: BorderSide(
                                                                 width: 1,
                                                                 color:
-                                                                    SecondaryColor),
+                                                                SecondaryColor),
                                                           ),
                                                         ),
                                                       ),
@@ -2167,66 +2201,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                 ],
                               ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Container(
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.all(0),
-                                    child: retailerPhoto1 == null
-                                        ? DoteLoader()
-                                        : Stack(children: [
-                                            ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(50),
-                                              child: Image(
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                                image: NetworkImage(
-                                                    "https://test.vastwebindia.com/" +
-                                                        retailerPhoto1),
-                                              ),
-                                            ),
-                                            Positioned(
-                                              right: 2,
-                                              top: 2,
-                                              child: Container(
-                                                height: 20,
-                                                width: 20,
-                                                child: FlatButton(
-                                                  color: Colors.white,
-                                                  shape: RoundedRectangleBorder(
-                                                    side: BorderSide(
-                                                        color: Colors.white,
-                                                        width: 1,
-                                                        style:
-                                                            BorderStyle.solid),
-                                                    borderRadius:
-                                                        new BorderRadius
-                                                            .circular(50),
-                                                  ),
-                                                  padding: EdgeInsets.all(0),
-                                                  child: Icon(
-                                                    Icons.camera_alt_rounded,
-                                                    size: 12,
-                                                    color: SecondaryColor,
-                                                  ),
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      uploadType =
-                                                          "Select Picture";
-                                                    });
-                                                    uploaddialog();
-                                                    {}
-                                                  },
-                                                ),
-                                              ),
-                                            )
-                                          ]),
-                                  ),
-                                ],
-                              ),
+
                             ],
                           ),
                         ),
@@ -2248,7 +2223,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           blurRadius: 0,
                           spreadRadius: 1,
                           offset:
-                              Offset(.0, .0), // shadow direction: bottom right
+                          Offset(.0, .0), // shadow direction: bottom right
                         )
                       ],
                     ),
@@ -2266,15 +2241,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.5),
-                                width: 3,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.5),
+                                        width: 3,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Personal Info & Doc's",
@@ -2291,7 +2266,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                           color: SecondaryColor,
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                new BorderRadius.circular(50),
+                                            new BorderRadius.circular(50),
                                           ),
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
@@ -2317,15 +2292,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Name",
@@ -2345,9 +2320,9 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
                                         child: Container(
@@ -2355,14 +2330,14 @@ class _DealerProfileState extends State<DealerProfile> {
                                           child: name1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  name1,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  textAlign: TextAlign.left,
-                                                  overflow: TextOverflow.clip,
-                                                ),
+                                            name1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.left,
+                                            overflow: TextOverflow.clip,
+                                          ),
                                         ),
                                       ),
                                       Expanded(
@@ -2371,14 +2346,14 @@ class _DealerProfileState extends State<DealerProfile> {
                                           child: dobDate1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  dobDate1,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  textAlign: TextAlign.right,
-                                                  overflow: TextOverflow.clip,
-                                                ),
+                                            dobDate1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.right,
+                                            overflow: TextOverflow.clip,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -2391,15 +2366,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Mobile No.",
@@ -2419,9 +2394,9 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
                                         child: Container(
@@ -2429,14 +2404,14 @@ class _DealerProfileState extends State<DealerProfile> {
                                           child: mobile1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  mobile1,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  textAlign: TextAlign.left,
-                                                  overflow: TextOverflow.clip,
-                                                ),
+                                            mobile1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.left,
+                                            overflow: TextOverflow.clip,
+                                          ),
                                         ),
                                       ),
                                       Expanded(
@@ -2445,14 +2420,14 @@ class _DealerProfileState extends State<DealerProfile> {
                                           child: email1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  email1,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  textAlign: TextAlign.right,
-                                                  overflow: TextOverflow.clip,
-                                                ),
+                                            email1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.right,
+                                            overflow: TextOverflow.clip,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -2465,15 +2440,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Position",
@@ -2493,9 +2468,9 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
                                         child: Container(
@@ -2503,31 +2478,31 @@ class _DealerProfileState extends State<DealerProfile> {
                                           child: businessType1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  businessType1,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  textAlign: TextAlign.left,
-                                                  overflow: TextOverflow.clip,
-                                                ),
+                                            businessType1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.left,
+                                            overflow: TextOverflow.clip,
+                                          ),
                                         ),
                                       ),
                                       Expanded(
                                         child: Container(
                                           alignment: Alignment.centerRight,
-                                        child: businessTypeCode1 == null
-                                            ? DoteLoader()
-                                            : Text(
-                                                businessTypeCode1,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.right,
-                                                overflow: TextOverflow.clip,
-                                              ),
-                                      ),
+                                          child: businessTypeCode1 == null
+                                              ? DoteLoader()
+                                              : Text(
+                                            businessTypeCode1,
+                                            style: TextStyle(
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.bold),
+                                            textAlign: TextAlign.right,
+                                            overflow: TextOverflow.clip,
+                                          ),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -2539,47 +2514,47 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.start,
+                                            MainAxisAlignment.start,
                                             children: [
                                               aadharStatus1 == "Y"
                                                   ? Icon(
-                                                      Icons.check_circle,
-                                                      color: Colors.green,
-                                                      size: 14,
-                                                    )
+                                                Icons.check_circle,
+                                                color: Colors.green,
+                                                size: 14,
+                                              )
                                                   : aadharStatus1 == "N" &&
-                                                          checkAadharbackpath1 ==
-                                                              "null" &&
-                                                          checkAadharFrontPath1 ==
-                                                              "null"
-                                                      ? Icon(
-                                                          Icons.cancel,
-                                                          color: Colors.red,
-                                                          size: 14,
-                                                        )
-                                                      : Icon(
-                                                          Icons.watch_later,
-                                                          color: Colors.yellow,
-                                                          size: 14,
-                                                        ),
+                                                  checkAadharbackpath1 ==
+                                                      "null" &&
+                                                  checkAadharFrontPath1 ==
+                                                      "null"
+                                                  ? Icon(
+                                                Icons.cancel,
+                                                color: Colors.red,
+                                                size: 14,
+                                              )
+                                                  : Icon(
+                                                Icons.watch_later,
+                                                color: Colors.yellow,
+                                                size: 14,
+                                              ),
                                               SizedBox(
                                                 width: 3,
                                               ),
@@ -2594,11 +2569,11 @@ class _DealerProfileState extends State<DealerProfile> {
                                           aadharNumber1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  aadharNumber1,
-                                                  style: TextStyle(
-                                                    fontSize: 16,
-                                                  ),
-                                                )
+                                            aadharNumber1,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                            ),
+                                          )
                                         ],
                                       ),
                                       Container(
@@ -2613,72 +2588,72 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   width: 1,
                                                   style: BorderStyle.solid),
                                               borderRadius:
-                                                  new BorderRadius.circular(0),
+                                              new BorderRadius.circular(0),
                                             ),
                                             padding: EdgeInsets.all(0),
                                             onPressed: aadharStatus1 == "N" &&
-                                                    checkAadharbackpath1 ==
-                                                        "null" &&
-                                                    checkAadharFrontPath1 ==
-                                                        "null"
+                                                checkAadharbackpath1 ==
+                                                    "null" &&
+                                                checkAadharFrontPath1 ==
+                                                    "null"
                                                 ? uploadAadhardialog
                                                 : viewAadhardialog,
                                             child: aadharStatus1 == "N" &&
-                                                    checkAadharbackpath1 ==
-                                                        "null" &&
-                                                    checkAadharFrontPath1 ==
-                                                        "null"
+                                                checkAadharbackpath1 ==
+                                                    "null" &&
+                                                checkAadharFrontPath1 ==
+                                                    "null"
                                                 ? Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons.upload_file,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "Upload".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons.upload_file,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "Upload".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )
                                                 : Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons
-                                                            .streetview_rounded,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "View".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )),
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .streetview_rounded,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "View".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )),
                                       ),
                                     ],
                                   ),
@@ -2690,45 +2665,45 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.start,
+                                            MainAxisAlignment.start,
                                             children: [
                                               panStatus1 == "Y"
                                                   ? Icon(
-                                                      Icons.check_circle,
-                                                      color: Colors.green,
-                                                      size: 14,
-                                                    )
+                                                Icons.check_circle,
+                                                color: Colors.green,
+                                                size: 14,
+                                              )
                                                   : panStatus1 == "N" &&
-                                                          checkPanPath1 ==
-                                                              "null"
-                                                      ? Icon(
-                                                          Icons.cancel,
-                                                          color: Colors.red,
-                                                          size: 14,
-                                                        )
-                                                      : Icon(
-                                                          Icons.watch_later,
-                                                          color: Colors.yellow,
-                                                          size: 14,
-                                                        ),
+                                                  checkPanPath1 ==
+                                                      "null"
+                                                  ? Icon(
+                                                Icons.cancel,
+                                                color: Colors.red,
+                                                size: 14,
+                                              )
+                                                  : Icon(
+                                                Icons.watch_later,
+                                                color: Colors.yellow,
+                                                size: 14,
+                                              ),
                                               SizedBox(
                                                 width: 3,
                                               ),
@@ -2743,11 +2718,11 @@ class _DealerProfileState extends State<DealerProfile> {
                                           panNumber1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  panNumber1,
-                                                  style: TextStyle(
-                                                    fontSize: 16,
-                                                  ),
-                                                )
+                                            panNumber1,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                            ),
+                                          )
                                         ],
                                       ),
                                       Container(
@@ -2762,13 +2737,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   width: 1,
                                                   style: BorderStyle.solid),
                                               borderRadius:
-                                                  new BorderRadius.circular(0),
+                                              new BorderRadius.circular(0),
                                             ),
                                             padding: EdgeInsets.all(0),
                                             onPressed: () {
                                               setState(() {
                                                 uploadType =
-                                                    "upload PanCard Pic";
+                                                "upload PanCard Pic";
                                                 viewType = "View panCard pic";
                                               });
 
@@ -2780,58 +2755,58 @@ class _DealerProfileState extends State<DealerProfile> {
                                               }
                                             },
                                             child: panStatus1 == "N" &&
-                                                    checkPanPath1 == "null"
+                                                checkPanPath1 == "null"
                                                 ? Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons.upload_file,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "Upload".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons.upload_file,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "Upload".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )
                                                 : Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons
-                                                            .streetview_rounded,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "View".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )),
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .streetview_rounded,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "View".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )),
                                       ),
                                     ],
                                   ),
@@ -2846,29 +2821,29 @@ class _DealerProfileState extends State<DealerProfile> {
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.start,
+                                            MainAxisAlignment.start,
                                             children: [
                                               checkRegisterPath1 == "null"
                                                   ? Icon(
-                                                      Icons.cancel,
-                                                      color: Colors.red,
-                                                      size: 14,
-                                                    )
+                                                Icons.cancel,
+                                                color: Colors.red,
+                                                size: 14,
+                                              )
                                                   : Icon(
-                                                      Icons.check_circle,
-                                                      color: Colors.green,
-                                                      size: 14,
-                                                    ),
+                                                Icons.check_circle,
+                                                color: Colors.green,
+                                                size: 14,
+                                              ),
                                               SizedBox(
                                                 width: 3,
                                               ),
@@ -2883,11 +2858,11 @@ class _DealerProfileState extends State<DealerProfile> {
                                           gstNumber1 == null
                                               ? DoteLoader()
                                               : Text(
-                                                  gstNumber1,
-                                                  style: TextStyle(
-                                                    fontSize: 16,
-                                                  ),
-                                                )
+                                            gstNumber1,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                            ),
+                                          )
                                         ],
                                       ),
                                       Container(
@@ -2902,13 +2877,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   width: 1,
                                                   style: BorderStyle.solid),
                                               borderRadius:
-                                                  new BorderRadius.circular(0),
+                                              new BorderRadius.circular(0),
                                             ),
                                             padding: EdgeInsets.all(0),
                                             onPressed: () {
                                               setState(() {
                                                 uploadType =
-                                                    "upload Gst Certificate";
+                                                "upload Gst Certificate";
                                                 viewType = "View Gst pic";
                                               });
 
@@ -2921,56 +2896,56 @@ class _DealerProfileState extends State<DealerProfile> {
                                             },
                                             child: checkRegisterPath1 == "null"
                                                 ? Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons.upload_file,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "Upload".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons.upload_file,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "Upload".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )
                                                 : Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons
-                                                            .streetview_rounded,
-                                                        color: SecondaryColor,
-                                                        size: 16,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3,
-                                                      ),
-                                                      Text(
-                                                        "View".toUpperCase(),
-                                                        style: TextStyle(
-                                                            color:
-                                                                SecondaryColor,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  )),
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .streetview_rounded,
+                                                  color: SecondaryColor,
+                                                  size: 16,
+                                                ),
+                                                SizedBox(
+                                                  width: 3,
+                                                ),
+                                                Text(
+                                                  "View".toUpperCase(),
+                                                  style: TextStyle(
+                                                      color:
+                                                      SecondaryColor,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .normal),
+                                                ),
+                                              ],
+                                            )),
                                       )
                                     ],
                                   ),
@@ -2993,12 +2968,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "Selfie With Representative",
@@ -3009,30 +2984,30 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   selfieShopStatus1 == "Y"
                                                       ? Icon(
-                                                          Icons.check_circle,
-                                                          color: Colors.green,
-                                                          size: 20,
-                                                        )
+                                                    Icons.check_circle,
+                                                    color: Colors.green,
+                                                    size: 20,
+                                                  )
                                                       : selfieShopStatus1 ==
-                                                                  "N" &&
-                                                              checkSelfieShop1 ==
-                                                                  "null"
-                                                          ? Icon(
-                                                              Icons.cancel,
-                                                              color: Colors.red,
-                                                              size: 20,
-                                                            )
-                                                          : Icon(
-                                                              Icons.watch_later,
-                                                              color:
-                                                                  Colors.yellow,
-                                                              size: 20,
-                                                            ),
+                                                      "N" &&
+                                                      checkSelfieShop1 ==
+                                                          "null"
+                                                      ? Icon(
+                                                    Icons.cancel,
+                                                    color: Colors.red,
+                                                    size: 20,
+                                                  )
+                                                      : Icon(
+                                                    Icons.watch_later,
+                                                    color:
+                                                    Colors.yellow,
+                                                    size: 20,
+                                                  ),
                                                   SizedBox(
                                                     width: 3,
                                                   ),
@@ -3040,28 +3015,28 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0.3),
+                                                        new BorderRadius
+                                                            .circular(0.3),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {
                                                           uploadType =
-                                                              "Selfie Upload";
+                                                          "Selfie Upload";
                                                           viewType =
-                                                              "Selfie View";
+                                                          "Selfie View";
                                                         });
 
                                                         if (selfieShopStatus1 ==
-                                                                "N" &&
+                                                            "N" &&
                                                             checkSelfieShop1 ==
                                                                 "null") {
                                                           uploaddialog();
@@ -3071,9 +3046,9 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       },
                                                       child: Text(
                                                         selfieShopStatus1 ==
-                                                                    "N" &&
-                                                                checkSelfieShop1 ==
-                                                                    "null"
+                                                            "N" &&
+                                                            checkSelfieShop1 ==
+                                                                "null"
                                                             ? "Upload"
                                                             : "View",
                                                         style: TextStyle(
@@ -3099,12 +3074,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "Work Service Agreement",
@@ -3115,30 +3090,30 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   serviceAgreeStatus1 == "true"
                                                       ? Icon(
-                                                          Icons.check_circle,
-                                                          color: Colors.green,
-                                                          size: 20,
-                                                        )
+                                                    Icons.check_circle,
+                                                    color: Colors.green,
+                                                    size: 20,
+                                                  )
                                                       : serviceAgreeStatus1 ==
-                                                                  "false" &&
-                                                              checkServiceAgrementPath1 ==
-                                                                  "null"
-                                                          ? Icon(
-                                                              Icons.cancel,
-                                                              color: Colors.red,
-                                                              size: 20,
-                                                            )
-                                                          : Icon(
-                                                              Icons.watch_later,
-                                                              color:
-                                                                  Colors.yellow,
-                                                              size: 20,
-                                                            ),
+                                                      "false" &&
+                                                      checkServiceAgrementPath1 ==
+                                                          "null"
+                                                      ? Icon(
+                                                    Icons.cancel,
+                                                    color: Colors.red,
+                                                    size: 20,
+                                                  )
+                                                      : Icon(
+                                                    Icons.watch_later,
+                                                    color:
+                                                    Colors.yellow,
+                                                    size: 20,
+                                                  ),
                                                   SizedBox(
                                                     width: 3,
                                                   ),
@@ -3146,28 +3121,28 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0),
+                                                        new BorderRadius
+                                                            .circular(0),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {
                                                           uploadType =
-                                                              "Service Agreement";
+                                                          "Service Agreement";
                                                           viewType =
-                                                              "View Service Agreement";
+                                                          "View Service Agreement";
                                                         });
 
                                                         if (serviceAgreeStatus1 ==
-                                                                "false" &&
+                                                            "false" &&
                                                             checkServiceAgrementPath1 ==
                                                                 "null") {
                                                           uploaddialog();
@@ -3177,9 +3152,9 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       },
                                                       child: Text(
                                                         serviceAgreeStatus1 ==
-                                                                    "false" &&
-                                                                checkServiceAgrementPath1 ==
-                                                                    "null"
+                                                            "false" &&
+                                                            checkServiceAgrementPath1 ==
+                                                                "null"
                                                             ? "upload"
                                                             : "View",
                                                         style: TextStyle(
@@ -3205,12 +3180,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "View Status My Video KYC",
@@ -3221,8 +3196,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   Icon(
                                                     Icons.pending,
@@ -3236,18 +3211,18 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0),
+                                                        new BorderRadius
+                                                            .circular(0),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {});
                                                       },
@@ -3287,7 +3262,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           blurRadius: 0,
                           spreadRadius: 1,
                           offset:
-                              Offset(.0, .0), // shadow direction: bottom right
+                          Offset(.0, .0), // shadow direction: bottom right
                         )
                       ],
                     ),
@@ -3305,15 +3280,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.5),
-                                width: 3,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.5),
+                                        width: 3,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Personal Info & Doc's",
@@ -3330,7 +3305,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                           color: SecondaryColor,
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                new BorderRadius.circular(0.3),
+                                            new BorderRadius.circular(0.3),
                                           ),
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
@@ -3387,9 +3362,9 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -3399,7 +3374,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Name",
@@ -3417,7 +3392,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3435,7 +3410,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Date Of Birth",
@@ -3453,7 +3428,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3475,9 +3450,9 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -3487,7 +3462,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Mobile No",
@@ -3505,7 +3480,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3523,7 +3498,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Email Id",
@@ -3541,7 +3516,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3563,9 +3538,9 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -3575,7 +3550,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Position",
@@ -3593,7 +3568,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3611,7 +3586,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Business Type",
@@ -3629,7 +3604,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3651,26 +3626,26 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.start,
+                                              MainAxisAlignment.start,
                                               children: [
                                                 Icon(
                                                   Icons.check_circle,
@@ -3697,7 +3672,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3715,7 +3690,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.end,
+                                          MainAxisAlignment.end,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Container(
@@ -3732,8 +3707,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       width: 1,
                                                       style: BorderStyle.solid),
                                                   borderRadius:
-                                                      new BorderRadius.circular(
-                                                          0),
+                                                  new BorderRadius.circular(
+                                                      0),
                                                 ),
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
@@ -3741,7 +3716,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 },
                                                 child: Row(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.center,
+                                                  MainAxisAlignment.center,
                                                   children: [
                                                     Icon(
                                                       Icons.streetview_outlined,
@@ -3774,26 +3749,26 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.start,
+                                              MainAxisAlignment.start,
                                               children: [
                                                 Icon(
                                                   Icons.cancel,
@@ -3820,7 +3795,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3838,7 +3813,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.end,
+                                          MainAxisAlignment.end,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Container(
@@ -3855,8 +3830,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       width: 1,
                                                       style: BorderStyle.solid),
                                                   borderRadius:
-                                                      new BorderRadius.circular(
-                                                          0),
+                                                  new BorderRadius.circular(
+                                                      0),
                                                 ),
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
@@ -3864,7 +3839,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 },
                                                 child: Row(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.center,
+                                                  MainAxisAlignment.center,
                                                   children: [
                                                     Icon(
                                                       Icons.upload_file,
@@ -3900,18 +3875,18 @@ class _DealerProfileState extends State<DealerProfile> {
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.start,
+                                              MainAxisAlignment.start,
                                               children: [
                                                 Icon(
                                                   Icons.pending,
@@ -3938,7 +3913,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -3956,7 +3931,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.end,
+                                          MainAxisAlignment.end,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Container(
@@ -3973,8 +3948,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       width: 1,
                                                       style: BorderStyle.solid),
                                                   borderRadius:
-                                                      new BorderRadius.circular(
-                                                          0),
+                                                  new BorderRadius.circular(
+                                                      0),
                                                 ),
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
@@ -3982,7 +3957,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 },
                                                 child: Row(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.center,
+                                                  MainAxisAlignment.center,
                                                   children: [
                                                     Icon(
                                                       Icons.streetview_outlined,
@@ -4026,12 +4001,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "Selfie With Representative",
@@ -4042,8 +4017,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   Icon(
                                                     Icons.cancel,
@@ -4057,18 +4032,18 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0.3),
+                                                        new BorderRadius
+                                                            .circular(0.3),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {});
                                                       },
@@ -4097,12 +4072,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "Work Service Agreement",
@@ -4113,8 +4088,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   Icon(
                                                     Icons.check_circle,
@@ -4128,18 +4103,18 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0),
+                                                        new BorderRadius
+                                                            .circular(0),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {});
                                                       },
@@ -4168,12 +4143,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                             color: Colors.white,
                                             border: Border.all(
                                               color:
-                                                  PrimaryColor.withOpacity(0.3),
+                                              PrimaryColor.withOpacity(0.3),
                                             ),
                                           ),
                                           child: Column(
                                             crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "View Status My Video KYC",
@@ -4184,8 +4159,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                               ),
                                               Row(
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                MainAxisAlignment
+                                                    .spaceBetween,
                                                 children: [
                                                   Icon(
                                                     Icons.watch_later,
@@ -4199,18 +4174,18 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     height: 20,
                                                     width: 45,
                                                     margin:
-                                                        EdgeInsets.only(top: 2),
+                                                    EdgeInsets.only(top: 2),
                                                     child: FlatButton(
                                                       color: SecondaryColor
                                                           .withOpacity(0.4),
                                                       shape:
-                                                          RoundedRectangleBorder(
+                                                      RoundedRectangleBorder(
                                                         borderRadius:
-                                                            new BorderRadius
-                                                                .circular(0),
+                                                        new BorderRadius
+                                                            .circular(0),
                                                       ),
                                                       padding:
-                                                          EdgeInsets.all(0),
+                                                      EdgeInsets.all(0),
                                                       onPressed: () {
                                                         setState(() {});
                                                       },
@@ -4253,7 +4228,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           blurRadius: 0,
                           spreadRadius: 1,
                           offset:
-                              Offset(.0, .0), // shadow direction: bottom right
+                          Offset(.0, .0), // shadow direction: bottom right
                         )
                       ],
                     ),
@@ -4271,15 +4246,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.5),
-                                width: 3,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.5),
+                                        width: 3,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Registered Business Address",
@@ -4296,7 +4271,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                           color: SecondaryColor,
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                new BorderRadius.circular(50),
+                                            new BorderRadius.circular(50),
                                           ),
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
@@ -4319,12 +4294,12 @@ class _DealerProfileState extends State<DealerProfile> {
                                       address1 == null
                                           ? DoteLoader()
                                           : Text(
-                                              address1,
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            )
+                                        address1,
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                        ),
+                                        textAlign: TextAlign.left,
+                                      )
                                     ],
                                   )
                                 ],
@@ -4335,15 +4310,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "State",
@@ -4363,26 +4338,26 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       state1 == null
                                           ? DoteLoader()
                                           : Text(
-                                              state1,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.right,
-                                            ),
+                                        state1,
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                      ),
                                       district1 == null
                                           ? DoteLoader()
                                           : Text(
-                                              district1,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.right,
-                                            ),
+                                        district1,
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -4396,7 +4371,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "City",
@@ -4416,26 +4391,26 @@ class _DealerProfileState extends State<DealerProfile> {
                                   ),
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       cityName1 == null
                                           ? DoteLoader()
                                           : Text(
-                                              cityName1,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.right,
-                                            ),
+                                        cityName1,
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                      ),
                                       pinCode1 == null
                                           ? DoteLoader()
                                           : Text(
-                                              pinCode1,
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold),
-                                              textAlign: TextAlign.right,
-                                            ),
+                                        pinCode1,
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -4458,7 +4433,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           blurRadius: 0,
                           spreadRadius: 1,
                           offset:
-                              Offset(.0, .0), // shadow direction: bottom right
+                          Offset(.0, .0), // shadow direction: bottom right
                         )
                       ],
                     ),
@@ -4476,15 +4451,15 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.5),
-                                width: 3,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.5),
+                                        width: 3,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Registered Business Address",
@@ -4501,13 +4476,28 @@ class _DealerProfileState extends State<DealerProfile> {
                                           color: SecondaryColor,
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                new BorderRadius.circular(0.3),
+                                            new BorderRadius.circular(0.3),
                                           ),
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
                                             setState(() {
                                               editbtn2 = true;
                                               savebtn2 = false;
+
+                                              if(_mydis == null){
+
+                                                setState(() {
+                                                  _mydis = districtId1;
+                                                });
+                                              }
+
+                                              if(_myState == null){
+
+                                                setState(() {
+                                                  _myState = stateId1;
+                                                });
+
+                                              }
 
                                               dealerProfileUpload1(
                                                   name1,
@@ -4571,9 +4561,9 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -4583,7 +4573,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "State",
@@ -4602,24 +4592,24 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   border: OutlineInputBorder(),
                                                   labelText: "Select State",
                                                   contentPadding:
-                                                      EdgeInsets.fromLTRB(
-                                                          10, 10, 0, 0),
+                                                  EdgeInsets.fromLTRB(
+                                                      10, 10, 0, 0),
                                                 ),
                                                 items: statesList?.map((item) {
-                                                      return new DropdownMenuItem(
-                                                        child: Container(
-                                                            width: 120,
-                                                            child: Text(
-                                                              item[
-                                                                  'State Name'],
-                                                              overflow:
-                                                                  TextOverflow
-                                                                      .clip,
-                                                            )),
-                                                        value: item['Sate Id']
-                                                            .toString(),
-                                                      );
-                                                    })?.toList() ??
+                                                  return new DropdownMenuItem(
+                                                    child: Container(
+                                                        width: 120,
+                                                        child: Text(
+                                                          item[
+                                                          'State Name'],
+                                                          overflow:
+                                                          TextOverflow
+                                                              .clip,
+                                                        )),
+                                                    value: item['Sate Id']
+                                                        .toString(),
+                                                  );
+                                                })?.toList() ??
                                                     [],
                                                 onChanged: (String val) {
                                                   setState(() {
@@ -4638,7 +4628,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "District",
@@ -4657,20 +4647,20 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   border: OutlineInputBorder(),
                                                   labelText: "Select Distric",
                                                   contentPadding:
-                                                      EdgeInsets.fromLTRB(
-                                                          10, 10, 0, 0),
+                                                  EdgeInsets.fromLTRB(
+                                                      10, 10, 0, 0),
                                                 ),
                                                 items: districtlist
-                                                        ?.map((item) {
-                                                      return new DropdownMenuItem(
-                                                        child: Container(
-                                                            width: 120,
-                                                            child: new Text(item[
-                                                                'Dist Name'])),
-                                                        value: item['Dist Id']
-                                                            .toString(),
-                                                      );
-                                                    })?.toList() ??
+                                                    ?.map((item) {
+                                                  return new DropdownMenuItem(
+                                                    child: Container(
+                                                        width: 120,
+                                                        child: new Text(item[
+                                                        'Dist Name'])),
+                                                    value: item['Dist Id']
+                                                        .toString(),
+                                                  );
+                                                })?.toList() ??
                                                     [],
                                                 onChanged: (String val) {
                                                   setState(() {
@@ -4692,9 +4682,9 @@ class _DealerProfileState extends State<DealerProfile> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
-                                color: PrimaryColor.withOpacity(0.1),
-                                width: 1,
-                              ))),
+                                        color: PrimaryColor.withOpacity(0.1),
+                                        width: 1,
+                                      ))),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -4704,7 +4694,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "City",
@@ -4722,7 +4712,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,
@@ -4740,7 +4730,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               "Pin",
@@ -4758,7 +4748,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     color: Colors.black),
                                                 decoration: InputDecoration(
                                                   contentPadding:
-                                                      EdgeInsets.only(
+                                                  EdgeInsets.only(
                                                     top: 0,
                                                     bottom: 0,
                                                     left: 10,

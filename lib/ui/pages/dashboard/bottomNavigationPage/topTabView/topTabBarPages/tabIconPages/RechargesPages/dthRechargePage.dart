@@ -11,6 +11,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -207,7 +208,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -224,7 +225,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -509,8 +510,8 @@ class _DthRechargePageState extends State<DthRechargePage> {
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Selected Information",
-          selectedItemName: "DTH Recharge",
+          topText: getTranslated(context, 'Selected Info'),
+          selectedItemName:getTranslated(context, 'DTH Recharge'),
         ),
         body: Material(
           child: SingleChildScrollView(
@@ -563,18 +564,19 @@ class _DthRechargePageState extends State<DthRechargePage> {
                           controller: consumernumber,
                           keyBordType: TextInputType.number,
                           maxLength: maxlen,
-                          label: "Customer ID",
+                          label:getTranslated(context, 'Customer ID'),
                           obscureText: false,
                           iButton: Visibility(
                             visible: textButton1,
                             child: SizedBox(
                                 height: 10,
-                                width: 70,
+                                width: 75,
                                 child: Container(
                                     margin: EdgeInsets.only(
                                         top: 10, left: 10, right: 10, bottom: 10),
                                     /* color: SecondaryColor,*/
                                     child: TextButton(
+
                                       style: ButtonStyle(
                                         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                                           RoundedRectangleBorder(
@@ -586,7 +588,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                         padding: MaterialStateProperty.all(EdgeInsets.zero),
                                         backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                       ),
-                                      child: Text("Info",style: TextStyle(color: Colors.white),),
+                                      child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
                                       onPressed: () {
 
                                         FocusScopeNode currentFocus = FocusScope.of(context);
@@ -646,7 +648,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                     InputTextField(
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: amount,
-                      label: "Amount",
+                      label:getTranslated(context, 'Amount'),
                       keyBordType: TextInputType.number,
                       obscureText: false,
                       labelStyle: TextStyle(
@@ -701,17 +703,16 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                       builder: (BuildContext
                                       context) {
                                         return CustomDialogWidget(
-                                          buttonText: "Pay Now",
-                                          description: "Consumer Number",
+                                          buttonText:getTranslated(context, 'Pay Now'),
+                                          description:getTranslated(context, 'Consumer Number'),
                                           description0: consumernumber.text ,
-                                          description1: "Operator Name",
+                                          description1:getTranslated(context, 'Operator Name') ,
                                           description01: dthoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
-                                          description2: "Recharge Amount ",
+                                          description2:getTranslated(context, 'Recharge Amount'),
                                           description02: amount.text,
-                                          title:
-                                          "Please Verify Below Details",
+                                          title: getTranslated(context, 'Please Verify Below Details'),
                                           icon: Icons.help,
-                                          buttonText1: "Cancel",
+                                          buttonText1:getTranslated(context, 'Cancel'),
                                           buttonColor1: PrimaryColor,
                                           buttonColor: SecondaryColor,
                                           onpress2: (){
@@ -741,7 +742,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                         child: _isloading ? Center(child: SizedBox(
                                           height: 20,
                                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                        ),) : Text("Pay",style: TextStyle(color: Colors.white,),textAlign: TextAlign.center,)
+                                        ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white,),textAlign: TextAlign.center,)
                                     ),
                                   ],
                                 )
@@ -773,23 +774,23 @@ class _DthRechargePageState extends State<DthRechargePage> {
                             child: Column(
                               children: [
                                 CustomerInfo(
-                                  firstText: "Customer  Name",
+                                  firstText:getTranslated(context, 'Customer  Name'),
                                   secondText: customername,
                                 ),
                                 CustomerInfo(
-                                  firstText: "Balance",
+                                  firstText:getTranslated(context, 'Balance'),
                                   secondText: "\u{20B9}$balance",
                                 ),
                                 CustomerInfo(
-                                  firstText: "Bill Amount",
+                                  firstText:getTranslated(context, 'Bill Amount'),
                                   secondText: "\u{20B9}$rechargeamnt",
                                 ),
                                 CustomerInfo(
-                                  firstText: "Due Date ",
+                                  firstText:getTranslated(context, 'Due Date'),
                                   secondText: duedate,
                                 ),
                                 CustomerInfo(
-                                  firstText: "Customer Status",
+                                  firstText:getTranslated(context, 'Customer Status'),
                                   secondText: customerstatus,
                                 ),
                               ],
@@ -803,7 +804,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                       child: Container(
                         margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                         child: Center(
-                          child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+                          child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                         ),
                       ),

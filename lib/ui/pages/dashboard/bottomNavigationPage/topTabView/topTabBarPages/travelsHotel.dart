@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/Busbooking/busBookingPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/antiVirusSecurity/antiVirusPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookingpage.dart';
@@ -95,7 +96,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                               margin: EdgeInsets.only(
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
-                                "Travels & Hotels",
+                                getTranslated(context, 'Travels & Hotels'),
                                 style: TextStyle(fontSize: 12,color: Colors.white),)))
                     ],
                   ),
@@ -110,7 +111,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image1,
                           colors: Colors.white,
-                          text: "Bus",
+                          text:getTranslated(context, 'Bus'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -123,7 +124,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image2,
                           colors: Colors.white,
-                          text: "Flight",
+                          text:getTranslated(context, 'Flight'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -134,7 +135,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image3,
                           colors: Colors.white,
-                          text: "Train",
+                          text:getTranslated(context, 'Train'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -145,7 +146,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image4,
                           colors: Colors.white,
-                          text: "Hotels",
+                          text: getTranslated(context, 'Hotels'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -176,7 +177,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                               margin: EdgeInsets.only(
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
-                                "Digital & Physical Gift Card",
+                                getTranslated(context, 'Digital & Physical Gift Card'),
                                 style: TextStyle(fontSize: 12,color: Colors.white),)))
                     ],
                   ),
@@ -189,7 +190,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image5,
                           colors: Colors.white,
-                          text: "All",
+                          text:getTranslated(context, 'All'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -221,7 +222,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                 height: 6,
                               ),
                               Text(
-                                "health",
+                                getTranslated(context, 'health'),
                                 style: TextStyle(color: Colors.white, fontSize: 10),
                                 textAlign: TextAlign.center,
                               )
@@ -257,7 +258,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                 height: 6,
                               ),
                               Text(
-                                "Entertainment",
+                                getTranslated(context, 'Entertainment'),
                                 style: TextStyle(color: Colors.white, fontSize: 10),
                                 textAlign: TextAlign.center,
                               )
@@ -272,7 +273,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image9,
                           colors: Colors.white,
-                          text: "Jewellery",
+                          text:getTranslated(context, 'Jewellery'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -288,7 +289,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image8,
                           colors: Colors.white,
-                          text: "Eco & Online",
+                          text:getTranslated(context, 'EcoOnline'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -299,7 +300,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image13,
                           colors: Colors.white,
-                          text: "Package",
+                          text:getTranslated(context, 'Package'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -310,7 +311,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image10,
                           colors: Colors.white,
-                          text: "Fashion & Life",
+                          text:getTranslated(context, 'FashionLife'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -321,7 +322,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           },
                           icon:image11,
                           colors: Colors.white,
-                          text: "Sport & Foot",
+                          text:getTranslated(context, 'SportFoot'),
                           textStyle: TextStyle(color: Colors.white, fontSize: 10),
                         ),
                       ),
@@ -348,7 +349,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                       Expanded(
                           child: Container(
                               margin: EdgeInsets.only(left: 5,top: 6,bottom: 6),
-                              child: Text("Device Security",
+                              child: Text(getTranslated(context, 'Device Security'),
                                 style: TextStyle(fontSize: 12,color: Colors.white),)))
                     ],
                   ),
@@ -364,7 +365,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                         },
                         icon:image12,
                         colors: Colors.white,
-                        text: "Security",
+                        text: getTranslated(context, 'Security'),
                         textStyle: TextStyle(color: Colors.white, fontSize: 10),
                       ),
 

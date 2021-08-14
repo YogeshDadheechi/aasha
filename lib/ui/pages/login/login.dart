@@ -389,6 +389,7 @@ class _State extends State<LoginPage> {
 
 
   DateTime backbuttonpressedTime;
+
   Future<bool> _onbackpress() async {
 
     DateTime currentTime = DateTime.now();
@@ -818,12 +819,6 @@ class _State extends State<LoginPage> {
 
                                           modelname = androidDeviceInfo.model;
                                           androidid = androidDeviceInfo.androidId;
-
-                                          lat = prefs.getString('lat');
-                                          long = prefs.getString('long');
-                                          city = prefs.getString('city');
-                                          address = prefs.getString('add');
-                                          postcode = prefs.getString('post');
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
 
@@ -904,18 +899,11 @@ class _State extends State<LoginPage> {
 
       Placemark place = p[0];
 
-      String late = _currentPosition.latitude.toString();
-      String long = _currentPosition.longitude.toString();
-      String address = place.street;
-      String city = place.locality;
-      String postalcode = place.postalCode;
-
-      final prefs = await SharedPreferences.getInstance();
-      prefs.setString('lat', late);
-      prefs.setString('long', long);
-      prefs.setString('add', address);
-      prefs.setString('city', city);
-      prefs.setString('post', postalcode);
+      lat = _currentPosition.latitude.toString();
+      long = _currentPosition.longitude.toString();
+      address = place.street;
+      city = place.locality;
+      postcode = place.postalCode;
 
 
     } catch (e) {

@@ -649,7 +649,6 @@ class _DmtPayState extends State<DmtPay> {
                       onChange: (String val){
 
                         if(val.length > 0){
-
                           setState(() {
                             trnoin = true;
                           });
@@ -736,7 +735,6 @@ class _DmtPayState extends State<DmtPay> {
                           setState(() {
                             _validate = true;
                           });
-
                         }
 
                       },
@@ -847,7 +845,6 @@ class _DmtPayState extends State<DmtPay> {
                           setState(() {
                             btnclick = false;
                           });
-
                         }
 
                       },
@@ -885,9 +882,6 @@ class _DmtPayState extends State<DmtPay> {
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-
                         }else if(pancc == "true" && pannummm < 10){
 
                           final snackBar2 = SnackBar(
@@ -912,7 +906,6 @@ class _DmtPayState extends State<DmtPay> {
 
                             ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-
                           }else if(amount.text == "0" || amount.text == ""){
 
                             final snackBar2 = SnackBar(
@@ -924,8 +917,7 @@ class _DmtPayState extends State<DmtPay> {
 
                           }else if(amnt > 24999){
 
-
-                            if(adhrrr == "true"  && aadharnaun < 12){
+                            if(adhrrr == "true" && aadharnaun < 12){
 
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
@@ -933,7 +925,6 @@ class _DmtPayState extends State<DmtPay> {
                               );
 
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
 
                             }else if(pancc == "true" && pannummm < 10){
 
@@ -978,8 +969,8 @@ class _DmtPayState extends State<DmtPay> {
                                     textAlign: TextAlign.center),
                               );
 
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  snackBar2);
+                              ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
                             }
                           } else{
 
@@ -991,12 +982,9 @@ class _DmtPayState extends State<DmtPay> {
                             sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
-
                         }
 
                       },
-
-
                       color: SecondaryColor,
                       btnText:Row(
                         mainAxisAlignment: MainAxisAlignment.center,

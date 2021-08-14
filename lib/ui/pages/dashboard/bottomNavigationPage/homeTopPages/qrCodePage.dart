@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:path_provider/path_provider.dart';
 
 
@@ -48,7 +49,7 @@ class _QRCodePageState extends State<QRCodePage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -87,12 +88,13 @@ class _QRCodePageState extends State<QRCodePage> {
     showqrcode();
   }
 
-  final snackBar = SnackBar(
-    content: Text('QR Code Downloaded',style: TextStyle(color: Colors.yellowAccent),),
-  );
 
   @override
   Widget build(BuildContext context) {
+    final snackBar = SnackBar(
+      content: Text(getTranslated(context, 'QR Code Downloaded'),style: TextStyle(color: Colors.yellowAccent),),
+    );
+
     return Material(
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -149,7 +151,7 @@ class _QRCodePageState extends State<QRCodePage> {
                     child:  Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text("BY QR CODE "),
+                        Text(getTranslated(context, 'BY QR CODE')),
                         Text("\u{20B9}" + widget.qramount,style: TextStyle(fontWeight: FontWeight.bold),),
                       ],
                     ),
@@ -182,7 +184,7 @@ class _QRCodePageState extends State<QRCodePage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
-                              child:Text("Scan QR Code",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                              child:Text(getTranslated(context, 'Scan QR Code'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                           ),
                         ],
                       )
@@ -194,7 +196,6 @@ class _QRCodePageState extends State<QRCodePage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         BackButtons(
-                          btnText: "back",
                         ),
                         TextButtons(
                           onPressed: ()async{
@@ -214,7 +215,7 @@ class _QRCodePageState extends State<QRCodePage> {
 
                           },
                           textButtonStyle: TextStyle(color: SecondaryColor,fontSize: 14),
-                          buttonText: "Download QR Code",
+                          buttonText: getTranslated(context, 'Download QR Code'),
                           textButtonText:"" ,
                         )
                       ],

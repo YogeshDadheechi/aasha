@@ -12,6 +12,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/paymentresponse.dart';
@@ -395,7 +396,7 @@ class _DmtPayState extends State<DmtPay> {
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/money-transfer.png',
-          topText: "Selected Information",
+          topText: getTranslated(context, 'Selected Info'),
           selectedItemName: "Money Transfer",
         ),
         body: SingleChildScrollView(

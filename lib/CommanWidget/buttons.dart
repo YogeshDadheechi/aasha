@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class MainButton extends StatelessWidget {
   final String btnText;
@@ -23,7 +24,7 @@ class MainButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        height: 50,
+        height: 52,
         margin: EdgeInsets.fromLTRB(10, 20, 10, 0),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(
@@ -72,7 +73,7 @@ class BackButtons extends StatelessWidget {
             size: 20,
             color: SecondaryColor,
           ),
-          Text("Back",style: TextStyle(color: SecondaryColor),)
+          Text(getTranslated(context, 'back'),style: TextStyle(color: SecondaryColor),)
         ],
       ),
     );

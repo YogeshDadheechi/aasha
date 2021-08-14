@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -125,7 +126,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                         children: [
                                           Container(
                                             child: Text(
-                                              "My Current Credit",
+                                              getTranslated(context, 'My Current Credit'),
                                               style: TextStyle(
                                                   fontSize: 18, color: Colors.white),
                                             ),
@@ -171,7 +172,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "Company Credit",
+                                        getTranslated(context, 'Company Credit'),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                             color: Colors.white, fontSize: 12),
@@ -199,7 +200,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "Distributor Credit",
+                                        getTranslated(context, 'Distributor Credit'),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                             fontSize: 12, color: Colors.white),
@@ -234,7 +235,9 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("Total Hold Amount",style: TextStyle(fontWeight: FontWeight.normal,fontSize: 16),),
+                            Text(
+                              getTranslated(context, 'Total Hold Amount'),
+                              style: TextStyle(fontWeight: FontWeight.normal,fontSize: 16),),
                             holdBalance == null ? DoteLoader():Text(" \u{20B9}" +holdBalance.toString(),
                               style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),)
                           ],
@@ -386,7 +389,7 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              "Card Type",
+                                              getTranslated(context, 'Card Type'),
                                               softWrap: true,
                                               style: TextStyle(fontSize: 12),
                                               textAlign: TextAlign.left,
@@ -420,7 +423,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(
+                                    getTranslated(context, 'Amount').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     holdList[index]["amount"].toString().length <1 ? DoteLoader():Text(holdList[index]["amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -441,7 +445,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(
+                                    getTranslated(context, 'Commission').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     holdList[index]["Retailer_comm"].toString().length <1 ? DoteLoader():Text(holdList[index]["Retailer_comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -454,7 +459,7 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                           child:Column(
                             children: [
                               CustomerInfo1(
-                                firstText: "Description",
+                                firstText: getTranslated(context, 'Description'),
                                 secondText: holdList[index]["response_description"].length <1 ? "......":holdList[index]["response_description"],
                               ),
                               Container(
@@ -462,7 +467,7 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText:getTranslated(context, 'Date'),
                                 secondText: holdList[index]["transtime"].length <1 ? "......":holdList[index]["transtime"],
                               ),
                               Container(
@@ -470,7 +475,7 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Bank RRN",
+                                firstText: getTranslated(context, 'Bank RRN'),
                                 secondText: holdList[index]["rrn"] .length <1 ? "......":holdList[index]["rrn"],
                               ),
                               Container(
@@ -502,7 +507,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Pre \u{20B9}",
+                                            getTranslated(context, 'Pre')+
+                                            " \u{20B9}",
                                             softWrap: true,
                                             style: TextStyle(fontSize: 12),
                                             textAlign: TextAlign.left,
@@ -535,7 +541,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("Post \u{20B9}",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'Post')+
+                                      " \u{20B9}",style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     holdList[index]["retailer_remain_post"].toString().length <1 ? DoteLoader():Text("\u{20B9} " +holdList[index]["retailer_remain_post"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -556,7 +563,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Text("Type",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'Type')
+                                      ,style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     holdList[index]["card_payment_type"].toString().length <1 ? DoteLoader():Text(holdList[index]["card_payment_type"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                   ],
@@ -577,7 +585,8 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Status",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'Status')
+                                      ,style: TextStyle(fontSize: 12),),
                                     SizedBox(height: 1,),
                                     holdList[index]["status"].toString().length <1 ? DoteLoader():Text(holdList[index]["status"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -718,7 +727,7 @@ class _ReportListState extends State<ReportList> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'AMOUNT'),style: TextStyle(fontSize: 12),),
                                     Text(widget.amount,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
                                 ),
@@ -737,7 +746,7 @@ class _ReportListState extends State<ReportList> {
                                 alignment: Alignment.centerRight,
                                 child: Column(
                                   children: [
-                                    Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                    Text(getTranslated(context, 'AMOUNT'),style: TextStyle(fontSize: 12),),
                                     Text(widget.amount,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
                                 ),

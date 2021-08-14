@@ -1080,7 +1080,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                           child: Column(
                             children: [
                               CustomerInfo(
-                                firstText: "Customer  Name",
+                                firstText:getTranslated(context, 'Customer  Name'),
                                 secondText: customername,
                               ),
                               CustomerInfo(

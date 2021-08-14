@@ -1588,11 +1588,11 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                               child: Column(
                                 children: [
                                   CustomerInfo(
-                                    firstText: "Customer  Name",
+                                    firstText:getTranslated(context, 'Customer  Name'),
                                     secondText: customername,
                                   ),
                                   CustomerInfo(
-                                    firstText: "Bill Amount",
+                                    firstText:getTranslated(context, 'Bill Amount'),
                                     secondText: "\u{20B9}$billamnt",
                                   ),
                                 ],

@@ -1228,7 +1228,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: elecamount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(

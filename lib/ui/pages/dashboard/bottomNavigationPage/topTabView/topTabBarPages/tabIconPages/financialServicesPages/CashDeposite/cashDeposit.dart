@@ -647,7 +647,7 @@ class _CashDepositState extends State<CashDeposit> {
               child:InputTextField(
                 controller: amountController,
                 keyBordType: TextInputType.number,
-                label: getTranslated(context, 'Amount'),
+                label: getTranslated(context, 'Enter Amount'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,

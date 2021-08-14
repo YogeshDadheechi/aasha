@@ -331,7 +331,7 @@ class _walletPayState extends State<walletPay> {
               child:InputTextField(
                 controller: amountController,
                 keyBordType: TextInputType.number,
-                label: getTranslated(context, 'Amount'),
+                label: getTranslated(context, 'Enter Amount'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,

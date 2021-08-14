@@ -668,7 +668,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: landamount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(

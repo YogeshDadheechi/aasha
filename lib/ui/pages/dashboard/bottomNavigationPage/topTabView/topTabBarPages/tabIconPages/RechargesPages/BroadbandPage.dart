@@ -945,7 +945,7 @@ class Broadbandstate extends State<Broadbandpage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: amount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,
                     keyBordType: TextInputType.number,
                     obscureText: false,

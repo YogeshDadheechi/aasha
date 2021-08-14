@@ -1419,7 +1419,7 @@ class EducationState extends State<EducationPage> {
 
                   InputTextField(
                     controller: amount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,
                     keyBordType: TextInputType.number,
                     obscureText: false,

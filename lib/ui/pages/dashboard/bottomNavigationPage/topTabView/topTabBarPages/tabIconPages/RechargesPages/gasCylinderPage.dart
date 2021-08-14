@@ -1461,7 +1461,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                           inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                           controller: gasamount ,
                             keyBordType: TextInputType.number,
-                            label: getTranslated(context, 'Amount'),
+                            label: getTranslated(context, 'Enter Amount'),
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,

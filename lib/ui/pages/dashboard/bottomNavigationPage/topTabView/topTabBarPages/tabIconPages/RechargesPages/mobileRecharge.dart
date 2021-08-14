@@ -13,6 +13,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -80,6 +81,23 @@ class _MobileRechargeState extends State<MobileRecharge>
   List planlist6 = [];
   List planlist7 = [];
   List planlist8 = [];
+
+
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        print('connected');
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+
+    }
+  }
 
   Future<void> Checkcircle(String number) async {
     final storage = new FlutterSecureStorage();
@@ -1078,6 +1096,8 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   @override
   void initState() {
+
+    dataconnection();
     // TODO: implement initState
     _tabController =
         TabController(length: 9, vsync: this, initialIndex: 0);

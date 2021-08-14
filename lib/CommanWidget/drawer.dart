@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
@@ -77,7 +76,7 @@ class _MyDrawerState extends State<MyDrawer> {
   Widget build(BuildContext context) {
 
     setState(() {
-      if(widget.firmname.length <1){
+      if(widget.firmname== null){
         blTest=true;
       }
       else{
@@ -127,7 +126,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Container(margin: EdgeInsets.only(left: 5),child: Text(getTranslated(context, 'Referral Karo').toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
+                                        Container(margin: EdgeInsets.only(left: 5),child: Text("Referral Karo Aur Earn Karo".toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
                                         referlcode == null ? Center(child: DoteLoaderWhiteColor()) :Text( referlcode,style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
 
                                       ],
@@ -158,7 +157,21 @@ class _MyDrawerState extends State<MyDrawer> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Container(
-                                    child: ClipRRect(
+                                    child:dpPicture == "" ? Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 50,
+                                              width: 50,
+                                              fit: BoxFit.cover,
+                                              color: Colors.white,
+                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                            ),
+                                          ),
+
+                                        ]
+                                    ) : ClipRRect(
                                       borderRadius: BorderRadius.circular(50),
                                       child:blTest1 ? SizedBox(
                                           height:30,width: 30,child: CircularProgressIndicator(color: SecondaryColor,)):Image(
@@ -188,7 +201,8 @@ class _MyDrawerState extends State<MyDrawer> {
                                           ),
                                           SizedBox(height: 5,),
                                           Container(
-                                            child: Text(getTranslated(context, 'Aasha Telecom').toUpperCase(),
+                                            child: Text(
+                                              "4G Solutions".toUpperCase(),
                                               style: TextStyle(
                                                 color: Colors.white,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -225,7 +239,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.support_agent,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Care & Support'),
+                                  child: Text("Care & Support",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -249,7 +263,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.comment_outlined,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Complain Chat'),
+                                  child: Text("Complain Chat",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -271,7 +285,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.today_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Bank Holidays'),
+                                  child: Text("Bank Holidays",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -295,7 +309,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.share,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Share Apk Link'),
+                                  child: Text("Share APK Link",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -318,7 +332,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.apartment,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Company Info'),
+                                  child: Text("Company Info",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -341,7 +355,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.account_box,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Distributor'),
+                                  child: Text("Distributor Info",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -363,7 +377,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.local_library_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'App Language'),
+                                  child: Text("App Language",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -386,7 +400,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.miscellaneous_services,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Login Setting'),
+                                  child: Text("Login Setting",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -409,7 +423,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.location_history,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Login History'),
+                                  child: Text("Login History",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -424,7 +438,7 @@ class _MyDrawerState extends State<MyDrawer> {
                           onPressed:()async {
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
-                            Navigator.push(
+                            Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(builder: (context) => LoginPage()),
                             );
@@ -436,7 +450,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.power_settings_new,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Logout APP'),
+                                  child: Text("Logout APP",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

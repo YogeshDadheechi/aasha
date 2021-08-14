@@ -183,6 +183,9 @@ class _ProfileState extends State<Profile> {
       bankAddress1 = data2["bankAddress"];
       joinDate1 = data2["JoinDate"];
       dobDate1 = data2["dob"];
+
+
+
       checkRegisterPath1 = data2["chkRegistractioncertificatepath"].toString();
       checkServiceAgrementPath1 = data2["chkserviceagreementpath"].toString();
       checkPanPath1 = data2["chkpanpath"].toString();
@@ -204,29 +207,29 @@ class _ProfileState extends State<Profile> {
       DateTime dateJoin = DateTime.parse(joinDate1);
       dateNow = DateFormat.yMd().format(dateJoin);
 
-     /* DateTime dobJoin = DateTime.parse(dobDate1);
+      /* DateTime dobJoin = DateTime.parse(dobDate1);
       dobNow = DateFormat.yMd().format(dobJoin);*/
 
       setState(() {
 
         checkAadharFrontPath1;
 
-      JoindateController.text = joinDate1;
-      FirmnameController.text = firmName1;
-      NameController.text = name1;
-      MobileController.text = mobile1;
-      DobController.text = dobDate1;
-      EmailController.text = email1;
-      PositionController.text = businessType1;
-      BusinessController.text = businessTypeCode1;
-      AadhaarController.text = aadharNumber1;
-      PenController.text = panNumber1;
-      GstController.text = gstNumber1;
-      BusinessaddressController.text = address1;
-      StateController.text = state1;
-      DisctrictController.text = district1;
-      CityController.text = cityName1;
-      PinController.text = pinCode1;
+        JoindateController.text = joinDate1;
+        FirmnameController.text = firmName1;
+        NameController.text = name1;
+        MobileController.text = mobile1;
+        DobController.text = dobDate1;
+        EmailController.text = email1;
+        PositionController.text = businessType1;
+        BusinessController.text = businessTypeCode1;
+        AadhaarController.text = aadharNumber1;
+        PenController.text = panNumber1;
+        GstController.text = gstNumber1;
+        BusinessaddressController.text = address1;
+        StateController.text = state1;
+        DisctrictController.text = district1;
+        CityController.text = cityName1;
+        PinController.text = pinCode1;
 
 
 
@@ -241,10 +244,10 @@ class _ProfileState extends State<Profile> {
 
   }
 
- Future<void> profileUpload1(String name3, String mobile3,String dob3,String email3,
-    String position3,String business3,String aadhar3,String pan3,String gst3,String firm3,
-    String address3,String pincode3,String districtId3,String StateId3, String pin3,
-    String password3,String joinDate3,String cityName3) async {
+  Future<void> profileUpload1(String name3, String mobile3,String dob3,String email3,
+      String position3,String business3,String aadhar3,String pan3,String gst3,String firm3,
+      String address3,String pincode3,String districtId3,String StateId3, String pin3,
+      String password3,String joinDate3,String cityName3) async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -309,7 +312,6 @@ class _ProfileState extends State<Profile> {
       var  status = data["Response"];
       var  msz = data["Message"];
 
-
       if (status == "Success") {
         showDialog(
             context: context,
@@ -320,7 +322,7 @@ class _ProfileState extends State<Profile> {
                 description: msz,
                 title: status,
                 icon: Icons.check_circle,
-               /* onpress: () => Navigator.of(context).pop(),*/
+                /* onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Profile()));
                 },
@@ -382,7 +384,7 @@ class _ProfileState extends State<Profile> {
   }
 
   final aadharFrontCameraPicker = ImagePicker();
-   _pickImageFromCamera() async {
+  _pickImageFromCamera() async {
     PickedFile pickedFile = await aadharFrontCameraPicker.getImage(source: ImageSource.camera, imageQuality: 50);
 
     final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
@@ -794,7 +796,7 @@ class _ProfileState extends State<Profile> {
         },
         body: body).timeout(Duration(seconds: 15), onTimeout: (){
 
-        setState(() {
+      setState(() {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
@@ -882,13 +884,13 @@ class _ProfileState extends State<Profile> {
         },
         body: body).timeout(Duration(seconds: 15), onTimeout: (){
 
-        setState(() {
+      setState(() {
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-        });
+      });
 
     });
 
@@ -1591,35 +1593,7 @@ class _ProfileState extends State<Profile> {
                         image: NetworkImage("https://www.planetware.com/wpimages/2020/02/france-in-pictures-beautiful-places-to-photograph-eiffel-tower.jpg"),
                       ),
                     ),
-                   /* Expanded(
-                      child: Column(
-                        children: [
-                          Container(
-                            alignment: Alignment.centerRight,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "Back Side".toUpperCase(),
-                                  style: TextStyle(fontSize: 16,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
-                                ),
 
-                              ],
-                            ),
-
-                          ),
-                          Container(
-                            width: 300,
-                            height: 150,
-                            padding: EdgeInsets.only(top: 5,),
-                            child: Image(
-                                image: AssetImage('assets/firstbg.jpg',),
-                                fit: BoxFit.cover
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),*/
                   ],
                 ),
               ),
@@ -1748,9 +1722,9 @@ class _ProfileState extends State<Profile> {
                                             setState(() {
                                               state = statesList[index]
                                               ["State Name"];
-                                            _myState = statesList[index]["Sate Id"].toString();
-                                            distrilist(_myState);
-                                            Navigator.of(context).pop();
+                                              _myState = statesList[index]["Sate Id"].toString();
+                                              distrilist(_myState);
+                                              Navigator.of(context).pop();
 
                                             });
                                           },
@@ -2054,7 +2028,7 @@ class _ProfileState extends State<Profile> {
     super.dispose();
   }
 
-  
+
 
   @override
   Widget build(BuildContext context) {
@@ -2105,8 +2079,8 @@ class _ProfileState extends State<Profile> {
                                   ),
                                   Container(
                                     padding: EdgeInsets.only(top: 0, bottom: 0),
-                                    child:firmName1.length <1 ? Container(
-                                      margin: EdgeInsets.only(top: 3),
+                                    child:firmName1== null ? Container(
+                                        margin: EdgeInsets.only(top: 3),
                                         child: DoteLoaderWhiteColor()):Text(firmName1,
                                       style:
                                       TextStyle(fontSize: 20, color: Colors.white,fontWeight: FontWeight.bold),
@@ -2187,7 +2161,7 @@ class _ProfileState extends State<Profile> {
                                                   children: [
                                                     Container(
                                                       padding: EdgeInsets.only(top: 0, bottom: 0),
-                                                      child:dateNow.length <1  ? DoteLoader(): Text(dateNow,
+                                                      child:dateNow== null  ? DoteLoader(): Text(dateNow,
                                                         style:
                                                         TextStyle(fontSize: 12, color: SecondaryColor,fontWeight: FontWeight.bold),
                                                         overflow: TextOverflow.clip,
@@ -2405,7 +2379,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child:name1.length <1  ? DoteLoader():  Text(name1,
+                                      child:name1== null  ? DoteLoader():  Text(name1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2414,7 +2388,7 @@ class _ProfileState extends State<Profile> {
                                     ),
 
                                     Expanded(
-                                      child:dobDate1.length <1  ? Row(
+                                      child:dobDate1 == null ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
                                           DoteLoader(),
@@ -2463,7 +2437,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: mobile1.length <1  ? DoteLoader(): Text(mobile1,
+                                      child: mobile1== null  ? DoteLoader(): Text(mobile1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2471,7 +2445,7 @@ class _ProfileState extends State<Profile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:email1.length <1  ? Row(
+                                      child:email1== null  ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
                                           DoteLoader(),
@@ -2521,7 +2495,7 @@ class _ProfileState extends State<Profile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child:businessType1.length <1  ? DoteLoader():  Text(businessType1,
+                                      child:businessType1== null  ? DoteLoader():  Text(businessType1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2529,7 +2503,7 @@ class _ProfileState extends State<Profile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:businessTypeCode1.length <1  ? Row(
+                                      child:businessTypeCode1== null  ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
                                           DoteLoader(),
@@ -2578,7 +2552,7 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        aadharNumber1.length <1  ? Container(
+                                        aadharNumber1== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
                                       ],
@@ -2657,7 +2631,7 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        panNumber1.length <1  ? Container(
+                                        panNumber1== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(panNumber1,style: TextStyle(fontSize: 16,),)
 
@@ -2751,7 +2725,7 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        gstNumber1.length <1  ? Container(
+                                        gstNumber1== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(gstNumber1,style: TextStyle(fontSize: 16,),)
 
@@ -3031,56 +3005,56 @@ class _ProfileState extends State<Profile> {
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
-                                        children: [
-                                          Container(
-                                            height: 26,
-                                            width: 45,
-                                            margin: EdgeInsets.only(top: 2),
-                                            child: FlatButton(
-                                              color: PrimaryColor,
-                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                              padding: EdgeInsets.all(0),
-                                              onPressed: () {
-                                                setState(() {
-                                                  editbtn = true;
-                                                  savebtn = false;
+                                      children: [
+                                        Container(
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: FlatButton(
+                                            color: PrimaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              setState(() {
+                                                editbtn = true;
+                                                savebtn = false;
 
-                                                });
-                                              },
-                                              child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
-                                            ),
+                                              });
+                                            },
+                                            child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
                                           ),
-                                          SizedBox(width: 3,),
-                                          Container(
-                                            height: 26,
-                                            width: 45,
-                                            margin: EdgeInsets.only(top: 2),
-                                            child: FlatButton(
-                                              color: SecondaryColor,
-                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                              padding: EdgeInsets.all(0),
-                                              onPressed: () {
-                                                setState(() {
-                                                  editbtn = true;
-                                                  savebtn = false;
+                                        ),
+                                        SizedBox(width: 3,),
+                                        Container(
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: FlatButton(
+                                            color: SecondaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              setState(() {
+                                                editbtn = true;
+                                                savebtn = false;
 
-                                                  profileUpload1(NameController.text,MobileController.text,DobController.text,
-                                                    EmailController.text,PositionController.text,BusinessController.text,
-                                                    AadhaarController.text,PenController.text,GstController.text,
+                                                profileUpload1(NameController.text,MobileController.text,DobController.text,
+                                                  EmailController.text,PositionController.text,BusinessController.text,
+                                                  AadhaarController.text,PenController.text,GstController.text,
 
-                                                    FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
+                                                  FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
 
-                                                });
-
-
-
+                                              });
 
 
-                                              },
-                                              child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
-                                            ),
+
+
+
+                                            },
+                                            child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
                                           ),
-                                        ],
+                                        ),
+                                      ],
                                     )
 
                                   ],
@@ -3158,47 +3132,47 @@ class _ProfileState extends State<Profile> {
                                                 initialDate:DateTime.now(),
                                                 helpText: "Select date of birth",
                                                 builder: (context, child) {
-                                              return Theme(
-                                                data: ThemeData.light().copyWith(
-                                                  primaryColor:SecondaryColor,
-                                                  accentColor: SecondaryColor,
-                                                  colorScheme: ColorScheme.light(
-                                                      primary:SecondaryColor,
-                                                      onSurface: Colors.white,
-                                                    surface: Colors.white,
+                                                  return Theme(
+                                                      data: ThemeData.light().copyWith(
+                                                        primaryColor:SecondaryColor,
+                                                        accentColor: SecondaryColor,
+                                                        colorScheme: ColorScheme.light(
+                                                          primary:SecondaryColor,
+                                                          onSurface: Colors.white,
+                                                          surface: Colors.white,
 
-                                                  ),
-                                                  inputDecorationTheme: InputDecorationTheme(
-                                                    border: OutlineInputBorder(
-                                                      borderSide:BorderSide(width: 1,color: Colors.white)
-                                                    ),
-                                                    focusedBorder: OutlineInputBorder(
-                                                        borderSide:BorderSide(width: 1,color: Colors.white)
-                                                    ),
-                                                    hintStyle: TextStyle(
-                                                      color: Colors.white,
-                                                    ),
-                                                  ),
-                                                  textTheme: TextTheme(
+                                                        ),
+                                                        inputDecorationTheme: InputDecorationTheme(
+                                                          border: OutlineInputBorder(
+                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                          ),
+                                                          focusedBorder: OutlineInputBorder(
+                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                          ),
+                                                          hintStyle: TextStyle(
+                                                            color: Colors.white,
+                                                          ),
+                                                        ),
+                                                        textTheme: TextTheme(
 
-                                                  ),
-                                                  hintColor:SecondaryColor ,
-                                                  buttonTheme: ButtonThemeData(
-                                                      textTheme: ButtonTextTheme.primary,
-                                                  ),
-                                                  dialogBackgroundColor:PrimaryColor,
-                                                ),
-                                                // This will change to dark theme.
-                                                child:Container(
-                                                  child: Padding(
-                                                    padding: const EdgeInsets.only(top: 50.0),
-                                                    child: Container(
-                                                      child: child,
-                                                    ),
-                                                  ),
-                                                )
-                                              );
-                                              },
+                                                        ),
+                                                        hintColor:SecondaryColor ,
+                                                        buttonTheme: ButtonThemeData(
+                                                          textTheme: ButtonTextTheme.primary,
+                                                        ),
+                                                        dialogBackgroundColor:PrimaryColor,
+                                                      ),
+                                                      // This will change to dark theme.
+                                                      child:Container(
+                                                        child: Padding(
+                                                          padding: const EdgeInsets.only(top: 50.0),
+                                                          child: Container(
+                                                            child: child,
+                                                          ),
+                                                        ),
+                                                      )
+                                                  );
+                                                },
                                                 firstDate:DateTime(1900),
                                                 lastDate: DateTime(2050));
 
@@ -3785,7 +3759,7 @@ class _ProfileState extends State<Profile> {
                                 ),
                                 Row(
                                   children: [
-                                    address1.length <1  ? Container(
+                                    address1== null  ? Container(
                                         margin: EdgeInsets.only(left: 3,top: 2),
                                         child: DoteLoader()): Container(
                                       padding: EdgeInsets.only(top: 5,bottom: 5),
@@ -3830,12 +3804,12 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    state1.length <1  ? Container(
+                                    state1== null  ? Container(
                                         margin: EdgeInsets.only(left: 3,top: 2),
                                         child: DoteLoader()): Text(state1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
-                                    district1.length <1  ? Row(
+                                    district1== null  ? Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         DoteLoader(),
@@ -3875,13 +3849,13 @@ class _ProfileState extends State<Profile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
 
-                                    cityName1.length <1  ? Container(
+                                    cityName1== null  ? Container(
                                         margin: EdgeInsets.only(left: 3,top: 2),
                                         child: DoteLoader()): Text(cityName1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
 
-                                    pinCode1.length <1  ? Row(
+                                    pinCode1== null  ? Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         DoteLoader(),
@@ -3957,7 +3931,7 @@ class _ProfileState extends State<Profile> {
                                           setState(() {
                                             editbtn2 = true;
                                             savebtn2 = false;
-                                            
+
                                           });
                                         },
                                         child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
@@ -3976,6 +3950,20 @@ class _ProfileState extends State<Profile> {
                                             editbtn2 = true;
                                             savebtn2 = false;
 
+                                            if(_mydis == null){
+
+                                              setState(() {
+                                                _mydis = districtId1;
+                                              });
+                                            }
+
+                                            if(_myState == null){
+
+                                              setState(() {
+                                                _myState = stateId1;
+                                              });
+
+                                            }
 
                                             profileUpload1(name1,mobile1,dobDate1,
                                                 email1,businessType1,businessTypeCode1,
@@ -4015,7 +4003,7 @@ class _ProfileState extends State<Profile> {
                                     SizedBox(width: 10,),
                                     Expanded(
                                       child: Visibility(
-                                          visible: false,
+                                        visible: false,
                                         child: Text("space"),
                                       ),
                                     )
@@ -4179,8 +4167,8 @@ class _ProfileState extends State<Profile> {
                                     child: TextFormField(
                                       controller: PinController,
                                       style: TextStyle(
-                                          fontSize: 16,
-                                          color: PrimaryColor,
+                                        fontSize: 16,
+                                        color: PrimaryColor,
                                       ),
                                       decoration: InputDecoration(
                                         labelText: "Pin Code",

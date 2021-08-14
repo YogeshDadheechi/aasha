@@ -833,7 +833,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Agency'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Agency'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -1022,7 +1022,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),

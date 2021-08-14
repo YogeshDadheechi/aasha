@@ -279,7 +279,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -446,7 +446,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                 margin: EdgeInsets.only(bottom: 8),
                 padding: EdgeInsets.only(top: 15,bottom: 15,left: 10,right: 10),
                 color: PrimaryColor,
-                child: Text('Select Your Operator',
+                child: Text(getTranslated(context, 'Select Your Operator'),
                   style: TextStyle(color: Colors.white,fontSize: 22),),
 
               ),

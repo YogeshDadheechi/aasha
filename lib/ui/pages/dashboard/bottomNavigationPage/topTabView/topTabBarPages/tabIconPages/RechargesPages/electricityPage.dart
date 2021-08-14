@@ -390,7 +390,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),

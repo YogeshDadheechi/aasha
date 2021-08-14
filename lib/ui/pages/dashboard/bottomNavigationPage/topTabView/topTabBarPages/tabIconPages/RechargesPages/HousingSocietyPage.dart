@@ -355,7 +355,7 @@ class HousingState extends State<HousingPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -769,7 +769,7 @@ class HousingState extends State<HousingPage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Housing",
+          selectedItemName:getTranslated(context, 'Housing'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -1004,7 +1004,7 @@ class HousingState extends State<HousingPage> {
                             context) {
                               return CustomDialogWidget(
                                 buttonText: getTranslated(context, 'Pay Now'),
-                                description: "Consumer Number",
+                                description:getTranslated(context, 'Consumer Number'),
                                 description0: consumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: Housingoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),

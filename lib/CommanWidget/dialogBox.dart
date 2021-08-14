@@ -505,3 +505,144 @@ class _CustomDialogState2 extends State<CustomDialog2> {
     );
   }
 }
+
+
+/*======================================Playstore dialog====================================================*/
+
+
+class updatedialog extends StatefulWidget {
+  final String title, description, buttonText, oldversion, newversion;
+  final IconData icon;
+  final Function onpress;
+  final Color color;
+
+  updatedialog({
+    this.title,
+    this.description,
+    this.oldversion,
+    this.newversion,
+    this.buttonText,
+    this.icon,
+    this.onpress,
+    this.color,
+  });
+
+  @override
+  _updatedialogState createState() => _updatedialogState();
+}
+
+class _updatedialogState extends State<updatedialog> {
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      elevation: 0.0,
+      backgroundColor: Colors.transparent,
+      child: dialogContent(context),
+    );
+  }
+
+  dialogContent(BuildContext context) {
+    return Stack(
+      children: [
+        Container(
+          padding: EdgeInsets.only(
+            top: 100,
+            bottom: 16,
+            left: 16,
+            right: 16,
+          ),
+          margin: EdgeInsets.only(top: 0),
+          decoration: new BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.rectangle,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.white,
+                blurRadius: 1.0,
+                offset: const Offset(0.0, 0.0),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min, // To make the card compact
+            children:[
+              Text(
+                widget.title,
+                style: TextStyle(
+                  color: widget.color,
+                  fontSize: 24.0,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(height: 10.0),
+              Text(
+                widget.description,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16.0,
+                ),
+              ),
+              SizedBox(height: 10.0),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // ignore: deprecated_member_use
+                  Text(
+                    widget.oldversion,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                    ),
+                  ),
+                  Text(
+                    widget.newversion,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                    ),
+                  ),
+
+                ],
+              ),
+              SizedBox(height: 10.0),
+              Align(
+                alignment: Alignment.center,
+                // ignore: deprecated_member_use
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // ignore: deprecated_member_use
+                    FlatButton(
+                      color: widget.color,
+                      onPressed: widget.onpress,
+                      child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
+                    ),
+
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          left: 16,
+          right: 16,
+          top: 20,
+          child: Container(
+            height: 65,
+            width: 65,
+            child: CircleAvatar(
+                backgroundColor: Colors.black12,
+                radius: 40,
+                child: Icon(widget.icon,size: 50,color: widget.color,)
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

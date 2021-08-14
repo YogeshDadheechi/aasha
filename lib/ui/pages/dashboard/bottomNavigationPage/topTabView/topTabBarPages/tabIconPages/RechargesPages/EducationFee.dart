@@ -12,6 +12,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -1212,7 +1213,7 @@ class EducationState extends State<EducationPage> {
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Selected Information",
+          topText: getTranslated(context, 'Selected Info'),
           selectedItemName: "Education Fee",
         ),
         body: SingleChildScrollView(
@@ -1418,7 +1419,7 @@ class EducationState extends State<EducationPage> {
 
                   InputTextField(
                     controller: amount,
-                    label: "Amount",
+                    label: getTranslated(context, 'Amount'),
                     checkenable: amontvisi,
                     keyBordType: TextInputType.number,
                     obscureText: false,
@@ -1484,17 +1485,17 @@ class EducationState extends State<EducationPage> {
                             builder: (BuildContext
                             context) {
                               return CustomDialogWidget(
-                                buttonText: "Pay Now",
+                                buttonText: getTranslated(context, 'Pay Now'),
                                 description: "Consumer Number",
                                 description0: consumernumber.text ,
-                                description1: "Operator Name",
+                                description1: getTranslated(context, 'Operator Name'),
                                 description01: Educationoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
                                 description2: "Recharge Amount ",
                                 description02: amount.text,
                                 title:
-                                "Please Verify Below Details",
+                                getTranslated(context, 'Please Verify Below Details'),
                                 icon: Icons.help,
-                                buttonText1: "Cancel",
+                                buttonText1:getTranslated(context, 'Cancel'),
                                 buttonColor1: PrimaryColor,
                                 buttonColor: SecondaryColor,
                                 onpress2: (){
@@ -1556,7 +1557,7 @@ class EducationState extends State<EducationPage> {
                                 secondText: customername,
                               ),
                               CustomerInfo(
-                                firstText: "Recharge Amount",
+                                firstText: getTranslated(context, 'Recharge Amount'),
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(

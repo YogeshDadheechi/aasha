@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class Complaint extends StatefulWidget {
   const Complaint({
@@ -264,7 +265,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Selected Information",
+                            getTranslated(context, 'Selected Info'),
                             style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 8,

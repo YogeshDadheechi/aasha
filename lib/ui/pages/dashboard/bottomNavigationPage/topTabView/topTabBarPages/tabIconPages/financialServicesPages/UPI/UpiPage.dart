@@ -14,6 +14,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -202,7 +203,7 @@ class _UpimainpageState extends State<Upimainpage> {
     else if (apps.length == 0)
       return Center(
         child: Text(
-          "No apps found to handle transaction.",
+          getTranslated(context, 'No App Found'),
           style: header,
         ),
       );
@@ -302,8 +303,8 @@ class _UpimainpageState extends State<Upimainpage> {
       child: AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Selected Info",
-          selectedItemName: "UPI",
+          topText:getTranslated(context, 'Selected Info'),
+          selectedItemName:getTranslated(context, 'UPI'),
         ),
         body: Column(
           children: <Widget>[
@@ -333,7 +334,7 @@ class _UpimainpageState extends State<Upimainpage> {
                           child: Image.asset('assets/pngImages/UPI.png',width: 60,),
                         ),
                         SizedBox(height: 8,),
-                        Text("UPI",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                        Text(getTranslated(context, 'UPI'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                       ],
                     ),
                   ),
@@ -345,7 +346,7 @@ class _UpimainpageState extends State<Upimainpage> {
             ),
             Container(
               child: InputTextField(
-                label: "Enter Amount",
+                label:getTranslated(context, 'Enter Amount'),
                 errorText:  _validate ? '' : null,
                 inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                 controller: _amountController,
@@ -404,7 +405,7 @@ class _UpimainpageState extends State<Upimainpage> {
                 }
 
               },
-              btnText: Text("Pay",style: TextStyle(color: Colors.white),),
+              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),),
             ),
             SizedBox(
               height: 20,

@@ -20,14 +20,6 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/loanpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/paipegaspage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/waterbillpage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkyc.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkycScan.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsactiveservice.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Rgistervm30device.dart';
-import 'package:myapp/ui/pages/login/OtpTest.dart';
-import 'package:myapp/ui/pages/login/otpPage.dart';
-import 'package:myapp/ui/pages/testing.dart';
 import 'package:myapp/ui/pages/testlist.dart';
 import '../../../../../../ThemeColor/Color.dart';
 import '../../HomePage.dart';
@@ -180,7 +172,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image2,
                           colors: Colors.white,
-                          text: "DTH",
+                          text: getTranslated(context, 'DTH'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -192,7 +184,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image3,
                           colors: Colors.white,
-                          text: "Landline",
+                          text: getTranslated(context, 'Landline'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -204,7 +196,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image4,
                           colors: Colors.white,
-                          text: "Gas Cylinder",
+                          text: getTranslated(context, 'Gas Cylinder') ,
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -223,7 +215,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image5,
                           colors: Colors.white,
-                          text: "Electricity",
+                          text:getTranslated(context, 'Electricity') ,
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -239,7 +231,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image6,
                           colors: Colors.white,
-                          text: "FASTag",
+                          text:getTranslated(context, 'FASTag') ,
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -255,7 +247,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image7,
                           colors: Colors.white,
-                          text: "Water Bill",
+                          text:getTranslated(context, 'Water Bill'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -270,7 +262,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image8,
                           colors: Colors.white,
-                          text: "Loan",
+                          text:getTranslated(context, 'Loan'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -320,7 +312,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image9,
                           colors: Colors.white,
-                          text: "Paipe Gas",
+                          text:getTranslated(context, 'Piped Gas'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -332,7 +324,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image10,
                           colors: Colors.white,
-                          text: "Education Fee",
+                          text:getTranslated(context, 'Education Fee'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -344,7 +336,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image11,
                           colors: Colors.white,
-                          text: "Hospital",
+                          text:getTranslated(context, 'Hospital') ,
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -358,7 +350,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image12,
                           colors: Colors.white,
-                          text: "Google Play",
+                          text:getTranslated(context, 'Google Play'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -377,7 +369,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image13,
                           colors: Colors.white,
-                          text: "Cable TV",
+                          text:getTranslated(context, 'Cable TV'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -389,7 +381,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image14,
                           colors: Colors.white,
-                          text: "Insurance",
+                          text:getTranslated(context, 'Insurance') ,
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -401,7 +393,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image15,
                           colors: Colors.white,
-                          text: "Broadband",
+                          text:getTranslated(context, 'Broadband'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -413,7 +405,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image16,
                           colors: Colors.white,
-                          text: "Municipal Tax",
+                          text: getTranslated(context, 'Municipal Tax'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -432,7 +424,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image17,
                           colors: Colors.white,
-                          text: "Housing So",
+                          text:getTranslated(context, 'Housing So'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -444,7 +436,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image18,
                           colors: Colors.white,
-                          text: "Credit Card",
+                          text:getTranslated(context, 'Credit Card'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -456,7 +448,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image19,
                           colors: Colors.white,
-                          text: "Subscription",
+                          text:getTranslated(context, 'Subscription'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),
@@ -468,7 +460,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           },
                           icon:image20,
                           colors: Colors.white,
-                          text: "Clubs & Ass",
+                          text:getTranslated(context, 'Clubs & Ass'),
                           textStyle:
                           TextStyle(color: Colors.white, fontSize: 10),
                         ),

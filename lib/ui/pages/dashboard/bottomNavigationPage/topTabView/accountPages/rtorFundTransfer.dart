@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/Account.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -399,7 +400,7 @@ class _RToRFundState extends State<RToRFund> {
               child:InputTextField(
                 keyBordType: TextInputType.number,
                 controller: amountController,
-                label: "Amount",
+                label: getTranslated(context, 'Amount'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,

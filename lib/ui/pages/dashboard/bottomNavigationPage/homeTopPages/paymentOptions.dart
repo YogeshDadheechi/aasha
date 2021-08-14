@@ -7,6 +7,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/DebitcardPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/NetbankingPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
@@ -365,7 +366,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -418,7 +419,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -638,7 +639,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                             children: [
                               Container(
                                 child: Center(
-                                    child: Text("Add Amount",
+                                    child: Text(getTranslated(context, 'Add Amount'),
                                         style: TextStyle(
                                             fontSize: 18,
                                             color: Colors.white
@@ -669,7 +670,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                 child: Column(
                                   children: [
                                     Text(
-                                      "Transaction Charges",
+                                      getTranslated(context, 'Transaction Charges'),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: Colors.white,
@@ -696,7 +697,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                 child: Column(
                                   children: [
                                     Text(
-                                      "Net Amount ",
+                                      getTranslated(context, 'Net Amount'),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           fontSize: 12,
@@ -745,7 +746,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("UPI",style: style,),
+                                      Text(getTranslated(context, 'UPI'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -768,7 +769,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("QR Code",style: style,),
+                                      Text(getTranslated(context, 'QR Code'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -791,7 +792,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Credit Card",style: style,),
+                                      Text(getTranslated(context, 'Credit Card'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -819,7 +820,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Debit Card",style: style,),
+                                      Text(getTranslated(context, 'Debit Card01'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -842,7 +843,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Prepaid \n Card",textAlign: TextAlign.center,style: style,),
+                                      Text(getTranslated(context, 'Prepaid Card01'),textAlign: TextAlign.center,style: style,),
                                     ],
                                   ),
                                 ),
@@ -866,7 +867,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Wallets",style: style,),
+                                      Text(getTranslated(context, 'Wallets'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -894,7 +895,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Net Banking",style: style,),
+                                      Text(getTranslated(context, 'Net Banking'),style: style,),
                                     ],
                                   ),
                                 ),
@@ -918,7 +919,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Request to\n Distributor",style: style,textAlign: TextAlign.center,),
+                                      Text(getTranslated(context, 'Request Distributor'),style: style,textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,maxLines: 1,),
                                     ],
                                   ),
                                 ),
@@ -941,7 +942,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text("Request to\n Admin",style: style,textAlign: TextAlign.center,),
+                                      Text(getTranslated(context, 'Request Admin'),style: style,textAlign: TextAlign.center,),
                                     ],
                                   ),
                                 ),
@@ -968,15 +969,15 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                         )));
 
                       },
-                      btnText: check ? "Pay By UPI":
-                      check1 ? "Pay By QR":
-                      check2 ? "Pay By Credit Card":
-                      check3 ? "Pay By Debit Card":
-                      check4 ? "Pay By Net Banking":
-                      check5 ? "Pay By Wallets":
-                      check6 ? "Pay By International Card":
-                      check7 ? "Request to Distributor":
-                      check8 ? "Request to Admin": "Pay By UPI",
+                      btnText: check ?getTranslated(context, 'Pay By UPI'):
+                      check1 ?getTranslated(context, 'Pay By QR'):
+                      check2 ?getTranslated(context, 'Pay By Credit Card'):
+                      check3 ?getTranslated(context, 'Pay By Debit Card'):
+                      check4 ?getTranslated(context, 'Pay By Net Banking') :
+                      check5 ?getTranslated(context, 'Pay By Wallets') :
+                      check6 ?getTranslated(context, 'Pay By International Card'):
+                      check7 ?getTranslated(context, 'Request to Distributor') :
+                      check8 ?getTranslated(context, 'Request to Admin'):getTranslated(context, 'Pay By UPI'),
                       color: SecondaryColor,
                     ),
                   ),
@@ -984,7 +985,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                     child: Row(
                       children: [
                         BackButtons(
-                          btnText: "back",
+                          btnText:getTranslated(context, 'back'),
                         ),
                       ],
                     ),

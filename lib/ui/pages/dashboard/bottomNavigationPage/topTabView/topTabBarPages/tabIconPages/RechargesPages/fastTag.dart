@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -585,7 +586,7 @@ class _FASTagState extends State<FASTag> {
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Selected Information",
+          topText: getTranslated(context, 'Selected Info'),
           selectedItemName: "Fastag",
         ),
         body: SingleChildScrollView(
@@ -761,7 +762,7 @@ class _FASTagState extends State<FASTag> {
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: fastamount,
                     checkenable: amonuntenable,
-                    label: "Amount",
+                    label: getTranslated(context, 'Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(
@@ -812,17 +813,17 @@ class _FASTagState extends State<FASTag> {
                           builder: (BuildContext
                           context) {
                             return CustomDialogWidget(
-                              buttonText: "Pay Now",
-                              description: "Number",
+                              buttonText: getTranslated(context, 'Pay Now'),
+                              description: getTranslated(context, 'Number'),
                               description0: fastconsumernumber.text ,
-                              description1: "Operator Name",
+                              description1: getTranslated(context, 'Operator Name'),
                               description01: fastopt ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
                               description2: "Recharge Amount ",
                               description02: fastamount.text,
                               title:
-                              "Please Verify Below Details",
+                              getTranslated(context, 'Please Verify Below Details'),
                               icon: Icons.help,
-                              buttonText1: "Cancel",
+                              buttonText1:getTranslated(context, 'Cancel'),
                               buttonColor1: PrimaryColor,
                               buttonColor: SecondaryColor,
                               onpress2: (){
@@ -853,7 +854,7 @@ class _FASTagState extends State<FASTag> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Pay",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                         ),
                       ],
                     ),

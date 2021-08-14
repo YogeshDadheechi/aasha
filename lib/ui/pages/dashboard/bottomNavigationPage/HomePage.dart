@@ -260,9 +260,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                           alignment: Alignment.center,
                           height: 35,
                           color: Colors.white,
-                         /* child: SliderTextWithImage(
+                          child: SliderTextWithImage(
                             strings: users.length == 0 ? newslist : users,
-                          ),*/
+                          ),
                         ),
                       ),
                     ],

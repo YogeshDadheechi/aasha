@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -1294,7 +1295,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Information",
+        topText: getTranslated(context, 'Selected Info'),
         selectedItemName: "Gas Cylinder",
       ),
       body: SingleChildScrollView(
@@ -1460,7 +1461,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                           inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                           controller: gasamount ,
                             keyBordType: TextInputType.number,
-                            label: "Amount",
+                            label: getTranslated(context, 'Amount'),
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1519,17 +1520,17 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                 builder: (BuildContext
                                 context) {
                                   return CustomDialogWidget(
-                                    buttonText: "Pay Now",
+                                    buttonText: getTranslated(context, 'Pay Now'),
                                     description: firsttexthint,
                                     description0: gasconsumernumber.text ,
-                                    description1: "Operator Name",
+                                    description1: getTranslated(context, 'Operator Name'),
                                     description01: gasopt ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
                                     description2: "Recharge Amount ",
                                     description02: gasamount.text,
                                     title:
-                                    "Please Verify Below Details",
+                                    getTranslated(context, 'Please Verify Below Details'),
                                     icon: Icons.help,
-                                    buttonText1: "Cancel",
+                                    buttonText1:getTranslated(context, 'Cancel'),
                                     buttonColor1: PrimaryColor,
                                     buttonColor: SecondaryColor,
                                     onpress2: (){
@@ -1559,7 +1560,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                   child: _isloading ? Center(child: SizedBox(
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) : Text("Pay",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                  ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                               ),
                             ],
                           )

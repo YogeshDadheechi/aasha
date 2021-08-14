@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/paymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:uuid/uuid.dart';
@@ -158,7 +159,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -254,7 +255,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -354,7 +355,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                   margin: EdgeInsets.only(top: 10),
                   child: Center(
                       child: Text(
-                        "Add Main Wallet",
+                        getTranslated(context, 'Add Main Wallet'),
                         style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
                       )),
                 ),
@@ -365,7 +366,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Available Main Wallet Balance ",
+                          getTranslated(context, 'Available Main Wallet Balance'),
                           style: TextStyle(
                             fontSize: 14,
                           ),
@@ -386,8 +387,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                   child: InputTextField(
                     controller: amountController,
                     keyBordType: TextInputType.number,
-                    label: "Enter Amount",
-                    hint: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
+                    hint:getTranslated(context, 'Enter Amount'),
                     onChange: (String val) {
                       if (val.length > 0) {
                         setState(() {
@@ -405,12 +406,12 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                   child: Container(
                     margin: EdgeInsets.only(left: 10,top: 10),
                     alignment: Alignment.centerLeft,
-                    child: Text("Enter Amount",style: TextStyle(fontSize: 18,color: Colors.red),),
+                    child: Text(getTranslated(context, 'Enter Amount'),style: TextStyle(fontSize: 18,color: Colors.red),),
                   ),
                 ),
                 Container(
                     child: MainButton(
-                      btnText: "Add Money",
+                      btnText:getTranslated(context, 'Add Money'),
                       onPressed: (){
 
                         var g = amountController.text;
@@ -454,7 +455,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 2,right: 2),
-                          child: Text("Charges Information"),),
+                          child: Text(getTranslated(context, 'Charges Information')),),
                         Expanded(
                           child: Container(
                             height: 1,
@@ -470,58 +471,58 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                     children: [
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "UPI",
+                        text:getTranslated(context, 'UPI'),
                         text3:upi == null ? DoteLoader():Text("% "+upi.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "QR Code",
+                        text:getTranslated(context, 'QR Code'),
                         text3:upi == null ? DoteLoader():Text("% "+upi.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Credit Card",
+                        text:getTranslated(context, 'Credit Card'),
                         text3:creditcard == null ? DoteLoader():Text("% "+creditcard.toString()) ,
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Debit Card Upto 2000",
+                        text:getTranslated(context, 'Debit Card'),
                         text3:debitupto == null ? DoteLoader():Text("% "+debitupto.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Debit Card Above 2000",
+                        text: getTranslated(context, 'Debit Card Above'),
                         text3:debitabove == null ? DoteLoader():Text("% "+debitabove.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Prepaid Card",
+                        text:getTranslated(context, 'Prepaid Card'),
                         text3:prepaidupto == null ? DoteLoader():Text("% "+prepaidupto.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "International Card",
+                        text:getTranslated(context, 'International Card'),
                         text3:internationalcard == null ? DoteLoader(): Text("% "+internationalcard.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Rupay Card",
-                        text3: Text("Free"),
+                        text:getTranslated(context, 'Rupay Card'),
+                        text3: Text(getTranslated(context, 'Free')),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Amax Card",
+                        text:getTranslated(context, 'Amax Card'),
                         text3: amex == null ? DoteLoader(): Text("% "+amex.toString()),
                       ),
 
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Net Banking",
+                        text: getTranslated(context, 'Net Banking'),
                         text3: netbanking == null ? DoteLoader():Text("% "+netbanking.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Wallets",
+                        text:getTranslated(context, 'Wallets'),
                         text3: wallet == null ? DoteLoader(): Text("% "+wallet.toString()),
                       ),
                       SizedBox(height: 5,),
@@ -736,7 +737,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Hold Amount",
+                          getTranslated(context, 'Hold Amount'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8,
@@ -769,7 +770,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Credit Amount",
+                        getTranslated(context, 'Credit Amount'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8,
@@ -801,7 +802,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Pos Wallet",
+                        getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8,

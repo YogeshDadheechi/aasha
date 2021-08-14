@@ -273,6 +273,7 @@ class _DealerAccountState extends State<DealerAccount> {
 
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
+      color: Colors.white,
       child: SafeArea(
         child: SingleChildScrollView(
           child: Container(

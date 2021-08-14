@@ -28,7 +28,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
   List<String> imagePaths = [];
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(

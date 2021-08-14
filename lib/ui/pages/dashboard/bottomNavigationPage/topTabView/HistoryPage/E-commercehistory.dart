@@ -44,7 +44,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
   var userid;
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   TextEditingController _rechanumber = TextEditingController();
 

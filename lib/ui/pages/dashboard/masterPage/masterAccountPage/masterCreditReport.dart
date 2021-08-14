@@ -45,7 +45,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
   }
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
 

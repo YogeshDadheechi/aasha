@@ -18,6 +18,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
@@ -621,8 +622,8 @@ class _AadharpayState extends State<Aadharpay> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -816,27 +817,27 @@ class _AadharpayState extends State<Aadharpay> {
                       child: Column(
                         children: [
                           CustomerInfo(
-                            firstText: "Transaction Status",
+                            firstText:getTranslated(context, 'Transaction Status'),
                             secondText: trnstatus,
                           ),
                           CustomerInfo(
-                            firstText: "Bank RRN",
+                            firstText: getTranslated(context, 'Bank RRN'),
                             secondText: trnbnkrrn,
                           ),
                           CustomerInfo(
-                            firstText: "Date & Time",
+                            firstText:getTranslated(context, 'Date & Time'),
                             secondText: datee,
                           ),
                           CustomerInfo(
-                              firstText: "Amount",
+                              firstText:getTranslated(context, 'Amount'),
                               secondText: "\u{20B9} $trnsamount"
                           ),
                           CustomerInfo(
-                            firstText: "Remain Amount",
+                            firstText:getTranslated(context, 'Remain Amount'),
                             secondText: "\u{20B9} $remamount",
                           ),
                           CustomerInfo(
-                            firstText: "Bank Name",
+                            firstText:getTranslated(context, 'Bank Name'),
                             secondText: bankname,
                           ),
                           SizedBox(
@@ -1396,7 +1397,7 @@ class _AadharpayState extends State<Aadharpay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       ),

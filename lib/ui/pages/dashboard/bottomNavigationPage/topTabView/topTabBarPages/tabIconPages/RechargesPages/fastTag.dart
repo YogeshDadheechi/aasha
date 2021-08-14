@@ -382,8 +382,8 @@ class _FASTagState extends State<FASTag> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -587,7 +587,7 @@ class _FASTagState extends State<FASTag> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Fastag",
+          selectedItemName:getTranslated(context, 'FASTag'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -635,7 +635,6 @@ class _FASTagState extends State<FASTag> {
 
                   Container(
                     child: InputTextField(
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: fastconsumernumber,
                         maxLength: 10,
                         label: firsttexthint,
@@ -742,7 +741,6 @@ class _FASTagState extends State<FASTag> {
                     visible: accntvisivility,
                     child: Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: fastamount,
                         maxLength: accmaxlength,
                         checkenable: axiseditman,
@@ -887,13 +885,13 @@ class _FASTagState extends State<FASTag> {
                                 secondText: customername,
                               ),
                               CustomerInfo(
-                                firstText: "Amount",
+                                firstText:getTranslated(context, 'Amount'),
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               Visibility(
                                 visible: duedatee,
                                 child: CustomerInfo(
-                                firstText: "Due date",
+                                firstText: getTranslated(context, 'Due date'),
                                 secondText: billduedate,
                               ),
                               )
@@ -919,7 +917,7 @@ class _FASTagState extends State<FASTag> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Data fetching please wait.",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Data fetching please wait'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

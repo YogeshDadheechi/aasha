@@ -340,7 +340,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white,fontSize: 18),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white,fontSize: 18),)
                           ),
                         ],
                       ),

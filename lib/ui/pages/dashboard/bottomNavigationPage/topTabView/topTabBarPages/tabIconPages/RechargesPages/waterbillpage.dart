@@ -378,8 +378,8 @@ class Waterbillpagestate extends State<Waterbillpage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -767,7 +767,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Water Bill",
+          selectedItemName:getTranslated(context, 'Water Bill'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -1077,7 +1077,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                                 secondText: "\u{20B9}$rechargeamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Due Date ",
+                                firstText:getTranslated(context, 'Due Date'),
                                 secondText: duedate,
                               ),
                             ],
@@ -1091,7 +1091,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                     child: Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

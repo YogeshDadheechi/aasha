@@ -113,7 +113,7 @@ class _RToRFundState extends State<RToRFund> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description:msz,
                 title: status,
@@ -129,7 +129,7 @@ class _RToRFundState extends State<RToRFund> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -400,7 +400,7 @@ class _RToRFundState extends State<RToRFund> {
               child:InputTextField(
                 keyBordType: TextInputType.number,
                 controller: amountController,
-                label: getTranslated(context, 'Amount'),
+                label: getTranslated(context, 'Enter Amount'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,

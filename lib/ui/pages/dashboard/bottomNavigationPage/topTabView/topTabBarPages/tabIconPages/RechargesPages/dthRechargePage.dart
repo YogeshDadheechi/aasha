@@ -208,7 +208,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -225,7 +225,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -300,8 +300,8 @@ class _DthRechargePageState extends State<DthRechargePage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),

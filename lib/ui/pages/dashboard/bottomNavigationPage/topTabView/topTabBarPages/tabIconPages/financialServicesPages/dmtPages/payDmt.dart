@@ -994,7 +994,7 @@ class _DmtPayState extends State<DmtPay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       )

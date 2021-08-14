@@ -15,6 +15,7 @@ import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
@@ -86,7 +87,7 @@ class _State extends State<LoginPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: "Warning",
@@ -116,7 +117,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: message.toUpperCase(),
                 title: "Warning",
@@ -158,7 +159,7 @@ class _State extends State<LoginPage> {
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Service Error",
               title: "Warning",
@@ -295,7 +296,7 @@ class _State extends State<LoginPage> {
                 context: context,
                 builder: (BuildContext context) {
                   return CustomDialog(
-                    buttonText: "ok",
+                    buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
                     description: loginsts,
                     title: "Warning",
@@ -323,7 +324,7 @@ class _State extends State<LoginPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: "Warning",
@@ -556,7 +557,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Forgot SuccessFully",
                 title: "Success",
@@ -573,7 +574,7 @@ class _State extends State<LoginPage> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Something Went Wrong",
                 title: "Failed",

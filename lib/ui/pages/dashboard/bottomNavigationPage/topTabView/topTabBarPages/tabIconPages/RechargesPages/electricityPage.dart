@@ -202,7 +202,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -219,7 +219,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -410,8 +410,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -814,7 +814,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your State'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your State').toUpperCase(),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -835,8 +835,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -982,7 +982,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Electricity Bill",
+          selectedItemName: getTranslated(context, 'Electricity Bill'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -1121,7 +1121,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         iButton: textButton == true ?Visibility(
                           child: SizedBox(
                               height: 10,
-                              width: 70,
+                              width: 75,
                               child: Container(
                                   margin: EdgeInsets.only(
                                       top: 10, left: 10, right: 10, bottom: 10),
@@ -1138,7 +1138,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                       padding: MaterialStateProperty.all(EdgeInsets.zero),
                                       backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                     ),
-                                    child: Text("Info",style: TextStyle(color: Colors.white),),
+                                    child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
                                     onPressed: () {
 
                                       FocusScopeNode currentFocus = FocusScope.of(context);
@@ -1228,7 +1228,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: elecamount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(
@@ -1296,7 +1296,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 description0: elecconsumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: elecopt ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
-                                description2: "Recharge Amount ",
+                                description2:getTranslated(context, 'Recharge Amount'),
                                 description02: elecamount.text,
                                 title:
                                 getTranslated(context, 'Please Verify Below Details'),
@@ -1359,15 +1359,15 @@ class _ElectricityPageState extends State<ElectricityPage> {
                           child: Column(
                             children: [
                               CustomerInfo(
-                                firstText: "Customer  Name",
+                                firstText:getTranslated(context, 'Customer  Name'),
                                 secondText: customername,
                               ),
                               CustomerInfo(
-                                firstText: "Bill Amount",
+                                firstText:getTranslated(context, 'Bill Amount'),
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Bill Due Date ",
+                                firstText:getTranslated(context, 'Bill Due Date'),
                                 secondText: billduedate,
                               ),
                             ],
@@ -1391,7 +1391,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Data fetching please wait",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Data fetching please wait'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),
@@ -1401,7 +1401,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Connection Problem!! Please try Again",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Connection Problem!! Please try Again'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

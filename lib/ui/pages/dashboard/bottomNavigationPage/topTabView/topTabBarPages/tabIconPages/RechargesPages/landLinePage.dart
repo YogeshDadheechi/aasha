@@ -152,7 +152,7 @@ class _LandLinePageState extends State<LandLinePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -169,7 +169,7 @@ class _LandLinePageState extends State<LandLinePage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -351,8 +351,8 @@ class _LandLinePageState extends State<LandLinePage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -668,7 +668,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: landamount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,
                     labelStyle: TextStyle(
@@ -801,15 +801,15 @@ class _LandLinePageState extends State<LandLinePage> {
                           child: Column(
                             children: [
                               CustomerInfo(
-                                firstText: "Customer  Name",
+                                firstText:getTranslated(context, 'Customer  Name'),
                                 secondText: customername,
                               ),
                               CustomerInfo(
-                                firstText: "Bill Amount",
+                                firstText:getTranslated(context, 'Bill Amount'),
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Bill Due Date ",
+                                firstText:getTranslated(context, 'Bill Due Date'),
                                 secondText: billduedate,
                               ),
                             ],
@@ -833,7 +833,7 @@ class _LandLinePageState extends State<LandLinePage> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Data fetching please wait.",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Data fetching please wait'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

@@ -218,7 +218,22 @@
   "No Data Found": "No Data Found !!!",
 
   "LandLine Bill": "LandLine Bill",
-  "Number": "Number"
+  "Number": "Number",
+  "Data fetching please wait": "Data fetching please wait.",
+  "Connection Problem!! Please try Again": "Connection Problem!! Please try Again",
+  "Electricity Bill": "Electricity Bill",
+  "Bill Due Date": "Bill Due Date",
+
+
+  "Transaction Status": "Transaction Status",
+  "Date & Time": "Date & Time",
+  "Remain Amount": "Remain Amount",
+  "Paipe Gas": "Pipe Gas",
+  "Select Your State": "Select Your State",
+  "Search": "Search",
+  "Select Your District": "Select Your District",
+  "": "",
+  "": ""
 
 
 

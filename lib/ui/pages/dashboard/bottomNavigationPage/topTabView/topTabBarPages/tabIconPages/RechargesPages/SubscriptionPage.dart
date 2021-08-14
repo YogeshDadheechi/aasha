@@ -168,7 +168,7 @@ class SubscriptionState extends State<SubscriptionPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -185,7 +185,7 @@ class SubscriptionState extends State<SubscriptionPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -377,8 +377,8 @@ class SubscriptionState extends State<SubscriptionPage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -876,7 +876,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                           visible: textButton,
                           child: SizedBox(
                               height: 10,
-                              width: 70,
+                              width: 75,
                               child: Container(
                                   margin: EdgeInsets.only(
                                       top: 10, left: 10, right: 10, bottom: 10),
@@ -893,7 +893,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                                       padding: MaterialStateProperty.all(EdgeInsets.zero),
                                       backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                     ),
-                                    child: Text("Info",style: TextStyle(color: Colors.white),),
+                                    child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
                                     onPressed: () {
 
                                       FocusScopeNode currentFocus = FocusScope.of(context);
@@ -946,7 +946,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                   InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: amount,
-                    label: getTranslated(context, 'Amount'),
+                    label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,
                     keyBordType: TextInputType.number,
                     obscureText: false,
@@ -1017,7 +1017,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                                 description0: consumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: Subscriptionoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
-                                description2: "Recharge Amount ",
+                                description2:getTranslated(context, 'Recharge Amount'),
                                 description02: amount.text,
                                 title:
                                 getTranslated(context, 'Please Verify Below Details'),
@@ -1052,7 +1052,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       )
@@ -1080,7 +1080,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                           child: Column(
                             children: [
                               CustomerInfo(
-                                firstText: "Customer  Name",
+                                firstText:getTranslated(context, 'Customer  Name'),
                                 secondText: customername,
                               ),
                               CustomerInfo(
@@ -1088,7 +1088,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Due Date ",
+                                firstText:getTranslated(context, 'Due Date'),
                                 secondText: billduedate,
                               ),
                             ],
@@ -1102,7 +1102,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                     child: Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),
@@ -1112,7 +1112,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Data fetching please wait",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Data fetching please wait'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),
@@ -1122,7 +1122,7 @@ class SubscriptionState extends State<SubscriptionPage> {
                     child:  Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("Connection Problem!! Please try Again",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'Connection Problem!! Please try Again'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io' as Io;
@@ -307,7 +308,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -323,7 +324,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -639,7 +640,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -658,7 +659,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -725,7 +726,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -744,7 +745,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -812,7 +813,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -831,7 +832,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -898,7 +899,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -917,7 +918,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -984,7 +985,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -1003,7 +1004,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -1071,7 +1072,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -1090,7 +1091,7 @@ class _MasterProfileState extends State<MasterProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -1671,8 +1672,8 @@ class _MasterProfileState extends State<MasterProfile> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -1875,8 +1876,8 @@ class _MasterProfileState extends State<MasterProfile> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),

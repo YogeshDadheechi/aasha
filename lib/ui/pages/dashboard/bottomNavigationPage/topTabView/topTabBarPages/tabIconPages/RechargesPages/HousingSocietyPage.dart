@@ -167,7 +167,7 @@ class HousingState extends State<HousingPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -184,7 +184,7 @@ class HousingState extends State<HousingPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,

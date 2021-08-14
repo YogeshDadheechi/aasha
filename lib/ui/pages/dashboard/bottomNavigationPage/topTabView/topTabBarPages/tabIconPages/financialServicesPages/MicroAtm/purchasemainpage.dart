@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/MicroatmmainPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/cashatposmainpage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -137,7 +138,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,

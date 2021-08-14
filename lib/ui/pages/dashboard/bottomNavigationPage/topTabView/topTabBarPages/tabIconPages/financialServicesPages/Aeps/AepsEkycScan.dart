@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
@@ -292,7 +293,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: addinfo,
                 title: status.toString(),

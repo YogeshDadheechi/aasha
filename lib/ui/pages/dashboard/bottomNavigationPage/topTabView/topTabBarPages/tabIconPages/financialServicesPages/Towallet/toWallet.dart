@@ -217,7 +217,7 @@ class _walletPayState extends State<walletPay> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description:"Add SuccessFully",
                 title: status,
@@ -233,7 +233,7 @@ class _walletPayState extends State<walletPay> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,

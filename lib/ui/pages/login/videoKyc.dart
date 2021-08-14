@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/paymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -242,7 +243,7 @@ class _VideoKycState extends State<VideoKyc> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "video upload SuccessFully",
                 title: sts,
@@ -261,7 +262,7 @@ class _VideoKycState extends State<VideoKyc> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: sts,

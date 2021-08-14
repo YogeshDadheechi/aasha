@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import '../../dashboard.dart';
 
 class AddAccountAndWallet extends StatefulWidget {
@@ -144,7 +145,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Add",
                 title: status,
@@ -162,7 +163,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Not Add",
                 title: status,
@@ -232,7 +233,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Add",
                 title: status,
@@ -250,7 +251,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Not Add",
                 title: status,
@@ -316,7 +317,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Delete",
                 title: status,
@@ -334,7 +335,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Not Delete",
                 title: status,

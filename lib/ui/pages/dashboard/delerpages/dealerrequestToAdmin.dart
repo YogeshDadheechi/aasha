@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPaymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerPurchaseOrder.dart';
 import 'package:uuid/uuid.dart';
@@ -213,7 +214,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -229,7 +230,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,

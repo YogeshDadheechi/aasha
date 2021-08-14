@@ -422,7 +422,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz1,
                 title: status1,
@@ -514,7 +514,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz3,
                 title: "Success",
@@ -531,7 +531,7 @@ class _CashDepositState extends State<CashDeposit> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz3,
                 title: status3,

@@ -7,6 +7,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 
 class PasswordChange extends StatefulWidget {
@@ -63,7 +64,7 @@ class _PasswordChangeState extends State<PasswordChange> {
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.green,
               description: "Change Password SuccessFully",
               title: "Success",
@@ -83,7 +84,7 @@ class _PasswordChangeState extends State<PasswordChange> {
           context: context,
           builder: (BuildContext context) {
             return CustomDialog(
-              buttonText: "ok",
+              buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Something Went Wrong",
               title: "Failed",

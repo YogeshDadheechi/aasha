@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
@@ -305,7 +306,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz,
                 title: status,
@@ -322,7 +323,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
                 title: status,
@@ -578,7 +579,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -595,7 +596,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -646,7 +647,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -663,7 +664,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -714,7 +715,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -731,7 +732,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -781,7 +782,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -798,7 +799,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -850,7 +851,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -867,7 +868,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",
@@ -918,7 +919,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
                 title: "Success",
@@ -935,7 +936,7 @@ class _DealerProfileState extends State<DealerProfile> {
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
-                buttonText: "ok",
+                buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
                 title: "Failed",

@@ -202,7 +202,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: msz,
                   title: status,
@@ -219,7 +219,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
               context: context,
               builder: (BuildContext context) {
                 return CustomDialog(
-                  buttonText: "ok",
+                  buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
                   title: status,
@@ -982,7 +982,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Electricity Bill",
+          selectedItemName: getTranslated(context, 'Electricity Bill'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(

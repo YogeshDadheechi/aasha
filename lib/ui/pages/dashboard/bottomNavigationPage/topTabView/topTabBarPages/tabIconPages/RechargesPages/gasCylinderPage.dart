@@ -1296,7 +1296,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: getTranslated(context, 'Selected Info'),
-        selectedItemName: "Gas Cylinder",
+        selectedItemName:getTranslated(context, 'Gas Cylinder'),
       ),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -1399,7 +1399,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                             visible: textButton1,
                             child: SizedBox(
                                 height: 10,
-                                width: 70,
+                                width: 75,
                                 child: Container(
                                     margin: EdgeInsets.only(
                                         top: 10, left: 10, right: 10, bottom: 10),
@@ -1416,7 +1416,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                         padding: MaterialStateProperty.all(EdgeInsets.zero),
                                         backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                       ),
-                                      child: Text("Info",style: TextStyle(color: Colors.white),),
+                                      child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
                                       onPressed: () {
 
 

@@ -867,7 +867,7 @@ class HospitalPagestate extends State<HospitalPage> {
                           visible: textButton,
                           child: SizedBox(
                               height: 10,
-                              width: 70,
+                              width: 75,
                               child: Container(
                                   margin: EdgeInsets.only(
                                       top: 10, left: 10, right: 10, bottom: 10),
@@ -884,7 +884,7 @@ class HospitalPagestate extends State<HospitalPage> {
                                       padding: MaterialStateProperty.all(EdgeInsets.zero),
                                       backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                     ),
-                                    child: Text("Info",style: TextStyle(color: Colors.white),),
+                                    child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
                                     onPressed: () {
 
                                       FocusScopeNode currentFocus = FocusScope.of(context);

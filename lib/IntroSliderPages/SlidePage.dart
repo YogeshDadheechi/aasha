@@ -29,7 +29,7 @@ class _SlidePageState extends State<SlidePage> {
   String desc3 = "We are using the BBPS platform for recharge and utility services and provide the best commission to users. Our financial and travel services are easy to use.";
   String desc4 = "Our government provides some platform for digitization, we are using the platform for better future of users. mPOS and micro ATM are very important for your business.";
   Uint8List image1,image2,image3,image4;
-
+  String imgee;
 
   Future<void> imageslider() async {
 
@@ -50,35 +50,45 @@ class _SlidePageState extends State<SlidePage> {
       var dataa = json.decode(response.body);
       data   = dataa['data'];
 
-      var img1 = data[0]["Imagesss"];
-      var img2 = data[1]["Imagesss"];
-      var img3 = data[2]["Imagesss"];
-      var img4 = data[3]["Imagesss"];
+      if(data.length == 0){
 
-      image1 = base64.decode(img1);
-      image2 = base64.decode(img2);
-      image3 = base64.decode(img3);
-      image4 = base64.decode(img4);
+        setState(() {
+          imgee = "null";
+        });
+
+      }else{
+
+        var img1 = data[0]["Imagesss"];
+        var img2 = data[1]["Imagesss"];
+        var img3 = data[2]["Imagesss"];
+        var img4 = data[3]["Imagesss"];
+
+        image1 = base64.decode(img1);
+        image2 = base64.decode(img2);
+        image3 = base64.decode(img3);
+        image4 = base64.decode(img4);
 
 
-      header1 = data[0]["Header"].toString();
-      header2 = data[1]["Header"].toString();
-      header3 = data[2]["Header"].toString();
-      header4 = data[3]["Header"].toString();
+        header1 = data[0]["Header"].toString();
+        header2 = data[1]["Header"].toString();
+        header3 = data[2]["Header"].toString();
+        header4 = data[3]["Header"].toString();
 
-      desc1 = data[0]["Discription"].toString();
-      desc2 = data[1]["Discription"].toString();
-      desc3 = data[2]["Discription"].toString();
-      desc4 = data[3]["Discription"].toString();
+        desc1 = data[0]["Discription"].toString();
+        desc2 = data[1]["Discription"].toString();
+        desc3 = data[2]["Discription"].toString();
+        desc4 = data[3]["Discription"].toString();
 
+        setState(() {
+          image1;
+        });
+
+      }
 
     } else {
       throw Exception('Failed');
     }
 
-    setState(() {
-      image1;
-    });
 
   }
 
@@ -124,7 +134,9 @@ class _SlidePageState extends State<SlidePage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
 
-                        image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
+                        //image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
+                        Image.asset('assets/Sl10.png'),
+
                         SizedBox(height: 10,),
                         Text(header1,
                           style: TextStyle(
@@ -153,7 +165,8 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
+                        //image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
+                        Image.asset('assets/Sl4.png'),
                         SizedBox(height: 10,),
                         Text(header2,
                           style: TextStyle(
@@ -182,8 +195,9 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
 
+                        // image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
+                        Image.asset('assets/SL02.png'),
                         SizedBox(height: 10,),
                         Text(header3,
                           style: TextStyle(
@@ -211,7 +225,9 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
+                        //image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
+                        Image.asset('assets/SL3.png'),
+
                         SizedBox(height: 10,),
                         Text(header4,
                           style: TextStyle(

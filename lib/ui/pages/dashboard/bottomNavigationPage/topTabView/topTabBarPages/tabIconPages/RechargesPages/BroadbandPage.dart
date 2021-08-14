@@ -1018,7 +1018,7 @@ class Broadbandstate extends State<Broadbandpage> {
                                 description0: consumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: Broadbandoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
-                                description2: "Recharge Amount ",
+                                description2:getTranslated(context, 'Recharge Amount'),
                                 description02: amount.text,
                                 title:
                                 getTranslated(context, 'Please Verify Below Details'),

@@ -968,12 +968,17 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                       }
                     },
                     color: SecondaryColor,
-                    btnText:Expanded(
-                        child:_isloading ? Center(child: SizedBox(
-                          height: 20,
-                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                        ),) :
-                        Text("Submit",style: TextStyle(color: Colors.white),)
+                    btnText:Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                            child: _isloading ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),) :
+                            Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                        )
+                      ],
                     )
                 ),
 

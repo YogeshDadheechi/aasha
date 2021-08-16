@@ -76,6 +76,7 @@ class _DashboardState extends State<DealermaninDashboard> {
       var keyy = data["kkkk"];
       var vii = data["vvvv"];
       var firmnamee = data["frmanems"];
+      var adminfirm1 = data["adminfarmname"];
       var remainbal = data["remainbal"];
       var posremain = data["posremain"];
       var photoo = data["photoss"];
@@ -99,6 +100,8 @@ class _DashboardState extends State<DealermaninDashboard> {
       encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
       final decrypted4 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(posremain), iv: iv);
+      final decrypted3 =
+      encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirm1), iv: iv);
 
       if(photoo == null){
         photoo = "";
@@ -110,6 +113,7 @@ class _DashboardState extends State<DealermaninDashboard> {
        firmname = decrypted1.toString();
        balance = decrypted2.toString();
        posBalance = decrypted4.toString();
+      adminfirmname = decrypted3.toString();
 
 
        final prefs = await SharedPreferences.getInstance();
@@ -172,7 +176,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                             fontSize: 8,color: Colors.white
                         ),),
                       SizedBox(height: 3,),
-                      Text("aasha",
+                      Text(adminfirmname,
                         style: TextStyle(fontSize: 12,color: Colors.white),
                       ),
                     ],

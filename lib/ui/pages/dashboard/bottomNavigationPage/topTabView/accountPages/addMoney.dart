@@ -498,21 +498,6 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                 ),
                                               ),
                                             ),
-                                            /*Expanded(
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                    border: Border(left: BorderSide(width: 0.5,color: PrimaryColor.withOpacity(0.1)),
-                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),)
-                                                ),
-                                                alignment: Alignment.center,
-                                                child: Column(
-                                                  children: [
-                                                    Text("CR. Settle",style: TextStyle(fontSize: 14),),
-                                                    Text("\u{20B9} " + "0.00",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                  ],
-                                                ),
-                                              ),
-                                            ),*/
                                             Expanded(
                                               child: Container(
                                                 alignment: Alignment.centerRight,
@@ -531,6 +516,21 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                       TextSpan(text: "Cr: ", style: TextStyle(fontSize: 10,color: Colors.black87)),
                                                       TextSpan(text: "0.00", style: TextStyle(fontSize: 10,color: Colors.black87,fontWeight: FontWeight.bold)),
                                                     ]),),*/
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                      right: BorderSide(width: 0.5,color: PrimaryColor.withOpacity(0.1)),)
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text("Status",style: TextStyle(fontSize: 14),),
+                                                    Text("\u{20B9} " + inforeport[index]["status"].toString() == null ? "" :inforeport[index]["status"].toString() ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                                                   ],
                                                 ),
                                               ),

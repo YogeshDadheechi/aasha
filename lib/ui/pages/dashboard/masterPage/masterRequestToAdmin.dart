@@ -483,14 +483,14 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 // Change as per your requirement
                 width: MediaQuery.of(context).size.width,
                 child:masterBankname.length == 0?
-                    Column(
-                      children: [
-                        Container(
-                          child: Text("No Data",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
+                Column(
+                  children: [
+                    Container(
+                      child: Text("No Data",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
 
-                        )
-                      ],
                     )
+                  ],
+                )
                     :Column(
                   children: [
                     ListView.builder(
@@ -569,14 +569,14 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 // Change as per your requirement
                 width: MediaQuery.of(context).size.width,
                 child: masterwallet.length == 0?
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          child: Text("No Data",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
-                        )
-                      ],
-                    ):Column(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      child: Text("No Data",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                    )
+                  ],
+                ):Column(
                   children: [
                     ListView.builder(
                       padding: EdgeInsets.all(0),
@@ -1117,12 +1117,17 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                     },
                     color: SecondaryColor,
-                    btnText:Expanded(
-                        child: _isloading ? Center(child: SizedBox(
-                          height: 20,
-                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                        ),) :
-                        Text("Submit",style: TextStyle(color: Colors.white),)
+                    btnText:Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                            child: _isloading ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),) :
+                            Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                        )
+                      ],
                     )
                 ),
 

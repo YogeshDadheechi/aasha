@@ -125,6 +125,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
         if (op.contains(operator)) {
           optcode = operatorlisr[i]["OPtCode"];
+          break;
         }
       }
 

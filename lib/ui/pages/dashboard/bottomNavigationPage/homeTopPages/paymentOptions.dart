@@ -465,6 +465,61 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
   }
 
+  Future<void> Qrcodestatus() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Status"];
+      var msz = data["Message"];
+
+      if(status == "Success"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,)));
+
+
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
   void detailss()async{
 
 
@@ -958,7 +1013,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                     child: MainButton(
                       onPressed: (){
                         check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
-                        check1? Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,))):
+                        check1? Qrcodestatus():
                         check2? gatewaytype("CC"):
                         check3? gatewaytype("DC"):
                         check5? gatewaytype("WA"):

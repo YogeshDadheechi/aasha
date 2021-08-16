@@ -169,7 +169,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,

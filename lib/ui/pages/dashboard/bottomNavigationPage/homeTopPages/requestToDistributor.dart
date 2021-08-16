@@ -154,7 +154,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,

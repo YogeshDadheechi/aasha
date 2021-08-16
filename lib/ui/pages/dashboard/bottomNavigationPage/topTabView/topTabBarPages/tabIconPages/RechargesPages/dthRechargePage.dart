@@ -104,15 +104,14 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
       var data = json.decode(response.body);
       var status = data["status"];
-      var resp = data["Response"];
 
       if(status == "SUCCESS"){
 
-        duedate = resp["rechargedueDate"];
-        rechargeamnt = resp["monthlyRecharge"];
-        customername = resp["customerName"];
-        customerstatus = resp["customerStatus"];
-        balance = resp["balance"];
+        duedate = data["rechargedueDate"];
+        rechargeamnt = data["monthlyRecharge"];
+        customername = data["customerName"];
+        customerstatus = data["customerStatus"];
+        balance = data["balance"];
 
         setState(() {
           duedate;

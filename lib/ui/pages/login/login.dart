@@ -298,7 +298,7 @@ class _State extends State<LoginPage> {
                   return CustomDialog(
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
-                    description: loginsts,
+                    description: loginsts==null ?"Something Went Wrong":loginsts,
                     title: "Warning",
                     icon: Icons.dangerous,
                     onpress: (){

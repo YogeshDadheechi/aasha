@@ -45,7 +45,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
   var userid;
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   TextEditingController _rechanumber = TextEditingController();
 

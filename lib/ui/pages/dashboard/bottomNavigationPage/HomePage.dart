@@ -188,9 +188,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     Expanded(
                                       child: IconButtonInk(
                                         onPressed: () {
-
-                                          Navigator.push(context, MaterialPageRoute(builder: (_) => AddMoneyPage()));
-
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (_) => AddMoneyPage()));
                                         },
                                         icon: Icons.account_balance_wallet,
                                         colors: Colors.white,
@@ -430,6 +431,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     );
   }
 }
+
 
 
 class IconButtonInk extends StatelessWidget {

@@ -136,7 +136,7 @@
   "IFSC Code": "IFSC Code",
   "Enter Trans Pin": "Enter Trans Pin",
   "Your Pos Blance is Low": "Your Pos Balance is Low",
-  "ok": "ok",
+  "ok": "OK",
   "My Current Credit": "My Current Credit",
   "Company Credit": "Company Credit",
   "Distributor Credit": "Distributor Credit",
@@ -232,6 +232,11 @@
   "Select Your State": "Select Your State",
   "Search": "Search",
   "Select Your District": "Select Your District",
+  "Select Your Agency": "Select Your Agency",
+  "Select Your Operator": "Select Your Operator",
+  "Municipal Taxes": "Municipal Taxes",
+  "Municipal Service": "Municipal Service",
+  "Housing": "Housing",
   "": "",
   "": ""
 

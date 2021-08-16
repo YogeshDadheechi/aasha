@@ -47,7 +47,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
   }
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
 

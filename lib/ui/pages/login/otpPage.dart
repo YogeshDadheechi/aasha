@@ -537,13 +537,19 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
 
                           verifyotp(mobileottp, emailotp);
                         },
-                    btnText: Expanded(
-                        child: _isloading ? Center(child: SizedBox(
-                          height: 20,
-                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                        ),) :
-                        Text("Verify OTP",style: TextStyle(color: Colors.white),)
-                    )),
+                    btnText: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                            child: _isloading ? Center(child: SizedBox(
+                              height: 20,
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                            ),) :
+                            Text("Verify OTP",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                        )
+                      ],
+                    )
+                    ),
                   ),
                   SizedBox(
                     height: 20,

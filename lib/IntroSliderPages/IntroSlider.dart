@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'AppLogin.dart';
 import 'BodyCenterSlider.dart';
 import 'Logo.dart';
@@ -43,49 +44,55 @@ class _IntroSliderState extends State<IntroSlider> {
       child: Material(
         child: SafeArea(
           child: Scaffold(
-            body: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                mainAxisSize:MainAxisSize.max ,
-                children:[
-                  Column(
-                    children: [
-                      SizedBox(height: 30,),
-                      SizedBox(
-                        height: 100,
-                        width: 100,
-                        child: CircleAvatar(
-                          radius: 0,
-                          backgroundImage: AssetImage("assets/images/aashalogo.png"),
-                          /*child: Logo()*/),
+            backgroundColor: PrimaryColor,
+            body: SingleChildScrollView(
+              child:Container(
+                height: MediaQuery.of(context).size.height,
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisSize:MainAxisSize.max ,
+                    children:[
+                      Column(
+                        children: [
+                          SizedBox(height: 20,),
+                          SizedBox(
+                            height: 100,
+                            width: 100,
+                            child: CircleAvatar(
+                              radius: 0,
+                              backgroundImage: AssetImage("assets/images/aashalogo.png"),
+                              /*child: Logo()*/),
+                          ),
+                          SizedBox(height: 10,),
+                        ],
                       ),
-                      SizedBox(height: 20,),
-                    ],
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(0.0),
-                              child: BodyCenterSlider(),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(0.0),
+                                  child: BodyCenterSlider(),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      AppLoginButton(
-                      ),
-                    ],
-                  )
-                ]
-            ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          AppLoginButton(
+                          ),
+                        ],
+                      )
+                    ]
+                ),
+              )
+            )
           ),
         ),
       ),

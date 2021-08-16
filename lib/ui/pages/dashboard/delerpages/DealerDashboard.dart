@@ -25,37 +25,58 @@ class _DealerDashboardState extends State<DealerDashboard> {
         child: Column(
           children: [
             Container(
-              alignment: Alignment.center,
-              height: 35,
-              color: Colors.white,
-              child: Marquee(
-                            child:Row(
-                              children: users.map((item) =>
-                              new  Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,)== null ? Image.asset('assets/pngImages/live.png',height:22,):Image.network(item["images"],height: 22,),
-                                  /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
-                                  SizedBox(
-                                    width: 5,
-                                  ),
-                                  Text(
-                                    item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
-                                    style: TextStyle(color: Colors.black, fontSize: 18),
-                                  ),
-                                  SizedBox(
-                                    width: 20,
-                                  ),
-                                ],
-                              ), ).toList(),
-                            ),
-                            textDirection : TextDirection.ltr,
-                            directionMarguee: DirectionMarguee.TwoDirection,
-                            autoRepeat: true,
-                            direction: Axis.horizontal,
-
+                alignment: Alignment.center,
+                height: 35,
+                color: Colors.white,
+                child: Marquee(
+                  child: Row(
+                    children: users
+                        .map(
+                          (item) => new Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              item == "null"
+                                  ? Image.asset(
+                                      'assets/pngImages/live.png',
+                                      height: 22,
+                                    )
+                                  : Image.network(
+                                            item["images"],
+                                            height: 22,
+                                          ) ==
+                                          null
+                                      ? Image.asset(
+                                          'assets/pngImages/live.png',
+                                          height: 22,
+                                        )
+                                      : Image.network(
+                                          item["images"],
+                                          height: 22,
+                                        ),
+                              /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Text(
+                                item == "null"
+                                    ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you."
+                                    : item["messahes"],
+                                style: TextStyle(
+                                    color: Colors.black, fontSize: 18),
+                              ),
+                              SizedBox(
+                                width: 20,
+                              ),
+                            ],
                           ),
-            ),
+                        )
+                        .toList(),
+                  ),
+                  textDirection: TextDirection.ltr,
+                  directionMarguee: DirectionMarguee.TwoDirection,
+                  autoRepeat: true,
+                  direction: Axis.horizontal,
+                )),
             Container(
                 height: 78,
                 color: Colors.white.withOpacity(0.1),
@@ -77,8 +98,8 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 icon: Icons.add,
                                 colors: Colors.white,
                                 text: "Add Token",
-                                textStyle:
-                                TextStyle(color: Colors.white, fontSize: 11),
+                                textStyle: TextStyle(
+                                    color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -93,8 +114,8 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 icon: Icons.person,
                                 colors: Colors.white,
                                 text: "Users",
-                                textStyle:
-                                TextStyle(color: Colors.white, fontSize: 11),
+                                textStyle: TextStyle(
+                                    color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -106,11 +127,11 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                       MaterialPageRoute(
                                           builder: (_) => FundTransferUser()));
                                 },
-                                icon: Icons.monetization_on_outlined ,
+                                icon: Icons.monetization_on_outlined,
                                 colors: Colors.white,
                                 text: "Fund Transfer",
-                                textStyle:
-                                TextStyle(color: Colors.white, fontSize: 11),
+                                textStyle: TextStyle(
+                                    color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -120,13 +141,14 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (_) => DealerPurchaseOrder()));
+                                          builder: (_) =>
+                                              DealerPurchaseOrder()));
                                 },
                                 icon: Icons.account_balance_wallet_rounded,
                                 colors: Colors.white,
                                 text: "Purchase Order",
-                                textStyle:
-                                TextStyle(color: Colors.white, fontSize: 11),
+                                textStyle: TextStyle(
+                                    color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -150,6 +172,3 @@ class _DealerDashboardState extends State<DealerDashboard> {
     );
   }
 }
-
-
-

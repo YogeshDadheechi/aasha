@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:marquee_widget/marquee_widget.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterFundTransfer.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHomeTab.dart';
@@ -25,9 +26,33 @@ class _MasterDashboardState extends State<MasterDashboard> {
               alignment: Alignment.center,
               height: 35,
               color: Colors.white,
-              child: SliderTextWithImage(
-                strings: users.length == 0 ? newslist : users,
-              ),
+              child: Marquee(
+                            child:Row(
+                              children: users.map((item) =>
+                              new  Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,)== null ? Image.asset('assets/pngImages/live.png',height:22,):Image.network(item["images"],height: 22,),
+                                  /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+                                  Text(
+                                    item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
+                                    style: TextStyle(color: Colors.black, fontSize: 18),
+                                  ),
+                                  SizedBox(
+                                    width: 20,
+                                  ),
+                                ],
+                              ), ).toList(),
+                            ),
+                            textDirection : TextDirection.ltr,
+                            directionMarguee: DirectionMarguee.TwoDirection,
+                            autoRepeat: true,
+                            direction: Axis.horizontal,
+
+                          ),
             ),
             Container(
                 height: 78,

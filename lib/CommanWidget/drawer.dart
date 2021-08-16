@@ -226,11 +226,9 @@ class _MyDrawerState extends State<MyDrawer> {
                   content:Container(
                     child: Column(
                       children: [
-
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => CareAndSupport()));
-
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
@@ -250,11 +248,9 @@ class _MyDrawerState extends State<MyDrawer> {
                         ),
 
                         Divider(height: 1,),
-
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => Complaint()));
-
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),

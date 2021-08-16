@@ -188,10 +188,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     Expanded(
                                       child: IconButtonInk(
                                         onPressed: () {
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (_) => AddMoneyPage()));
+
+                                          Navigator.push(context, MaterialPageRoute(builder: (_) => AddMoneyPage()));
+
                                         },
                                         icon: Icons.account_balance_wallet,
                                         colors: Colors.white,
@@ -432,44 +431,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   }
 }
 
-class SliderTextWithImage extends StatelessWidget {
-  final widget;
-  final List<dynamic> strings;
-  const SliderTextWithImage({
-    Key key,
-    this.widget, this.strings,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-
-    return AnyMargueeWidget(
-        speedRate: 2,
-        child: Center(
-          child: Row(
-            children: strings.map((item) =>
-            new  Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,),
-                /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
-                SizedBox(
-                  width: 5,
-                ),
-                Text(
-                  item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
-                  style: TextStyle(color: Colors.black, fontSize: 18),
-                ),
-                SizedBox(
-                  width: 20,
-                ),
-              ],
-            ), ).toList(),
-          ),
-        ));
-
-  }
-}
 
 class IconButtonInk extends StatelessWidget {
   final IconData icon;

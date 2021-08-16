@@ -392,13 +392,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.6.3"
-  marquee_in_flutter:
-    dependency: "direct main"
-    description:
-      name: marquee_in_flutter
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "1.0.4"
   marquee_widget:
     dependency: "direct main"
     description:

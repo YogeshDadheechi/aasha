@@ -20,8 +20,6 @@ class MasterFundTransfer extends StatefulWidget {
 
 class _MasterFundTransferState extends State<MasterFundTransfer> {
 
-
-
   List paymentMode = ["Cash","Credit","Branch/Cms Deposit","Online Transfer","Wallet","Charge Back"];
   List paymenttype = ["NEFT","IMPS","RTGS","UPI","Same Bank"];
   List masterBankname;

@@ -189,10 +189,10 @@ class _UpimainpageState extends State<Upimainpage> {
   Future<UpiResponse> initiateTransaction(UpiApp app, double payamount) async {
     return _upiIndia.startTransaction(
       app: app,
-      receiverUpiId: "9923607595@okbizaxis",
-      receiverName: 'Quick ALL',
+      receiverUpiId: widget.upiid,
+      receiverName: '',
       transactionRefId: uniqid,
-      transactionNote: 'Not actual. Just an example.',
+      transactionNote: 'upi transaction',
       amount: payamount,
     );
   }

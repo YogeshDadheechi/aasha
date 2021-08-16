@@ -800,7 +800,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
-                                                    Text("My Earn \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
+                                                    Text("User Earn \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
                                                     Icon(Icons.arrow_drop_down_sharp)
                                                   ],
                                                 ),

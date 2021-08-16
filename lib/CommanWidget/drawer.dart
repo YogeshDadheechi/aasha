@@ -202,7 +202,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "4G Solutions".toUpperCase(),
+                                              "Aasha Digital India".toUpperCase(),
                                               style: TextStyle(
                                                 color: Colors.white,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,

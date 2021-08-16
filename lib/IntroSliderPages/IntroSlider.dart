@@ -46,49 +46,52 @@ class _IntroSliderState extends State<IntroSlider> {
           child: Scaffold(
             backgroundColor: PrimaryColor,
             body: SingleChildScrollView(
-              child:Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  mainAxisSize:MainAxisSize.max ,
-                  children:[
-                    Column(
-                      children: [
-                        SizedBox(height: 20,),
-                        SizedBox(
-                          height: 100,
-                          width: 100,
-                          child: CircleAvatar(
-                            radius: 0,
-                            backgroundImage: AssetImage("assets/images/aashalogo.png"),
-                            /*child: Logo()*/),
-                        ),
-                        SizedBox(height: 20,),
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(0.0),
-                                child: BodyCenterSlider(),
-                              ),
-                            ],
+              child:Container(
+                height: MediaQuery.of(context).size.height,
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisSize:MainAxisSize.max ,
+                    children:[
+                      Column(
+                        children: [
+                          SizedBox(height: 20,),
+                          SizedBox(
+                            height: 100,
+                            width: 100,
+                            child: CircleAvatar(
+                              radius: 0,
+                              backgroundImage: AssetImage("assets/images/aashalogo.png"),
+                              /*child: Logo()*/),
                           ),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        AppLoginButton(
-                        ),
-                      ],
-                    )
-                  ]
-              ),
+                          SizedBox(height: 10,),
+                        ],
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(0.0),
+                                  child: BodyCenterSlider(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          AppLoginButton(
+                          ),
+                        ],
+                      )
+                    ]
+                ),
+              )
             )
           ),
         ),

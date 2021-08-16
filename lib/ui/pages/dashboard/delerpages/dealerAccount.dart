@@ -338,6 +338,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                   child: Column(
                                     children: [
                                       Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           Expanded(
                                             child: Column(
@@ -381,7 +382,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Ledger",style: style,),
+                                                Text("Ledger \n ",style: style,),
                                               ],
                                             ),
                                           ),
@@ -404,7 +405,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Day Earn",style: style,textAlign: TextAlign.center),
+                                                Text("Day Earn \n",style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),

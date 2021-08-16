@@ -355,225 +355,227 @@ class _VideoKycState extends State<VideoKyc> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Expanded(
-                    child: Column(
-                      children: <Widget>[
-                        Visibility(
-                          visible: content,
-                          child: Column(
+                  padding: EdgeInsets.all(10.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          children: <Widget>[
+                            Visibility(
+                              visible: content,
+                              child: Column(
 
-                            children: [
-                            Container(
-                              padding: const EdgeInsets.all(8.0),
-
-                              decoration: BoxDecoration(
-                                color: PrimaryColor,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Container(
-                                    child: Text('View Recording Information With Both Language ',
-                                      style: TextStyle(fontSize: 14,color: Colors.white,),
+                                    padding: const EdgeInsets.all(8.0),
+
+                                    decoration: BoxDecoration(
+                                      color: PrimaryColor,
                                     ),
-                                  ),
-
-
-                                ],
-                              ),
-
-                            ),
-                            Container(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                      left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                      right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                  ),
-                                ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      height: 30,
-                                      decoration: BoxDecoration(
-                                        // border: Border.all(
-                                        //   color:secondTap ? Colors.black: Colors.black,
-                                        // ),
-                                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                                        color:firstTap ? PrimaryColor.withOpacity(0.1): PrimaryColor.withOpacity(0.1),
-                                      ),
-                                      child: FlatButton(
-                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                                        padding: EdgeInsets.all(0),
-                                        onPressed: () {
-                                          changeLay(2);
-                                        },
-                                        child:secondTap ? Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.check_circle,size: 18,color: Colors.green,),
-                                            SizedBox(width: 2,),
-                                            Text(
-                                              "Hindi".toUpperCase(),
-                                              style: tabTextStyle2,
-                                            ),
-                                          ],
-                                        ): Text("Hindi".toUpperCase(),
-                                          style: tabTextStyle,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(width: 4,),
-                                  Expanded(
-                                    child: Container(
-                                      height: 30,
-                                      decoration: BoxDecoration(
-                                        // border: Border.all(
-                                        //   color:firstTap ? Colors.white: Colors.white,
-                                        // ),
-                                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                                        color: secondTap ? PrimaryColor.withOpacity(0.1): PrimaryColor.withOpacity(0.1),
-                                      ),
-                                      child: FlatButton(
-                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                                        padding: EdgeInsets.all(0),
-                                        onPressed: () {
-                                          changeLay(1);
-                                        },
-                                        child:firstTap ? Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.check_circle,size: 14,color: Colors.green,),
-                                            SizedBox(width: 2,),
-                                            Text(
-                                              "English".toUpperCase(),
-                                              style: tabTextStyle2,
-                                            ),
-                                          ],
-                                        ):Text(
-                                          "English".toUpperCase(),
-                                          style: tabTextStyle,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Visibility(
-                              visible: englishRow,
-
-                              child: Row (
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                        padding: const EdgeInsets.all(8.0),
-                                        height: 200,
-                                        decoration: BoxDecoration(
-                                          border: Border(
-                                            bottom: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                            left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                            right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          child: Text('View Recording Information With Both Language ',
+                                            style: TextStyle(fontSize: 14,color: Colors.white,),
                                           ),
                                         ),
-                                        child:SingleChildScrollView(
-                                          child: Text(eng,
-                                          style: TextStyle(fontSize: 20),),
+
+
+                                      ],
+                                    ),
+
+                                  ),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                        right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                              // border: Border.all(
+                                              //   color:secondTap ? Colors.black: Colors.black,
+                                              // ),
+                                              borderRadius: BorderRadius.all(Radius.circular(0)),
+                                              color:firstTap ? PrimaryColor.withOpacity(0.1): PrimaryColor.withOpacity(0.1),
+                                            ),
+                                            child: FlatButton(
+                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                changeLay(2);
+                                              },
+                                              child:secondTap ? Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(Icons.check_circle,size: 18,color: Colors.green,),
+                                                  SizedBox(width: 2,),
+                                                  Text(
+                                                    "Hindi".toUpperCase(),
+                                                    style: tabTextStyle2,
+                                                  ),
+                                                ],
+                                              ): Text("Hindi".toUpperCase(),
+                                                style: tabTextStyle,
+                                              ),
+                                            ),
+                                          ),
                                         ),
+                                        SizedBox(width: 4,),
+                                        Expanded(
+                                          child: Container(
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                              // border: Border.all(
+                                              //   color:firstTap ? Colors.white: Colors.white,
+                                              // ),
+                                              borderRadius: BorderRadius.all(Radius.circular(0)),
+                                              color: secondTap ? PrimaryColor.withOpacity(0.1): PrimaryColor.withOpacity(0.1),
+                                            ),
+                                            child: FlatButton(
+                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                changeLay(1);
+                                              },
+                                              child:firstTap ? Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(Icons.check_circle,size: 14,color: Colors.green,),
+                                                  SizedBox(width: 2,),
+                                                  Text(
+                                                    "English".toUpperCase(),
+                                                    style: tabTextStyle2,
+                                                  ),
+                                                ],
+                                              ):Text(
+                                                "English".toUpperCase(),
+                                                style: tabTextStyle,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
+                                  Visibility(
+                                    visible: englishRow,
+
+                                    child: Row (
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: const EdgeInsets.all(8.0),
+                                            height: 200,
+                                            decoration: BoxDecoration(
+                                              border: Border(
+                                                bottom: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                                left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                                right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                              ),
+                                            ),
+                                            child:SingleChildScrollView(
+                                              child: Text(eng,
+                                                style: TextStyle(fontSize: 20),),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: hindiRow,
+                                    child: Row (
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                              padding: const EdgeInsets.all(8.0),
+                                              height: 200,
+                                              decoration: BoxDecoration(
+                                                border: Border(
+                                                  bottom: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                                  left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                                  right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
+                                                ),
+                                              ),
+                                              child: SingleChildScrollView(
+                                                child: Text(hindi,
+                                                  style: TextStyle(
+                                                    fontSize: 20,
+                                                  ),),
+                                              )
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
                                 ],
                               ),
                             ),
+                            SizedBox(height: 20,),
+
+                            if (_cameraVideo != null)_cameraVideoPlayerController.value.initialized ?
                             Visibility(
-                              visible: hindiRow,
-                              child: Row (
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                        padding: const EdgeInsets.all(8.0),
-                                        height: 200,
-                                        decoration: BoxDecoration(
-                                          border: Border(
-                                            bottom: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                            left: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                            right: BorderSide(width: 2, color: PrimaryColor.withOpacity(0.2)),
-                                          ),
-                                        ),
-                                        child: SingleChildScrollView(
-                                          child: Text(hindi,
-                                          style: TextStyle(
-                                            fontSize: 20,
-                                          ),),
+                                visible: vidosecc,
+                                child: Container(
+                                  padding: const EdgeInsets.all(5.0),
+                                  width: 340,
+                                  height: 400,
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      left: BorderSide(width: 5, color: PrimaryColor),
+                                      right: BorderSide(width: 5, color: PrimaryColor),
+                                      top: BorderSide(width: 5, color: PrimaryColor),
+                                    ),
+                                  ),
+                                  child: AspectRatio(
+                                    aspectRatio: _cameraVideoPlayerController.value.aspectRatio ,
+                                    child: VideoPlayer(_cameraVideoPlayerController),
+                                  ),
+                                ))
+                                : Container(),
+
+
+                            Row(
+                              children: [
+                                Expanded(
+                                  child:_isloading2 ? Container(
+                                    margin: EdgeInsets.only(top: 100),
+                                    child: Center(
+                                        child: Column(
+                                          children: [
+                                            CollectionScaleTransition(
+                                              children: <Widget>[
+                                                Icon(Icons.circle, size: 15, color: SecondaryColor,),
+                                                Icon(Icons.circle, size: 15, color: SecondaryColor),
+                                                Icon(Icons.circle, size: 15, color: SecondaryColor),
+                                                Icon(Icons.circle, size: 15, color: SecondaryColor),
+
+                                              ],
+                                            ),
+                                            SizedBox(
+                                              height: 30,
+                                            ),
+                                            Text("Please Wait...",style: TextStyle(fontSize: 24,color: PrimaryColor,fontWeight: FontWeight.bold),),
+                                            SizedBox(
+                                              height: 30,
+                                            ),
+                                            Text("Do not refresh the page Your file is",style: TextStyle(fontSize: 20,color: SecondaryColor,),),
+                                            SizedBox(
+                                              height: 10,
+                                            ),
+                                            Text("currently in compressed mode.",style: TextStyle(fontSize: 20,color: SecondaryColor,),),
+                                          ],
                                         )
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 20,),
-
-                        if (_cameraVideo != null)_cameraVideoPlayerController.value.initialized ?
-                        Visibility(
-                            visible: vidosecc,
-                            child: Container(
-                          padding: const EdgeInsets.all(5.0),
-                          width: 340,
-                          height: 400,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(width: 5, color: PrimaryColor),
-                              right: BorderSide(width: 5, color: PrimaryColor),
-                              top: BorderSide(width: 5, color: PrimaryColor),
-                            ),
-                          ),
-                          child: AspectRatio(
-                            aspectRatio: _cameraVideoPlayerController.value.aspectRatio ,
-                            child: VideoPlayer(_cameraVideoPlayerController),
-                          ),
-                        ))
-                            : Container(),
-
-
-                        Row(
-                          children: [
-                            Expanded(
-                              child:_isloading2 ? Container(
-                                margin: EdgeInsets.only(top: 100),
-                                child: Center(
-                                  child: Column(
-                                    children: [
-                                      CollectionScaleTransition(
-                                        children: <Widget>[
-                                          Icon(Icons.circle, size: 15, color: SecondaryColor,),
-                                          Icon(Icons.circle, size: 15, color: SecondaryColor),
-                                          Icon(Icons.circle, size: 15, color: SecondaryColor),
-                                          Icon(Icons.circle, size: 15, color: SecondaryColor),
-
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 30,
-                                      ),
-                                      Text("Please Wait...",style: TextStyle(fontSize: 24,color: PrimaryColor,fontWeight: FontWeight.bold),),
-                                      SizedBox(
-                                        height: 30,
-                                      ),
-                                      Text("Do not refresh the page Your file is",style: TextStyle(fontSize: 20,color: SecondaryColor,),),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("currently in compressed mode.",style: TextStyle(fontSize: 20,color: SecondaryColor,),),
-                                    ],
-                                  )
-                                ),
-                              ) :
+                                  ) :
                                   Visibility(
                                     visible: strtbtn,
                                     child:FlatButton(
@@ -600,221 +602,223 @@ class _VideoKycState extends State<VideoKyc> {
 
                                     ),
                                   ),
-                              ),
-
-
-                            SizedBox(width: 5,),
-
-                            Visibility(
-                              visible: logout,
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  padding: EdgeInsets.all(10),
-                                  backgroundColor:PrimaryColor ,
-                                  shadowColor:Colors.transparent,
                                 ),
-                                onPressed: (){
-                                  final storage = new FlutterSecureStorage();
-                                  storage.deleteAll();
-                                  Navigator.pushReplacement(context,
-                                      MaterialPageRoute(builder: (context) => LoginPage()));
 
-                                },
-                                child: Icon(Icons.power_settings_new_outlined,color: Colors.white,size: 33,)
 
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        Visibility(
-                          visible: threbtn,
-                          child: Container(
-                            padding: const EdgeInsets.only(left: 5,right: 5,bottom: 0,top: 5,),
-                            decoration: BoxDecoration(
-                              border: Border(
-                                left: BorderSide(width: 5, color: PrimaryColor),
-                                right: BorderSide(width: 5, color: PrimaryColor),
-                                bottom: BorderSide(width: 5, color: PrimaryColor),
-                              ),
-                              color: PrimaryColor,
-                            ),
-                            child: Row(
-                              children: [
+                                SizedBox(width: 5,),
 
                                 Visibility(
-                                  visible: playbtnvis,
-                                  child: Expanded(
-                                  child: FlatButton(
-                                      shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
-                                      padding: EdgeInsets.all(0),
-                                      color: Colors.white,
-                                      onPressed: () {
-
-                                       setState(() {
-                                         pausebtnvis = true;
-                                         playbtnvis = false;
-
-                                       });
-
-                                       _cameraVideoPlayerController.play();
+                                  visible: logout,
+                                  child: OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                        padding: EdgeInsets.all(10),
+                                        backgroundColor:PrimaryColor ,
+                                        shadowColor:Colors.transparent,
+                                      ),
+                                      onPressed: (){
+                                        final storage = new FlutterSecureStorage();
+                                        storage.deleteAll();
+                                        Navigator.pushReplacement(context,
+                                            MaterialPageRoute(builder: (context) => LoginPage()));
 
                                       },
-                                      child:Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [
-                                          Icon(Icons.play_arrow_outlined,size:20,color: Colors.black,),
-                                          SizedBox(width: 2,),
-                                          Text("Play Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11),)
-                                        ],
-                                      )
+                                      child: Icon(Icons.power_settings_new_outlined,color: Colors.white,size: 33,)
 
                                   ),
-                                ),),
+                                ),
+                              ],
+                            ),
 
-                                Visibility(
-                                  visible: pausebtnvis,
-                                  child: Expanded(
+                            Visibility(
+                              visible: threbtn,
+                              child: Container(
+                                padding: const EdgeInsets.only(left: 5,right: 5,bottom: 0,top: 5,),
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    left: BorderSide(width: 5, color: PrimaryColor),
+                                    right: BorderSide(width: 5, color: PrimaryColor),
+                                    bottom: BorderSide(width: 5, color: PrimaryColor),
+                                  ),
+                                  color: PrimaryColor,
+                                ),
+                                child: Row(
+                                  children: [
+
+                                    Visibility(
+                                      visible: playbtnvis,
+                                      child: Expanded(
+                                        child: FlatButton(
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
+                                            padding: EdgeInsets.all(0),
+                                            color: Colors.white,
+                                            onPressed: () {
+
+                                              setState(() {
+                                                pausebtnvis = true;
+                                                playbtnvis = false;
+
+                                              });
+
+                                              _cameraVideoPlayerController.play();
+
+                                            },
+                                            child:Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Icon(Icons.play_arrow_outlined,size:20,color: Colors.black,),
+                                                SizedBox(width: 2,),
+                                                Text("Play Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11),)
+                                              ],
+                                            )
+
+                                        ),
+                                      ),),
+
+                                    Visibility(
+                                      visible: pausebtnvis,
+                                      child: Expanded(
+                                        child: FlatButton(
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
+                                            padding: EdgeInsets.all(0),
+                                            color: Colors.white,
+                                            onPressed: () {
+
+                                              setState(() {
+
+                                                pausebtnvis = false;
+                                                playbtnvis = true;
+
+                                              });
+
+                                              _cameraVideoPlayerController.pause();
+
+                                            },
+                                            child:Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Icon(Icons.pause,size:20,color: Colors.black,),
+                                                SizedBox(width: 2,),
+                                                Text("Pause Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11),)
+                                              ],
+                                            )
+
+                                        ),
+                                      ),),
+
+                                    SizedBox(width: 5,),
+
+                                    Expanded(
+                                      child: FlatButton(
+                                          shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
+                                          padding: EdgeInsets.all(0),
+                                          color: Colors.white,
+                                          onPressed: () {
+                                            setState(() {
+                                              _isloading = true;
+                                            });
+                                            _cameraVideoPlayerController.pause();
+                                            _pickVideoFromCamera();
+                                          },
+                                          child: _isloading
+                                              ? Center(child: SizedBox(
+                                            height: 15,
+                                            width: 80,
+                                            child: LinearProgressIndicator(backgroundColor: SecondaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                          ),)
+                                              :Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.replay,size: 18,color: Colors.black,),
+                                              SizedBox(width: 2,),
+                                              Text("Make Again".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11,),),
+                                            ],
+                                          )
+
+                                      ),
+                                    ),
+
+                                    SizedBox(width: 5,),
+
+                                    Expanded(
+                                      child: FlatButton(
+                                          shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
+                                          padding: EdgeInsets.all(0),
+                                          color: Colors.white,
+                                          onPressed: () {
+                                            setState(() {
+                                              _isloading3 = true;
+                                            });
+                                            _cameraVideoPlayerController.pause();
+                                            uploadVideo(userId,Role,video641);
+                                          },
+                                          child:_isloading3
+                                              ? Center(child: SizedBox(
+                                            height: 15,
+                                            width: 80,
+                                            child: LinearProgressIndicator(backgroundColor: SecondaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                          ),)
+                                              :Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.upload_outlined,size: 20,color: Colors.black,),
+                                              SizedBox(width: 2,),
+                                              Text("Upload Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11,),),
+                                            ],
+                                          )
+
+                                      ),
+                                    ),
+
+                                  ],
+
+                                ),
+                              ),),
+
+                            SizedBox(height: 10,),
+                            Visibility(
+                              visible: backcontent,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Expanded(
                                     child: FlatButton(
                                         shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                         padding: EdgeInsets.all(0),
                                         color: Colors.white,
                                         onPressed: () {
-
                                           setState(() {
-
-                                            pausebtnvis = false;
-                                            playbtnvis = true;
-
+                                            content = true;
+                                            logout = true;
+                                            backcontent = false;
+                                            strtbtn = true;
+                                            threbtn = false;
+                                            vidosecc = false;
                                           });
-
-                                          _cameraVideoPlayerController.pause();
-
                                         },
                                         child:Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
-                                            Icon(Icons.pause,size:20,color: Colors.black,),
-                                            SizedBox(width: 2,),
-                                            Text("Pause Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11),)
+                                            Icon(
+                                              Icons.arrow_back,
+                                              size: 20,
+                                              color: SecondaryColor,
+                                            ),
+                                            Text("Back",style: TextStyle(color: SecondaryColor),)
                                           ],
                                         )
 
                                     ),
-                                  ),),
-
-                                SizedBox(width: 5,),
-
-                                Expanded(
-                                  child: FlatButton(
-                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
-                                    padding: EdgeInsets.all(0),
-                                    color: Colors.white,
-                                    onPressed: () {
-                                      setState(() {
-                                        _isloading = true;
-                                      });
-                                      _cameraVideoPlayerController.pause();
-                                      _pickVideoFromCamera();
-                                    },
-                                    child: _isloading
-                                        ? Center(child: SizedBox(
-                                      height: 15,
-                                      width: 80,
-                                      child: LinearProgressIndicator(backgroundColor: SecondaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                    ),)
-                                        :Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.replay,size: 18,color: Colors.black,),
-                                        SizedBox(width: 2,),
-                                        Text("Make Again".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11,),),
-                                      ],
-                                    )
-
                                   ),
-                                ),
-
-                                SizedBox(width: 5,),
-
-                                Expanded(
-                                  child: FlatButton(
-                                      shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
-                                      padding: EdgeInsets.all(0),
-                                      color: Colors.white,
-                                      onPressed: () {
-                                        setState(() {
-                                          _isloading3 = true;
-                                        });
-                                        _cameraVideoPlayerController.pause();
-                                        uploadVideo(userId,Role,video641);
-                                      },
-                                      child:_isloading3
-                                          ? Center(child: SizedBox(
-                                        height: 15,
-                                        width: 80,
-                                        child: LinearProgressIndicator(backgroundColor: SecondaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                      ),)
-                                          :Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [
-                                          Icon(Icons.upload_outlined,size: 20,color: Colors.black,),
-                                          SizedBox(width: 2,),
-                                          Text("Upload Video".toUpperCase(),style: TextStyle(color: Colors.black,fontSize: 11,),),
-                                        ],
-                                      )
-
-                                  ),
-                                ),
-
-                              ],
-
-                            ),
-                          ),),
-
-                        SizedBox(height: 10,),
-                        Visibility(
-                          visible: backcontent,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: FlatButton(
-                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
-                                    padding: EdgeInsets.all(0),
-                                    color: Colors.white,
-                                    onPressed: () {
-                                      setState(() {
-                                        content = true;
-                                        logout = true;
-                                        backcontent = false;
-                                        strtbtn = true;
-                                        threbtn = false;
-                                        vidosecc = false;
-                                      });
-                                    },
-                                    child:Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          Icons.arrow_back,
-                                          size: 20,
-                                          color: SecondaryColor,
-                                        ),
-                                        Text("Back",style: TextStyle(color: SecondaryColor),)
-                                      ],
-                                    )
-
-                                ),
+                                ],
                               ),
-                            ],
-                          ),
+                            ),
+
+                            SizedBox(height: 20,),
+
+                          ],
                         ),
-
-                        SizedBox(height: 20,),
-
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ],

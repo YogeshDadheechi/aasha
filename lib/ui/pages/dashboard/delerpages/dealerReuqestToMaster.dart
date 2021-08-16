@@ -647,7 +647,7 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Request to Distributor "),
+                      Text("Request to Master "),
                       Text("\u{20B9} " + widget.masterAmount,style: TextStyle(fontWeight: FontWeight.bold),),
                     ],
                   ),

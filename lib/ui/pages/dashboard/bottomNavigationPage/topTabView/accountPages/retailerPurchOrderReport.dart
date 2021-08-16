@@ -152,7 +152,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
       "txt_to_date":toDate,
 
     });
-    final http.Response response = await http.get(
+    final http.Response response = await http.post(
       url,
       headers: {
         "Accept": "application/json",
@@ -175,8 +175,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      var report1 = data["data"];
-      duration = data["durations"].toString();
+      var report1 = data["Message"];
 
       setState(() {
 
@@ -404,14 +403,14 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text ("Recharge No.",style: TextStyle(fontSize: 10,),),
-                                                Text (inforeport[index]["Rechargeno"] == "" ? "..." :inforeport[index]["Rechargeno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                Text ("Order No.",style: TextStyle(fontSize: 10,),),
+                                                Text (inforeport[index]["orderno"] == "" ? "..." :inforeport[index]["orderno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                               ],),
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text ("Response Time",style: TextStyle(fontSize: 10,),),
-                                                Text (inforeport[index]["Responsetime"] == null ? "0 0 0" :inforeport[index]["Responsetime"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                Text ("Request Time",style: TextStyle(fontSize: 10,),),
+                                                Text (inforeport[index]["reqdate"] == null ? "0 0 0" :inforeport[index]["reqdate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                               ],),
 
                                           ],
@@ -433,7 +432,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                                     style: TextStyle(fontSize: 10),
                                                   ),
                                                   Text(
-                                                    "\u{20B9} " + inforeport[index]["Amount"].toString(),
+                                                    "\u{20B9} " + inforeport[index]["amount"].toString(),
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,
                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
@@ -451,8 +450,8 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text("Operator",style: TextStyle(fontSize: 10),),
-                                                  Text(inforeport[index]["opt"] == null ?"..." :inforeport[index]["opt"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                  Text("Type",style: TextStyle(fontSize: 10),),
+                                                  Text(inforeport[index]["paymode"] == null ?"..." :inforeport[index]["paymode"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
                                             ),
@@ -463,7 +462,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
                                                   Text("Status",style: TextStyle(fontSize: 10),),
-                                                  Text(inforeport[index]["Status"] ==null ? "..." : inforeport[index]["Status"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                  Text(inforeport[index]["sts"] ==null ? "..." : inforeport[index]["sts"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
                                             ),

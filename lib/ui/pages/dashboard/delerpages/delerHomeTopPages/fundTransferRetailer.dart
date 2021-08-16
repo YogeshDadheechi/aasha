@@ -1312,12 +1312,181 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                       MainButtonSecodn(
                           onPressed:  () {
 
-                            setState(() {
-                              inputVisible = false;
-                              textVisible = true;
-                            });
+                            if(paymentMode1 == "Cash"){
 
-                            generateUniqueId();
+                              if (collectionController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else if(commentController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else{
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+                              }
+
+                            }
+
+                            if(paymentMode1 == "Credit"){
+
+                              if (collectionController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else if(commentController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else{
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+                              }
+
+                            }
+
+                            if(paymentMode1 == "Charge Back"){
+
+                              if (subjectController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Subject" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else if(commentController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else{
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+                              }
+
+                            }
+
+                            if(paymentMode1 == "Branch/Cms Deposit"){
+
+                              if (depositslipcontroller.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Deposit No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else if(commentController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else{
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+                              }
+
+                            }
+
+                            if(paymentMode1 == "Wallet"){
+
+                              if (transactioncontroller.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Trasaction No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else if(commentController.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                              }else{
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+                              }
+
+                            }
+
 
                           },
                           color: SecondaryColor,
@@ -1330,7 +1499,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                   ),) :
                                   Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
-                              )
+                              ),
                             ],
                           )
                       ),

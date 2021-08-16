@@ -544,8 +544,7 @@ class _DealerProfileState extends State<DealerProfile> {
     }
   }
 
-  Future<void> uploadAadhar(
-      String front, String back, String id, String roll) async {
+  Future<void> uploadAadhar(String front, String back, String id, String roll) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
@@ -817,8 +816,7 @@ class _DealerProfileState extends State<DealerProfile> {
     }
   }
 
-  Future<void> uploadServiceAgreement(
-      String pan1, String id, String roll) async {
+  Future<void> uploadServiceAgreement(String pan1, String id, String roll) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 

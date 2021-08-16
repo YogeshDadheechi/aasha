@@ -33,7 +33,7 @@ class _debitgetwayState extends State<debitgetway> {
     MerchantConstants.setDetails(
         mId: widget.mercentid,
         mKey: widget.merchkey,
-        aggId: 'PAYGATE',
+        aggId: 'paygate',
         environment: Environment.PRODUCTION);
   }
 

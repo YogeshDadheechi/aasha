@@ -34,7 +34,7 @@ class _creditgatwayState extends State<creditgatway> {
         mId: widget.mercentid,
         mKey:
         widget.merchkey,
-        aggId: 'PAYGATE',
+        aggId: 'paygate',
         environment: Environment.PRODUCTION);
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -46,7 +47,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
   }
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
 
@@ -253,8 +254,8 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),

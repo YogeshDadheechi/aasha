@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
@@ -27,7 +28,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
 
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now();
+ DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
 
@@ -238,8 +239,8 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),

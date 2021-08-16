@@ -298,7 +298,7 @@ class _State extends State<LoginPage> {
                   return CustomDialog(
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
-                    description: loginsts,
+                    description: loginsts==null ?"Something Went Wrong":loginsts,
                     title: "Warning",
                     icon: Icons.dangerous,
                     onpress: (){
@@ -355,6 +355,7 @@ class _State extends State<LoginPage> {
   bool _obscureText = true;
   bool _obscureText2 = false;
   bool _isloading = false;
+  bool _isloading2 = false;
   bool _isVisible = false;
   String savelogin = "true";
   Position _currentPosition;
@@ -489,19 +490,25 @@ class _State extends State<LoginPage> {
                             child: Container(
                               alignment: Alignment.centerRight,
                               width: 120,
-                              child: MainButton(
-                                color: SecondaryColor,
-                                btnText: "Submit",
-                                style: TextStyle(color: Colors.white),
-                                onPressed: (){
-
-                                  setState(() {
-
-                                    forgotPassword(inputController.text);
-
-                                  });
-
-                                },
+                              child: MainButtonSecodn(
+                                  onPressed:() async{
+                                    setState(() {
+                                      forgotPassword(inputController.text);
+                                    });
+                                  },
+                                  color: SecondaryColor,
+                                  btnText:Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                          child: _isloading2 ? Center(child: Container(
+                                            height: 10,
+                                            width: 40,
+                                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                          ),) : Text("SUBMIT",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                      ),
+                                    ],
+                                  )
                               ),
                             ),
                           )

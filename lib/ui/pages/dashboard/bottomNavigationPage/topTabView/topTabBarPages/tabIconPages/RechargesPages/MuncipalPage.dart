@@ -358,7 +358,7 @@ class Muncipalstate extends State<MuncipalPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -379,8 +379,8 @@ class Muncipalstate extends State<MuncipalPage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -783,7 +783,7 @@ class Muncipalstate extends State<MuncipalPage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: viewVisible1 ? "Municipal Taxes": "Municipal Service",
+          selectedItemName: viewVisible1 ? getTranslated(context, 'Municipal Taxes'): getTranslated(context, 'Municipal Service'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(
@@ -819,7 +819,7 @@ class Muncipalstate extends State<MuncipalPage> {
                                 custominfolay1 = false;
                                 nodatalay = false;
                                 connectionerror = false;
-                                firsttexthint= "Consumer No";
+                                firsttexthint= getTranslated(context, 'Consumer Number');
                                 Muncipaloperator = "Select Operator";
                                 btnvisible = false;
                                 amontvisi = false;
@@ -856,7 +856,7 @@ class Muncipalstate extends State<MuncipalPage> {
                                   Container(
                                     child: Flexible(
                                       child: Text(
-                                        "Municipal Services".toUpperCase(),
+                                          getTranslated(context, 'Municipal Service'),
                                         style: TextStyle(
                                             fontWeight: viewVisible
                                                 ? FontWeight.bold
@@ -894,7 +894,7 @@ class Muncipalstate extends State<MuncipalPage> {
                                 custominfolay1 = false;
                                 nodatalay = false;
                                 connectionerror = false;
-                                firsttexthint= "Consumer No";
+                                firsttexthint= getTranslated(context, 'Consumer Number');
                                 Muncipaloperator = "Select Operator";
                                 btnvisible = false;
                                 amontvisi = false;
@@ -929,7 +929,7 @@ class Muncipalstate extends State<MuncipalPage> {
                                   ),
                                   Container(
                                     child: Text(
-                                      "Municipal Taxes".toUpperCase(),
+                                        getTranslated(context, 'Municipal Taxes'),
                                       style: TextStyle(
                                           fontWeight: viewVisible1
                                               ? FontWeight.bold
@@ -1179,7 +1179,7 @@ class Muncipalstate extends State<MuncipalPage> {
                             context) {
                               return CustomDialogWidget(
                                 buttonText: getTranslated(context, 'Pay Now'),
-                                description: "Consumer Number",
+                                description:getTranslated(context, 'Consumer Number'),
                                 description0: consumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: Muncipaloperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
@@ -1218,7 +1218,7 @@ class Muncipalstate extends State<MuncipalPage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       )
@@ -1254,7 +1254,7 @@ class Muncipalstate extends State<MuncipalPage> {
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Due Date ",
+                                firstText:getTranslated(context, 'Due Date'),
                                 secondText: billduedate,
                               ),
                             ],
@@ -1268,7 +1268,7 @@ class Muncipalstate extends State<MuncipalPage> {
                     child: Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

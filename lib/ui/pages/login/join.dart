@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/app_logo.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
@@ -376,8 +377,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -582,8 +583,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -1133,25 +1134,15 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                     ),
                   ),
                   Container(
-                      height: 50,
-                      margin: EdgeInsets.fromLTRB(10, 20, 10, 0),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: [
-                          Theme.of(context).accentColor,
-                          Theme.of(context).primaryColor
-                        ]),
                         borderRadius: const BorderRadius.all(
                           const Radius.circular(5.0),
                         ),
                       ),
                       child: Row(children: [
                         Expanded(
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              padding: EdgeInsets.all(15),
-                              backgroundColor: SecondaryColor,
-                              shadowColor: Colors.transparent,
-                            ),
+                          child: MainButtonSecodn(
+                            color: SecondaryColor,
                             onPressed: () {
                               if (nameController.text == "" || nameController.text == "0") {
                                 setState(() {
@@ -1190,26 +1181,29 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, refcodeController.text, compnameController.text);
                               }
                             },
-                            child: _isloading
+                            btnText:  _isloading
                                 ? Center(
-                                    child: SizedBox(
-                                      height: 20,
-                                      child: LinearProgressIndicator(
-                                        backgroundColor: PrimaryColor,
-                                        valueColor: AlwaysStoppedAnimation<Color>(
-                                            Colors.white),
-                                      ),
-                                    ),
-                                  )
+                              child: SizedBox(
+                                height: 20,
+                                child: LinearProgressIndicator(
+                                  backgroundColor: PrimaryColor,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white),
+                                ),
+                              ),
+                            )
                                 : Text("Request To Join Us",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                    )),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
+                            ),
                           ),
                         ),
-                      ])),
+                      ]
+                      ),
+                  ),
                   Container(
                       margin: EdgeInsets.only(left: 10, bottom: 20),
                       child: Row(

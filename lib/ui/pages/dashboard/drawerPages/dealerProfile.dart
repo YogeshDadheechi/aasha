@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -1462,6 +1463,10 @@ class _DealerProfileState extends State<DealerProfile> {
         });
   }
 
+  TextEditingController _textController = TextEditingController();
+  ScrollController listSlide = ScrollController();
+
+
   void viewdialog() {
     showDialog(
         context: context,
@@ -1628,6 +1633,417 @@ class _DealerProfileState extends State<DealerProfile> {
         });
   }
 
+  void statedialog() {
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee) {
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        padding: EdgeInsets.only(
+                          top: 8,
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8, left: 8, right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Select Your State'.toUpperCase(),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 20),
+                                textAlign: TextAlign.center,
+                              ),
+                              CloseButton(color: SecondaryColor,)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(
+                            top: 8, bottom: 8, left: 10, right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {});
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon: Icon(
+                              Icons.search,
+                              color: Colors.white,
+                            ),
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            focusedBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                          ),
+                          style: TextStyle(color: Colors.white, fontSize: 20),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(
+                  // Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: statesList.length,
+                          itemBuilder: (context, index) {
+                            if (_textController.text.isEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            overlayColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            shadowColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            backgroundColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              state = statesList[index]
+                                              ["State Name"];
+                                              _myState = statesList[index]["Sate Id"].toString();
+                                              distrilist(_myState);
+                                              Navigator.of(context).pop();
+
+                                            });
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              statesList[index]["State Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else if (statesList[index]["State Name"]
+                                .toLowerCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              state = statesList[index]
+                                              ["State Name"];
+                                            });
+                                            _myState = statesList[index]["Sate Id"].toString();
+                                            distrilist(_myState);
+
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              statesList[index]["State Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else {
+                              return Container();
+                            }
+                          },
+                        ),
+                      ),
+                    )),
+              ),
+            );
+          });
+        });
+  }
+
+  void districtdialog() {
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee) {
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        padding: EdgeInsets.only(
+                          top: 8,
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8, left: 8, right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Select Your district'.toUpperCase(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              CloseButton(color: SecondaryColor,)
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(
+                            top: 8, bottom: 8, left: 10, right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {});
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
+                            labelStyle: TextStyle(color: Colors.white),
+                            hintStyle: TextStyle(color: Colors.white),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon: Icon(
+                              Icons.search,
+                              color: Colors.white,
+                            ),
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                            focusedBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide:
+                                BorderSide(width: 1, color: Colors.white)),
+                          ),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                          ),
+                          cursorColor: Colors.white,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(
+                  // Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: districtlist.length,
+                          itemBuilder: (context, index) {
+                            if (_textController.text.isEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            overlayColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            shadowColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            backgroundColor:
+                                            MaterialStateProperty.all(
+                                                Colors.transparent),
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              district = districtlist[index]
+                                              ["Dist Name"];
+                                              _mydis = districtlist[index]
+                                              ["Dist Id"].toString();
+                                              Navigator.of(context).pop();
+                                            });
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              districtlist[index]["Dist Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else if (districtlist[index]["Dist Name"]
+                                .toLowerCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(
+                                                EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              district = districtlist[index]
+                                              ["Dist Name"];
+                                              _mydis = districtlist[index]
+                                              ["Dist Id"].toString();
+                                              _textController.clear();
+                                              Navigator.of(context).pop();
+                                            });
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              districtlist[index]["Dist Name"],
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                  color: PrimaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: PrimaryColor,
+                                    margin: EdgeInsets.only(top: 0, bottom: 0),
+                                  )
+                                ],
+                              );
+                            } else {
+                              return Container();
+                            }
+                          },
+                        ),
+                      ),
+                    )),
+              ),
+            );
+          });
+        });
+  }
+
+  String state = "Select State";
+  String district = "Select District";
+
+
   Future<bool> backbtn() {
     Navigator.pushReplacement(
         context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
@@ -1635,334 +2051,29 @@ class _DealerProfileState extends State<DealerProfile> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                Visibility(
-                  visible: editbtnup,
-                  child: Container(
-                    padding:
-                    EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
-                    decoration: BoxDecoration(
-                      color: PrimaryColor.withOpacity(0.9),
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                width: 250,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Icon(
-                                          Icons.add_business,
-                                          size: 16,
-                                          color: Colors.white,
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          "Business Name",
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.white),
-                                          textAlign: TextAlign.left,
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      padding:
-                                      EdgeInsets.only(top: 0, bottom: 0),
-                                      child: firmName1 == null
-                                          ? DoteLoaderWhiteColor()
-                                          : Text(
-                                        firmName1,
-                                        style: TextStyle(
-                                            fontSize: 20,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold),
-                                        overflow: TextOverflow.clip,
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Container(
-                                                height: 33,
-                                                width: 33,
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  color: PrimaryColor,
-                                                  borderRadius:
-                                                  BorderRadius.circular(50),
-                                                ),
-                                                padding: EdgeInsets.only(
-                                                  left: 0,
-                                                  right: 0,
-                                                ),
-                                                margin: EdgeInsets.only(
-                                                  right: 4,
-                                                ),
-                                                child: IconButton(
-                                                  onPressed: () {
+    return WillPopScope(child: SafeArea(
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SingleChildScrollView(
 
-                                                    Navigator.maybePop(context);
-
-                                                  },
-                                                  icon: Icon(
-                                                    Icons.arrow_back,
-                                                    size: 18,
-                                                    color: SecondaryColor,
-                                                  ),
-                                                )
-                                            ),
-                                            Container(
-                                              alignment: Alignment.center,
-                                              height: 33,
-                                              width: 33,
-                                              margin: EdgeInsets.only(
-                                                right: 4,
-                                              ),
-                                              child: FlatButton(
-                                                  color: PrimaryColor,
-                                                  shape: RoundedRectangleBorder(
-                                                    side: BorderSide(
-                                                        color: PrimaryColor,
-                                                        width: 1,
-                                                        style:
-                                                        BorderStyle.solid),
-                                                    borderRadius:
-                                                    new BorderRadius
-                                                        .circular(50),
-                                                  ),
-                                                  padding: EdgeInsets.all(0),
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      editbtnup = false;
-                                                      savebtnup = true;
-                                                    });
-                                                  },
-                                                  child: Icon(
-                                                    Icons.edit_outlined,
-                                                    color: SecondaryColor,
-                                                    size: 18,
-                                                  )),
-                                            ),
-                                            Container(
-                                              padding: EdgeInsets.only(
-                                                  left: 20,
-                                                  right: 20,
-                                                  top: 2,
-                                                  bottom: 2),
-                                              decoration: BoxDecoration(
-                                                color: PrimaryColor,
-                                                borderRadius:
-                                                BorderRadius.circular(50),
-                                              ),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Icon(
-                                                        Icons.date_range_sharp,
-                                                        color: SecondaryColor,
-                                                        size: 9,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 4,
-                                                      ),
-                                                      Container(
-                                                        padding:
-                                                        EdgeInsets.only(
-                                                            top: 2),
-                                                        child: Text(
-                                                          "JOINING DATE",
-                                                          style: TextStyle(
-                                                              fontSize: 9,
-                                                              color:
-                                                              SecondaryColor,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .bold),
-                                                          overflow:
-                                                          TextOverflow.clip,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Container(
-                                                        padding:
-                                                        EdgeInsets.only(
-                                                            top: 0,
-                                                            bottom: 0),
-                                                        child: dateNow == null
-                                                            ? DoteLoader()
-                                                            : Text(
-                                                          dateNow,
-                                                          style: TextStyle(
-                                                              fontSize:
-                                                              12,
-                                                              color:
-                                                              SecondaryColor,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .bold),
-                                                          overflow:
-                                                          TextOverflow
-                                                              .clip,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                width: 90,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Container(
-                                      alignment: Alignment.center,
-                                      padding: const EdgeInsets.all(0),
-                                      child: retailerPhoto1 == ""
-                                          ? Stack(
-                                          children: [
-                                            ClipRRect(
-                                              borderRadius: BorderRadius.circular(50),
-                                              child:Image(
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                                color: Colors.white,
-                                                image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
-                                              ),
-                                            ),
-                                            Positioned(
-                                              right: 2,
-                                              top: 2,
-                                              child:  Container(
-                                                height: 20,
-                                                width: 20,
-                                                child: FlatButton(
-                                                  color: Colors.white,
-                                                  shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
-                                                    borderRadius: new BorderRadius.circular(50),),
-                                                  padding: EdgeInsets.all(0),
-                                                  child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
-                                                  onPressed: (){
-                                                    setState(() {
-                                                      uploadType = "Select Picture";
-                                                    });
-                                                    uploaddialog();{}
-                                                  },
-                                                ),
-                                              ),
-                                            )
-                                          ]
-                                      )
-                                          : Stack(children: [
-                                        ClipRRect(
-                                          borderRadius:
-                                          BorderRadius.circular(50),
-                                          child: Image(
-                                            height: 80,
-                                            width: 80,
-                                            fit: BoxFit.cover,
-                                            image: NetworkImage(
-                                                "https://test.vastwebindia.com/" +
-                                                    retailerPhoto1),
-                                          ),
-                                        ),
-                                        Positioned(
-                                          right: 2,
-                                          top: 2,
-                                          child: Container(
-                                            height: 20,
-                                            width: 20,
-                                            child: FlatButton(
-                                              color: Colors.white,
-                                              shape:
-                                              RoundedRectangleBorder(
-                                                side: BorderSide(
-                                                    color: Colors.white,
-                                                    width: 1,
-                                                    style: BorderStyle
-                                                        .solid),
-                                                borderRadius:
-                                                new BorderRadius
-                                                    .circular(50),
-                                              ),
-                                              padding: EdgeInsets.all(0),
-                                              child: Icon(
-                                                Icons.camera_alt_rounded,
-                                                size: 12,
-                                                color: SecondaryColor,
-                                              ),
-                                              onPressed: () {
-                                                setState(() {
-                                                  uploadType =
-                                                  "Select Picture";
-                                                });
-                                                uploaddialog();
-                                                {}
-                                              },
-                                            ),
-                                          ),
-                                        )
-                                      ]),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+          child: Column(
+            children: [
+              Visibility(
+                visible: editbtnup,
+                child: Container(
+                  padding: EdgeInsets.only(left: 10, right: 10,top: 7,bottom: 7),
+                  decoration: BoxDecoration(
+                    color: PrimaryColor.withOpacity(0.9),
                   ),
-                ),
-                Visibility(
-                  visible: savebtnup,
-                  child: Container(
-                    padding:
-                    EdgeInsets.only(left: 10, right: 10, top: 7, bottom: 7),
-                    decoration: BoxDecoration(
-                      color: PrimaryColor.withOpacity(0.9),
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
+                  child: Column(
+                    children: [
+                      Container(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              width: 250,
+                              child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -1985,35 +2096,16 @@ class _DealerProfileState extends State<DealerProfile> {
                                     ],
                                   ),
                                   Container(
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: SecondaryColor, width: 1),
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    height: 20,
-                                    width: 215,
-                                    child: TextField(
-                                      controller: FirmnameController,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: Colors.white,
-                                      ),
-                                      cursorColor: Colors.white,
-                                      cursorWidth: 1,
-                                      decoration: InputDecoration(
-                                        contentPadding: EdgeInsets.only(
-                                          top: 0,
-                                          bottom: 0,
-                                          left: 10,
-                                          right: 10,
-                                        ),
-                                        disabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                              width: 1, color: SecondaryColor),
-                                        ),
-                                      ),
+                                    padding: EdgeInsets.only(top: 0, bottom: 0),
+                                    child:firmName1== null ? Container(
+                                        margin: EdgeInsets.only(top: 3),
+                                        child: DoteLoaderWhiteColor()):Text(firmName1,
+                                      style:
+                                      TextStyle(fontSize: 20, color: Colors.white,fontWeight: FontWeight.bold),
+                                      overflow: TextOverflow.clip,
                                     ),
                                   ),
+
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -2027,23 +2119,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                             alignment: Alignment.center,
                                             decoration: BoxDecoration(
                                               color: PrimaryColor,
-                                              borderRadius:
-                                              BorderRadius.circular(50),
+                                              borderRadius: BorderRadius.circular(50),
+
                                             ),
-                                            padding: EdgeInsets.only(
-                                              left: 0,
-                                              right: 0,
-                                            ),
-                                            margin: EdgeInsets.only(
-                                              right: 4,
-                                            ),
+                                            padding: EdgeInsets.only(left: 0,right: 0,),
+                                            margin: EdgeInsets.only(right: 4,),
                                             child: IconButton(
-                                              onPressed: () =>
-                                                  Navigator.pushReplacement(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              DealerProfile())),
+                                              onPressed: () => Navigator.pop(context),
                                               icon: Icon(
                                                 Icons.arrow_back,
                                                 size: 18,
@@ -2054,95 +2136,41 @@ class _DealerProfileState extends State<DealerProfile> {
                                           Container(
                                             alignment: Alignment.center,
                                             height: 33,
-                                            width: 50,
-                                            margin: EdgeInsets.only(
-                                              right: 4,
-                                            ),
+                                            width: 33,
+                                            margin: EdgeInsets.only(right: 4,),
                                             child: FlatButton(
                                                 color: PrimaryColor,
-                                                shape: RoundedRectangleBorder(
-                                                  side: BorderSide(
-                                                      color: PrimaryColor,
-                                                      width: 1,
-                                                      style: BorderStyle.solid),
-                                                  borderRadius:
-                                                  new BorderRadius.circular(
-                                                      50),
-                                                ),
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                                                  borderRadius: new BorderRadius.circular(50),),
                                                 padding: EdgeInsets.all(0),
                                                 onPressed: () {
                                                   setState(() {
-                                                    savebtnup = false;
-                                                    editbtnup = true;
-
-                                                    dealerProfileUpload1(
-                                                        name1,
-                                                        mobile1,
-                                                        dobDate1,
-                                                        email1,
-                                                        businessType1,
-                                                        businessTypeCode1,
-                                                        aadharNumber1,
-                                                        panNumber1,
-                                                        gstNumber1,
-                                                        FirmnameController.text,
-                                                        address1,
-                                                        pinCode1,
-                                                        districtId1,
-                                                        stateId1,
-                                                        pinNumber1,
-                                                        password1,
-                                                        JoindateController.text,
-                                                        cityName1);
+                                                    editbtn = false;
+                                                    savebtn = true;
                                                   });
                                                 },
-                                                child: Text(
-                                                  "Save",
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: SecondaryColor,
-                                                  ),
-                                                )),
+                                                child: Icon(Icons.edit_outlined,color: SecondaryColor,size: 18,)
+                                            ),
                                           ),
                                           Container(
-                                            padding: EdgeInsets.only(
-                                                left: 10,
-                                                right: 10,
-                                                top: 2,
-                                                bottom: 2),
+                                            padding: EdgeInsets.only(left: 20,right: 20,top: 2,bottom: 2),
                                             decoration: BoxDecoration(
                                               color: PrimaryColor,
-                                              borderRadius:
-                                              BorderRadius.circular(50),
+                                              borderRadius: BorderRadius.circular(50),
                                             ),
                                             child: Column(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
                                                 Row(
                                                   children: [
-                                                    Icon(
-                                                      Icons.date_range_sharp,
-                                                      color: SecondaryColor,
-                                                      size: 9,
-                                                    ),
-                                                    SizedBox(
-                                                      width: 4,
-                                                    ),
+                                                    Icon(Icons.date_range_sharp,color: SecondaryColor,size: 9,),
+                                                    SizedBox(width: 4,),
                                                     Container(
-                                                      padding: EdgeInsets.only(
-                                                          top: 2),
-                                                      child: Text(
-                                                        "JOINING DATE",
-                                                        style: TextStyle(
-                                                            fontSize: 9,
-                                                            color:
-                                                            SecondaryColor,
-                                                            fontWeight:
-                                                            FontWeight
-                                                                .bold),
-                                                        overflow:
-                                                        TextOverflow.clip,
+                                                      padding: EdgeInsets.only(top: 2),
+                                                      child: Text("JOINING DATE",
+                                                        style:
+                                                        TextStyle(fontSize: 9, color: SecondaryColor,fontWeight: FontWeight.bold),
+                                                        overflow: TextOverflow.clip,
                                                       ),
                                                     ),
                                                   ],
@@ -2150,2632 +2178,2039 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 Row(
                                                   children: [
                                                     Container(
-                                                      decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                            color:
-                                                            SecondaryColor,
-                                                            width: 1),
-                                                        borderRadius:
-                                                        BorderRadius
-                                                            .circular(5),
-                                                      ),
-                                                      height: 16,
-                                                      width: 105,
-                                                      child: TextFormField(
-                                                        controller:
-                                                        JoindateController,
-                                                        style: TextStyle(
-                                                          fontSize: 14,
-                                                          color: Colors.white,
-                                                        ),
-                                                        cursorColor:
-                                                        Colors.white,
-                                                        cursorWidth: 1,
-                                                        decoration:
-                                                        InputDecoration(
-                                                          contentPadding:
-                                                          EdgeInsets.only(
-                                                            top: 0,
-                                                            bottom: 0,
-                                                            left: 10,
-                                                            right: 10,
-                                                          ),
-                                                          disabledBorder:
-                                                          OutlineInputBorder(
-                                                            borderSide: BorderSide(
-                                                                width: 1,
-                                                                color:
-                                                                SecondaryColor),
-                                                          ),
-                                                        ),
+                                                      padding: EdgeInsets.only(top: 0, bottom: 0),
+                                                      child:dateNow== null  ? DoteLoader(): Text(dateNow,
+                                                        style:
+                                                        TextStyle(fontSize: 12, color: SecondaryColor,fontWeight: FontWeight.bold),
+                                                        overflow: TextOverflow.clip,
                                                       ),
                                                     ),
                                                   ],
-                                                ),
+                                                )
                                               ],
                                             ),
                                           ),
+
                                         ],
                                       ),
                                     ],
                                   ),
                                 ],
                               ),
+                            ),
+                            Container(
+                              width: 90,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Container(
+                                    alignment: Alignment.center,
+                                    padding: const EdgeInsets.all(0),
+                                    child:retailerPhoto1 == "null" ? Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 80,
+                                              width: 80,
+                                              fit: BoxFit.cover,
+                                              color: Colors.white,
+                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 2,
+                                            top: 2,
+                                            child:  Container(
+                                              height: 20,
+                                              width: 20,
+                                              child: FlatButton(
+                                                color: Colors.white,
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                  borderRadius: new BorderRadius.circular(50),),
+                                                padding: EdgeInsets.all(0),
+                                                child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
+                                                onPressed: (){
+                                                  setState(() {
+                                                    uploadType = "Select Picture";
+                                                  });
+                                                  uploaddialog();{}
+                                                },
+                                              ),
+                                            ),
+                                          )
+                                        ]
+                                    ):Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(50),
+                                            child:Image(
+                                              height: 80,
+                                              width: 80,
+                                              fit: BoxFit.cover,
+                                              image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 2,
+                                            top: 2,
+                                            child:  Container(
+                                              height: 20,
+                                              width: 20,
+                                              child: FlatButton(
+                                                color: Colors.white,
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                  borderRadius: new BorderRadius.circular(50),),
+                                                padding: EdgeInsets.all(0),
+                                                child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
+                                                onPressed: (){
+                                                  setState(() {
+                                                    uploadType = "Select Picture";
+                                                  });
+                                                  uploaddialog();{}
+                                                },
+                                              ),
+                                            ),
+                                          )
+                                        ]
+                                    ),
 
-                            ],
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+
+                    ],
+                  ),
+                ),
+              ),
+
+              SizedBox(
+                height: 10,
+              ),
+
+
+              Visibility(
+                visible: editbtn,
+                child:Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withOpacity(0.08),
+                        blurRadius: 0,
+                        spreadRadius: 1,
+                        offset: Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
+                  child: Container(
+                    margin: EdgeInsets.only(
+                        left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                    child: Container(
+                      color: Colors.white.withOpacity(0.5),
+                      padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(top: 0, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.5),
+                                      width: 3,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Personal Info & Doc's",
+                                      style: TextStyle(
+                                          fontSize: 20, color: SecondaryColor),
+                                      textAlign: TextAlign.left,
+                                    ),
+
+                                    Container(
+                                      height: 27,
+                                      width: 27,
+                                      margin: EdgeInsets.only(top: 2),
+                                      child: FlatButton(
+                                        color: SecondaryColor,
+                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(50),),
+                                        padding: EdgeInsets.all(0),
+                                        onPressed: () {
+                                          setState(() {
+                                            editbtn = false;
+                                            savebtn = true;
+                                          });
+                                        },
+                                        child: Icon(
+                                          Icons.edit_outlined,
+                                          size: 14,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Name",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Text(
+                                      "Date Of Birth",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child:name1== null  ? DoteLoader():  Text(name1,
+                                        style: TextStyle(
+                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+
+                                    Expanded(
+                                      child:dobDate1 == null ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(dobDate1,style: TextStyle(
+                                          fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Mobile No.",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Text(
+                                      "Email Id",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: mobile1== null  ? DoteLoader(): Text(mobile1,
+                                        style: TextStyle(
+                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child:email1== null  ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(email1,
+                                        style: TextStyle(
+                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Position",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Text(
+                                      "Business Type",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child:businessType1== null  ? DoteLoader():  Text(businessType1,
+                                        style: TextStyle(
+                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child:businessTypeCode1== null  ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        children: [
+                                          DoteLoader(),
+                                        ],
+                                      ):  Text(businessTypeCode1,
+                                        style: TextStyle(
+                                            fontSize: 14,fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.right,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            aadharStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) :
+                                            aadharStatus1 == "N"  && checkAadharbackpath1 == "null" && checkAadharFrontPath1 == "null"? Icon(Icons.cancel,color: Colors.red,size: 14,)
+                                                : Icon(Icons.watch_later,color: Colors.yellow,size: 14,),
+                                            SizedBox(width: 3,),
+                                            Text(
+                                              "Aadhaar Card",
+                                              style: TextStyle(
+                                                fontSize: 12,),
+                                            ),
+                                          ],
+                                        ),
+                                        aadharNumber1== null  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
+                                      ],
+                                    ),
+                                    Container(
+                                      alignment: Alignment.centerRight,
+                                      height: 28,
+                                      child: FlatButton(
+                                          color: Colors.white,
+                                          shape:RoundedRectangleBorder(side: BorderSide(
+                                              color: SecondaryColor.withOpacity(0.8),
+                                              width: 1,
+                                              style: BorderStyle.solid
+                                          ),borderRadius: new BorderRadius.circular(0),),
+                                          padding: EdgeInsets.all(0),
+                                          onPressed: aadharStatus1 == "N"  && checkAadharbackpath1 == "null" && checkAadharFrontPath1 == "null"? uploadAadhardialog : viewAadhardialog,
+                                          child:aadharStatus1 == "N"  && checkAadharbackpath1 == "null" && checkAadharFrontPath1 == "null"? Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "Upload".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+                                            ],
+                                          ) : Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "View".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+
+                                            ],
+                                          )
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            panStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) :
+                                            panStatus1 == "N"  && checkPanPath1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 14,)
+                                                : Icon(Icons.watch_later,color: Colors.yellow,size: 14,),
+                                            SizedBox(width: 3,),
+                                            Text(
+                                              "Pan Card",
+                                              style: TextStyle(
+                                                fontSize: 12,),
+                                            ),
+                                          ],
+                                        ),
+                                        panNumber1== null  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(panNumber1,style: TextStyle(fontSize: 16,),)
+
+                                      ],
+                                    ),
+                                    Container(
+                                      alignment: Alignment.centerRight,
+                                      height: 28,
+                                      child: FlatButton(
+                                          color: Colors.white,
+                                          shape:RoundedRectangleBorder(side: BorderSide(
+                                              color: SecondaryColor.withOpacity(0.8),
+                                              width: 1,
+                                              style: BorderStyle.solid
+                                          ),borderRadius: new BorderRadius.circular(0),),
+                                          padding: EdgeInsets.all(0),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              uploadType = "upload PanCard Pic";
+                                              viewType = "View panCard pic";
+
+                                            });
+
+
+                                            if(panStatus1 == "N" && checkPanPath1 == "null" ){
+
+                                              uploaddialog();
+                                            }else{
+
+                                              viewdialog();
+                                            }
+
+
+                                          },
+                                          child:panStatus1 == "N"  && checkPanPath1 == "null" ? Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "Upload".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+                                            ],
+                                          ) : Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "View".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+
+                                            ],
+                                          )
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            checkRegisterPath1 == "null" ?  Icon(Icons.cancel,color: Colors.red,size: 14,) :
+                                            Icon(Icons.check_circle,color: Colors.green,size: 14,),
+                                            SizedBox(width: 3,),
+                                            Text(
+                                              "GST & Certificate",
+                                              style: TextStyle(
+                                                fontSize: 12,),
+                                            ),
+                                          ],
+                                        ),
+                                        gstNumber1== null  ? Container(
+                                            margin: EdgeInsets.only(left: 3,top: 2),
+                                            child: DoteLoader()): Text(gstNumber1,style: TextStyle(fontSize: 16,),)
+
+                                      ],
+                                    ),
+                                    Container(
+                                      alignment: Alignment.centerRight,
+                                      height: 28,
+                                      child: FlatButton(
+                                          color: Colors.white,
+                                          shape:RoundedRectangleBorder(side: BorderSide(
+                                              color: SecondaryColor.withOpacity(0.8),
+                                              width: 1,
+                                              style: BorderStyle.solid
+                                          ),borderRadius: new BorderRadius.circular(0),),
+                                          padding: EdgeInsets.all(0),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              uploadType = "upload Gst Certificate";
+                                              viewType = "View Gst pic";
+
+                                            });
+
+
+                                            if(checkRegisterPath1 == "null" ){
+
+                                              uploaddialog();
+                                            }else{
+
+                                              viewdialog();
+                                            }
+
+
+                                          },
+                                          child:checkRegisterPath1 ==  "null" ? Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "Upload".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+                                            ],
+                                          ) : Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
+                                              SizedBox(width: 3,),
+                                              Text(
+                                                "View".toUpperCase(),
+                                                style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+
+                                            ],
+                                          )
+                                      ),
+                                    )
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Selfie With Representative",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                selfieShopStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                selfieShopStatus1 == "N"  && checkSelfieShop1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    : Icon(Icons.watch_later,color: Colors.yellow,size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+
+                                                        uploadType = "Selfie Upload";
+                                                        viewType = "Selfie View";
+
+                                                      });
+
+                                                      if(selfieShopStatus1 == "N" && checkSelfieShop1 == "null"){
+
+                                                        uploaddialog();
+                                                      }else{
+                                                        viewdialog();
+                                                      }
+
+                                                    },
+                                                    child:Text(selfieShopStatus1 == "N" && checkSelfieShop1 == "null"  ? "Upload"
+                                                        :"View",style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Work Service Agreement",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                serviceAgreeStatus1 == "true" ?Icon(Icons.check_circle,color: Colors.green,size: 20,)
+                                                    : serviceAgreeStatus1 == "false" && checkServiceAgrementPath1 == "null" ?Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    :Icon(Icons.watch_later,color: Colors.yellow,size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                        uploadType = "Service Agreement";
+                                                        viewType = "View Service Agreement";
+
+                                                      });
+
+                                                      if(serviceAgreeStatus1 == "false" && checkServiceAgrementPath1 == "null"){
+
+                                                        uploaddialog();
+                                                      }else{
+                                                        viewdialog();
+                                                      }
+
+                                                    },
+                                                    child:Text(serviceAgreeStatus1 == "false" && checkServiceAgrementPath1 == "null" ? "upload"
+                                                        : "View",style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("View Status My Video KYC",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Icon(Icons.pending,color: Colors.orange,size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                      });
+                                                    },
+                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                Visibility(
-                  visible: editbtn,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: PrimaryColor.withOpacity(0.08),
-                          blurRadius: 0,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
-                      ],
-                    ),
-                    child: Container(
-                      margin: EdgeInsets.only(
-                          left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                      child: Container(
-                        color: Colors.white.withOpacity(0.5),
-                        padding: EdgeInsets.only(
-                            top: 5, bottom: 5, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(top: 0, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.5),
-                                        width: 3,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Personal Info & Doc's",
-                                        style: TextStyle(
-                                            fontSize: 20,
-                                            color: SecondaryColor),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Container(
-                                        height: 27,
-                                        width: 27,
-                                        margin: EdgeInsets.only(top: 2),
-                                        child: FlatButton(
-                                          color: SecondaryColor,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                            new BorderRadius.circular(50),
-                                          ),
-                                          padding: EdgeInsets.all(0),
-                                          onPressed: () {
-                                            setState(() {
-                                              editbtn = false;
-                                              savebtn = true;
-                                            });
-                                          },
-                                          child: Icon(
-                                            Icons.edit_outlined,
-                                            size: 14,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Name",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Text(
-                                        "Date Of Birth",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerLeft,
-                                          child: name1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            name1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.left,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          child: dobDate1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            dobDate1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.right,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Mobile No.",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Text(
-                                        "Email Id",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerLeft,
-                                          child: mobile1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            mobile1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.left,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          child: email1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            email1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.right,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Position",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Text(
-                                        "Business Type",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerLeft,
-                                          child: businessType1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            businessType1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.left,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          child: businessTypeCode1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            businessTypeCode1,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                            textAlign: TextAlign.right,
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                            children: [
-                                              aadharStatus1 == "Y"
-                                                  ? Icon(
-                                                Icons.check_circle,
-                                                color: Colors.green,
-                                                size: 14,
-                                              )
-                                                  : aadharStatus1 == "N" &&
-                                                  checkAadharbackpath1 ==
-                                                      "null" &&
-                                                  checkAadharFrontPath1 ==
-                                                      "null"
-                                                  ? Icon(
-                                                Icons.cancel,
-                                                color: Colors.red,
-                                                size: 14,
-                                              )
-                                                  : Icon(
-                                                Icons.watch_later,
-                                                color: Colors.yellow,
-                                                size: 14,
-                                              ),
-                                              SizedBox(
-                                                width: 3,
-                                              ),
-                                              Text(
-                                                "Aadhaar Card",
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          aadharNumber1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            aadharNumber1,
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      Container(
-                                        alignment: Alignment.centerRight,
-                                        height: 28,
-                                        child: FlatButton(
-                                            color: Colors.white,
-                                            shape: RoundedRectangleBorder(
-                                              side: BorderSide(
-                                                  color: SecondaryColor
-                                                      .withOpacity(0.8),
-                                                  width: 1,
-                                                  style: BorderStyle.solid),
-                                              borderRadius:
-                                              new BorderRadius.circular(0),
-                                            ),
-                                            padding: EdgeInsets.all(0),
-                                            onPressed: aadharStatus1 == "N" &&
-                                                checkAadharbackpath1 ==
-                                                    "null" &&
-                                                checkAadharFrontPath1 ==
-                                                    "null"
-                                                ? uploadAadhardialog
-                                                : viewAadhardialog,
-                                            child: aadharStatus1 == "N" &&
-                                                checkAadharbackpath1 ==
-                                                    "null" &&
-                                                checkAadharFrontPath1 ==
-                                                    "null"
-                                                ? Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
-                                              children: [
-                                                Icon(
-                                                  Icons.upload_file,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Upload".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
-                                                ),
-                                              ],
-                                            )
-                                                : Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
-                                              children: [
-                                                Icon(
-                                                  Icons
-                                                      .streetview_rounded,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "View".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
-                                                ),
-                                              ],
-                                            )),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                            children: [
-                                              panStatus1 == "Y"
-                                                  ? Icon(
-                                                Icons.check_circle,
-                                                color: Colors.green,
-                                                size: 14,
-                                              )
-                                                  : panStatus1 == "N" &&
-                                                  checkPanPath1 ==
-                                                      "null"
-                                                  ? Icon(
-                                                Icons.cancel,
-                                                color: Colors.red,
-                                                size: 14,
-                                              )
-                                                  : Icon(
-                                                Icons.watch_later,
-                                                color: Colors.yellow,
-                                                size: 14,
-                                              ),
-                                              SizedBox(
-                                                width: 3,
-                                              ),
-                                              Text(
-                                                "Pan Card",
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          panNumber1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            panNumber1,
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      Container(
-                                        alignment: Alignment.centerRight,
-                                        height: 28,
-                                        child: FlatButton(
-                                            color: Colors.white,
-                                            shape: RoundedRectangleBorder(
-                                              side: BorderSide(
-                                                  color: SecondaryColor
-                                                      .withOpacity(0.8),
-                                                  width: 1,
-                                                  style: BorderStyle.solid),
-                                              borderRadius:
-                                              new BorderRadius.circular(0),
-                                            ),
-                                            padding: EdgeInsets.all(0),
-                                            onPressed: () {
-                                              setState(() {
-                                                uploadType =
-                                                "upload PanCard Pic";
-                                                viewType = "View panCard pic";
-                                              });
+              ),
 
-                                              if (panStatus1 == "N" &&
-                                                  checkPanPath1 == "null") {
-                                                uploaddialog();
-                                              } else {
-                                                viewdialog();
-                                              }
-                                            },
-                                            child: panStatus1 == "N" &&
-                                                checkPanPath1 == "null"
-                                                ? Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
-                                              children: [
-                                                Icon(
-                                                  Icons.upload_file,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Upload".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
-                                                ),
-                                              ],
-                                            )
-                                                : Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
-                                              children: [
-                                                Icon(
-                                                  Icons
-                                                      .streetview_rounded,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "View".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
-                                                ),
-                                              ],
-                                            )),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                            children: [
-                                              checkRegisterPath1 == "null"
-                                                  ? Icon(
-                                                Icons.cancel,
-                                                color: Colors.red,
-                                                size: 14,
-                                              )
-                                                  : Icon(
-                                                Icons.check_circle,
-                                                color: Colors.green,
-                                                size: 14,
-                                              ),
-                                              SizedBox(
-                                                width: 3,
-                                              ),
-                                              Text(
-                                                "GST & Certificate",
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          gstNumber1 == null
-                                              ? DoteLoader()
-                                              : Text(
-                                            gstNumber1,
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      Container(
-                                        alignment: Alignment.centerRight,
-                                        height: 28,
-                                        child: FlatButton(
-                                            color: Colors.white,
-                                            shape: RoundedRectangleBorder(
-                                              side: BorderSide(
-                                                  color: SecondaryColor
-                                                      .withOpacity(0.8),
-                                                  width: 1,
-                                                  style: BorderStyle.solid),
-                                              borderRadius:
-                                              new BorderRadius.circular(0),
-                                            ),
+              Visibility(
+                visible: savebtn,
+                child:
+                Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withOpacity(0.08),
+                        blurRadius: 0,
+                        spreadRadius: 1,
+                        offset: Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
+                  child: Container(
+                    margin: EdgeInsets.only(
+                        left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                    child: Container(
+                      color: Colors.white.withOpacity(0.5),
+                      padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(top: 0, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.5),
+                                      width: 3,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Personal Info & Doc's",
+                                      style: TextStyle(
+                                          fontSize: 20, color: SecondaryColor),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Container(
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: FlatButton(
+                                            color: PrimaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
                                             padding: EdgeInsets.all(0),
                                             onPressed: () {
                                               setState(() {
-                                                uploadType =
-                                                "upload Gst Certificate";
-                                                viewType = "View Gst pic";
+                                                editbtn = true;
+                                                savebtn = false;
+
+                                              });
+                                            },
+                                            child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                          ),
+                                        ),
+                                        SizedBox(width: 3,),
+                                        Container(
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: FlatButton(
+                                            color: SecondaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              setState(() {
+                                                editbtn = true;
+                                                savebtn = false;
+
+                                                dealerProfileUpload1(NameController.text,MobileController.text,DobController.text,
+                                                  EmailController.text,PositionController.text,BusinessController.text,
+                                                  AadhaarController.text,PenController.text,GstController.text,
+
+                                                  FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
+
                                               });
 
-                                              if (checkRegisterPath1 ==
-                                                  "null") {
-                                                uploaddialog();
-                                              } else {
-                                                viewdialog();
-                                              }
+
+
+
+
                                             },
-                                            child: checkRegisterPath1 == "null"
-                                                ? Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
+                                            child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(top: 5),
+                            child: TextField(
+                              controller: FirmnameController,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: PrimaryColor,
+                              ),
+                              cursorColor: PrimaryColor,
+                              cursorWidth: 1,
+                              decoration: InputDecoration(
+                                labelText: "Business Name",
+                                isCollapsed: true,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                              ),
+
+
+                            ),
+
+
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: NameController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Name",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child: Container(
+                                        child: TextFormField(
+                                          readOnly: true,
+                                          controller: DobController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          onTap: () async {
+                                            var date =  await showDatePicker(
+                                                context: context,
+                                                initialDate:DateTime.now(),
+                                                helpText: "Select date of birth",
+                                                builder: (context, child) {
+                                                  return Theme(
+                                                      data: ThemeData.light().copyWith(
+                                                        primaryColor:SecondaryColor,
+                                                        accentColor: SecondaryColor,
+                                                        colorScheme: ColorScheme.light(
+                                                          primary:SecondaryColor,
+                                                          onSurface: Colors.white,
+                                                          surface: Colors.white,
+
+                                                        ),
+                                                        inputDecorationTheme: InputDecorationTheme(
+                                                          border: OutlineInputBorder(
+                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                          ),
+                                                          focusedBorder: OutlineInputBorder(
+                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                          ),
+                                                          hintStyle: TextStyle(
+                                                            color: Colors.white,
+                                                          ),
+                                                        ),
+                                                        textTheme: TextTheme(
+
+                                                        ),
+                                                        hintColor:SecondaryColor ,
+                                                        buttonTheme: ButtonThemeData(
+                                                          textTheme: ButtonTextTheme.primary,
+                                                        ),
+                                                        dialogBackgroundColor:PrimaryColor,
+                                                      ),
+                                                      // This will change to dark theme.
+                                                      child:Container(
+                                                        child: Padding(
+                                                          padding: const EdgeInsets.only(top: 50.0),
+                                                          child: Container(
+                                                            child: child,
+                                                          ),
+                                                        ),
+                                                      )
+                                                  );
+                                                },
+                                                firstDate:DateTime(1900),
+                                                lastDate: DateTime(2050));
+
+                                            DobController.text = date.toString().substring(0,10);
+                                          },
+                                          inputFormatters: [
+                                            WhitelistingTextInputFormatter(RegExp("[0-9/]")),
+                                            LengthLimitingTextInputFormatter(10),
+
+                                          ],
+                                          keyboardType: TextInputType.datetime,
+                                          decoration: InputDecoration(
+                                            labelText: "Date Of Birth",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: MobileController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Mobile No",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: EmailController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Email Id",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: PositionController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Position",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: BusinessController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Business Type",
+                                            isCollapsed: true,
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: AadhaarController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration: InputDecoration(
+                                            labelText: "Aadhaar Card",
+                                            isCollapsed: true,
+                                            prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                            prefixIcon: Icon(Icons.check_circle,color: Colors.green,size: 12,),
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child:Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            height: 26,
+                                            width: 90,
+                                            margin: EdgeInsets.only(top: 2),
+                                            alignment: Alignment.centerRight,
+                                            child: FlatButton(
+                                              color: Colors.white,
+                                              shape:RoundedRectangleBorder(side: BorderSide(
+                                                  color: SecondaryColor.withOpacity(0.8),
+                                                  width: 1,
+                                                  style: BorderStyle.solid
+                                              ),borderRadius: new BorderRadius.circular(0),),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                setState(() {
+                                                });
+                                              },
+                                              child:Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(Icons.streetview_outlined,color: SecondaryColor,size: 16,),
+                                                  SizedBox(width: 3,),
+                                                  Text(
+                                                    "VIEW",
+                                                    style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                  ),
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        child: TextField(
+                                          controller: PenController,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
+                                          decoration:InputDecoration(
+                                            labelText: "Pan Card",
+                                            isCollapsed: true,
+                                            prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                            prefixIcon: Icon(Icons.cancel,color: Colors.red,size: 12,),
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child:Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            height: 26,
+                                            width: 90,
+                                            margin: EdgeInsets.only(top: 2),
+                                            alignment: Alignment.centerRight,
+                                            child: FlatButton(
+                                              color: Colors.white,
+                                              shape:RoundedRectangleBorder(side: BorderSide(
+                                                  color: SecondaryColor.withOpacity(0.8),
+                                                  width: 1,
+                                                  style: BorderStyle.solid
+                                              ),borderRadius: new BorderRadius.circular(0),),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                setState(() {
+                                                });
+                                              },
+                                              child:Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
+                                                  SizedBox(width: 3,),
+                                                  Text(
+                                                    "Upload",
+                                                    style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                  ),
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            child: TextField(
+                                              controller: GstController,
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Colors.black
+                                              ),
+                                              decoration: InputDecoration(
+                                                labelText: "GST & Certificate",
+                                                isCollapsed: true,
+                                                prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
+                                                prefixIcon: Icon(Icons.pending,color: Colors.orange,size: 12,),
+                                                labelStyle: TextStyle(color: PrimaryColor),
+                                                contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(width: 5,),
+                                    Expanded(
+                                      child:Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            height: 26,
+                                            width: 90,
+                                            margin: EdgeInsets.only(top: 2),
+                                            alignment: Alignment.centerRight,
+                                            child: FlatButton(
+                                              color: Colors.white,
+                                              shape:RoundedRectangleBorder(side: BorderSide(
+                                                  color: SecondaryColor.withOpacity(0.8),
+                                                  width: 1,
+                                                  style: BorderStyle.solid
+                                              ),borderRadius: new BorderRadius.circular(0),),
+                                              padding: EdgeInsets.all(0),
+                                              onPressed: () {
+                                                setState(() {
+                                                });
+                                              },
+                                              child:Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(Icons.streetview_outlined,color: SecondaryColor,size: 16,),
+                                                  SizedBox(width: 3,),
+                                                  Text(
+                                                    "VIEW",
+                                                    style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                  ),
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Selfie With Representative",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Icon(
-                                                  Icons.upload_file,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Upload".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
+                                                Icon(Icons.cancel,color: Colors.red,size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                      });
+                                                    },
+                                                    child:Text("UPLOAD",style: TextStyle(fontSize: 10,),),
+                                                  ),
                                                 ),
                                               ],
                                             )
-                                                : Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .center,
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Work Service Agreement",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Icon(
-                                                  Icons
-                                                      .streetview_rounded,
-                                                  color: SecondaryColor,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "View".toUpperCase(),
-                                                  style: TextStyle(
-                                                      color:
-                                                      SecondaryColor,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .normal),
+                                                Icon(Icons.check_circle,color: Colors.green,size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                      });
+                                                    },
+                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                  ),
                                                 ),
                                               ],
-                                            )),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        alignment: Alignment.centerRight,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("View Status My Video KYC",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Icon(Icons.watch_later,color: Colors.yellow[800],size: 20,),
+                                                SizedBox(width: 3,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 45,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                      });
+                                                    },
+                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "Selfie With Representative",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  selfieShopStatus1 == "Y"
-                                                      ? Icon(
-                                                    Icons.check_circle,
-                                                    color: Colors.green,
-                                                    size: 20,
-                                                  )
-                                                      : selfieShopStatus1 ==
-                                                      "N" &&
-                                                      checkSelfieShop1 ==
-                                                          "null"
-                                                      ? Icon(
-                                                    Icons.cancel,
-                                                    color: Colors.red,
-                                                    size: 20,
-                                                  )
-                                                      : Icon(
-                                                    Icons.watch_later,
-                                                    color:
-                                                    Colors.yellow,
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0.3),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {
-                                                          uploadType =
-                                                          "Selfie Upload";
-                                                          viewType =
-                                                          "Selfie View";
-                                                        });
-
-                                                        if (selfieShopStatus1 ==
-                                                            "N" &&
-                                                            checkSelfieShop1 ==
-                                                                "null") {
-                                                          uploaddialog();
-                                                        } else {
-                                                          viewdialog();
-                                                        }
-                                                      },
-                                                      child: Text(
-                                                        selfieShopStatus1 ==
-                                                            "N" &&
-                                                            checkSelfieShop1 ==
-                                                                "null"
-                                                            ? "Upload"
-                                                            : "View",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "Work Service Agreement",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  serviceAgreeStatus1 == "true"
-                                                      ? Icon(
-                                                    Icons.check_circle,
-                                                    color: Colors.green,
-                                                    size: 20,
-                                                  )
-                                                      : serviceAgreeStatus1 ==
-                                                      "false" &&
-                                                      checkServiceAgrementPath1 ==
-                                                          "null"
-                                                      ? Icon(
-                                                    Icons.cancel,
-                                                    color: Colors.red,
-                                                    size: 20,
-                                                  )
-                                                      : Icon(
-                                                    Icons.watch_later,
-                                                    color:
-                                                    Colors.yellow,
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {
-                                                          uploadType =
-                                                          "Service Agreement";
-                                                          viewType =
-                                                          "View Service Agreement";
-                                                        });
-
-                                                        if (serviceAgreeStatus1 ==
-                                                            "false" &&
-                                                            checkServiceAgrementPath1 ==
-                                                                "null") {
-                                                          uploaddialog();
-                                                        } else {
-                                                          viewdialog();
-                                                        }
-                                                      },
-                                                      child: Text(
-                                                        serviceAgreeStatus1 ==
-                                                            "false" &&
-                                                            checkServiceAgrementPath1 ==
-                                                                "null"
-                                                            ? "upload"
-                                                            : "View",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "View Status My Video KYC",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  Icon(
-                                                    Icons.pending,
-                                                    color: Colors.orange,
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {});
-                                                      },
-                                                      child: Text(
-                                                        "View",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
-                Visibility(
-                  visible: savebtn,
+              ),
+
+              SizedBox(
+                height: 10,
+              ),
+
+              Visibility(
+                visible: editbtn2,
+                child:
+                Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withOpacity(0.08),
+                        blurRadius: 0,
+                        spreadRadius: 1,
+                        offset: Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
                   child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: PrimaryColor.withOpacity(0.08),
-                          blurRadius: 0,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
-                      ],
-                    ),
+                    margin: EdgeInsets.only(
+                        left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      margin: EdgeInsets.only(
-                          left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                      child: Container(
-                        color: Colors.white.withOpacity(0.5),
-                        padding: EdgeInsets.only(
-                            top: 5, bottom: 5, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(top: 0, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.5),
-                                        width: 3,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Personal Info & Doc's",
-                                        style: TextStyle(
-                                            fontSize: 20,
-                                            color: SecondaryColor),
-                                        textAlign: TextAlign.left,
+                      color: Colors.white.withOpacity(0.5),
+                      padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(top: 0, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.5),
+                                      width: 3,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Registered Business Address",
+                                      style: TextStyle(
+                                          fontSize: 18, color: SecondaryColor),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Container(
+                                      height: 27,
+                                      width: 27,
+                                      margin: EdgeInsets.only(top: 2),
+                                      child: FlatButton(
+                                        color: SecondaryColor,
+                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(50),),
+                                        padding: EdgeInsets.all(0),
+                                        onPressed: () {
+                                          setState(() {
+                                            editbtn2 = false;
+                                            savebtn2 = true;
+                                          });
+                                        },
+                                        child: Icon(
+                                          Icons.edit_outlined,
+                                          size: 14,
+                                          color: Colors.white,
+                                        ),
                                       ),
-                                      Container(
-                                        height: 26,
-                                        width: 45,
-                                        margin: EdgeInsets.only(top: 2),
-                                        child: FlatButton(
-                                          color: SecondaryColor,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                            new BorderRadius.circular(0.3),
-                                          ),
-                                          padding: EdgeInsets.all(0),
-                                          onPressed: () {
-                                            setState(() {
-                                              editbtn = true;
-                                              savebtn = false;
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    address1== null  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Container(
+                                      padding: EdgeInsets.only(top: 5,bottom: 5),
+                                      child: Text(address1, style: TextStyle(
+                                        fontSize: 16,),
+                                        textAlign: TextAlign.left,),
+                                    )
 
-                                              if(pinCode1 == null && cityName1 == null){
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "State",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Text(
+                                      "District",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    state1== null  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Text(state1, style: TextStyle(
+                                        fontSize: 14,fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.right,),
+                                    district1== null  ? Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        DoteLoader(),
+                                      ],
+                                    ): Text(district1, style: TextStyle(
+                                        fontSize: 14,fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.right,),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "City",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Text(
+                                      "Pin",
+                                      style: TextStyle(
+                                        fontSize: 10,),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
 
-                                                pinCode1 = "1234";
-                                                cityName1 = "abcd";
+                                    cityName1== null  ? Container(
+                                        margin: EdgeInsets.only(left: 3,top: 2),
+                                        child: DoteLoader()): Text(cityName1, style: TextStyle(
+                                        fontSize: 14,fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.right,),
 
-                                              }
-
-
-
-
-                                              dealerProfileUpload1(
-                                                  NameController.text,
-                                                  MobileController.text,
-                                                  DobController.text,
-                                                  EmailController.text,
-                                                  PositionController.text,
-                                                  BusinessController.text,
-                                                  AadhaarController.text,
-                                                  PenController.text,
-                                                  GstController.text,
-                                                  firmName1,
-                                                  address1,
-                                                  pinCode1,
-                                                  districtId1,
-                                                  stateId1,
-                                                  pinNumber1,
-                                                  password1,
-                                                  joinDate1,
-                                                  cityName1);
-                                            });
-                                          },
-                                          child: Text(
-                                            "Save",
-                                            style: TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.white),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                    pinCode1== null  ? Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        DoteLoader(),
+                                      ],
+                                    ): Text(pinCode1, style: TextStyle(
+                                        fontSize: 14,fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.right,),
+                                  ],
+                                ),
+                              ],
                             ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Name",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: NameController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Date Of Birth",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: DobController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Mobile No",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: MobileController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Email Id",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: EmailController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Position",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: PositionController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Business Type",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: BusinessController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                              children: [
-                                                Icon(
-                                                  Icons.check_circle,
-                                                  color: Colors.green,
-                                                  size: 10,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Aadhaar Card",
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: AadhaarController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.end,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              height: 26,
-                                              width: 90,
-                                              margin: EdgeInsets.only(top: 2),
-                                              alignment: Alignment.centerRight,
-                                              child: FlatButton(
-                                                color: Colors.white,
-                                                shape: RoundedRectangleBorder(
-                                                  side: BorderSide(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.8),
-                                                      width: 1,
-                                                      style: BorderStyle.solid),
-                                                  borderRadius:
-                                                  new BorderRadius.circular(
-                                                      0),
-                                                ),
-                                                padding: EdgeInsets.all(0),
-                                                onPressed: () {
-                                                  setState(() {});
-                                                },
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.streetview_outlined,
-                                                      color: SecondaryColor,
-                                                      size: 16,
-                                                    ),
-                                                    SizedBox(
-                                                      width: 3,
-                                                    ),
-                                                    Text(
-                                                      "VIEW",
-                                                      style: TextStyle(
-                                                          color: SecondaryColor,
-                                                          fontSize: 16),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                              children: [
-                                                Icon(
-                                                  Icons.cancel,
-                                                  color: Colors.red,
-                                                  size: 10,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "Pen Card",
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: PenController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.end,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              height: 26,
-                                              width: 90,
-                                              margin: EdgeInsets.only(top: 2),
-                                              alignment: Alignment.centerRight,
-                                              child: FlatButton(
-                                                color: Colors.white,
-                                                shape: RoundedRectangleBorder(
-                                                  side: BorderSide(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.8),
-                                                      width: 1,
-                                                      style: BorderStyle.solid),
-                                                  borderRadius:
-                                                  new BorderRadius.circular(
-                                                      0),
-                                                ),
-                                                padding: EdgeInsets.all(0),
-                                                onPressed: () {
-                                                  setState(() {});
-                                                },
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.upload_file,
-                                                      color: SecondaryColor,
-                                                      size: 16,
-                                                    ),
-                                                    SizedBox(
-                                                      width: 3,
-                                                    ),
-                                                    Text(
-                                                      "Upload",
-                                                      style: TextStyle(
-                                                          color: SecondaryColor,
-                                                          fontSize: 16),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                              children: [
-                                                Icon(
-                                                  Icons.pending,
-                                                  color: Colors.orange,
-                                                  size: 10,
-                                                ),
-                                                SizedBox(
-                                                  width: 3,
-                                                ),
-                                                Text(
-                                                  "GST & Certificate",
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: GstController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.end,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              height: 26,
-                                              width: 90,
-                                              margin: EdgeInsets.only(top: 2),
-                                              alignment: Alignment.centerRight,
-                                              child: FlatButton(
-                                                color: Colors.white,
-                                                shape: RoundedRectangleBorder(
-                                                  side: BorderSide(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.8),
-                                                      width: 1,
-                                                      style: BorderStyle.solid),
-                                                  borderRadius:
-                                                  new BorderRadius.circular(
-                                                      0),
-                                                ),
-                                                padding: EdgeInsets.all(0),
-                                                onPressed: () {
-                                                  setState(() {});
-                                                },
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.streetview_outlined,
-                                                      color: SecondaryColor,
-                                                      size: 16,
-                                                    ),
-                                                    SizedBox(
-                                                      width: 3,
-                                                    ),
-                                                    Text(
-                                                      "VIEW",
-                                                      style: TextStyle(
-                                                          color: SecondaryColor,
-                                                          fontSize: 16),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "Selfie With Representative",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  Icon(
-                                                    Icons.cancel,
-                                                    color: Colors.red,
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0.3),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {});
-                                                      },
-                                                      child: Text(
-                                                        "UPLOAD",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "Work Service Agreement",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  Icon(
-                                                    Icons.check_circle,
-                                                    color: Colors.green,
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {});
-                                                      },
-                                                      child: Text(
-                                                        "View",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          padding: EdgeInsets.all(2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                              color:
-                                              PrimaryColor.withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                "View Status My Video KYC",
-                                                style: TextStyle(
-                                                  fontSize: 8,
-                                                ),
-                                                textAlign: TextAlign.start,
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment
-                                                    .spaceBetween,
-                                                children: [
-                                                  Icon(
-                                                    Icons.watch_later,
-                                                    color: Colors.yellow[800],
-                                                    size: 20,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 3,
-                                                  ),
-                                                  Container(
-                                                    height: 20,
-                                                    width: 45,
-                                                    margin:
-                                                    EdgeInsets.only(top: 2),
-                                                    child: FlatButton(
-                                                      color: SecondaryColor
-                                                          .withOpacity(0.4),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        new BorderRadius
-                                                            .circular(0),
-                                                      ),
-                                                      padding:
-                                                      EdgeInsets.all(0),
-                                                      onPressed: () {
-                                                        setState(() {});
-                                                      },
-                                                      child: Text(
-                                                        "View",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                Visibility(
-                  visible: editbtn2,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: PrimaryColor.withOpacity(0.08),
-                          blurRadius: 0,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
-                      ],
-                    ),
-                    child: Container(
-                      margin: EdgeInsets.only(
-                          left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                      child: Container(
-                        color: Colors.white.withOpacity(0.5),
-                        padding: EdgeInsets.only(
-                            top: 5, bottom: 5, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(top: 0, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.5),
-                                        width: 3,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Registered Business Address",
-                                        style: TextStyle(
-                                            fontSize: 18,
-                                            color: SecondaryColor),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Container(
-                                        height: 27,
-                                        width: 27,
-                                        margin: EdgeInsets.only(top: 2),
-                                        child: FlatButton(
-                                          color: SecondaryColor,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                            new BorderRadius.circular(50),
-                                          ),
-                                          padding: EdgeInsets.all(0),
-                                          onPressed: () {
-                                            setState(() {
-                                              editbtn2 = false;
-                                              savebtn2 = true;
-                                            });
-                                          },
-                                          child: Icon(
-                                            Icons.edit_outlined,
-                                            size: 14,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      address1 == null
-                                          ? DoteLoader()
-                                          : Text(
-                                        address1,
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      )
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "State",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Text(
-                                        "District",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      state1 == null
-                                          ? DoteLoader()
-                                          : Text(
-                                        state1,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                      district1 == null
-                                          ? DoteLoader()
-                                          : Text(
-                                        district1,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "City",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                      Text(
-                                        "Pin",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                        ),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      cityName1 == null
-                                          ? DoteLoader()
-                                          : Text(
-                                        cityName1,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                      pinCode1 == null
-                                          ? DoteLoader()
-                                          : Text(
-                                        pinCode1,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold),
-                                        textAlign: TextAlign.right,
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+              ),
+
+              Visibility(
+                visible: savebtn2,
+                child:
+                Container(
+                  margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withOpacity(0.08),
+                        blurRadius: 0,
+                        spreadRadius: 1,
+                        offset: Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
                   ),
-                ),
-                Visibility(
-                  visible: savebtn2,
                   child: Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: PrimaryColor.withOpacity(0.08),
-                          blurRadius: 0,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
-                      ],
-                    ),
+                    margin: EdgeInsets.only(
+                        left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      margin: EdgeInsets.only(
-                          left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                      child: Container(
-                        color: Colors.white.withOpacity(0.5),
-                        padding: EdgeInsets.only(
-                            top: 5, bottom: 5, left: 5, right: 5),
-                        child: Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(top: 0, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.5),
-                                        width: 3,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Registered Business Address",
-                                        style: TextStyle(
-                                            fontSize: 18,
-                                            color: SecondaryColor),
-                                        textAlign: TextAlign.left,
+                      color: Colors.white.withOpacity(0.5),
+                      padding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(top: 0, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.5),
+                                      width: 3,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "Registered Business Address",
+                                      style: TextStyle(
+                                          fontSize: 18, color: SecondaryColor),
+                                      textAlign: TextAlign.left,
+                                    ),
+                                    Container(
+                                      height: 26,
+                                      width: 45,
+                                      margin: EdgeInsets.only(top: 2),
+                                      child: FlatButton(
+                                        color: PrimaryColor,
+                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                        padding: EdgeInsets.all(0),
+                                        onPressed: () {
+                                          setState(() {
+                                            editbtn2 = true;
+                                            savebtn2 = false;
+
+                                          });
+                                        },
+                                        child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
                                       ),
-                                      Container(
-                                        height: 26,
-                                        width: 45,
-                                        margin: EdgeInsets.only(top: 2),
-                                        child: FlatButton(
-                                          color: SecondaryColor,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                            new BorderRadius.circular(0.3),
-                                          ),
-                                          padding: EdgeInsets.all(0),
-                                          onPressed: () {
-                                            setState(() {
-                                              editbtn2 = true;
-                                              savebtn2 = false;
+                                    ),
+                                    Container(
+                                      height: 26,
+                                      width: 45,
+                                      margin: EdgeInsets.only(top: 2),
+                                      child: FlatButton(
+                                        color: SecondaryColor,
+                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                        padding: EdgeInsets.all(0),
+                                        onPressed: () {
+                                          setState(() {
+                                            editbtn2 = true;
+                                            savebtn2 = false;
 
-                                              if(_mydis == null){
+                                            if(_mydis == null){
 
-                                                setState(() {
-                                                  _mydis = districtId1;
-                                                });
-                                              }
+                                              setState(() {
+                                                _mydis = districtId1;
+                                              });
+                                            }
 
-                                              if(_myState == null){
+                                            if(_myState == null){
 
-                                                setState(() {
-                                                  _myState = stateId1;
-                                                });
+                                              setState(() {
+                                                _myState = stateId1;
+                                              });
 
-                                              }
+                                            }
 
-                                              dealerProfileUpload1(
-                                                  name1,
-                                                  mobile1,
-                                                  dobDate1,
-                                                  email1,
-                                                  businessType1,
-                                                  businessTypeCode1,
-                                                  aadharNumber1,
-                                                  panNumber1,
-                                                  gstNumber1,
-                                                  firmName1,
-                                                  BusinessaddressController
-                                                      .text,
-                                                  PinController.text,
-                                                  _mydis,
-                                                  _myState,
-                                                  pinNumber1,
-                                                  password1,
-                                                  joinDate1,
-                                                  CityController.text);
-                                            });
-                                          },
-                                          child: Text(
-                                            "Save",
-                                            style: TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.white),
-                                          ),
-                                        ),
+                                            dealerProfileUpload1(name1,mobile1,dobDate1,
+                                                email1,businessType1,businessTypeCode1,
+                                                aadharNumber1,panNumber1,gstNumber1,
+                                                firmName1,BusinessaddressController.text,PinController.text,
+                                                _mydis,_myState,
+                                                pinNumber1,password1,joinDate1,CityController.text);
+
+
+                                          });
+                                        },
+                                        child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
                                       ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Container(
-                                        height: 20,
-                                        width: 160,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, bottom: 5),
                                         child: TextField(
                                           controller: BusinessaddressController,
                                           style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black),
+                                              fontSize: 16,
+                                              color: Colors.black
+                                          ),
                                           decoration: InputDecoration(
-                                            contentPadding: EdgeInsets.only(
-                                              top: 0,
-                                              bottom: 0,
-                                              left: 10,
-                                              right: 10,
+                                            labelText: "Address",
+                                            labelStyle: TextStyle(color: PrimaryColor),
+                                            isCollapsed: true,
+                                            contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Visibility(
+                                        visible: false,
+                                        child: Text("space"),
+                                      ),
+                                    )
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, left: 0, right: 0),
+                                        child:OutlineButton(
+                                          onPressed: statedialog,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                          ),
+                                          splashColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          clipBehavior: Clip.none,
+                                          autofocus: false,
+                                          disabledBorderColor: PrimaryColor,
+                                          color: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          highlightedBorderColor: PrimaryColor,
+                                          focusColor: PrimaryColor,
+                                          padding: EdgeInsets.only(
+                                              top: 10, bottom: 10, left: 10, right: 10),
+                                          borderSide:
+                                          BorderSide(width: 1, color: PrimaryColor),
+                                          child: Container(
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    state=="Select State" ? state1:state,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      color: PrimaryColor,
+                                                      fontWeight: FontWeight.normal,
+                                                      fontSize: 18,
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 20,
+                                                  child:Icon(
+                                                    Icons.arrow_drop_down,
+                                                    color: PrimaryColor,
+                                                  ),
+
+                                                )
+                                              ],
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "State",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 30,
-                                              padding: EdgeInsets.only(
-                                                  top: 5, left: 0, right: 0),
-                                              child: DropdownButtonFormField<
-                                                  String>(
-                                                decoration: InputDecoration(
-                                                  border: OutlineInputBorder(),
-                                                  labelText: "Select State",
-                                                  contentPadding:
-                                                  EdgeInsets.fromLTRB(
-                                                      10, 10, 0, 0),
-                                                ),
-                                                items: statesList?.map((item) {
-                                                  return new DropdownMenuItem(
-                                                    child: Container(
-                                                        width: 120,
-                                                        child: Text(
-                                                          item[
-                                                          'State Name'],
-                                                          overflow:
-                                                          TextOverflow
-                                                              .clip,
-                                                        )),
-                                                    value: item['Sate Id']
-                                                        .toString(),
-                                                  );
-                                                })?.toList() ??
-                                                    [],
-                                                onChanged: (String val) {
-                                                  setState(() {
-                                                    _myState = val;
-                                                    distrilist(_myState);
-                                                  });
-                                                },
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "District",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 30,
-                                              padding: EdgeInsets.only(
-                                                  top: 5, left: 0, right: 0),
-                                              child: DropdownButtonFormField<
-                                                  String>(
-                                                decoration: InputDecoration(
-                                                  border: OutlineInputBorder(),
-                                                  labelText: "Select Distric",
-                                                  contentPadding:
-                                                  EdgeInsets.fromLTRB(
-                                                      10, 10, 0, 0),
-                                                ),
-                                                items: districtlist
-                                                    ?.map((item) {
-                                                  return new DropdownMenuItem(
-                                                    child: Container(
-                                                        width: 120,
-                                                        child: new Text(item[
-                                                        'Dist Name'])),
-                                                    value: item['Dist Id']
-                                                        .toString(),
-                                                  );
-                                                })?.toList() ??
-                                                    [],
-                                                onChanged: (String val) {
-                                                  setState(() {
-                                                    _mydis = val;
-                                                  });
-                                                },
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                        color: PrimaryColor.withOpacity(0.1),
-                                        width: 1,
-                                      ))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "City",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: CityController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
+                                    ),
+                                    SizedBox(width: 10,),
+                                    Expanded(
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5, left: 0, right: 0),
+                                        child: OutlineButton(
+                                          onPressed:districtdialog,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4),
+                                          ),
+                                          splashColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          clipBehavior: Clip.none,
+                                          autofocus: false,
+                                          disabledBorderColor: PrimaryColor,
+                                          color: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          highlightedBorderColor: PrimaryColor,
+                                          focusColor: PrimaryColor,
+                                          padding: EdgeInsets.only(
+                                              top: 10, bottom: 10, left: 10, right: 10),
+                                          borderSide:
+                                          BorderSide(width: 1, color: PrimaryColor),
+                                          child: Container(
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    district == "Select District" ? district1:district,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    softWrap: true,
+                                                    style: TextStyle(
+                                                      color: PrimaryColor,
+                                                      fontWeight: FontWeight.normal,
+                                                      fontSize: 18,
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              "Pin",
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                              textAlign: TextAlign.left,
-                                            ),
-                                            Container(
-                                              height: 20,
-                                              child: TextField(
-                                                controller: PinController,
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black),
-                                                decoration: InputDecoration(
-                                                  contentPadding:
-                                                  EdgeInsets.only(
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    left: 10,
-                                                    right: 10,
+                                                SizedBox(
+                                                  width: 20,
+                                                  child:Icon(
+                                                    Icons.arrow_drop_down,
+                                                    color: PrimaryColor,
                                                   ),
-                                                ),
-                                              ),
+
+                                                )
+                                              ],
                                             ),
-                                          ],
+                                          ),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                                      color: PrimaryColor.withOpacity(0.1),
+                                      width: 1,
+                                    ))),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    child: TextFormField(
+                                      controller: CityController,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.black
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: "City",
+                                        isCollapsed: true,
+                                        labelStyle: TextStyle(color: PrimaryColor),
+                                        contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width:10),
+                                Expanded(
+                                  child: Container(
+                                    child: TextFormField(
+                                      controller: PinController,
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: PrimaryColor,
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: "Pin Code",
+                                        isCollapsed: true,
+                                        labelStyle: TextStyle(color: PrimaryColor),
+                                        contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+
+            ],
           ),
         ),
       ),
-    );
+    ), onWillPop: backbtn);
   }
 }

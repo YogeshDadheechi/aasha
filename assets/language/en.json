@@ -136,7 +136,7 @@
   "IFSC Code": "IFSC Code",
   "Enter Trans Pin": "Enter Trans Pin",
   "Your Pos Blance is Low": "Your Pos Balance is Low",
-  "ok": "ok",
+  "ok": "OK",
   "My Current Credit": "My Current Credit",
   "Company Credit": "Company Credit",
   "Distributor Credit": "Distributor Credit",
@@ -221,7 +221,24 @@
   "Number": "Number",
   "Data fetching please wait": "Data fetching please wait.",
   "Connection Problem!! Please try Again": "Connection Problem!! Please try Again",
-  "Electricity Bill": "Electricity Bill"
+  "Electricity Bill": "Electricity Bill",
+  "Bill Due Date": "Bill Due Date",
+
+
+  "Transaction Status": "Transaction Status",
+  "Date & Time": "Date & Time",
+  "Remain Amount": "Remain Amount",
+  "Paipe Gas": "Pipe Gas",
+  "Select Your State": "Select Your State",
+  "Search": "Search",
+  "Select Your District": "Select Your District",
+  "Select Your Agency": "Select Your Agency",
+  "Select Your Operator": "Select Your Operator",
+  "Municipal Taxes": "Municipal Taxes",
+  "Municipal Service": "Municipal Service",
+  "Housing": "Housing",
+  "": "",
+  "": ""
 
 
 

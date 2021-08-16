@@ -367,7 +367,7 @@ class Creditcardstate extends State<CreditcardPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Operator'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Operator'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -388,8 +388,8 @@ class Creditcardstate extends State<CreditcardPage> {
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText: "Search",
-                            hintText: "Search",
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
                             labelStyle: TextStyle(color: Colors.white),
                             hintStyle: TextStyle(color: Colors.white),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -1020,7 +1020,7 @@ class Creditcardstate extends State<CreditcardPage> {
                             context) {
                               return CustomDialogWidget(
                                 buttonText: getTranslated(context, 'Pay Now'),
-                                description: "Consumer Number",
+                                description:getTranslated(context, 'Consumer Number'),
                                 description0: consumernumber.text ,
                                 description1: getTranslated(context, 'Operator Name'),
                                 description01: Creditcardoperator ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
@@ -1059,7 +1059,7 @@ class Creditcardstate extends State<CreditcardPage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Pay",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       )
@@ -1095,7 +1095,7 @@ class Creditcardstate extends State<CreditcardPage> {
                                 secondText: "\u{20B9}$billamnt",
                               ),
                               CustomerInfo(
-                                firstText: "Due Date ",
+                                firstText:getTranslated(context, 'Due Date'),
                                 secondText: billduedate,
                               ),
                             ],
@@ -1109,7 +1109,7 @@ class Creditcardstate extends State<CreditcardPage> {
                     child: Container(
                       margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                       child: Center(
-                        child: Text("No Data Found !!!",style: TextStyle(fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                       ),
                     ),

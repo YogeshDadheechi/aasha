@@ -222,5 +222,24 @@
   "Number": "संख्या",
   "Data fetching please wait": "डेटा प्राप्त हो रहा है, कृपया प्रतीक्षा करें।",
   "Connection Problem!! Please try Again": "कनेक्शन समस्या!! कृपया पुन: प्रयास करें",
-  "Electricity Bill": "बिजली का बिल"
+  "Electricity Bill": "बिजली का बिल",
+  "Bill Due Date": "बिल देय तिथि",
+  "Transaction Status": "लेन-देन की स्थिति",
+  "Date & Time": "तिथि और समय",
+  "Remain Amount": "शेष राशि",
+  "Paipe Gas": "पाइप गैस",
+  "Select Your State": "अपना राज्य चुनें",
+  "Search": "खोजे",
+  "Select Your District": "अपना जिला चुनें",
+  "Select Your Agency": "अपनी एजेंसी चुनें",
+  "Select Your Operator": "अपने ऑपरेटर का चयन करें",
+  "Municipal Taxes": "नगरपालिका कर",
+  "Municipal Service": "नगर सेवा",
+  "Housing": "आवास",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": ""
+
 }

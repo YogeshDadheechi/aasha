@@ -29,10 +29,6 @@ class DthRechargePage extends StatefulWidget {
   _DthRechargePageState createState() => _DthRechargePageState();
 }
 
-
-
-
-
 class _DthRechargePageState extends State<DthRechargePage> {
 
   bool textButton1 = false;
@@ -104,15 +100,14 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
       var data = json.decode(response.body);
       var status = data["status"];
-      var resp = data["Response"];
 
       if(status == "SUCCESS"){
 
-        duedate = resp["rechargedueDate"];
-        rechargeamnt = resp["monthlyRecharge"];
-        customername = resp["customerName"];
-        customerstatus = resp["customerStatus"];
-        balance = resp["balance"];
+        duedate = data["rechargedueDate"].toString();
+        rechargeamnt = data["monthlyRecharge"].toString();
+        customername = data["customerName"].toString();
+        customerstatus = data["customerStatus"].toString();
+        balance = data["balance"];
 
         setState(() {
           duedate;

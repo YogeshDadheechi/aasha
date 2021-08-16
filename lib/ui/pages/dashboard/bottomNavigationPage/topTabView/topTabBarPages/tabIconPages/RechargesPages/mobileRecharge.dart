@@ -24,6 +24,7 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 import '../../../../../dashboard.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../../../dataConnectionLost.dart';
 import 'dthRechargePage.dart';
 
 class MobileRecharge extends StatefulWidget {
@@ -124,6 +125,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
         if (op.contains(operator)) {
           optcode = operatorlisr[i]["OPtCode"];
+          break;
         }
       }
 
@@ -580,6 +582,21 @@ class _MobileRechargeState extends State<MobileRecharge>
     }
   }
 
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        print('connected');
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+
+    }
+  }
   Future<void> rechtask(
       String id,
       String num,
@@ -1080,11 +1097,13 @@ class _MobileRechargeState extends State<MobileRecharge>
   @override
   void initState() {
     // TODO: implement initState
+    dataconnection();
     _tabController =
         TabController(length: 9, vsync: this, initialIndex: 0);
     _tabController.addListener(_handleTabIndex);
     super.initState();
     operatorlist("Prepaid");
+
   }
 
   @override

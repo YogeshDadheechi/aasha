@@ -85,8 +85,7 @@ class _IntroSliderState extends State<IntroSlider> {
                       Column(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          AppLoginButton(
-                          ),
+                          AppLoginButton(),
                         ],
                       )
                     ]

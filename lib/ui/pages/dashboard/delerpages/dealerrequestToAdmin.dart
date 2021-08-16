@@ -964,26 +964,134 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
 
                       if(paymentMode1 == "Cash"){
 
-                        requestmaster(paymentMode1, collectionController.text,
-                            commentController.text, roll1, roll);
+
+                        if(collectionController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else if(commentController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else {
+
+                          requestmaster(paymentMode1, collectionController.text,
+                              commentController.text, roll1, roll);
+
+                        }
+
 
                       }else if (paymentMode1 == "Credit"){
 
-                        requestmaster(paymentMode1, collectionController.text,
-                            commentController.text, roll1, roll);
+                        if(collectionController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else if(commentController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else {
+
+                          requestmaster(paymentMode1, collectionController.text,
+                              commentController.text, roll1, roll);
+
+                        }
+
 
                       }else if (paymentMode1 == "Branch/Cms Deposit") {
 
-                        requestmasterbranch(paymentMode1,masterBank1,masterBankAcc,depositslipcontroller.text,
-                            commentController.text, roll1, roll);
+
+                        if(depositslipcontroller.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter depositSlip No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else if(commentController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else {
+
+                          requestmasterbranch(paymentMode1,masterBank1,masterBankAcc,depositslipcontroller.text,
+                              commentController.text, roll1, roll);
+
+                        }
+
 
                       } else if(paymentMode1 == "Online Transfer") {
 
-                        requestmasterOnline(paymentMode1,masterBank1,paymentType1,utrController.text,masterBankAcc, roll1, roll);
+                        if(utrController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Utr No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else {
+
+                          requestmasterOnline(paymentMode1,masterBank1,paymentType1,utrController.text,masterBankAcc, roll1, roll);
+
+                        }
+
+
 
                       } else if (paymentMode1 == "Wallet") {
 
-                        requestmasterWallet(paymentMode1,masterwallet1,masterwalletno,transactioncontroller.text,commentController.text, roll1, roll);
+                        if(transactioncontroller.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Trasaction No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else if(commentController.text == ""){
+
+                          final snackBar2 = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                        }else {
+
+                          requestmasterWallet(paymentMode1,masterwallet1,masterwalletno,transactioncontroller.text,commentController.text, roll1, roll);
+
+                        }
 
                       }
 

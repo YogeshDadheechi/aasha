@@ -1,5 +1,6 @@
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/SplashScreen.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
@@ -375,10 +377,29 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        print('connected');
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+
+    }
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    dataconnection();
     checkversion();
   }
   @override

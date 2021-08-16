@@ -10,6 +10,7 @@ import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerFund
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerFundTransferHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerLedger.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerOperatorCommision.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerPurchOrderReport.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'dealerHistorypages/dealerRechargeHistory.dart';
 
@@ -433,7 +434,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Add Money \n History",style: style,textAlign: TextAlign.center),
+                                                Text("Purchase Order \n Report",style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -653,7 +654,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerOperatorCommision())):
                                   check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerLedger())):
                                   check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerEarn())):
-                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                                  check3? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPurchaseOrderReport())):
                                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerFundTransferHistory())):
                                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => AddAccountAndWallet())):
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
@@ -668,7 +669,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                 btnText: check ? "Day & Month Book":
                                 check1 ? "Ledger":
                                 check2 ? "Day Earn":
-                                check3 ? "Add Money History":
+                                check3 ? "Purchase order \n Report":
                                 check4 ? "Fund Transfer History":
                                 check5 ? "Add & Manage Account":
                                 check6 ? "Tax Invoice":

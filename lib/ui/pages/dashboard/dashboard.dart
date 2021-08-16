@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,6 +12,8 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
@@ -38,6 +41,11 @@ class _DashboardState extends State<Dashboard> {
   List users = [];
   var News = "";
   String posBalance  = "";
+
+
+
+
+
 
   Future<void> userdetails() async {
 

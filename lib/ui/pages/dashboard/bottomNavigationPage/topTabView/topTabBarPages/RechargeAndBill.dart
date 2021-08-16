@@ -346,6 +346,8 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           onPressed: () {
                             Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
 
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
+
                           },
                           icon:image12,
                           colors: Colors.white,

@@ -3,6 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
@@ -39,12 +41,14 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
   bool filtervisi = false;
   var userid;
+  String idno;
 
   DateTime selectedDate = DateTime.now();
   DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
 
   TextEditingController _rechanumber = TextEditingController();
+  TextEditingController disposecomm = TextEditingController();
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
@@ -83,13 +87,13 @@ class _RechargehistoryState extends State<Rechargehistory> {
               ),
               // This will change to dark theme.
               child:Container(
-                    child: Padding(
-                         padding: const EdgeInsets.only(top: 50.0),
-                               child: Container(
-                                         child: child,
-                                          ),
-                                   ),
-                            )
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
+                  ),
+                ),
+              )
           );
         },
         firstDate: DateTime(1980),
@@ -137,13 +141,13 @@ class _RechargehistoryState extends State<Rechargehistory> {
               ),
               // This will change to dark theme.
               child:Container(
-                    child: Padding(
-                         padding: const EdgeInsets.only(top: 50.0),
-                               child: Container(
-                                         child: child,
-                                          ),
-                                   ),
-                            )
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
+                  ),
+                ),
+              )
           );
         },
         firstDate: DateTime(1980),
@@ -238,6 +242,151 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
   }
 
+  Future<void> disputeservice(String id, String comment) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/dispute",{
+      "id":id,
+      "comment":comment,
+
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var msg = data["Message"];
+
+      final snackBar2 = SnackBar(
+        backgroundColor: Colors.greenAccent,
+        content: Text(msg,style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+      );
+
+      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+  bool _validate = false;
+
+  void disputeresiondialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        useSafeArea: true,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 5,right: 5),
+                  title: Container(
+                    child: Column(
+                      children:  [
+                        Container(
+                          color:PrimaryColor,
+                          padding: EdgeInsets.only(top: 8,),
+                          child: Container(
+                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                            color: PrimaryColor,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Text('Dispute Reason'.toUpperCase(),
+                                    style: TextStyle(color: Colors.white,fontSize: 20),
+                                    textAlign: TextAlign.left,
+                                  ),
+                                ),
+                                CloseButton(
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  content: Container(
+                    margin: EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: 10,),
+                          InputTextField(
+                            controller: disposecomm,
+                            errorText: _validate ? '' : null,
+                            hint: "Enter Dispute Reason",
+                            label: "Enter Dispute Reason",
+                            obscureText: false,
+                          ),
+                          Text("*Dispute Reason is Required*",style: TextStyle(color: Colors.red),),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              alignment: Alignment.centerRight,
+                              width: 120,
+                              child: MainButton(
+                                color: SecondaryColor,
+                                btnText: "Submit",
+                                style: TextStyle(color: Colors.white),
+                                onPressed: (){
+
+                                  if(disposecomm.text == ""){
+
+                                    setState(() {
+                                      _validate = true;
+                                    });
+                                  }else{
+
+                                    disputeservice(idno,disposecomm.text);
+                                    Navigator.of(context).pop();
+                                  }
+
+                                },
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  )
+              ),
+            );
+          });
+        });
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -298,98 +447,98 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               Visibility(
                                   visible:filtervisi,
                                   child: Container(
-                                  color: PrimaryColor.withOpacity(0.8),
-                                  padding: EdgeInsets.only(top: 5,bottom: 2), child: Column(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.fromLTRB(10, 10, 10, 0),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)
-                                          )
-                                      ),
-                                      child: TextFormField(
-                                        buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                        keyboardType: TextInputType.number,
-                                        controller: _rechanumber,
-                                        decoration: InputDecoration(
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          isDense: true,
-                                          isCollapsed: true,
-                                          contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                          labelText: "Search By Consumer Number",
+                                    color: PrimaryColor.withOpacity(0.8),
+                                    padding: EdgeInsets.only(top: 5,bottom: 2), child: Column(
+                                    children: [
+                                      Container(
+                                        padding: EdgeInsets.fromLTRB(10, 10, 10, 0),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(10)
+                                            )
+                                        ),
+                                        child: TextFormField(
+                                          buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                          keyboardType: TextInputType.number,
+                                          controller: _rechanumber,
+                                          decoration: InputDecoration(
+                                            focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            isDense: true,
+                                            isCollapsed: true,
+                                            contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
+                                            labelText: "Search By Consumer Number",
                                             labelStyle: TextStyle(color: Colors.white),
+                                          ),
+                                          maxLength: 10,
+                                          cursorColor: Colors.white,
+                                          style: TextStyle(color: Colors.white),
                                         ),
-                                        maxLength: 10,
-                                        cursorColor: Colors.white,
-                                        style: TextStyle(color: Colors.white),
                                       ),
-                                    ),
-                                    SizedBox(height: 5,),
-                                    Container(
-                                      margin: EdgeInsets.only(left: 10,right: 10,top: 5),
-                                      padding: EdgeInsets.only(top: 0, left: 0, right: 0),
-                                      child: DropdownButtonFormField<String>(
-                                        dropdownColor: PrimaryColor,
-                                        iconEnabledColor: Colors.white,
-                                        decoration: InputDecoration(
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                          isDense: true,
-                                          isCollapsed: true,
-                                          contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                          labelText: "Select Status",
-                                          hintStyle: TextStyle(color: Colors.white),
-                                          labelStyle: TextStyle(color: Colors.white),
+                                      SizedBox(height: 5,),
+                                      Container(
+                                        margin: EdgeInsets.only(left: 10,right: 10,top: 5),
+                                        padding: EdgeInsets.only(top: 0, left: 0, right: 0),
+                                        child: DropdownButtonFormField<String>(
+                                          dropdownColor: PrimaryColor,
+                                          iconEnabledColor: Colors.white,
+                                          decoration: InputDecoration(
+                                            focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            isDense: true,
+                                            isCollapsed: true,
+                                            contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
+                                            labelText: "Select Status",
+                                            hintStyle: TextStyle(color: Colors.white),
+                                            labelStyle: TextStyle(color: Colors.white),
+                                          ),
+
+                                          items:["ALL","Success","Pending","Failed",].map((item) {
+                                            return new DropdownMenuItem(
+                                              child: Text(item,style: TextStyle(color: Colors.white),),
+                                              value: item,
+
+                                            );
+                                          })?.toList() ??
+                                              [],
+                                          onChanged: (String val) {
+
+                                            if(val == "ALL"){
+
+                                              setState(() {
+                                                statuss = "ALL";
+                                              });
+
+                                            }else if(val == "Success"){
+
+                                              setState(() {
+                                                statuss = "SUCCESS";
+                                              });
+
+                                            }else if(val == "Pending"){
+
+                                              setState(() {
+                                                statuss = "Pending";
+                                              });
+                                            }else if(val == "Failed"){
+
+                                              setState(() {
+                                                statuss = "FAILED";
+                                              });
+                                            }
+
+
+                                          },
                                         ),
-
-                                        items:["ALL","Success","Pending","Failed",].map((item) {
-                                          return new DropdownMenuItem(
-                                            child: Text(item,style: TextStyle(color: Colors.white),),
-                                            value: item,
-
-                                          );
-                                        })?.toList() ??
-                                            [],
-                                        onChanged: (String val) {
-
-                                          if(val == "ALL"){
-
-                                            setState(() {
-                                              statuss = "ALL";
-                                            });
-
-                                          }else if(val == "Success"){
-
-                                            setState(() {
-                                              statuss = "SUCCESS";
-                                            });
-
-                                          }else if(val == "Pending"){
-
-                                            setState(() {
-                                              statuss = "Pending";
-                                            });
-                                          }else if(val == "Failed"){
-
-                                            setState(() {
-                                              statuss = "FAILED";
-                                            });
-                                          }
-
-
-                                        },
                                       ),
-                                    ),
 
-                                  ],
-                                ),
-                              )),
+                                    ],
+                                  ),
+                                  )),
                               Container(
                                 color: PrimaryColor.withOpacity(0.8),
                                 padding: EdgeInsets.only(top: 5,bottom: 5),
@@ -622,349 +771,378 @@ class _RechargehistoryState extends State<Rechargehistory> {
                           child: Text(""),
                         ):
                         ExpansionTile(
-                        childrenPadding: EdgeInsets.zero,
-                        tilePadding: EdgeInsets.zero,
+                          childrenPadding: EdgeInsets.zero,
+                          tilePadding: EdgeInsets.zero,
                           onExpansionChanged: (value){
                             setState(() {
                               isExpand=value;
                             });
 
                           },
-                        textColor: Colors.black,
-                        title: Container(
-                          margin: EdgeInsets.only(top: 8),
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                color: PrimaryColor.withOpacity(0.08),
-                                blurRadius: .5,
-                                spreadRadius: 1,
-                                offset: Offset(0.0, .0), // shadow direction: bottom right
-                              )
-                            ],
-                          ),
-                          child: Container(
+                          textColor: Colors.black,
+                          title: Container(
+                            margin: EdgeInsets.only(top: 8),
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  color: PrimaryColor.withOpacity(0.08),
+                                  blurRadius: .5,
+                                  spreadRadius: 1,
+                                  offset: Offset(0.0, .0), // shadow direction: bottom right
+                                )
+                              ],
+                            ),
                             child: Container(
-                              color:Colors.white.withOpacity(0.4),
-                              padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        width: 150,
-                                        margin: EdgeInsets.only(bottom: 5),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              height: 25,
-                                              width: 25,
-                                              child: CircleAvatar(
-                                                  backgroundColor: Colors.transparent,
-                                                  child:items[index]["operator_type"] == "MicroATM" ?
-                                                  Image.asset("assets/pngImages/Pos.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Housing Society" ?
-                                                  Image.asset("assets/pngImages/Society.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Aadharpay" ?
-                                                  Image.asset("assets/pngImages/Aadhaar-Pay.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "AEPS" ?
-                                                  Image.asset("assets/pngImages/Aeps.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Gas" ?
-                                                  Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "PrePaid" ?
-                                                  Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "PostPaid" ?
-                                                  Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Subscription" ?
-                                                  Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "DTH" ?
-                                                  Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Flight" ?
-                                                  Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "PAN" ?
-                                                  Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Electricity" ?
-                                                  Image.asset("assets/pngImages/Electricity.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Fastag" ?
-                                                  Image.asset("assets/pngImages/toll-road.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Hotel" ?
-                                                  Image.asset("assets/pngImages/hotel.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Money" ?
-                                                  Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "DTH" ?
-                                                  Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "LPG Gas" ?
-                                                  Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Insurance" ?
-                                                  Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
-                                                      :items[index]["operator_type"] == "Subscription" ?
-                                                  Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
-                                                      :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
-                                              ),
-                                            ),
-                                            SizedBox(
-                                              width: 8,
-
-                                            ),
-                                            Flexible(
-                                              flex: 1,
-                                              child: Container(
-                                                margin: EdgeInsets.only(top: 4),
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                  children: [
-                                                    Text(
-                                                      items[index]["Operator_name"].toString().toUpperCase(),
-                                                      overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
-                                                      textAlign: TextAlign.left,
-                                                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),
-                                                    ),
-                                                    SizedBox(height: 1,),
-                                                    Text(items[index]["Recharge_number"].toString(),textAlign: TextAlign.right,)
-                                                  ],
+                              child: Container(
+                                color:Colors.white.withOpacity(0.4),
+                                padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Container(
+                                          width: 150,
+                                          margin: EdgeInsets.only(bottom: 5),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                height: 25,
+                                                width: 25,
+                                                child: CircleAvatar(
+                                                    backgroundColor: Colors.transparent,
+                                                    child:items[index]["operator_type"] == "MicroATM" ?
+                                                    Image.asset("assets/pngImages/Pos.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Housing Society" ?
+                                                    Image.asset("assets/pngImages/Society.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Aadharpay" ?
+                                                    Image.asset("assets/pngImages/Aadhaar-Pay.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "AEPS" ?
+                                                    Image.asset("assets/pngImages/Aeps.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Gas" ?
+                                                    Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "PrePaid" ?
+                                                    Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "PostPaid" ?
+                                                    Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Subscription" ?
+                                                    Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "DTH" ?
+                                                    Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Flight" ?
+                                                    Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "PAN" ?
+                                                    Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Electricity" ?
+                                                    Image.asset("assets/pngImages/Electricity.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Fastag" ?
+                                                    Image.asset("assets/pngImages/toll-road.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Hotel" ?
+                                                    Image.asset("assets/pngImages/hotel.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Money" ?
+                                                    Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "DTH" ?
+                                                    Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "LPG Gas" ?
+                                                    Image.asset("assets/pngImages/gas-tank.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Insurance" ?
+                                                    Image.asset("assets/pngImages/subscribe.png",width: 25,height: 25,)
+                                                        :items[index]["operator_type"] == "Subscription" ?
+                                                    Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
+                                                        :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
                                                 ),
                                               ),
-                                            )
-                                          ],
+                                              SizedBox(
+                                                width: 8,
+
+                                              ),
+                                              Flexible(
+                                                flex: 1,
+                                                child: Container(
+                                                  margin: EdgeInsets.only(top: 4),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    children: [
+                                                      Text(
+                                                        items[index]["Operator_name"].toString().toUpperCase(),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        maxLines: 1,
+                                                        textAlign: TextAlign.left,
+                                                        style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),
+                                                      ),
+                                                      SizedBox(height: 1,),
+                                                      Text(items[index]["Recharge_number"].toString(),textAlign: TextAlign.right,)
+                                                    ],
+                                                  ),
+                                                ),
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                      Expanded(
-                                        child: Container(
+                                        Expanded(
+                                          child: Container(
+                                            alignment: Alignment.centerRight,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.end,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.end,
+                                                  children: [
+                                                    items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.warning_amber_sharp,color: Colors.yellow[800],size: 16,),
+
+                                                    Padding(
+                                                      padding: const EdgeInsets.only(left: 3),
+                                                      child: Text(items[index]["Status"].toString().toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(height: 1,),
+                                                Text("Amount \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+
+                                      ],
+                                    ),
+                                    Container(
+                                      margin: EdgeInsets.only(top: 0,bottom: 8),
+                                      height: 1,
+                                      color: PrimaryColor.withOpacity(0.1),
+                                    ),
+                                    Row(
+                                      crossAxisAlignment:CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text("Date & Time".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
+                                                SizedBox(height: 3,),
+                                                Text(items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
+
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        Container(
                                           alignment: Alignment.centerRight,
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.end,
+                                            mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
+                                              Text("My Earn".toUpperCase(),textAlign: TextAlign.start,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
                                               Row(
-                                                mainAxisAlignment: MainAxisAlignment.end,
                                                 children: [
-                                                  items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.warning_amber_sharp,color: Colors.yellow[800],size: 16,),
-
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(left: 3),
-                                                    child: Text(items[index]["Status"].toString().toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis),
-                                                  ),
+                                                  Text("\u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.end,),
+                                                  Container(
+                                                      height: 18,
+                                                      width: 18,
+                                                      decoration: BoxDecoration(
+                                                          color: SecondaryColor,
+                                                          borderRadius: BorderRadius.circular(3)
+                                                      ),
+                                                      padding: EdgeInsets.only(right: 0),
+                                                      margin: EdgeInsets.only(left: 3,right: 0,top: 2,bottom: 2),
+                                                      child:Icon(Icons.arrow_drop_down_sharp,
+                                                        color: Colors.white,size: 18,)
+                                                  )
                                                 ],
                                               ),
-                                              SizedBox(height: 1,),
-                                              Text("Amount \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
                                             ],
                                           ),
                                         ),
-                                      ),
-
-                                    ],
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0,bottom: 8),
-                                    height: 1,
-                                    color: PrimaryColor.withOpacity(0.1),
-                                  ),
-                                  Row(
-                                    crossAxisAlignment:CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text("Date & Time".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
-                                              SizedBox(height: 3,),
-                                              Text(items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
-
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      Container(
-                                        alignment: Alignment.centerRight,
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.end,
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Text("My Earn".toUpperCase(),textAlign: TextAlign.start,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
-                                            Row(
-                                              children: [
-                                                Text("\u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.end,),
-                                                Container(
-                                                    height: 18,
-                                                    width: 18,
-                                                    decoration: BoxDecoration(
-                                                        color: SecondaryColor,
-                                                        borderRadius: BorderRadius.circular(3)
-                                                    ),
-                                                    padding: EdgeInsets.only(right: 0),
-                                                    margin: EdgeInsets.only(left: 3,right: 0,top: 2,bottom: 2),
-                                                    child:Icon(Icons.arrow_drop_down_sharp,
-                                                      color: Colors.white,size: 18,)
-                                                )
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
 
 
-                                    ],
-                                  ),
+                                      ],
+                                    ),
 
 
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        children: [
-                          Column(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: PrimaryColor.withOpacity(0.08),
-                                      blurRadius: .5,
-                                      spreadRadius: 1,
-                                      offset:
-                                      Offset(.0, .0), // shadow direction: bottom right
-                                    )
-                                  ],
-                                ),
-                                child: Container(
-
+                          children: [
+                            Column(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: PrimaryColor.withOpacity(0.08),
+                                        blurRadius: .5,
+                                        spreadRadius: 1,
+                                        offset:
+                                        Offset(.0, .0), // shadow direction: bottom right
+                                      )
+                                    ],
+                                  ),
                                   child: Container(
-                                    color:Colors.white.withOpacity(0.5),
-                                    padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          child:Column(
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: Container(
-                                                      alignment: Alignment.centerLeft,
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: [
-                                                          Text(
-                                                            "Requst ID ".toUpperCase(),
-                                                            style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
-                                                            overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
-                                                          SizedBox(height: 2,),
-                                                          Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      alignment: Alignment.centerRight,
-                                                      child: Column(
-                                                        mainAxisAlignment: MainAxisAlignment.center,
-                                                        crossAxisAlignment: CrossAxisAlignment.end,
-                                                        children: [
-                                                          Text(
-                                                            "Operator ID ".toUpperCase(),
-                                                            style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
-                                                            overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
-                                                          SizedBox(height: 2,),
-                                                          Text(items[index]["Operatorid"].toString(),textAlign: TextAlign.right,)
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
 
-                                                ],
-                                              ),
-                                              Container(
-                                                margin: EdgeInsets.only(top: 0,bottom: 8),
-                                                height: 1,
-                                                color: PrimaryColor.withOpacity(0.1),
-                                              ),
-                                              Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: Container(
-                                                      alignment: Alignment.centerLeft,
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: [
-                                                          Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                          SizedBox(height: 1,),
-                                                          Text("\u{20B9} " + items[index]["RemainPre"].toString(),textAlign: TextAlign.right,)
-                                                        ],
+                                    child: Container(
+                                      color:Colors.white.withOpacity(0.5),
+                                      padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            child:Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            Text(
+                                                              "Requst ID ".toUpperCase(),
+                                                              style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
+                                                              overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
+                                                            SizedBox(height: 2,),
+                                                            Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 2,
-                                                    height: 28,
-                                                    child: Container(
-                                                      width: 2,
-                                                      color: Colors.black12,
-                                                    ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      alignment: Alignment.center,
-                                                      child: Column(
-                                                        children: [
-                                                          items[index]["Creditamount"] == 0.0 ? Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                          SizedBox(height: 2,),
-                                                          items[index]["Creditamount"] == 0.0 ? Text("\u{20B9} "+items[index]["Debitamount"].toString(),textAlign: TextAlign.right,) : Text("\u{20B9} "+items[index]["Creditamount"].toString(),textAlign: TextAlign.right,)
-                                                        ],
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Column(
+                                                          mainAxisAlignment: MainAxisAlignment.center,
+                                                          crossAxisAlignment: CrossAxisAlignment.end,
+                                                          children: [
+                                                            Text(
+                                                              "Operator ID ".toUpperCase(),
+                                                              style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
+                                                              overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
+                                                            SizedBox(height: 2,),
+                                                            Text(items[index]["Operatorid"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 2,
-                                                    height: 28,
-                                                    child: Container(
-                                                      width: 2,
-                                                      color: Colors.black12,
-                                                    ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      alignment: Alignment.centerRight,
-                                                      child: Column(
-                                                        children: [
-                                                          Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                          SizedBox(height: 1,),
-                                                          Text("\u{20B9} " + items[index]["RemainPost"].toString(),textAlign: TextAlign.right,)
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
 
-                                                ],
-                                              ),
-                                            ],
+                                                  ],
+                                                ),
+                                                Container(
+                                                  margin: EdgeInsets.only(top: 0,bottom: 8),
+                                                  height: 1,
+                                                  color: PrimaryColor.withOpacity(0.1),
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["RemainPre"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.center,
+                                                        child: Column(
+                                                          children: [
+                                                            items[index]["Creditamount"] == 0.0 ? Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 2,),
+                                                            items[index]["Creditamount"] == 0.0 ? Text("\u{20B9} "+items[index]["Debitamount"].toString(),textAlign: TextAlign.right,) : Text("\u{20B9} "+items[index]["Creditamount"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.center,
+                                                        child: Column(
+                                                          children: [
+                                                            Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["RemainPost"].toString(),textAlign: TextAlign.center,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    items[index]["Status"] == "SUCCESS" ? Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Column(
+                                                          children: [
+                                                            Container(
+
+                                                              height: 32,
+                                                              child: TextButton(
+                                                                  onPressed: (){
+
+                                                                    idno = items[index]["Idno"].toString();
+                                                                    disputeresiondialog();
+                                                                  },
+                                                                  style: ButtonStyle(backgroundColor: MaterialStateProperty.all(SecondaryColor)),
+                                                                  child: Text("Complain", style: TextStyle(fontSize: 12,color: Colors.white),)),
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ) : Text(""),
+                                                  ],
+                                                ),
+
+                                              ],
+                                            ),
                                           ),
-                                        ),
 
-                                        SizedBox(
-                                          height: 5,
-                                        ),
-                                      ],
+                                          SizedBox(
+                                            height: 5,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
                         );
                       },
                     ),

@@ -11,6 +11,7 @@ import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterDashboard.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io' as Io;
 
@@ -2035,7 +2036,7 @@ class _MasterProfileState extends State<MasterProfile> {
 
   Future<bool> backbtn(){
 
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterDashboard()));
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
   }
   String state = "Select State";
   String district = "Select District";

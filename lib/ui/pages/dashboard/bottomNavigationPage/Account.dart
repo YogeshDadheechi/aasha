@@ -11,6 +11,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/account
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerIncomeReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerLedgerReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerOperatorCommision.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerPurchOrderReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundReport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundTransfer.dart';
 
@@ -671,7 +672,7 @@ class _AccountState extends State<Account> {
                                   )),
                             ),
                             SizedBox(height: 5,),
-                            Text("pos", style: style,),
+                            Text("Purchase order \n Report", style: style,),
                           ],
                         ),
                       ),
@@ -771,7 +772,7 @@ class _AccountState extends State<Account> {
                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => RToRFund())):
                   check7? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerOperatorCommision())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
-                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerPurchaseOrderReport())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerDisputList())):
                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                   Navigator.push(
@@ -779,7 +780,7 @@ class _AccountState extends State<Account> {
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
                 },
-                btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "Operator Commission" : check8 ? "Manage Bank Account" : check9 ? "pos" : check10 ? "Dispute Report"  :"Day Book",
+                btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "Operator Commission" : check8 ? "Manage Bank Account" : check9 ? "Purchase Order \n Report" : check10 ? "Dispute Report"  :"Day Book",
                 color: SecondaryColor,
               ),
             ),

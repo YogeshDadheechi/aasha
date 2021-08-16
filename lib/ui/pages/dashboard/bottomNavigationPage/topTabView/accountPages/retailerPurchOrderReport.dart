@@ -467,6 +467,17 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               ),
                                             ),
                                           ),
+                                          Expanded(
+                                            child: Container(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.end,
+                                                children: [
+                                                  Text("Req To",style: TextStyle(fontSize: 10),),
+                                                  Text(inforeport[index]["Role"] ==null ? "..." : inforeport[index]["Role"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                ],
+                                              ),
+                                            ),
+                                          ),
 
                                         ],
                                       ),

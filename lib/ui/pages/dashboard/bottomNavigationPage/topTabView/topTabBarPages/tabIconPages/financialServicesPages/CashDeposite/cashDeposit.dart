@@ -859,7 +859,7 @@ class _CashDepositState extends State<CashDeposit> {
                     setState(() {
 
                       makePaymentEncription(lat,long,mobileController.text,bankiin,
-                          accountController.text,fingPay,otpController.text,bankhint,accountHoldername,androidid);
+                          accountController.text,fingPay,otpController.text,androidid);
 
                     });
 
@@ -897,7 +897,7 @@ class _CashDepositState extends State<CashDeposit> {
 
 
   void makePaymentEncription(String lat1, String long1,String mobile1, String iin1,String account1,String fing1,
-      String otp1,String bank1,String benname1, String device1) async{
+      String otp1, String device1) async{
 
 
     var uuid = Uuid();
@@ -923,14 +923,14 @@ class _CashDepositState extends State<CashDeposit> {
     final encrypted5 =encrypter.encrypt(account1, iv: iv);
     final encrypted6 =encrypter.encrypt(fing1, iv: iv);
     final encrypted7 =encrypter.encrypt(otp1, iv: iv);
-    final encrypted8 =encrypter.encrypt(bank1, iv: iv);
-    final encrypted9 =encrypter.encrypt(benname1, iv: iv);
     final encrypted10 =encrypter.encrypt(device1, iv: iv);
 
 
 
     String amount1 = reAmountController.text;
     String cdpk1 = cdPkId;
+    String bank2 = bankhint;
+    String benname2 = accountHoldername;
 
     String lat2 = encrypted1.base64;
     String long2 = encrypted2.base64;
@@ -939,8 +939,6 @@ class _CashDepositState extends State<CashDeposit> {
     String account2 = encrypted5.base64;
     String fing2 = encrypted6.base64;
     String otp2 = encrypted7.base64;
-    String bank2 = encrypted8.base64;
-    String benname2 = encrypted9.base64;
     String device2 = encrypted10.base64;
 
 

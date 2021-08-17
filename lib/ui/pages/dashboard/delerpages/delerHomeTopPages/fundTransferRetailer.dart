@@ -1477,7 +1477,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                             }
 
-
                             if(paymentMode1 == "Online Transfer"){
 
                               setState(() {
@@ -1489,6 +1488,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
 
                             }
+
 
 
                           },

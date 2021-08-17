@@ -1127,8 +1127,11 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           onTap: (){
                             Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                    builder: (context) => Aepshistorypage()));
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
+                                  transitionDuration: Duration(seconds: 0),
+                                )
+                            );
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
@@ -1149,10 +1152,14 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                         children: [
                           GestureDetector(
                             onTap: (){
-                              Navigator.push(
+                              Navigator.pushReplacement(
                                   context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Aepsmain(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                                  PageRouteBuilder(
+                                    pageBuilder: (context, animation1, animation2) => Aepsmain(
+                                      name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                    transitionDuration: Duration(seconds: 0),
+                                  )
+                              );
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 1),
@@ -1172,11 +1179,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           ),
                           GestureDetector(
                             onTap: (){
+                              Navigator.pushReplacement(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aadharpay(
+                                    name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),
+                              );
 
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Aadharpay(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 10),

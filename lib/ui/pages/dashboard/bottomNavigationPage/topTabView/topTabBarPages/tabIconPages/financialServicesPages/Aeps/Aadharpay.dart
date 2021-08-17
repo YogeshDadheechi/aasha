@@ -1423,10 +1423,13 @@ class _AadharpayState extends State<Aadharpay> {
                       Container(
                         child: GestureDetector(
                           onTap: (){
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => Aepshistorypage()));
+                            Navigator.pushReplacement(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),);
+
                           },
                           child: Container(
                               margin: EdgeInsets.only(right: 1),
@@ -1447,11 +1450,14 @@ class _AadharpayState extends State<Aadharpay> {
                         children: [
                           GestureDetector(
                             onTap: (){
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
-                            },
+                                Navigator.push(
+                                context,
+                                PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) =>Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                transitionDuration: Duration(seconds: 0),
+                                ),);
+                                },
+
                             child: Container(
                                 margin: EdgeInsets.only(right: 1),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
@@ -1471,10 +1477,13 @@ class _AadharpayState extends State<Aadharpay> {
                           GestureDetector(
                             onTap: (){
 
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,)));
+                              Navigator.pushReplacement(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aepscheckbalance(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),);
+
                             },
                             child: Container(
                                 margin: EdgeInsets.only(right: 10),

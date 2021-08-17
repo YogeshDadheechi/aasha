@@ -141,7 +141,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           } else if (paymentMode1 == "Credit") {
 
                             paymentcomment = true;
-                            paymentcollection = true;
+                            paymentcollection = false;
                             paymentslip = false;
                             paymentbank = false;
                             paymentaccount = false;
@@ -1349,17 +1349,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                             if(paymentMode1 == "Credit"){
 
-                              if (collectionController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else if(commentController.text == ""){
+                              if(commentController.text == ""){
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
@@ -1714,7 +1704,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                             }else if (paymentMode1 == "Credit"){
 
-                              fundTransferEncription(paymentMode1, collectionController.text,
+                              fundTransfercreditEncription(paymentMode1,
                                   commentController.text, retailerId,pinController.text,trasactionId);
 
                             }
@@ -1831,6 +1821,59 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     String mdSettelment = "";
     String mdCreditDetails = "";
 
+
+    fundTransferRetailer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
+        account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,
+        mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
+
+  }
+
+  void fundTransfercreditEncription(String mode, String comment,String userId,String pinNo,String transId) async{
+
+
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0,16);
+    var ivstr = uuid.v4().substring(0,16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR =  ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+    final encrypted1 =encrypter.encrypt(mode, iv: iv);
+    final encrypted4 =encrypter.encrypt(comment, iv: iv);
+    final encrypted12 =encrypter.encrypt(userId, iv: iv);
+    final encrypted13 =encrypter.encrypt(pinNo, iv: iv);
+    final encrypted14 =encrypter.encrypt(transId, iv: iv);
+
+
+    String mode1 = encrypted1.base64;
+    String comment1 = encrypted4.base64;
+    String userId1 = encrypted12.base64;
+    String pinNo1 = encrypted13.base64;
+    String transId1 = encrypted14.base64;
+
+
+    String alfa = amountController.text;
+    String type1 = "";
+    String deposit1 = "";
+    String utrno1 = "";
+    String account1 = "";
+    String walletno1 = "";
+    String bank1 = "";
+    String transaction1 = "";
+    String subject = "";
+    String mdWallet = "";
+    String mdSettelment = "";
+    String mdCreditDetails = "";
+    String collection1 = "";
 
     fundTransferRetailer(alfa, mode1,type1,collection1,comment1,deposit1,utrno1,
         account1,walletno1,bank1,transaction1,subject,mdWallet,mdSettelment,

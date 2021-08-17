@@ -113,7 +113,7 @@ class _DashboardState extends State<DealermaninDashboard> {
        firmname = decrypted1.toString();
        balance = decrypted2.toString();
        posBalance = decrypted4.toString();
-      adminfirmname = decrypted3.toString();
+        adminfirmname = decrypted3.toString();
 
 
        final prefs = await SharedPreferences.getInstance();

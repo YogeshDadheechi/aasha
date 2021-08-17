@@ -7,6 +7,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart'as http;
@@ -210,7 +211,7 @@ class _ChangePinState extends State<ChangePin> {
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
                 },
               );
             });

@@ -127,7 +127,7 @@ class _UserInputPageState extends State<UserInputPage>
 
     MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
         orderNo: '${Random().nextInt(1000)}',
-        amount: double.parse(widget.amount),
+        amount: 1,
         currency: 'INR',
         transactionType: 'SALE',
         channel: 'MOBILE',
@@ -135,7 +135,7 @@ class _UserInputPageState extends State<UserInputPage>
         failureUrl: widget.failurl,
         countryCode: 'IND',
         pgDetails:'|DC||',
-        customerDetails:'$name|$email|$mobile| |Y',
+        customerDetails:'$name|$email|$mobile||Y',
         cardDetails:'||||',
         billDetails:'||||',
         shipDetails:'||||||',
@@ -173,10 +173,10 @@ class _UserInputPageState extends State<UserInputPage>
       String udf3 ,
       String udf4 ,
       String udf5 ) {
+    print('$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
     Utility.showSnackBarMessage(
         state: _scaffoldKey.currentState,
-        message:
-        '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
+        message: '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
   }
 
 
@@ -189,6 +189,7 @@ class _UserInputPageState extends State<UserInputPage>
   @override
   void onPaymentComplete(String orderID, String transactionID, String paymentID,
       String paymentStatus, String date, String time, String paymode ,String amount , String udf1 , String udf2 , String udf3 , String udf4 , String udf5 ) {
+    print('$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode-- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
     Utility.showSnackBarMessage(
         state: _scaffoldKey.currentState,
         message:

@@ -2808,7 +2808,7 @@ class _DealerProfileState extends State<DealerProfile> {
                               ],
                             ),
                           ),
-                          Container(
+                         /* Container(
                             padding: EdgeInsets.only(top: 5, bottom: 5),
                             decoration: BoxDecoration(),
                             child: Column(
@@ -2968,7 +2968,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 ),
                               ],
                             ),
-                          ),
+                          ),*/
                         ],
                       ),
                     ),

@@ -1477,6 +1477,19 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                             }
 
+                            if(paymentMode1 == "Online Transfer"){
+
+                              setState(() {
+                                inputVisible = false;
+                                textVisible = true;
+                              });
+
+                              generateUniqueId();
+
+
+                            }
+
+
 
                           },
                           color: SecondaryColor,

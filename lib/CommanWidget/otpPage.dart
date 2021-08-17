@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/numeric_pad.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -13,6 +15,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
+import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -32,10 +35,12 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
   String code = "";
   bool _isloading = false;
-  String netname,ipadd;
+  String netname,ipadd,modelname,androidid;
 
 
   String roll1 = "";
+  Position _currentPosition;
+  String lat,long,city,address,postcode;
 
 
   void userRoll() async{
@@ -52,18 +57,13 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
   }
 
-
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userRoll();
-
+    getCurrentLocation();
   }
-
-
-
 
 
   Future<void> _executeLogin(String otp) async {
@@ -80,6 +80,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       flutterStorage.addNewItem('userId', response['userId']);
 
       authtask();
+
     } catch (e) {
 
       setState(() {
@@ -112,24 +113,11 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
     try{
 
-      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-      var modelname = androidDeviceInfo.model;
-      var andid = androidDeviceInfo.androidId;
-
-      final prefs = await SharedPreferences.getInstance();
-      String lat = prefs.getString('lat');
-      String long = prefs.getString('long');
-      String city = prefs.getString('city');
-      String address = prefs.getString('add');
-      String postcode = prefs.getString('post');
-
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/api/data/authenticate", {
         "Devicetoken": "testing",
-        "ImeiNo": andid,
+        "ImeiNo": androidid,
         "Latitude": lat,
         "Longitude": long,
         "ModelNo": modelname,
@@ -145,7 +133,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
           'Accept': 'application/json',
           'Authorization': 'Bearer $token',
         },
-      // ignore: missing_return
+        // ignore: missing_return
       ).timeout(Duration(seconds: 30), onTimeout: (){
         setState(() {
           _isloading = false;
@@ -260,7 +248,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    // ignore: missing_return
+      // ignore: missing_return
     ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
         _isloading = false;
@@ -408,12 +396,21 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
                               });
 
-                              final interfaces = await NetworkInterface.list(type: InternetAddressType.IPv4, includeLinkLocal: true);
-                              NetworkInterface interface = interfaces.firstWhere((element) => ! (element.name == "tun0" || element.name == "wlan0"));
-                              netname = interface.name;
-                              ipadd = interface.addresses.first.address;
+                              final prefs = await SharedPreferences.getInstance();
+                              var dd= IpHelper().getCurrentLocation();
+                              var hu= IpHelper().getconnectivity();
+                              var hdddu= IpHelper().getLocalIpAddress();
+
+                              DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                              AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                              modelname = androidDeviceInfo.model;
+                              androidid = androidDeviceInfo.androidId;
+                              netname = prefs.getString('conntype');
+                              ipadd = prefs.getString('ipaddress');
 
                               _executeLogin(code);
+
                             },
                             child: _isloading
                                 ? Center(child: SizedBox(
@@ -493,4 +490,43 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       ),
     );
   }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+
+
+      });
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
 }

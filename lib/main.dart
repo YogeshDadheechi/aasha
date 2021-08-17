@@ -23,6 +23,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'CommanWidget/dialogBox.dart';
+import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
 
 
@@ -404,7 +405,12 @@ class _permissionsState extends State<permissions> {
   }
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Center(child: CircularProgressIndicator(
+      valueColor:
+      AlwaysStoppedAnimation<Color>(
+          SecondaryColor),
+      strokeWidth: 2,
+    ),);
   }
 
 

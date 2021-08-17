@@ -215,7 +215,7 @@ class _State extends State<LoginPage> {
 
           final snackBar2 = SnackBar(
             backgroundColor: Colors.red[900],
-            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -505,7 +505,7 @@ class _State extends State<LoginPage> {
                                             height: 10,
                                             width: 40,
                                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                          ),) : Text("SUBMIT",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                                       ),
                                     ],
                                   )
@@ -567,7 +567,7 @@ class _State extends State<LoginPage> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Forgot SuccessFully",
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
@@ -584,7 +584,7 @@ class _State extends State<LoginPage> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: "Something Went Wrong",
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.dangerous,
                 onpress: () {
                   setState(() {

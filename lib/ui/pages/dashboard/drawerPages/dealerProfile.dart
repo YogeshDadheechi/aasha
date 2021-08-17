@@ -582,7 +582,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -599,7 +599,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -650,7 +650,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -667,7 +667,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -718,7 +718,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -735,7 +735,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -785,7 +785,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -802,7 +802,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -853,7 +853,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -870,7 +870,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -921,7 +921,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -938,7 +938,7 @@ class _DealerProfileState extends State<DealerProfile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -3037,7 +3037,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                               });
                                             },
-                                            child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                           ),
                                         ),
                                         SizedBox(width: 3,),
@@ -3950,7 +3950,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                           });
                                         },
-                                        child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                       ),
                                     ),
                                     Container(

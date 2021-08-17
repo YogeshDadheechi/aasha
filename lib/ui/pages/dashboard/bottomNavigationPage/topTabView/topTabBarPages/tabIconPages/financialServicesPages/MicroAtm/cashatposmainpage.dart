@@ -193,12 +193,13 @@ class _CashatposPageState extends State<CashatposPage> {
     getCurrentLocation();
   }
 
-  final snackBar = SnackBar(
-    content: Text('Amount Should be Equal or more then \u{20B9} 201 !',style: TextStyle(color: Colors.yellowAccent),),
-  );
+  
 
   @override
   Widget build(BuildContext context) {
+    final snackBar = SnackBar(
+      content: Text(getTranslated(context, 'Amount Should'),style: TextStyle(color: Colors.yellowAccent),),
+    );
     return Material(
       child: SafeArea(
         child: Scaffold(
@@ -244,7 +245,7 @@ class _CashatposPageState extends State<CashatposPage> {
                               child: Image.asset('assets/pngImages/cashPos.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Cash & Posh",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'cashposh'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -256,7 +257,7 @@ class _CashatposPageState extends State<CashatposPage> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
@@ -277,14 +278,14 @@ class _CashatposPageState extends State<CashatposPage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("1 CASH & POS is a better method of cash withdrawal of 200 to 2000 amount as compared to M-ATM and also its transactions are not counted in the ATM monthly limit.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '1 CASH'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '2 CASH'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
@@ -375,7 +376,7 @@ class _CashatposPageState extends State<CashatposPage> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Transaction Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),),
                     ),
                     GestureDetector(
                       onTap: (){
@@ -397,7 +398,7 @@ class _CashatposPageState extends State<CashatposPage> {
                               color: Colors.white
 
                           ),
-                          child: Text("Withdraw",style: TextStyle(color: PrimaryColor))
+                          child: Text(getTranslated(context, 'Withdraw'),style: TextStyle(color: PrimaryColor))
                       ),
                     )
                   ],

@@ -123,7 +123,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Aeps",
+        topText:getTranslated(context, 'Aeps'),
         selectedItemName: "Service Active",
       ),
       body: Container(
@@ -241,7 +241,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text("SUBMIT OTP",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Submit Otp'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                             ),
                           ],
                         )

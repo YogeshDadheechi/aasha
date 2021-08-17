@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 
 import '../../../../../../dashboard.dart';
@@ -172,7 +173,7 @@ class _AepsekycState extends State<Aepsekyc> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Aeps",
+        topText:getTranslated(context, 'Aeps'),
         selectedItemName: "E-Kyc",
       ),
       body: Container(
@@ -235,7 +236,7 @@ class _AepsekycState extends State<Aepsekyc> {
                               Navigator.of(context).pop();
 
                             },
-                            child: Text("CANCLE",style: TextStyle(color: Colors.white),),
+                            child: Text(getTranslated(context, 'Cancle'),style: TextStyle(color: Colors.white),),
                           ),
                         ),
                         Container(
@@ -334,7 +335,7 @@ class _AepsekycState extends State<Aepsekyc> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("SUBMIT OTP",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Submit Otp'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       )

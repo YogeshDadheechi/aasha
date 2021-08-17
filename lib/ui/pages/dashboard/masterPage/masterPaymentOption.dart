@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 
 import 'masterRequestToAdmin.dart';
@@ -433,7 +434,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                   child: Row(
                     children: [
                       BackButtons(
-                        btnText: "back",
+                        btnText: getTranslated(context, 'back'),
                       ),
                     ],
                   ),

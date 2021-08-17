@@ -160,7 +160,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: "Register Successfully!!",
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));},
@@ -260,7 +260,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                           margin: EdgeInsets.only(top: 10),
                           child: Center(
                               child: Text(
-                                "Register New Remitter",
+                                getTranslated(context, 'Register New Remitter'),
                                 style: TextStyle(fontSize: 16,color: Colors.white),
                               )),
                         ),
@@ -283,7 +283,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                                   Container(
                                       margin: EdgeInsets.only(bottom: 2),
                                       child: Icon(Icons.check_circle,color: SecondaryColor,size: 14,)),
-                                  Text(" Remitter Mobile Number".toUpperCase(),
+                                  Text(getTranslated(context, 'Remitter Mobile Number'),
                                     textAlign: TextAlign.left,
                                     style: TextStyle(fontSize: 12,color: PrimaryColor),),
                                 ],
@@ -324,7 +324,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                                         margin: EdgeInsets.only(bottom: 2),
                                         child: Icon(Icons.check_circle,color:SecondaryColor,size: 14,)),
                                     Flexible(
-                                      child: Text(" Remitter Name".toUpperCase(),
+                                      child: Text(getTranslated(context, 'Remitter Name'),
                                         textAlign: TextAlign.left,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(fontSize: 12,color: PrimaryColor),),
@@ -361,7 +361,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                         Container(
                           alignment: Alignment.centerLeft,
                           margin: EdgeInsets.only(left: 10,right: 10,top: 12),
-                          child: Text("Enter Remitter Name"),
+                          child: Text(getTranslated(context, 'Enter Remitter Name')),
                         ),
                         Container(
                           clipBehavior: Clip.none,
@@ -401,7 +401,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                                         right: 16,
                                         top: 14.5,
                                         bottom: 14.5),
-                                    hintText: "Enter Remitter Name",
+                                    hintText: getTranslated(context, 'Enter Remitter Name'),
                                     labelStyle: labelStyle,
                                     fillColor: Colors.white,
                                     hintStyle: labelStyle,
@@ -426,7 +426,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                                               EdgeInsets.zero),
                                         ),
                                         child: Text(
-                                          "Next".toUpperCase(),
+                                          getTranslated(context, 'Next'),
                                           style: TextStyle(color: Colors.white),
                                         ),
                                         onPressed: (){
@@ -654,7 +654,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                             ),
                           ],
                         ),
@@ -679,7 +679,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                         children: [
                           Container(
                             child: BackButtons(
-                              btnText: "Back",
+                              btnText: getTranslated(context, 'back'),
                             )
                           ),
                           Visibility(
@@ -687,7 +687,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                             child: Container(
                               margin: EdgeInsets.only(left: 15),
                               child: TextButtons(
-                                buttonText: "Resend OTP",
+                                buttonText: getTranslated(context, 'Resend OTP'),
                                 textButtonText: "",
                                 onPressed: () {},
                               ),

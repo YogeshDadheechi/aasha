@@ -7,6 +7,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterPaymentOption.dart';
 
 class MasterPurchaseOrder extends StatefulWidget {
@@ -39,7 +40,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -170,7 +171,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                   child: InputTextField(
                     controller: amountController,
                     keyBordType: TextInputType.number,
-                    label: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     hint: "Enter Amount",
                     onChange: (String val) {
                       if (val.length > 0) {
@@ -295,7 +296,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -364,7 +365,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);

@@ -101,7 +101,7 @@ class _registervm30State extends State<registervm30> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: "",
-          selectedItemName: "Device Register",
+          selectedItemName: getTranslated(context, 'Device Register'),
         ),
         body: Column(
           children: [
@@ -109,7 +109,7 @@ class _registervm30State extends State<registervm30> {
                 margin: EdgeInsets.only(top: 10,right: 10,left: 20),
                 child: Row(
                   children: [
-                    Text("Merchant Approved Successfully",style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
+                    Text(getTranslated(context, 'Merchant Approved Successfully'),style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
                     SizedBox(
                       width: 10,
                     ),
@@ -157,7 +157,7 @@ class _registervm30State extends State<registervm30> {
                   }
 
                 },
-                btnText: Text("Active Device",style: TextStyle(color: Colors.white),),
+                btnText: Text(getTranslated(context, 'Active Device'),style: TextStyle(color: Colors.white),),
               ),
             )
           ],

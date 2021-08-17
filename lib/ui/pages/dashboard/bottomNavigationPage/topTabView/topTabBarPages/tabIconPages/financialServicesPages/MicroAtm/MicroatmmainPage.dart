@@ -263,7 +263,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
@@ -406,7 +406,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             ),
                             color: Colors.white
                           ),
-                          child: Text("Cash & Pos",style: TextStyle(color: PrimaryColor))
+                          child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor))
                       ),
                     )
                   ],

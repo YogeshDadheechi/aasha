@@ -588,7 +588,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: Colors.white,fontSize: 12),),
                                       ],
                                     )
                                 ),
@@ -612,7 +612,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: Colors.white,fontSize: 12)),
                                       ],
                                     )
                                 ),
@@ -655,7 +655,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -831,7 +831,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Check-Bal.png',
-        topText: "Aeps",
+        topText:getTranslated(context, 'Aeps'),
         selectedItemName: "Balance Check",
       ),
       body: Container(
@@ -863,7 +863,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                         child: Center(
                           child: Column(
                             children: [
-                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
+                              Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
                             ],
                           ),
@@ -904,7 +904,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text(getTranslated(context, 'DEVICE CONNECTED'),style: TextStyle(fontSize: 16,color: SecondaryColor),),
                               Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
                             ],
                           ),
@@ -918,7 +918,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
-                    label: "Enter Aadhar Number",
+                    label: getTranslated(context, 'Enter Aadhar Number'),
                     errorText:  _validate ? '' : null,
                     controller: aadharnum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -945,7 +945,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Mobile Number",
+                    label:getTranslated(context, 'Enter Mobile Number'),
                     errorText:  _validate2 ? '' : null,
                     controller: mobilenum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -974,7 +974,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Consumer Name",
+                    label: getTranslated(context, 'Enter Consumer Name'),
                     controller: consumername,
                     errorText:  _validate3 ? '' : null,
                     obscureText: false,
@@ -1031,7 +1031,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         final snackBar = SnackBar(
                           backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          content: Text(getTranslated(context, 'Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -1044,7 +1044,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         final snackBar1 = SnackBar(
                           backgroundColor: Colors.red[900],
-                          content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar1);
@@ -1057,7 +1057,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         final snackBar2 = SnackBar(
                           backgroundColor: Colors.red[900],
-                          content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          content: Text(getTranslated(context, 'Enter Name'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1067,7 +1067,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         final snackBar3 = SnackBar(
                           backgroundColor: Colors.red[900],
-                          content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                          content: Text(getTranslated(context, 'Select Your Bank'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar3);
@@ -1101,7 +1101,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Check Balance",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                            ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                         ),
                       ],
                     ),
@@ -1143,7 +1143,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                   ),
                                   color: SecondaryColor
                               ),
-                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
+                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
                       ),

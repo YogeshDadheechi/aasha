@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -119,8 +120,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Info",
-        selectedItemName: "Money Transfer",
+        topText: getTranslated(context, 'Selected Info'),
+        selectedItemName:getTranslated(context, 'Money Transfer'),
       ),
       body: Container(
         child: SingleChildScrollView(
@@ -138,7 +139,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
-                              child: Text("Enter Remitter Registered Number",
+                              child: Text(getTranslated(context, 'Enter Remitter Registered Number'),
                                   style: style),
                             ),
                           ],
@@ -184,7 +185,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                                       right: 16,
                                       top: 14.5,
                                       bottom: 14.5),
-                                  hintText: "Enter 10 Digit Mobile Number",
+                                  hintText: getTranslated(context, 'Enter 10 Digit Mobile Number'),
                                   labelStyle: labelStyle,
                                   fillColor: Colors.white,
                                   hintStyle: labelStyle,
@@ -264,7 +265,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                                           visible: onTap,
                                           maintainSize: false,
                                           child: Text(
-                                            "Next".toUpperCase(),
+                                            getTranslated(context, 'Next'),
                                             style: TextStyle(color: Colors.white),
                                           ),
                                         ),
@@ -293,8 +294,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                         height: 1,
                         color: SecondaryColor,
                       )),
-                      Text(
-                        " Very Important Notice ",
+                      Text(getTranslated(context, 'Very Important Notice'),
                         style: TextStyle(color: Colors.red, fontSize: 18),
                       ),
                       Expanded(
@@ -324,7 +324,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                           ),
                           Flexible(
                             child: Text(
-                              " You can transfer money to any bank account through NEFT (National Electronic Funds Transfer) or IMPS (Immediate Fund Transfer Service) for your business purpose, Salaries and Others.",
+                              getTranslated(context, 'first'),
                               style:
                                   TextStyle(color: PrimaryColor, fontSize: 15),
                               overflow: TextOverflow.clip,
@@ -349,7 +349,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                           ),
                           Flexible(
                             child: Text(
-                              " Please note, re-verify the account number before payment transfer, otherwise choose the account verification system as it is not possible to refund the wrong transfer amount.",
+                              getTranslated(context, 'secondNotice'),
                               style:
                                   TextStyle(color: PrimaryColor, fontSize: 15),
                               overflow: TextOverflow.clip,
@@ -374,7 +374,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                           ),
                           Flexible(
                             child: Text(
-                              " About 0.5% to 5.00% of transactions are pending due to some banking failure. Normally the pending transactions are settled by the bank within three banking days but some transactions are successful but not credited to the beneficiary bank sub wallet (customer account) then the beneficiary has to visit the bank branch and showing the UTR number and confirmation Mail, please inform the beneficiary about it in advance.",
+                              getTranslated(context, 'thNotice'),
                               style:
                                   TextStyle(color: PrimaryColor, fontSize: 15),
                               overflow: TextOverflow.clip,

@@ -348,10 +348,10 @@ class _permissionsState extends State<permissions> {
             context: context,
             builder: (BuildContext context) {
               return updatedialog(
-                buttonText: "Update",
+                buttonText:getTranslated(context, "Update"),
                 color: Colors.red,
                 description: "You have old version app so please update your app ",
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 newversion: "New v 1.0.1",
                 oldversion: "Old v 1.0.0",

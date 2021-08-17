@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToDistributor.dart';
@@ -534,7 +535,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                   child: Row(
                     children: [
                       BackButtons(
-                        btnText: "back",
+                        btnText: getTranslated(context, 'back'),
                       ),
                     ],
                   ),

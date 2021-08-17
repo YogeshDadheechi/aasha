@@ -397,7 +397,7 @@ class _DmtPayState extends State<DmtPay> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/money-transfer.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Money Transfer",
+          selectedItemName:getTranslated(context, 'Money Transfer'),
         ),
         body: SingleChildScrollView(
           child: Column(
@@ -428,7 +428,7 @@ class _DmtPayState extends State<DmtPay> {
 
                                     SizedBox(
                                       width: 24,
-                                      child: widget.mode == "IMPS" ? Image(
+                                      child: widget.mode == getTranslated(context, 'IMPS') ? Image(
                                         image: AssetImage("assets/pngImages/money-transfer.png",),
                                       ): Icon(Icons.account_balance_sharp,color: PrimaryColor,size: 22,),
                                     ),
@@ -447,7 +447,7 @@ class _DmtPayState extends State<DmtPay> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text("IFS Code".toUpperCase(),
+                                      Text(getTranslated(context, 'IFS Code'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 11,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Text(widget.ifscc,textAlign: TextAlign.left,
@@ -474,11 +474,11 @@ class _DmtPayState extends State<DmtPay> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text("Bank : ".toUpperCase(),
+                                Text(getTranslated(context, 'Bank'),
                                   textAlign: TextAlign.left,
                                   style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                 Flexible(
-                                  child: Text(widget.bankname,textAlign: TextAlign.left,
+                                  child: Text(" : " + widget.bankname,textAlign: TextAlign.left,
                                     style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -500,9 +500,16 @@ class _DmtPayState extends State<DmtPay> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text("A/c : " +widget.accnum.toUpperCase(),
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                Row(
+                                  children: [
+                                    Text(getTranslated(context, 'Ac'),
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                    Text(" : " +widget.accnum.toUpperCase(),
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                  ],
+                                ),
                                 Expanded(
                                   child: Text(widget.name,textAlign: TextAlign.right,
                                     style: TextStyle(
@@ -529,10 +536,10 @@ class _DmtPayState extends State<DmtPay> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Container(
-                              width: 41,
+                              width: 76,
                               child: Row(
                                 children: [
-                                  Text("ID",style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
+                                  Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
                                   Icon(Icons.play_arrow_outlined,color: Colors.white,),
                                 ],
                               ),
@@ -558,8 +565,7 @@ class _DmtPayState extends State<DmtPay> {
                                       });
                                     },
                                   ),
-                                  Text(
-                                    'Aadhaar'.toUpperCase(),
+                                  Text(getTranslated(context, 'Aadhaar'),
                                     style: new TextStyle(fontSize: 12,color: Colors.white),
                                   ),
                                 ],
@@ -587,8 +593,7 @@ class _DmtPayState extends State<DmtPay> {
                                       });
                                     },
                                   ),
-                                  Text(
-                                    'Pancard'.toUpperCase(),
+                                  Text(getTranslated(context, 'pancard'),
                                     style: new TextStyle(
                                         fontSize: 12,
                                         color: Colors.white
@@ -620,8 +625,7 @@ class _DmtPayState extends State<DmtPay> {
                                     });
                                   },
                                 ),
-                                Text(
-                                  'None'.toUpperCase(),
+                                Text(getTranslated(context, 'none'),
                                   style: new TextStyle(fontSize: 12,color: Colors.white),
                                 )
                               ],
@@ -637,7 +641,7 @@ class _DmtPayState extends State<DmtPay> {
                   SizedBox(height: 10,),
                   Container(
                     child: InputTextField(
-                      label: "Enter Amount",
+                      label: getTranslated(context, 'Enter Amount'),
                       obscureText: true,
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       maxLength: 5,
@@ -672,7 +676,7 @@ class _DmtPayState extends State<DmtPay> {
                   ),
                   Container(
                     child: InputTextField(
-                      label: "Re - Enter Amount",
+                      label: getTranslated(context, 'Re-Enter Amount'),
                       controller:reamount,
                       errorText:  _validate ? '' : null,
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -711,7 +715,7 @@ class _DmtPayState extends State<DmtPay> {
                   ),
                   Container(
                     child: InputTextField(
-                      label: "Enter Service Fee",
+                      label: getTranslated(context, 'Enter Service Fee'),
                       obscureText: false,
                       maxLength: 3,
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -751,7 +755,7 @@ class _DmtPayState extends State<DmtPay> {
                     visible: aasharvis,
                     child: Container(
                       child: InputTextField(
-                        label: "Enter Aadhaar Number",
+                        label:getTranslated(context, 'Enter Aadhaar Number'),
                         inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: aadharcard,
                         maxLength: 12,
@@ -787,7 +791,7 @@ class _DmtPayState extends State<DmtPay> {
                     visible: panvisi,
                     child: Container(
                       child: InputTextField(
-                        label: "Enter Pan Number",
+                        label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
                         inputFormatter: [ WhitelistingTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
@@ -824,7 +828,7 @@ class _DmtPayState extends State<DmtPay> {
                     ),),
                   Container(
                     child: InputTextField(
-                      label: "Enter Transaction PIN",
+                      label: getTranslated(context, 'Enter Transaction PIN'),
                       checkenable: trnoin,
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       obscureText: false,
@@ -879,7 +883,7 @@ class _DmtPayState extends State<DmtPay> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Valid Aadhar Number",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -887,7 +891,7 @@ class _DmtPayState extends State<DmtPay> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Valid Pan Card Number",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Valid Pan Card Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -902,7 +906,7 @@ class _DmtPayState extends State<DmtPay> {
 
                             final snackBar2 = SnackBar(
                               backgroundColor: Colors.red[900],
-                              content: Text("Enter Same Amount !!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                              content: Text(getTranslated(context, 'Enter Same Amount'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                             );
 
                             ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -911,7 +915,7 @@ class _DmtPayState extends State<DmtPay> {
 
                             final snackBar2 = SnackBar(
                               backgroundColor: Colors.red[900],
-                              content: Text("Please Enter Valid Amount!!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                              content: Text(getTranslated(context, 'Please Enter Valid Amount'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                             );
 
                             ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -922,7 +926,7 @@ class _DmtPayState extends State<DmtPay> {
 
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
-                                content: Text("Please Enter Valid Aadhar Number",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                content: Text(getTranslated(context, 'Please Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                               );
 
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -931,7 +935,7 @@ class _DmtPayState extends State<DmtPay> {
 
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
-                                content: Text("Please Enter Valid Pan Card Number",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                content: Text(getTranslated(context, 'Please Enter Valid Pan Card Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                               );
 
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -964,7 +968,7 @@ class _DmtPayState extends State<DmtPay> {
                               final snackBar2 = SnackBar(
                                 backgroundColor: Colors.red[900],
                                 content: Text(
-                                    "Aadhar or Pan Number is Required When Amount is Greater than \u{20B9} 24999 /-",
+                                    getTranslated(context, 'aadhaarpanrequired'),
                                     style: TextStyle(
                                         color: Colors.yellowAccent),
                                     textAlign: TextAlign.center),

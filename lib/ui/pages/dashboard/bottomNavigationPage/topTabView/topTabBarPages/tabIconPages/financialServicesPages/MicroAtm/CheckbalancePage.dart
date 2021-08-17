@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -139,7 +140,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                               child: Image.asset('assets/pngImages/Check-Bal.png',width: 50,),
                             ),
                             SizedBox(height: 5,),
-                            Text("Micro ATM Check Balance",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Micro ATM Check Balance'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -163,14 +164,14 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("1 Use check balance only when needed because it gets added to the monthly transaction of the bank,if you have done any transaction before then you can also check the outstanding amount from its history.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '1matm'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '2mtm'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
@@ -200,7 +201,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   child: _isloading ? Center(child: SizedBox(
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) : Text("Check Balance",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                  ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                               ),
                             ],
                           ),
@@ -219,7 +220,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
                     ),
                     Row(
                       children: [
@@ -242,7 +243,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Cash & Pos",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
                           ),
                         ),
                         SizedBox(
@@ -266,7 +267,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
                           ),
                         )
                       ],

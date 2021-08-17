@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/financialServices.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
@@ -80,21 +81,21 @@ class _paymentresponseState extends State<paymentresponse> {
                                 child: Container(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(50),
-                                    color: widget.status == "Failed" ? Colors.red:Colors.transparent,
+                                    color: widget.status == getTranslated(context, 'Failed') ? Colors.red:Colors.transparent,
                                   ),
-                                  child: widget.status == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 50,):widget.status == "Failed" ? Icon(Icons.close_rounded,color: Colors.white,size: 50,):Icon(Icons.info,color: Colors.yellow,size: 50,),
+                                  child: widget.status == getTranslated(context, 'Success') ? Icon(Icons.check_circle,color: Colors.green,size: 50,):widget.status == getTranslated(context, 'Failed') ? Icon(Icons.close_rounded,color: Colors.white,size: 50,):Icon(Icons.info,color: Colors.yellow,size: 50,),
                                 ),
                               ),
                             ),
                             Container(
                               margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                               padding: EdgeInsets.only(top: 0,bottom: 0,right: 10,left: 10),
-                              child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 32,fontWeight: FontWeight.bold,color:widget.status == "Failed" ? Colors.red:widget.status == "Success" ? Colors.green:Colors.yellow),),
+                              child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 32,fontWeight: FontWeight.bold,color:widget.status == getTranslated(context, 'Failed') ? Colors.red:widget.status == getTranslated(context, 'Success') ? Colors.green:Colors.yellow),),
                             ),
                             Container(
                               height: 2,
                               margin: EdgeInsets.only(top: 10,left: 18,right: 18),
-                              color: widget.status == "Success" ? Colors.green : widget.status == "Failed" ? SecondaryColor:Colors.yellow,
+                              color: widget.status == getTranslated(context, 'Success') ? Colors.green : widget.status == getTranslated(context, 'Failed') ? SecondaryColor:Colors.yellow,
                             ),
                             Container(
                               alignment: Alignment.centerLeft,
@@ -123,7 +124,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("A/C Number :".toUpperCase(),
+                                      Text(getTranslated(context, 'Account No'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -147,7 +148,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("A/C Holder :".toUpperCase(),
+                                      Text(getTranslated(context, 'acHolder'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -169,7 +170,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("Bank :".toUpperCase(),
+                                      Text(getTranslated(context, 'Bank'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -193,7 +194,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("IFSC :".toUpperCase(),
+                                      Text(getTranslated(context, 'IFSC'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -216,7 +217,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("Amount :".toUpperCase(),
+                                      Text(getTranslated(context, 'Amount'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -239,7 +240,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("Service Fee :".toUpperCase(),
+                                      Text(getTranslated(context, 'Enter Service Fee'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -262,7 +263,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text("Date & Time :".toUpperCase(),
+                                      Text(getTranslated(context, 'Date & Time'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -284,7 +285,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text("BankRRN :".toUpperCase(),
+                                      Text(getTranslated(context, 'Bank RRN'),
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(
@@ -338,7 +339,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                   context, MaterialPageRoute(builder: (context) => RegisterSenderPage()),);
 
                               },
-                              child: Text("Pay Again".toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 14),),
+                              child: Text(getTranslated(context, 'Pay Again'),style: TextStyle(color: Colors.white,fontSize: 14),),
                             ),
                           ),
                           SizedBox(width: 5,),

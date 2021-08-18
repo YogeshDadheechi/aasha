@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:safexpay/constants/strings.dart';
@@ -86,7 +87,6 @@ class _UserInputPageState extends State<UserInputPage>
     _safeXPayPaymentCallbackObservable = SafeXPayPaymentCallbackObservable();
     _safeXPayPaymentCallbackObservable.register(this);
 
-    paymode();
   }
 
   @override
@@ -148,17 +148,198 @@ class _UserInputPageState extends State<UserInputPage>
 
   }
 
+  String paymentid = "";
+  String statuss = "";
+  String transactionid = "";
+  String errormsz = "";
+  bool responsesucc =false;
+  bool responsefild =false;
+
   @override
   Widget build(BuildContext context) {
-    return Center(child: CircularProgressIndicator(
-      valueColor:
-      AlwaysStoppedAnimation<Color>(
-          SecondaryColor),
-      strokeWidth: 2,
-    ),);
+    return Material(
+      child: SafeArea(
+          child: Container(
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(top: 15,bottom: 15,),
+                  decoration: BoxDecoration(
+                    color:PrimaryColor.withOpacity(0.9),),
+                  child:Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        alignment: Alignment.center,
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 120,
+                              width: 120,
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                  border: Border.all(
+                                    width: 1,
+                                    color: Colors.white,
+                                  ),
+                                  borderRadius: const BorderRadius.all(
+                                    const Radius.circular(100),
+                                  ),
+                                  color: Colors.white
+                              ),
+                              child: Image.asset('assets/pngImages/netBanking.png'),
+                            ),
+                            SizedBox(height: 5,),
+                            Text("Net Banking",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Text("Amount: " + widget.amount,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                Visibility(
+                  visible: responsesucc,
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                              margin: EdgeInsets.only(top: 30),
+                              width:50,
+                              height:50,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color:Colors.green
+                              ),
+                              child: Icon(Icons.check,color:Colors.white,size: 30,))
+                        ],
+                      ),
+                      SizedBox(height: 20,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text("Transcation Response",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                      SizedBox(height: 10,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Status",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                          Text(statuss,style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                      SizedBox(height: 10,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Transaction Id",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                          Text(transactionid,style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                      SizedBox(height: 10,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Payment Id",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                          Text(paymentid,style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                      SizedBox(height: 10,),
+                    ],
+                  ),
+
+                ),
+                Visibility(
+                  visible: responsefild,
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                              margin: EdgeInsets.only(top: 30),
+                              width:50,
+                              height:50,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.red,
+                              ),
+                              child: Icon( Icons.cancel,color:Colors.white,size: 30,))
+                        ],
+                      ),
+                      SizedBox(height: 20,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text("Transcation Response",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                      SizedBox(height: 10,),
+                      Container(
+                        margin: EdgeInsets.only(top: 20),
+                        child: Text(errormsz,style: TextStyle(fontSize: 20,color: Colors.red),),
+                      ),
+                      SizedBox(height: 10,),
+                    ],
+                  ),
+
+                ),
+
+                Row(
+                  children: [
+                    Expanded(
+                        child: MainButton(
+                          color: SecondaryColor,
+                          onPressed: () {
+                            paymode();
+                          },
+                          btnText: "Pay",
+                        )
+                    )
+                  ],
+                )
+
+              ],
+            ),
+          )
+      ),
+    );
   }
 
   @override
+  void onInitiatePaymentFailure(String errorMessage) {
+    // TODO: implement onInitiatePaymentFailure
+    setState(() {
+      errormsz = errorMessage;
+      responsesucc = false;
+      responsefild = true;
+    });
+  }
+
+  @override
+  void onPaymentCancelled() {
+    // TODO: implement onPaymentCancelled
+  }
+
+  @override
+  void onPaymentComplete(String orderID, String transactionID, String paymentID, String paymentStatus) {
+    // TODO: implement onPaymentComplete
+    setState(() {
+      transactionid = transactionID;
+      paymentid = paymentID;
+      statuss = paymentStatus;
+      responsesucc = true;
+      responsefild = false;
+    });
+  }
+
+  /*@override
   void onInitiatePaymentFailure(
       String orderID,
       String transactionID,
@@ -192,7 +373,7 @@ class _UserInputPageState extends State<UserInputPage>
         state: _scaffoldKey.currentState,
         message:
         '$orderID -- $transactionID -- $paymentID -- $paymentStatus -- $date -- $time -- $paymode -- $amount -- $udf1 -- $udf2 -- $udf3 -- $udf4 -- $udf5');
-  }
+  }*/
 }
 
 class NextPage extends StatelessWidget {

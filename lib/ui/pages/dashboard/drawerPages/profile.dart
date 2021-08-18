@@ -128,7 +128,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -295,7 +295,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -651,7 +651,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -674,7 +674,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -693,7 +693,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -737,7 +737,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -760,7 +760,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -779,7 +779,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -823,7 +823,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -847,7 +847,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -866,7 +866,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -910,7 +910,7 @@ class _ProfileState extends State<Profile> {
       setState(() {
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       });
@@ -933,7 +933,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -952,7 +952,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -996,7 +996,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1019,7 +1019,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -1038,7 +1038,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -1082,7 +1082,7 @@ class _ProfileState extends State<Profile> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1106,7 +1106,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -1125,7 +1125,7 @@ class _ProfileState extends State<Profile> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -3044,7 +3044,7 @@ class _ProfileState extends State<Profile> {
 
                                               });
                                             },
-                                            child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                           ),
                                         ),
                                         SizedBox(width: 3,),
@@ -3957,7 +3957,7 @@ class _ProfileState extends State<Profile> {
 
                                           });
                                         },
-                                        child:Text("close",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                       ),
                                     ),
                                     Container(

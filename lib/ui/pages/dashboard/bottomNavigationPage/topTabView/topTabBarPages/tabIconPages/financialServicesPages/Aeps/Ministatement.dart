@@ -673,7 +673,7 @@ class _MinistatementState extends State<Ministatement> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: Colors.white,fontSize: 12),),
                                       ],
                                     )
                                 ),
@@ -697,7 +697,7 @@ class _MinistatementState extends State<Ministatement> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: Colors.white,fontSize: 12)),
                                       ],
                                     )
                                 ),
@@ -742,7 +742,7 @@ class _MinistatementState extends State<Ministatement> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -902,7 +902,7 @@ class _MinistatementState extends State<Ministatement> {
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Mini-ststment.png',
-        topText: "Aeps",
+        topText:getTranslated(context, 'Aeps'),
         selectedItemName: "Mini-Statement",
       ),
       body: Container(
@@ -933,7 +933,7 @@ class _MinistatementState extends State<Ministatement> {
                         child: Center(
                           child: Column(
                             children: [
-                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
+                              Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
                             ],
                           ),
@@ -974,7 +974,7 @@ class _MinistatementState extends State<Ministatement> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text(getTranslated(context, 'DEVICE CONNECTED'),style: TextStyle(fontSize: 16,color: SecondaryColor),),
                               Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
                             ],
                           ),
@@ -988,7 +988,7 @@ class _MinistatementState extends State<Ministatement> {
                 SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
-                    label: "Enter Aadhar Number",
+                    label: getTranslated(context, 'Enter Aadhar Number'),
                     errorText:  _validate ? '' : null,
                     controller: aadharnum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -1015,7 +1015,7 @@ class _MinistatementState extends State<Ministatement> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Mobile Number",
+                    label:getTranslated(context, 'Enter Mobile Number'),
                     errorText:  _validate2 ? '' : null,
                     controller: mobilenum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -1044,7 +1044,7 @@ class _MinistatementState extends State<Ministatement> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Consumer Name",
+                    label: getTranslated(context, 'Enter Consumer Name'),
                     controller: consumername,
                     errorText:  _validate3 ? '' : null,
                     obscureText: false,
@@ -1101,7 +1101,7 @@ class _MinistatementState extends State<Ministatement> {
 
                       final snackBar = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                       );
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -1114,7 +1114,7 @@ class _MinistatementState extends State<Ministatement> {
 
                       final snackBar1 = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                       );
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar1);
@@ -1127,7 +1127,7 @@ class _MinistatementState extends State<Ministatement> {
 
                       final snackBar2 = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Enter Name'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                       );
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1137,7 +1137,7 @@ class _MinistatementState extends State<Ministatement> {
 
                       final snackBar3 = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Select Your Bank'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                       );
 
                       ScaffoldMessenger.of(context).showSnackBar(snackBar3);
@@ -1212,7 +1212,7 @@ class _MinistatementState extends State<Ministatement> {
                                   ),
                                   color: SecondaryColor
                               ),
-                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
+                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
                       ),

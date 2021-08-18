@@ -224,7 +224,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                   height: 20,
                 ),
                 Container(
-                  child: Text("Your Merchant Status is Pending",style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 20),),
+                  child: Text(getTranslated(context, 'mrstatus'),style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 20),),
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
@@ -234,7 +234,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
                       statuscheck();
                     },
-                    btnText: Text("Check Status",style: TextStyle(color: Colors.white),),
+                    btnText: Text(getTranslated(context, 'Check Status'),style: TextStyle(color: Colors.white),),
                   ),
                 )
               ],
@@ -244,11 +244,11 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
             children: [
               Container(
                 margin: EdgeInsets.only(top: 10),
-                child: Text("Check Your name and pancard No.",style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 20),),
+                child: Text(getTranslated(context, 'panstatus'),style: TextStyle(color:SecondaryColor,fontWeight: FontWeight.bold,fontSize: 20),),
               ),
               Container(
                 child: InputTextField(
-                  label: "Enter Name",
+                  label:getTranslated(context, 'Enter Name'),
                   obscureText: false,
                   controller: panname,
                   keyBordType: TextInputType.text,
@@ -266,7 +266,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
               ),
               Container(
                 child: InputTextField(
-                  label: "PAN Number",
+                  label: getTranslated(context, 'PAN Number'),
                   inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                   maxLength: 10,
                   controller: pananum,
@@ -300,7 +300,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                         onPressed:(){
                           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
                         },
-                        child: Text("Cancle",style: TextStyle(color: Colors.white),),
+                        child: Text(getTranslated(context, 'Cancle'),style: TextStyle(color: Colors.white),),
                       ),
                     ),
                     SizedBox(
@@ -319,7 +319,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                           reffsubmit(panname.text,pananum.text);
 
                         },
-                        child: Text("UPDATE",style: TextStyle(color: Colors.white),),
+                        child: Text(getTranslated(context, "UPDATE"),style: TextStyle(color: Colors.white),),
                       ),
                     ),
                   ],

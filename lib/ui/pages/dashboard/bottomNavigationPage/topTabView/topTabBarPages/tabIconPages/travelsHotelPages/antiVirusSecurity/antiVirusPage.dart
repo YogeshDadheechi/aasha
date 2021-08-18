@@ -263,7 +263,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                           InputTextField(
                             controller: mobileController,
                             hint: "Consumer Mobile No.",
-                            label: "Mobile No.",
+                            label: getTranslated(context, 'Mobile Number'),
                             obscureText: false,
                           ),
                           InputTextField(

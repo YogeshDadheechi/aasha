@@ -6,6 +6,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -38,7 +40,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
   bool _isloading = false;
 
   var maxlen = 8;
-
+  Position _currentPosition;
   List operatorlisr = [];
   String dthoperator = "Select DTH Operator";
   String dthoptcode,duedate,rechargeamnt,customername,customerstatus,balance;
@@ -426,77 +428,13 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
-  /*void dthoperatordialog(){
-    showDialog(
-        barrierDismissible: false,
-        context: context,
-        builder: (BuildContext context) {
-          return Container(
-            color: Colors.black.withOpacity(0.8),
-            child: AlertDialog(
-              buttonPadding: EdgeInsets.all(0),
-              titlePadding: EdgeInsets.all(0),
-              contentPadding: EdgeInsets.only(left: 10,right: 10),
-              title: Container(
-                margin: EdgeInsets.only(bottom: 8),
-                padding: EdgeInsets.only(top: 15,bottom: 15,left: 10,right: 10),
-                color: PrimaryColor,
-                child: Text(getTranslated(context, 'Select Your Operator'),
-                  style: TextStyle(color: Colors.white,fontSize: 22),),
 
-              ),
-              content: Container(// Change as per your requirement
-                width: MediaQuery.of(context).size.width,
-                child: ListView.builder(
-                  padding: EdgeInsets.all(0),
-                  shrinkWrap: true,
-                  itemCount: operatorlisr.length,
-                  itemBuilder: (context,  index) {
-                    return ListTile(
-                      visualDensity:VisualDensity(vertical: 0,horizontal: 0) ,
-                      isThreeLine: false,
-                      contentPadding: EdgeInsets.all(0),
-                      minVerticalPadding: 2,
-                      horizontalTitleGap: 0,
-
-                      onTap: (){
-
-                        setState(() {
-                          dthoperator = operatorlisr[index]["Operatorname"];
-                          dthoptcode  = operatorlisr[index]["OPtCode"];
-
-                          Navigator.of(context).pop();
-                        });
-
-                      },
-                      title: Container(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text(operatorlisr[index]["Operatorname"],textAlign: TextAlign.left,),
-                            Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 8,bottom: 0),)
-                          ],
-                        ),
-                      ),
-
-
-
-
-                    );
-                  },
-                ),
-              ),
-            ),
-          );
-        });
-
-  }*/
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    getCurrentLocation();
     operatorlist("DTH");
   }
 
@@ -683,11 +621,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   modelname = androidDeviceInfo.model;
                                   androidid = androidDeviceInfo.androidId;
 
-                                  lat = prefs.getString('lat2');
-                                  long = prefs.getString('long2');
-                                  city = prefs.getString('city2');
-                                  address = prefs.getString('add2');
-                                  postcode = prefs.getString('post2');
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
 
@@ -867,6 +800,38 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      lat = _currentPosition.latitude.toString();
+      long = _currentPosition.longitude.toString();
+      address = place.street;
+      city = place.locality;
+      postcode = place.postalCode;
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
 
 }
 

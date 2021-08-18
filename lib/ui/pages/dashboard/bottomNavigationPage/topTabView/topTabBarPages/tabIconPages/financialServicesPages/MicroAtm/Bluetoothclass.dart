@@ -6,6 +6,7 @@ import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/BluetoothDeviceListEntry.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/CheckbalancePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/MicroatmmainPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/cashatposmainpage.dart';
@@ -132,12 +133,14 @@ class _bluetoothState extends State<bluetooth> {
 
  ScrollController _listScroll = ScrollController();
 
-  final snackBar = SnackBar(
-    content: Text('Device Not Connected Please try Again',style: TextStyle(color: Colors.yellowAccent),),
-  );
+
 
   @override
   Widget build(BuildContext context) {
+
+    final snackBar = SnackBar(
+      content: Text(getTranslated(context, 'Device Not Connected Please try Again'),style: TextStyle(color: Colors.yellowAccent),),
+    );
 
     return Material(
       child: SafeArea(
@@ -195,8 +198,8 @@ class _bluetoothState extends State<bluetooth> {
                                   ),
                                   child: Row(
                                     children: [
-                                      Text("Device Number :  ",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
-                                      Text(widget.deviceid,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      Text(getTranslated(context, 'Device Number'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      Text(" :  " + widget.deviceid,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
                                     ],
                                   )
                               ),
@@ -211,7 +214,7 @@ class _bluetoothState extends State<bluetooth> {
               results.length == 0 ? Column(
                 children: [
                   Center(
-                    child: Text("Your M-ATM device is currently not found",style: TextStyle(
+                    child: Text(getTranslated(context, 'Your M-ATM device is currently not found'),style: TextStyle(
                         fontWeight: FontWeight.bold,color: SecondaryColor,fontSize: 18
                     ),),
                   ),
@@ -221,7 +224,7 @@ class _bluetoothState extends State<bluetooth> {
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
                     alignment: Alignment.centerLeft,
-                    child: Text("1 Check your device's power on/off status.",),
+                    child: Text(getTranslated(context, '1 Check'),),
                   ),
                   SizedBox(
                     height: 10,
@@ -229,7 +232,7 @@ class _bluetoothState extends State<bluetooth> {
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
                     alignment: Alignment.centerLeft,
-                    child: Text("2 Check your device / mobile bluetooth network area.",),
+                    child: Text(getTranslated(context, '2 Check'),),
                   ),
                   SizedBox(
                     height: 10,
@@ -237,14 +240,14 @@ class _bluetoothState extends State<bluetooth> {
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
                     alignment: Alignment.centerLeft,
-                    child: Text("3 Properly check bluetooth sign on M-ATM device screen.",),
+                    child: Text(getTranslated(context, '3 Check'),),
                   ),
                 ],
               ):Column(
                 children: [
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Text("* If you are showing two different numbers of same device, please try to connect both one by on",style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
+                    child: Text(getTranslated(context, '4 Check'),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
                   ),
                   SizedBox(
                     height: 10,
@@ -328,11 +331,11 @@ class _bluetoothState extends State<bluetooth> {
                                   context: context,
                                   builder: (BuildContext context) {
                                     return AlertDialog(
-                                      title: const Text('Error occured while bonding'),
+                                      title: Text(getTranslated(context, 'Error occured while bonding')),
                                       content: Text("${ex.toString()}"),
                                       actions: <Widget>[
                                         new FlatButton(
-                                          child: new Text("Close"),
+                                          child: new Text(getTranslated(context, 'Close')),
                                           onPressed: () {
                                             Navigator.of(context).pop();
                                           },

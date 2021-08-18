@@ -253,7 +253,7 @@ class _OTPTESTState extends State<OTPTEST> {
                                 Container(
                                   margin: EdgeInsets.only(right: 15),
                                   child: TextButtons(
-                                    buttonText: "Resend OTP",
+                                    buttonText: getTranslated(context, 'Resend OTP'),
                                     textButtonText: "",
                                     onPressed: () {
 
@@ -450,7 +450,7 @@ class _OTPTESTState extends State<OTPTEST> {
                                 Container(
                                   margin: EdgeInsets.only(right: 15),
                                   child: TextButtons(
-                                    buttonText: "Resend OTP",
+                                    buttonText: getTranslated(context, 'Resend OTP'),
                                     textButtonText: "",
                                     onPressed: () {
 

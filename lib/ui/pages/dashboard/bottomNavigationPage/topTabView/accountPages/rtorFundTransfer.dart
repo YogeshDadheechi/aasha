@@ -90,7 +90,7 @@ class _RToRFundState extends State<RToRFund> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -184,7 +184,7 @@ class _RToRFundState extends State<RToRFund> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -359,7 +359,7 @@ class _RToRFundState extends State<RToRFund> {
     return SimpleAppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Info",
+        topText: getTranslated(context, 'Selected Info'),
         selectedItemName: "RToR Fund Transfer",
       ),
       body: SingleChildScrollView(
@@ -416,7 +416,7 @@ class _RToRFundState extends State<RToRFund> {
               child:InputTextField(
                 keyBordType: TextInputType.number,
                 controller: reAmountController,
-                label: " ReEnter Amount",
+                label: getTranslated(context, 'Re-Enter Amount'),
                 errorText:  _validate ? '' : null,
                 obscureText: false,
                 labelStyle: TextStyle(

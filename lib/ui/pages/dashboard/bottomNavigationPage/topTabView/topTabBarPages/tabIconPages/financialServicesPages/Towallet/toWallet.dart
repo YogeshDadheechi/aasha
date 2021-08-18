@@ -90,8 +90,7 @@ class _walletPayState extends State<walletPay> {
                 padding:
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
-                child: Text(
-                  'Select Wallet',
+                child: Text(getTranslated(context, 'Select Wallet'),
                   style: TextStyle(color: Colors.white, fontSize: 22),
                 ),
               ),
@@ -219,7 +218,7 @@ class _walletPayState extends State<walletPay> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description:"Add SuccessFully",
+                description:getTranslated(context, 'Add SuccessFully'),
                 title: status,
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
@@ -277,8 +276,8 @@ class _walletPayState extends State<walletPay> {
     return SimpleAppBarWidget(
       title:CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Info",
-        selectedItemName: "To Wallet",
+        topText: getTranslated(context, 'Selected Info'),
+        selectedItemName:getTranslated(context, 'To Wallet'),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -314,7 +313,7 @@ class _walletPayState extends State<walletPay> {
                 controller: mobileController,
                 keyBordType: TextInputType.number,
                 maxLength: 10,
-                label: "PayTm No.",
+                label:getTranslated(context, 'PayTm No'),
                 obscureText: false,
 
                 labelStyle: TextStyle(
@@ -347,7 +346,7 @@ class _walletPayState extends State<walletPay> {
               child:InputTextField(
                 controller: reamountController,
                 keyBordType: TextInputType.number,
-                label: " ReEnter Amount",
+                label: getTranslated(context, 'Re-Enter Amount'),
                 obscureText: false,
                 errorText:  _validate ? '' : null,
                 labelStyle: TextStyle(
@@ -364,7 +363,7 @@ class _walletPayState extends State<walletPay> {
               child:InputTextField(
                 controller: pinController,
                 keyBordType: TextInputType.number,
-                label: "Transaction Pin",
+                label: getTranslated(context, 'Transaction Pin'),
                 obscureText: false,
 
                 labelStyle: TextStyle(
@@ -458,7 +457,7 @@ class _walletPayState extends State<walletPay> {
                           height: 20,
                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                         ),) :
-                        Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                        Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                     ),
                   ],
                 )

@@ -809,7 +809,7 @@ class SubscriptionState extends State<SubscriptionPage> {
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName: "Subscription",
+          selectedItemName:getTranslated(context, 'Subscription'),
         ),
         body: SingleChildScrollView(
           child: SafeArea(

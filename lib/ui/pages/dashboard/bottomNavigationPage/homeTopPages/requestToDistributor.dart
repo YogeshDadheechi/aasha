@@ -1158,7 +1158,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   child: Row(
                     children: [
                       BackButtons(
-                        btnText: "back",
+                        btnText: getTranslated(context, 'back'),
                       ),
                     ],
                   ),

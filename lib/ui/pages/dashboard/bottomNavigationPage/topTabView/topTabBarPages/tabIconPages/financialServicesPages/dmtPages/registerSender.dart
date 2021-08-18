@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/AddnewBeneficary.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/numberRegister.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
@@ -57,7 +58,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -128,7 +129,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -194,7 +195,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -289,8 +290,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                               SizedBox(
                                                 width: 3,
                                               ),
-                                              Text(
-                                                "Hi",
+                                              Text(getTranslated(context, 'Hi'),
                                                 style: TextStyle(
                                                     color: SecondaryColor,
                                                     fontSize: 14,fontWeight: FontWeight.bold),
@@ -334,8 +334,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             mainAxisAlignment:
                                             MainAxisAlignment.end,
                                             children: [
-                                              Text(
-                                                "Monthly Limit".toUpperCase(),
+                                              Text(getTranslated(context, 'Monthly Limit'),
                                                 style: TextStyle(
                                                     color: colorWhite,
                                                     fontSize: 9),
@@ -365,8 +364,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             mainAxisAlignment:
                                             MainAxisAlignment.start,
                                             children: [
-                                              Text(
-                                                "Remain Limit".toUpperCase(),
+                                              Text(getTranslated(context, 'Remain Limit'),
                                                 style: TextStyle(
                                                     color: colorWhite,
                                                     fontSize: 9),
@@ -465,8 +463,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   right: 16,
                                                   top: 15,
                                                   bottom: 15),
-                                              hintText:
-                                              "Enter Mobile No",
+                                              hintText: getTranslated(context, 'Enter Mobile No'),
                                               labelStyle: labelStyle,
                                               fillColor: Colors.white,
                                               hintStyle: labelStyle,
@@ -656,8 +653,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                       SizedBox(
                                                         width: 1,
                                                       ),
-                                                      Text(
-                                                        "Add".toUpperCase(),
+                                                      Text(getTranslated(context, 'Add'),
                                                         style: TextStyle(
                                                             fontSize: 14,
                                                             fontWeight:
@@ -668,8 +664,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                       ),
                                                     ],
                                                   ),
-                                                  Text(
-                                                    "Account".toUpperCase(),
+                                                  Text(getTranslated(context, 'Account'),
                                                     style: TextStyle(
                                                         fontSize: 9,
                                                         color: Colors.white),
@@ -749,7 +744,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     benificiarylist[index]["isverified"] == false ? Text(
-                                                      "Name",
+                                                      getTranslated(context, 'Name'),
                                                       style: TextStyle(
                                                           fontWeight: FontWeight.bold),
                                                       textAlign: TextAlign.left,
@@ -759,7 +754,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                         Icon(Icons.check_circle,color: Colors.green,size: 18,),
                                                         SizedBox(width: 5,),
                                                         Text(
-                                                          "Verified",
+                                                          getTranslated(context, 'Verified'),
                                                           style: TextStyle(
                                                               color: Colors.green,
                                                               fontSize: 14),
@@ -778,7 +773,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text("Bank A/C No",
+                                                Text(getTranslated(context, 'Bank AC No'),
                                                   style: TextStyle(
                                                       fontWeight:
                                                       FontWeight
@@ -805,7 +800,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                           MainAxisAlignment
                                               .spaceBetween,
                                           children: [
-                                            Text("Bank",
+                                            Text(getTranslated(context, 'Bank'),
                                                 style: TextStyle(
                                                     fontWeight:
                                                     FontWeight.bold)),
@@ -830,7 +825,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             mainAxisAlignment:MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Text("IFS Code",
+                                              Text(getTranslated(context, 'IFS Code'),
                                                   style: TextStyle(
                                                       fontWeight:
                                                       FontWeight.bold)),
@@ -881,8 +876,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                     image: AssetImage("assets/pngImages/money-transfer.png",),
                                                   ),
                                                 ),
-                                                Text(
-                                                  "IMPS",
+                                                Text(getTranslated(context, 'IMPS'),
                                                   style: TextStyle(
                                                       color: color,
                                                       fontSize: 12),
@@ -933,8 +927,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                     Icons.account_balance_sharp,
                                                     color: Colors.black,size: 16,),
                                                 ),
-                                                Text(
-                                                  "NEFT",
+                                                Text(getTranslated(context, 'NEFT'),
                                                   style: TextStyle(
                                                       color: color,
                                                       fontSize: 12),
@@ -971,8 +964,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                         size: 16,
                                                         color: Colors.white,
                                                       )),
-                                                  Text(
-                                                    "SURE ?",
+                                                  Text(getTranslated(context, 'SURE'),
                                                     style: TextStyle(
                                                         color: Colors.white,
                                                         fontSize: 12),
@@ -1012,7 +1004,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                         color: Colors.red,
                                                       )),
                                                   Text(
-                                                    "DELETE",
+                                                    getTranslated(context, 'DELETE'),
                                                     style: TextStyle(
                                                         color: Colors.red,
                                                         fontSize: 12),

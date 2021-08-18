@@ -9,6 +9,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -59,6 +61,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   bool isbuttondis = false;
   bool isbuttondis2 = false;
+  Position _currentPosition;
 
   String netname,
       ipadd,
@@ -718,21 +721,9 @@ class _MobileRechargeState extends State<MobileRecharge>
 
     }
   }
-  Future<void> rechtask(
-      String id,
-      String num,
-      String opt,
-      String amnt,
-      String lat,
-      String long,
-      String city,
-      String address,
-      String pin,
-      String intype,
-      String ipadd,
-      String model,
-      String key,
-      String iv) async {
+
+
+  Future<void> rechtask(String id, String num, String opt, String amnt, String lat, String long, String city, String address, String pin, String intype, String ipadd, String model, String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -1050,7 +1041,6 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   }
 
-
   void statedialog(){
     showDialog(
         barrierDismissible: false,
@@ -1223,7 +1213,6 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -1232,6 +1221,7 @@ class _MobileRechargeState extends State<MobileRecharge>
         TabController(length: 9, vsync: this, initialIndex: 0);
     _tabController.addListener(_handleTabIndex);
     super.initState();
+    getCurrentLocation();
     operatorlist("Prepaid");
 
   }
@@ -1851,16 +1841,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 androidid =
                                                                     androidDeviceInfo.androidId;
 
-                                                                lat =
-                                                                    prefs.getString('lat2');
-                                                                long =
-                                                                    prefs.getString('long2');
-                                                                city =
-                                                                    prefs.getString('city2');
-                                                                address =
-                                                                    prefs.getString('add2');
-                                                                postcode =
-                                                                    prefs.getString('post2');
                                                                 netname =
                                                                     prefs.getString('conntype');
                                                                 ipadd =
@@ -3199,21 +3179,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                               androidDeviceInfo
                                                                   .androidId;
 
-                                                          lat = prefs
-                                                              .getString(
-                                                              'lat2');
-                                                          long = prefs
-                                                              .getString(
-                                                              'long2');
-                                                          city = prefs
-                                                              .getString(
-                                                              'city2');
-                                                          address = prefs
-                                                              .getString(
-                                                              'add2');
-                                                          postcode = prefs
-                                                              .getString(
-                                                              'post2');
                                                           netname = prefs
                                                               .getString(
                                                               'conntype');
@@ -3372,6 +3337,40 @@ class _MobileRechargeState extends State<MobileRecharge>
 
     rechtask(useridd, numberr, opert, amnt, lat1, long1, city1, addre1,
         pascode1, cont1, ipd1, andiddd, keyencoded, viencoded);
+  }
+
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      lat = _currentPosition.latitude.toString();
+      long = _currentPosition.longitude.toString();
+      address = place.street;
+      city = place.locality;
+      postcode = place.postalCode;
+
+
+    } catch (e) {
+      print(e);
+    }
   }
 }
 

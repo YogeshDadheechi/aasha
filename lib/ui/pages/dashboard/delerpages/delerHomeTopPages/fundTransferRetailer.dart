@@ -477,7 +477,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -561,7 +561,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         _isloading = false;
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -857,7 +857,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -903,7 +903,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1234,7 +1234,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         margin: EdgeInsets.only(top: 10),
                         child: InputTextField(
                           controller: amountController,
-                          label: "Enter Amount",
+                          label: getTranslated(context, 'Enter Amount'),
                           obscureText: false,
                           labelStyle: TextStyle(
                             color: PrimaryColor,
@@ -1501,7 +1501,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                   ),) :
-                                  Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                  Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                               ),
                             ],
                           )
@@ -1761,7 +1761,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         child: Row(
                           children: [
                             BackButtons(
-                              btnText: "back",
+                              btnText: getTranslated(context, 'back'),
                             ),
                           ],
                         ),

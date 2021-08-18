@@ -253,7 +253,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     maxLength: 12,
@@ -359,7 +359,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                     Container(
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Payment Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
                     ),
                     Row(
                       children: [
@@ -385,7 +385,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Cash & Pos",style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
                           ),
                         ),
                         SizedBox(
@@ -412,7 +412,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   ),
                                   color: Colors.white
                               ),
-                              child: Text("Withdrawl",style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
                           ),
                         )
                       ],

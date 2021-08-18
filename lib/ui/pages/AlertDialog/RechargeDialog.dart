@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class Rechargedialog extends StatelessWidget {
   @override
@@ -17,7 +18,7 @@ class Rechargedialog extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    "Please Confirm",
+                    getTranslated(context, 'Please Confirm'),
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     textAlign: TextAlign.center,
                   ),
@@ -27,13 +28,13 @@ class Rechargedialog extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        "Amount : 20",
+                        getTranslated(context, 'Amount : 20'),
                         style: TextStyle(fontSize: 20),
                         textAlign: TextAlign.center,
                       ),
                       SizedBox(height: 5,),
                       Text(
-                        "Mobile No : 7414088555",
+                        getTranslated(context, 'Mobile No : 7414088555'),
                         style: TextStyle(fontSize: 20),
                         textAlign: TextAlign.center,
                       ),
@@ -51,8 +52,7 @@ class Rechargedialog extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
-                        child: Text(
-                          "cancle",
+                        child: Text(getTranslated(context, 'Cancle')
                         ),
                       ),
                       RaisedButton(
@@ -61,8 +61,7 @@ class Rechargedialog extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
-                        child: Text(
-                          "ok",
+                        child: Text(getTranslated(context, 'ok')
                         ),
                       )
                     ],

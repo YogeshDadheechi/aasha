@@ -657,7 +657,7 @@ class _AadharpayState extends State<Aadharpay> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -836,8 +836,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   SizedBox(
                                     width: 4,
                                   ),
-                                  Text(
-                                    'Aadhar Pay Receipt'.toUpperCase(),
+                                  Text(getTranslated(context, 'Aadhar Pay Receipt'),
                                     style:
                                     TextStyle(color: Colors.white, fontSize: 18,),
                                   ),
@@ -945,7 +944,7 @@ class _AadharpayState extends State<Aadharpay> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Share Receipt",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: Colors.white,fontSize: 12),),
                                       ],
                                     )
                                 ),
@@ -969,7 +968,7 @@ class _AadharpayState extends State<Aadharpay> {
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text("Close",style: TextStyle(color: Colors.white,fontSize: 12)),
+                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: Colors.white,fontSize: 12)),
                                       ],
                                     )
                                 ),
@@ -996,8 +995,8 @@ class _AadharpayState extends State<Aadharpay> {
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aadhaar-Pay.png',
-        topText: "Aeps",
-        selectedItemName: "Aadhar Pay",
+        topText:getTranslated(context, 'Aeps'),
+        selectedItemName:getTranslated(context, 'Aadhar Pay'),
       ),
       body: Container(
         child: SingleChildScrollView(
@@ -1029,7 +1028,7 @@ class _AadharpayState extends State<Aadharpay> {
                         child: Center(
                           child: Column(
                             children: [
-                              Text("Device Connection in Progress...",style: TextStyle(fontSize: 16,color: PrimaryColor),),
+                              Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
 
                             ],
                           ),
@@ -1070,7 +1069,7 @@ class _AadharpayState extends State<Aadharpay> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text("DEVICE CONNECTED -",style: TextStyle(fontSize: 16,color: SecondaryColor),),
+                              Text(getTranslated(context, 'DEVICE CONNECTED'),style: TextStyle(fontSize: 16,color: SecondaryColor),),
                               Text("${devicename}",style: TextStyle(fontSize: 12,color: SecondaryColor),),
                             ],
                           ),
@@ -1084,7 +1083,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                 Container(
                   child: InputTextField(
-                    label: "Enter Aadhar Number",
+                    label: getTranslated(context, 'Enter Aadhar Number'),
                     errorText:  _validate ? '' : null,
                     controller: aadharnum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -1111,7 +1110,7 @@ class _AadharpayState extends State<Aadharpay> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Mobile Number",
+                    label:getTranslated(context, 'Enter Mobile Number'),
                     errorText:  _validate2 ? '' : null,
                     controller: mobilenum,
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
@@ -1139,7 +1138,7 @@ class _AadharpayState extends State<Aadharpay> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Consumer Name",
+                    label: getTranslated(context, 'Enter Consumer Name'),
                     controller: consumername,
                     errorText:  _validate3 ? '' : null,
                     obscureText: false,
@@ -1154,7 +1153,7 @@ class _AadharpayState extends State<Aadharpay> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Amount",
+                    label: getTranslated(context, 'Enter Amount'),
                     controller: amountcont,
                     errorText:  _amntvalidate ? '' : null,
                     obscureText: false,
@@ -1186,7 +1185,7 @@ class _AadharpayState extends State<Aadharpay> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Enter Service Fee",
+                    label: getTranslated(context, 'Enter Service Fee'),
                     obscureText: false,
                     keyBordType: TextInputType.number,
                     controller: servifee,
@@ -1203,7 +1202,7 @@ class _AadharpayState extends State<Aadharpay> {
                   visible: otpservisi,
                   child:  Container(
                   child: InputTextField(
-                   label: "Enter OTP",
+                   label: getTranslated(context, 'Enter OTP'),
                    errorText:  _otpcont ? '' : null,
                    obscureText: false,
                    keyBordType: TextInputType.number,
@@ -1267,7 +1266,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar1 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar1);
@@ -1280,7 +1279,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Valid Amount'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1303,7 +1302,7 @@ class _AadharpayState extends State<Aadharpay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                           ),
                         ],
                       ),
@@ -1328,7 +1327,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -1341,7 +1340,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar1 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar1);
@@ -1354,7 +1353,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Name'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1364,7 +1363,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar3 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Select Your Bank" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Select Your Bank'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar3);
@@ -1378,7 +1377,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Enter Valid Amount" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Enter Valid Amount'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1394,7 +1393,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                             final snackBar2 = SnackBar(
                               backgroundColor: Colors.red[900],
-                              content: Text("Enter Valid OTP" + " !!!",
+                              content: Text(getTranslated(context, 'Enter Valid OTP'),
                                   style: TextStyle(color: Colors.yellowAccent),
                                   textAlign: TextAlign.center),
                             );
@@ -1463,7 +1462,7 @@ class _AadharpayState extends State<Aadharpay> {
                 Container(
                   margin: EdgeInsets.only(left: 0),
                   alignment: Alignment.center,
-                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                  child: Text(getTranslated(context, 'modechange'),style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
@@ -1497,7 +1496,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   ),
                                   color: SecondaryColor
                               ),
-                              child: Text("History",style: TextStyle(color: Colors.white,fontSize: 12),)
+                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: Colors.white,fontSize: 12),)
                           ),
                         ),
                       ),
@@ -1524,7 +1523,7 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Mini-Statement",style: TextStyle(color: Colors.white,fontSize: 12),)
+                                child: Text(getTranslated(context, 'Mini-Statement'),style: TextStyle(color: Colors.white,fontSize: 12),)
                             ),
                           ),
                           SizedBox(
@@ -1551,7 +1550,7 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Check Balance",style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: Colors.white,fontSize: 12))
                             ),
                           )
                         ],

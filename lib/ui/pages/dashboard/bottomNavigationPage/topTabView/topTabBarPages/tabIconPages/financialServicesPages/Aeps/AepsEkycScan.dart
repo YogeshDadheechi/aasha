@@ -339,7 +339,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Aeps",
+        topText:getTranslated(context, 'Aeps'),
         selectedItemName: "E-Kyc Scan",
       ),
       body: Container(

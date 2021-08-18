@@ -50,7 +50,7 @@ class _DealerTokenState extends State<DealerToken> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -103,7 +103,7 @@ class _DealerTokenState extends State<DealerToken> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -127,7 +127,7 @@ class _DealerTokenState extends State<DealerToken> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: status,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: () {
                   Navigator.pushReplacement(
@@ -145,7 +145,7 @@ class _DealerTokenState extends State<DealerToken> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: status,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.dangerous,
                 onpress: () {
                   setState(() {

@@ -78,7 +78,7 @@ class _PasswordChangeState extends State<PasswordChange> {
               buttonText:getTranslated(context, 'ok'),
               color: Colors.green,
               description: "Change Password SuccessFully",
-              title: "Success",
+              title: getTranslated(context, 'Success'),
               icon: Icons.check_circle,
               /*onpress: () => Navigator.of(context).pop(),*/
               onpress: (){
@@ -98,7 +98,7 @@ class _PasswordChangeState extends State<PasswordChange> {
               buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Something Went Wrong",
-              title: "Failed",
+              title: getTranslated(context, 'Failed'),
               icon: Icons.dangerous,
               onpress: () {
                 setState(() {
@@ -246,7 +246,7 @@ class _PasswordChangeState extends State<PasswordChange> {
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),) :
-                            Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                            Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                         ),
                       ],
                     )

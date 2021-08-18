@@ -1084,7 +1084,7 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),) :
-                            Text("Submit",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                         )
                       ],
                     )
@@ -1094,7 +1094,7 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                   child: Row(
                     children: [
                       BackButtons(
-                        btnText: "back",
+                        btnText: getTranslated(context, 'back'),
                       ),
                     ],
                   ),

@@ -62,7 +62,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -112,7 +112,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -136,8 +136,8 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: "Beneficiary Add Successfully",
-                title: "Success",
+                description: getTranslated(context, 'Beneficiary Add Successfully'),
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => RegisterSenderPage()));},
@@ -191,7 +191,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -266,7 +266,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -325,7 +325,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: "Account Verify Successfully",
-                  title: "Success",
+                  title: getTranslated(context, 'Success'),
                   icon: Icons.check_circle,
                   onpress: (){
                     setState(() {
@@ -357,7 +357,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: msz,
-                  title: "Failed",
+                  title: getTranslated(context, 'Failed'),
                   icon: Icons.dangerous,
                   onpress: () {
                     Navigator.of(context).pop();
@@ -402,7 +402,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -437,7 +437,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   buttonText:getTranslated(context, 'ok'),
                   color: Colors.green,
                   description: "Account Verify Successfully",
-                  title: "Success",
+                  title: getTranslated(context, 'Success'),
                   icon: Icons.check_circle,
                   onpress: (){
                     setState(() {
@@ -514,7 +514,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -701,7 +701,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                           children: [
                             Icon(Icons.add_box_sharp,size: 20,color: Colors.white,),
                             SizedBox(width: 5,),
-                            Text("Add Beneficiary",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,fontSize: 18),),
+                            Text(getTranslated(context, 'Add Beneficiary'),style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,fontSize: 18),),
                           ],
                         ),
                       ),
@@ -714,7 +714,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 ),
                 Container(
                   child: InputTextField(
-                    label: "Name",
+                    label: getTranslated(context, 'Name'),
                     controller: namecontroller,
                     obscureText: false,
                     iButton: Visibility(
@@ -749,7 +749,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 Container(
                   child: InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                    label: "Account Number",
+                    label: getTranslated(context, 'Account Number'),
                     checkenable: accnovis,
                     controller: accnocont,
                     keyBordType: TextInputType.number,
@@ -785,7 +785,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 Container(
                   child: InputTextField(
                     inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                    label: "Re - Enter Account Number",
+                    label: getTranslated(context, 'Re-Enter Account Number'),
                     checkenable: accnovis,
                     errorText:  _validate ? '' : null,
                     controller: reaccnocont,
@@ -915,7 +915,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Save Account",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            ),) : Text(getTranslated(context, 'Save Account'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                         ),
                       ],
                     )
@@ -953,7 +953,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Verify Account",style: TextStyle(color: Colors.white),)
+                            ),) : Text(getTranslated(context, 'Verify Account'),style: TextStyle(color: Colors.white),)
                         )
                     ),),
                 Visibility(
@@ -988,7 +988,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                           child: _isloading ? Center(child: SizedBox(
                             height: 20,
                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text("Re-Verify Account",style: TextStyle(color: Colors.white),)
+                          ),) : Text(getTranslated(context, 'Re-Verify Account'),style: TextStyle(color: Colors.white),)
                       )
                   ),),
                 SizedBox(height: 10,),
@@ -998,7 +998,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       BackButtons(
-                        btnText: "back",
+                        btnText: getTranslated(context, 'back'),
                       ),
                       Visibility(
                         visible: verifybtn,
@@ -1013,7 +1013,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
                           },
                           textButtonStyle: TextStyle(color: SecondaryColor,fontSize: 14),
-                          buttonText: "Skip Verify",
+                          buttonText: getTranslated(context, 'Skip Verify'),
                           textButtonText:"" ,
                         ),
                       )

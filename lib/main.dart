@@ -23,6 +23,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'CommanWidget/dialogBox.dart';
+import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
 
 
@@ -348,10 +349,10 @@ class _permissionsState extends State<permissions> {
             context: context,
             builder: (BuildContext context) {
               return updatedialog(
-                buttonText: "Update",
+                buttonText:getTranslated(context, "Update"),
                 color: Colors.red,
                 description: "You have old version app so please update your app ",
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 newversion: "New v 1.0.1",
                 oldversion: "Old v 1.0.0",
@@ -404,7 +405,12 @@ class _permissionsState extends State<permissions> {
   }
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Center(child: CircularProgressIndicator(
+      valueColor:
+      AlwaysStoppedAnimation<Color>(
+          SecondaryColor),
+      strokeWidth: 2,
+    ),);
   }
 
 

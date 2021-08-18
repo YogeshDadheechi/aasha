@@ -86,7 +86,7 @@ class _CashDepositState extends State<CashDeposit> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -517,7 +517,7 @@ class _CashDepositState extends State<CashDeposit> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: msz3,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
@@ -575,8 +575,8 @@ class _CashDepositState extends State<CashDeposit> {
     return SimpleAppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "Selected Info",
-        selectedItemName: "Cash Deposit",
+        topText: getTranslated(context, 'Selected Info'),
+        selectedItemName:getTranslated(context, 'Cash Deposit'),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -614,7 +614,7 @@ class _CashDepositState extends State<CashDeposit> {
               child:InputTextField(
                 controller: accountController,
                 keyBordType: TextInputType.number,
-                label: "Account No.",
+                label: getTranslated(context, 'Account No'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,
@@ -630,7 +630,7 @@ class _CashDepositState extends State<CashDeposit> {
               child:InputTextField(
                 controller: mobileController,
                 keyBordType: TextInputType.number,
-                label: "Mobile No.",
+                label: getTranslated(context, 'Mobile Number'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,
@@ -663,7 +663,7 @@ class _CashDepositState extends State<CashDeposit> {
               child:InputTextField(
                 controller: reAmountController,
                 keyBordType: TextInputType.number,
-                label: " ReEnter Amount",
+                label: getTranslated(context, 'Re-Enter Amount'),
                 obscureText: false,
                 errorText:  _validate ? '' : null,
                 labelStyle: TextStyle(
@@ -680,7 +680,7 @@ class _CashDepositState extends State<CashDeposit> {
                 child:InputTextField(
                   controller: otpController,
                   keyBordType: TextInputType.number,
-                  label: "Enter OTP",
+                  label: getTranslated(context, 'Enter OTP'),
                   obscureText: false,
                   labelStyle: TextStyle(
                     color: PrimaryColor,
@@ -715,7 +715,7 @@ class _CashDepositState extends State<CashDeposit> {
                   checkenable:  false,
                   keyBordType: TextInputType.number,
                   label: accountHoldername,
-                  hint: "Beneficiary Name",
+                  hint: getTranslated(context, 'Beneficiary Name'),
                   obscureText: false,
 
                   labelStyle: TextStyle(
@@ -783,7 +783,7 @@ class _CashDepositState extends State<CashDeposit> {
                     children: [
                       Expanded(
                           child:
-                          Text("Send Otp",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                          Text(getTranslated(context, 'Send Otp'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                       ),
                     ],
                   )
@@ -825,7 +825,7 @@ class _CashDepositState extends State<CashDeposit> {
                     children: [
                       Expanded(
                           child:
-                          Text("Submit Otp",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          Text(getTranslated(context, 'Submit Otp'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
                   )
@@ -872,7 +872,7 @@ class _CashDepositState extends State<CashDeposit> {
                             height: 20,
                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                           ),) :
-                          Text("Make Payment",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          Text(getTranslated(context, 'Make Payment'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
                   )

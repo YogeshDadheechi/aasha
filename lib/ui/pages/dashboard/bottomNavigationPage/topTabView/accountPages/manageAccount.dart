@@ -343,7 +343,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -365,7 +365,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
                 description: sts,
-                title: "Success",
+                title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -384,7 +384,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: sts,
-                title: "Failed",
+                title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
@@ -425,7 +425,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -664,7 +664,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Your Bank'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your Bank'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -1678,7 +1678,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                           height: 20,
                                                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                                         ),) :
-                                                        Text("Submit",style: TextStyle(color: Colors.white),)
+                                                        Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),)
                                                     )
                                                 ),),
                                           ),

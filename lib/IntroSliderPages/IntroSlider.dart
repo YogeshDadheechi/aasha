@@ -61,6 +61,7 @@ class _IntroSliderState extends State<IntroSlider> {
                             width: 100,
                             child: CircleAvatar(
                               radius: 0,
+                              backgroundColor: Colors.white,
                               backgroundImage: AssetImage("assets/aashalogo.png"),
                               /*child: Logo()*/),
                           ),

@@ -71,7 +71,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -148,7 +148,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -215,113 +215,116 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
     showDialog(
         barrierDismissible: false,
         context: context,
-        useSafeArea: true,
+        useSafeArea: false,
         builder: (BuildContext context) {
           return StatefulBuilder(builder: (context, setStatee){
-            return Container(
-              color: Colors.black.withOpacity(0.8),
-              child: AlertDialog(
-                  buttonPadding: EdgeInsets.all(0),
-                  titlePadding: EdgeInsets.all(0),
-                  contentPadding: EdgeInsets.only(left: 5,right: 5),
-                  title: Container(
-                    child: Column(
-                      children: [
-                        Container(
-                          color:PrimaryColor,
-                          padding: EdgeInsets.only(top: 8,),
-                          child: Container(
-                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                            color: PrimaryColor,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  child: Text('Purchase'.toUpperCase(),
-                                    style: TextStyle(color: Colors.white,fontSize: 20),
-                                    textAlign: TextAlign.left,
-                                  ),
+            return Flexible(
+                child: Container(
+                  color: Colors.black.withOpacity(0.8),
+                  child: AlertDialog(
+                      buttonPadding: EdgeInsets.all(0),
+                      titlePadding: EdgeInsets.all(0),
+                      contentPadding: EdgeInsets.only(left: 5,right: 5),
+                      title: Container(
+                        child: Column(
+                          children: [
+                            Container(
+                              color:PrimaryColor,
+                              padding: EdgeInsets.only(top: 8,),
+                              child: Container(
+                                margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                                color: PrimaryColor,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Text(getTranslated(context, 'Purchase'),
+                                        style: TextStyle(color: Colors.white,fontSize: 20),
+                                        textAlign: TextAlign.left,
+                                      ),
+                                    ),
+                                    CloseButton(
+                                      color: Colors.white,
+                                    ),
+                                  ],
                                 ),
-                                CloseButton(
-                                  color: Colors.white,
-                                ),
-                              ],
-                            ),
 
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  content: Container(
-                    margin: EdgeInsets.only(bottom: 10),
-                    child: Container(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SizedBox(height: 10,),
-                          InputTextField(
-                            controller: mobileController,
-                            hint: "Consumer Mobile No.",
-                            label: getTranslated(context, 'Mobile Number'),
-                            obscureText: false,
-                          ),
-                          InputTextField(
-                            controller: emailController,
-                            hint: "Consumer Email Id.",
-                            label: "Enter Email",
-                            obscureText: false,
-                          ),
-                          Text("Note".toUpperCase(),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
-                              textAlign: TextAlign.left),
-                          Text("The customer will receive an anti-virus key through a message that is to be used with security and should not be shared with anyone.",
-                            style: TextStyle(fontSize: 14),),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: Container(
-                              alignment: Alignment.centerRight,
-                              width: 120,
-                              child: MainButton(
-                                color: SecondaryColor,
-                                btnText: "Confirm&Pay",
-                                style: TextStyle(color: Colors.white),
-                                onPressed: (){
-
-                                  setState(() async {
-
-                                    final prefs = await SharedPreferences.getInstance();
-                                    var dd = IpHelper().getCurrentLocation();
-                                    var hu = IpHelper().getconnectivity();
-                                    var hdddu = IpHelper().getLocalIpAddress();
-                                    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                                    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                                    modelname = androidDeviceInfo.model;
-                                    androidid = androidDeviceInfo.androidId;
-
-                                    lat =     prefs.getString('lat2');
-                                    long =    prefs.getString('long2');
-                                    city =     prefs.getString('city2');
-                                    address = prefs.getString('add2');
-                                    postcode=prefs.getString('post2');
-                                    netname = prefs.getString('conntype');
-                                    ipadd =   prefs.getString('ipaddress');
-
-                                    antiVirusPurchase(sspco,offpr,plnme,mnt,mobileController.text,emailController.text,
-                                        dev,deviceToken,lat,long,androidid,city,postcode,netname,address,ipadd);
-
-
-                                  });
-
-                                },
                               ),
                             ),
-                          )
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  )
-              ),
+                      content: Container(
+                        margin: EdgeInsets.only(bottom: 10),
+                        child: Container(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(height: 10,),
+                              InputTextField(
+                                controller: mobileController,
+                                hint:getTranslated(context, 'Mobile Number'),
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                label: getTranslated(context, 'Mobile Number'),
+                                obscureText: false,
+                              ),
+                              InputTextField(
+                                controller: emailController,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                hint:getTranslated(context, 'Enter Email'),
+                                label:getTranslated(context, 'Enter Email'),
+                                obscureText: false,
+                              ),
+                              Text(getTranslated(context, 'Note'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+                                  textAlign: TextAlign.left),
+                              Text(getTranslated(context, '1sec'),
+                                style: TextStyle(fontSize: 14),),
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: Container(
+                                  alignment: Alignment.centerRight,
+                                  child: MainButton(
+                                    color: SecondaryColor,
+                                    btnText: getTranslated(context, 'ConfirmPay'),
+                                    style: TextStyle(color: Colors.white),
+                                    onPressed: (){
+
+                                      setState(() async {
+
+                                        final prefs = await SharedPreferences.getInstance();
+                                        var dd = IpHelper().getCurrentLocation();
+                                        var hu = IpHelper().getconnectivity();
+                                        var hdddu = IpHelper().getLocalIpAddress();
+                                        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                        AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                                        modelname = androidDeviceInfo.model;
+                                        androidid = androidDeviceInfo.androidId;
+
+                                        lat =     prefs.getString('lat2');
+                                        long =    prefs.getString('long2');
+                                        city =     prefs.getString('city2');
+                                        address = prefs.getString('add2');
+                                        postcode=prefs.getString('post2');
+                                        netname = prefs.getString('conntype');
+                                        ipadd =   prefs.getString('ipaddress');
+
+                                        antiVirusPurchase(sspco,offpr,plnme,mnt,mobileController.text,emailController.text,
+                                            dev,deviceToken,lat,long,androidid,city,postcode,netname,address,ipadd);
+
+
+                                      });
+
+                                    },
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                  ),
+                )
             );
           });
         });
@@ -338,7 +341,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
       child: SimpleAppBarWidget(
         title: Align(
             alignment:  Alignment(-.4, 0),
-            child: Text("Security",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+            child: Text(getTranslated(context, 'Security'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
 
         body: SafeArea(
           child: SingleChildScrollView(
@@ -401,14 +404,14 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Text("Norton LiteLock",style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
+                                                    Text(getTranslated(context, 'Norton LiteLock'),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
 
                                                   ],
                                                 ),
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: [
-                                                    Text("Device",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Device'),style: TextStyle(fontSize: 10,),),
                                                     Text(antiList[index]["Device"].toString() == null ? "" : antiList[index]["Device"].toString(),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,
@@ -420,7 +423,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Month",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Month'),style: TextStyle(fontSize: 10,),),
                                                     Text(antiList[index]["Month"].toString() == null ? "" :antiList[index]["Month"].toString(),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,
@@ -470,7 +473,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
 
-                                                Text(" MRP\u{20B9}" + antiList[index]["Producation_price"].toString() == null ? "" :" MRP\u{20B9}" + antiList[index]["Producation_price"].toString(), style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'MRP') + antiList[index]["Producation_price"].toString() == null ? "" :getTranslated(context, 'MRP') + antiList[index]["Producation_price"].toString(), style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.center,),
 
                                               ],
                                             ),
@@ -505,7 +508,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                             Container(
                                               child: Padding(
                                                 padding: const EdgeInsets.all(2.0),
-                                                child: Text("Now Availbale Just For \u{20B9} " + antiList[index]["offer_price"].toString() == null ? "" :"Now Availbale Just For \u{20B9} " + antiList[index]["offer_price"].toString(),style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,),),
+                                                child: Text(getTranslated(context, 'Now Availbale Just For') + antiList[index]["offer_price"].toString() == null ? "" :getTranslated(context, 'Now Availbale Just For') + antiList[index]["offer_price"].toString(),style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,),),
                                               ),
                                             ),
 
@@ -527,7 +530,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
 
                                             )
                                         ),
-                                        child: Text("Following are the Key Features & Benefits. For more details visit norton.com",style: TextStyle(fontSize: 12,),
+                                        child: Text(getTranslated(context, 'Benefits'),style: TextStyle(fontSize: 12,),
                                           overflow: TextOverflow.clip,
                                           textAlign: TextAlign.center,
                                         ),
@@ -698,7 +701,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                               children: [
                                                 Expanded(
                                                     child:
-                                                    Text("Purchase Now",textAlign: TextAlign.center,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),)
+                                                    Text(getTranslated(context, 'Purchase Now'),textAlign: TextAlign.center,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),)
                                                 ),
                                               ],
                                             )

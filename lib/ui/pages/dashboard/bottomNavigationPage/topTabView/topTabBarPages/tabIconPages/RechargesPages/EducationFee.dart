@@ -438,7 +438,7 @@ class EducationState extends State<EducationPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text(getTranslated(context, 'Select Your State').toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Your State'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                   overflow: TextOverflow.ellipsis,

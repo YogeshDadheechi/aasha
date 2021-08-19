@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
@@ -114,7 +115,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Container(margin: EdgeInsets.only(left: 5),child: Text("Referral Karo Aur Earn Karo".toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
+                                        Container(margin: EdgeInsets.only(left: 5),child: Text(getTranslated(context, 'Referral Karo'),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
                                         Text( "referlcode",style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
 
                                       ],
@@ -213,7 +214,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.support_agent,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Care & Support",
+                                  child: Text(getTranslated(context, 'Care & Support'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -237,7 +238,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.comment_outlined,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Complain Chat",
+                                  child: Text(getTranslated(context, 'Complain Chat'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -259,7 +260,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.today_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Bank Holidays",
+                                  child: Text(getTranslated(context, 'Bank Holidays'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -283,7 +284,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.share,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Share APK Link",
+                                  child: Text(getTranslated(context, 'Share APK Link'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -306,7 +307,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.apartment,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Company Info",
+                                  child: Text(getTranslated(context, 'Company Info'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -328,7 +329,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.local_library_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("App Language",
+                                  child: Text(getTranslated(context, 'App Language'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -351,7 +352,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.miscellaneous_services,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Login Setting",
+                                  child: Text(getTranslated(context, 'Login Setting'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -374,7 +375,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.location_history,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Login History",
+                                  child: Text(getTranslated(context, 'Login History'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -403,7 +404,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                 Icon(Icons.power_settings_new,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Logout APP",
+                                  child: Text(getTranslated(context, 'Logout APP'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

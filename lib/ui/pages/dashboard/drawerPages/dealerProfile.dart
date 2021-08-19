@@ -1052,7 +1052,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 width: 2,
                               ),
                               Text(
-                                "Upload From Gallery".toUpperCase(),
+                                getTranslated(context, 'Upload From Gallery'),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.normal,
@@ -1105,7 +1105,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 width: 2,
                               ),
                               Text(
-                                "Upload From Camera".toUpperCase(),
+                                getTranslated(context, 'Upload From Camera'),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.normal,
@@ -1151,7 +1151,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           size: 20,
                         ),
                         Text(
-                          'Image'.toUpperCase(),
+                          getTranslated(context, 'Image'),
                           style: TextStyle(fontSize: 18, color: Colors.white),
                         ),
                       ],
@@ -1209,7 +1209,7 @@ class _DealerProfileState extends State<DealerProfile> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  "Front Side".toUpperCase(),
+                                  getTranslated(context, 'Front Side'),
                                   style: TextStyle(
                                       fontSize: 16, color: SecondaryColor),
                                 ),
@@ -1248,7 +1248,7 @@ class _DealerProfileState extends State<DealerProfile> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  "Back Side".toUpperCase(),
+                                  getTranslated(context, 'Back Side'),
                                   style: TextStyle(
                                       fontSize: 16, color: SecondaryColor),
                                 ),
@@ -1318,8 +1318,8 @@ class _DealerProfileState extends State<DealerProfile> {
                           size: 20,
                         ),
                         Text(
-                          uploadType.toUpperCase() == "upload PanCard Pic"
-                              ? "Upload pan Card"
+                          uploadType.toUpperCase() == getTranslated(context, 'upload PanCard Pic')
+                              ? getTranslated(context, 'Upload pan Card')
                               : uploadType.toUpperCase(),
                           style: TextStyle(
                             fontSize: 18,
@@ -1392,7 +1392,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 width: 2,
                               ),
                               Text(
-                                "Upload From Gallery".toUpperCase(),
+                                getTranslated(context, 'Upload From Gallery'),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.normal,
@@ -1441,7 +1441,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 width: 2,
                               ),
                               Text(
-                                "Upload From Camera".toUpperCase(),
+                                getTranslated(context, 'Upload From Camera'),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.normal,
@@ -1501,8 +1501,8 @@ class _DealerProfileState extends State<DealerProfile> {
                           size: 20,
                         ),
                         Text(
-                          viewType == "View panCard pic"
-                              ? "View PanCard"
+                          viewType == getTranslated(context, 'View panCard pic')
+                              ? getTranslated(context, 'View PanCard')
                               : viewType,
                           style: TextStyle(fontSize: 18, color: Colors.white),
                         ),
@@ -1550,7 +1550,7 @@ class _DealerProfileState extends State<DealerProfile> {
                           left: 10, right: 10, bottom: 10, top: 10),
                       decoration: BoxDecoration(
                           border: Border.all(width: 5, color: PrimaryColor)),
-                      child: viewType == "View panCard pic"
+                      child: viewType == getTranslated(context, 'View panCard pic')
                           ? Image(
                         width: 290,
                         height: 200,
@@ -1559,7 +1559,7 @@ class _DealerProfileState extends State<DealerProfile> {
                             "https://test.vastwebindia.com/" +
                                 checkPanPath1),
                       )
-                          : viewType == "Selfie View"
+                          : viewType == getTranslated(context, 'Selfie View')
                           ? Image(
                         width: 290,
                         height: 200,
@@ -1568,7 +1568,7 @@ class _DealerProfileState extends State<DealerProfile> {
                             "https://test.vastwebindia.com/" +
                                 checkSelfieShop1),
                       )
-                          : viewType == "View Gst pic"
+                          : viewType == getTranslated(context, 'View Gst pic')
                           ? Image(
                         width: 290,
                         height: 200,
@@ -1577,7 +1577,7 @@ class _DealerProfileState extends State<DealerProfile> {
                             "https://test.vastwebindia.com/" +
                                 checkRegisterPath1),
                       )
-                          : viewType == "View Service Agreement"
+                          : viewType == getTranslated(context, 'View Service Agreement')
                           ? Image(
                         width: 290,
                         height: 200,
@@ -1603,7 +1603,7 @@ class _DealerProfileState extends State<DealerProfile> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  "Back Side".toUpperCase(),
+                                  getTranslated(context, 'Back Side'),
                                   style: TextStyle(fontSize: 16,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
                                 ),
 
@@ -1658,7 +1658,7 @@ class _DealerProfileState extends State<DealerProfile> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Select Your State'.toUpperCase(),
+                                getTranslated(context, 'Select Your State'),
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 20),
                                 textAlign: TextAlign.center,
@@ -1860,7 +1860,7 @@ class _DealerProfileState extends State<DealerProfile> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Select Your district'.toUpperCase(),
+                                getTranslated(context, 'Select Your district'),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -2086,7 +2086,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         width: 5,
                                       ),
                                       Text(
-                                        "Business Name",
+                                        getTranslated(context, 'Business Name'),
                                         style: TextStyle(
                                             fontSize: 14, color: Colors.white),
                                         textAlign: TextAlign.left,
@@ -2165,7 +2165,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     SizedBox(width: 4,),
                                                     Container(
                                                       padding: EdgeInsets.only(top: 2),
-                                                      child: Text("JOINING DATE",
+                                                      child: Text(getTranslated(context, 'JOINING DATE'),
                                                         style:
                                                         TextStyle(fontSize: 9, color: SecondaryColor,fontWeight: FontWeight.bold),
                                                         overflow: TextOverflow.clip,
@@ -2329,7 +2329,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Personal Info & Doc's",
+                                      getTranslated(context, 'Personal Info'),
                                       style: TextStyle(
                                           fontSize: 20, color: SecondaryColor),
                                       textAlign: TextAlign.left,
@@ -2377,13 +2377,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Name",
+                                      getTranslated(context, 'Name'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,
                                     ),
                                     Text(
-                                      "Date Of Birth",
+                                      getTranslated(context, 'Date of Birth'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.right,
@@ -2435,13 +2435,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Mobile No.",
+                                      getTranslated(context, 'Mobile No'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,
                                     ),
                                     Text(
-                                      "Email Id",
+                                      getTranslated(context, 'Email Id'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.right,
@@ -2493,13 +2493,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Position",
+                                      getTranslated(context, 'Position'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,
                                     ),
                                     Text(
-                                      "Business Type",
+                                      getTranslated(context, 'Business Type'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.right,
@@ -2562,7 +2562,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 : Icon(Icons.watch_later,color: Colors.yellow,size: 14,),
                                             SizedBox(width: 3,),
                                             Text(
-                                              "Aadhaar Card",
+                                              getTranslated(context, 'Aadhaar Card'),
                                               style: TextStyle(
                                                 fontSize: 12,),
                                             ),
@@ -2591,7 +2591,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "Upload".toUpperCase(),
+                                                getTranslated(context, 'Upload'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
                                             ],
@@ -2601,7 +2601,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "View".toUpperCase(),
+                                                getTranslated(context, 'View'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
 
@@ -2641,7 +2641,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 : Icon(Icons.watch_later,color: Colors.yellow,size: 14,),
                                             SizedBox(width: 3,),
                                             Text(
-                                              "Pan Card",
+                                              getTranslated(context, 'Pan Card'),
                                               style: TextStyle(
                                                 fontSize: 12,),
                                             ),
@@ -2668,8 +2668,8 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                             setState(() {
 
-                                              uploadType = "upload PanCard Pic";
-                                              viewType = "View panCard pic";
+                                              uploadType = getTranslated(context, 'upload PanCard Pic');
+                                              viewType = getTranslated(context, 'View panCard pic');
 
                                             });
 
@@ -2690,7 +2690,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "Upload".toUpperCase(),
+                                                getTranslated(context, 'Upload'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
                                             ],
@@ -2700,7 +2700,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "View".toUpperCase(),
+                                                getTranslated(context, 'View'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
 
@@ -2735,7 +2735,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                             Icon(Icons.check_circle,color: Colors.green,size: 14,),
                                             SizedBox(width: 3,),
                                             Text(
-                                              "GST & Certificate",
+                                              getTranslated(context, 'GSTCertificate'),
                                               style: TextStyle(
                                                 fontSize: 12,),
                                             ),
@@ -2763,7 +2763,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                             setState(() {
 
                                               uploadType = "upload Gst Certificate";
-                                              viewType = "View Gst pic";
+                                              viewType = getTranslated(context, 'View Gst pic');
 
                                             });
 
@@ -2784,7 +2784,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "Upload".toUpperCase(),
+                                                getTranslated(context, 'Upload'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
                                             ],
@@ -2794,7 +2794,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               Icon(Icons.streetview_rounded,color: SecondaryColor,size: 16,),
                                               SizedBox(width: 3,),
                                               Text(
-                                                "View".toUpperCase(),
+                                                getTranslated(context, 'View'),
                                                 style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                               ),
 
@@ -2828,7 +2828,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("Selfie With Representative",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Selfie With Representative'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -2847,8 +2847,8 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     onPressed: () {
                                                       setState(() {
 
-                                                        uploadType = "Selfie Upload";
-                                                        viewType = "Selfie View";
+                                                        uploadType = getTranslated(context, 'Selfie Upload');
+                                                        viewType = getTranslated(context, 'Selfie View');
 
                                                       });
 
@@ -2861,7 +2861,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                                     },
                                                     child:Text(selfieShopStatus1 == "N" && checkSelfieShop1 == "null"  ? "Upload"
-                                                        :"View",style: TextStyle(fontSize: 10,),),
+                                                        :getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -2883,7 +2883,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("Work Service Agreement",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Work Service Agreement'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -2902,7 +2902,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                     onPressed: () {
                                                       setState(() {
                                                         uploadType = "Service Agreement";
-                                                        viewType = "View Service Agreement";
+                                                        viewType = getTranslated(context, 'View Service Agreement');
 
                                                       });
 
@@ -2915,7 +2915,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                                     },
                                                     child:Text(serviceAgreeStatus1 == "false" && checkServiceAgrementPath1 == "null" ? "upload"
-                                                        : "View",style: TextStyle(fontSize: 10,),),
+                                                        : getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -2937,7 +2937,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("View Status My Video KYC",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'View Status My Video KYC'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -2955,7 +2955,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       setState(() {
                                                       });
                                                     },
-                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                    child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -3014,7 +3014,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Personal Info & Doc's",
+                                      getTranslated(context, 'Personal Info'),
                                       style: TextStyle(
                                           fontSize: 20, color: SecondaryColor),
                                       textAlign: TextAlign.left,
@@ -3067,7 +3067,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
 
                                             },
-                                            child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                           ),
                                         ),
                                       ],
@@ -3089,7 +3089,7 @@ class _DealerProfileState extends State<DealerProfile> {
                               cursorColor: PrimaryColor,
                               cursorWidth: 1,
                               decoration: InputDecoration(
-                                labelText: "Business Name",
+                                labelText: getTranslated(context, 'Business Name'),
                                 isCollapsed: true,
                                 labelStyle: TextStyle(color: PrimaryColor),
                                 contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3123,7 +3123,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Name",
+                                            labelText: getTranslated(context, 'Name'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3146,7 +3146,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                             var date =  await showDatePicker(
                                                 context: context,
                                                 initialDate:DateTime.now(),
-                                                helpText: "Select date of birth",
+                                                helpText:getTranslated(context, 'Select date of birth'),
                                                 builder: (context, child) {
                                                   return Theme(
                                                       data: ThemeData.light().copyWith(
@@ -3201,7 +3201,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                           ],
                                           keyboardType: TextInputType.datetime,
                                           decoration: InputDecoration(
-                                            labelText: "Date Of Birth",
+                                            labelText: getTranslated(context, 'Date of Birth'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3237,7 +3237,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Mobile No",
+                                            labelText:getTranslated(context, 'Mobile No'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3255,7 +3255,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Email Id",
+                                            labelText: getTranslated(context, 'Email Id'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3291,7 +3291,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Position",
+                                            labelText: getTranslated(context, 'Position'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3309,7 +3309,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Business Type",
+                                            labelText: getTranslated(context, 'Business Type'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -3346,7 +3346,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Aadhaar Card",
+                                            labelText: getTranslated(context, 'Aadhaar Card'),
                                             isCollapsed: true,
                                             prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
                                             prefixIcon: Icon(Icons.check_circle,color: Colors.green,size: 12,),
@@ -3385,7 +3385,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   Icon(Icons.streetview_outlined,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "VIEW",
+                                                    getTranslated(context, 'View'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16),
                                                   ),
 
@@ -3426,7 +3426,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration:InputDecoration(
-                                            labelText: "Pan Card",
+                                            labelText: getTranslated(context, 'Pan Card'),
                                             isCollapsed: true,
                                             prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
                                             prefixIcon: Icon(Icons.cancel,color: Colors.red,size: 12,),
@@ -3465,7 +3465,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "Upload",
+                                                    getTranslated(context, 'Upload'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16),
                                                   ),
 
@@ -3505,7 +3505,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   color: Colors.black
                                               ),
                                               decoration: InputDecoration(
-                                                labelText: "GST & Certificate",
+                                                labelText: getTranslated(context, 'GSTCertificate'),
                                                 isCollapsed: true,
                                                 prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
                                                 prefixIcon: Icon(Icons.pending,color: Colors.orange,size: 12,),
@@ -3546,7 +3546,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                   Icon(Icons.streetview_outlined,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "VIEW",
+                                                    getTranslated(context, 'View'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16),
                                                   ),
 
@@ -3583,7 +3583,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("Selfie With Representative",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Selfie With Representative'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -3601,7 +3601,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       setState(() {
                                                       });
                                                     },
-                                                    child:Text("UPLOAD",style: TextStyle(fontSize: 10,),),
+                                                    child:Text(getTranslated(context, 'Upload'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -3623,7 +3623,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("Work Service Agreement",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Work Service Agreement'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -3641,7 +3641,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       setState(() {
                                                       });
                                                     },
-                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                    child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -3663,7 +3663,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text("View Status My Video KYC",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'View Status My Video KYC'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -3681,7 +3681,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                                       setState(() {
                                                       });
                                                     },
-                                                    child:Text("View",style: TextStyle(fontSize: 10,),),
+                                                    child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
                                                   ),
                                                 ),
                                               ],
@@ -3745,7 +3745,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Registered Business Address",
+                                      getTranslated(context, 'Registered Business Address'),
                                       style: TextStyle(
                                           fontSize: 18, color: SecondaryColor),
                                       textAlign: TextAlign.left,
@@ -3804,13 +3804,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "State",
+                                      getTranslated(context, 'State'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,
                                     ),
                                     Text(
-                                      "District",
+                                      getTranslated(context, 'District'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.right,
@@ -3848,13 +3848,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "City",
+                                      getTranslated(context, 'City'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,
                                     ),
                                     Text(
-                                      "Pin",
+                                      getTranslated(context, 'Pin'),
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.right,
@@ -3930,7 +3930,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Registered Business Address",
+                                      getTranslated(context, 'Registered Business Address'),
                                       style: TextStyle(
                                           fontSize: 18, color: SecondaryColor),
                                       textAlign: TextAlign.left,
@@ -3991,7 +3991,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                           });
                                         },
-                                        child:Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                        child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                       ),
                                     ),
                                   ],
@@ -4008,7 +4008,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
-                                            labelText: "Address",
+                                            labelText:getTranslated(context, 'Address'),
                                             labelStyle: TextStyle(color: PrimaryColor),
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -4020,7 +4020,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                     Expanded(
                                       child: Visibility(
                                         visible: false,
-                                        child: Text("space"),
+                                        child: Text(getTranslated(context, 'space')),
                                       ),
                                     )
                                   ],
@@ -4169,7 +4169,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                           color: Colors.black
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: "City",
+                                        labelText: getTranslated(context, 'City'),
                                         isCollapsed: true,
                                         labelStyle: TextStyle(color: PrimaryColor),
                                         contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),
@@ -4187,7 +4187,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                         color: PrimaryColor,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: "Pin Code",
+                                        labelText:getTranslated(context, 'Pin Code'),
                                         isCollapsed: true,
                                         labelStyle: TextStyle(color: PrimaryColor),
                                         contentPadding: EdgeInsets.only(top: 12,bottom: 12,left: 10,right: 10,),

@@ -309,7 +309,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'Name') + " :" + retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
@@ -353,7 +353,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
@@ -680,7 +680,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                         Text (delHistory[index]["retailername"] == "" ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                 ],

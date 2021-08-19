@@ -339,7 +339,7 @@ class _LoginInformationState extends State<LoginInformation> {
             title: Align(
                 alignment: Alignment(-.4, 0),
                 child: Text(
-                  "Login History",
+                  getTranslated(context, 'Login History'),
                   style: TextStyle(color: Colors.white),
                   textAlign: TextAlign.center,
                 )),

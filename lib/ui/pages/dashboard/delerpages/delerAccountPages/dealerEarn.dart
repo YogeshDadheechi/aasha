@@ -298,8 +298,10 @@ class _DealerEarnState extends State<DealerEarn> {
                                     splashColor: Colors.purple,
                                     onPressed: () {
 
-                                      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                      dealerIncomeReport(frmDate);
+                                      /*frmDate = "${selectedDate2.toLocal()}".split(' ')[0];*/
+
+                                      toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                      dealerIncomeReport(toDate);
 
 
                                     },

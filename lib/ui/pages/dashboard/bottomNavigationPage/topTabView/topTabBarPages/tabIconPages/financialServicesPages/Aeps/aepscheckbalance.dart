@@ -1199,7 +1199,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Aadhar Pay",style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text(getTranslated(context, 'Aadhar Pay'),style: TextStyle(color: Colors.white,fontSize: 12))
                             ),
                           )
                         ],

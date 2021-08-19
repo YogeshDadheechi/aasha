@@ -383,7 +383,7 @@ class _CreateUserState extends State<CreateUser> {
                           children: [
                             SignInInput(
                               controller: nameController,
-                              labelName: "User Name",
+                              labelName:getTranslated(context, 'User Name'),
 
                             ),
                             SignInInput(
@@ -394,11 +394,11 @@ class _CreateUserState extends State<CreateUser> {
                             SignInInput(
                               maxlng: 10,
                               controller: mobileController,
-                              labelName: "Mobile No.",
+                              labelName:getTranslated(context, 'Mobile No'),
                             ),
                             SignInInput(
                               controller: emailController,
-                              labelName: "Email",
+                              labelName:getTranslated(context, 'Email'),
                             ),
                             SignInInput(
                               maxlng: 10,
@@ -481,11 +481,11 @@ class _CreateUserState extends State<CreateUser> {
                             SignInInput(
                               maxlng: 6,
                               controller: pincodeController,
-                              labelName: "Pin Code",
+                              labelName:getTranslated(context, 'Pin Code'),
                             ),
                             InputTextField(
                               controller: passwordController,
-                              label: "Password",
+                              label:getTranslated(context, 'Password'),
                               labelStyle: TextStyle(
                                 color: PrimaryColor,
                               ),

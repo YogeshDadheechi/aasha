@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
@@ -15,6 +16,7 @@ import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
+import 'package:myapp/ui/pages/testlist.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
@@ -126,7 +128,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Container(margin: EdgeInsets.only(left: 5),child: Text("Referral Karo Aur Earn Karo".toUpperCase(),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
+                                        Container(margin: EdgeInsets.only(left: 5),child: Text(getTranslated(context, 'Referral Karo'),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
                                         referlcode == null ? Center(child: DoteLoaderWhiteColor()) :Text( referlcode,style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
 
                                       ],
@@ -202,7 +204,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Digital India".toUpperCase(),
+                                              getTranslated(context, 'AppName'),
                                               style: TextStyle(
                                                 color: Colors.white,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -237,7 +239,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.support_agent,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Care & Support",
+                                  child: Text(getTranslated(context, 'Care & Support'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -259,7 +261,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.comment_outlined,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Complain Chat",
+                                  child: Text(getTranslated(context, 'Complain Chat'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -281,7 +283,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.today_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Bank Holidays",
+                                  child: Text(getTranslated(context, 'Bank Holidays'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -305,7 +307,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.share,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Share APK Link",
+                                  child: Text(getTranslated(context, 'Share Apk Link'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -328,7 +330,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.apartment,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Company Info",
+                                  child: Text(getTranslated(context, 'Company Info'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -351,7 +353,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.account_box,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Distributor Info",
+                                  child: Text(getTranslated(context, 'Distributor'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -373,7 +375,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.local_library_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("App Language",
+                                  child: Text(getTranslated(context, 'App Language'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -396,7 +398,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.miscellaneous_services,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Login Setting",
+                                  child: Text(getTranslated(context, 'Login Setting'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -419,7 +421,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.location_history,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Login History",
+                                  child: Text(getTranslated(context, 'Login History'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -446,7 +448,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.power_settings_new,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Logout APP",
+                                  child: Text(getTranslated(context, 'Logout APP'),
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

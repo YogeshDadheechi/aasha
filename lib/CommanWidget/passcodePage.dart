@@ -136,7 +136,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
-                description: "Something Went Wrong",
+                description: getTranslated(context, 'Something Went Wrong'),
                 title: getTranslated(context, 'Failed'),
                 icon: Icons.dangerous,
                 onpress: () {

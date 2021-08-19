@@ -744,7 +744,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                 size: 14,
                                                 color: Colors.white,
                                               ),*/
-                                              Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                             ],
                                           ),
                                         ),
@@ -979,7 +979,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "City",
+                                              getTranslated(context, 'City'),
                                               style: TextStyle(
                                                 fontSize: 10,),
                                               textAlign: TextAlign.left,
@@ -1302,7 +1302,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                 size: 14,
                                                 color: Colors.white,
                                               ),*/
-                                              Text("Save",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                             ],
                                           ),
                                         ),

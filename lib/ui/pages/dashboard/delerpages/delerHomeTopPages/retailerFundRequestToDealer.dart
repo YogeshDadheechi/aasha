@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
@@ -404,7 +405,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                                 Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("Name",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                       Text (requestList[index]["RemEmail"] == "" ? "....." :requestList[index]["RemEmail"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                     ]),
                                               ],

@@ -1,9 +1,7 @@
 import 'dart:convert';
-
+import 'dart:math';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,29 +18,25 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:upi_india/upi_india.dart';
+import 'package:upi_pay/upi_pay.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 
 class Upimainpage extends StatefulWidget {
-  Upimainpage({Key key, this.upiid, this.minamnt, this.maxamnt}) : super(key: key);
-  final String upiid,minamnt,maxamnt;
+  Upimainpage({Key key, this.upiid, this.minamnt, this.maxamnt, this.amount}) : super(key: key);
+  final String upiid,minamnt,maxamnt,amount;
   @override
   _UpimainpageState createState() => _UpimainpageState();
 }
 
 class _UpimainpageState extends State<Upimainpage> {
 
-  final _amountController = TextEditingController();
   bool visible = false;
   double amount;
   var uniqid;
   bool _validate = false;
-  Future<UpiResponse> _transaction;
-  UpiIndia _upiIndia = UpiIndia();
-  List<UpiApp> apps;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
@@ -57,14 +51,15 @@ class _UpimainpageState extends State<Upimainpage> {
     fontSize: 14,
   );
 
+  List<ApplicationMeta> _apps;
+
   @override
   void initState() {
-    _upiIndia.getAllUpiApps(mandatoryTransactionId: false).then((value) {
-      setState(() {
-        apps = value;
-      });
-    }).catchError((e) {
-      apps = [];
+
+    Future.delayed(Duration(milliseconds: 0), () async {
+      _apps = await UpiPay.getInstalledUpiApplications(
+          statusType: UpiApplicationDiscoveryAppStatusType.all);
+      setState(() {});
     });
     super.initState();
     getCurrentLocation();
@@ -100,13 +95,6 @@ class _UpimainpageState extends State<Upimainpage> {
         // ignore: missing_return
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
-
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-          );
-
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
       });
@@ -171,13 +159,6 @@ class _UpimainpageState extends State<Upimainpage> {
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
 
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-          );
-
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -185,6 +166,16 @@ class _UpimainpageState extends State<Upimainpage> {
 
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
+        var msz = data["Message"];
+
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(msz,style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
 
 
       } else {
@@ -199,114 +190,70 @@ class _UpimainpageState extends State<Upimainpage> {
 
   }
 
+  Future<void> _onTap(ApplicationMeta app) async {
+    final transactionRef = Random.secure().nextInt(1 << 32).toString();
+    print("Starting transaction with id $transactionRef");
 
-  Future<UpiResponse> initiateTransaction(UpiApp app, double payamount) async {
-    return _upiIndia.startTransaction(
-      app: app,
-      receiverUpiId: widget.upiid,
-      receiverName: '',
-      transactionRefId: uniqid,
-      transactionNote: 'upi transaction',
-      amount: payamount,
+    final response = await UpiPay.initiateTransaction(
+      amount:widget.amount,
+      app: app.upiApplication,
+      receiverName: 'Sharad',
+      receiverUpiAddress: widget.upiid,
+      transactionRef: uniqid,
+      transactionNote: 'UPI Payment',
+      // merchantCode: '7372',
     );
-  }
 
-  Widget displayUpiApps() {
-    if (apps == null)
-      return Center(child: CircularProgressIndicator());
-    else if (apps.length == 0)
-      return Center(
-        child: Text(
-          getTranslated(context, 'No App Found'),
-          style: header,
-        ),
-      );
-    else
-      return Align(
-        alignment: Alignment.topCenter,
-        child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          child: Wrap(
-            children: apps.map<Widget>((UpiApp app) {
-              return Visibility(
-                  visible: visible,
-                  child: GestureDetector(
-                    onTap: () {
-                      _transaction = initiateTransaction(app,amount);
-                      setState(() {});
-                    },
-                    child: Container(
-                      height: 100,
-                      width: 100,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Image.memory(
-                            app.icon,
-                            height: 60,
-                            width: 60,
-                          ),
-                          Text(app.name),
-                        ],
-                      ),
-                    ),
-                  ));
-            }).toList(),
-          ),
-        ),
-      );
-  }
 
-  String _upiErrorHandler(error) {
-    switch (error) {
-      case UpiIndiaAppNotInstalledException:
-        return 'Requested app not installed on device';
-      case UpiIndiaUserCancelledException:
-        return 'You cancelled the transaction';
-      case UpiIndiaNullResponseException:
-        return 'Requested app didn\'t return any response';
-      case UpiIndiaInvalidParametersException:
-        return 'Requested app cannot handle the transaction';
-      default:
-        return 'An Unknown error has occurred';
+    String statuss = response.status.toString();
+    String txnidd = response.txnId.toString();
+
+
+    if(statuss == "UpiTransactionStatus.success"){
+
+      setState(() {
+        statuss = "Success";
+      });
+
+    }else if(statuss == "UpiTransactionStatus.failure"){
+
+      setState(() {
+        statuss = "Failed";
+      });
+
     }
+
+
+    updateresponse(uniqid,statuss,txnidd);
+
   }
 
-  void _checkTxnStatus(String status) {
-    switch (status) {
-      case UpiPaymentStatus.SUCCESS:
-        print('Transaction Successful');
-        break;
-      case UpiPaymentStatus.SUBMITTED:
-        print('Transaction Submitted');
-        break;
-      case UpiPaymentStatus.FAILURE:
-        print('Transaction Failed');
-        break;
-      default:
-        print('Received an Unknown transaction status');
-    }
+  void servicall() async{
+
+    var uuid = Uuid();
+    uniqid = uuid.v1().substring(0,16);
+
+    final prefs = await SharedPreferences.getInstance();
+
+    var hu = IpHelper().getconnectivity();
+    var hdddu = IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    modelname = androidDeviceInfo.model;
+    androidid = androidDeviceInfo.androidId;
+    netname = prefs.getString('conntype');
+    ipadd = prefs.getString('ipaddress');
+
+
+
+
+    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address);
+
+
+
   }
-
-  Widget displayTransactionData(title, body) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text("$title: ", style: header),
-          Flexible(
-              child: Text(
-                body,
-                style: value,
-              )),
-        ],
-      ),
-    );
-  }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -326,7 +273,7 @@ class _UpimainpageState extends State<Upimainpage> {
               padding: EdgeInsets.only(top: 15,bottom: 15,),
               decoration: BoxDecoration(
                 color:PrimaryColor.withOpacity(0.9),),
-                 child:Row(
+              child:Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -358,135 +305,64 @@ class _UpimainpageState extends State<Upimainpage> {
             SizedBox(
               height: 20,
             ),
-            Container(
-              child: InputTextField(
-                label:getTranslated(context, 'Enter Amount'),
-                errorText:  _validate ? '' : null,
-                inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                controller: _amountController,
-                obscureText: false,
-                keyBordType: TextInputType.number,
-                labelStyle: TextStyle(
-                  color: PrimaryColor,
-                ),
-                onChange: (String val){
-
-                },
-              ),
-            ),
-            MainButtonSecodn(
-              color: SecondaryColor,
-              onPressed: ()async{
-
-                if(_amountController.text == "" || _amountController.text == "0"){
-
-                  setState(() {
-                    _validate = true;
-                  });
-
-                }else{
-
-                  amount = double.parse(_amountController.text);
-                  double min = double.parse(widget.minamnt);
-                  double maxx = double.parse(widget.maxamnt);
-
-                 if(amount >= min && amount <= maxx){
-
-                   var uuid = Uuid();
-                   uniqid = uuid.v1().substring(0,16);
-
-                   final prefs = await SharedPreferences.getInstance();
-
-                   var hu = IpHelper().getconnectivity();
-                   var hdddu = IpHelper().getLocalIpAddress();
-
-                   DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                   AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                   modelname = androidDeviceInfo.model;
-                   androidid = androidDeviceInfo.androidId;
-                   netname = prefs.getString('conntype');
-                   ipadd = prefs.getString('ipaddress');
-                   
-                   upitransaction(uniqid, _amountController.text, ipadd, lat, long, modelname, city, postcode, netname, address);
-
-                 }else{
-
-                   ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-                 }
-
-                }
-
-              },
-              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Expanded(
-              child: displayUpiApps(),
-            ),
-            Expanded(
-              child: FutureBuilder(
-                future: _transaction,
-                builder: (BuildContext context, AsyncSnapshot<UpiResponse> snapshot) {
-                  if (snapshot.connectionState == ConnectionState.done) {
-                    if (snapshot.hasError) {
-                      return Center(
-                        child: Text(
-                          _upiErrorHandler(snapshot.error.runtimeType),
-                          style: header,
-                        ), // Print's text message on screen
-                      );
-                    }
-
-                    // If we have data then definitely we will have UpiResponse.
-                    // It cannot be null
-                    UpiResponse _upiResponse = snapshot.data;
-
-                    // Data in UpiResponse can be null. Check before printing
-                    String txnId = _upiResponse.transactionId ?? 'N/A';
-                    String resCode = _upiResponse.responseCode ?? 'N/A';
-                    String txnRef = _upiResponse.transactionRefId ?? 'N/A';
-                    String status = _upiResponse.status ?? 'N/A';
-                    String approvalRef = _upiResponse.approvalRefNo ?? 'N/A';
-                    _checkTxnStatus(status);
-
-                    updateresponse(txnRef, status, approvalRef);
-
-                    return Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          displayTransactionData('Transaction Id', txnId),
-                          displayTransactionData('Response Code', resCode),
-                          displayTransactionData('Reference Id', txnRef),
-                          displayTransactionData('Status', status.toUpperCase()),
-                          displayTransactionData('Approval No', approvalRef),
-                        ],
-                      ),
-                    );
-
-
-
-                  } else
-                    return Center(
-                      child: Text(''),
-                    );
-                },
+            Visibility(
+              visible: visible,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: _androidApps(),
               ),
             )
+
           ],
         ),
       ),
     );
   }
 
+  GridView _appsGrid(List<ApplicationMeta> apps) {
+    apps.sort((a, b) => a.upiApplication
+        .getAppName()
+        .toLowerCase()
+        .compareTo(b.upiApplication.getAppName().toLowerCase()));
+    return GridView.count(
+      crossAxisCount: 4,
+      shrinkWrap: true,
+      mainAxisSpacing: 4,
+      crossAxisSpacing: 4,
+      // childAspectRatio: 1.6,
+      physics: NeverScrollableScrollPhysics(),
+      children: apps
+          .map(
+            (it) => Material(
+          key: ObjectKey(it.upiApplication),
+          // color: Colors.grey[200],
+          child: InkWell(
+            onTap:() async => await _onTap(it),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                it.iconImage(48),
+                Container(
+                  margin: EdgeInsets.only(top: 4),
+                  alignment: Alignment.center,
+                  child: Text(
+                    it.upiApplication.getAppName(),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      )
+          .toList(),
+    );
+  }
+
   void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address) async{
 
-    
+
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0,16);
     var ivstr = uuid.v4().substring(0,16);
@@ -529,6 +405,24 @@ class _UpimainpageState extends State<Upimainpage> {
     upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss, keyencoded, viencoded);
   }
 
+  Widget _androidApps() {
+    return Container(
+      margin: EdgeInsets.only(top: 32, bottom: 32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            margin: EdgeInsets.only(bottom: 12),
+            child: Text(
+              'Pay Using',
+              style: Theme.of(context).textTheme.bodyText1,
+            ),
+          ),
+          if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
+        ],
+      ),
+    );
+  }
 
   getCurrentLocation() {
     Geolocator
@@ -559,9 +453,45 @@ class _UpimainpageState extends State<Upimainpage> {
         city = place.locality;
         postcode = place.postalCode;
 
-
       });
 
+      if(lat == null){
+
+        setState(() {
+          lat = " null";
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = " null";
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = " null";
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = " null";
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = " null";
+        });
+
+
+      }
+
+
+      servicall();
 
     } catch (e) {
       print(e);

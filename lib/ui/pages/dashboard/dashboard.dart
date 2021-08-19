@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
@@ -41,11 +43,6 @@ class _DashboardState extends State<Dashboard> {
   List users = [];
   var News = "";
   String posBalance  = "";
-
-
-
-
-
 
   Future<void> userdetails() async {
 
@@ -180,21 +177,15 @@ class _DashboardState extends State<Dashboard> {
 
   }
 
-  int selectedPage = 0;
-  final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History(),];
-
-  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    userdetails();
-  }
-  bool blTest = false;
-  bool blTest1 = false;
-
   DateTime backbuttonpressedTime;
+  final snackBar2 = SnackBar(
+    content: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Double Click to exit app',textAlign: TextAlign.center,style: TextStyle(color: Colors.yellowAccent),),
+      ],
+    ),
+  );
 
   Future<bool> _onbackpress() async {
 
@@ -207,10 +198,35 @@ class _DashboardState extends State<Dashboard> {
     if (backButton) {
       backbuttonpressedTime = currentTime;
       // ignore: unnecessary_statements
-      return false;
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
     }
-    return true;
+    SystemNavigator.pop();
   }
+
+  int selectedPage = 0;
+  final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History(),];
+
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    userdetails();
+    timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+
+  bool blTest = false;
+  bool blTest1 = false;
+  Timer timer;
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +247,7 @@ class _DashboardState extends State<Dashboard> {
       }
     });
 
-    return Container(
+    return WillPopScope(child: Container(
       color: PrimaryColor,
       child: Container(
         color: Colors.white.withOpacity(0.5),
@@ -365,7 +381,7 @@ class _DashboardState extends State<Dashboard> {
           ),
         ),
       ),
-    );
+    ), onWillPop: _onbackpress);
   }
 
 
@@ -385,7 +401,7 @@ class AppBarWidget extends StatefulWidget {
 
 class _AppBarWidgetState extends State<AppBarWidget> {
   String balance = "";
-
+  Timer timer;
 
   Future<void> userdetails() async {
 
@@ -451,9 +467,18 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     // TODO: implement initState
     super.initState();
     userdetails();
+    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => userdetails());
   }
 
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+
   bool blTest = false;
+
 
   @override
   Widget build(BuildContext context) {

@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'CommanWidget/dialogBox.dart';
 import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
@@ -30,20 +31,7 @@ import 'ThemeColor/themes.dart';
 
 void main() => runApp(MyApp());
 
-/*Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final storage = new FlutterSecureStorage();
-  var token = await storage.read(key: "accessToken");
 
-
-  runApp(
-      MaterialApp(
-          debugShowCheckedModeBanner:false,
-      themeMode: ThemeMode.system,
-      theme: MyThemes.lightTheme,
-      darkTheme: MyThemes.lightTheme,
-      home: permissions()));
-}*/
 
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
@@ -121,6 +109,15 @@ class permissions extends StatefulWidget {
 }
 
 class _permissionsState extends State<permissions> {
+
+  _launchURL() async {
+    const url = 'https://play.google.com/store/apps/details?id=com.solutions.com.fourgsolutions';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
 
   Position _currentPosition;
   String _currentAddress = "";
@@ -320,9 +317,9 @@ class _permissionsState extends State<permissions> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
-    {
-      "vs_no":"1.0.0"
-    });
+        {
+          "vs_no":"1.0.0"
+        });
     final http.Response response = await http.get(
       url,
       headers: {
@@ -349,21 +346,21 @@ class _permissionsState extends State<permissions> {
             context: context,
             builder: (BuildContext context) {
               return updatedialog(
-                buttonText:getTranslated(context, "Update"),
+                buttonText: "Update",
                 color: Colors.red,
                 description: "You have old version app so please update your app ",
-                title: getTranslated(context, 'Failed'),
+                title: "Failed",
                 icon: Icons.cancel,
-                newversion: "New v 1.0.1",
-                oldversion: "Old v 1.0.0",
+                newversion: "New v 1.0.4",
+                oldversion: "Old v 1.0.3",
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
-                  /*Navigator.of(context).pop();*/
+                  _launchURL();
                 },
               );
             });
 
-       /* final snackBar2 = SnackBar(
+        /* final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
@@ -405,12 +402,11 @@ class _permissionsState extends State<permissions> {
   }
   @override
   Widget build(BuildContext context) {
-    return Center(child: CircularProgressIndicator(
-      valueColor:
-      AlwaysStoppedAnimation<Color>(
-          SecondaryColor),
-      strokeWidth: 2,
-    ),);
+    return Material(
+      child: Center(
+        child: Image.asset('assets/aashalogo.png'),
+      ),
+    );
   }
 
 

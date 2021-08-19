@@ -1530,11 +1530,51 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
       Placemark place = p[0];
 
-      lat = _currentPosition.latitude.toString();
-      long = _currentPosition.longitude.toString();
-      address = place.street;
-      city = place.locality;
-      postcode = place.postalCode;
+     setState(() {
+
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+
+
+      });
+
+      if(lat == null){
+
+        setState(() {
+          lat = " null";
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = " null";
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = " null";
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = " null";
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = " null";
+        });
+
+
+      }
 
 
     } catch (e) {

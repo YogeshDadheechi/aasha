@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'AppLogin.dart';
 import 'BodyCenterSlider.dart';
@@ -26,7 +27,7 @@ class _IntroSliderState extends State<IntroSlider> {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       return false;
     }
-    return true;
+    SystemNavigator.pop();
   }
 
   final snackBar = SnackBar(

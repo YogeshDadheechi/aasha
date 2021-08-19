@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -403,11 +405,10 @@ class _State extends State<LoginPage> {
     if (backButton) {
       backbuttonpressedTime = currentTime;
       // ignore: unnecessary_statements
-      SnackBar;
-      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-      return false;
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
     }
-    return true;
+     SystemNavigator.pop();
   }
 
 
@@ -418,11 +419,25 @@ class _State extends State<LoginPage> {
     final prefs = await SharedPreferences.getInstance();
     String eml = prefs.getString("emailidd");
     String pss = prefs.getString("passwordd");
+    String remval = prefs.getString("remem");
 
     setState(() {
       nameController.text = eml;
       passwordController.text =pss;
     });
+
+    if(remval == "true"){
+
+      setState(() {
+        showvalue = true;
+      });
+    }else{
+
+      setState(() {
+        showvalue = false;
+      });
+
+    }
 
 
     prefs.setString('emailidd', "");
@@ -523,11 +538,14 @@ class _State extends State<LoginPage> {
 
   }
 
+  Timer timer;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
+    timer = Timer.periodic(Duration(seconds: 2), (Timer t) => getCurrentLocation());
     rremember();
   }
 
@@ -764,8 +782,10 @@ class _State extends State<LoginPage> {
                                         final prefs = await SharedPreferences.getInstance();
                                         setState(() {
                                           this.showvalue = value;
+                                          String remmmva = showvalue.toString();
                                           prefs.setString('emailidd', nameController.text);
                                           prefs.setString('passwordd', passwordController.text);
+                                          prefs.setString('remem', remmmva);
                                         });
                                       },
                                     ),
@@ -840,6 +860,14 @@ class _State extends State<LoginPage> {
                                           androidid = androidDeviceInfo.androidId;
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
+
+                                          setState(() {
+                                            String remmmva = showvalue.toString();
+                                            prefs.setString('emailidd', nameController.text);
+                                            prefs.setString('passwordd', passwordController.text);
+                                            prefs.setString('remem', remmmva);
+                                          });
+
 
                                           OTPCheck(
                                               nameController.text, passwordController.text);
@@ -918,11 +946,51 @@ class _State extends State<LoginPage> {
 
       Placemark place = p[0];
 
-      lat = _currentPosition.latitude.toString();
-      long = _currentPosition.longitude.toString();
-      address = place.street;
-      city = place.locality;
-      postcode = place.postalCode;
+     setState(() {
+
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+
+
+      });
+
+      if(lat == null){
+
+        setState(() {
+          lat = " null";
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = " null";
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = " null";
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = " null";
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = " null";
+        });
+
+
+      }
 
 
     } catch (e) {

@@ -293,9 +293,9 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                     splashColor: Colors.purple,
                                     onPressed: () {
 
-                                      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                      /*frmDate = "${selectedDate2.toLocal()}".split(' ')[0];*/
                                       toDate = "${selectedDate.toLocal()}".split(' ')[0];
-                                      retailerIncomeReport(frmDate);
+                                      retailerIncomeReport(toDate);
 
 
                                     },

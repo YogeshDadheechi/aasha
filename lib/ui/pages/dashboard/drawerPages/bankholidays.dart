@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 
 class BankHolidays extends StatefulWidget {
@@ -129,7 +130,7 @@ class _BankHolidaysState extends State<BankHolidays> {
                           ),
                         ),
                         SizedBox(height: 5,),
-                        Text("Upcoming Bank Holidays",style: TextStyle(color: Colors.white,fontSize: 18,),),
+                        Text(getTranslated(context, 'Upcoming Bank Holidays'),style: TextStyle(color: Colors.white,fontSize: 18,),),
                       ],
                     )
                   ],

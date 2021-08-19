@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/ThemeColor/Color.dart';
 import '../../main.dart';
 import 'Languages/language.dart';
 import 'Languages/localization/language_constants.dart';

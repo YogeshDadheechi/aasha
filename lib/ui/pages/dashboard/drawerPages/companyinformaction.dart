@@ -180,7 +180,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                           height: 5,
                         ),
                         Text(
-                          "Company Information",
+                          getTranslated(context, 'Company Information'),
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -244,7 +244,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                             BorderRadius.circular(20),
                                             color: SecondaryColor),
                                         child: Text(
-                                          "Click To Visit Website",
+                                          getTranslated(context, 'Click To Visit Website'),
                                           textScaleFactor: 1,
                                           style: TextStyle(
                                             color: Colors.white,

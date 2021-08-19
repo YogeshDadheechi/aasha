@@ -409,7 +409,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                             Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              Text("Name",style: TextStyle(fontSize: 10,),),
+                                              Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                               Text (inforeport[index]["SenderId"] == "" ? "....." :inforeport[index]["SenderId"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                             ]),
                                             Column(

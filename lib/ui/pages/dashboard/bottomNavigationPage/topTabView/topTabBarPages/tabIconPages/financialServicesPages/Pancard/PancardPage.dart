@@ -146,16 +146,16 @@ class _PancardpageState extends State<Pancardpage> {
 
   }
 
-  final snackBar = SnackBar(content: Text('Please Enter Valid Token Number',style: TextStyle(color: Colors.yellowAccent),),);
 
   @override
   Widget build(BuildContext context) {
+    final snackBar = SnackBar(content: Text(getTranslated(context, 'Please Enter Valid Token Number'),style: TextStyle(color: Colors.yellowAccent),),);
     return Material(
       child: AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText: "Pancard",
-          selectedItemName: "Pancard",
+          topText:getTranslated(context, 'pancard'),
+          selectedItemName: getTranslated(context, 'pancard'),
         ),
         body: SafeArea(
           child: Container(
@@ -191,8 +191,8 @@ class _PancardpageState extends State<Pancardpage> {
                                               child: Container(
                                                 child: Row(
                                                   children: [
-                                                    Text("PSA ID : ",style: style,),
-                                                    Text(widget.psaid,style: TextStyle(
+                                                    Text(getTranslated(context, 'PSA ID'),style: style,),
+                                                    Text(" : " + widget.psaid,style: TextStyle(
                                                         fontSize: 14,fontWeight: FontWeight.bold
                                                     ),),
                                                   ],
@@ -215,7 +215,7 @@ class _PancardpageState extends State<Pancardpage> {
                                       onPressed: (){
                                         _launchURL();
                                       },
-                                      child: Text("Login UTR",style: TextStyle(color: Colors.white),),
+                                      child: Text(getTranslated(context, 'Login UTR'),style: TextStyle(color: Colors.white),),
                                     ),
                                   ),
 
@@ -238,13 +238,13 @@ class _PancardpageState extends State<Pancardpage> {
                         children: [
                           Container(
                               padding: EdgeInsets.only(top: 5,bottom: 5),
-                              child: Text("1 " + " Your PSA Service is Active. Enjoy With PSA Services.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)),
+                              child: Text(getTranslated(context, '1pan'),textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)),
                           Container(
                               padding: EdgeInsets.only(top: 5,bottom: 5),
-                              child: Text("2 " + " After buying tokens, visit the UTI website.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold))),
+                              child: Text(getTranslated(context, '2pan'),textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold))),
                           Container(
                               padding: EdgeInsets.only(top: 5,bottom: 5),
-                              child: Text("3 " + " PAN card application will be filled on UTI portal.",textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold)))
+                              child: Text(getTranslated(context, '3pan'),textAlign: TextAlign.start,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold)))
                         ],
                       ),
                     ),
@@ -256,7 +256,7 @@ class _PancardpageState extends State<Pancardpage> {
                         Container(
                           padding: EdgeInsets.only(left: 20,right: 20),
                           alignment: Alignment.centerLeft,
-                          child: Text("Physical Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                          child: Text(getTranslated(context, 'Physical Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
                         ),
                         Container(
                             height: 50,
@@ -332,7 +332,7 @@ class _PancardpageState extends State<Pancardpage> {
                         Container(
                           padding: EdgeInsets.only(left: 20),
                           alignment: Alignment.centerLeft,
-                          child: Text("Digital Token",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                          child: Text(getTranslated(context, 'Digital Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
                         ),
                         Container(
                           padding: EdgeInsets.only(left: 40),
@@ -457,7 +457,7 @@ class _PancardpageState extends State<Pancardpage> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text("Purchase",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Purchase'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                             ),
                           ],
                         )

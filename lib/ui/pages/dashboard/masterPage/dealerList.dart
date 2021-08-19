@@ -418,7 +418,7 @@ class _DealerListState extends State<DealerList> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'Name') +" :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("Mobile No. :" +retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
@@ -466,10 +466,10 @@ class _DealerListState extends State<DealerList> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text( getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                     Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                     Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                    Text("Mobile No."+retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text(getTranslated(context, 'Mobile No')+retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                   ],
                                                 ),
                                               ),

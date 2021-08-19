@@ -231,7 +231,7 @@ class _MinistatementState extends State<Ministatement> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -336,7 +336,7 @@ class _MinistatementState extends State<Ministatement> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -462,7 +462,7 @@ class _MinistatementState extends State<Ministatement> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1170,7 +1170,7 @@ class _MinistatementState extends State<Ministatement> {
                           child: _isloading ? Center(child: SizedBox(
                             height: 20,
                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text("Check Mini-Statement",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                          ),) : Text(getTranslated(context, 'Check Mini-Statement'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                       ),
                     ],
                   ),
@@ -1179,7 +1179,7 @@ class _MinistatementState extends State<Ministatement> {
                 Container(
                   margin: EdgeInsets.only(left: 0),
                   alignment: Alignment.center,
-                  child: Text("If you want to change the payment mode click on the following button",style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
+                  child: Text(getTranslated(context, 'modechange'),style: TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,),textAlign: TextAlign.center,),
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
@@ -1240,7 +1240,7 @@ class _MinistatementState extends State<Ministatement> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Cash Withdrawal",style: TextStyle(color: Colors.white,fontSize: 12),)
+                                child: Text(getTranslated(context, 'Cash Withdrawal'),style: TextStyle(color: Colors.white,fontSize: 12),)
                             ),
                           ),
                           SizedBox(
@@ -1268,7 +1268,7 @@ class _MinistatementState extends State<Ministatement> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text("Aadhar Pay",style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text(getTranslated(context, 'Aadhar Pay'),style: TextStyle(color: Colors.white,fontSize: 12))
                             ),
                           )
                         ],

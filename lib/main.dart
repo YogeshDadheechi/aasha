@@ -136,16 +136,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('Storage Permission'),
+            title: Text(getTranslated(context, 'Storage Permission')),
             content: Text(
-                'This app needs access the storage permission'),
+                getTranslated(context, 'This app needs access the storage permission')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -159,16 +159,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('Storage Permission'),
+            title: Text(getTranslated(context, 'Storage Permission')),
             content: Text(
-                'This app needs access the storage permission'),
+                getTranslated(context, 'This app needs access the storage permission')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -191,16 +191,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('location Permission'),
+            title: Text(getTranslated(context, 'location Permission')),
             content: Text(
-                'This app needs access the location'),
+                getTranslated(context, 'This app needs access the location')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -214,16 +214,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('location Permission'),
+            title: Text(getTranslated(context, 'location Permission')),
             content: Text(
-                'This app needs access the location'),
+                getTranslated(context, 'This app needs access the location')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -270,16 +270,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('Camera Permission'),
+            title: Text(getTranslated(context, 'Camera Permission')),
             content: Text(
-                'This app needs camera access to take pictures for upload user profile photo'),
+                getTranslated(context, 'cameraassces')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -293,16 +293,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('Camera Permission'),
+            title: Text(getTranslated(context, 'Camera Permission')),
             content: Text(
-                'This app needs camera access to take pictures for upload user profile photo'),
+                getTranslated(context, 'cameraassces')),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text('Deny'),
+                child: Text(getTranslated(context, 'Deny')),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text('Allow'),
+                  child: Text(getTranslated(context, 'Allow')),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -351,11 +351,11 @@ class _permissionsState extends State<permissions> {
               return updatedialog(
                 buttonText:getTranslated(context, "Update"),
                 color: Colors.red,
-                description: "You have old version app so please update your app ",
+                description: getTranslated(context, 'appupdate'),
                 title: getTranslated(context, 'Failed'),
                 icon: Icons.cancel,
-                newversion: "New v 1.0.1",
-                oldversion: "Old v 1.0.0",
+                newversion:getTranslated(context, 'new_v'),
+                oldversion: getTranslated(context, 'old_v'),
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   /*Navigator.of(context).pop();*/

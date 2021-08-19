@@ -268,7 +268,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                   children: [
                     SignInInput(
                       controller: nameController,
-                      labelName: "User Name",
+                      labelName:getTranslated(context, 'User Name'),
 
                     ),
                     SignInInput(
@@ -278,11 +278,11 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                     ),
                     SignInInput(
                       controller: mobileController,
-                      labelName: "Mobile No.",
+                      labelName:getTranslated(context, 'Mobile No'),
                     ),
                     SignInInput(
                       controller: emailController,
-                      labelName: "Email",
+                      labelName:getTranslated(context, 'Email'),
                     ),
                     SignInInput(
                       controller: panController,
@@ -351,7 +351,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                     ),
                     SignInInput(
                       controller: pincodeController,
-                      labelName: "Pin Code",
+                      labelName:getTranslated(context, 'Pin Code'),
                     ),
 
                     SignInInput(

@@ -890,7 +890,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(
-                                                                "Email ID".toUpperCase(),
+                                                                getTranslated(context, 'Email Id').toUpperCase(),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),

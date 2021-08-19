@@ -298,7 +298,7 @@ class _State extends State<LoginPage> {
                   return CustomDialog(
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
-                    description: loginsts==null ?"Something Went Wrong":loginsts,
+                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
                     title: "Warning",
                     icon: Icons.dangerous,
                     onpress: (){
@@ -456,7 +456,7 @@ class _State extends State<LoginPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Expanded(
-                                  child: Text('Forgot Password'.toUpperCase(),
+                                  child: Text(getTranslated(context, 'Forgot Password'),
                                     style: TextStyle(color: Colors.white,fontSize: 20),
                                     textAlign: TextAlign.left,
                                   ),
@@ -481,8 +481,8 @@ class _State extends State<LoginPage> {
                           SizedBox(height: 10,),
                           InputTextField(
                             controller: inputController,
-                            hint: "Enter Email/Mobile No.",
-                            label: "Enter Email/Mobile No.",
+                            hint: getTranslated(context, 'Enter EmailMobile No'),
+                            label: getTranslated(context, 'Enter EmailMobile No'),
                             obscureText: false,
                           ),
                           Align(
@@ -554,7 +554,7 @@ class _State extends State<LoginPage> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -577,7 +577,7 @@ class _State extends State<LoginPage> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: "Forgot SuccessFully",
+                description: getTranslated(context, 'Forgot SuccessFully'),
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
@@ -594,7 +594,7 @@ class _State extends State<LoginPage> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
-                description: "Something Went Wrong",
+                description: getTranslated(context, 'Something Went Wrong'),
                 title: getTranslated(context, 'Failed'),
                 icon: Icons.dangerous,
                 onpress: () {
@@ -659,7 +659,7 @@ class _State extends State<LoginPage> {
                             Container(
                               width: 250,
                               child: Text(
-                                'Aasha Digital India',
+                                getTranslated(context, 'AppName'),
                                 style: TextStyle(
                                     height: 1.5,
                                     color: Colors.white,
@@ -672,7 +672,7 @@ class _State extends State<LoginPage> {
                             Container(
                               width: 250,
                               child: Text(
-                                'Please do not share your password with anyone else and do not use a normal password, this is necessary for your security.',
+                                getTranslated(context, 'notshareidpass'),
                                 style: TextStyle(
                                     color:SecondaryColor,
                                     fontWeight: FontWeight.w400,
@@ -695,7 +695,7 @@ class _State extends State<LoginPage> {
                           Container(
                               child: InputTextField(
                                 controller: nameController,
-                                label: "User Email Or Mobile No.",
+                                label: getTranslated(context, 'useremailmobile'),
                                 labelStyle: TextStyle(
                                   color:PrimaryColor,),
                                 borderSide: BorderSide(width: 2,),
@@ -709,7 +709,7 @@ class _State extends State<LoginPage> {
                           Container(
                             child: InputTextField(
                               controller: passwordController,
-                              label: "Password",
+                              label:getTranslated(context, 'Password'),
                               labelStyle:TextStyle(
                                 color: PrimaryColor,),
                               borderSide: BorderSide(width: 2,color: PrimaryColor),
@@ -769,7 +769,7 @@ class _State extends State<LoginPage> {
                                         });
                                       },
                                     ),
-                                    Text("Remember Password",style: TextStyle(
+                                    Text(getTranslated(context, 'Remember Password'),style: TextStyle(
                                         color: SecondaryColor,
                                         fontSize: 14
                                     ),)
@@ -780,7 +780,8 @@ class _State extends State<LoginPage> {
                                 margin: EdgeInsets.only(left: 10,right: 10),
                                 child: TextButtons(
                                   onPressed: forgotPassworddialoge,
-                                  buttonText: "Forgot Password",textButtonText: "",
+                                  buttonText: getTranslated(context, 'Forgot Password'),
+                                  textButtonText: "",
                                   textButtonStyle: TextStyle(
                                     color: PrimaryColor,
                                     fontSize: 14,
@@ -850,7 +851,7 @@ class _State extends State<LoginPage> {
                                         height: 20,
                                         child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                       ),)
-                                          :Text("Login",
+                                          :Text(getTranslated(context, 'Login'),
                                           style: TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
@@ -878,7 +879,8 @@ class _State extends State<LoginPage> {
                                           context,
                                           MaterialPageRoute(builder: (context) => JoinPage()));
                                     },
-                                    buttonText: "Sign Up",textButtonText: "Not have Account ?",
+                                    buttonText: getTranslated(context, 'Sign Up'),
+                                    textButtonText:getTranslated(context, 'notaccount'),
                                     textButtonStyle: TextStyle(
                                       color: PrimaryColor,
                                       fontSize: 14,

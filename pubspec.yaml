@@ -63,7 +63,7 @@ dependencies:
   share: ^2.0.4
   flutter_bluetooth_serial: ^0.3.0
   upi_india: ^3.0.1
-  safexpay: ^0.0.8
+  safexpay: 0.0.4
   usb_serial: ^0.3.0
   marquee_widget: ^1.2.0
   flutter_localizations:

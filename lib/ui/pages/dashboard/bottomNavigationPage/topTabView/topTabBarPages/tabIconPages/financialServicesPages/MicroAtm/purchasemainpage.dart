@@ -241,7 +241,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               child: Image.asset('assets/pngImages/Pos.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Purchase",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Purchase'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -281,7 +281,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '2matm'),textAlign: TextAlign.justify,)
                 ),
                 SizedBox(
                   height: 20,

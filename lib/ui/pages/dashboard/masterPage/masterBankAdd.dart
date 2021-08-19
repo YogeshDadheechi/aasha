@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class MasterBankAdd extends StatefulWidget {
   const
@@ -541,7 +542,7 @@ class _MasterWalletState extends State<MasterWallet> {
                                     style: TextStyle(
                                         color: Colors.white),
                                     color: SecondaryColor,
-                                    btnText: "Save",
+                                    btnText: getTranslated(context, 'Save'),
                                   )),
                             ),
                           )
@@ -962,7 +963,7 @@ class _MasterBankState extends State<MasterBank> {
                                     style: TextStyle(
                                         color: Colors.white),
                                     color: SecondaryColor,
-                                    btnText: "Save",
+                                    btnText: getTranslated(context, 'Save'),
                                   )),
                             ),
                           )

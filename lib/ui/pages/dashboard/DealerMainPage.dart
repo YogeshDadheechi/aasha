@@ -165,7 +165,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                 icon: Icon(Icons.menu_open_rounded,color: Colors.white,size: 30,),
                 onPressed: () => _scaffoldKey.currentState.openDrawer(),
               ),
-              /*title: Text('Aasha Digital India',style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
+              /*title: Text(getTranslated(context, 'AppName'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
               title: Transform.translate(
                   offset: Offset(-30.0, 0.0),
                   child: Column(

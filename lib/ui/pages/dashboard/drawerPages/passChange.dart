@@ -57,7 +57,7 @@ class _PasswordChangeState extends State<PasswordChange> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -97,7 +97,7 @@ class _PasswordChangeState extends State<PasswordChange> {
             return CustomDialog(
               buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
-              description: "Something Went Wrong",
+              description: getTranslated(context, 'Something Went Wrong'),
               title: getTranslated(context, 'Failed'),
               icon: Icons.dangerous,
               onpress: () {

@@ -251,7 +251,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               child: Image.asset('assets/pngImages/atm-machine.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Micro ATM",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Micro ATM'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -284,14 +284,14 @@ class _MatmMainPageState extends State<MatmMainPage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("1 M-ATM is a better way to withdraw cash from 500 to 10,000 and its transactions are counted in monthly transactions at the ATM.The bank levies a transaction fee on the customer after the calculation of the monthly transaction is completed.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, 'mratm'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text("2 Please keep in writing the mobile number and important information of the person doing the transaction,details may be required at any time in future.",textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '2matm'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(height: 20,),
                 Container(
@@ -385,7 +385,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                       margin: EdgeInsets.only(left: 10),
                       padding: EdgeInsets.only(top: 3,bottom: 3,left: 5,right: 5),
                       alignment: Alignment.centerLeft,
-                      child: Text("Change Transaction Mode >>",style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),),
                     ),
                     GestureDetector(
                       onTap: (){

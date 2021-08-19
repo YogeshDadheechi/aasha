@@ -71,7 +71,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -127,7 +127,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -380,7 +380,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Select Your State'.toUpperCase(),
+                                getTranslated(context, 'Select Your State'),
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 20),
                                 textAlign: TextAlign.center,
@@ -584,7 +584,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Select Your district'.toUpperCase(),
+                                getTranslated(context, 'Select Your district'),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -858,7 +858,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               Container(
                                 width: 250,
                                 child: Text(
-                                  'Aasha Digital India',
+                                  getTranslated(context, 'AppName'),
                                   style: TextStyle(
                                       height: 1.5,
                                       color: Colors.white,
@@ -870,8 +870,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               SizedBox(height: 3,),
                               Container(
                                 width: 250,
-                                child: Text(
-                                  'Dear business partner please enter all required correct information or scan aadhar card QR code',
+                                child: Text(getTranslated(context, 'details'),
                                   style: TextStyle(
                                       color:SecondaryColor,
                                       fontWeight: FontWeight.w400,
@@ -925,11 +924,11 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                                           shape: BoxShape.rectangle,
                                                           borderRadius: BorderRadius.circular(5)
                                                       ),
-                                                      child: Text("Click Here",style: TextStyle(fontSize: 8,color: SecondaryColor),),
+                                                      child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
                                                     ),
                                                     Container(
                                                         margin: EdgeInsets.only(top: 3),
-                                                        child: Text("Scan Your Aadhar QR And Fill Below Details.",style: TextStyle(color: _color),)),
+                                                        child: Text(getTranslated(context, 'aadhaarscan'),style: TextStyle(color: _color),)),
                                                   ],
                                                 )),
                                           ],
@@ -946,7 +945,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                         shape: BoxShape.rectangle,
                                         borderRadius: BorderRadius.circular(5)
                                       ),
-                                      child: Text("Click Here",style: TextStyle(fontSize: 8,color: SecondaryColor),),
+                                      child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
                                     ))
                                   ],
                                 ),
@@ -969,19 +968,19 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               visible: righttikvisi,
                               child: Icon(Icons.check_circle,color: Colors.green,),
                             ),
-                            labelName: "User Name",
+                            labelName:getTranslated(context, 'User Name'),
                             errorText: _validate ? '' : null,
                           ),
                           SignInInput(
                             keyBordType: TextInputType.number,
                             controller: numberController,
-                            labelName: "Mobile No.",
+                            labelName:getTranslated(context, 'Mobile No'),
                             errorText: _validate1 ? '' : null,
                           ),
                           SignInInput(
                             keyBordType: TextInputType.emailAddress,
                             controller: emailController,
-                            labelName: "Email",
+                            labelName:getTranslated(context, 'Email'),
                             errorText: _validate2 ? '' : null,
                           ),
                           Container(
@@ -1100,7 +1099,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           SignInInput(
                             keyBordType: TextInputType.number,
                             controller: pincodeController,
-                            labelName: "Pin Code",
+                            labelName:getTranslated(context, 'Pin Code'),
                             sideicon: Visibility(
                               visible: righttikvisi,
                               child: Icon(Icons.check_circle,color: Colors.green,),
@@ -1110,7 +1109,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           InputTextField(
                             keyBordType: TextInputType.text,
                             controller: passwordController,
-                            label: "Password",
+                            label:getTranslated(context, 'Password'),
                             errorText: _validate6 ? '' : null,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1123,7 +1122,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           InputTextField(
                             keyBordType: TextInputType.text,
                             controller: repasswordController,
-                            label: "Re-enter password",
+                            label:getTranslated(context, 'Re-enter password'),
                             errorText: _validate6 ? '' : null,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1143,14 +1142,14 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           SignInInput(
                             keyBordType: TextInputType.number,
                             controller: refcodeController,
-                            labelName: "Referal Code",
+                            labelName:getTranslated(context, 'Referal Code'),
                             errorText: _validate7 ? '' : null,
                           ),
                           SignInInput(
                             keyBordType: TextInputType.text,
                             controller: compnameController,
                             errorText: _validate8 ? '' : null,
-                            labelName: "Company Name",
+                            labelName:getTranslated(context, 'Company Name'),
                           ),
                         ],
                       ),
@@ -1215,7 +1214,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 ),
                               ),
                             )
-                                : Text("Request To Join Us",
+                                : Text(getTranslated(context, 'Request To Join Us'),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
@@ -1242,8 +1241,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                   MaterialPageRoute(
                                       builder: (context) => LoginPage()));
                             },
-                            buttonText: "Login",
-                            textButtonText: "I have an account ?",
+                            buttonText: getTranslated(context, 'Login'),
+                            textButtonText:getTranslated(context, 'I have an account'),
                             textButtonStyle: TextStyle(
                               color: PrimaryColor,
                               fontSize: 14,

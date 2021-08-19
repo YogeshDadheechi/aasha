@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterAepsReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMoneyTransferReport.dart';
@@ -499,7 +500,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Security",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'Security'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),

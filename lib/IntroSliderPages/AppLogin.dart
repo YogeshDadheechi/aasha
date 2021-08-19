@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:http/http.dart' as http;
@@ -57,7 +58,7 @@ class _AppLoginButtonState extends State<AppLoginButton> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             // ignore: deprecated_member_use
-            child: MainButton(btnText: "Login",color: SecondaryColor,
+            child: MainButton(btnText: getTranslated(context, 'Login'),color: SecondaryColor,
               onPressed: () async {
               /*Navigator.push(context, MaterialPageRoute(builder: (_) => LoginPage()));*/
 
@@ -71,21 +72,20 @@ class _AppLoginButtonState extends State<AppLoginButton> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Version : V1.0001",
+                Text(getTranslated(context, 'Version'),
                   style: TextStyle(color: Colors.white),),
-                Expanded(
-                  child: TextButtons(
-                    onPressed:  () {
-                      Navigator.pushReplacement(
-                          context, MaterialPageRoute(builder: (context) => JoinPage()));
-                    },
-                    textButtonText: "Not have Account ?",
-                    buttonText: "Sign Up",
-                    textButtonStyle: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
-                  ),),
+                TextButtons(
+                  onPressed:  () {
+                    Navigator.pushReplacement(
+                        context, MaterialPageRoute(builder: (context) => JoinPage()));
+                  },
+                  textButtonText:getTranslated(context, 'notaccount'),
+                  buttonText: getTranslated(context, 'Sign Up'),
+                  textButtonStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                  ),
+                ),
               ],
             ),
           )

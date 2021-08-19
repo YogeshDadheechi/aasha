@@ -275,7 +275,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                             height: 1,
                           ),
                           Text(
-                            "COMPLAIN CHAT",
+                            getTranslated(context, 'Complain Chat'),
                             style: TextStyle(
                                 color: Colors.white, fontSize: 13),
                             overflow: TextOverflow.ellipsis,

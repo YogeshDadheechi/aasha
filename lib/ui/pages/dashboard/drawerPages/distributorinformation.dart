@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../dashboard.dart';
@@ -305,7 +306,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("State",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'State'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               state == null ? DoteLoader():Text(state,style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
@@ -318,7 +319,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("City",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'City'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               Text(district,style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
@@ -331,7 +332,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("Pin",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'Pin'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               pinCode == null ? DoteLoader():Text(pinCode,style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
@@ -385,7 +386,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("Email ID",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'Email Id'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               TextButton(
                                   style: ButtonStyle(
                                       padding: MaterialStateProperty.all(EdgeInsets.zero),

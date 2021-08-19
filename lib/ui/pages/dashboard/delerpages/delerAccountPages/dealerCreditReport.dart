@@ -655,7 +655,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text( "Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                               ],
                                             ),
                                           ),
@@ -895,7 +895,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                     Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Text("Name",style: TextStyle(fontSize: 10,),),
+                                                          Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                           Text (dealerInfoReport[index]["RetailerName"] == null ? "....." :dealerInfoReport[index]["RetailerName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                         ]),
                                                     Column(
@@ -998,7 +998,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                     Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Text("Name",style: TextStyle(fontSize: 10,),),
+                                                          Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                           receive == "My Credit From Master"?Text (dealerInfoReport[index]["SuperstokistName"] == null ? "....." :dealerInfoReport[index]["SuperstokistName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),):
                                                           Text (dealerInfoReport[index]["Name"] == null ? "....." :dealerInfoReport[index]["Name"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                         ]),

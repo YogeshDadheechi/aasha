@@ -144,7 +144,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                               Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
                               SizedBox(width: 2,),
                               Text(
-                                "Upload From Gallery".toUpperCase(),
+                                getTranslated(context, 'Upload From Gallery'),
                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
                               ),
 
@@ -179,7 +179,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                               Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
                               SizedBox(width: 2,),
                               Text(
-                                "Upload From Camera".toUpperCase(),
+                                getTranslated(context, 'Upload From Camera'),
                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
                               ),
 
@@ -505,7 +505,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -598,7 +598,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Data Not Found There Could Be a Network, Internet or Other Problem" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1004,7 +1004,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "Upload".toUpperCase(),
+                                                    getTranslated(context, 'Upload'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                                   ),
                                                 ],
@@ -1014,7 +1014,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "View".toUpperCase(),
+                                                    getTranslated(context, 'View'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                                   ),
                                                 ],
@@ -1024,7 +1024,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "View".toUpperCase(),
+                                                    getTranslated(context, 'View'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                                   ),
                                                 ],
@@ -1034,7 +1034,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
                                                   Text(
-                                                    "Upload".toUpperCase(),
+                                                    getTranslated(context, 'Upload'),
                                                     style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
                                                   ),
                                                 ],

@@ -310,7 +310,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text(getTranslated(context, 'Name') + " :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
@@ -354,7 +354,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
@@ -681,7 +681,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                         Text (delHistory[index]["Frm_Name"] == "" ? "....." :delHistory[index]["Frm_Name"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                 ],
@@ -712,12 +712,12 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     delHistory[index]["PhysicalCount"]==0 ?Text(
-                                                      "Digital Token",
+                                                      getTranslated(context, 'Digital Token'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,
                                                     ):Text(
-                                                      "Physical Token",
+                                                      getTranslated(context, 'Physical Token'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,

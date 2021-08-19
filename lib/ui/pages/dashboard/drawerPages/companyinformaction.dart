@@ -446,7 +446,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   width: 120,
                                   child: Text(
-                                    "State",
+                                    getTranslated(context, 'State'),
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold),
@@ -474,7 +474,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   width: 120,
                                   child: Text(
-                                    "City",
+                                    getTranslated(context, 'City'),
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold),
@@ -502,7 +502,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   width: 120,
                                   child: Text(
-                                    "Pin",
+                                    getTranslated(context, 'Pin'),
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold),
@@ -585,7 +585,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                             children: [
                               Container(
                                 child: Text(
-                                  "Email ID",
+                                  getTranslated(context, 'Email Id'),
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold),

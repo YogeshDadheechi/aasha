@@ -391,7 +391,6 @@ class _State extends State<LoginPage> {
     content: Text('Invalid User Id or Password !!!',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
   );
 
-
   DateTime backbuttonpressedTime;
 
   Future<bool> _onbackpress() async {
@@ -410,7 +409,6 @@ class _State extends State<LoginPage> {
     }
      SystemNavigator.pop();
   }
-
 
   TextEditingController inputController = TextEditingController();
 
@@ -922,10 +920,10 @@ class _State extends State<LoginPage> {
             ),
           ),
         ),
-      ), );
+      ),
+    );
 
   }
-
 
   getCurrentLocation() {
     Geolocator
@@ -999,6 +997,5 @@ class _State extends State<LoginPage> {
       print(e);
     }
   }
-
 
 }

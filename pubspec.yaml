@@ -62,7 +62,7 @@ dependencies:
   video_compress: ^3.0.0
   share: ^2.0.4
   flutter_bluetooth_serial: ^0.3.0
-  safexpay: 0.0.4
+  safexpay: ^0.0.9
   usb_serial: ^0.3.0
   marquee_widget: ^1.2.0
   upi_pay: ^1.0.1

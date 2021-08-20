@@ -29,7 +29,8 @@ class debitgetway extends StatefulWidget {
       mercentid,
       merchkey,
       succurl,
-      failurl;
+      failurl,
+      uniqid;
 
   const debitgetway(
       {Key key,
@@ -39,7 +40,7 @@ class debitgetway extends StatefulWidget {
       this.mercentid,
       this.merchkey,
       this.succurl,
-      this.failurl})
+      this.failurl, this.uniqid})
       : super(key: key);
 
   @override
@@ -92,12 +93,13 @@ class _debitgetwayState extends State<debitgetway> {
           debitnet: widget.debitnet,
           succurl: widget.succurl,
           failurl: widget.failurl,
+          uniqid: widget.uniqid,
         ));
   }
 }
 
 class UserInputPage extends StatefulWidget {
-  final String amount, debitamnt, debitnet, succurl, failurl;
+  final String amount, debitamnt, debitnet, succurl, failurl,uniqid;
 
   const UserInputPage(
       {Key key,
@@ -105,7 +107,7 @@ class UserInputPage extends StatefulWidget {
       this.debitamnt,
       this.debitnet,
       this.succurl,
-      this.failurl})
+      this.failurl, this.uniqid})
       : super(key: key);
 
   @override
@@ -145,6 +147,7 @@ class _UserInputPageState extends State<UserInputPage>
     String email = prefs.getString("email");
     String mobile = prefs.getString("mobi");
 
+
     /*SafeXPayGateway safeXPayGateway = SafeXPayGateway(
         orderNo: '${Random().nextInt(1000)}',
         amount: double.parse(widget.amount),
@@ -167,8 +170,8 @@ class _UserInputPageState extends State<UserInputPage>
         allowUPIPayment: false);*/
 
     MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
-        orderNo: '${Random().nextInt(1000)}',
-        amount: 1,
+        orderNo: widget.uniqid,
+        amount: double.parse(widget.amount),
         currency: 'INR',
         transactionType: 'SALE',
         channel: 'MOBILE',
@@ -349,32 +352,50 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onInitiatePaymentFailure(String errorMessage) {
+  void onInitiatePaymentFailure(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode,
+      String amount,
+      String udf1,
+      String udf2,
+      String udf3,
+      String udf4,
+      String udf5
+      ) {
     // TODO: implement onInitiatePaymentFailure
-    print("Safexpay Response -- Failure -- $errorMessage");
-
     setState(() {
-      errormsz = errorMessage;
+      errormsz = paymentStatus;
       responsesucc = false;
       responsefild = true;
     });
-
   }
 
   @override
   void onPaymentCancelled() {
     // TODO: implement onPaymentCancelled
-    print("Safexpay Response -- Cancelled");
-
-
   }
 
   @override
-  void onPaymentComplete(String orderID, String transactionID, String paymentID, String paymentStatus) {
+  void onPaymentComplete(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode,
+      String amount,
+      String udf1,
+      String udf2,
+      String udf3,
+      String udf4,
+      String udf5) {
     // TODO: implement onPaymentComplete
-    print("Safexpay Response -- $orderID, $transactionID $paymentID, $paymentStatus");
-
-
     setState(() {
       transactionid = transactionID;
       paymentid = paymentID;
@@ -382,11 +403,7 @@ class _UserInputPageState extends State<UserInputPage>
       responsesucc = true;
       responsefild = false;
     });
-
-
   }
-
-
 /*  @override
   void onInitiatePaymentFailure(
        String orderID,

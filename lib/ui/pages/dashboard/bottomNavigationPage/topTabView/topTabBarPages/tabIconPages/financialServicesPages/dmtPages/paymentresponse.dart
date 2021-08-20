@@ -194,7 +194,7 @@ class _paymentresponseState extends State<paymentresponse> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text(getTranslated(context, 'IFSC'),
+                                      Text("IFSC",
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                       Expanded(

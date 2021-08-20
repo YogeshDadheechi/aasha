@@ -111,8 +111,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                   ),
                   margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 0),
                   child: Container(
-                    margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                        top: 0.5,bottom: 0.5),
+                    margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                     child: Container(
                       color:Colors.white.withOpacity(0.5),
                       padding: EdgeInsets.only(top: 0, bottom: 0, left: 5, right: 5),

@@ -64,48 +64,57 @@ class _DmtPayState extends State<DmtPay> {
   TextEditingController pancard = TextEditingController();
   TextEditingController transpin = TextEditingController();
 
+
+
+
   Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
+    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    Map map = {
+      "umm": userid,
+      "snn": num,
+      "fggg": ifsc,
+      "eee": benefiid,
+      "ttt":amunt,
+      "nnn": dmtpin,
+      "nttt": accno,
+      "peee": mode,
+      "nbb": devicid,
+      "bnm":bnkname,
+      "kyc": aadharcard.text,
+      "ip": ipaddr,
+      "mac": pancard.text,
+      "ottp": servicefee.text,
+      "Devicetoken": city,
+      "Latitude": lat,
+      "Longitude": long,
+      "ModelNo": model,
+      "Address":address,
+      "City": city,
+      "PostalCode": postcode,
+      "InternetTYPE":intype,
+      "value1":key,
+      "value2":iv
+    };
+
+    String body = json.encode(map);
+
     try{
-      var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
-        "umm": userid,
-        "snn": num,
-        "fggg": ifsc,
-        "eee": benefiid,
-        "ttt":amunt,
-        "nnn": dmtpin,
-        "nttt": accno,
-        "peee": mode,
-        "nbb": devicid,
-        "bnm":bnkname,
-        "kyc": aadharcard.text,
-        "ip": ipaddr,
-        "mac": pancard.text,
-        "ottp": servicefee.text,
-        "Devicetoken": city,
-        "Latitude": lat,
-        "Longitude": long,
-        "ModelNo": model,
-        "Address":address,
-        "City": city,
-        "PostalCode": postcode,
-        "InternetTYPE":intype,
-        "value1":key,
-        "value2":iv
-      });
-      final http.Response response = await http.post(
-        uri,
+
+      http.Response response = await http.post(url,
         headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          "Content-type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token"
         },
-        // ignore: missing_return
-      ).timeout(Duration(seconds: 12), onTimeout: (){
+        body: body,
+
+      ).timeout(Duration(seconds: 10), onTimeout: () {
+
         setState(() {
           _isloading = false;
-
         });
       });
 
@@ -529,14 +538,12 @@ class _DmtPayState extends State<DmtPay> {
                       ),
                     ),
                     Container(
-                        padding: EdgeInsets.only(left: 9),
                         margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 8),
                         color: SecondaryColor,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Container(
-                              width: 76,
                               child: Row(
                                 children: [
                                   Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
@@ -1163,14 +1170,49 @@ class _DmtPayState extends State<DmtPay> {
       Placemark place = p[0];
 
       setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
         city = place.locality;
         postcode = place.postalCode;
-
       });
+
+      final prefs = await SharedPreferences.getInstance();
+
+      if(lat == null){
+
+        setState(() {
+          lat = prefs.getString('lat2');
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = prefs.getString('long2');
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = prefs.getString('city2');
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = prefs.getString('add2');
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = prefs.getString('post2');
+        });
+
+
+      }
 
 
     } catch (e) {

@@ -927,7 +927,7 @@ class _State extends State<LoginPage> {
   }
 
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator
         .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
@@ -949,56 +949,58 @@ class _State extends State<LoginPage> {
       Placemark place = p[0];
 
      setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
         city = place.locality;
         postcode = place.postalCode;
-
-
       });
+
+      final prefs = await SharedPreferences.getInstance();
 
       if(lat == null){
 
         setState(() {
-          lat = " null";
+          lat = prefs.getString('lat2');
         });
 
       }else if(long == null){
 
         setState(() {
-          long = " null";
+          long = prefs.getString('long2');
         });
 
       }else if(city == null){
 
         setState(() {
-          city = " null";
+          city = prefs.getString('city2');
         });
 
 
       }else if (address == null){
 
         setState(() {
-          address = " null";
+          address = prefs.getString('add2');
         });
 
 
       }else if (postcode == null){
 
         setState(() {
-          postcode = " null";
+          postcode = prefs.getString('post2');
         });
 
 
       }
 
 
+
+
     } catch (e) {
       print(e);
     }
   }
+
 
 
 }

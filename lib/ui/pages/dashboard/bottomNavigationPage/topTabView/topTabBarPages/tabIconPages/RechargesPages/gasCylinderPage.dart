@@ -1486,7 +1486,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                         ),
                       ),
                       MainButtonSecodn(
-                          onPressed: btndisable == false ? null :() async{
+                          onPressed:() async{
 
                             setState(() {
 
@@ -1495,9 +1495,18 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
 
                             final prefs = await SharedPreferences.getInstance();
+
+
+
                             var dd= IpHelper().getCurrentLocation();
                             var hu= IpHelper().getconnectivity();
                             var hdddu= IpHelper().getLocalIpAddress();
+
+
+
+
+
+
 
                             DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                             AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;

@@ -23,7 +23,6 @@ import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
-
 class Upimainpage extends StatefulWidget {
   Upimainpage({Key key, this.upiid, this.minamnt, this.maxamnt, this.amount}) : super(key: key);
   final String upiid,minamnt,maxamnt,amount;
@@ -33,6 +32,7 @@ class Upimainpage extends StatefulWidget {
 
 class _UpimainpageState extends State<Upimainpage> {
 
+  final _amountController = TextEditingController();
   bool visible = false;
   double amount;
   var uniqid;
@@ -228,33 +228,6 @@ class _UpimainpageState extends State<Upimainpage> {
 
   }
 
-  void servicall() async{
-
-    var uuid = Uuid();
-    uniqid = uuid.v1().substring(0,16);
-
-    final prefs = await SharedPreferences.getInstance();
-
-    var hu = IpHelper().getconnectivity();
-    var hdddu = IpHelper().getLocalIpAddress();
-
-    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-    modelname = androidDeviceInfo.model;
-    androidid = androidDeviceInfo.androidId;
-    netname = prefs.getString('conntype');
-    ipadd = prefs.getString('ipaddress');
-
-
-
-
-    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address);
-
-
-
-  }
-
   @override
   Widget build(BuildContext context) {
     final snackBar = SnackBar(
@@ -304,6 +277,76 @@ class _UpimainpageState extends State<Upimainpage> {
             ),
             SizedBox(
               height: 20,
+            ),
+            Container(
+              child: InputTextField(
+                label:getTranslated(context, 'Enter Amount'),
+                errorText:  _validate ? '' : null,
+                inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                controller: _amountController,
+                obscureText: false,
+                keyBordType: TextInputType.number,
+                labelStyle: TextStyle(
+                  color: PrimaryColor,
+                ),
+                onChange: (String val){
+
+                },
+              ),
+            ),
+            Container(
+              margin: EdgeInsets.only(left: 10,right: 10),
+              child: Text("Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}",style: TextStyle(color: PrimaryColor),),
+            ),
+            MainButtonSecodn(
+              color: SecondaryColor,
+              onPressed: ()async{
+
+                if(_amountController.text == "" || _amountController.text == "0"){
+
+                  setState(() {
+                    _validate = true;
+                  });
+
+                }else{
+
+                  setState(() {
+                    _validate = false;
+                  });
+                  amount = double.parse(_amountController.text);
+                  double min = double.parse(widget.minamnt);
+                  double maxx = double.parse(widget.maxamnt);
+
+                  if(amount >= min && amount <= maxx){
+
+                    var uuid = Uuid();
+                    uniqid = uuid.v1().substring(0,16);
+
+                    final prefs = await SharedPreferences.getInstance();
+
+                    var hu = IpHelper().getconnectivity();
+                    var hdddu = IpHelper().getLocalIpAddress();
+
+                    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                    modelname = androidDeviceInfo.model;
+                    androidid = androidDeviceInfo.androidId;
+                    netname = prefs.getString('conntype');
+                    ipadd = prefs.getString('ipaddress');
+
+                    upitransaction(uniqid, _amountController.text, ipadd, lat, long, modelname, city, postcode, netname, address);
+
+                  }else{
+
+                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                  }
+
+                }
+
+              },
+              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),),
             ),
             Visibility(
               visible: visible,
@@ -446,52 +489,49 @@ class _UpimainpageState extends State<Upimainpage> {
       Placemark place = p[0];
 
       setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
         city = place.locality;
         postcode = place.postalCode;
-
       });
+
+      final prefs = await SharedPreferences.getInstance();
 
       if(lat == null){
 
         setState(() {
-          lat = " null";
+          lat = prefs.getString('lat2');
         });
 
       }else if(long == null){
 
         setState(() {
-          long = " null";
+          long = prefs.getString('long2');
         });
 
       }else if(city == null){
 
         setState(() {
-          city = " null";
+          city = prefs.getString('city2');
         });
 
 
       }else if (address == null){
 
         setState(() {
-          address = " null";
+          address = prefs.getString('add2');
         });
 
 
       }else if (postcode == null){
 
         setState(() {
-          postcode = " null";
+          postcode = prefs.getString('post2');
         });
-
 
       }
 
-
-      servicall();
 
     } catch (e) {
       print(e);

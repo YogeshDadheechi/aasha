@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'CommanWidget/dialogBox.dart';
 import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
@@ -30,20 +31,7 @@ import 'ThemeColor/themes.dart';
 
 void main() => runApp(MyApp());
 
-/*Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final storage = new FlutterSecureStorage();
-  var token = await storage.read(key: "accessToken");
 
-
-  runApp(
-      MaterialApp(
-          debugShowCheckedModeBanner:false,
-      themeMode: ThemeMode.system,
-      theme: MyThemes.lightTheme,
-      darkTheme: MyThemes.lightTheme,
-      home: permissions()));
-}*/
 
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
@@ -122,6 +110,15 @@ class permissions extends StatefulWidget {
 
 class _permissionsState extends State<permissions> {
 
+  _launchURL() async {
+    const url = 'https://play.google.com/store/apps/details?id=com.solutions.com.fourgsolutions';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   Position _currentPosition;
   String _currentAddress = "";
 
@@ -136,16 +133,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'Storage Permission')),
+            title: Text('Storage Permission'),
             content: Text(
-                getTranslated(context, 'This app needs access the storage permission')),
+                'This app needs access the storage permission'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -159,16 +156,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'Storage Permission')),
+            title: Text('Storage Permission'),
             content: Text(
-                getTranslated(context, 'This app needs access the storage permission')),
+                'This app needs access the storage permission'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -191,16 +188,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'location Permission')),
+            title: Text('location Permission'),
             content: Text(
-                getTranslated(context, 'This app needs access the location')),
+                'This app needs access the location'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -214,16 +211,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'location Permission')),
+            title: Text('location Permission'),
             content: Text(
-                getTranslated(context, 'This app needs access the location')),
+                'This app needs access the location'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -270,16 +267,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'Camera Permission')),
+            title: Text('Camera Permission'),
             content: Text(
-                getTranslated(context, 'cameraassces')),
+                'This app needs camera access to take pictures for upload user profile photo'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -293,16 +290,16 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text(getTranslated(context, 'Camera Permission')),
+            title: Text('Camera Permission'),
             content: Text(
-                getTranslated(context, 'cameraassces')),
+                'This app needs camera access to take pictures for upload user profile photo'),
             actions: <Widget>[
               CupertinoDialogAction(
-                child: Text(getTranslated(context, 'Deny')),
+                child: Text('Deny'),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               CupertinoDialogAction(
-                  child: Text(getTranslated(context, 'Allow')),
+                  child: Text('Allow'),
                   onPressed: ()async {
                     openAppSettings();
                     Navigator.of(context).pop();
@@ -320,9 +317,9 @@ class _permissionsState extends State<permissions> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
-    {
-      "vs_no":"1.0.0"
-    });
+        {
+          "vs_no":"1.0.0"
+        });
     final http.Response response = await http.get(
       url,
       headers: {
@@ -349,21 +346,21 @@ class _permissionsState extends State<permissions> {
             context: context,
             builder: (BuildContext context) {
               return updatedialog(
-                buttonText:getTranslated(context, "Update"),
+                buttonText: "Update",
                 color: Colors.red,
-                description: getTranslated(context, 'appupdate'),
-                title: getTranslated(context, 'Failed'),
+                description: "You have old version app so please update your app ",
+                title: "Failed",
                 icon: Icons.cancel,
-                newversion:getTranslated(context, 'new_v'),
-                oldversion: getTranslated(context, 'old_v'),
+                newversion: "New v 1.0.4",
+                oldversion: "Old v 1.0.3",
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
-                  /*Navigator.of(context).pop();*/
+                  _launchURL();
                 },
               );
             });
 
-       /* final snackBar2 = SnackBar(
+        /* final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
@@ -377,7 +374,6 @@ class _permissionsState extends State<permissions> {
       throw Exception('Failed');
     }
   }
-
 
   Future<String> dataconnection() async{
 
@@ -401,20 +397,57 @@ class _permissionsState extends State<permissions> {
     // TODO: implement initState
     super.initState();
     dataconnection();
+    getCurrentLocation();
     checkversion();
   }
   @override
   Widget build(BuildContext context) {
-    return Center(child: CircularProgressIndicator(
-      valueColor:
-      AlwaysStoppedAnimation<Color>(
-          SecondaryColor),
-      strokeWidth: 2,
-    ),);
+    return Material(
+      child: Center(
+        child: Image.asset('assets/aashalogo.png'),
+      ),
+    );
   }
 
 
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
 
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+      Placemark place = placemarks[0];
+      String late = _currentPosition.latitude.toString();
+      String long = _currentPosition.longitude.toString();
+      String address = place.street;
+      String city = place.locality;
+      String postalcode = place.postalCode;
+
+      final prefs = await SharedPreferences.getInstance();
+      prefs.setString('lat2', late);
+      prefs.setString('long2', long);
+      prefs.setString('add2', address);
+      prefs.setString('city2', city);
+      prefs.setString('post2', postalcode);
+
+
+    } catch (e) {
+
+      print(e);
+    }
+  }
 
 
 }

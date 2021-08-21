@@ -481,6 +481,8 @@ class _FASTagState extends State<FASTag> {
 
                                               custparam = fastoperatorlist[index]["customerparams"];
 
+                                            if(custparam != null){
+
                                               setState(() {
                                                 firsttexthint = custparam[0]["paramName"];
                                                 maxlength = custparam[0]["maxLength"];
@@ -502,6 +504,8 @@ class _FASTagState extends State<FASTag> {
                                                 });
 
                                               }
+
+                                            }
 
 
                                               viewbillstatuscheck(fastcode);
@@ -548,26 +552,29 @@ class _FASTagState extends State<FASTag> {
 
                                               custparam = fastoperatorlist[index]["customerparams"];
 
-                                              setState(() {
-                                                firsttexthint = custparam[0]["paramName"];
-                                                maxlength = custparam[0]["maxLength"];
-                                              });
-
-                                              if(custparam.length == 2){
+                                              if(custparam != null){
 
                                                 setState(() {
-                                                  accnumhint = custparam[1]["paramName"];
-                                                  accmaxlength = custparam[1]["maxLength"];
-                                                  accntvisivility = true;
-                                                  amntvisivle = false;
+                                                  firsttexthint = custparam[0]["paramName"];
+                                                  maxlength = custparam[0]["maxLength"];
                                                 });
 
-                                              }else{
+                                                if(custparam.length == 2){
 
-                                                setState(() {
-                                                  accntvisivility = false;
-                                                });
+                                                  setState(() {
+                                                    accnumhint = custparam[1]["paramName"];
+                                                    accmaxlength = custparam[1]["maxLength"];
+                                                    accntvisivility = true;
+                                                    amntvisivle = false;
+                                                  });
 
+                                                }else{
+
+                                                  setState(() {
+                                                    accntvisivility = false;
+                                                  });
+
+                                                }
                                               }
 
 

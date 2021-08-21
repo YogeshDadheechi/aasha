@@ -195,7 +195,7 @@ class _UpimainpageState extends State<Upimainpage> {
     print("Starting transaction with id $transactionRef");
 
     final response = await UpiPay.initiateTransaction(
-      amount:widget.amount,
+      amount:_amountController.text,
       app: app.upiApplication,
       receiverName: 'Sharad',
       receiverUpiAddress: widget.upiid,

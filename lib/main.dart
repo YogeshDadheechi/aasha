@@ -409,7 +409,6 @@ class _permissionsState extends State<permissions> {
     );
   }
 
-
   getCurrentLocation() {
     Geolocator
         .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
@@ -448,7 +447,6 @@ class _permissionsState extends State<permissions> {
       print(e);
     }
   }
-
 
 }
 

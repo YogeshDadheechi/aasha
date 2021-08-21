@@ -79,10 +79,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   String typee;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl;
-
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
-
 
   Future<void> remProfile() async {
 
@@ -1175,8 +1173,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
 
       }
-
-
 
 
     } catch (e) {

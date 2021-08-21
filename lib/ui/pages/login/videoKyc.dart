@@ -296,7 +296,6 @@ class _VideoKycState extends State<VideoKyc> {
     }
   }
 
-
   Future<void> uploadVideo2(String user, String roll, String video) async {
 
 
@@ -385,7 +384,6 @@ class _VideoKycState extends State<VideoKyc> {
     }
   }
 
-
   Future<void> uploadVideoContent() async {
 
 
@@ -394,7 +392,7 @@ class _VideoKycState extends State<VideoKyc> {
 
     String token = a;
 
-    var url = new Uri.http("api.easytelrecharge.com", "/Common/api/data/Show_Video_KYC_Content");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Show_Video_KYC_Content");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -432,7 +430,6 @@ class _VideoKycState extends State<VideoKyc> {
       ],
     ),
   );
-
   Future<bool> _onbackpress() async {
 
     DateTime currentTime = DateTime.now();

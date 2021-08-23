@@ -11,6 +11,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/upisenderlist.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -42,21 +43,16 @@ class _AddnewupidState extends State<Addnewupid> {
   bool _validate = false;
 
 
-
-  Future<void> addbeneficiary(String name, String accno, String ifsc, String sendnum, String remid) async {
+  Future<void> addbeneficiary(String sendnum, String upiid, String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/AddNewRecipient", {
-      "Name": name,
-      "AccountNo": accno,
-      "IFSC":ifsc,
-      "Mobile": "",
-      "SenderNo": sendnum,
-      "remitterid": remid,
-      "ifscoriginal": ifsc,
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/UPI/RegisterBeneficiary", {
+      "senderno": sendnum,
+      "account": upiid,
+      "benname":name,
     });
-    final http.Response response = await http.post(
+    final http.Response response = await http.get(
       url,
       headers: {
         'Accept': 'application/json',
@@ -93,11 +89,11 @@ class _AddnewupidState extends State<Addnewupid> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: getTranslated(context, 'Beneficiary Add Successfully'),
+                description: getTranslated(context, 'UPI ID Add Successfully'),
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => RegisterSenderPage()));},
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Upisenderlist()));},
               );
 
             });
@@ -262,190 +258,12 @@ class _AddnewupidState extends State<Addnewupid> {
     }
   }
 
-
   TextEditingController _textController = TextEditingController();
   TextEditingController namecontroller = TextEditingController();
   TextEditingController vpaidcont = TextEditingController();
   TextEditingController reaccnocont = TextEditingController();
   TextEditingController ifsccontroler = TextEditingController();
   ScrollController listSlide = ScrollController();
-
-  void banklistdialog(){
-    showDialog(
-        barrierDismissible: false,
-        context: context,
-        builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setStatee){
-            return Container(
-              color: Colors.black.withOpacity(0.8),
-              child: AlertDialog(
-                buttonPadding: EdgeInsets.all(0),
-                titlePadding: EdgeInsets.all(0),
-                contentPadding: EdgeInsets.only(left: 10,right: 10),
-                title: Container(
-                  child: Column(
-                    children: [
-                      Container(
-                        color:PrimaryColor,
-                        padding: EdgeInsets.only(top: 8,),
-                        child: Container(
-                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                          color: PrimaryColor,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                child: Text(getTranslated(context, 'Select Your Bank'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ],
-                          ),
-
-                        ),
-                      ),
-                      Container(
-                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
-                        color: PrimaryColor.withOpacity(0.9),
-                        child: TextField(
-                          onChanged: (value) {
-                            setStatee(() {
-
-                            });
-                          },
-                          controller: _textController,
-                          decoration: InputDecoration(
-                            labelText:getTranslated(context, 'Search'),
-                            hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
-                            contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
-                            border: OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
-                            focusedBorder:  OutlineInputBorder(
-                                gapPadding: 1,
-                                borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
-                            ),
-                          ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
-                          cursorHeight: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                content: Container(// Change as per your requirement
-                    width: MediaQuery.of(context).size.width,
-                    child: SingleChildScrollView(
-                      child: Container(
-                        child: ListView.builder(
-                          padding: EdgeInsets.all(0),
-                          shrinkWrap: true,
-                          controller: listSlide,
-                          itemCount: Banklist.length,
-                          itemBuilder: (context,  index) {
-                            if (_textController.text.isEmpty) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: TextButton(
-                                          style: ButtonStyle(
-                                            overlayColor: MaterialStateProperty.all(Colors.transparent) ,
-                                            shadowColor: MaterialStateProperty.all(Colors.transparent),
-                                            backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
-                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
-                                          ),
-                                          onPressed: (){
-
-                                            setState(() {
-                                              bankhint = Banklist[index]["bank_name"];
-                                              ifsccontroler.text = Banklist[index]["branch_ifsc"];
-                                              ifsccodr = true;
-                                              btnclick = true;
-                                            });
-                                            Navigator.of(context).pop();
-                                          },
-                                          child: Container(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(Banklist[index]["bank_name"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                                ],
-                              );
-                            } else if (Banklist[index]["bank_name"]
-                                .toLowerCase()
-                                .contains(_textController.text) || Banklist[index]["bank_name"]
-                                .toUpperCase()
-                                .contains(_textController.text)) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Expanded(
-                                        child: TextButton(
-                                          style: ButtonStyle(
-                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
-                                          ),
-                                          onPressed: (){
-
-                                            setState(() {
-                                              bankhint = Banklist[index]["bank_name"];
-                                              ifsccontroler.text = Banklist[index]["branch_ifsc"];
-                                              ifsccodr = true;
-                                              btnclick = true;
-                                            });
-                                            _textController.clear();
-                                            Navigator.of(context).pop();
-                                          },
-                                          child: Container(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(Banklist[index]["bank_name"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
-                                ],
-                              );
-                            } else {
-                              return Container(
-                              );
-                            }
-
-                          },
-                        ),),
-                    )
-                ),
-              ),
-            );
-          });
-        });
-
-  }
-
 
   @override
   void initState() {
@@ -509,11 +327,10 @@ class _AddnewupidState extends State<Addnewupid> {
                   ),
                   Container(
                     child: InputTextField(
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       label: "Enter Name",
                       controller: namecontroller,
                       keyBordType: TextInputType.text,
-                      obscureText: true,
+                      obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
                       ),
@@ -527,8 +344,34 @@ class _AddnewupidState extends State<Addnewupid> {
                   Visibility(
                     visible: addaccbtn,
                     child: MainButtonSecodn(
-                        onPressed: btnclick == false ? null : () {
+                        onPressed:() async{
 
+                          if(vpaidcont.text == ""){
+
+                            final snackBar2 = SnackBar(
+                              backgroundColor: Colors.red[900],
+                              content: Text("Enter Valid UPI ID",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            );
+
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                          }else if(namecontroller.text == ""){
+
+                            final snackBar2 = SnackBar(
+                              backgroundColor: Colors.red[900],
+                              content: Text("Enter Name",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            );
+
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                          }else{
+
+                            final prefs = await SharedPreferences.getInstance();
+                            sendnum = prefs.getString("sendnum");
+
+                            addbeneficiary(sendnum, vpaidcont.text, namecontroller.text);
+
+                          }
 
                         },
                         color: SecondaryColor,

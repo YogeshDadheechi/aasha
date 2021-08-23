@@ -87,7 +87,6 @@ class _VideoKycState extends State<VideoKyc> {
   VideoPlayerController _videoPlayerController;
   VideoPlayerController _cameraVideoPlayerController;
 
-
   // This funcion will helps you to pick a Video File from Camera
   _pickVideoFromCamera() async {
 
@@ -206,7 +205,6 @@ class _VideoKycState extends State<VideoKyc> {
     _cameraVideoPlayerController.dispose();
     super.dispose();
   }
-
 
   Future<void> uploadVideo(String user, String roll, String video) async {
 
@@ -422,6 +420,7 @@ class _VideoKycState extends State<VideoKyc> {
   }
 
   DateTime backbuttonpressedTime;
+
   final snackBar2 = SnackBar(
     content: Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -430,6 +429,7 @@ class _VideoKycState extends State<VideoKyc> {
       ],
     ),
   );
+
   Future<bool> _onbackpress() async {
 
     DateTime currentTime = DateTime.now();
@@ -454,8 +454,9 @@ class _VideoKycState extends State<VideoKyc> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(child: Material(
-      child:SafeArea(
+    return WillPopScope(
+        child: Material(
+        child:SafeArea(
           child: SingleChildScrollView(
             child: Center(
               child: Column(
@@ -956,10 +957,8 @@ class _VideoKycState extends State<VideoKyc> {
             ),
           )
       ),
-
     ), onWillPop: _onbackpress);
   }
-
 
 }
 

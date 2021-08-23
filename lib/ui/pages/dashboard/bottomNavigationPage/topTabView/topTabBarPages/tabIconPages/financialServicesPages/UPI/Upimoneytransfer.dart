@@ -15,6 +15,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/upiresponse.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/paymentresponse.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -133,8 +134,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         statuss = detsils[0]["Status"];
         bnkrrid = detsils[0]["bankrefid"];
 
-      /*  Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-*/
+        Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
       } else {
         _isloading = false;
         throw Exception('Failed');
@@ -218,8 +218,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       bnkrrid = detsils[0]["bankrefid"];
       /* txnidd = detsils[0]["txnids"];*/
 
-      /*Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-*/
+      Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
     } else {
       _isloading = false;
       throw Exception('Failed');

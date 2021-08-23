@@ -353,7 +353,6 @@ class _State extends State<LoginPage> {
   }
 
   bool showvalue = false;
-
   bool _obscureText = true;
   bool _obscureText2 = false;
   bool _isloading = false;
@@ -369,7 +368,6 @@ class _State extends State<LoginPage> {
       _isVisible = !_isVisible;
     });
   }
-
   // ignore: unused_field
   String _password;
   SharedPreferences logindata;
@@ -391,7 +389,6 @@ class _State extends State<LoginPage> {
     content: Text('Invalid User Id or Password !!!',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
   );
 
-
   DateTime backbuttonpressedTime;
 
   Future<bool> _onbackpress() async {
@@ -410,7 +407,6 @@ class _State extends State<LoginPage> {
     }
      SystemNavigator.pop();
   }
-
 
   TextEditingController inputController = TextEditingController();
 

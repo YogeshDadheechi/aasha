@@ -29,8 +29,8 @@ import '../../../../../../dashboard.dart';
 
 
 class Upimoneytransfer extends StatefulWidget {
-  final String bankname,accnum,ifscc,remid,mode , name;
-  const Upimoneytransfer({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name}) : super(key: key);
+  final String accnum, name;
+  const Upimoneytransfer({Key key, this.accnum, this.name}) : super(key: key);
 
   @override
   _UpimoneytransferState createState() => _UpimoneytransferState();
@@ -68,44 +68,50 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
+    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    Map map = {
+      "umm": userid,
+      "snn": num,
+      "fggg": ifsc,
+      "eee": benefiid,
+      "ttt":amunt,
+      "nnn": dmtpin,
+      "nttt": accno,
+      "peee": mode,
+      "nbb": devicid,
+      "bnm":bnkname,
+      "kyc": aadharcard.text,
+      "ip": ipaddr,
+      "mac": pancard.text,
+      "ottp": servicefee.text,
+      "Devicetoken": city,
+      "Latitude": lat,
+      "Longitude": long,
+      "ModelNo": model,
+      "Address":address,
+      "City": city,
+      "PostalCode": postcode,
+      "InternetTYPE":intype,
+      "value1":key,
+      "value2":iv
+    };
+
+    String body = json.encode(map);
+
     try{
-      var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
-        "umm": userid,
-        "snn": num,
-        "fggg": ifsc,
-        "eee": benefiid,
-        "ttt":amunt,
-        "nnn": dmtpin,
-        "nttt": accno,
-        "peee": mode,
-        "nbb": devicid,
-        "bnm":bnkname,
-        "kyc": aadharcard.text,
-        "ip": ipaddr,
-        "mac": pancard.text,
-        "ottp": servicefee.text,
-        "Devicetoken": city,
-        "Latitude": lat,
-        "Longitude": long,
-        "ModelNo": model,
-        "Address":address,
-        "City": city,
-        "PostalCode": postcode,
-        "InternetTYPE":intype,
-        "value1":key,
-        "value2":iv
-      });
-      final http.Response response = await http.post(
-        uri,
+
+      http.Response response = await http.post(url,
         headers: {
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
+          "Content-type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token"
         },
-        // ignore: missing_return
-      ).timeout(Duration(seconds: 12), onTimeout: (){
+        body: body,
+
+      ).timeout(Duration(seconds: 10), onTimeout: () {
+
         setState(() {
           _isloading = false;
-
         });
       });
 
@@ -127,8 +133,8 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         statuss = detsils[0]["Status"];
         bnkrrid = detsils[0]["bankrefid"];
 
-        Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-
+      /*  Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+*/
       } else {
         _isloading = false;
         throw Exception('Failed');
@@ -212,8 +218,8 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       bnkrrid = detsils[0]["bankrefid"];
       /* txnidd = detsils[0]["txnids"];*/
 
-      Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-
+      /*Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+*/
     } else {
       _isloading = false;
       throw Exception('Failed');
@@ -362,7 +368,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
       imagepath = base64Encode(bytes1);
 
-      sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+      sendmoneydetails2(sendnum, "ifscc", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
 
 
     }catch(e){
@@ -392,12 +398,11 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
   }
   @override
   Widget build(BuildContext context) {
-
     return AppBarWidget(
         title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/UPI.png',
+          svgImage: 'assets/pngImages/money-transfer.png',
           topText: getTranslated(context, 'Selected Info'),
-          selectedItemName:"UPI Money Transfer",
+          selectedItemName:getTranslated(context, 'Money Transfer'),
         ),
         body: SingleChildScrollView(
           child: Column(
@@ -427,12 +432,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                                   children: [
 
                                     SizedBox(
-                                      width: 24,
-                                      child: Image(
-                                        image: AssetImage("assets/pngImages/UPI.png",),
-                                      )
+                                        width: 24,
+                                        child: Image(
+                                          image: AssetImage("assets/pngImages/UPI.png",),
+                                        )
                                     ),
-                                    Text(widget.mode,textAlign: TextAlign.left,
+                                    Text(widget.accnum,textAlign: TextAlign.left,
                                       style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
@@ -447,7 +452,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text("Name",
+                                      Text(widget.name,
                                         textAlign: TextAlign.left,
                                         style: TextStyle(fontSize: 18,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                     ],
@@ -457,9 +462,113 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                             ),
                             SizedBox(height: 3,),
 
+
                           ],
                         ),
                       ),
+                    ),
+                    Container(
+                        margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 8),
+                        color: SecondaryColor,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Container(
+                              child: Row(
+                                children: [
+                                  Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
+                                  Icon(Icons.play_arrow_outlined,color: Colors.white,),
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Radio(
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                    value: 1,
+                                    groupValue: id,
+                                    onChanged: (val) {
+                                      setState(() {
+                                        aasharvis = true;
+                                        panvisi = false;
+                                        idpr = true;
+                                        id = 1;
+                                        adhrrr = "true";
+                                        pancc = "false";
+                                      });
+                                    },
+                                  ),
+                                  Text(getTranslated(context, 'Aadhaar'),
+                                    style: new TextStyle(fontSize: 12,color: Colors.white),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            Expanded(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Radio(
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                    value: 2,
+                                    groupValue: id,
+                                    onChanged: (val) {
+                                      setState(() {
+                                        aasharvis = false;
+                                        panvisi = true;
+                                        idpr = true;
+                                        id = 2;
+                                        adhrrr = "false";
+                                        pancc = "true";
+                                      });
+                                    },
+                                  ),
+                                  Text(getTranslated(context, 'pancard'),
+                                    style: new TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.white
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            Expanded(child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Radio(
+                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  value: 3,
+                                  fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                  groupValue: id,
+                                  onChanged: (val) {
+                                    setState(() {
+
+                                      aasharvis = false;
+                                      panvisi = false;
+                                      idpr = false;
+                                      id = 3;
+                                      adhrrr = "false";
+                                      pancc = "false";
+
+                                    });
+                                  },
+                                ),
+                                Text(getTranslated(context, 'none'),
+                                  style: new TextStyle(fontSize: 12,color: Colors.white),
+                                )
+                              ],
+                            ))
+                          ],
+                        )
                     ),
                   ],
                 ),
@@ -579,6 +688,81 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                       },
                     ),
                   ),
+                  Visibility(
+                    visible: aasharvis,
+                    child: Container(
+                      child: InputTextField(
+                        label:getTranslated(context, 'Enter Aadhaar Number'),
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+                        controller: aadharcard,
+                        maxLength: 12,
+                        checkenable: aadhr,
+                        obscureText: false,
+                        keyBordType: TextInputType.number,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+
+                          if(val.length > 4){
+                            setState(() {
+                              trnoin = true;
+                            });
+                          }else{
+                            setState(() {
+                              trnoin = false;
+                            });
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),),
+                  Visibility(
+                    visible: panvisi,
+                    child: Container(
+                      child: InputTextField(
+                        label: getTranslated(context, 'Enter Pan Number'),
+                        checkenable: panc,
+                        inputFormatter: [ WhitelistingTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        controller: pancard,
+                        maxLength: 10,
+                        obscureText: false,
+                        labelStyle: TextStyle(
+                          color: PrimaryColor,
+                        ),
+                        borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                        onChange: (String val){
+                          pancard.value = TextEditingValue(
+                              text: val.toUpperCase(),
+                              selection: pancard.selection);
+                          if(val.length > 4){
+
+                            setState(() {
+                              trnoin = true;
+                            });
+                          }else{
+                            setState(() {
+                              trnoin = false;
+                            });
+
+                          }
+
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "null";
+                          }
+                          return null;
+                        },
+                      ),
+                    ),),
                   Container(
                     child: InputTextField(
                       label: getTranslated(context, 'Enter Transaction PIN'),
@@ -737,7 +921,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               _validate = false;
                             });
 
-                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
                         }

@@ -46,7 +46,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.vastwebindia.com", "/UPI/api/UPI/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -73,12 +73,13 @@ class _UpisenderlistState extends State<Upisenderlist> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      var status = data["RESULT"];
       var addinfo = data["ADDINFO"];
-      var status = addinfo["statuscode"];
 
-      if (status == "TXN") {
-        benelist = addinfo["data"]["beneficiary"];
-        remid = addinfo["data"]["remitter"]["id"];
+
+      if (status == "0") {
+        benelist = addinfo["Response"];
+        //remid = addinfo["data"]["remitter"]["id"];
 
         setState(() {
           benificiarylist = benelist;
@@ -90,9 +91,21 @@ class _UpisenderlistState extends State<Upisenderlist> {
           context,
           MaterialPageRoute(builder: (context) => NumberRegister()),
         );
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(addinfo,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
+
+
     } else {
-      throw Exception('Failed to load themes');
+
+
+
     }
   }
 
@@ -102,7 +115,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
     setState(() {
       sendnum = prefs.getString("sendnum");
       sendname = prefs.getString("sendname");
-      remid  = prefs.getString("remidd");
+      //remid  = prefs.getString("remidd");
       consumelimit = prefs.getString("consumelim");
       remainlimit = prefs.getString("remainlim");
 
@@ -174,20 +187,15 @@ class _UpisenderlistState extends State<Upisenderlist> {
     }
   }
 
-  Future<void> deletebeneficiary(String number, String ifsc, String remid, String benid) async {
+  Future<void> deletebeneficiary(String idno) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/DeleteReceipent", {
-      "mobile": number,
-      "ifsc": ifsc,
-      "code": "",
-      "remitterid": remid,
-      "beneficiaryid": benid,
+    var url1 = new Uri.http("api.vastwebindia.com", "/UPI/api/UPI/DeleteBeneficiary", {
+      "idno": idno,
     });
 
-    final http.Response response = await http.post(
+    final http.Response response = await http.get(
       url1,
       headers: {
         'Accept': 'application/json',
@@ -215,12 +223,14 @@ class _UpisenderlistState extends State<Upisenderlist> {
 
       if (result == "0") {
 
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => Upisenderlist()));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Upisenderlist()));
 
-      } else {}
+      } else {
+
+
+      }
+
+
     } else {
       throw Exception('Failed to load themes');
     }
@@ -746,9 +756,8 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      benificiarylist[index]["isverified"] == false ? Text(
-                                                        getTranslated(context, 'Name'),
-                                                        style: TextStyle(
+                                                      benificiarylist[index]["isverified"] == false ? Text(getTranslated(context, 'Name')
+                                                        ,style: TextStyle(
                                                             fontWeight: FontWeight.bold),
                                                         textAlign: TextAlign.left,
                                                       )
@@ -770,7 +779,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                     height: 5,
                                                   ),
                                                   Text(benificiarylist[index]
-                                                  ["name"]),
+                                                  ["BenName"]),
                                                 ],
                                               ),
                                               Column(
@@ -785,7 +794,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                     height: 5,
                                                   ),
                                                   Text(benificiarylist[index]
-                                                  ["account"]),
+                                                  ["UPIID"]),
                                                 ],
                                               ),
                                             ],
@@ -815,12 +824,8 @@ class _UpisenderlistState extends State<Upisenderlist> {
 
                                                Navigator.push(context, MaterialPageRoute(builder: (context) =>
                                                    Upimoneytransfer(
-                                                         name: "name",
-                                                         bankname: "bnkname",
-                                                         accnum: "acn",
-                                                         ifscc: "ifccode",
-                                                         remid: "remid",
-                                                         mode: "mode",
+                                                         name: benificiarylist[index]["BenName"],
+                                                         accnum: benificiarylist[index]["UPIID"],
                                                        ),
                                                  ),
                                                );
@@ -860,10 +865,8 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                   ),
                                                   onPressed: () {
 
-                                                    String ifccode = benificiarylist[index]["ifsc"];
-                                                    benefid = benificiarylist[index]["id"];
-                                                    deletebeneficiary(sendnum, ifccode, remid, benefid);
-
+                                                    benefid = benificiarylist[index]["idno"].toString();
+                                                    deletebeneficiary(benefid);
 
                                                   },
                                                   child: Column(

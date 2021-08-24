@@ -66,6 +66,9 @@ dependencies:
   usb_serial: ^0.3.0
   marquee_widget: ^1.2.0
   upi_pay: ^1.0.1
+  firebase_messaging: ^10.0.5
+  firebase_core: ^1.5.0
+  flutter_local_notifications: ^8.1.1+1
   flutter_localizations:
     sdk: flutter
 

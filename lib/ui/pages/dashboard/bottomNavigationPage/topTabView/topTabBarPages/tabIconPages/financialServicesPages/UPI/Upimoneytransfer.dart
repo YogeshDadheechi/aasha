@@ -70,6 +70,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+
     Map map = {
       "umm": userid,
       "snn": num,
@@ -949,7 +950,6 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
   void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
 
-
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
 
@@ -962,7 +962,6 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
     String keyencoded = base64.encode(utf8.encode(keySTR));
     String viencoded = base64.encode(utf8.encode(ivSTR));
-
 
     final key = encrypt.Key.fromUtf8(keySTR);
     final iv = encrypt.IV.fromUtf8(ivSTR);
@@ -988,7 +987,6 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     final encrypted17 =encrypter.encrypt(intype, iv: iv);
 
 
-
     String useridd = encrypted1.base64;
     String numberr = encrypted2.base64;
     String ifscc = encrypted3.base64;
@@ -1006,7 +1004,6 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     String cityyyy = encrypted15.base64;
     String postall = encrypted16.base64;
     String intttyp = encrypted17.base64;
-
 
     sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
 

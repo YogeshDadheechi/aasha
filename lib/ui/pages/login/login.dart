@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -27,6 +29,7 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:device_info/device_info.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -185,7 +188,7 @@ class _State extends State<LoginPage> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "testing",
+        "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
         "Longitude": long,
@@ -362,6 +365,7 @@ class _State extends State<LoginPage> {
   Position _currentPosition;
   String _currentAddress = "";
   var chek = "";
+  var fcmtoken;
 
   void showToast() {
     setState(() {
@@ -410,12 +414,22 @@ class _State extends State<LoginPage> {
 
   TextEditingController inputController = TextEditingController();
 
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
+
+
   void rremember()async{
 
     final prefs = await SharedPreferences.getInstance();
     String eml = prefs.getString("emailidd");
     String pss = prefs.getString("passwordd");
     String remval = prefs.getString("remem");
+
+
+    _firebaseMessaging.getToken().then((token){
+      fcmtoken = token;
+      print("token - $fcmtoken");
+    });
 
     setState(() {
       nameController.text = eml;
@@ -439,7 +453,10 @@ class _State extends State<LoginPage> {
     prefs.setString('emailidd', "");
     prefs.setString('passwordd', "");
 
+
+
   }
+
 
   void forgotPassworddialoge(){
     showDialog(

@@ -42,10 +42,32 @@ class _BankHolidaysState extends State<BankHolidays> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
+
+
+
       holidayTime = dataa[0]["HolidayDate"];
 
       DateTime tempDate1 = DateTime.parse(holidayTime);
-      date = DateFormat.yMMMMd().format(tempDate1);
+
+
+      for(var i = 0; i<dataa.length; i++){
+        holidayTime = dataa[i]["HolidayDate"];
+
+        DateTime tempDate1 = DateTime.parse(holidayTime);
+        var gg = DateFormat.yMMMMd().format(tempDate1);
+        dataa[i]["HolidayDate"] = gg;
+
+        setState(() {
+
+          dataa[i]["HolidayDate"] = gg;
+
+        });
+
+
+      }
+
+
+
 
       setState(() {
 
@@ -179,7 +201,7 @@ class _BankHolidaysState extends State<BankHolidays> {
                                                 children: [
                                                   Icon(Icons.event_busy_sharp,size: 35,color: PrimaryColor,),
                                                   SizedBox(width: 5,),
-                                                  Text(date == null ?"20 November 2021":date,style: TextStyle(color: PrimaryColor,fontSize: 32,fontWeight: FontWeight.bold),),
+                                                  Text(holidayBank[index]["HolidayDate"].toString() == null ?"20 November 2021":holidayBank[index]["HolidayDate"].toString(),style: TextStyle(color: PrimaryColor,fontSize: 32,fontWeight: FontWeight.bold),),
                                                 ],
                                               ),
                                               SizedBox(height: 5,),

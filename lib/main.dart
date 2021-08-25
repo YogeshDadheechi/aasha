@@ -66,7 +66,6 @@ Future<void> main() async {
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
 
-
   static void setLocale(BuildContext context, Locale newLocale) {
     _MyAppState state = context.findAncestorStateOfType<_MyAppState>();
     state.setLocale(newLocale);
@@ -99,12 +98,10 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       RemoteNotification notification = message.notification;
       AndroidNotification android = message.notification?.android;
       if (notification != null && android != null) {
-
         flutterLocalNotificationsPlugin.show(
             notification.hashCode,
             notification.title,
@@ -117,27 +114,24 @@ class _MyAppState extends State<MyApp> {
                 color: Colors.blue,
                 playSound: true,
                 icon: '@mipmap/ic_launcher',
-
               ),
             ));
       }
     });
-
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       print('A new onMessageOpenedApp event was published!');
       RemoteNotification notification = message.notification;
       AndroidNotification android = message.notification?.android;
       if (notification != null && android != null) {
-
         showDialog(
             context: context,
             builder: (_) {
               return AlertDialog(
-                title: Text(notification.title.toString()),
+                title: Text(notification.title),
                 content: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(notification.body.toString())],
+                    children: [Text(notification.body)],
                   ),
                 ),
               );
@@ -146,10 +140,8 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
       debugShowCheckedModeBanner:false,
       themeMode: ThemeMode.system,
@@ -179,7 +171,6 @@ class _MyAppState extends State<MyApp> {
       },
       home: permissions(),
     );
-
   }
 }
 
@@ -473,7 +464,6 @@ class _permissionsState extends State<permissions> {
     }
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -483,6 +473,7 @@ class _permissionsState extends State<permissions> {
     checkversion();
   }
   @override
+
   Widget build(BuildContext context) {
     return Material(
       child: Center(

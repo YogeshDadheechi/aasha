@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 import '../../dashboard.dart';
 
@@ -203,7 +204,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Operator Commission",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Column(children: [
           Container(

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/BusBookinghistory.dart';
@@ -809,7 +810,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? "Reward" : check1 ? "IMPS" : check2 ? "Recharge" : check3 ? "M-Pos" : check4 ? "Cash Deposite" : check5 ? "Pancard" : check6 ? "mATM" : check7 ? "Flight Booking" : check8 ? "Bus" : check9 ? "Hotel Booking" : check10 ? "Add Product" : check ? "AEPS" : "Day Book" ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? "IMPS" : check2 ? "Recharge" : check3 ? "M-Pos" : check4 ? "Cash Deposite" : check5 ? "Pancard" : check6 ? "mATM" : check7 ? "Flight Booking" : check8 ? "Bus" : check9 ? "Hotel Booking" : check10 ? "Add Product" : check ? "AEPS" : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

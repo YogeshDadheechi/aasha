@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart'as http;
 
@@ -201,7 +202,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Operator Commission",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Column(children: [
           Container(

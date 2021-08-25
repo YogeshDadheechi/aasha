@@ -59,7 +59,6 @@ class _DataConnectionLostState extends State<DataConnectionLost> with SingleTick
       child: Container(
         child: Stack(
           children: [
-
             Container(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -177,7 +176,7 @@ class _DataConnectionLostState extends State<DataConnectionLost> with SingleTick
   }
 
   Path drawPath(){
-    Size size = Size(400,350);
+    Size size = Size(300,180);
     Path path = Path();
     path.moveTo(0, size.height / 2);
     path.quadraticBezierTo(size.width / 2, size.height, size.width, size.height / 2);
@@ -193,23 +192,4 @@ class _DataConnectionLostState extends State<DataConnectionLost> with SingleTick
     return pos.position;
   }
 
-}
-class PathPainter extends CustomPainter {
-
-  Path path;
-
-  PathPainter(this.path);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    Paint paint = Paint()
-      ..color = Colors.redAccent.withOpacity(0.3)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.0;
-
-    canvas.drawPath(this.path, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) => true;
 }

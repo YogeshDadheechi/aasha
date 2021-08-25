@@ -291,7 +291,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
               backgroundColor: Colors.white,
               appBar: AppBar(
                 title: Container(margin: EdgeInsets.only(left: 50),
-                    child: Text("Day Book",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                    child: Text(getTranslated(context, 'Day Book'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
                 backgroundColor: PrimaryColor,
                 toolbarHeight: 39,
                 elevation: 0,

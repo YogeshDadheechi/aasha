@@ -258,7 +258,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -300,7 +300,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -404,13 +404,13 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text ("Order No.",style: TextStyle(fontSize: 10,),),
+                                                Text (getTranslated(context, 'Order No') ,style: TextStyle(fontSize: 10,),),
                                                 Text (inforeport[index]["orderno"] == "" ? "..." :inforeport[index]["orderno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                               ],),
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text ("Request Time",style: TextStyle(fontSize: 10,),),
+                                                Text (getTranslated(context, 'Request Time') ,style: TextStyle(fontSize: 10,),),
                                                 Text (inforeport[index]["reqdate"] == null ? "0 0 0" :inforeport[index]["reqdate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                               ],),
 
@@ -428,7 +428,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Amount",
+                                                    getTranslated(context, 'Amount'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                   ),
@@ -451,7 +451,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text("Type",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["paymode"] == null ?"..." :inforeport[index]["paymode"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -462,7 +462,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Status",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["sts"] ==null ? "..." : inforeport[index]["sts"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -473,7 +473,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Req To",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Req To') ,style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["Role"] ==null ? "..." : inforeport[index]["Role"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),

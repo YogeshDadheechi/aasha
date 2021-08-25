@@ -253,7 +253,7 @@ class _RToRFundState extends State<RToRFund> {
                             padding: EdgeInsets.only(
                                 top: 5, bottom: 5, left: 10, right: 10),
                             child: Text(
-                              'Retailer Info',
+                              getTranslated(context, 'Retailer Info'),
                               style:
                               TextStyle(color: Colors.white, fontSize: 18),
                             ),
@@ -285,7 +285,7 @@ class _RToRFundState extends State<RToRFund> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Retailer Name : ",
+                          getTranslated(context, 'Retailer Name') +": ",
                           style: TextStyle(fontSize: 14,),
                         ),
                         Container(
@@ -302,7 +302,7 @@ class _RToRFundState extends State<RToRFund> {
                     Row(
                       children: [
                         Text(
-                          "Firm Name : ",
+                          getTranslated(context, 'Firm Name') +": ",
                           style: TextStyle(fontSize: 14,),
                         ),
                         Expanded(
@@ -317,7 +317,7 @@ class _RToRFundState extends State<RToRFund> {
                     Row(
                       children: [
                         Text(
-                          "Mobile No. : ",
+                          getTranslated(context, 'Mobile No') +": ",
                           style: TextStyle(fontSize: 14,),
                         ),
                         Expanded(
@@ -332,7 +332,7 @@ class _RToRFundState extends State<RToRFund> {
                     Row(
                       children: [
                         Text(
-                          "Email Id : ",
+                          getTranslated(context, 'Email Id') +": ",
                           style: TextStyle(fontSize: 14,),
                         ),
                         Expanded(
@@ -360,7 +360,7 @@ class _RToRFundState extends State<RToRFund> {
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: getTranslated(context, 'Selected Info'),
-        selectedItemName: "RToR Fund Transfer",
+        selectedItemName: getTranslated(context, 'RToR Fund Transfer'),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -375,7 +375,7 @@ class _RToRFundState extends State<RToRFund> {
               child: InputTextField(
                 obscureText: false,
                 controller: mobileController,
-                label: "Enter Retailer ID",
+                label: getTranslated(context, 'Enter Retailer ID'),
                 onChange: (String val) {
 
                   if(val.length == 10) {
@@ -457,7 +457,7 @@ class _RToRFundState extends State<RToRFund> {
             Container(
               child:InputTextField(
                 controller: commentController,
-                label: "Comments",
+                label: getTranslated(context, 'Comments'),
                 obscureText: false,
                 labelStyle: TextStyle(
                   color: PrimaryColor,
@@ -521,7 +521,7 @@ class _RToRFundState extends State<RToRFund> {
                       height: 20,
                       child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                     ),) :
-                    Text("Fund Transfer",style: TextStyle(color: Colors.white),)
+                    Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: Colors.white),)
                 )
             ),
 

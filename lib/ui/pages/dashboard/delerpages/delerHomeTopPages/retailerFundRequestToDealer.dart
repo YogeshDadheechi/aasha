@@ -250,7 +250,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -293,7 +293,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -413,7 +413,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                             Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                  Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                   Text (requestList[index]["reqdate"] == null ? "0 0 0" :requestList[index]["reqdate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                 ]),
 
@@ -461,7 +461,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text("Amount",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + requestList[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
@@ -477,7 +477,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: [
-                                                  Text("Charge",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + requestList[index]["cashDepositCharge"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                 ],
                                               ),

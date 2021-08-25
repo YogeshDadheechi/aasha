@@ -599,7 +599,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Branch",
+                                                      getTranslated(context, 'Branch') ,
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
@@ -912,7 +912,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Branch",
+                                              getTranslated(context, 'Branch') ,
                                               style: TextStyle(
                                                 fontSize: 10,),
                                               textAlign: TextAlign.left,

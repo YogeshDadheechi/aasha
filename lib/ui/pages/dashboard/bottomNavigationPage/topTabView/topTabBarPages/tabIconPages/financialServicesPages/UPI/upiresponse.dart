@@ -150,7 +150,7 @@ class _UpiresponseState extends State<Upiresponse> {
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text("Name",
+                                        Text(getTranslated(context, 'Name') ,
                                           textAlign: TextAlign.left,
                                           style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
                                         Expanded(

@@ -336,7 +336,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "IMPS",
+                              getTranslated(context, 'IMPS') ,
                               style: style,
                             ),
                           ],
@@ -810,7 +810,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? "IMPS" : check2 ? "Recharge" : check3 ? "M-Pos" : check4 ? "Cash Deposite" : check5 ? "Pancard" : check6 ? "mATM" : check7 ? "Flight Booking" : check8 ? "Bus" : check9 ? "Hotel Booking" : check10 ? "Add Product" : check ? "AEPS" : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? "M-Pos" : check4 ? "Cash Deposite" : check5 ? "Pancard" : check6 ? "mATM" : check7 ? "Flight Booking" : check8 ? "Bus" : check9 ? "Hotel Booking" : check10 ? "Add Product" : check ? "AEPS" : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

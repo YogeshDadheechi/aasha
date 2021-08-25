@@ -619,7 +619,7 @@ class _MasterBankState extends State<MasterBank> {
                               width: 5,
                             ),
                             Text(
-                              "Bank Account Info",
+                              getTranslated(context, 'Bank Account Info') ,
                               style: TextStyle(
                                   fontSize: 14,
                                   color: SecondaryColor),
@@ -712,7 +712,7 @@ class _MasterBankState extends State<MasterBank> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "A/C Name",
+                            getTranslated(context, 'AC Name') ,
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
@@ -744,7 +744,7 @@ class _MasterBankState extends State<MasterBank> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "A/C Number",
+                            getTranslated(context, 'A/C Number') ,
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
@@ -781,7 +781,7 @@ class _MasterBankState extends State<MasterBank> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "IFSCode",
+                            getTranslated(context, 'IFSCode') ,
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
@@ -812,7 +812,7 @@ class _MasterBankState extends State<MasterBank> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Branch",
+                            getTranslated(context, 'Branch') ,
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
@@ -858,7 +858,7 @@ class _MasterBankState extends State<MasterBank> {
                                       controller: controller,
                                       decoration:InputDecoration(
                                           contentPadding:EdgeInsets.only(left: 10),
-                                          labelText: "A/C Holder Name",
+                                          labelText: getTranslated(context, 'A/C Holder Name') ,
                                           labelStyle: TextStyle(color: PrimaryColor)
                                       ),
                                     ))),
@@ -882,7 +882,7 @@ class _MasterBankState extends State<MasterBank> {
                                       controller: controller1,
                                       decoration:InputDecoration(
                                           contentPadding:EdgeInsets.only(left: 10),
-                                          labelText: "A/C Number",
+                                          labelText: getTranslated(context, 'A/C Number') ,
                                           labelStyle: TextStyle(color: PrimaryColor)
                                       ),
                                     ))),
@@ -906,7 +906,7 @@ class _MasterBankState extends State<MasterBank> {
                                       controller: controller2,
                                       decoration:InputDecoration(
                                           contentPadding:EdgeInsets.only(left: 10),
-                                          labelText: "IFSCode",
+                                          labelText: getTranslated(context, 'IFSCode') ,
                                           labelStyle: TextStyle(color: PrimaryColor)
                                       ),
                                     ))),
@@ -930,7 +930,7 @@ class _MasterBankState extends State<MasterBank> {
                                       controller: controller3,
                                       decoration:InputDecoration(
                                           contentPadding:EdgeInsets.only(left: 10),
-                                          labelText: "Branch",
+                                          labelText: getTranslated(context, 'Branch') ,
                                           labelStyle: TextStyle(color: PrimaryColor)
                                       ),
                                     ))),

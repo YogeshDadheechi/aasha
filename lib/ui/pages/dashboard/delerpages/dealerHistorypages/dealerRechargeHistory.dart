@@ -496,7 +496,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -538,7 +538,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -602,7 +602,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                   content: originalItems.length == 0 ? Container(
                     margin: EdgeInsets.only(top: 20),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -900,7 +900,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemainPre"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -940,7 +940,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemainPost"].toString(),textAlign: TextAlign.right,)
                                                             ],

@@ -227,7 +227,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Amount",style: TextStyle(fontSize: 12,),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12,),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Amount"].toString(),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
                                 ),
@@ -242,7 +242,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "Description: ",
+                                  getTranslated(context, 'Description') + ": ",
                                   softWrap: true,
                                   style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                   textAlign: TextAlign.left,

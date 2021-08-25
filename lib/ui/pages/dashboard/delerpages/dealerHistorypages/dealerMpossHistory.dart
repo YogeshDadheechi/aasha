@@ -495,7 +495,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -536,7 +536,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -630,7 +630,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
+                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                     ],
                   ),
 
@@ -689,7 +689,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                               Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                    Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                     Text (delHistory[index]["date"] == null ? "0 0 0" :delHistory[index]["date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                   ]),
 
@@ -737,7 +737,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                                 ),
                                                 child: Column(
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
                                                 ),

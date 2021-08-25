@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/fundTransferRetailer.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerFundRequestToDealer.dart';
 
@@ -91,7 +92,7 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                           ),
                           Container(
                             child: Text(
-                              "Fund Transfer".toUpperCase(),
+                              getTranslated(context, 'Fund Transfer'),
                               style: TextStyle(
                                   color: SecondaryColor,
                                   fontWeight: viewVisible

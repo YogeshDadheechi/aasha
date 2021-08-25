@@ -218,7 +218,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
       child: SimpleAppBarWidget(
         title: Align(
             alignment:  Alignment(-.4, 0),
-            child: Text("Add  Money",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+            child: Text(getTranslated(context, 'Add Money') ,style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
         body: SingleChildScrollView(
           child: Container(
             child: Container(
@@ -265,7 +265,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  "From Date",
+                                                  getTranslated(context, 'From Date'),
                                                   style: TextStyle(
                                                       fontSize: 10, color: Colors.white),
                                                 ),
@@ -306,7 +306,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  "To Date",
+                                                  getTranslated(context, 'To Date'),
                                                   style: TextStyle(
                                                       fontSize: 10, color: Colors.white),
                                                 ),
@@ -368,7 +368,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         /*DoteLoader(),*/
-                        Text("No Data",style: TextStyle(fontWeight: FontWeight.bold),),
+                        Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold),),
                       ],
                     ): ListView.builder(
                         controller: _controllerList,
@@ -425,7 +425,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                   children: [
                                                     Row(
                                                       children: [
-                                                        Text("Transition Time: ", softWrap: true, style: TextStyle(fontSize: 9,),),
+                                                        Text(getTranslated(context, 'Transition Time') + ": ", softWrap: true, style: TextStyle(fontSize: 9,),),
                                                         Text(inforeport[index]["txndate"] == null ? "" :inforeport[index]["txndate"],overflow: TextOverflow.clip, style: TextStyle(fontSize: 9,),),
                                                       ],
                                                     ),
@@ -433,7 +433,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
-                                                        Text(inforeport[index]["Apinm"] == "SELF" ?"BY UPI" : "By QR",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: SecondaryColor,),),
+                                                        Text(inforeport[index]["Apinm"] == "SELF" ?getTranslated(context, 'BY UPI') : getTranslated(context, 'By QR'),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: SecondaryColor,),),
                                                       ],
                                                     ),
                                                   ],
@@ -446,7 +446,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                     Text("\u{20B9} " + inforeport[index]["amt"].toString() == null ? "" :inforeport[index]["amt"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                   ],
                                                 ),
@@ -468,11 +468,11 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     RichText(text: TextSpan(children: <InlineSpan>[
-                                                      TextSpan(text: "Pre Bal: ", style: TextStyle(fontSize: 12,color: Colors.black87)),
+                                                      TextSpan(text: getTranslated(context, 'Pre Bal') +": ", style: TextStyle(fontSize: 12,color: Colors.black87)),
                                                       TextSpan(text: "\u{20B9}", style: TextStyle(fontSize: 12,color: Colors.black87,fontWeight: FontWeight.bold)),
                                                     ]),),
                                                     RichText(text: TextSpan(children: <InlineSpan>[
-                                                      TextSpan(text: "Wl: ", style: TextStyle(fontSize: 10,color: Colors.black87)),
+                                                      TextSpan(text: getTranslated(context, 'Wl') +": ", style: TextStyle(fontSize: 10,color: Colors.black87)),
                                                       TextSpan(text: inforeport[index]["remainpre"].toString() == null ? "" :inforeport[index]["remainpre"].toString(), style: TextStyle(fontSize: 10,color: Colors.black87,fontWeight: FontWeight.bold)),
                                                     ]),),
                                                     /*RichText(text: TextSpan(children: <InlineSpan>[
@@ -492,7 +492,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                 alignment: Alignment.center,
                                                 child: Column(
                                                   children: [
-                                                    Text("Charges",style: TextStyle(fontSize: 14),),
+                                                    Text(getTranslated(context, 'Charges'),style: TextStyle(fontSize: 14),),
                                                     Text("\u{20B9} " + inforeport[index]["charge"].toString() == null ? "" :inforeport[index]["charge"].toString() ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
                                                 ),
@@ -505,11 +505,11 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
                                                     RichText(text: TextSpan(children: <InlineSpan>[
-                                                      TextSpan(text: "Post Bal: ", style: TextStyle(fontSize: 12,color: Colors.black87)),
+                                                      TextSpan(text: getTranslated(context, 'Post Bal') + ": ", style: TextStyle(fontSize: 12,color: Colors.black87)),
                                                       TextSpan(text: "\u{20B9}", style: TextStyle(fontSize: 12,color: Colors.black87,fontWeight: FontWeight.bold)),
                                                     ]),),
                                                     RichText(text: TextSpan(children: <InlineSpan>[
-                                                      TextSpan(text: "Wl: ", style: TextStyle(fontSize: 10,color: Colors.black87)),
+                                                      TextSpan(text: getTranslated(context, 'Wl') +": ", style: TextStyle(fontSize: 10,color: Colors.black87)),
                                                       TextSpan(text: inforeport[index]["remainpost"].toString() == null ? "" :inforeport[index]["remainpost"].toString(), style: TextStyle(fontSize: 10,color: Colors.black87,fontWeight: FontWeight.bold)),
                                                     ]),),
                                                     /*RichText(text: TextSpan(children: <InlineSpan>[
@@ -529,7 +529,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Status",style: TextStyle(fontSize: 14),),
+                                                    Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 14),),
                                                     Text("\u{20B9} " + inforeport[index]["status"].toString() == null ? "" :inforeport[index]["status"].toString() ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                                                   ],
                                                 ),

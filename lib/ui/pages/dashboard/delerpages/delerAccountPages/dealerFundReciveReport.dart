@@ -377,7 +377,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Fund Receive History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Fund Receive History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
             child: Container(
@@ -449,7 +449,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -492,7 +492,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -599,7 +599,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                         masterInfoReport.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ): ListView.builder(
                             controller: _controllerList,
@@ -645,7 +645,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                        Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                         Text (masterInfoReport[index]["date_dlm"] == null ? "0 0 0" :masterInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                       ]),
 
@@ -663,7 +663,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
                                                         Text(
-                                                          "Pre Balance",
+                                                          getTranslated(context, 'Pre Balance'),
                                                           softWrap: true,
                                                           style: TextStyle(fontSize: 10),
                                                           textAlign: TextAlign.left,
@@ -688,7 +688,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     ),
                                                     child: Column(
                                                       children: [
-                                                        Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],
                                                     ),
@@ -699,7 +699,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text("Amount",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9}" + masterInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
                                                     ),
@@ -710,7 +710,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text("Type",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                         Text(masterInfoReport[index]["bal_type"].toString() == null ? "":  masterInfoReport[index]["bal_type"].toString(),
                                                         style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
@@ -749,7 +749,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                         adminInfoReport.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ): ListView.builder(
                             controller: _controllerList,
@@ -795,7 +795,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                        Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                         Text (adminInfoReport[index]["date_dlm"] == null ? "0 0 0" :adminInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                       ]),
 
@@ -817,7 +817,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
                                                         Text(
-                                                          "Pre Balance",
+                                                          getTranslated(context, 'Pre Balance'),
                                                           softWrap: true,
                                                           style: TextStyle(fontSize: 10),
                                                           textAlign: TextAlign.left,
@@ -842,7 +842,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     ),
                                                     child: Column(
                                                       children: [
-                                                        Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + adminInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + adminInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],
                                                     ),
@@ -857,7 +857,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.center,
                                                       children: [
-                                                        Text("Amount",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + adminInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + adminInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
                                                     ),
@@ -868,7 +868,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text("Type",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                         Text(adminInfoReport[index]["bal_type"].toString() == null ? "":  adminInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,)
                                                       ],
                                                     ),

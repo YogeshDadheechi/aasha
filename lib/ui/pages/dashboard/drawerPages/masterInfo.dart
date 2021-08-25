@@ -245,7 +245,7 @@ class _MasterInfoState extends State<MasterInfo> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text("Corporate Office Address",style: TextStyle(fontSize: 18,color: SecondaryColor),),
+                                Text(getTranslated(context, 'Corporate Office Address'),style: TextStyle(fontSize: 18,color: SecondaryColor),),
                                 Container(
                                   padding: EdgeInsets.only(top:0,bottom: 10),
                                   child: Text(address,style: TextStyle(fontSize: 15,color: PrimaryColor),),
@@ -290,7 +290,7 @@ class _MasterInfoState extends State<MasterInfo> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("Registration No",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'Registration No'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               Text("......",style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
@@ -303,7 +303,7 @@ class _MasterInfoState extends State<MasterInfo> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("GST IN",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'GST IN'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               gst == null ? DoteLoader():Text(gst,style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
@@ -354,7 +354,7 @@ class _MasterInfoState extends State<MasterInfo> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("Contact No",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'Contact No'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               TextButton(
                                   style: ButtonStyle(
                                     padding: MaterialStateProperty.all(

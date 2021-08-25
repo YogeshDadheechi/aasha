@@ -322,7 +322,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Corporate Office Address",
+                                      getTranslated(context, 'Corporate Office Address'),
                                       style: TextStyle(
                                           fontSize: 20, color: SecondaryColor),
                                       textAlign: TextAlign.left,
@@ -389,7 +389,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   width: 120,
                                   child: Text(
-                                    "Registration No",
+                                    getTranslated(context, 'Registration No'),
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold),
@@ -418,7 +418,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   width: 120,
                                   child: Text(
-                                    "GST IN",
+                                    getTranslated(context, 'GST IN'),
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold),
@@ -529,7 +529,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                  "Contact No",
+                                  getTranslated(context, 'Contact No'),
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold),

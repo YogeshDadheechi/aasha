@@ -202,7 +202,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Ledger Report",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Ledger Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
 
       body: SingleChildScrollView(
         child: Container(
@@ -250,7 +250,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -293,7 +293,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -408,14 +408,14 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Text("Transaction Time",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Transaction Time'),style: TextStyle(fontSize: 10,),),
                                                     Text(inforeport[index]["Date"] == null ? "0 0 0" :inforeport[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                   ],
                                                 ),
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                     Text(
                                                       "\u{20B9} " + inforeport[index]["Amount"].toString(),
                                                       overflow: TextOverflow.ellipsis,
@@ -440,7 +440,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                             child: Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Text("Description: ",style: TextStyle(fontSize: 12),),
+                                                Text(getTranslated(context, 'Description') + ": ",style: TextStyle(fontSize: 12),),
                                                 Expanded(child: Container(alignment: Alignment.centerRight,child: Text(inforeport[index]["Particulars"] == null ? "0 0 0" :inforeport[index]["Particulars"],style: TextStyle(color: SecondaryColor,fontSize: 12),overflow: TextOverflow.clip,))),
                                               ],
                                             ),
@@ -467,7 +467,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  inforeport[index]["debit"] == 0.00 ? Text("Credit Balance", style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit Balance",style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                  inforeport[index]["debit"] == 0.00 ? Text(getTranslated(context, 'Credit Balance') , style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit Balance') ,style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                   /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                                                   inforeport[index]["debit"] ==  0.00 ?Text("\u{20B9} " + inforeport[index]["credit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + inforeport[index]["debit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
@@ -480,7 +480,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                   SizedBox(height: 1,),
                                                   Text("\u{20B9} " + inforeport[index]["Balance"].toString(),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.center,)
                                                 ],

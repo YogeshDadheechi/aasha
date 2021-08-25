@@ -782,7 +782,7 @@ class _AccountState extends State<Account> {
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'Day Ledger') : check2 ? getTranslated(context, 'Day Earning') : check3 ? getTranslated(context, 'Added Money') : check4 ? getTranslated(context, 'Fund Receive Report') : check5 ? getTranslated(context, 'R To R Report') : check6 ? getTranslated(context, 'R to R Fund transfer') : check7 ? getTranslated(context, 'Operator Commission') : check8 ? "Manage Bank Account" : check9 ? getTranslated(context, 'Purchase order Report') : check10 ? getTranslated(context, 'Dispute Report')  :getTranslated(context, 'Day Book'),
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'Day Ledger') : check2 ? getTranslated(context, 'Day Earning') : check3 ? getTranslated(context, 'Added Money') : check4 ? getTranslated(context, 'Fund Receive Report') : check5 ? getTranslated(context, 'R To R Report') : check6 ? getTranslated(context, 'R to R Fund transfer') : check7 ? getTranslated(context, 'Operator Commission') : check8 ? getTranslated(context, 'Manage Bank Account')  : check9 ? getTranslated(context, 'Purchase order Report') : check10 ? getTranslated(context, 'Dispute Report')  :getTranslated(context, 'Day Book'),
                 color: SecondaryColor,
               ),
             ),

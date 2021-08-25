@@ -422,7 +422,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                   labelText: "Select Mode",
                                                   labelStyle: TextStyle(color: Colors.white),
                                                 ),
-                                                items:["All Transaction","Ac/c Verification","IMPS","NEFT","UPI","Wallet"].map((item) {
+                                                items:["All Transaction","Ac/c Verification",getTranslated(context, 'IMPS') ,"NEFT","UPI","Wallet"].map((item) {
                                                   return new DropdownMenuItem(
                                                     child:   Text(item,style: TextStyle(color: Colors.white),),
                                                     value: item,
@@ -443,10 +443,10 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                       paymode = "IMPS_VERIFY";
                                                     });
 
-                                                  }else if(val == "IMPS"){
+                                                  }else if(val == getTranslated(context, 'IMPS') ){
 
                                                     setState(() {
-                                                      paymode = "IMPS";
+                                                      paymode = getTranslated(context, 'IMPS') ;
                                                     });
                                                   }else if(val == "NEFT"){
 
@@ -560,7 +560,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -602,7 +602,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -666,7 +666,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                   content: originalItems.length == 0 ? Container(
                     margin: EdgeInsets.only(top: 20),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -898,7 +898,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               Text(
-                                                                "IFSC",
+                                                                getTranslated(context, 'Ifsc') ,
                                                                 softWrap: true,
                                                                 style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                                 textAlign: TextAlign.left,
@@ -1092,7 +1092,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: [
-                                                                Text("Pre Balance".toUpperCase(),
+                                                                Text(getTranslated(context, 'Pre Balance'),
                                                                   textAlign: TextAlign.left,
                                                                   style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
@@ -1134,7 +1134,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             alignment: Alignment.centerRight,
                                                             child: Column(
                                                               children: [
-                                                                Text("Post Balance".toUpperCase(),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'Post Balance') ,style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
                                                                 Text("\u{20B9} " + items[index]["REM_Remain_Post"].toString(),textAlign: TextAlign.right,)
                                                               ],

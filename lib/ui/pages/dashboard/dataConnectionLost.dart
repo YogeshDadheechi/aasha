@@ -15,6 +15,7 @@ class DataConnectionLost extends StatefulWidget {
 
 class _DataConnectionLostState extends State<DataConnectionLost> with SingleTickerProviderStateMixin {
 
+
    AnimationController _controller;
    Animation _animation;
    Path _path;
@@ -41,7 +42,7 @@ class _DataConnectionLostState extends State<DataConnectionLost> with SingleTick
 
        /* Navigator.pushReplacement(context,
             MaterialPageRoute(builder: (context) => Dashboard()));*/
-        Navigator.of(context).pop();
+        Navigator.pop(context,true);
       }
     } on SocketException catch (_) {
 
@@ -51,121 +52,105 @@ class _DataConnectionLostState extends State<DataConnectionLost> with SingleTick
 
     }
   }
+   _getRequests()async{
 
+   }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: Container(
-        child: Stack(
-          children: [
-            Container(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                      child: Container(
-                        color: Colors.white,
-                        child: Row(
-                          children: [
-                            Expanded(
-                                child:Container(
-                                    color: PrimaryColor,
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Transform.translate(
-                                          offset: Offset(0,-10),
-                                          child: Container(
-                                              width: 100,
-                                              height: 100,
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                shape: BoxShape.circle,
-                                              ),
-                                              child: Transform.translate(
-                                                offset: Offset(0,-5),
-                                                child: Center(
-                                                  child:Image(
-                                                    width: 70,
-                                                    image: AssetImage('assets/complain.png'),
-                                                  ) ,
-                                                ),
-                                              )
-                                          ),
-                                        ),
-                                        SizedBox(height: 10,),
-                                        Column(
-                                          children: [
-                                            Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: Colors.white),),
-                                            SizedBox(height: 10,),
-                                            Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
-                                          ],
-                                        )
-                                      ],
-                                    ))
 
-                            )
-                          ],
-                        ),
-                      )
-                  ),
-                  Expanded(
-                      child: Container(
-                        color: PrimaryColor,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(bottom: 15),
-                              child: Row(
+    return Material(
+      child: SafeArea(
+        child: Container(
+          color:PrimaryColor,
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  child: Row(
+                    children: [
+                      Expanded(
+                          child:Container(
+                              child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(
-                                    child: MainButton(
-                                      onPressed: (){
-
-                                        dataconnection();
-
-                                      },
-                                      color: SecondaryColor,
-                                      btnText: "Retry",
-                                    ),
+                                  SizedBox(height: 10,),
+                                  Container(
+                                      width: 100,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Transform.translate(
+                                        offset: Offset(0,-5),
+                                        child: Center(
+                                          child:Image(
+                                            width: 70,
+                                            image: AssetImage('assets/complain.png'),
+                                          ) ,
+                                        ),
+                                      )
+                                  ),
+                                  SizedBox(height: 10,),
+                                  Column(
+                                    children: [
+                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      SizedBox(height: 10,),
+                                      Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
+                                    ],
                                   )
                                 ],
-                              ),
-                            ),
-                          ],
-                        ),
+                              ))
+
                       )
-                  )
-                ],
-
-              ),
-            ),
-            Transform.rotate(
-              angle: 3.1,
-              child: Stack(
-                children: <Widget>[
-
-                  Positioned(
-                    top: calculate(_animation.value).dy,
-                    left: calculate(_animation.value).dx,
-                    child: Container(
-                      width: 100,
-                      height: 100,
-                      child: Image(
-                        image: AssetImage("assets/Lostc.png"),
-                      ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          ],
-        ),
+                ),
+                Expanded(
+                    child: Container(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(left: 10,right: 10),
+                            width: MediaQuery.of(context).size.width,
+                            child: Image(
+                              fit: BoxFit.cover,
+                              image: AssetImage("assets/network.png"),
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(bottom: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: MainButton(
+                                    onPressed: (){
 
+                                      dataconnection();
+
+                                    },
+                                    color: SecondaryColor,
+                                    btnText: "Retry",
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                )
+              ],
+
+            ),
+          ),
+
+        ),
       ),
     );
   }

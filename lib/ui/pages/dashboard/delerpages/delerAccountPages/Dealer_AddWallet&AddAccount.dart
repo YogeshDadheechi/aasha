@@ -600,7 +600,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Branch",
+                                                      getTranslated(context, 'Branch') ,
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
@@ -913,7 +913,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Branch",
+                                              getTranslated(context, 'Branch') ,
                                               style: TextStyle(
                                                 fontSize: 10,),
                                               textAlign: TextAlign.left,

@@ -520,7 +520,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -561,7 +561,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -724,7 +724,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Text("Type",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10,),),
                                                   Text( delHistory[index]["Type"].toString() == null ? "": delHistory[index]["Type"].toString(),
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,
@@ -758,7 +758,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                               Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                   Text("\u{20B9}"+ delHistory[index]["Balance"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Balance"].toString(),
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,
@@ -785,14 +785,14 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                               Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text("Date",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                   Text( delHistory[index]["Date"].toString() == null ? "":delHistory[index]["Date"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
                                               Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10,),),
                                                   Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
                                                     overflow: TextOverflow.ellipsis,
                                                     maxLines: 1,

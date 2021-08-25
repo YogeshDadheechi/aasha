@@ -431,7 +431,7 @@ class _CustomDialogState2 extends State<CustomDialog2> {
                                 Text("Mode:".toUpperCase(),
                                   textAlign: TextAlign.left,
                                   style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
-                                Text("IMPS",textAlign: TextAlign.left,
+                                Text(getTranslated(context, 'IMPS') ,textAlign: TextAlign.left,
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,

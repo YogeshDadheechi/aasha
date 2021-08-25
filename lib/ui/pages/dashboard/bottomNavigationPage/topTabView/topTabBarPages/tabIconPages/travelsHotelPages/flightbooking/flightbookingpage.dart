@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookinglist.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
@@ -265,7 +266,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                                   CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Date",
+                                      getTranslated(context, 'Date'),
                                       style: TextStyle(
                                           fontSize: 10, color: PrimaryColor),
                                     ),

@@ -2417,7 +2417,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Name",
+                                      getTranslated(context, 'Name') ,
                                       style: TextStyle(
                                         fontSize: 10,),
                                       textAlign: TextAlign.left,

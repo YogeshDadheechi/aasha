@@ -213,7 +213,7 @@ class _DealerEarnState extends State<DealerEarn> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Income Report",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Income Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -260,7 +260,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -325,7 +325,7 @@ class _DealerEarnState extends State<DealerEarn> {
                   inforeport.length == 0 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("No Data",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14),)
+                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14),)
                     ],
                   ): ListView.builder(
                       controller: _controllerList,
@@ -390,7 +390,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                                     Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Particular ",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Particular'),style: TextStyle(fontSize: 10,),),
                                                         Text(inforeport[index]["Type"] == null ? "..." :inforeport[index]["Type"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ],
                                                     ),
@@ -401,7 +401,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Earn ",style: TextStyle(fontSize: 10,),),
+                                                Text(getTranslated(context, 'Earn'),style: TextStyle(fontSize: 10,),),
                                                 Text("\u{20B9}" + inforeport[index]["Amount"].toString() == null ? "0 0 0" :"\u{20B9}" + inforeport[index]["Amount"].toString(),
                                                   overflow: TextOverflow.ellipsis,
                                                   maxLines: 1,
@@ -426,7 +426,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Total Success",
+                                                     getTranslated(context, 'Total Success'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 12),
                                                       textAlign: TextAlign.left,
@@ -452,7 +452,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                                 alignment: Alignment.center,
                                                 child: Column(
                                                   children: [
-                                                    Text("Total Pending",style: TextStyle(fontSize: 12),),
+                                                    Text(getTranslated(context, 'Total Pending'),style: TextStyle(fontSize: 12),),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + inforeport[index]["TotalPending"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -465,7 +465,7 @@ class _DealerEarnState extends State<DealerEarn> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Total Failed",style: TextStyle(fontSize: 12),),
+                                                    Text(getTranslated(context, 'Total Failed'),style: TextStyle(fontSize: 12),),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + inforeport[index]["TotalFailed"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],

@@ -17,8 +17,8 @@ void main() {
 }
 
 class netbankingpage extends StatefulWidget {
-  final String amount,netbnkcredit,netbnknet,mercentid,merchkey,succurl,failurl;
-  const netbankingpage({Key key, this.amount, this.netbnkcredit, this.netbnknet, this.mercentid, this.merchkey, this.succurl, this.failurl}) : super(key: key);
+  final String amount,netbnkcredit,netbnknet,mercentid,merchkey,succurl,failurl,uniqid;
+  const netbankingpage({Key key, this.amount, this.netbnkcredit, this.netbnknet, this.mercentid, this.merchkey, this.succurl, this.failurl, this.uniqid}) : super(key: key);
   @override
   _netbankingpageState createState() => _netbankingpageState();
 }
@@ -62,13 +62,13 @@ class _netbankingpageState extends State<netbankingpage> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,netbnkcredit: widget.netbnkcredit,netbnknet: widget.netbnknet,succurl: widget.succurl,failurl: widget.failurl));
+        debugShowCheckedModeBanner: false, home: UserInputPage(amount: widget.amount,netbnkcredit: widget.netbnkcredit,netbnknet: widget.netbnknet,succurl: widget.succurl,failurl: widget.failurl,uniqid: widget.uniqid,));
   }
 }
 
 class UserInputPage extends StatefulWidget {
-  final String amount,netbnkcredit,netbnknet,succurl,failurl;
-  const UserInputPage({Key key, this.amount, this.netbnkcredit, this.netbnknet, this.succurl, this.failurl}) : super(key: key);
+  final String amount,netbnkcredit,netbnknet,succurl,failurl,uniqid;
+  const UserInputPage({Key key, this.amount, this.netbnkcredit, this.netbnknet, this.succurl, this.failurl, this.uniqid}) : super(key: key);
   @override
   _UserInputPageState createState() => _UserInputPageState();
 }
@@ -125,7 +125,7 @@ class _UserInputPageState extends State<UserInputPage>
         allowUPIPayment: false);*/
 
     MHSafeXPayGateway safeXPayGateway = MHSafeXPayGateway(
-        orderNo: '${Random().nextInt(1000)}',
+        orderNo: widget.uniqid,
         amount: double.parse(widget.amount),
         currency: 'INR',
         transactionType: 'SALE',
@@ -313,10 +313,24 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onInitiatePaymentFailure(String errorMessage) {
+  void onInitiatePaymentFailure(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode,
+      String amount,
+      String udf1,
+      String udf2,
+      String udf3,
+      String udf4,
+      String udf5
+      ) {
     // TODO: implement onInitiatePaymentFailure
     setState(() {
-      errormsz = errorMessage;
+      errormsz = paymentStatus;
       responsesucc = false;
       responsefild = true;
     });
@@ -328,7 +342,20 @@ class _UserInputPageState extends State<UserInputPage>
   }
 
   @override
-  void onPaymentComplete(String orderID, String transactionID, String paymentID, String paymentStatus) {
+  void onPaymentComplete(
+      String orderID,
+      String transactionID,
+      String paymentID,
+      String paymentStatus,
+      String date,
+      String time,
+      String paymode,
+      String amount,
+      String udf1,
+      String udf2,
+      String udf3,
+      String udf4,
+      String udf5) {
     // TODO: implement onPaymentComplete
     setState(() {
       transactionid = transactionID;
@@ -338,7 +365,6 @@ class _UserInputPageState extends State<UserInputPage>
       responsefild = false;
     });
   }
-
   /*@override
   void onInitiatePaymentFailure(
       String orderID,

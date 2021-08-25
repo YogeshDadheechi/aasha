@@ -3,6 +3,7 @@ import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
@@ -144,9 +145,36 @@ class _DashboardState extends State<DealermaninDashboard> {
     dealeruserdetails();
   }
 
+  DateTime backbuttonpressedTime;
+  final snackBar2 = SnackBar(
+    content: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Double Click to exit app',textAlign: TextAlign.center,style: TextStyle(color: Colors.yellowAccent),),
+      ],
+    ),
+  );
+
+  Future<bool> _onbackpress() async {
+
+    DateTime currentTime = DateTime.now();
+
+    //Statement 1 Or statement2
+    bool backButton = backbuttonpressedTime == null ||
+        currentTime.difference(backbuttonpressedTime) > Duration(seconds: 3);
+
+    if (backButton) {
+      backbuttonpressedTime = currentTime;
+      // ignore: unnecessary_statements
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
+    }
+    SystemNavigator.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return WillPopScope(child: Container(
       color: PrimaryColor,
       child: Container(
         color: Colors.white.withOpacity(0.5),
@@ -287,7 +315,7 @@ class _DashboardState extends State<DealermaninDashboard> {
           ),
         ),
       ),
-    );
+    ), onWillPop: _onbackpress);
   }
 
 

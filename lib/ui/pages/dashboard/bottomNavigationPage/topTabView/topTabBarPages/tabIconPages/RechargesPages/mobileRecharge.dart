@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -62,6 +63,8 @@ class _MobileRechargeState extends State<MobileRecharge>
   bool isbuttondis = false;
   bool isbuttondis2 = false;
   Position _currentPosition;
+
+  Timer timer;
 
   String netname,
       ipadd,
@@ -1222,6 +1225,7 @@ class _MobileRechargeState extends State<MobileRecharge>
     _tabController.addListener(_handleTabIndex);
     super.initState();
     getCurrentLocation();
+    timer = Timer.periodic(Duration(seconds: 2), (Timer t) => getCurrentLocation());
     operatorlist("Prepaid");
 
   }
@@ -3278,18 +3282,8 @@ class _MobileRechargeState extends State<MobileRecharge>
   }
 
 
-  void rechdetails(
-      String number,
-      String operator,
-      String amnt,
-      String lat,
-      String long,
-      String city,
-      String address,
-      String pascode,
-      String contype,
-      String ipadd,
-      String andid) async {
+  void rechdetails(String number, String operator, String amnt, String lat, String long, String city, String address, String pascode, String contype, String ipadd, String andid) async {
+
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
 
@@ -3306,8 +3300,7 @@ class _MobileRechargeState extends State<MobileRecharge>
     final key = encrypt.Key.fromUtf8(keySTR);
     final iv = encrypt.IV.fromUtf8(ivSTR);
 
-    final encrypter = encrypt.Encrypter(
-        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+    final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
     final encrypted1 = encrypter.encrypt(userid, iv: iv);
     final encrypted2 = encrypter.encrypt(number, iv: iv);
@@ -3361,11 +3354,52 @@ class _MobileRechargeState extends State<MobileRecharge>
 
       Placemark place = p[0];
 
-      lat = _currentPosition.latitude.toString();
-      long = _currentPosition.longitude.toString();
-      address = place.street;
-      city = place.locality;
-      postcode = place.postalCode;
+     setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+      final prefs = await SharedPreferences.getInstance();
+
+      if(lat == null){
+
+        setState(() {
+          lat = prefs.getString('lat2');
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = prefs.getString('long2');
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = prefs.getString('city2');
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = prefs.getString('add2');
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = prefs.getString('post2');
+        });
+
+
+      }
+
+
 
 
     } catch (e) {

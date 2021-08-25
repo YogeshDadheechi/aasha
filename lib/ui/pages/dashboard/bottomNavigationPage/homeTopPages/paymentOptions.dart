@@ -12,7 +12,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/Debit
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/NetbankingPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/UpiPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -75,13 +75,12 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String  name1 = "";
   String mobile1 = "";
   String email1  = "";
+  String uniqid;
 
   String typee;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl;
-
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
-
 
   Future<void> remProfile() async {
 
@@ -262,6 +261,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
       var uri = new Uri.http("api.vastwebindia.com", "/PaymentGateway/api/data/sendgateway_request", {
         "txtamt": amount,
+        "txnid":uniqid,
         "ddltypes": type,
         "Devicetoken": devtoke,
         "Latitude": lat,
@@ -307,19 +307,19 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
           if(typee == "CC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "DC"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "WA"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }else if(typee == "NB"){
 
-            Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,)));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }
 
@@ -522,6 +522,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   void detailss()async{
 
+    var uuid = Uuid();
+    setState(() {
+      uniqid = uuid.v1().substring(0,16);
+    });
 
     final prefs = await SharedPreferences.getInstance();
 
@@ -1126,15 +1130,49 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       Placemark place = p[0];
 
       setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
         city = place.locality;
         postcode = place.postalCode;
-
-
       });
+
+      final prefs = await SharedPreferences.getInstance();
+
+      if(lat == null){
+
+        setState(() {
+          lat = prefs.getString('lat2');
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = prefs.getString('long2');
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = prefs.getString('city2');
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = prefs.getString('add2');
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = prefs.getString('post2');
+        });
+
+
+      }
 
 
     } catch (e) {

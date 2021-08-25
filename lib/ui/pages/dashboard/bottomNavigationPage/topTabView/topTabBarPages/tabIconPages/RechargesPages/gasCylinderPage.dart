@@ -1111,33 +1111,14 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                               custparam = gasoperatorlist[index]["customerparams"];
 
-                                              setState(() {
-                                                firsttexthint = custparam[0]["paramName"];
-                                                maxlength = custparam[0]["maxLength"];
-                                                key1 = custparam[0]["dataType"];
-
-                                                if(key1 == "ALPHANUMERIC"){
-
-                                                  setState(() {
-                                                    keytyp = TextInputType.text;
-                                                  });
-                                                }else{
-
-                                                  setState(() {
-                                                    keytyp = TextInputType.number;
-                                                  });
-                                                }
-                                              });
-
-                                              if(custparam.length == 2){
+                                              if(custparam != null){
 
                                                 setState(() {
-                                                  accnumhint = custparam[1]["paramName"];
-                                                  accmaxlength = custparam[1]["maxLength"];
-                                                  accntvisivility = true;
-                                                  key2 = custparam[0]["dataType"];
+                                                  firsttexthint = custparam[0]["paramName"];
+                                                  maxlength = custparam[0]["maxLength"];
+                                                  key1 = custparam[0]["dataType"];
 
-                                                  if(key2 == "ALPHANUMERIC"){
+                                                  if(key1 == "ALPHANUMERIC"){
 
                                                     setState(() {
                                                       keytyp = TextInputType.text;
@@ -1150,12 +1131,34 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                                   }
                                                 });
 
-                                              }else{
+                                                if(custparam.length == 2){
 
-                                                setState(() {
-                                                  accntvisivility = false;
-                                                });
+                                                  setState(() {
+                                                    accnumhint = custparam[1]["paramName"];
+                                                    accmaxlength = custparam[1]["maxLength"];
+                                                    accntvisivility = true;
+                                                    key2 = custparam[0]["dataType"];
 
+                                                    if(key2 == "ALPHANUMERIC"){
+
+                                                      setState(() {
+                                                        keytyp = TextInputType.text;
+                                                      });
+                                                    }else{
+
+                                                      setState(() {
+                                                        keytyp = TextInputType.number;
+                                                      });
+                                                    }
+                                                  });
+
+                                                }else{
+
+                                                  setState(() {
+                                                    accntvisivility = false;
+                                                  });
+
+                                                }
                                               }
 
                                               _textController.clear();
@@ -1199,52 +1202,55 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                               custparam = gasoperatorlist[index]["customerparams"];
 
-                                              setState(() {
-                                                firsttexthint = custparam[0]["paramName"];
-                                                maxlength = custparam[0]["maxLength"];
-                                                key1 = custparam[0]["dataType"];
+                                             if(custparam != null){
 
-                                                if(key1 == "ALPHANUMERIC"){
+                                               setState(() {
+                                                 firsttexthint = custparam[0]["paramName"];
+                                                 maxlength = custparam[0]["maxLength"];
+                                                 key1 = custparam[0]["dataType"];
 
-                                                  setState(() {
-                                                    keytyp = TextInputType.text;
-                                                  });
-                                                }else{
+                                                 if(key1 == "ALPHANUMERIC"){
 
-                                                  setState(() {
-                                                    keytyp = TextInputType.number;
-                                                  });
-                                                }
-                                              });
+                                                   setState(() {
+                                                     keytyp = TextInputType.text;
+                                                   });
+                                                 }else{
 
-                                              if(custparam.length == 2){
+                                                   setState(() {
+                                                     keytyp = TextInputType.number;
+                                                   });
+                                                 }
+                                               });
 
-                                                setState(() {
-                                                  accnumhint = custparam[1]["paramName"];
-                                                  accmaxlength = custparam[1]["maxLength"];
-                                                  accntvisivility = true;
-                                                  key2 = custparam[0]["dataType"];
+                                               if(custparam.length == 2){
 
-                                                  if(key2 == "ALPHANUMERIC"){
+                                                 setState(() {
+                                                   accnumhint = custparam[1]["paramName"];
+                                                   accmaxlength = custparam[1]["maxLength"];
+                                                   accntvisivility = true;
+                                                   key2 = custparam[0]["dataType"];
 
-                                                    setState(() {
-                                                      keytyp = TextInputType.text;
-                                                    });
-                                                  }else{
+                                                   if(key2 == "ALPHANUMERIC"){
 
-                                                    setState(() {
-                                                      keytyp = TextInputType.number;
-                                                    });
-                                                  }
-                                                });
+                                                     setState(() {
+                                                       keytyp = TextInputType.text;
+                                                     });
+                                                   }else{
 
-                                              }else{
+                                                     setState(() {
+                                                       keytyp = TextInputType.number;
+                                                     });
+                                                   }
+                                                 });
 
-                                                setState(() {
-                                                  accntvisivility = false;
-                                                });
+                                               }else{
 
-                                              }
+                                                 setState(() {
+                                                   accntvisivility = false;
+                                                 });
+
+                                               }
+                                             }
 
                                               _textController.clear();
                                               Navigator.of(context).pop();
@@ -1486,7 +1492,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                         ),
                       ),
                       MainButtonSecodn(
-                          onPressed: btndisable == false ? null :() async{
+                          onPressed:() async{
 
                             setState(() {
 
@@ -1495,9 +1501,18 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
 
                             final prefs = await SharedPreferences.getInstance();
+
+
+
                             var dd= IpHelper().getCurrentLocation();
                             var hu= IpHelper().getconnectivity();
                             var hdddu= IpHelper().getLocalIpAddress();
+
+
+
+
+
+
 
                             DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                             AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;

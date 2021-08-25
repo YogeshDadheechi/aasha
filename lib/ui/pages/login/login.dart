@@ -1,7 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -25,6 +29,7 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:device_info/device_info.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -183,7 +188,7 @@ class _State extends State<LoginPage> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "testing",
+        "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
         "Longitude": long,
@@ -351,7 +356,6 @@ class _State extends State<LoginPage> {
   }
 
   bool showvalue = false;
-
   bool _obscureText = true;
   bool _obscureText2 = false;
   bool _isloading = false;
@@ -361,13 +365,13 @@ class _State extends State<LoginPage> {
   Position _currentPosition;
   String _currentAddress = "";
   var chek = "";
+  var fcmtoken;
 
   void showToast() {
     setState(() {
       _isVisible = !_isVisible;
     });
   }
-
   // ignore: unused_field
   String _password;
   SharedPreferences logindata;
@@ -389,7 +393,6 @@ class _State extends State<LoginPage> {
     content: Text('Invalid User Id or Password !!!',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
   );
 
-
   DateTime backbuttonpressedTime;
 
   Future<bool> _onbackpress() async {
@@ -403,32 +406,57 @@ class _State extends State<LoginPage> {
     if (backButton) {
       backbuttonpressedTime = currentTime;
       // ignore: unnecessary_statements
-      SnackBar;
-      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-      return false;
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
     }
-    return true;
+     SystemNavigator.pop();
   }
 
-
   TextEditingController inputController = TextEditingController();
+
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
+
 
   void rremember()async{
 
     final prefs = await SharedPreferences.getInstance();
     String eml = prefs.getString("emailidd");
     String pss = prefs.getString("passwordd");
+    String remval = prefs.getString("remem");
+
+
+    _firebaseMessaging.getToken().then((token){
+      fcmtoken = token;
+      print("token - $fcmtoken");
+    });
 
     setState(() {
       nameController.text = eml;
       passwordController.text =pss;
     });
 
+    if(remval == "true"){
+
+      setState(() {
+        showvalue = true;
+      });
+    }else{
+
+      setState(() {
+        showvalue = false;
+      });
+
+    }
+
 
     prefs.setString('emailidd', "");
     prefs.setString('passwordd', "");
 
+
+
   }
+
 
   void forgotPassworddialoge(){
     showDialog(
@@ -522,11 +550,14 @@ class _State extends State<LoginPage> {
 
   }
 
+  Timer timer;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
+    timer = Timer.periodic(Duration(seconds: 2), (Timer t) => getCurrentLocation());
     rremember();
   }
 
@@ -774,8 +805,10 @@ class _State extends State<LoginPage> {
                                         final prefs = await SharedPreferences.getInstance();
                                         setState(() {
                                           this.showvalue = value;
+                                          String remmmva = showvalue.toString();
                                           prefs.setString('emailidd', nameController.text);
                                           prefs.setString('passwordd', passwordController.text);
+                                          prefs.setString('remem', remmmva);
                                         });
                                       },
                                     ),
@@ -852,6 +885,14 @@ class _State extends State<LoginPage> {
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
 
+                                          setState(() {
+                                            String remmmva = showvalue.toString();
+                                            prefs.setString('emailidd', nameController.text);
+                                            prefs.setString('passwordd', passwordController.text);
+                                            prefs.setString('remem', remmmva);
+                                          });
+
+
                                           OTPCheck(
                                               nameController.text, passwordController.text);
                                         }
@@ -909,7 +950,7 @@ class _State extends State<LoginPage> {
   }
 
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator
         .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
@@ -930,17 +971,59 @@ class _State extends State<LoginPage> {
 
       Placemark place = p[0];
 
-      lat = _currentPosition.latitude.toString();
-      long = _currentPosition.longitude.toString();
-      address = place.street;
-      city = place.locality;
-      postcode = place.postalCode;
+     setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+      final prefs = await SharedPreferences.getInstance();
+
+      if(lat == null){
+
+        setState(() {
+          lat = prefs.getString('lat2');
+        });
+
+      }else if(long == null){
+
+        setState(() {
+          long = prefs.getString('long2');
+        });
+
+      }else if(city == null){
+
+        setState(() {
+          city = prefs.getString('city2');
+        });
+
+
+      }else if (address == null){
+
+        setState(() {
+          address = prefs.getString('add2');
+        });
+
+
+      }else if (postcode == null){
+
+        setState(() {
+          postcode = prefs.getString('post2');
+        });
+
+
+      }
+
+
 
 
     } catch (e) {
       print(e);
     }
   }
+
 
 
 }

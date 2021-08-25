@@ -22,6 +22,7 @@ class IpHelper{
       conntype = 'wifi Network';
     }
 
+
     final prefs = await SharedPreferences.getInstance();
     prefs.setString('conntype', conntype);
 

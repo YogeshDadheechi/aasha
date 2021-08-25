@@ -31,9 +31,6 @@ class Broadbandpage extends StatefulWidget {
 }
 
 
-
-
-
 class Broadbandstate extends State<Broadbandpage> {
 
   bool textButton1 = false;

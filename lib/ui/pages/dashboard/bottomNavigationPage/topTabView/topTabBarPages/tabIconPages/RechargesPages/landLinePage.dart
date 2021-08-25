@@ -419,25 +419,28 @@ class _LandLinePageState extends State<LandLinePage> {
 
                                               custparam = landoperatorlist[index]["customerparams"];
 
-                                              setState(() {
-                                                firsttexthint = custparam[0]["paramName"];
-                                                maxlength = custparam[0]["maxLength"];
-                                              });
-
-                                              if(custparam.length == 2){
+                                              if(custparam != null){
 
                                                 setState(() {
-                                                  accnumhint = custparam[1]["paramName"];
-                                                  accmaxlength = custparam[1]["maxLength"];
-                                                  accntvisivility = true;
+                                                  firsttexthint = custparam[0]["paramName"];
+                                                  maxlength = custparam[0]["maxLength"];
                                                 });
 
-                                              }else{
+                                                if(custparam.length == 2){
 
-                                                setState(() {
-                                                  accntvisivility = false;
-                                                });
+                                                  setState(() {
+                                                    accnumhint = custparam[1]["paramName"];
+                                                    accmaxlength = custparam[1]["maxLength"];
+                                                    accntvisivility = true;
+                                                  });
 
+                                                }else{
+
+                                                  setState(() {
+                                                    accntvisivility = false;
+                                                  });
+
+                                                }
                                               }
 
 
@@ -482,27 +485,30 @@ class _LandLinePageState extends State<LandLinePage> {
 
                                               custparam = landoperatorlist[index]["customerparams"];
 
-                                              setState(() {
-                                                firsttexthint = custparam[0]["paramName"];
-                                                maxlength = custparam[0]["maxLength"];
-                                              });
+                                             if(custparam != null){
 
-                                              if(custparam.length == 2){
+                                               setState(() {
+                                                 firsttexthint = custparam[0]["paramName"];
+                                                 maxlength = custparam[0]["maxLength"];
+                                               });
 
-                                                setState(() {
-                                                  accnumhint = custparam[1]["paramName"];
-                                                  accmaxlength = custparam[1]["maxLength"];
-                                                  accntvisivility = true;
-                                                });
+                                               if(custparam.length == 2){
 
-                                              }else{
+                                                 setState(() {
+                                                   accnumhint = custparam[1]["paramName"];
+                                                   accmaxlength = custparam[1]["maxLength"];
+                                                   accntvisivility = true;
+                                                 });
 
-                                                setState(() {
-                                                  accntvisivility = false;
-                                                });
+                                               }else{
 
-                                              }
+                                                 setState(() {
+                                                   accntvisivility = false;
+                                                 });
 
+                                               }
+
+                                             }
 
                                               viewbillstatuscheck(landlinecode);
                                               Navigator.of(context).pop();

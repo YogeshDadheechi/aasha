@@ -951,7 +951,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("Fund Transfer",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: Column(
             children: [
               Visibility(
@@ -1201,7 +1201,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: bankController,
-                            label: "Bank",
+                            label: getTranslated(context, 'Bank') ,
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,

@@ -222,7 +222,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("R To R History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'R To R History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
 
       body: SingleChildScrollView(
         child: Container(
@@ -270,7 +270,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -313,7 +313,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -441,7 +441,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                  Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                  Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                   Text (inforeport[index]["tran_date"] == null ? "0 0 0" :inforeport[index]["tran_date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
 
                                               ],
@@ -460,7 +460,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Pre Balance",
+                                                    getTranslated(context, 'Pre Balance'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                     textAlign: TextAlign.left,
@@ -487,7 +487,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: [
-                                                  Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + inforeport[index]["rem_from_new"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
@@ -498,7 +498,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Amount",style: TextStyle(fontSize: 12),),
+                                                  Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),),
                                                   Text("\u{20B9} " + inforeport[index]["value"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                 ],
                                               ),

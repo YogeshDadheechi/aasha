@@ -495,7 +495,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -536,7 +536,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -629,7 +629,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
+                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                     ],
                   ),
 
@@ -689,7 +689,7 @@ class _DealerPanReportState extends State<DealerPanReport> {
                                               Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                    Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                     Text (delHistory[index]["Date"] == null ? "0 0 0" :delHistory[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                   ]),
 

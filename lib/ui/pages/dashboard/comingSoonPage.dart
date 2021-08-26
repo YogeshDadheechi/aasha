@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 class ComingSoon extends StatefulWidget {
@@ -14,7 +15,7 @@ class _ComingSoonState extends State<ComingSoon> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Coming Soon",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: Container(
         color: Colors.white,
         child: Column(
@@ -23,7 +24,7 @@ class _ComingSoonState extends State<ComingSoon> {
           children: [
             Container(
                 alignment: Alignment.center,
-                child: Text("Coming Soon ....",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+                child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
 
           ],
         ),

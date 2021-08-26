@@ -220,7 +220,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Fund Receive History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Fund Receive History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -266,7 +266,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  "From Date",
+                                                  getTranslated(context, 'From Date'),
                                                   style: TextStyle(
                                                       fontSize: 10, color: Colors.white),
                                                 ),
@@ -309,7 +309,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  "To Date",
+                                                  getTranslated(context, 'To Date'),
                                                   style: TextStyle(
                                                       fontSize: 10, color: Colors.white),
                                                 ),
@@ -386,7 +386,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                         masterInfoReport.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ): ListView.builder(
                             controller: _controllerList,
@@ -427,7 +427,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                                     child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Text("Name",style: TextStyle(fontSize: 10,),),
+                                                          Text(getTranslated(context, 'Name') ,style: TextStyle(fontSize: 10,),),
                                                           Text (masterInfoReport[index]["SenderId"] == null ? "....." :masterInfoReport[index]["SenderId"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                         ]),
                                                   ),
@@ -435,7 +435,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                                     child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
-                                                          Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                          Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                           Text (masterInfoReport[index]["Date"] == null ? "0 0 0" :masterInfoReport[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                         ]),
                                                   ),
@@ -458,7 +458,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
                                                         Text(
-                                                          "Pre Balance",
+                                                          getTranslated(context, 'Pre Balance'),
                                                           softWrap: true,
                                                           style: TextStyle(fontSize: 10),
                                                           textAlign: TextAlign.left,
@@ -483,7 +483,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                                     ),
                                                     child: Column(
                                                       children: [
-                                                        Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + masterInfoReport[index]["CurrentBal"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["CurrentBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],
                                                     ),
@@ -498,7 +498,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.center,
                                                       children: [
-                                                        Text("Amount",style: TextStyle(fontSize: 10),),
+                                                        Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                         Text("\u{20B9} " + masterInfoReport[index]["Amount"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["Amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                       ],
                                                     ),

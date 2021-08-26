@@ -520,7 +520,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -561,7 +561,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -653,7 +653,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      child: Text("No DATA",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
                     )
                   ],
 
@@ -702,7 +702,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Date",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                   Text( delHistory[index]["Date"].toString() == null ? "":delHistory[index]["Date"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -752,7 +752,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                 decoration: BoxDecoration(border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                 child: Column(
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                     Text("\u{20B9}"+ delHistory[index]["Amount"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Amount"].toString(),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,
@@ -770,7 +770,7 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10,),),
                                                     Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:marquee_widget/marquee_widget.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerhometab.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerPurchaseOrder.dart';
@@ -129,7 +130,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 },
                                 icon: Icons.monetization_on_outlined,
                                 colors: Colors.white,
-                                text: "Fund Transfer",
+                                text: getTranslated(context, 'Fund Transfer'),
                                 textStyle: TextStyle(
                                     color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,

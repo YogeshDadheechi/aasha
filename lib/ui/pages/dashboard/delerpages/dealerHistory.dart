@@ -298,7 +298,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Add Money",style: style,),
+                                              Text(getTranslated(context, 'Add Money') ,style: style,),
                                             ],
                                           ),
                                         ),

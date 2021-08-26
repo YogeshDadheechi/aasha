@@ -125,7 +125,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Expanded(
-                        child: Text('Select Category'.toUpperCase(),
+                        child: Text(getTranslated(context, 'Select Category'),
                           style: TextStyle(color: Colors.white,fontSize: 20),
                           textAlign: TextAlign.center,
                         ),
@@ -258,15 +258,15 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(child: Text("Up v/s To",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                              Expanded(child: Text("Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                              Expanded(child: Text(getTranslated(context, 'Up vs To'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                             ],
                           ),
                         ),
                         operatorInfoList.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ): ListView.builder(
                             controller: listScroll,
@@ -313,7 +313,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
-                                                              Text("Verify Commission",overflow: TextOverflow.ellipsis,
+                                                              Text(getTranslated(context, 'Verify Commission'),overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
                                                               Text("\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["VerifyComm"].toString(),
@@ -699,7 +699,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                         operatorInfoList.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ): ListView.builder(
                             controller: listScroll,
@@ -734,7 +734,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text("Mini Statement Commercial :- ",style: TextStyle(fontSize: 16,),),
+                                                  Text(getTranslated(context, 'Mini Statement Commercial') +":- ",style: TextStyle(fontSize: 16,),),
                                                   Text(operatorInfoList[index]["ministatement"].toString() == null ? "":  operatorInfoList[index]["ministatement"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
                                                 ],
                                               ),
@@ -769,7 +769,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text("Aadhaar Pay Commercial :- ",style: TextStyle(fontSize: 16,),),
+                                                  Text(getTranslated(context, 'Aadhaar Pay Commercial') +":- ",style: TextStyle(fontSize: 16,),),
                                                   Text(operatorInfoList[index]["aadharpay"].toString() == null ? "": operatorInfoList[index]["aadharpay"].toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),),
                                                 ],
                                               ),
@@ -804,7 +804,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Container(padding: EdgeInsets.only(bottom: 5),child: Text("AEPS Commercial :- ",style: TextStyle(fontSize: 16,),)),
+                                                  Container(padding: EdgeInsets.only(bottom: 5),child: Text(getTranslated(context, 'AEPS Commercial') +":- ",style: TextStyle(fontSize: 16,),)),
                                                   Container(
                                                     padding: EdgeInsets.only(top: 2,bottom: 2),
                                                     decoration: BoxDecoration(border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
@@ -814,13 +814,13 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                             width: 100,
                                                             padding: EdgeInsets.only(top: 3,bottom: 3,right: 5),
                                                             decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                            child: Text("Amount Range",style: TextStyle(fontSize: 14,),)),
+                                                            child: Text(getTranslated(context, 'Amount Range'),style: TextStyle(fontSize: 14,),)),
                                                         Container(
                                                           child: Expanded(
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.center,
                                                               children: [
-                                                                Text("My Sharing",style: TextStyle(fontSize: 12,),),
+                                                                Text(getTranslated(context, 'My Sharing'),style: TextStyle(fontSize: 12,),),
                                                                 Row(
                                                                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                                   children: [
@@ -852,7 +852,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                             child: Row(
                                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                                               children: [
-                                                                                Text("Max (\u{20B9})",style: TextStyle(fontSize: 11,),),
+                                                                                Text(getTranslated(context, 'Max') +" (\u{20B9})",style: TextStyle(fontSize: 11,),),
                                                                               ],
                                                                             )
                                                                         )),
@@ -1392,13 +1392,13 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text("Token Value Digital"+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                            Expanded(child: Text(getTranslated(context, 'Token Value Digital')+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
                             Expanded(child: Text(digitalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
                           ],
                         ),
                         Row(
                           children: [
-                            Expanded(child: Text("Token Value physical"+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                            Expanded(child: Text(getTranslated(context, 'Token Value physical')+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
                             Expanded(child: Text(physivalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
                           ],
                         )
@@ -1415,15 +1415,15 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text("Particulars",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text("Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
                             operatorInfoList.length == 0 ? Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
                             ): ListView.builder(
                                 controller: listScroll,
@@ -1470,7 +1470,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("MaxCash Commission",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'MaxCash Commission'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["maxcashcomm"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["maxcashcomm"].toString(),
@@ -1484,7 +1484,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("CashWithdraw",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'CashWithdraw'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["CashWithdraw"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["CashWithdraw"].toString(),
@@ -1498,7 +1498,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("SalesDebitUpto2000",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'SalesDebitUpto2000'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["Salesdebitupto2000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["Salesdebitupto2000"].toString(),
@@ -1512,7 +1512,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("SalesDebitAbove2000",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'SalesDebitAbove2000'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["Salesdebitabove2000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["Salesdebitabove2000"].toString(),
@@ -1526,7 +1526,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("SalesCreditNormal",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'SalesCreditNormal'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["SalescreditNormal"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["SalescreditNormal"].toString(),
@@ -1540,7 +1540,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("SalesCreditGrocery",overflow: TextOverflow.ellipsis,
+                                                                 Text(getTranslated(context, 'SalesCreditGrocery'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["Salescreditgrocery"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["Salescreditgrocery"].toString(),
@@ -1554,7 +1554,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  Text("SalesCreditEduandInsu",overflow: TextOverflow.ellipsis,
+                                                                  Text(getTranslated(context, 'SalesCreditEduandInsu'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["SalescreditEduandInsu"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["SalescreditEduandInsu"].toString(),
@@ -1594,15 +1594,15 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text("Particulars",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text("Commission (%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
                             operatorInfoList.length == 0 ? Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
                             ): ListView.builder(
                                 controller: listScroll,
@@ -1649,9 +1649,9 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
+                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text(getTranslated(context, 'Domestic'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
-                                                                  ):Text("International",overflow: TextOverflow.ellipsis,
+                                                                  ):Text(getTranslated(context, 'International'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["marginPercentage"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["marginPercentage"].toString(),
@@ -1692,15 +1692,15 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text("Particulars",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text("Commission (%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
                             operatorInfoList.length == 0 ? Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
                             ): ListView.builder(
                                 controller: listScroll,
@@ -1747,9 +1747,9 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
-                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text("Domestic",overflow: TextOverflow.ellipsis,
+                                                                  operatorInfoList[index]["IsDomestic"] == true ?Text(getTranslated(context, 'Domestic'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
-                                                                  ):Text("International",overflow: TextOverflow.ellipsis,
+                                                                  ):Text(getTranslated(context, 'International'),overflow: TextOverflow.ellipsis,
                                                                     style: TextStyle(fontSize: 12,),
                                                                   ),
                                                                   Text("\u{20B9} " + operatorInfoList[index]["marginPercentage"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["marginPercentage"].toString(),
@@ -1787,7 +1787,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                             operatorInfoList.length == 0 ? Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
                             ): ListView.builder(
                                 controller: listScroll,
@@ -1832,13 +1832,13 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                 width: 100,
                                                                 padding: EdgeInsets.only(top: 3,bottom: 3,right: 5),
                                                                 decoration: BoxDecoration(border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
-                                                                child: Text("Amount Range",style: TextStyle(fontSize: 14,),)),
+                                                                child: Text(getTranslated(context, 'Amount Range'),style: TextStyle(fontSize: 14,),)),
                                                             Container(
                                                               child: Expanded(
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                                   children: [
-                                                                    Text("My Sharing",style: TextStyle(fontSize: 12,),),
+                                                                    Text(getTranslated(context, 'My Sharing'),style: TextStyle(fontSize: 12,),),
                                                                     Row(
                                                                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                                       children: [
@@ -1870,7 +1870,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Max (\u{20B9})",style: TextStyle(fontSize: 11,),),
+                                                                                    Text(getTranslated(context, 'Max') +" (\u{20B9})",style: TextStyle(fontSize: 11,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2542,7 +2542,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                               ],
                             ):
                             ListView.builder(
@@ -2585,21 +2585,21 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                 children: [
-                                                                  Text("Card Name",style: TextStyle(fontSize: 12,),),
+                                                                  Text(getTranslated(context, 'Card Name'),style: TextStyle(fontSize: 12,),),
                                                                   Text(operatorInfoList[index]["cardname"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                                 children: [
-                                                                  Text("Card Category",style: TextStyle(fontSize: 12,),),
+                                                                  Text(getTranslated(context, 'Card Category'),style: TextStyle(fontSize: 12,),),
                                                                   Text(operatorInfoList[index]["cardcategorytype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
                                                               Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
-                                                                  Text("Card Type",style: TextStyle(fontSize: 12,),),
+                                                                  Text(getTranslated(context, 'Card Type'),style: TextStyle(fontSize: 12,),),
                                                                   Text(operatorInfoList[index]["cardtype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                                 ],
                                                               ),
@@ -2615,7 +2615,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                                   children: [
-                                                                    Text("Amount Range",style: TextStyle(fontSize: 12,),),
+                                                                    Text(getTranslated(context, 'Amount Range'),style: TextStyle(fontSize: 12,),),
                                                                     Row(
                                                                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                                       children: [
@@ -2626,7 +2626,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Min Value",style: TextStyle(fontSize: 10,),),
+                                                                                    Text(getTranslated(context, 'Min Value'),style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2636,7 +2636,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Max Value",style: TextStyle(fontSize: 10,),),
+                                                                                    Text(getTranslated(context, 'Max Value'),style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2679,7 +2679,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                                   children: [
-                                                                    Text("Charges",style: TextStyle(fontSize: 12,),),
+                                                                    Text(getTranslated(context, 'Charges'),style: TextStyle(fontSize: 12,),),
                                                                     Row(
                                                                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                                       children: [
@@ -2700,7 +2700,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                                                    Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10,),),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2765,16 +2765,16 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(child: Text("Operator",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                              Expanded(child: Text("Operator Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
-                              Expanded(child: Text(" Commission \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                              Expanded(child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
+                              Expanded(child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
                             ],
                           ),
                         ),
                         operatorInfoList.length == 0 ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ):
                         Container(

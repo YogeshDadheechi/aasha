@@ -269,7 +269,7 @@ class _UserInputPageState extends State<UserInputPage>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text("Status",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                            Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
                             Text(statuss,style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
                           ],
                         ),

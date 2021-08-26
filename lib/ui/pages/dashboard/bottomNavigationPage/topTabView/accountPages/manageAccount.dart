@@ -94,7 +94,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     Row(
                       children: [
                         Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
-                        Text("upload Cancel Check" .toUpperCase(), style: TextStyle(fontSize: 18,color: Colors.white,),),
+                        Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: Colors.white,),),
                       ],
                     ),
                     Container(
@@ -219,7 +219,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     Row(
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
-                        Text("View Cancel Cheque" , style: TextStyle(fontSize: 18,color: Colors.white),),
+                        Text(getTranslated(context, 'View Cancel Cheque')  , style: TextStyle(fontSize: 18,color: Colors.white),),
                       ],
                     ),
                     Container(
@@ -876,9 +876,13 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                               Icons.cancel,
                                               color: Colors.red,
                                               size: 100,
-                                            ) : Icon(
-                                              Icons.warning,
+                                            ) :lastUpdateStatus == "Approved" ? Icon(
+                                              Icons.check_circle,
                                               color: Colors.green,
+                                              size: 100,
+                                            ): Icon(
+                                              Icons.warning,
+                                              color: Colors.yellow,
                                               size: 100,
                                             ),
                                           ),
@@ -902,7 +906,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(lastUpdateStatus == null ? "status" :lastUpdateStatus,
+                              Text(lastUpdateStatus == null ? "status" :lastUpdateStatus.toUpperCase(),
                                 style: TextStyle(color: Colors.white),
                               ),
                             ],
@@ -959,13 +963,13 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                     : Icon(Icons.cancel,color: Colors.red,size: 14,),
                                                 SizedBox(width: 3,),
                                                 Text(
-                                                  "Cancel Cheque",
+                                                  getTranslated(context, 'Cancel Cheque') ,
                                                   style: TextStyle(
                                                     fontSize: 12,),
                                                 ),
                                               ],
                                             ),
-                                            Text("Cancel Cheque", style: TextStyle(fontSize: 16,),)
+                                            Text(getTranslated(context, 'Cancel Cheque') , style: TextStyle(fontSize: 16,),)
 
                                           ],
                                         ),
@@ -1080,7 +1084,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   width: 5,
                                                 ),
                                                 Text(
-                                                  "Bank Account Info",
+                                                  getTranslated(context, 'Bank Account Info') ,
                                                   style: TextStyle(
                                                       fontSize: 14,
                                                       color: SecondaryColor),
@@ -1128,7 +1132,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                 Expanded(
                                                   child: Container(
                                                     alignment: Alignment.centerLeft,
-                                                    child: Text(bankNamee == null ?"bank" :bankNamee
+                                                    child: Text(bankNamee == null ?getTranslated(context, 'Bank')  :bankNamee
                                                       ,style: TextStyle(fontSize: 20,color:PrimaryColor),
                                                       overflow:TextOverflow.clip,
                                                       textAlign: TextAlign.left,
@@ -1187,7 +1191,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "A/C Name",
+                                          getTranslated(context, 'AC Name') ,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold),
@@ -1195,7 +1199,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                         Expanded(
                                           child: Container(
                                               alignment: Alignment.centerRight,
-                                              child: Text(accHolderName == null ? "name" :accHolderName,
+                                              child: Text(accHolderName == null ? getTranslated(context, 'Name') :accHolderName,
                                                 style:
                                                     TextStyle(fontSize: 17),
                                               )),
@@ -1217,7 +1221,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "A/C Number",
+                                          getTranslated(context, 'A/C Number') ,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold),
@@ -1228,7 +1232,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                               child: Column(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Text(accNumber == null ?"number" :accNumber,
+                                                  Text(accNumber == null ?getTranslated(context, 'Number')  :accNumber,
                                                     style:
                                                         TextStyle(fontSize: 17),
                                                   ),
@@ -1252,7 +1256,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "IFSCode",
+                                          getTranslated(context, 'IFSCode') ,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold),
@@ -1263,7 +1267,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                               child: Column(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Text(accIfscCode == null ? "Ifsc" :accIfscCode,
+                                                  Text(accIfscCode == null ? getTranslated(context, 'Ifsc')  :accIfscCode,
                                                     style:
                                                         TextStyle(fontSize: 17),
                                                   ),
@@ -1281,7 +1285,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "Branch",
+                                          getTranslated(context, 'Branch') ,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold),
@@ -1292,7 +1296,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                             child: Column(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Text(bankBranch == null ? "branch" :bankBranch,
+                                                Text(bankBranch == null ? getTranslated(context, 'Branch')  :bankBranch,
                                                   style: TextStyle(fontSize: 17),
                                                 ),
                                               ],
@@ -1337,7 +1341,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                   width: 5,
                                                 ),
                                                 Text(
-                                                  "Bank Account Info",
+                                                  getTranslated(context, 'Bank Account Info') ,
                                                   style: TextStyle(
                                                       fontSize: 14,
                                                       color: SecondaryColor),
@@ -1386,7 +1390,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                 Expanded(
                                                   child: Container(
                                                     alignment: Alignment.centerLeft,
-                                                    child: Text(bankNamee == null ?"bank" :bankNamee
+                                                    child: Text(bankNamee == null ?getTranslated(context, 'Bank')  :bankNamee
                                                       ,style: TextStyle(fontSize: 20,color:PrimaryColor),
                                                       overflow:TextOverflow.clip,
                                                       textAlign: TextAlign.left,
@@ -1453,7 +1457,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                     },
                                                     decoration:InputDecoration(
                                                       contentPadding:EdgeInsets.only(left: 10),
-                                                      labelText: "A/C Holder Name",
+                                                      labelText: getTranslated(context, 'A/C Holder Name') ,
                                                       labelStyle: TextStyle(color: PrimaryColor)
                                                     ),
                                                   ))),
@@ -1483,7 +1487,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                     },
                                                     decoration:InputDecoration(
                                                         contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: "A/C Number",
+                                                        labelText: getTranslated(context, 'A/C Number') ,
                                                         labelStyle: TextStyle(color: PrimaryColor)
                                                     ),
                                                   ))),
@@ -1533,7 +1537,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
                                                     decoration:InputDecoration(
                                                         contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: "Re Enter A/C Number",
+                                                        labelText: getTranslated(context, 'Re Enter A/C Number') ,
                                                         errorText:  _validate ? '' : null,
                                                         labelStyle: TextStyle(color: PrimaryColor)
                                                     ),
@@ -1564,7 +1568,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                     },
                                                     decoration:InputDecoration(
                                                         contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: "IFSCode",
+                                                        labelText: getTranslated(context, 'IFSCode') ,
                                                         labelStyle: TextStyle(color: PrimaryColor)
                                                     ),
                                                   ))),
@@ -1594,7 +1598,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                     },
                                                     decoration:InputDecoration(
                                                         contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: "Branch",
+                                                        labelText: getTranslated(context, 'Branch') ,
                                                         labelStyle: TextStyle(color: PrimaryColor)
                                                     ),
                                                   ))),

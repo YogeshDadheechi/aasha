@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdAndCreditPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -208,7 +209,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Income Report",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Income Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -255,7 +256,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -384,7 +385,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                     Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Particular ",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Particular'),style: TextStyle(fontSize: 10,),),
                                                         Text(inforeport[index]["Type"] == null ? "..." :inforeport[index]["Type"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ],
                                                     ),
@@ -395,7 +396,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Earn ",style: TextStyle(fontSize: 10,),),
+                                                Text(getTranslated(context, 'Earn'),style: TextStyle(fontSize: 10,),),
                                                 Text("\u{20B9}" + inforeport[index]["Amount"].toString() == null ? "0 0 0" :"\u{20B9}" + inforeport[index]["Amount"].toString(),
                                                   overflow: TextOverflow.ellipsis,
                                                   maxLines: 1,
@@ -420,7 +421,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Total Success",
+                                                     getTranslated(context, 'Total Success'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 12),
                                                       textAlign: TextAlign.left,
@@ -446,7 +447,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                 alignment: Alignment.center,
                                                 child: Column(
                                                   children: [
-                                                    Text("Total Pending",style: TextStyle(fontSize: 12),),
+                                                    Text(getTranslated(context, 'Total Pending'),style: TextStyle(fontSize: 12),),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + inforeport[index]["TotalPending"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -459,7 +460,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Total Failed",style: TextStyle(fontSize: 12),),
+                                                    Text(getTranslated(context, 'Total Failed'),style: TextStyle(fontSize: 12),),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + inforeport[index]["TotalFailed"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],

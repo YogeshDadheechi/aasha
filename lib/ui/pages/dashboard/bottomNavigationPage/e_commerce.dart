@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class ECommerce extends StatefulWidget {
   const ECommerce({Key key}) : super(key: key);
@@ -19,7 +20,7 @@ class _ECommerceState extends State<ECommerce> {
           children: [
             Container(
                 alignment: Alignment.center,
-                child: Text("Coming Soon ....",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+                child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
           ],
         ),
       ),

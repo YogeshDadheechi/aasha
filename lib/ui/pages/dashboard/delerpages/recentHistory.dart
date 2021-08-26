@@ -457,7 +457,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -499,7 +499,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -833,7 +833,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -875,7 +875,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -1206,7 +1206,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text("amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -1248,7 +1248,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
                                 color: PrimaryColor.withOpacity(0.1),
                               ),
                               CustomerInfo1(
-                                firstText: "Date",
+                                firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
                               Container(
@@ -1478,7 +1478,7 @@ class _Top10State extends State<Top10> {
                                   alignment: Alignment.center,
                                   child: Column(
                                     children: [
-                                      Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                      Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),),
                                       SizedBox(height: 1,),
                                       Text(widget.amount,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                     ],
@@ -1499,7 +1499,7 @@ class _Top10State extends State<Top10> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text("AMOUNT",style: TextStyle(fontSize: 12),),
+                                      Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),),
                                       SizedBox(height: 1,),
                                       Text(widget.amount1,style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                     ],

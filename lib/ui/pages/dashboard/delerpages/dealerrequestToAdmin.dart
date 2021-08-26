@@ -883,7 +883,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: bankController,
-                      label: "Bank",
+                      label: getTranslated(context, 'Bank') ,
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,

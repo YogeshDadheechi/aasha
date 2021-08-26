@@ -204,7 +204,7 @@ class _DealerLedgerState extends State<DealerLedger> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "Date",
+                                                    getTranslated(context, 'Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -321,14 +321,14 @@ class _DealerLedgerState extends State<DealerLedger> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Text("Transaction Time",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Transaction Time'),style: TextStyle(fontSize: 10,),),
                                                     Text(dealerLedger[index]["Date"] == null ? "0 0 0" :dealerLedger[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                   ],
                                                 ),
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                     Text(
                                                       "\u{20B9} " + dealerLedger[index]["Amount"].toString(),
                                                       overflow: TextOverflow.ellipsis,
@@ -353,7 +353,7 @@ class _DealerLedgerState extends State<DealerLedger> {
                                             child: Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Text("Description: ",style: TextStyle(fontSize: 12),),
+                                                Text(getTranslated(context, 'Description') + ": ",style: TextStyle(fontSize: 12),),
                                                 Expanded(child: Container(alignment: Alignment.centerRight,child: Text(dealerLedger[index]["Particulars"] == null ? "0 0 0" :dealerLedger[index]["Particulars"],style: TextStyle(color: SecondaryColor,fontSize: 12),overflow: TextOverflow.clip,))),
                                               ],
                                             ),
@@ -380,7 +380,7 @@ class _DealerLedgerState extends State<DealerLedger> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  dealerLedger[index]["debit"] == 0.00 ? Text("Credit Balance", style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Debit Balance",style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                  dealerLedger[index]["debit"] == 0.00 ? Text(getTranslated(context, 'Credit Balance') , style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit Balance') ,style: TextStyle(fontSize: 10),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                   /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                                                   dealerLedger[index]["debit"] ==  0.00 ?Text("\u{20B9} " + dealerLedger[index]["credit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + dealerLedger[index]["debit"].toString() , style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
@@ -393,7 +393,7 @@ class _DealerLedgerState extends State<DealerLedger> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                   SizedBox(height: 1,),
                                                   Text("\u{20B9} " + dealerLedger[index]["Balance"].toString(),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.center,)
                                                 ],

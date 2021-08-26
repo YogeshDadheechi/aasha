@@ -213,7 +213,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Fund Receive History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Fund Receive History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -260,7 +260,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -303,7 +303,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -415,7 +415,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                             Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                             children: [
-                                              Text ("Date",style: TextStyle(fontSize: 10,),),
+                                              Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                               Text (inforeport[index]["Date"] == null ? "0 0 0" :inforeport[index]["Date"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                             ]),
 
@@ -433,7 +433,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Pre Balance",
+                                                    getTranslated(context, 'Pre Balance'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                     textAlign: TextAlign.left,
@@ -458,7 +458,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + inforeport[index]["CurrentBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                 ],
                                               ),
@@ -469,7 +469,7 @@ class _RetailerFundReceiveState extends State<RetailerFundReceive> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Amount",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + inforeport[index]["Amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                 ],
                                               ),

@@ -138,7 +138,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                       masterInfoReport.length == 0 ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                          Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                         ],
                       ): ListView.builder(
                           controller: _controllerList,
@@ -189,7 +189,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                                   child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                        Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                         Text (masterInfoReport[index]["date_dlm"] == null ? "0 0 0" :masterInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                       ]),
                                                 ),
@@ -205,7 +205,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                      Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                       Text("\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                     ],
                                                   ),
@@ -233,7 +233,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
-                                                      Text("Type",style: TextStyle(fontSize: 10),),
+                                                      Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                       Text(masterInfoReport[index]["bal_type"].toString() == null ? "":  masterInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                     ],
                                                   ),

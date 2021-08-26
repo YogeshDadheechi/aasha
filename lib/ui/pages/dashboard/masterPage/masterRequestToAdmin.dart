@@ -486,7 +486,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 Column(
                   children: [
                     Container(
-                      child: Text("No Data",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
 
                     )
                   ],
@@ -573,7 +573,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      child: Text("No Data",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
                     )
                   ],
                 ):Column(
@@ -902,7 +902,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: bankController,
-                      label: "Bank",
+                      label: getTranslated(context, 'Bank') ,
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,

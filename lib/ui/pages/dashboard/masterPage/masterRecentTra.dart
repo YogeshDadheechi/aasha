@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 import '../dashboard.dart';
 
@@ -91,7 +92,7 @@ class _MasterRecentTraState extends State<MasterRecentTra> {
             children: [
               // DoteLoader(),
               // Text("Oops...".toUpperCase(),style: TextStyle(fontSize: 14,),),
-              Text("No Data".toUpperCase(),style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
+              Text(getTranslated(context, 'No Data') .toUpperCase(),style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
             ],
           ):
           ListView.builder(
@@ -230,7 +231,7 @@ class _MasterRecentTraState extends State<MasterRecentTra> {
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       crossAxisAlignment: CrossAxisAlignment.end,
                                       children: [
-                                        Text("Amount",style: TextStyle(fontSize: 12,),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                        Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12,),overflow: TextOverflow.ellipsis,softWrap: true,),
                                         Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Amount"].toString(),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                       ],
                                     ),
@@ -245,7 +246,7 @@ class _MasterRecentTraState extends State<MasterRecentTra> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Description: ",
+                                      getTranslated(context, 'Description') + ": ",
                                       softWrap: true,
                                       style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                       textAlign: TextAlign.left,

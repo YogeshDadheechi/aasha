@@ -711,7 +711,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Sender NO.",
+                                                      getTranslated(context, 'Sender No'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,

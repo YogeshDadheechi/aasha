@@ -434,7 +434,7 @@ class _DmtPayState extends State<DmtPay> {
 
                                     SizedBox(
                                       width: 24,
-                                      child: widget.mode == getTranslated(context, 'IMPS') ? Image(
+                                      child: widget.mode == "IMPS" ? Image(
                                         image: AssetImage("assets/pngImages/money-transfer.png",),
                                       ): Icon(Icons.account_balance_sharp,color: PrimaryColor,size: 22,),
                                     ),

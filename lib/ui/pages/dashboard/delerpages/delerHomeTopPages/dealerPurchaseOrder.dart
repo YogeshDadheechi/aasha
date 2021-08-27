@@ -463,7 +463,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                     children: [
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "UPI",
+                        text: getTranslated(context, 'UPI'),
                         text3:Text("% "+upi.toString()),
                       ),
                       SizedBox(height: 5,),

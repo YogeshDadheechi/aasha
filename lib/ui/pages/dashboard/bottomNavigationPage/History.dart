@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/BusBookinghistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/CashDepositeHistory.dart';
@@ -17,11 +16,6 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerFundReceive.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerIncomeReport.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerLedgerReport.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundReport.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/rtorFundTransfer.dart';
 
 import 'homeTopPages/paymentOptions.dart';
 
@@ -292,7 +286,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Utility",
+                             getTranslated(context, 'Utility'),
                               style: style,
                             ),
                           ],
@@ -368,8 +362,7 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(
-                              "AEPS",
+                            Text(getTranslated(context, 'AEPS'),
                               style: style,
                             ),
                           ],
@@ -409,7 +402,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "M-poss",
+                              getTranslated(context, 'M-poss'),
                               style: style,
                             ),
                           ],
@@ -450,7 +443,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "mATM",
+                              getTranslated(context, 'mATM'),
                               textAlign: TextAlign.center,
                               style: style,
                             ),
@@ -494,7 +487,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Pancard",
+                              getTranslated(context, 'pancard'),
                               style: style,
                             ),
                           ],
@@ -548,7 +541,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Cash Deposit",
+                              getTranslated(context, 'Cash Deposit'),
                               style: style,
                             ),
                           ],
@@ -575,8 +568,7 @@ class _HistoryState extends State<History> {
                                       ? Colors.green
                                       : Colors.transparent,
                                   widget: Stack(
-                                    overflow: Overflow.visible,
-                                    children: [
+                                    clipBehavior: Clip.none, children: [
                                       Positioned(
                                           left: -3,
                                           right: 0,
@@ -594,7 +586,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Flight Booking",
+                              getTranslated(context, 'Flight Booking'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -638,7 +630,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Bus Booking",
+                              getTranslated(context, 'Bus Booking'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -691,7 +683,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Hotel Booking",
+                              getTranslated(context, 'Hotel Booking'),
                               style: style,
                             ),
                           ],
@@ -732,7 +724,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "E-Commerce",
+                              getTranslated(context, 'E-commerce'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -774,7 +766,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Digital Gift Card",
+                              getTranslated(context, 'Digital Gift Card'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -810,7 +802,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? "M-Pos" : check4 ? "Cash Deposite" : check5 ? "Pancard" : check6 ? "mATM" : check7 ? "Flight Booking" : check8 ? "Bus" : check9 ? "Hotel Booking" : check10 ? "Add Product" : check ? "AEPS" : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

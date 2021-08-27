@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -272,7 +272,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text("m-ATM History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'm-ATM History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -319,7 +319,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -347,7 +347,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     hintStyle: TextStyle(color: Colors.white),
                                                     labelStyle: TextStyle(color: Colors.white),
                                                   ),
@@ -407,7 +407,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                       isDense: true,
                                                       isCollapsed: true,
                                                       contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                      labelText: "Service Mode",
+                                                      labelText:getTranslated(context, 'Service Mode'),
                                                       labelStyle: TextStyle(color: Colors.white),
                                                     ),
                                                     items:["All","Microatm","Cash & Pos","Purchase","Balance Check"].map((item) {
@@ -652,7 +652,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
                       child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
@@ -666,16 +666,15 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -693,6 +692,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
@@ -707,8 +707,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                   )
                                 ],
                               ),
-                              margin:
-                              EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                              margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
                               padding: EdgeInsets.all(1.0),
 
                               child: Container(
@@ -762,7 +761,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              "Firm Name: " + items[index]["Frm_Name"],
+                                                              getTranslated(context, 'Firm Name') + " : " + items[index]["Frm_Name"],
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
                                                             ),
@@ -770,7 +769,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                             Row(
                                                               children: [
                                                                 Text(
-                                                                  "Txn Type: ",
+                                                                  getTranslated(context, 'Txn Type')+ " : ",
                                                                   maxLines: 1,
                                                                   textAlign: TextAlign.left,
                                                                 ),
@@ -844,7 +843,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              "Bank RRN",
+                                                              getTranslated(context, 'Bank RRN'),
                                                               softWrap: true,
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
@@ -873,7 +872,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Pan Number".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'PAN Number'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     items[index]["masked_pan"] == null || items[index]["masked_pan"] == "" ? Text("") :Text(items[index]["masked_pan"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -896,7 +895,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           children: [
 
                                             Text(
-                                              'Date',
+                                              getTranslated(context, 'Date') ,
                                               style: TextStyle(fontSize: 16),
                                             ),
 
@@ -932,7 +931,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -955,7 +954,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           child: Column(
                                                             children: [
                                                               Text(
-                                                                "Transaction ID ".toUpperCase(),
+                                                                getTranslated(context, 'Transaction ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -971,7 +970,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(
-                                                                "Payment Mode ".toUpperCase(),
+                                                                getTranslated(context, 'Payment Mode'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -1017,7 +1016,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("Network".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Network'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text(items[index]["network"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1061,7 +1060,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST \u{20B9}".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST') + "\u{20B9}",textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["Retailer_gst"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1081,7 +1080,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("TDS".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["Retailer_tds"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1101,7 +1100,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("My Earn".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'My Earn'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text(items[index]["Retailer_comm"].toString(),textAlign: TextAlign.right,)
                                                             ],

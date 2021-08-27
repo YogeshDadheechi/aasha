@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
@@ -320,7 +321,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                             border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                             isDense: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -348,7 +349,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 12, 8, 12),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     hintStyle: TextStyle(color: Colors.white),
                                                     labelStyle: TextStyle(color: Colors.white),
                                                     ),
@@ -592,7 +593,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
                       child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
@@ -606,16 +607,15 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -633,6 +633,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
@@ -865,7 +866,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text('Date', style: TextStyle(fontSize: 16),),
+                                            Text(getTranslated(context, 'Date') , style: TextStyle(fontSize: 16),),
                                             Text(
                                               items[index]["dateOfJourney"],
                                               style: TextStyle(fontSize: 16),
@@ -896,7 +897,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -919,7 +920,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                           child: Column(
                                                             children: [
                                                               Text(
-                                                                "Trace ID ".toUpperCase(),
+                                                                getTranslated(context, 'Trace ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -1005,7 +1006,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemGst"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1025,7 +1026,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("TDS".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} "+items[index]["RemTDS"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1045,7 +1046,7 @@ class _BusbookingHistoryPageState extends State<BusbookingHistoryPage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("My Earn \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'My Earn') + "\u{20B9}",style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + "",textAlign: TextAlign.right,)
                                                             ],

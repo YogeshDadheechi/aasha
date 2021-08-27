@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -264,7 +264,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text("E-Commerce History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'E-Commerce History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -311,7 +311,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                           isDense: true,
                                           isCollapsed: true,
                                           contentPadding: EdgeInsets.fromLTRB(8, 12, 8, 12),
-                                          labelText: "Search By Sender / Acc Number",
+                                          labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                           labelStyle: TextStyle(color: Colors.white),
                                         ),
                                         maxLength: 10,
@@ -338,7 +338,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                   isDense: true,
                                                   isCollapsed: true,
                                                   contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                  labelText: "Select Status",
+                                                  labelText: getTranslated(context, 'Select Status'),
                                                   hintStyle: TextStyle(color: Colors.white),
                                                   labelStyle: TextStyle(color: Colors.white),
                                                 ),
@@ -584,7 +584,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
                       child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
@@ -598,16 +598,15 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -625,6 +624,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
@@ -782,7 +782,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("My Earn".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'My Earn'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + items[index]["rem_comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -803,7 +803,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              'Date',
+                                              getTranslated(context, 'Date') ,
                                               style: TextStyle(fontSize: 16),
                                             ),
                                             Text(
@@ -838,7 +838,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -860,7 +860,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                           alignment: Alignment.centerLeft,
                                                           child: Column(
                                                             children: [
-                                                              Text("Bank RRN".toUpperCase(),
+                                                              Text(getTranslated(context, 'Bank RRN'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -876,7 +876,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(
-                                                                "Request ID".toUpperCase(),
+                                                                getTranslated(context, 'Request ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -946,7 +946,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["rem_gst"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -966,7 +966,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("TDS".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} "+items[index]["rem_tds"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -986,7 +986,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("My Earn \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'My Earn') + "\u{20B9}",style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + "",textAlign: TextAlign.right,)
                                                             ],

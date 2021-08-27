@@ -115,7 +115,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                         height: 5,
                       ),
                       Text(
-                        "Flight Booking",
+                        getTranslated(context, 'Flight Booking'),
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -298,7 +298,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                   children: [
                     Expanded(child: MainButton(
                       color: SecondaryColor,
-                      btnText: "Submit",
+                      btnText:getTranslated(context, 'Submit'),
                       style: TextStyle(color: Colors.white),
                       onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (_) => FlightBookingList()));

@@ -436,7 +436,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Payment Mode",
+                                                    getTranslated(context, 'Payment Mode'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                     textAlign: TextAlign.left,

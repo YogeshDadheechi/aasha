@@ -801,7 +801,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                     Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => MobileRecharge()));
+                            builder: (context) => Dashboard()));
                   },
                 );
               });
@@ -816,10 +816,12 @@ class _MobileRechargeState extends State<MobileRecharge>
                   title: status,
                   icon: Icons.dangerous,
                   onpress: () {
-                    Navigator.pushReplacement(
+                    /*Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => MobileRecharge()));
+                            builder: (context) => MobileRecharge()));*/
+
+                    Navigator.of(context).pop();
                   },
                 );
               });

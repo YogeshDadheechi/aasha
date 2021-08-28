@@ -171,7 +171,7 @@ class Loanpagestate extends State<Loanpage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Loanpage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -188,7 +188,7 @@ class Loanpagestate extends State<Loanpage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Loanpage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

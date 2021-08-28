@@ -183,7 +183,7 @@ class _FASTagState extends State<FASTag> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => FASTag()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -200,7 +200,7 @@ class _FASTagState extends State<FASTag> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => FASTag()));},
+                    Navigator.of(context).pop();},
                 );
 
               });
@@ -260,11 +260,10 @@ class _FASTagState extends State<FASTag> {
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
+      var result = data["RESULT"];
       var resp = data["ADDINFO"];
-      String status = resp["IsSuccess"].toString();
-      msz = resp["Message"];
 
-      if(status.contains("true")){
+      if(result == "0"){
 
         var billinfo = resp["BillInfo"];
 
@@ -302,7 +301,7 @@ class _FASTagState extends State<FASTag> {
         setState(() {
           _isloading2 = false;
           loader = false;
-          msz;
+          msz = resp;
           fastnodatalay = true;
           fastcustominfolay1 = false;
           connectionerror = false;
@@ -814,7 +813,7 @@ class _FASTagState extends State<FASTag> {
                   ),),
 
                   MainButtonSecodn(
-                    onPressed:btndisable == false ? null : () async{
+                    onPressed:()async{
 
                       setState(() {
 

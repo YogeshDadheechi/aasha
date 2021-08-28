@@ -175,7 +175,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Waterbillpage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -192,7 +192,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Waterbillpage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

@@ -109,7 +109,7 @@ class _DmtPayState extends State<DmtPay> {
         },
         body: body,
 
-      ).timeout(Duration(seconds: 10), onTimeout: () {
+      ).timeout(Duration(seconds: 22), onTimeout: () {
 
         setState(() {
           _isloading = false;
@@ -155,7 +155,6 @@ class _DmtPayState extends State<DmtPay> {
     var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
 
     Map map = {
-
       "umm": userid,
       "snn": num,
       "fggg": ifsc,
@@ -193,7 +192,7 @@ class _DmtPayState extends State<DmtPay> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 10), onTimeout: () {
+    ).timeout(Duration(seconds: 22), onTimeout: () {
 
       setState(() {
         _isloading = false;

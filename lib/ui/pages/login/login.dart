@@ -521,6 +521,7 @@ class _State extends State<LoginPage> {
                               child: MainButtonSecodn(
                                   onPressed:() async{
                                     setState(() {
+                                      _isloading = true;
                                       forgotPassword(inputController.text);
                                     });
                                   },
@@ -596,6 +597,10 @@ class _State extends State<LoginPage> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
       var dataa = json.decode(response.body);
       var status3 = dataa["Response"];
       var msz3 = dataa["Message"];

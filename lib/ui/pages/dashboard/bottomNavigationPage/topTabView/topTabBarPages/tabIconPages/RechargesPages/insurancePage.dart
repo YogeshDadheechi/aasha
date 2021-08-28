@@ -174,7 +174,7 @@ class insurancestate extends State<insurancePage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => insurancePage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -191,7 +191,7 @@ class insurancestate extends State<insurancePage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => insurancePage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

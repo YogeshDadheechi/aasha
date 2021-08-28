@@ -494,7 +494,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -535,7 +535,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -628,7 +628,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
+                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                     ],
                   ),
 
@@ -688,7 +688,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                               Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                    Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                     Text (delHistory[index]["trans_time"] == null ? "0 0 0" :delHistory[index]["trans_time"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                   ]),
 
@@ -711,7 +711,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Sender NO.",
+                                                      getTranslated(context, 'Sender No'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,
@@ -736,7 +736,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                 ),
                                                 child: Column(
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
                                                 ),
@@ -752,7 +752,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: [
-                                                    Text("Charge",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["charge"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),

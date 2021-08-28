@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,12 @@ class DataConnectionLost extends StatefulWidget {
   _DataConnectionLostState createState() => _DataConnectionLostState();
 }
 
-class _DataConnectionLostState extends State<DataConnectionLost> {
+class _DataConnectionLostState extends State<DataConnectionLost> with SingleTickerProviderStateMixin {
+
+
+
+
+
 
   Future<String> dataconnection() async{
 
@@ -22,7 +28,7 @@ class _DataConnectionLostState extends State<DataConnectionLost> {
 
        /* Navigator.pushReplacement(context,
             MaterialPageRoute(builder: (context) => Dashboard()));*/
-        Navigator.pop(context);
+        Navigator.pop(context,true);
       }
     } on SocketException catch (_) {
 
@@ -36,58 +42,101 @@ class _DataConnectionLostState extends State<DataConnectionLost> {
 
   @override
   Widget build(BuildContext context) {
+
     return Material(
-      child: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image:AssetImage("assets/network_Error.gif"),
-            fit: BoxFit.cover
-          )
-        ),
+      child: SafeArea(
         child: Container(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                  child: Container(child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+          color:PrimaryColor,
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  child: Row(
                     children: [
-                      Text("Lost Network Connection",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                      Expanded(
+                          child:Container(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(height: 10,),
+                                  Container(
+                                      width: 100,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Transform.translate(
+                                        offset: Offset(0,-5),
+                                        child: Center(
+                                          child:Image(
+                                            width: 70,
+                                            image: AssetImage('assets/complain.png'),
+                                          ) ,
+                                        ),
+                                      )
+                                  ),
+                                  SizedBox(height: 10,),
+                                  Column(
+                                    children: [
+                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      SizedBox(height: 10,),
+                                      Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
+                                    ],
+                                  )
+                                ],
+                              ))
+
+                      )
                     ],
-                  ))),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(bottom: 15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                       Expanded(
-                         child: MainButton(
-                           onPressed: (){
-
-                             dataconnection();
-
-                           },
-                           color: SecondaryColor,
-                           btnText: "Retry",
-                         ),
-                       )
-                      ],
-                    ),
                   ),
-                ],
-              ),
-            )
-            ],
+                ),
+                Expanded(
+                    child: Container(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(left: 10,right: 10),
+                            width: MediaQuery.of(context).size.width,
+                            child: Image(
+                              fit: BoxFit.cover,
+                              image: AssetImage("assets/network.png"),
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(bottom: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: MainButton(
+                                    onPressed: (){
 
+                                      dataconnection();
+
+                                    },
+                                    color: SecondaryColor,
+                                    btnText: "Retry",
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                )
+              ],
+
+            ),
           ),
-        ),
 
+        ),
       ),
     );
   }
+
 }

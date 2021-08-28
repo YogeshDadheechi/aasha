@@ -298,7 +298,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Add Money",style: style,),
+                                              Text(getTranslated(context, 'Add Money') ,style: style,),
                                             ],
                                           ),
                                         ),
@@ -345,7 +345,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("PanCard",style: style,),
+                                              Text(getTranslated(context, 'Pancard'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -450,10 +450,10 @@ class _DealerHistoryState extends State<DealerHistory> {
                               check2 ? "Money Transfer History":
                               check3 ? "Add Money History":
                               check4 ? "Travel History":
-                              check5 ? "PanCard History":
+                              check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? "Pos ATM History":
                               check7 ? "Security History":
-                              check8 ? "Others History": "Recharge History",
+                              check8 ? "Others History": getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

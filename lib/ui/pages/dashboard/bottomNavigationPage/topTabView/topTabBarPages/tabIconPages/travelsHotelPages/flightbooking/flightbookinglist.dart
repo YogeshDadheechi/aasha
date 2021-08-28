@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightseatbooking.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
@@ -106,7 +107,7 @@ class _FlightBookingListState extends State<FlightBookingList> {
                                           ),
                                           Column(
                                             children: [
-                                              Text("Amount"),
+                                              Text(getTranslated(context, 'Amount')),
                                               Text("\u{20B9} 3600",style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
                                             ],
                                           ),

@@ -562,7 +562,7 @@ class _DealerListState extends State<DealerList> {
                             offset: Offset(.0,.0),)
                           ],
                         ),
-                        margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                        margin: EdgeInsets.only(left: 8, right: 8, top: 5, bottom: 0),
                         child: Column(
                           children: [
                             Container(
@@ -1098,7 +1098,7 @@ class _DealerListState extends State<DealerList> {
                             offset: Offset(.0,.0),)
                           ],
                         ),
-                        margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                        margin: EdgeInsets.only(left: 8, right: 8, top: 5, bottom: 0),
                         child: Column(
                           children: [
                             Container(

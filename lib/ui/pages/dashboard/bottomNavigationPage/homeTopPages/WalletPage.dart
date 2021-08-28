@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:safexpay/constants/strings.dart';
 import 'package:safexpay/constants/utility.dart';
@@ -190,7 +191,7 @@ class _UserInputPageState extends State<UserInputPage>
                               child: Image.asset('assets/pngImages/wallets.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Wallet",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Wallet'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -230,7 +231,7 @@ class _UserInputPageState extends State<UserInputPage>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Status",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                          Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
                           Text(statuss,style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
                         ],
                       ),

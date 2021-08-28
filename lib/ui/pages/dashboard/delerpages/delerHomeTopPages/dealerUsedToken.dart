@@ -227,7 +227,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
                                 children: [
 
                                   Text(
-                                    'Retailer Info',
+                                    getTranslated(context, 'Retailer Info'),
                                     style: TextStyle(fontSize: 16),
                                   ),
 

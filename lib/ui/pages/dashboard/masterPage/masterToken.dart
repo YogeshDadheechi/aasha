@@ -602,7 +602,7 @@ class _MasterTokenState extends State<MasterToken> {
                 alignment: Alignment.center,
                 color: Colors.white,
                 child: tokenList.length == 0 ? Container(
-                    child: Text("No DATA",style: TextStyle(fontSize: 16),)) : Container(
+                    child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 16),)) : Container(
                       child: ListView.builder(
                       controller: listScroll,
                       shrinkWrap: true,

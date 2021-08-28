@@ -209,7 +209,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Dispute Report",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Dispute Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -256,7 +256,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "From Date",
+                                                getTranslated(context, 'From Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -298,7 +298,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "To Date",
+                                                getTranslated(context, 'To Date'),
                                                 style: TextStyle(
                                                     fontSize: 10, color: Colors.white),
                                               ),
@@ -402,13 +402,13 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              Text ("Recharge No.",style: TextStyle(fontSize: 10,),),
+                                              Text (getTranslated(context, 'Recharge No') ,style: TextStyle(fontSize: 10,),),
                                               Text (inforeport[index]["Rechargeno"] == "" ? "..." :inforeport[index]["Rechargeno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                             ],),
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                              Text ("Response Time",style: TextStyle(fontSize: 10,),),
+                                              Text (getTranslated(context, 'Response Time') ,style: TextStyle(fontSize: 10,),),
                                               Text (inforeport[index]["Responsetime"] == null ? "0 0 0" :inforeport[index]["Responsetime"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                             ],),
 
@@ -426,7 +426,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Amount",
+                                                    getTranslated(context, 'Amount'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                   ),
@@ -449,7 +449,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text("Operator",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Operator') ,style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["opt"] == null ?"..." :inforeport[index]["opt"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -460,7 +460,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Status",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["Status"] ==null ? "..." : inforeport[index]["Status"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),

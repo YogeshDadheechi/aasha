@@ -449,7 +449,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("PanCard",style: style,),
+                                              Text(getTranslated(context, 'Pancard'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -550,10 +550,10 @@ class _MasterHistoryState extends State<MasterHistory> {
                               check2 ? "Money Transfer History":
                               check3 ? "Aadhar History":
                               check4 ? "histoy":
-                              check5 ? "PanCard History":
+                              check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? "Travel History":
                               check7 ? "Security History":
-                              check8 ? "Others History": "Recharge History",
+                              check8 ? "Others History": getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

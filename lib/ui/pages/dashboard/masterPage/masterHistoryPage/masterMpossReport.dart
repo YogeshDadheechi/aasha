@@ -363,7 +363,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Name" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Name')  +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
@@ -520,7 +520,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -561,7 +561,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -654,7 +654,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
+                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),)
                     ],
                   ),
 
@@ -706,7 +706,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Name') ,style: TextStyle(fontSize: 10,),),
                                                         Text (delHistory[index]["retailername"] == "" ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                 ],
@@ -714,7 +714,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                               Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                    Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                     Text (delHistory[index]["trans_time"] == null ? "0 0 0" :delHistory[index]["trans_time"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                   ]),
 
@@ -737,7 +737,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Sender NO.",
+                                                      getTranslated(context, 'Sender No'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,
@@ -762,7 +762,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                 ),
                                                 child: Column(
                                                   children: [
-                                                    Text("Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["amount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
                                                 ),
@@ -778,7 +778,7 @@ class _MasterMpossReportState extends State<MasterMpossReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: [
-                                                    Text("Charge",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["charge"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),

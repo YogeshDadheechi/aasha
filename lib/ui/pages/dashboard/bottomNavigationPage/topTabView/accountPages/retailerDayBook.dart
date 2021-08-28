@@ -291,7 +291,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
               backgroundColor: Colors.white,
               appBar: AppBar(
                 title: Container(margin: EdgeInsets.only(left: 50),
-                    child: Text("Day Book",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                    child: Text(getTranslated(context, 'Day Book'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
                 backgroundColor: PrimaryColor,
                 toolbarHeight: 39,
                 elevation: 0,
@@ -346,7 +346,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                             Icon(Icons.share,color: SecondaryColor,size: 14,),
                             SizedBox(width: 2,),
                             Text(
-                              "Share".toUpperCase(),
+                              getTranslated(context, 'Share') ,
                               style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
                             ),
 
@@ -406,7 +406,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
                                                       Text(
-                                                        "From Date",
+                                                        getTranslated(context, 'From Date'),
                                                         style: TextStyle(
                                                             fontSize: 10, color: Colors.white),
                                                       ),
@@ -448,7 +448,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
                                                       Text(
-                                                        "To Date",
+                                                        getTranslated(context, 'To Date'),
                                                         style: TextStyle(
                                                             fontSize: 10, color: Colors.white),
                                                       ),
@@ -512,7 +512,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               /*DoteLoader(),*/
-                              Text("No Data",style: TextStyle(fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold),),
                             ],
                           ): ListView.builder(
                               controller: _controllerList,
@@ -559,7 +559,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               Text(
-                                                                "From Date", softWrap: true, style: TextStyle(fontSize: 10,),
+                                                                getTranslated(context, 'From Date'), softWrap: true, style: TextStyle(fontSize: 10,),
                                                               ),
                                                               Text(frmDate,overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
                                                               ),
@@ -578,7 +578,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                           Column(
                                                             crossAxisAlignment: CrossAxisAlignment.center,
                                                             children: [
-                                                              Text("Duration",style: TextStyle(fontSize: 10,),),
+                                                              Text(getTranslated(context, 'Duration') ,style: TextStyle(fontSize: 10,),),
                                                               Text(duration + "Days",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                             ],
                                                           ),
@@ -594,7 +594,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                           Column(
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
-                                                              Text("To Date",style: TextStyle(fontSize: 10,),),
+                                                              Text(getTranslated(context, 'To Date'),style: TextStyle(fontSize: 10,),),
                                                               Text(toDate,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                             ],
                                                           ),
@@ -651,7 +651,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image
                                                           ),
                                                         ),
-                                                        Text ("Opening Balance",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Opening Balance') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["openbal"].toString() == "" ? "..." :"\u{20B9} " + inforeport[index]["openbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -713,7 +713,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image2
                                                           ),
                                                         ),
-                                                        Text ("Purchase",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Purchase') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["PURCHASE"].toString() == null ? "0 0 0" : "\u{20B9} " +inforeport[index]["PURCHASE"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -744,7 +744,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image3
                                                           ),
                                                         ),
-                                                        Text ("AEPS",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Aeps') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["AEPS"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -775,7 +775,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image4
                                                           ),
                                                         ),
-                                                        Text ("IMPS",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'IMPS') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " +inforeport[index]["IMPS"].toString() == null ?"..." :"\u{20B9} " + inforeport[index]["IMPS"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -806,7 +806,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image5
                                                           ),
                                                         ),
-                                                        Text ("PAN",style: TextStyle(fontSize: 12,),),
+                                                        Text(getTranslated(context, 'PAN') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["PAN"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["PAN"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -837,7 +837,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image6
                                                           ),
                                                         ),
-                                                        Text ("Old Day Refund",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Old Day Refund') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["OLDDAYREFUND"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["OLDDAYREFUND"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -868,7 +868,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image7
                                                           ),
                                                         ),
-                                                        Text ("Old Day Failed",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Old Day Failed') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["OLDDAYFAILED"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["OLDDAYFAILED"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -904,7 +904,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                                   child:image9
                                                               ),
                                                             ),
-                                                            Text ("Other Differance",style:  inforeport[index]["DIFF"] != 0.0  ? TextStyle(fontSize: 12,color: Colors.white):TextStyle(fontSize: 12,color: PrimaryColor),),
+                                                            Text (getTranslated(context, 'Other Differance') ,style:  inforeport[index]["DIFF"] != 0.0  ? TextStyle(fontSize: 12,color: Colors.white):TextStyle(fontSize: 12,color: PrimaryColor),),
                                                           ],
                                                         ),
                                                         Text ("\u{20B9} " + inforeport[index]["DIFF"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["DIFF"].toString(),style: inforeport[index]["DIFF"] != 0.0   ? TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: Colors.white):TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: PrimaryColor),),
@@ -937,7 +937,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                                                               child:image8
                                                           ),
                                                         ),
-                                                        Text ("Close balance",style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Close balance') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["closebal"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["closebal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
@@ -1029,7 +1029,7 @@ class _AppBarWidgetTwoSideState extends State<AppBarWidgetTwoSide> {
                           Icon(Icons.share,color: SecondaryColor,size: 14,),
                           SizedBox(width: 2,),
                           Text(
-                            "Share".toUpperCase(),
+                            getTranslated(context, 'Share') ,
                             style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
                           ),
 

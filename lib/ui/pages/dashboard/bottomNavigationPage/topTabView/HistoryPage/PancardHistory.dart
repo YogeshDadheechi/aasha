@@ -1,17 +1,11 @@
 import 'dart:convert';
-
-import 'package:flutter/animation.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:intl/intl.dart';
-import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdAndCreditPage.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
 
 class PancardHistory extends StatefulWidget {
@@ -277,7 +271,7 @@ class _PancardHistoryState extends State<PancardHistory> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text("Pancard History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'Pan Card History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -319,7 +313,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                            labelText: "Select Status",
+                                            labelText: getTranslated(context, 'Select Status'),
                                             hintStyle: TextStyle(color: Colors.white),
                                             labelStyle: TextStyle(color: Colors.white),
                                             ),
@@ -456,7 +450,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -498,7 +492,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -560,9 +554,9 @@ class _PancardHistoryState extends State<PancardHistory> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -574,16 +568,15 @@ class _PancardHistoryState extends State<PancardHistory> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -601,6 +594,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Column(
@@ -617,6 +611,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                       )
                                     ],
                                   ),
+                                  margin: EdgeInsets.only(top: 8),
                                   child: Container(
                                     margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                         top: 0.5,bottom: 0.5),
@@ -688,7 +683,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                         ],
                                                       ),
                                                       SizedBox(height: 1,),
-                                                      Text("Processing Fee: \u{20B9} " + items[index]["ProcessingFees"].toString(),textAlign: TextAlign.right,)
+                                                      Text(getTranslated(context, 'Processing Fee') + " : \u{20B9} " + items[index]["ProcessingFees"].toString(),textAlign: TextAlign.right,)
                                                     ],
                                                   ),
                                                 ),
@@ -710,7 +705,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
-                                                      Text("Date",textAlign: TextAlign.left,overflow: TextOverflow.clip,),
+                                                      Text(getTranslated(context, 'Date'),textAlign: TextAlign.left,overflow: TextOverflow.clip,),
                                                       SizedBox(width: 10,),
                                                       Flexible(child: Text(items[index]["Date"].toString(),textAlign: TextAlign.left,overflow: TextOverflow.clip,)),
                                                       SizedBox(width: 10,),
@@ -724,7 +719,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
-                                                    Text("My Earn \u{20B9} " +items[index]["rem_comm"].toString(),textAlign: TextAlign.right,),
+                                                    Text(getTranslated(context, 'My Earn') + "  \u{20B9} " +items[index]["rem_comm"].toString(),textAlign: TextAlign.right,),
                                                     Icon(Icons.arrow_drop_down_sharp)
                                                   ],
                                                 ),
@@ -757,7 +752,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -776,7 +771,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                     child: Row(
                                                       children: [
                                                         Text(
-                                                          "MerchantTxnId: ".toUpperCase(),
+                                                          getTranslated(context, 'MerchantTxnId'),
                                                           style: TextStyle(fontSize: 12),
                                                           overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                         SizedBox(width: 5,),
@@ -798,7 +793,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["retailer_remain_pre"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -818,7 +813,7 @@ class _PancardHistoryState extends State<PancardHistory> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["retailer_remain_post"].toString(),textAlign: TextAlign.right,)
                                                             ],

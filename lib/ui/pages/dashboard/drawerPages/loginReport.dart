@@ -55,7 +55,7 @@ class _LoginInformationState extends State<LoginInformation> {
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
         context: context,
-        helpText: "To Date",
+        helpText: getTranslated(context, 'To Date'),
         initialDate: selectedDate,
         builder: (context, child) {
           return Theme(
@@ -104,7 +104,7 @@ class _LoginInformationState extends State<LoginInformation> {
   Future<void> _selectDate2(BuildContext context) async {
     final DateTime picked = await showDatePicker(
         context: context,
-        helpText: "From Date",
+        helpText: getTranslated(context, 'From Date'),
         initialDate: selectedDate2,
         builder: (context, child) {
           return Theme(
@@ -407,7 +407,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                 CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10,
                                                         color: Colors.white),
@@ -463,7 +463,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                 CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10,
                                                         color: Colors.white),

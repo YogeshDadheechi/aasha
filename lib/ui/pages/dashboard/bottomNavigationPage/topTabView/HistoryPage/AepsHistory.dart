@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
@@ -63,7 +64,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                   primary:SecondaryColor,
                   onSurface: Colors.white,
                   surface: Colors.white,
-
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
@@ -286,7 +286,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
             title: Align(
                 alignment:  Alignment(-.3, 0),
                 child: Text(
-                  "Aeps History",
+                  getTranslated(context, 'Aeps History'),
                   style: TextStyle(
                       color: Colors.white
                   ),
@@ -336,7 +336,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                             enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                             focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                             contentPadding: EdgeInsets.only(top: 8,bottom: 8,left: 10),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -361,7 +361,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                                     errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                                     border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     hintStyle: TextStyle(color: Colors.white),
@@ -421,7 +421,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                       enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                                       errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
                                                       border: OutlineInputBorder(),
-                                                      labelText: "Service Mode",
+                                                      labelText:getTranslated(context, 'Service Mode'),
                                                       isCollapsed: true,
                                                       isDense: false,
                                                       labelStyle: TextStyle(color: Colors.white),
@@ -565,7 +565,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -607,7 +607,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -675,9 +675,9 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -695,10 +695,9 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
 
@@ -717,9 +716,11 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
+
                               decoration: BoxDecoration(
                                 boxShadow: [
                                   BoxShadow(
@@ -731,7 +732,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                   )
                                 ],
                               ),
-                              margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                              margin: EdgeInsets.only(left: 8, right: 8, top: 5, bottom: 0),
                               padding: EdgeInsets.all(1.0),
                               child: Container(
                                 color:Colors.white.withOpacity(0.5),
@@ -760,7 +761,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           Image.asset('assets/pngImages/Check-Bal.png')
                                                               :items[index]["TransactionType"] == "Aadhar Pay" ?
                                                           Image.asset('assets/pngImages/Aadhaar-Pay.png')
-                                                              :items[index]["TransactionType"] == "Mini StateMent" ?
+                                                              :items[index]["TYPE"] == "Mini StateMent" ?
                                                           Image.asset('assets/pngImages/Mini-ststment.png')
                                                               :Image.asset("assets/pngImages/Aeps.png")
                                                       ),
@@ -776,8 +777,8 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           crossAxisAlignment: CrossAxisAlignment.start,
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
-                                                            Text(
-                                                              items[index]["BankName"],
+                                                          Text(
+                                                              items[index]["BankName"] == "" ? getTranslated(context, 'No Name'):items[index]["BankName"],
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
                                                             ),
@@ -786,13 +787,14 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                               children: [
                                                                 Text(
                                                                   "",
+
                                                                   maxLines: 1,
                                                                   textAlign: TextAlign.left,
                                                                 ),
                                                                 Container(
                                                                   width: 200,
                                                                   child: Text(
-                                                                    items[index]["BankId"] == null ? "" : items[index]["BankId"],
+                                                                    items[index]["BankId"] == "" ? "....." : items[index]["BankId"],
                                                                     textAlign: TextAlign.left,
                                                                     maxLines: 1,
                                                                     overflow: TextOverflow.ellipsis,
@@ -858,7 +860,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              "Mobile No",
+                                                              getTranslated(context, 'Mobile No'),
                                                               softWrap: true,
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
@@ -887,7 +889,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("User Aadhar".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'User Aadhar'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text(items[index]["AccountHolderAadhar"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -908,7 +910,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              'Date',
+                                              getTranslated(context, 'Date') ,
                                               style: TextStyle(fontSize: 16),
                                             ),
                                             Text(
@@ -932,7 +934,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                           children: [
 
                                             Text(
-                                              'Transaction Type',
+                                              getTranslated(context, 'Transaction Type'),
                                               style: TextStyle(fontSize: 16),
                                             ),
 
@@ -966,12 +968,11 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         )
                                       ],
                                     ),
-                                      margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                      margin: EdgeInsets.only(left: 8, right: 8, top: 0, bottom: 0),
                                       child: Container(
-                                      margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                                       child: Container(
                                         color:Colors.white.withOpacity(0.5),
-                                        padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                        padding: EdgeInsets.only(top: 0, bottom: 0, left: 5, right: 5),
                                         child: Column(
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -990,7 +991,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                         children: [
 
                                                           Text(
-                                                            'TXN ID',
+                                                            getTranslated(context, 'TXN ID'),
                                                             style: TextStyle(fontSize: 16),
                                                           ),
 
@@ -1024,7 +1025,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["REM_Remain_Pre"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1044,7 +1045,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("Total".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Total'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} "+items[index]["Total"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1064,7 +1065,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["REM_Remain_Post"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1088,7 +1089,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST \u{20B9}".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST') + "\u{20B9}",textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["Rem_GST"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1108,7 +1109,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("CR \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'CR') +"\u{20B9}",style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} "+items[index]["CR"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1128,7 +1129,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Mode".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Mode') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text(items[index]["TransactionType"],textAlign: TextAlign.right,)
                                                             ],

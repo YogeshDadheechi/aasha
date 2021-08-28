@@ -300,7 +300,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("UPI",style: style,),
+                                    Text(getTranslated(context, 'UPI'),style: style,),
                                   ],
                                 ),
                               ),

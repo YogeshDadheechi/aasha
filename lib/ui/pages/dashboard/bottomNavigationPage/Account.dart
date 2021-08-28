@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/addMoney.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
@@ -285,7 +286,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Day Earning",
+                              getTranslated(context, 'Day Earning'),
                               style: style,
                             ),
                           ],
@@ -329,7 +330,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Day Ledger",
+                              getTranslated(context, 'Day Ledger'),
                               style: style,
                             ),
                           ],
@@ -362,7 +363,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Day Book",
+                              getTranslated(context, 'Day Book'),
                               style: style,
                             ),
                           ],
@@ -402,7 +403,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Added Money",
+                              getTranslated(context, 'Added Money'),
                               style: style,
                             ),
                           ],
@@ -429,11 +430,12 @@ class _AccountState extends State<Account> {
                                   data: IconThemeData(color: PrimaryColor),
                                   child: Stack(children: [
                                     Positioned(
-                                      left: -2,
-                                      right: 0,
+                                      left: 0,
+                                      right: -2,
                                       top: -2,
                                       bottom: 0,
-                                      child: Icon(Icons.downloading_sharp,size: 32,color: Colors.green,),
+                                      child: Transform.rotate(angle: 3.1,child: Icon(
+                                        Icons.downloading_sharp,size: 32,color: Colors.green,),),
                                     ),
                                   ]),
                                 ),
@@ -443,7 +445,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "R To R",
+                              getTranslated(context, 'R To R'),
                               textAlign: TextAlign.center,
                               style: style,
                             ),
@@ -487,7 +489,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "R To R Report",
+                              getTranslated(context, 'R To R Report'),
                               style: style,
                             ),
                           ],
@@ -541,7 +543,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Fund Receive Report",
+                              getTranslated(context, 'Fund Receive Report'),
                               style: style,
                             ),
                           ],
@@ -587,7 +589,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Operator Commission",
+                              getTranslated(context, 'Operator Commission'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -631,7 +633,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Manage A/C",
+                              getTranslated(context, 'Manage AC'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -672,7 +674,7 @@ class _AccountState extends State<Account> {
                                   )),
                             ),
                             SizedBox(height: 5,),
-                            Text("Purchase order \n Report", style: style,),
+                            Text(getTranslated(context, 'Purchase order Report'), style: style,),
                           ],
                         ),
                       ),
@@ -706,7 +708,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Dispute Report",
+                              getTranslated(context, 'Dispute Report'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -748,7 +750,7 @@ class _AccountState extends State<Account> {
                               height: 5,
                             ),
                             Text(
-                              "Rewards",
+                              getTranslated(context, 'Rewards'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -780,7 +782,7 @@ class _AccountState extends State<Account> {
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
                 },
-                btnText: check11 ? "Reward" : check1 ? "Day Ledger" : check2 ? "Day Earning" : check3 ? "Added Money" : check4 ? "Fund Receive Report" : check5 ? "R To R Report" : check6 ? "R to R Fund transfer" : check7 ? "Operator Commission" : check8 ? "Manage Bank Account" : check9 ? "Purchase Order \n Report" : check10 ? "Dispute Report"  :"Day Book",
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'Day Ledger') : check2 ? getTranslated(context, 'Day Earning') : check3 ? getTranslated(context, 'Added Money') : check4 ? getTranslated(context, 'Fund Receive Report') : check5 ? getTranslated(context, 'R To R Report') : check6 ? getTranslated(context, 'R to R Fund transfer') : check7 ? getTranslated(context, 'Operator Commission') : check8 ? getTranslated(context, 'Manage Bank Account')  : check9 ? getTranslated(context, 'Purchase order Report') : check10 ? getTranslated(context, 'Dispute Report')  :getTranslated(context, 'Day Book'),
                 color: SecondaryColor,
               ),
             ),

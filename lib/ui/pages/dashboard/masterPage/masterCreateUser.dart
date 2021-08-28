@@ -286,7 +286,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                     ),
                     SignInInput(
                       controller: panController,
-                      labelName: "Pancard",
+                      labelName: getTranslated(context, 'Pancard'),
 
                     ),
                     SignInInput(

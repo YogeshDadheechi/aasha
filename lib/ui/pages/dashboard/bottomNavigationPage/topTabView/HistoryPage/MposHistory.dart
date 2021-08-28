@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -279,7 +279,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.3, 0),
-                child: Text("M-Pos History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'M-Pos History') ,style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -327,7 +327,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -355,7 +355,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     hintStyle: TextStyle(color: Colors.white),
                                                     labelStyle: TextStyle(color: Colors.white),
                                                   ),
@@ -415,10 +415,10 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                       isDense: true,
                                                       isCollapsed: true,
                                                       contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                      labelText: "Service Mode",
+                                                      labelText:getTranslated(context, 'Service Mode'),
                                                       labelStyle: TextStyle(color: Colors.white),
                                                     ),
-                                                    items:["All Transaction","Ac/c Verification","IMPS","NEFT","UPI","Wallet"].map((item) {
+                                                    items:[getTranslated(context, 'All Transaction'),getTranslated(context, 'Ac/c Verification'),"IMPS",getTranslated(context, 'NEFT'),getTranslated(context, 'UPI'),"Wallet"].map((item) {
                                                       return new DropdownMenuItem(
                                                         child:   Text(item,style: TextStyle(color: Colors.white),),
                                                         value: item,
@@ -427,13 +427,13 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                         [],
                                                     onChanged: (String val) {
 
-                                                      if(val == "All Transaction"){
+                                                      if(val == getTranslated(context, 'All Transaction')){
 
                                                         setState(() {
                                                           paymode = "ALL";
                                                         });
 
-                                                      }else if(val == "Ac/c Verification"){
+                                                      }else if(val == getTranslated(context, 'Ac/c Verification')){
 
                                                         setState(() {
                                                           paymode = "IMPS_VERIFY";
@@ -444,7 +444,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                         setState(() {
                                                           paymode = "IMPS";
                                                         });
-                                                      }else if(val == "NEFT"){
+                                                      }else if(val == getTranslated(context, 'NEFT')){
 
                                                         setState(() {
                                                           paymode = "Online";
@@ -556,7 +556,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -598,7 +598,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -657,9 +657,9 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -671,16 +671,15 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -698,6 +697,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
@@ -769,7 +769,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              "Txn ID: " + items[index]["TxnId"],
+                                                              getTranslated(context, 'TXN ID') +" : " + items[index]["TxnId"],
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
                                                             ),
@@ -777,7 +777,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                             Row(
                                                               children: [
                                                                 Text(
-                                                                  "Txn Type: ",
+                                                                  getTranslated(context, 'Txn Type')+ " : ",
                                                                   maxLines: 1,
                                                                   style: TextStyle(fontWeight: FontWeight.bold),
                                                                   textAlign: TextAlign.left,
@@ -854,7 +854,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              "Card Holder Name",
+                                                              getTranslated(context, 'Card Holder Name'),
                                                               softWrap: true,
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
@@ -883,7 +883,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Card Number".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'Card Number'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     items[index]["cardnumber"] == "" ? Text("") :Text(items[index]["cardnumber"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -906,7 +906,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                           children: [
 
                                             Text(
-                                              'Date',
+                                              getTranslated(context, 'Date') ,
                                               style: TextStyle(fontSize: 16),
                                             ),
 
@@ -943,7 +943,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -966,7 +966,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           child: Column(
                                                             children: [
                                                               Text(
-                                                                "Transaction ID ".toUpperCase(),
+                                                                getTranslated(context, 'Transaction ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -982,7 +982,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(
-                                                                "Request ID ".toUpperCase(),
+                                                                getTranslated(context, 'Request ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -1008,7 +1008,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RetailerPre"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1028,7 +1028,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("Card Type".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Card Type').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text(items[index]["cardtype"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1048,7 +1048,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RetailerPost"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1072,7 +1072,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST \u{20B9}".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST') + "\u{20B9}",textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["remgst"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1092,7 +1092,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              Text("My Earn".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'My Earn'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["Rem_Comm"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1112,7 +1112,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Bank RRN".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Bank RRN'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text(items[index]["BankRRN"],textAlign: TextAlign.right,)
                                                             ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -279,7 +279,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text("Flight History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'Flight History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -327,7 +327,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 12, 8, 12),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -354,7 +354,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     hintStyle: TextStyle(color: Colors.white),
                                                     labelStyle: TextStyle(color: Colors.white),
                                                   ),
@@ -496,7 +496,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -538,7 +538,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -600,9 +600,9 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -614,16 +614,15 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -641,6 +640,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Container(
@@ -704,14 +704,14 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                            Text(
-                                                              items[index]["AirlineName"],
+                                                              items[index]["AirlineName"]== "" ? getTranslated(context, 'No Name'):items[index]["AirlineName"],
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
                                                             ),
                                                             SizedBox(height: 1,),
                                                            Text(
-                                                              items[index]["PNR"].toString(),
-                                                              maxLines: 1,
+                                                               items[index]["PNR"].toString()== "" ? getTranslated(context, 'No PNR Number') :items[index]["PNR"].toString(),
+                                                              maxLines: 2,
                                                               style: TextStyle(fontWeight: FontWeight.bold),
                                                               textAlign: TextAlign.left,
                                                             ),
@@ -736,7 +736,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
 
                                                         Padding(
                                                           padding: const EdgeInsets.only(left: 3),
-                                                          child: Text(items[index]["TicketStatus"],style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                          child: Text(items[index]["TicketStatus"] == "" ? getTranslated(context, 'Ticket Status Not available'):items[index]["TicketStatus"],style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                         ),
                                                       ],
                                                     ),
@@ -776,7 +776,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              items[index]["PassengerName"],
+                                                              items[index]["PassengerName"] == "" ? getTranslated(context, 'No Name'):items[index]["PassengerName"],
                                                               overflow: TextOverflow.ellipsis,
                                                               maxLines: 1,
                                                               style: TextStyle(fontWeight: FontWeight.bold),
@@ -796,7 +796,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Offere Fare".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'Offer Fare'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + items[index]["OfferedFare"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -817,7 +817,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              'Date',
+                                              getTranslated(context, 'Date') ,
                                               style: TextStyle(fontSize: 16),
                                             ),
                                             Text(
@@ -852,7 +852,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -874,7 +874,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           alignment: Alignment.centerLeft,
                                                           child: Column(
                                                             children: [
-                                                              Text("Trace ID ".toUpperCase(),
+                                                              Text(getTranslated(context, 'Trace ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -916,7 +916,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("Pre Balance".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemPre"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -936,7 +936,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("Post Balance".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemPost"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -960,7 +960,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text("GST".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'GST'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + items[index]["RemGst"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -980,7 +980,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("TDS".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} "+items[index]["RemTDS"].toString(),textAlign: TextAlign.right,)
                                                             ],
@@ -1000,7 +1000,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
                                                           alignment: Alignment.centerRight,
                                                           child: Column(
                                                             children: [
-                                                              Text("My Earn \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              Text(getTranslated(context, 'My Earn') + "\u{20B9}",style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               Text("\u{20B9} " + "",textAlign: TextAlign.right,)
                                                             ],

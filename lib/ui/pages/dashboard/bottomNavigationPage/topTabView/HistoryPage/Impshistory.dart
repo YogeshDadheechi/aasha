@@ -283,7 +283,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.3, 0),
-                child: Text("IMPS History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'IMPS History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -332,7 +332,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Sender / Acc Number",
+                                            labelText: getTranslated(context, 'Search By Sender Acc Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -359,7 +359,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                    labelText: "Select Status",
+                                                    labelText: getTranslated(context, 'Select Status'),
                                                     hintStyle: TextStyle(color: Colors.white),
                                                     labelStyle: TextStyle(color: Colors.white),
                                                   ),
@@ -419,10 +419,10 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                       isDense: true,
                                                       isCollapsed: true,
                                                       contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                                  labelText: "Select Mode",
+                                                  labelText:getTranslated(context, 'Select Mode'),
                                                   labelStyle: TextStyle(color: Colors.white),
                                                 ),
-                                                items:["All Transaction","Ac/c Verification","IMPS","NEFT","UPI","Wallet"].map((item) {
+                                                items:["All Transaction","Ac/c Verification","IMPS" ,"NEFT","UPI","Wallet"].map((item) {
                                                   return new DropdownMenuItem(
                                                     child:   Text(item,style: TextStyle(color: Colors.white),),
                                                     value: item,
@@ -443,10 +443,10 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                       paymode = "IMPS_VERIFY";
                                                     });
 
-                                                  }else if(val == "IMPS"){
+                                                  }else if(val == "IMPS" ){
 
                                                     setState(() {
-                                                      paymode = "IMPS";
+                                                      paymode = getTranslated(context, 'IMPS') ;
                                                     });
                                                   }else if(val == "NEFT"){
 
@@ -560,7 +560,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -602,7 +602,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -664,9 +664,9 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
-                      child: Text("No Data",style: TextStyle(
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold
                       ),),
@@ -689,7 +689,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                               margin: EdgeInsets.only(top: 20),
                               color:SecondaryColor,
                               child: FlatButton(
-                                child: Text("Load More",style: TextStyle(color: Colors.white),),
+                                child: Text(getTranslated(context, 'Load More'),style: TextStyle(color: Colors.white),),
                                 onPressed: () {
                                   setState(() {
                                     if((present + perPage )> originalItems.length) {
@@ -772,9 +772,9 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               Visibility(
-                                                                visible: items[index]["BankName"].toString().length <1 ? true:false,
+                                                                visible: items[index]["BankName"].toString()== "null" ? true:false,
                                                                 child: Text(
-                                                                  "No Name",
+                                                                  getTranslated(context, 'No Name'),
                                                                   style: TextStyle(fontSize: 12),
                                                                   textAlign: TextAlign.left,
                                                                 ),
@@ -823,7 +823,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                               color: Colors.red,
                                                                               borderRadius: BorderRadius.circular(5)
                                                                           ),
-                                                                          child: Text("Not Verified",style: TextStyle(fontSize: 7,color: Colors.white),),
+                                                                          child: Text(getTranslated(context, 'Not Verified'),style: TextStyle(fontSize: 7,color: Colors.white),),
                                                                         ),
                                                                       )
                                                                     ],
@@ -898,7 +898,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               Text(
-                                                                "IFSC",
+                                                                getTranslated(context, 'Ifsc') ,
                                                                 softWrap: true,
                                                                 style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                                 textAlign: TextAlign.left,
@@ -926,7 +926,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
-                                                      Text("Sender No.".toUpperCase(),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
+                                                      Text(getTranslated(context, 'Sender No'),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
                                                       SizedBox(height: 1,),
                                                       Text(items[index]["Sender"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                     ],
@@ -949,7 +949,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                             children: [
 
                                               Text(
-                                                'Date'.toUpperCase(),
+                                                getTranslated(context, 'Date'),
                                                 style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                               ),
 
@@ -975,7 +975,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                             children: [
 
                                               Text(
-                                                'Transaction Type'.toUpperCase(),
+                                                getTranslated(context, 'Transaction Type'),
                                                 style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                               ),
 
@@ -1050,7 +1050,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: [
                                                                 Text(
-                                                                  "Transaction ID ".toUpperCase(),
+                                                                  getTranslated(context, 'Transaction ID'),
                                                                   style: TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                                   overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
                                                                 SizedBox(height: 2,),
@@ -1066,7 +1066,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                               crossAxisAlignment: CrossAxisAlignment.end,
                                                               children: [
                                                                 Text(
-                                                                  "Mode ".toUpperCase(),
+                                                                  getTranslated(context, 'Mode'),
                                                                   style: TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                                   overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                                 SizedBox(height: 2,),
@@ -1092,7 +1092,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: [
-                                                                Text("Pre Balance".toUpperCase(),
+                                                                Text(getTranslated(context, 'Pre Balance'),
                                                                   textAlign: TextAlign.left,
                                                                   style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
@@ -1114,7 +1114,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             alignment: Alignment.center,
                                                             child: Column(
                                                               children: [
-                                                                Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'Debit') + "\u{20B9}",style: TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
                                                                 Text("\u{20B9} "+items[index]["Debit"].toString(),textAlign: TextAlign.right,)
                                                               ],
@@ -1134,7 +1134,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             alignment: Alignment.centerRight,
                                                             child: Column(
                                                               children: [
-                                                                Text("Post Balance".toUpperCase(),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'Post Balance') ,style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
                                                                 Text("\u{20B9} " + items[index]["REM_Remain_Post"].toString(),textAlign: TextAlign.right,)
                                                               ],
@@ -1158,7 +1158,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: [
-                                                                Text("GST \u{20B9}".toUpperCase(),textAlign: TextAlign.left,style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'GST') + " \u{20B9}",textAlign: TextAlign.left,style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
                                                                 Text("\u{20B9} " + items[index]["GST"].toString(),textAlign: TextAlign.right,)
                                                               ],
@@ -1178,7 +1178,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             alignment: Alignment.center,
                                                             child: Column(
                                                               children: [
-                                                                Text("TDS \u{20B9}".toUpperCase(),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'TDS') + " \u{20B9}",style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 1,),
                                                                 Text("\u{20B9} "+items[index]["TDS"].toString(),textAlign: TextAlign.right,)
                                                               ],
@@ -1198,7 +1198,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             alignment: Alignment.centerRight,
                                                             child: Column(
                                                               children: [
-                                                                Text("My Earn \u{20B9}".toUpperCase(),style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                                Text(getTranslated(context, 'My Earn') + " \u{20B9}",style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                                 SizedBox(height: 2,),
                                                                 Text("\u{20B9} " + items[index]["REM_Remain_Post"].toString(),textAlign: TextAlign.right,)
                                                               ],

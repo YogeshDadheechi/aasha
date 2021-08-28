@@ -336,7 +336,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text( "Name :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text(getTranslated(context, 'Name')  +" :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
@@ -380,7 +380,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Name" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Name')  +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Text("FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
@@ -526,7 +526,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "From Date",
+                                                    getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -567,7 +567,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "To Date",
+                                                    getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10, color: Colors.white),
                                                   ),
@@ -669,7 +669,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      child: Text("No DATA",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
                     )
                   ],
 
@@ -760,7 +760,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
-                                                      Text("Amount",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
                                                       Text("\u{20B9}"+ delHistory[index]["Amount"].toString() == null ? "":"\u{20B9} "+ delHistory[index]["Amount"].toString(),
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLines: 1,
@@ -787,14 +787,14 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("Date",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                       Text( delHistory[index]["Date"].toString() == null ? "":delHistory[index]["Date"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                     ],
                                                   ),
                                                   Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
-                                                      Text("Charge",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Charge'),style: TextStyle(fontSize: 10,),),
                                                       Text("\u{20B9} "+delHistory[index]["Commission"].toString() == null ? "":"\u{20B9} "+delHistory[index]["Commission"].toString(),
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLines: 1,

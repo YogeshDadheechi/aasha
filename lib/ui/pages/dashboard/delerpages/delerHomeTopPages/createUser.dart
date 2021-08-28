@@ -403,7 +403,7 @@ class _CreateUserState extends State<CreateUser> {
                             SignInInput(
                               maxlng: 10,
                               controller: panController,
-                              labelName: "Pancard",
+                              labelName: getTranslated(context, 'Pancard'),
 
                             ),
                             Container(

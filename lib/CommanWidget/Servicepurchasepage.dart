@@ -285,7 +285,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(child: Text("Amount",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: SecondaryColor),),),
+                            Container(child: Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: SecondaryColor),),),
                             Container(child: Text(price,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: PrimaryColor)))
 
                           ],

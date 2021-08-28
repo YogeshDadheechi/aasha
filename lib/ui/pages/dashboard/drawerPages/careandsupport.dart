@@ -362,7 +362,7 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                                       color: PrimaryColor
                                   ),
                                   child: Text(
-                                    "Click To Phone Call",
+                                   getTranslated(context, 'Click To Phone Call'),
                                     textScaleFactor:1,
                                     style: TextStyle(
                                       color: Colors.white,
@@ -447,7 +447,7 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                                         color:SecondaryColor
                                     ),
                                     child: Text(
-                                      "Click To Send E-mail",
+                                      getTranslated(context, 'Click To Send email'),
                                       textScaleFactor:1,
                                       style: TextStyle(
                                         color:  Colors.white,
@@ -517,7 +517,7 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("Support Timing Information",style: TextStyle(color: SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
+                                Text(getTranslated(context, 'Support Timing Information'),style: TextStyle(color: SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
                               ],
                             )
                         ),

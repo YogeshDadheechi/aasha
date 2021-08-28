@@ -92,7 +92,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                     Column(
                       children: [
                         Container(
-                          child: Text("No DaTa",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                          child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
                         )
                       ],
                     ) :Column(

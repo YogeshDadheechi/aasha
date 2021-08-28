@@ -854,7 +854,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                           dealerInfoReport.length == 0 ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                              Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                             ],
                           ): ListView.builder(
                               controller: _controllerList,
@@ -901,7 +901,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                     Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
-                                                          Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                          Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                           Text (dealerInfoReport[index]["RechargeDate"] == null ? "0 0 0" :dealerInfoReport[index]["RechargeDate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                         ]),
 
@@ -950,7 +950,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
-                                                          Text("Type",style: TextStyle(fontSize: 10),),
+                                                          Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                           Text(dealerInfoReport[index]["bal_type"].toString() == null ? "":  dealerInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                         ],
                                                       ),
@@ -1005,7 +1005,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                     Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
-                                                          Text ("Date",style: TextStyle(fontSize: 10,),),
+                                                          Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
                                                           Text (dealerInfoReport[index]["date_dlm"] == null ? "0 0 0" :dealerInfoReport[index]["date_dlm"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                         ]),
 
@@ -1021,7 +1021,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
                                                           Text(
-                                                            "Pre Balance",
+                                                            getTranslated(context, 'Pre Balance'),
                                                             softWrap: true,
                                                             style: TextStyle(fontSize: 10),
                                                             textAlign: TextAlign.left,
@@ -1045,7 +1045,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Post Balance",style: TextStyle(fontSize: 10),),
+                                                          Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["dealer_postbal"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["dealer_postbal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                         ],
                                                       ),
@@ -1059,7 +1059,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Amount",style: TextStyle(fontSize: 10),),
+                                                          Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["balance"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["balance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                         ],
                                                       ),
@@ -1073,7 +1073,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                         children: [
-                                                          Text("Type",style: TextStyle(fontSize: 10),),
+                                                          Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                           Text(dealerInfoReport[index]["bal_type"].toString() == null ? "":  dealerInfoReport[index]["bal_type"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                         ],
                                                       ),
@@ -1108,7 +1108,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                       visible: textVisible,
                       child: Container(
                           alignment: Alignment.center,
-                        child: Text("No Data",style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                        child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                       ),
                     )
 

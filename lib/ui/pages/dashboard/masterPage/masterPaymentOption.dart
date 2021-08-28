@@ -218,7 +218,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("UPI",style: style,),
+                                    Text(getTranslated(context, 'UPI'),style: style,),
                                   ],
                                 ),
                               ),

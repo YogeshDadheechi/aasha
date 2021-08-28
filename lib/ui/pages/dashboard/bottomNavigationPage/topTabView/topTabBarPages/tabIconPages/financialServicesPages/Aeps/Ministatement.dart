@@ -555,7 +555,7 @@ class _MinistatementState extends State<Ministatement> {
                         children: [
                           Expanded(
                             child: Text(
-                              "Date",
+                              getTranslated(context, 'Date'),
                               style: TextStyle(fontSize: 12),
                             ),
                           ),

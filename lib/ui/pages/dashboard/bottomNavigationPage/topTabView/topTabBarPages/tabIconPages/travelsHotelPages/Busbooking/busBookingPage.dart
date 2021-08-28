@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
@@ -161,7 +162,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                         height: 5,
                       ),
                       Text(
-                        "Bus Booking",
+                        getTranslated(context, 'Bus Booking'),
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -312,7 +313,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                                       CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Date",
+                                      getTranslated(context, 'Date'),
                                       style: TextStyle(
                                           fontSize: 10, color: PrimaryColor),
                                     ),
@@ -344,7 +345,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                   children: [
                     Expanded(child: MainButton(
                       color: SecondaryColor,
-                      btnText: "Submit",
+                      btnText:getTranslated(context, 'Submit'),
                       style: TextStyle(color: Colors.white),
                       onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (_) => BusBookingList()));

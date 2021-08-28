@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerCreditReport.dart';
@@ -434,7 +435,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Purchase Order \n Report",style: style,textAlign: TextAlign.center),
+                                                Text(getTranslated(context, 'Purchase order Report'),style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -557,7 +558,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Rewards",style: style,textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'Rewards'),style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -632,7 +633,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Fund Receive Report",style: style,textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'Fund Receive Report'),style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -669,15 +670,15 @@ class _DealerAccountState extends State<DealerAccount> {
                                 btnText: check ? "Day & Month Book":
                                 check1 ? "Ledger":
                                 check2 ? "Day Earn":
-                                check3 ? "Purchase order \n Report":
+                                check3 ? getTranslated(context, 'Purchase order Report'):
                                 check4 ? "Fund Transfer History":
                                 check5 ? "Add & Manage Account":
                                 check6 ? "Tax Invoice":
                                 check7 ? "TDS Report":
-                                check8 ? "Rewards":
+                                check8 ? getTranslated(context, 'Rewards'):
                                 check9 ? "Operator Commision":
                                 check10 ? "Credit Report":
-                                check11 ? "Fund Receive report":"Day & Month Book",
+                                check11 ? getTranslated(context, 'Fund Receive Report'):"Day & Month Book",
                                 color: SecondaryColor,
                               ),
                             ),

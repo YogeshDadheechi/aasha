@@ -92,7 +92,7 @@ class _UpiresponseState extends State<Upiresponse> {
                               Container(
                                 margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                                 padding: EdgeInsets.only(top: 0,bottom: 0,right: 10,left: 10),
-                                child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 32,fontWeight: FontWeight.bold,color:widget.status == getTranslated(context, 'Failed') ? Colors.red:widget.status == getTranslated(context, 'Success') ? Colors.green:Colors.yellow),),
+                                child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 28,fontWeight: FontWeight.bold,color:widget.status == getTranslated(context, 'Failed') ? Colors.red:widget.status == getTranslated(context, 'Success') ? Colors.green:Colors.yellow[800]),),
                               ),
                               Container(
                                 height: 2,
@@ -265,14 +265,14 @@ class _UpiresponseState extends State<Upiresponse> {
                                       children: [
                                         Text(getTranslated(context, 'Bank RRN'),
                                           textAlign: TextAlign.left,
-                                          style: TextStyle(fontSize: 16,color: PrimaryColor,fontWeight: FontWeight.bold,),),
+                                          style: TextStyle(fontSize: 16,color: widget.status == "Failed" ? Colors.red :PrimaryColor,fontWeight: FontWeight.bold,),),
                                         Expanded(
-                                          child: Text(widget.bankrrn,textAlign: TextAlign.right,
+                                          child: Text(widget.bankrrn == null ? "" :widget.bankrrn,textAlign: TextAlign.right,
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
                                                 letterSpacing: 1,
-                                                color: PrimaryColor
+                                                color: widget.status == "Failed" ? Colors.red :PrimaryColor
                                             ),
                                             overflow: TextOverflow.clip,
                                           ),
@@ -332,7 +332,7 @@ class _UpiresponseState extends State<Upiresponse> {
                             Expanded(
                                 child: OutlinedButton(
                                   style: ButtonStyle(
-                                    backgroundColor: MaterialStateProperty.all(PrimaryColor.withOpacity(0.05),),
+                                    backgroundColor: MaterialStateProperty.all(SecondaryColor),
                                   ),
                                   onPressed: ()async {
 
@@ -359,67 +359,7 @@ class _UpiresponseState extends State<Upiresponse> {
 
                                     _onShareData(context);
                                   },
-                                  child: Icon(Icons.maps_ugc,color: Colors.green,),
-                                )
-                            ),
-                            SizedBox(width: 5,),
-                            /*Expanded(
-                            child: IconButton(
-
-                              icon: Icon(
-                                Icons.maps_ugc,
-
-                              ),
-                              iconSize: 24,
-                              color: Colors.green,
-                              splashColor: Colors.white,
-                              onPressed: () {},
-                            ),
-                          ),*/
-                            Expanded(
-                                child: OutlinedButton(
-                                  style: ButtonStyle(
-                                    backgroundColor: MaterialStateProperty.all(PrimaryColor.withOpacity(0.05),),
-                                  ),
-                                  onPressed: ()async{
-
-                                    RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
-                                    ui.Image image = await boundary.toImage();
-                                    final directory = (await getApplicationDocumentsDirectory()).path;
-                                    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-                                    Uint8List pngBytes = byteData.buffer.asUint8List();
-                                    print(pngBytes);
-                                    File imgFile =new File('$directory/ddd.png');
-                                    imgFile.writeAsBytes(pngBytes);
-
-                                    final result = await ImageGallerySaver.saveImage(pngBytes);
-
-                                    final imagePicker = ImagePicker();
-                                    final pickedFile = await imagePicker.getImage(
-                                      source: ImageSource.gallery,
-                                    );
-                                    if (pickedFile != null) {
-                                      setState(() {
-                                        imagePaths.add(pickedFile.path);
-                                      });
-                                    }
-
-                                    _onShareData(context);
-                                  },
-                                  child: Icon(Icons.email,color: PrimaryColor,),
-                                )
-                            ),
-                            SizedBox(width: 5,),
-
-                            Expanded(
-                                child: OutlinedButton(
-                                  style: ButtonStyle(
-                                    backgroundColor: MaterialStateProperty.all(PrimaryColor.withOpacity(0.05),),
-                                  ),
-                                  onPressed: (){
-
-                                  },
-                                  child: Icon(Icons.print,color:PrimaryColor,),
+                                  child: Text("Share",style: TextStyle(color: Colors.white),),
                                 )
                             ),
                             /* Expanded(

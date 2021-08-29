@@ -211,7 +211,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DthRechargePage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -228,7 +228,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DthRechargePage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

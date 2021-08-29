@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -26,6 +29,7 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:device_info/device_info.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -410,12 +414,22 @@ class _State extends State<LoginPage> {
 
   TextEditingController inputController = TextEditingController();
 
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
+
+
   void rremember()async{
 
     final prefs = await SharedPreferences.getInstance();
     String eml = prefs.getString("emailidd");
     String pss = prefs.getString("passwordd");
     String remval = prefs.getString("remem");
+
+
+    _firebaseMessaging.getToken().then((token){
+      fcmtoken = token;
+      print("token - $fcmtoken");
+    });
 
     setState(() {
       nameController.text = eml;
@@ -503,12 +517,12 @@ class _State extends State<LoginPage> {
                             alignment: Alignment.centerRight,
                             child: Container(
                               alignment: Alignment.centerRight,
+                              width: 120,
                               child: MainButtonSecodn(
-                                  onPressed:() {
+                                  onPressed:() async{
                                     setState(() {
-                                      _isloading2=true;
+                                      _isloading = true;
                                       forgotPassword(inputController.text);
-                                      Navigator.maybePop(context);
                                     });
                                   },
                                   color: SecondaryColor,
@@ -517,6 +531,8 @@ class _State extends State<LoginPage> {
                                     children: [
                                       Expanded(
                                           child: _isloading2 ? Center(child: Container(
+                                            height: 10,
+                                            width: 40,
                                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                           ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
                                       ),
@@ -567,7 +583,7 @@ class _State extends State<LoginPage> {
       body: body,
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
-        _isloading2=false;
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
@@ -582,12 +598,14 @@ class _State extends State<LoginPage> {
 
     if (response.statusCode == 200) {
 
+      setState(() {
+        _isloading = false;
+      });
       var dataa = json.decode(response.body);
       var status3 = dataa["Response"];
-      var msz = dataa["Message"];
+      var msz3 = dataa["Message"];
 
       if (status3 == "Success") {
-        _isloading2=false;
 
         showDialog(
             context: context,
@@ -600,8 +618,7 @@ class _State extends State<LoginPage> {
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
-                  _isloading2=false;
-                  Navigator.maybePop(context);
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
                 },
               );
             });
@@ -618,7 +635,7 @@ class _State extends State<LoginPage> {
                 icon: Icons.dangerous,
                 onpress: () {
                   setState(() {
-                    _isloading2=false;
+
                   });
                   Navigator.of(context).pop();
                 },
@@ -629,14 +646,6 @@ class _State extends State<LoginPage> {
     } else {
       throw Exception('Failed to load themes');
     }
-
-
-    final snackBar2 = SnackBar(
-      backgroundColor: Colors.red[900],
-      content: Text(getTranslated(context, 'Enter Valid Mobile Number' + 'Enter Email'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-    );
-
-    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
 
   }

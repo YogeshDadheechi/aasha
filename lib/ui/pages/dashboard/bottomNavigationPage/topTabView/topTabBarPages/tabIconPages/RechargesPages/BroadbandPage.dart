@@ -191,7 +191,7 @@ class Broadbandstate extends State<Broadbandpage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Broadbandpage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -208,7 +208,7 @@ class Broadbandstate extends State<Broadbandpage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Broadbandpage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

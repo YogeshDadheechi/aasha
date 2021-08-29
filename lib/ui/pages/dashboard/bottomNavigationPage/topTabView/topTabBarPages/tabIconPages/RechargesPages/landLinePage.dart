@@ -158,7 +158,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   title: status,
                   icon: Icons.check_circle,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LandLinePage()));},
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
 
               });
@@ -175,7 +175,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LandLinePage()));},
+                    Navigator.of(context).pop();},
                 );
 
               });

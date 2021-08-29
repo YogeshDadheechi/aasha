@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterRemainToken.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterSelTokenList.dart';
 
@@ -81,12 +82,12 @@ class _MasterSellTokenState extends State<MasterSellToken> {
                                   Icon(Icons.check_circle,size: 18,color: PrimaryColor,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Sale Token".toUpperCase(),
+                                    getTranslated(context, 'Sale Token'),
                                     style: tabTextStyle2,
                                   ),
                                 ],
                               ):Text(
-                                "Sale Token".toUpperCase(),
+                                getTranslated(context, 'Sale Token'),
                                 style: tabTextStyle,
                               ),
                             ),

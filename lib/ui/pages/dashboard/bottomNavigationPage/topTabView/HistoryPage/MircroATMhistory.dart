@@ -761,7 +761,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              getTranslated(context, 'Firm Name') + " : " + items[index]["Frm_Name"],
+                                                              getTranslated(context, getTranslated(context, 'Firm Name')) + " : " + items[index]["Frm_Name"],
                                                               style: TextStyle(fontSize: 12),
                                                               textAlign: TextAlign.left,
                                                             ),

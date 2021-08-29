@@ -244,7 +244,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -335,8 +335,8 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text( "Name :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'Name') +" : " +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -379,8 +379,8 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Name" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Name')  +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -473,7 +473,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
         child: SimpleAppBarWidget(
           title: Align(
             alignment:  Alignment(-.4, 0),
-            child: Text("Fund Transfer Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+            child: Text(getTranslated(context, 'Fund Transfer Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
@@ -714,7 +714,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Text("Firm Name",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'FirmName'),style: TextStyle(fontSize: 10,),),
                                                       Text(delHistory[index]["FirmName"] == null ? "":delHistory[index]["FirmName"],style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),)
                                                     ],
                                                   ),
@@ -751,7 +751,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                               Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text("Net T/F",style: TextStyle(fontSize: 10,),),
+                                                  Text(getTranslated(context, 'Net T/F') ,style: TextStyle(fontSize: 10,),),
                                                   Text("\u{20B9}"+ delHistory[index]["TotalBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["TotalBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -814,7 +814,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("Pre Bal",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Pre Bal'),style: TextStyle(fontSize: 10,),),
                                                       Text("\u{20B9} "+ delHistory[index]["RetailerOldBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["RetailerOldBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                     ],
                                                   ),
@@ -827,7 +827,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
-                                                      Text("Post Bal",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Post Bal'),style: TextStyle(fontSize: 10,),),
                                                       Text("\u{20B9} "+delHistory[index]["RetailerCurrentBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["RetailerCurrentBal"].toString(),
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLines: 1,
@@ -847,7 +847,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                     child: Column(
                                                       crossAxisAlignment: delHistory[index]["RetailerOldCr"] == 0.0 ?CrossAxisAlignment.end :CrossAxisAlignment.center,
                                                       children: [
-                                                        Text("Current Cr",style: TextStyle(fontSize: 10,),textAlign: TextAlign.center,),
+                                                        Text(getTranslated(context, 'Current Cr') ,style: TextStyle(fontSize: 10,),textAlign: TextAlign.center,),
                                                         Text("\u{20B9} "+delHistory[index]["RetailerCurrentCr"].toString() == null ? "":"\u{20B9} "+delHistory[index]["RetailerCurrentCr"].toString(),
                                                           overflow: TextOverflow.ellipsis,
                                                           maxLines: 1,
@@ -869,7 +869,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text("Old Cr",style: TextStyle(fontSize: 12,),),
+                                                        Text(getTranslated(context, 'Old Cr') ,style: TextStyle(fontSize: 12,),),
                                                         Text("\u{20B9} "+delHistory[index]["RetailerOldCr"].toString() == null ? "":"\u{20B9} "+delHistory[index]["RetailerOldCr"].toString(),
                                                           overflow: TextOverflow.ellipsis,
                                                           maxLines: 1,

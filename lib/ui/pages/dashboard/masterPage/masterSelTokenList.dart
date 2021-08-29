@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class MasterSelTokenList extends StatefulWidget {
   const MasterSelTokenList({Key key}) : super(key: key);
@@ -68,7 +69,7 @@ class _MasterSelTokenListState extends State<MasterSelTokenList> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Text("Pre Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'Pre Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text('100',style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.left,)
                                                   ],
@@ -89,7 +90,7 @@ class _MasterSelTokenListState extends State<MasterSelTokenList> {
                                                 alignment: Alignment.center,
                                                 child: Column(
                                                   children: [
-                                                    Text("Sale Token".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                    Text(getTranslated(context, 'Sale Token'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                     SizedBox(height: 1,),
                                                     Text('1',style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -111,7 +112,7 @@ class _MasterSelTokenListState extends State<MasterSelTokenList> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Post Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'Post Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text('100',style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],
@@ -189,7 +190,7 @@ class _MasterSelTokenListState extends State<MasterSelTokenList> {
                                         children: [
 
                                           Text(
-                                            'Transaction Date',
+                                            getTranslated(context, 'Transaction Date'),
                                             style: TextStyle(fontSize: 16),
                                           ),
 

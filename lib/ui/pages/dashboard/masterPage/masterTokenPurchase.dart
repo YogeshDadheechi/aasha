@@ -170,14 +170,14 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                                               mainAxisAlignment: MainAxisAlignment.center,
                                                               children: [
                                                                 Text(
-                                                                  "TOKEN",
+                                                                  getTranslated(context, 'TOKEN'),
                                                                   softWrap: true,
                                                                   style: TextStyle(fontSize: 12),
                                                                   textAlign: TextAlign.left,
                                                                 ),
                                                                 SizedBox(height: 1,),
                                                                 Text(
-                                                                  'QTY',
+                                                                  getTranslated(context, 'QTY'),
                                                                   overflow: TextOverflow.ellipsis,
                                                                   maxLines: 1,
                                                                   style: TextStyle(fontWeight: FontWeight.bold),
@@ -204,7 +204,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                                     alignment: Alignment.center,
                                                     child: Column(
                                                       children: [
-                                                        Text("Dealer Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                        Text(getTranslated(context, 'Dealer Name'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                         SizedBox(height: 1,),
                                                         Text(tokenList[index]["DealerName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],
@@ -225,7 +225,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
-                                                        Text("Firm".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                        Text(getTranslated(context, 'Firm'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                         SizedBox(height: 1,),
                                                         Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                       ],

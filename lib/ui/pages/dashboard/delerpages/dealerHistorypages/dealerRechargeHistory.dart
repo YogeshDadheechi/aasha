@@ -790,7 +790,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("D " +items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
+                                                      Text(getTranslated(context, 'Date') +items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
 
                                                     ],
                                                   ),
@@ -802,7 +802,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
-                                                    Text("User Earn \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
+                                                    Text(getTranslated(context, 'User Earn') +" \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
                                                     Icon(Icons.arrow_drop_down_sharp)
                                                   ],
                                                 ),

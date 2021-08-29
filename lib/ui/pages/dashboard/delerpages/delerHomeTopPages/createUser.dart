@@ -326,7 +326,7 @@ class _CreateUserState extends State<CreateUser> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
-                title: "Warning",
+                title: getTranslated(context, 'Warning'),
                 icon: Icons.dangerous,
                 onpress: (){
 
@@ -388,7 +388,7 @@ class _CreateUserState extends State<CreateUser> {
                             ),
                             SignInInput(
                               controller: firmController,
-                              labelName: "Firm Name",
+                              labelName: getTranslated(context, 'FirmName'),
 
                             ),
                             SignInInput(
@@ -403,7 +403,7 @@ class _CreateUserState extends State<CreateUser> {
                             SignInInput(
                               maxlng: 10,
                               controller: panController,
-                              labelName: getTranslated(context, 'Pancard'),
+                              labelName: getTranslated(context, 'pancard'),
 
                             ),
                             Container(
@@ -425,7 +425,7 @@ class _CreateUserState extends State<CreateUser> {
                             ),
                             SignInInput(
                               controller: gstController,
-                              labelName: "Gst Number",
+                              labelName: getTranslated(context, 'Gst Number'),
 
                             ),
 
@@ -434,7 +434,7 @@ class _CreateUserState extends State<CreateUser> {
                               child: DropdownButtonFormField<String>(
                                 decoration: InputDecoration(
                                   border: OutlineInputBorder(),
-                                  labelText: "Select State",
+                                  labelText: getTranslated(context, 'Select State'),
                                   contentPadding: EdgeInsets.fromLTRB(10, 18, 10, 18),
                                 ),
                                 items:statesList?.map((item) {
@@ -459,7 +459,7 @@ class _CreateUserState extends State<CreateUser> {
                               child: DropdownButtonFormField<String>(
                                 decoration: InputDecoration(
                                   border: OutlineInputBorder(),
-                                  labelText: "Select Distric",
+                                  labelText: getTranslated(context, 'Select Distric'),
                                   contentPadding: EdgeInsets.fromLTRB(10, 18, 10, 18),
                                 ),
                                 items:districtlist?.map((item) {
@@ -506,7 +506,7 @@ class _CreateUserState extends State<CreateUser> {
 
                             SignInInput(
                               controller: addressController,
-                              labelName: "Address",
+                              labelName: getTranslated(context, 'Address'),
                             ),
                           ],
                         ),
@@ -554,7 +554,7 @@ class _CreateUserState extends State<CreateUser> {
 
                                   final snackBar2 = SnackBar(
                                     backgroundColor: Colors.red[900],
-                                    content: Text("Enter Firm Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    content: Text(getTranslated(context, 'Enter Firm Name') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                   );
 
                                   ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -635,7 +635,7 @@ class _CreateUserState extends State<CreateUser> {
                               },
                               child: _isloading ? Center(child: SizedBox(height: 20, child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                               ),) : Text(
-                                  "Create User",
+                                  getTranslated(context, 'Create User'),
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,

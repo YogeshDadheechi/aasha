@@ -170,7 +170,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                           children: [
                             Container(
                               child: Center(
-                                  child: Text("Add Amount",
+                                  child: Text(getTranslated(context, 'Add Amount'),
                                       style: TextStyle(
                                           fontSize: 18,
                                           color: Colors.white
@@ -242,7 +242,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("QR Code",style: style,),
+                                    Text(getTranslated(context, 'QR Code'),style: style,),
                                   ],
                                 ),
                               ),
@@ -266,7 +266,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("Credit Card",style: style,),
+                                    Text(getTranslated(context, 'Credit Card'),style: style,),
                                   ],
                                 ),
                               ),
@@ -294,7 +294,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("Debit Card",style: style,),
+                                    Text(getTranslated(context, 'Debit Card01'),style: style,),
                                   ],
                                 ),
                               ),
@@ -318,7 +318,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("Net Banking",style: style,),
+                                    Text(getTranslated(context, 'Net Banking'),style: style,),
                                   ],
                                 ),
                               ),
@@ -342,7 +342,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("Wallets",style: style,),
+                                    Text(getTranslated(context, 'Wallets'),style: style,),
                                   ],
                                 ),
                               ),
@@ -371,7 +371,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("International \n Card",textAlign: TextAlign.center,style: style,),
+                                    Text(getTranslated(context, 'International Card'),textAlign: TextAlign.center,style: style,),
                                   ],
                                 ),
                               ),
@@ -395,7 +395,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                       ),
                                     ),
                                     SizedBox(height: 5,),
-                                    Text("Request to\n Admin",style: style,textAlign: TextAlign.center,),
+                                    Text(getTranslated(context, 'Request to Admin'),style: style,textAlign: TextAlign.center,),
                                   ],
                                 ),
                               ),
@@ -417,15 +417,15 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                       Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon()));
 
                     },
-                    btnText: check ? "Pay By UPI":
-                    check1 ? "Pay By QR":
-                    check2 ? "Pay By Credit Card":
-                    check3 ? "Pay By Debit Card":
-                    check4 ? "Pay By Net Banking":
-                    check5 ? "Pay By Wallets":
-                    check6 ? "Pay By International Card":
-                    check7 ? "Request to Admin":
-                    check8 ? "Request to Admin":"Pay By UPI",
+                    btnText: check ? getTranslated(context, 'Pay By UPI'):
+                    check1 ? getTranslated(context, 'Pay By QR'):
+                    check2 ? getTranslated(context, 'Pay By Credit Card'):
+                    check3 ? getTranslated(context, 'Pay By Debit Card'):
+                    check4 ? getTranslated(context, 'Pay By Net Banking'):
+                    check5 ? getTranslated(context, 'Pay By Wallets'):
+                    check6 ? getTranslated(context, 'Pay By International Card'):
+                    check7 ? getTranslated(context, 'Request to Admin'):
+                    check8 ? getTranslated(context, 'Request to Admin'):getTranslated(context, 'Pay By UPI'),
                     color: SecondaryColor,
                   ),
                 ),

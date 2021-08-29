@@ -61,18 +61,27 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
       if(receive == "Pancard"){
 
-        digitalToken = data[0]["TokenValueDigital"].toString();
-        digitalCommision = data[0]["Commission"].toString();
-        physicalToekn = data[1]["TokenValuePhysical"].toString();
-        physivalCommision = data[1]["Commission"].toString();
+        for(var i = 0; i<data.length; i++){
 
-        setState(() {
+          digitalToken = data[i]["TokenValueDigital"].toString();
+          digitalCommision = data[i]["CommDigital"].toString();
+          physicalToekn = data[i]["TokenValuePhysical"].toString();
+          physivalCommision = data[i]["CommPhysical"].toString();
 
-          digitalCommision;
-          digitalToken;
-          physivalCommision;
-          physicalToekn;
-        });
+
+          setState(() {
+
+              digitalCommision;
+              digitalToken;
+              physivalCommision;
+              physicalToekn;
+            });
+
+
+
+        }
+
+
 
 
       }else {
@@ -1390,21 +1399,24 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                       ],
                     ):
                     receive == "Pancard"?
-                    Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(child: Text(getTranslated(context, 'Token Value Digital')+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
-                            Expanded(child: Text(digitalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Expanded(child: Text(getTranslated(context, 'Token Value physical')+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
-                            Expanded(child: Text(physivalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
-                          ],
-                        )
-                      ],
+                    Container(
+                      margin: EdgeInsets.only(left: 10,right: 10),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: Text(getTranslated(context, 'Token Value Digital')+digitalToken,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(digitalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Expanded(child: Text(getTranslated(context, 'Token Value physical')+physicalToekn,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(physivalCommision,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),textAlign: TextAlign.end,)),
+                            ],
+                          )
+                        ],
+                      ),
                     ):
                     receive == "MPOS"?
                     Column(
@@ -2588,21 +2600,21 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
                                                               Text(getTranslated(context, 'Card Name'),style: TextStyle(fontSize: 12,),),
-                                                              Text(operatorInfoList[index]["cardname"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                              Text(operatorInfoList[index]["cardname"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
                                                           Column(
                                                             crossAxisAlignment: CrossAxisAlignment.center,
                                                             children: [
                                                               Text(getTranslated(context, 'Card Category'),style: TextStyle(fontSize: 12,),),
-                                                              Text(operatorInfoList[index]["cardcategorytype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                              Text(operatorInfoList[index]["cardcategorytype"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
                                                           Column(
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(getTranslated(context, 'Card Type'),style: TextStyle(fontSize: 12,),),
-                                                              Text(operatorInfoList[index]["cardtype"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                              Text(operatorInfoList[index]["cardtype"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
                                                         ],

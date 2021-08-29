@@ -219,7 +219,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -311,7 +311,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(getTranslated(context, 'Name') + " :" + retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -355,7 +355,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -448,7 +448,7 @@ class _DealerMpossReportState extends State<DealerMpossReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("Mposs Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Mposs Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(

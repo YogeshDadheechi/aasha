@@ -366,7 +366,7 @@ class _MyDrawerState extends State<MyDrawer> {
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
-
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => HomePage()));
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),

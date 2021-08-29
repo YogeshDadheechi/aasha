@@ -241,7 +241,7 @@ class _PinForgetState extends State<PinForget> {
                     children: [
                       InputTextField(
                         controller: emailController,
-                        label: "Enter Email Id",
+                        label: getTranslated(context, 'Enter Email Id'),
                         obscureText: false,
                         labelStyle: TextStyle(
                           color: PrimaryColor,

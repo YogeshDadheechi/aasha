@@ -222,7 +222,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Main Wallet",
+                          getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8
@@ -245,7 +245,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Pos Wallet",
+                        getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8
@@ -273,7 +273,7 @@ class _DashboardState extends State<DealermaninDashboard> {
               items: <BottomNavyBarItem>[
                 BottomNavyBarItem(
                   icon: Icon(Icons.home),
-                  title: Text('Home'),
+                  title: Text(getTranslated(context, 'Home')),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
@@ -281,7 +281,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.person),
-                  title: Text('Account'),
+                  title: Text(getTranslated(context, 'Account')),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
@@ -289,7 +289,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                 BottomNavyBarItem(
                   icon: Icon(Icons.shopping_cart),
                   title: Text(
-                    'E Commerce ',
+                    getTranslated(context, 'E-commerce'),
                   ),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
@@ -297,14 +297,14 @@ class _DashboardState extends State<DealermaninDashboard> {
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.wallet_giftcard),
-                  title: Text('Services'),
+                  title: Text(getTranslated(context, 'Services')),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.history),
-                  title: Text('History'),
+                  title: Text(getTranslated(context, 'History')),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,
@@ -421,7 +421,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Main Wallet",
+                          getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8,

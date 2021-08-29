@@ -186,7 +186,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Date: ",
+                                              getTranslated(context, 'Date') +" : ",
                                               softWrap: true,
                                               style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                             ),
@@ -204,7 +204,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
                                             Text(
-                                              "Type: ",
+                                              getTranslated(context, 'Type') +" : ",
                                               softWrap: true,
                                               style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                               textAlign: TextAlign.left,
@@ -270,7 +270,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "Pre Bal",
+                                          getTranslated(context, 'Pre Bal'),
                                           style: TextStyle(fontSize: 10),
                                         ),
                                         Text(
@@ -288,7 +288,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text("Post Bal",style: TextStyle(fontSize: 10),),
+                                        Text(getTranslated(context, 'Post Bal'),style: TextStyle(fontSize: 10),),
                                         Text("\u{20B9}" +dealerDetails[index]["tbl1"]["UserPost"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
                                       ],
                                     ),
@@ -300,7 +300,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                     child: Column(
                                       crossAxisAlignment: dealerDetails[index]["tbl1"]["Cr"] == 0.00 && dealerDetails[index]["tbl1"]["Dr"] == 0.00  ?CrossAxisAlignment.end :CrossAxisAlignment.center,
                                       children: [
-                                        Text("Commission",style: TextStyle(fontSize: 10),),
+                                        Text(getTranslated(context, 'Commission'),style: TextStyle(fontSize: 10),),
                                         Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Comm"].toString(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
                                       ],
                                     ),
@@ -313,7 +313,7 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.end,
                                       children: [
-                                        dealerDetails[index]["tbl1"]["Dr"] == 0.00 ? Text("Credit", style: TextStyle(fontSize: 10),) : Text("Debit",style: TextStyle(fontSize: 10),),
+                                        dealerDetails[index]["tbl1"]["Dr"] == 0.00 ? Text(getTranslated(context, 'Credit'), style: TextStyle(fontSize: 10),) : Text(getTranslated(context, 'Debit'),style: TextStyle(fontSize: 10),),
                                         dealerDetails[index]["tbl1"]["Dr"] ==  0.00 ?Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Cr"].toString() , style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),) : Text("\u{20B9}" + dealerDetails[index]["tbl1"]["Dr"].toString() , style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
                                       ],
                                     ),

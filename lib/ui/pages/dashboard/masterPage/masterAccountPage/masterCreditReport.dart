@@ -245,7 +245,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Dealer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Dealer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -337,7 +337,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(getTranslated(context, 'Name')  +" :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -381,7 +381,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(getTranslated(context, 'Name')  +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -479,7 +479,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("Credit Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Credit Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
@@ -619,8 +619,8 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Text("Admin Credit",style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold),),
-                                      Text(adminCredit.toString(),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold),)
+                                      Text(getTranslated(context, 'Admin Credit'),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: Colors.white),),
+                                      Text(adminCredit.toString(),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: Colors.white),)
                                     ],
                                   ),
                                 )
@@ -725,7 +725,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Text("Firm Name",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'FirmName'),style: TextStyle(fontSize: 10,),),
                                                       Text(delHistory[index]["DealerId"] == null ? "":delHistory[index]["DealerId"],style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),)
                                                     ],
                                                   ),
@@ -733,7 +733,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Text("Commission",style: TextStyle(fontSize: 10,),),
+                                                      Text(getTranslated(context, 'Commission'),style: TextStyle(fontSize: 10,),),
                                                       Text( delHistory[index]["Commission"].toString() == null ? "": delHistory[index]["Commission"].toString(),
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLines: 1,
@@ -816,7 +816,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Text("Pre Bal",style: TextStyle(fontSize: 10,),),
+                                                          Text(getTranslated(context, 'Pre Bal'),style: TextStyle(fontSize: 10,),),
                                                           Text("\u{20B9} "+ delHistory[index]["DealerOldBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerOldBal"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                         ],
                                                       ),
@@ -829,7 +829,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Post Bal",style: TextStyle(fontSize: 10,),),
+                                                          Text(getTranslated(context, 'Post Bal'),style: TextStyle(fontSize: 10,),),
                                                           Text("\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString() == null ? "":"\u{20B9} "+delHistory[index]["DealerCurrentBal"].toString(),
                                                             overflow: TextOverflow.ellipsis,
                                                             maxLines: 1,

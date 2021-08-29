@@ -311,7 +311,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                         color: PrimaryColor,
                                       ),
 
-                                      child: Text('Below are The Links of accounts activity, Which you can search at your convenience',
+                                      child: Text(getTranslated(context, 'accMsg'),
                                       style: TextStyle(color: Colors.white,),),
                                     ),
 
@@ -361,7 +361,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Day & Month \n Book",style: style,textAlign: TextAlign.center),
+                                                Text(getTranslated(context, 'Day & Month Book'),style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -384,7 +384,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Ledger \n ",style: style,),
+                                                Text(getTranslated(context, 'Ledger'),style: style,),
                                               ],
                                             ),
                                           ),
@@ -407,7 +407,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Day Earn \n",style: style,textAlign: TextAlign.center),
+                                                Text(getTranslated(context, 'Day Earn'),style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -459,7 +459,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Fund Transfer \n History",style: style,textAlign: TextAlign.center),
+                                                Text(getTranslated(context, 'Fund Transfer History'),style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -483,7 +483,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Add & Manage \n Account",style: style,textAlign: TextAlign.center),
+                                                Text(getTranslated(context, 'Add & Manage Account'),style: style,textAlign: TextAlign.center),
                                               ],
                                             ),
                                           ),
@@ -511,7 +511,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Tax Invoice",textAlign: TextAlign.center,style: style,),
+                                                Text(getTranslated(context, 'Tax Invoice'),textAlign: TextAlign.center,style: style,),
                                               ],
                                             ),
                                           ),
@@ -535,7 +535,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("TDS Report",style: style,textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'TDS Report'),style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -587,7 +587,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Operator Commision",style: style,textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'Operator Commision'),style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -610,7 +610,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text("Credit Report",style: style,textAlign: TextAlign.center,),
+                                                Text(getTranslated(context, 'Credit Report'),style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -667,18 +667,18 @@ class _DealerAccountState extends State<DealerAccount> {
                                   )));
 
                                 },
-                                btnText: check ? "Day & Month Book":
-                                check1 ? "Ledger":
-                                check2 ? "Day Earn":
+                                btnText: check ? getTranslated(context, 'Day & Month Book'):
+                                check1 ? getTranslated(context, 'Ledger'):
+                                check2 ? getTranslated(context, 'Day Earn'):
                                 check3 ? getTranslated(context, 'Purchase order Report'):
-                                check4 ? "Fund Transfer History":
-                                check5 ? "Add & Manage Account":
-                                check6 ? "Tax Invoice":
-                                check7 ? "TDS Report":
+                                check4 ? getTranslated(context, 'Fund Transfer History'):
+                                check5 ? getTranslated(context, 'Add & Manage Account'):
+                                check6 ? getTranslated(context, 'Tax Invoice'):
+                                check7 ? getTranslated(context, 'TDS Report'):
                                 check8 ? getTranslated(context, 'Rewards'):
-                                check9 ? "Operator Commision":
-                                check10 ? "Credit Report":
-                                check11 ? getTranslated(context, 'Fund Receive Report'):"Day & Month Book",
+                                check9 ? getTranslated(context, 'Operator Commision'):
+                                check10 ? getTranslated(context, 'Credit Report'):
+                                check11 ? getTranslated(context, 'Fund Receive Report'):getTranslated(context, 'Day & Month Book'),
                                 color: SecondaryColor,
                               ),
                             ),

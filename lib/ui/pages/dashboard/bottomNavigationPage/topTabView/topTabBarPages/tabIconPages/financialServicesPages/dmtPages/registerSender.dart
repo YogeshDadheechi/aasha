@@ -1004,7 +1004,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                         color: Colors.red,
                                                       )),
                                                   Text(
-                                                    getTranslated(context, 'DELETE'),
+                                                    getTranslated(context, 'DELETE success'),
                                                     style: TextStyle(
                                                         color: Colors.red,
                                                         fontSize: 12),

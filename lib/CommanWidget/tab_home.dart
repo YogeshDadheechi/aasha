@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/utility.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class TabHome extends StatelessWidget {
   @override
@@ -54,7 +55,7 @@ class TabHome extends StatelessWidget {
                               border: Border.all(color: Colors.redAccent, width: 1)),
                           child: Align(
                             alignment: Alignment.center,
-                            child: Text("Travel", style: TextStyle(color: Colors.redAccent),),
+                            child: Text(getTranslated(context, 'Travel'), style: TextStyle(color: Colors.redAccent),),
                           ),
                         ),
                       ),

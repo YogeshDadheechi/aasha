@@ -1,18 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:myapp/CommanWidget/buttons.dart';
-import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:share/share.dart';
-import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
-import 'package:url_launcher/url_launcher.dart';
-
-import '../DealerMainPage.dart';
-import '../dashboard.dart';
 
 class ShareApkLink extends StatefulWidget {
   @override
@@ -80,9 +71,9 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                     padding: EdgeInsets.only(left: 15,right: 15,),
                     child:Column(
                       children: [
-                        Text("Mobile Application Link's",style: TextStyle(fontSize: 18,color: Colors.white,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
+                        Text(getTranslated(context, 'apkShare'),style: TextStyle(fontSize: 18,color: Colors.white,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
                         SizedBox(height: 5,),
-                        Text("Dear Partner you can easily share mobile app link Android and IOS to any other person. We have both Store or Self Website option for you to download APK.",
+                        Text(getTranslated(context, 'apkMsg'),
                         style: TextStyle(fontSize: 12,color: Colors.white,fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
                       ],
                     ),
@@ -132,7 +123,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                               children: [
                                 Image.asset("assets/pngImages/android.png",width: 30,height: 30,),
                                 SizedBox(width: 5,),
-                                Expanded(child: Text("Click on the following button as per your requirement to send or copy the link Android App",style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
+                                Expanded(child: Text(getTranslated(context, 'androidApk'),style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
 
                               ]
                             ),
@@ -177,11 +168,11 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               Column(
                                                 children: [
                                                   Text(
-                                                    "Play Store",
+                                                    getTranslated(context, 'Play Store'),
                                                     style: TextStyle(fontSize: 12),
                                                   ),
                                                   Text(
-                                                    "Link",
+                                                    getTranslated(context, 'Link'),
                                                     style: TextStyle(fontSize: 14),
                                                   ),
                                                 ],
@@ -219,11 +210,11 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               Column(
                                                 children: [
                                                   Text(
-                                                    "Web Site",
+                                                    getTranslated(context, 'Web Site'),
                                                     style: TextStyle(fontSize: 12),
                                                   ),
                                                   Text(
-                                                    "Link",
+                                                    getTranslated(context, 'Link'),
                                                     style: TextStyle(fontSize: 14),
                                                   ),
                                                 ],
@@ -293,7 +284,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                 children: [
                                   Image.asset("assets/pngImages/apple.png",width: 30,height: 30,),
                                   SizedBox(width: 5,),
-                                  Expanded(child: Text("Click on the following button as per your requirement to send or copy the link IOS App",style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
+                                  Expanded(child: Text(getTranslated(context, 'iosMsg'),style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
 
                                 ]
                             ),
@@ -338,11 +329,11 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               Column(
                                                 children: [
                                                   Text(
-                                                    "App Store",
+                                                    getTranslated(context, 'App Store'),
                                                     style: TextStyle(fontSize: 12),
                                                   ),
                                                   Text(
-                                                    "Link",
+                                                    getTranslated(context, 'Link'),
                                                     style: TextStyle(fontSize: 14),
                                                   ),
                                                 ],
@@ -378,11 +369,11 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               Column(
                                                 children: [
                                                   Text(
-                                                    "Web Site",
+                                                    getTranslated(context, 'Web Site'),
                                                     style: TextStyle(fontSize: 12),
                                                   ),
                                                   Text(
-                                                    "Link",
+                                                    getTranslated(context, 'Link'),
                                                     style: TextStyle(fontSize: 14),
                                                   ),
                                                 ],

@@ -31,32 +31,37 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Row(
+        child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: DropdownButton<Language>(
-                underline: SizedBox(),
-                hint: Text(getTranslated(context, 'change_language')),
-                onChanged: (Language language) {
-                  _changeLanguage(language);
-                },
-                items: Language.languageList().map<DropdownMenuItem<Language>>(
-                      (e) => DropdownMenuItem<Language>(
-                    value: e,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: <Widget>[
-                        Text(e.name)
-                      ],
-                    ),
+            Row(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton<Language>(
+                    underline: SizedBox(),
+                    hint: Text(getTranslated(context, 'change_language')),
+                    onChanged: (Language language) {
+                      _changeLanguage(language);
+                    },
+                    items: Language.languageList().map<DropdownMenuItem<Language>>(
+                          (e) => DropdownMenuItem<Language>(
+                        value: e,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: <Widget>[
+                            Text(e.name)
+                          ],
+                        ),
+                      ),
+                    )
+                        .toList(),
                   ),
-                )
-                    .toList(),
-              ),
+                ),
+              ],
             ),
+
           ],
-        ),
+        )
       )
     );
   }

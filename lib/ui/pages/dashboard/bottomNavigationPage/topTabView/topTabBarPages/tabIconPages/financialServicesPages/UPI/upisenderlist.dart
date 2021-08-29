@@ -920,7 +920,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                             color: Colors.red,
                                                           )),
                                                       Text(
-                                                        getTranslated(context, 'DELETE'),
+                                                        getTranslated(context, 'DELETE success'),
                                                         style: TextStyle(
                                                             color: Colors.red,
                                                             fontSize: 12),

@@ -1033,7 +1033,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                         final snackBar2 = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1042,7 +1042,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                         final snackBar2 = SnackBar(
                         backgroundColor: Colors.red[900],
-                        content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                        content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                         );
 
                         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1061,7 +1061,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1070,7 +1070,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1098,7 +1098,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1136,7 +1136,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Trasaction No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Trasaction No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1145,7 +1145,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);

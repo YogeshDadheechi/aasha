@@ -228,7 +228,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Dealer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Dealer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -320,7 +320,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(getTranslated(context, 'Name')  +" :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -364,7 +364,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(getTranslated(context, 'Name')  +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -476,7 +476,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("money Transfer Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'money Transfer Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
@@ -740,7 +740,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Sender NO.",
+                                                      getTranslated(context, 'Sender No'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,
@@ -792,7 +792,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Net Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Net Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["totalamount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),

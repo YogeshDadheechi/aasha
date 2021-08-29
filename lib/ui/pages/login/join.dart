@@ -228,7 +228,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
-                title: "Warning",
+                title: getTranslated(context, 'Warning'),
                 icon: Icons.dangerous,
                 onpress: () {
                   Navigator.of(context).pop();
@@ -265,7 +265,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
               buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Service Error",
-              title: "Warning",
+              title: getTranslated(context, 'Warning'),
               icon: Icons.dangerous,
               onpress: () {
                 Navigator.of(context).pop();

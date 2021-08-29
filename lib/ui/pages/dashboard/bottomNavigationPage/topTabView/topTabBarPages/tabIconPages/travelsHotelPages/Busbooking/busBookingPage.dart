@@ -162,7 +162,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                         height: 5,
                       ),
                       Text(
-                        "Bus Booking",
+                        getTranslated(context, 'Bus Booking'),
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -345,7 +345,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                   children: [
                     Expanded(child: MainButton(
                       color: SecondaryColor,
-                      btnText: "Submit",
+                      btnText:getTranslated(context, 'Submit'),
                       style: TextStyle(color: Colors.white),
                       onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (_) => BusBookingList()));

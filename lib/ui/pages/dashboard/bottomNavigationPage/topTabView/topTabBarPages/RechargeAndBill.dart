@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/waterbillpage.dart';
 import 'package:myapp/ui/pages/testlist.dart';
 import '../../../../../../ThemeColor/Color.dart';
+import '../../../../testing.dart';
 import '../../HomePage.dart';
 import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
@@ -344,10 +345,9 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            /*Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
 
-                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
-*/
+                            //Navigator.push(context, MaterialPageRoute(builder: (context) => Sikda()));
+
                           },
                           icon:image12,
                           colors: Colors.white,

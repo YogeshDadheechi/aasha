@@ -191,7 +191,7 @@ class _UserInputPageState extends State<UserInputPage>
                               child: Image.asset('assets/pngImages/creditCard.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Credit Card",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Credit Card'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),

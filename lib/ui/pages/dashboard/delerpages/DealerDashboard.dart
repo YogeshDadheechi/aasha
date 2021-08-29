@@ -98,7 +98,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 },
                                 icon: Icons.add,
                                 colors: Colors.white,
-                                text: "Add Token",
+                                text: getTranslated(context, 'Add Token'),
                                 textStyle: TextStyle(
                                     color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
@@ -114,7 +114,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 },
                                 icon: Icons.person,
                                 colors: Colors.white,
-                                text: "Users",
+                                text: getTranslated(context, 'Users'),
                                 textStyle: TextStyle(
                                     color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,
@@ -147,7 +147,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 },
                                 icon: Icons.account_balance_wallet_rounded,
                                 colors: Colors.white,
-                                text: "Purchase Order",
+                                text: getTranslated(context, 'Purchase Order'),
                                 textStyle: TextStyle(
                                     color: Colors.white, fontSize: 11),
                                 iconSize: 20.0,

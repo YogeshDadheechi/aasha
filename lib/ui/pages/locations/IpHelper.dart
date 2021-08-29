@@ -11,7 +11,6 @@ class IpHelper{
   String ipaddress;
   Position _currentPosition;
 
-
   // ignore: missing_return
   Future<String> getconnectivity() async{
 
@@ -28,9 +27,6 @@ class IpHelper{
 
 
   }
-
-
-
   // ignore: missing_return
   Future<String> getLocalIpAddress() async {
 

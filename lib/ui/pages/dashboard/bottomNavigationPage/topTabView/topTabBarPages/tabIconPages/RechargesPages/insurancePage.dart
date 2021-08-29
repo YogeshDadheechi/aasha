@@ -191,8 +191,7 @@ class insurancestate extends State<insurancePage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.of(context).pop();
-                    },
+                    Navigator.of(context).pop();},
                 );
 
               });

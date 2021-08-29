@@ -687,7 +687,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Request to Admin "),
+                      Text(getTranslated(context, 'Request to Admin')),
                       Text("\u{20B9}" + widget.adminamount,style: TextStyle(fontWeight: FontWeight.bold),),
                     ],
                   ),
@@ -787,7 +787,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                       controller: walletController,
                       checkenable:  false,
-                      hint:  "Wallet No.",
+                      hint:  getTranslated(context, 'Wallet No'),
                       label: masterwalletno,
                       obscureText: false,
 
@@ -840,7 +840,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     child: InputTextField(
                       controller: accountController,
                       checkenable: false,
-                      hint: "Account No.",
+                      hint: getTranslated(context, 'Account No'),
                       label: masterBankAcc,
                       obscureText: false,
                       labelStyle: TextStyle(
@@ -861,7 +861,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: depositslipcontroller,
-                      label: "Deposit Slip No.",
+                      label: getTranslated(context, 'Deposit Slip No'),
                       obscureText: false,
 
                       labelStyle: TextStyle(
@@ -882,7 +882,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: utrController,
-                      label: "UTR NO.",
+                      label: getTranslated(context, 'UTR NO'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -922,7 +922,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: transactioncontroller,
-                      label: "transaction No.",
+                      label: getTranslated(context, 'transaction No'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -942,7 +942,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: collectionController,
-                      label: "Collection By",
+                      label: getTranslated(context, 'Collection By'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -961,7 +961,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                     margin: EdgeInsets.only(top: 10),
                     child: InputTextField(
                       controller: commentController,
-                      label: "Comment",
+                      label: getTranslated(context, 'Comment'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -987,7 +987,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -996,7 +996,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1015,7 +1015,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1024,7 +1024,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1052,7 +1052,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1091,7 +1091,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Trasaction No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Trasaction No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1100,7 +1100,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
                           final snackBar2 = SnackBar(
                             backgroundColor: Colors.red[900],
-                            content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);

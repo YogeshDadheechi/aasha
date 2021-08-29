@@ -330,13 +330,12 @@ class _MobileRechargeState extends State<MobileRecharge>
       var data = json.decode(response.body);
       var offelist = data["Response"];
 
-      offerlist1 = offelist;
 
-      if (offelist.contains(null) ||
+     /* if (offelist.contains(null) ||
           offerlist1.length == "" ||
           offerlist1.length == 0) {
         plancheking(operator, circle, "FULLTT", "mobile");
-      }
+      }*/
 
       setState(() {
         _isvisible = true;
@@ -816,10 +815,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                   title: status,
                   icon: Icons.dangerous,
                   onpress: () {
-                    /*Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MobileRecharge()));*/
 
                     Navigator.of(context).pop();
                   },
@@ -2029,50 +2024,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),
-                                                    )
-                                                        : ListView.builder(
-                                                        itemCount: planlist.length,
-                                                        itemBuilder: (context, index) {
-                                                          if (planlist.contains(null) ||
-                                                              planlist.length < 0)
-                                                            return Center(child: CircularProgressIndicator());
-                                                          return Column(
-                                                            children: [
-                                                              Container(
-                                                                decoration: BoxDecoration(
-                                                                  boxShadow: [
-                                                                    BoxShadow(
-                                                                      color: PrimaryColor.withOpacity(0.08),
-                                                                      blurRadius: 0,
-                                                                      spreadRadius: 1,
-                                                                      offset: Offset(.0, .0), // shadow direction: bottom right
-                                                                    )
-                                                                  ],
-                                                                ),
-                                                                child: Container(
-                                                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
-                                                                  child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
-                                                                    child: PlansWidget(
-                                                                      onTap: () {
-                                                                        setState(() {
-                                                                          _isButtonDisabled = true;
-                                                                        });
-                                                                        amntcontroller.text = planlist[index]["price"];
-                                                                      },
-                                                                      textAmount: planlist[index]["price"],
-                                                                      dayCount: planlist[index]["Validity"],
-                                                                      userName: planlist[index]["description"],
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                              SizedBox(
-                                                                height: 10,
-                                                              )
-                                                            ],
-                                                          );
-                                                        }
+                                                    ) : Center(
+                                                      child: Text("No Data Found")
                                                     ),
                                                   )
                                                       : Visibility(

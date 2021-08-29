@@ -77,7 +77,7 @@ class _PasswordChangeState extends State<PasswordChange> {
             return CustomDialog(
               buttonText:getTranslated(context, 'ok'),
               color: Colors.green,
-              description: "Change Password SuccessFully",
+              description: getTranslated(context, 'Change Password SuccessFully'),
               title: getTranslated(context, 'Success'),
               icon: Icons.check_circle,
               /*onpress: () => Navigator.of(context).pop(),*/
@@ -141,7 +141,7 @@ class _PasswordChangeState extends State<PasswordChange> {
                 children: [
                   InputTextField(
                     controller: oldPass,
-                    label: "Old Password",
+                    label: getTranslated(context, 'Old Password'),
                     obscureText: false,
                     labelStyle: TextStyle(
                       color: PrimaryColor,
@@ -153,7 +153,7 @@ class _PasswordChangeState extends State<PasswordChange> {
                   ),
                   InputTextField(
                     controller: newPass,
-                    label: "New Password",
+                    label: getTranslated(context, 'New Password'),
                     obscureText: false,
                     errorText: _validate  ? "false":null,
                     labelStyle: TextStyle(
@@ -180,7 +180,7 @@ class _PasswordChangeState extends State<PasswordChange> {
                   ),
                   InputTextField(
                     controller: confirmPass,
-                    label: "Confirm Password",
+                    label: getTranslated(context, 'Confirm Password'),
                     obscureText: false,
                     errorText: _validate ? "false": null,
                     labelStyle: TextStyle(

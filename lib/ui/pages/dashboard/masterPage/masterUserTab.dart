@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'dealerList.dart';
 import 'masterCreateUser.dart';
 
@@ -90,7 +91,7 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                           ),
                           Container(
                             child: Text(
-                              "Users List".toUpperCase(),
+                              getTranslated(context, 'Users List'),
                               style: TextStyle(
                                   color: SecondaryColor,
                                   fontWeight: viewVisible
@@ -142,7 +143,7 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                           ),
                           Container(
                             child: Text(
-                              "Create User".toUpperCase(),
+                              getTranslated(context, 'Create User'),
                               style: TextStyle(
                                   color: SecondaryColor,
                                   fontWeight: viewVisible1

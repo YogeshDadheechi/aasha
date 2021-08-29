@@ -342,7 +342,7 @@ class _DashboardState extends State<Dashboard> {
               items: <BottomNavyBarItem>[
                 BottomNavyBarItem(
                   icon: Icon(Icons.home),
-                  title: Text(getTranslated(context, 'Home'),),
+                  title: Text(getTranslated(context,  'Home',)),
                   inactiveColor: Colors.white,
                   activeColor: Colors.white,
                   textAlign: TextAlign.center,

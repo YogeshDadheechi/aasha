@@ -147,14 +147,11 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: "Add",
+                description: getTranslated(context, 'Added success'),
                 title: status,
                 icon: Icons.check_circle,
                 onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => AddAccountAndWallet()));
+                  Navigator.pop(context);
                 },
               );
             });
@@ -165,7 +162,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
-                description: "Not Add",
+                description: getTranslated(context, 'Not Add'),
                 title: status,
                 icon: Icons.cancel,
                 onpress: () {
@@ -235,14 +232,11 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: "Add",
+                description: getTranslated(context, 'Added success'),
                 title: status,
                 icon: Icons.check_circle,
                 onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => AddAccountAndWallet()));
+                  Navigator.pop(context);
                 },
               );
             });
@@ -253,7 +247,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
-                description: "Not Add",
+                description: getTranslated(context, 'Not Add'),
                 title: status,
                 icon: Icons.cancel,
                 onpress: () {
@@ -312,21 +306,18 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
       var status = data["status"];
 
 
-      if (status == "Success") {
+      if (status == "success") {
         showDialog(
             context: context,
             builder: (BuildContext context) {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.green,
-                description: getTranslated(context, 'DELETE'),
+                description: getTranslated(context, 'DELETE success'),
                 title: status,
                 icon: Icons.check_circle,
                 onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => AddAccountAndWallet()));
+                 Navigator.pop(context);
                 },
               );
             });
@@ -337,7 +328,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
               return CustomDialog(
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
-                description: "Not Delete",
+                description: getTranslated(context, 'Not Delete'),
                 title: status,
                 icon: Icons.cancel,
                 onpress: () {
@@ -381,7 +372,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
         child: SimpleAppBarWidget(
           title:Align(
               alignment:  Alignment(-.3, 0),
-              child: Text("Add Account & Add Wallet",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Add Account & Add Wallet'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -422,7 +413,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Bank Account Information",
+                                        getTranslated(context, 'Bank Account Information'),
                                         style: TextStyle(
                                             fontSize: 20, color: SecondaryColor),
                                         textAlign: TextAlign.left,
@@ -452,7 +443,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                 size: 14,
                                                 color: Colors.white,
                                               ),
-                                              Text("Add",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                             ],
                                           ),
                                         ),
@@ -463,7 +454,15 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                 ],
                               ),
                             ),
-                            ListView.builder(
+                      FutureBuilder(
+                        builder: (context, projectSnap) {
+                          if (projectSnap.connectionState ==
+                              ConnectionState.none &&
+                              projectSnap.hasData == null) {
+                            //print('project snapshot data is: ${projectSnap.data}');
+                            return Container();
+                          }
+                          return ListView.builder(
                               controller: listSlide,
                               shrinkWrap: true,
                               itemCount: dealerAccountList.length,
@@ -499,13 +498,13 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Bank Name",
+                                                      getTranslated(context, 'Bank Name'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Text(
-                                                      "IFSC Code",
+                                                      getTranslated(context, 'IFSC Code'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.right,
@@ -553,13 +552,13 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Account Holder Name",
+                                                      getTranslated(context, 'Account Holder Name'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Text(
-                                                      "Account No",
+                                                      getTranslated(context, 'Account No'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.right,
@@ -606,7 +605,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Text(
-                                                      "Account Type",
+                                                      getTranslated(context, 'Account Type'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.right,
@@ -665,7 +664,10 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                   ],
                                 );
                               },
-                            ),
+                            );
+                              },
+                              future: dealerAccountWalletInfo(),
+                      ),
                           ],
                         ),
                       ),
@@ -711,7 +713,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Add Bank Account",
+                                        getTranslated(context, 'Add Bank Account'),
                                         style: TextStyle(
                                             fontSize: 20, color: SecondaryColor),
                                         textAlign: TextAlign.left,
@@ -772,25 +774,27 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Bank Name",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
 
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: bankNameController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Bank Name'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
-
                                               ),
                                             ),
                                           ],
@@ -801,22 +805,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "IFSC Code",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: ifscCodeController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'IFSC Code'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -846,22 +853,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Account Holder Name",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: accHoldername,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Account Holder Name'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -873,22 +883,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Account No",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: accNumberController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Account No'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -912,22 +925,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              getTranslated(context, 'Branch') ,
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: branchController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Branch'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -939,22 +955,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Account Type",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: acctypeController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Account Type'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -978,22 +997,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              getTranslated(context, 'City'),
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: cityController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'City'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -1053,7 +1075,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Wallet Information",
+                                        getTranslated(context, 'Wallet Information'),
                                         style: TextStyle(
                                             fontSize: 20, color: SecondaryColor),
                                         textAlign: TextAlign.left,
@@ -1083,7 +1105,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                 size: 14,
                                                 color: Colors.white,
                                               ),
-                                              Text("Add",style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: Colors.white),),
                                             ],
                                           ),
                                         ),
@@ -1094,7 +1116,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                 ],
                               ),
                             ),
-                            ListView.builder(
+                                  ListView.builder(
                               controller: listSlide,
                               shrinkWrap: true,
                               itemCount: dealerWalletList.length,
@@ -1129,7 +1151,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Wallet Name: ",
+                                                      getTranslated(context, 'Wallet Name')+" :",
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
@@ -1159,13 +1181,13 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Wallet No.",
+                                                      getTranslated(context, 'Wallet No'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     Text(
-                                                      "Wallet Holder",
+                                                      getTranslated(context, 'Wallet Holder'),
                                                       style: TextStyle(
                                                         fontSize: 10,),
                                                       textAlign: TextAlign.right,
@@ -1224,7 +1246,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                   ],
                                 );
                               },
-                            ),
+                            )
                           ],
                         ),
                       ),
@@ -1270,7 +1292,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Add Wallet",
+                                        getTranslated(context, 'Add Wallet'),
                                         style: TextStyle(
                                             fontSize: 20, color: SecondaryColor),
                                         textAlign: TextAlign.left,
@@ -1286,11 +1308,12 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                           padding: EdgeInsets.all(0),
                                           onPressed: () {
                                             setState(() {
-                                              editbtn2 = true;
-                                              savebtn2 = false;
+
 
                                               dealerAddBankWallet(walletNameController.text, walletNumberController.text,
                                                   walletHolderController.text);
+                                              editbtn2 = true;
+                                              savebtn2 = false;
 
                                             });
                                           },
@@ -1330,25 +1353,27 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "wallet Holder Name",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
 
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: walletHolderController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'wallet Holder Name'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
-
                                               ),
                                             ),
                                           ],
@@ -1371,22 +1396,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Wallet No",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: walletNumberController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Wallet No'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -1398,22 +1426,25 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Wallet Name",
-                                              style: TextStyle(
-                                                fontSize: 10,),
-                                              textAlign: TextAlign.left,
-                                            ),
                                             Container(
-                                              height: 30,
-                                              child: TextField(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
                                                 controller: walletNameController,
                                                 style: TextStyle(
                                                     fontSize: 16,
-                                                    color: Colors.black
-                                                ),
+                                                    color: Colors.black),
                                                 decoration: InputDecoration(
-                                                  contentPadding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10,),
+                                                  labelText: getTranslated(
+                                                      context, 'Wallet Name'),
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
                                                 ),
                                               ),
                                             ),

@@ -788,7 +788,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                                         CrossAxisAlignment.end,
                                                     children: [
                                                       Text(
-                                                        "Old Credit"
+                                                        getTranslated(context, 'Old Credit')
                                                             .toUpperCase(),
                                                         style: TextStyle(
                                                             fontSize: 12),

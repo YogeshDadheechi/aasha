@@ -135,7 +135,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text("Pre Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                            Text(getTranslated(context, 'Pre Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                             SizedBox(height: 1,),
                                             Text(usetoken[index]["RemainTokenPre"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.left,)
                                           ],
@@ -156,7 +156,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
                                         alignment: Alignment.center,
                                         child: Column(
                                           children: [
-                                            Text("Use Token".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                            Text(getTranslated(context, 'Use Token'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                             SizedBox(height: 1,),
                                             Text(usetoken[index]["usedtoken"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],
@@ -178,7 +178,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            Text("Post Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                            Text(getTranslated(context, 'Post Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                             SizedBox(height: 1,),
                                             Text(usetoken[index]["RemainTokenPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],
@@ -255,7 +255,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
                                 children: [
 
                                   Text(
-                                    'Transaction Date',
+                                    getTranslated(context, 'Transaction Date'),
                                     style: TextStyle(fontSize: 16),
                                   ),
 

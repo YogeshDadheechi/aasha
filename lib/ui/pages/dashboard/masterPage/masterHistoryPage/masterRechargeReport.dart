@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
@@ -290,7 +291,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.3, 0),
-                child: Text("Recharge History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'Recharge History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -337,7 +338,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Consumer Number",
+                                            labelText: getTranslated(context, 'Search By Consumer Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -360,7 +361,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                            labelText: "Select Status",
+                                            labelText: getTranslated(context, 'Select Status'),
                                             hintStyle: TextStyle(color: Colors.white),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
@@ -601,7 +602,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
                       child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
@@ -615,16 +616,15 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                       ListView.builder(
                         controller: _controllerList,
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(left: 8,right: 8),
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
                           return (index == items.length ) ?
                           originalItems.length > 20 ? Container(
-                            margin: EdgeInsets.only(left: 15,right: 15),
-                            color: PrimaryColor.withOpacity(0.08),
-                            child: FlatButton(
-                              child: Text("Load More",style: TextStyle(color: Colors.black),),
+                            child: MainButton(
+                             btnText: getTranslated(context, 'Load More'),
+                              color: SecondaryColor,
                               onPressed: () {
                                 setState(() {
                                   if((present + perPage )> originalItems.length) {
@@ -642,6 +642,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                           )
                               :
                           ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
                             textColor: Colors.black,
                             title: Column(
@@ -658,6 +659,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                       )
                                     ],
                                   ),
+                                  margin: EdgeInsets.only(top: 8),
                                   child: Container(
                                     margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                         top: 0.5,bottom: 0.5),
@@ -768,7 +770,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                         ],
                                                       ),
                                                       SizedBox(height: 1,),
-                                                      Text("Amount \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
+                                                      Text(getTranslated(context, 'Amount') +"\u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
                                                     ],
                                                   ),
                                                 ),
@@ -790,7 +792,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("D " +items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
+                                                      Text(getTranslated(context, 'Date') + items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
 
                                                     ],
                                                   ),
@@ -802,7 +804,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
-                                                    Text("My Earn \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
+                                                    Text(getTranslated(context, 'My Earn') + " \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
                                                     Icon(Icons.arrow_drop_down_sharp)
                                                   ],
                                                 ),
@@ -835,7 +837,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                         )
                                       ],
                                     ),
-                                    margin: EdgeInsets.only(left: 15,right: 15,top: 0,bottom: 10),
+                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
                                     child: Container(
                                       margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                           top: 0.5,bottom: 0.5),
@@ -859,7 +861,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
                                                               Text(
-                                                                "Requst ID ".toUpperCase(),
+                                                                getTranslated(context, 'Requst ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
                                                               SizedBox(height: 1,),
@@ -875,7 +877,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                             children: [
                                                               Text(
-                                                                "Operator ID ".toUpperCase(),
+                                                                getTranslated(context, 'Operator ID'),
                                                                 style: TextStyle(fontSize: 12),
                                                                 overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                               SizedBox(height: 1,),
@@ -921,7 +923,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                           alignment: Alignment.center,
                                                           child: Column(
                                                             children: [
-                                                              items[index]["Creditamount"] == 0.0 ? Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                              items[index]["Creditamount"] == 0.0 ? Text(getTranslated(context, 'Debit') + "\u{20B9}",style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                               SizedBox(height: 1,),
                                                               items[index]["Creditamount"] == 0.0 ? Text("\u{20B9} "+items[index]["Debitamount"].toString(),textAlign: TextAlign.right,) : Text("\u{20B9} "+items[index]["Creditamount"].toString(),textAlign: TextAlign.right,)
                                                             ],

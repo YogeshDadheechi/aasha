@@ -320,7 +320,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Expanded(
-                                  child: Text('Dispute Reason'.toUpperCase(),
+                                  child: Text(getTranslated(context, 'Dispute Reason'),
                                     style: TextStyle(color: Colors.white,fontSize: 20),
                                     textAlign: TextAlign.left,
                                   ),
@@ -346,11 +346,11 @@ class _RechargehistoryState extends State<Rechargehistory> {
                           InputTextField(
                             controller: disposecomm,
                             errorText: _validate ? '' : null,
-                            hint: "Enter Dispute Reason",
-                            label: "Enter Dispute Reason",
+                            hint: getTranslated(context, 'Enter Dispute Reason'),
+                            label: getTranslated(context, 'Enter Dispute Reason'),
                             obscureText: false,
                           ),
-                          Text("*Dispute Reason is Required*",style: TextStyle(color: Colors.red),),
+                          Text(getTranslated(context, 'Dispute Reason is Required'),style: TextStyle(color: Colors.red),),
                           Align(
                             alignment: Alignment.centerRight,
                             child: Container(
@@ -358,7 +358,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               width: 120,
                               child: MainButton(
                                 color: SecondaryColor,
-                                btnText: "Submit",
+                                btnText:getTranslated(context, 'Submit'),
                                 style: TextStyle(color: Colors.white),
                                 onPressed: (){
 
@@ -423,7 +423,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
             title: Align(
                 alignment:  Alignment(-.3, 0),
-                child: Text("Recharge History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'Recharge History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -470,7 +470,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
-                                            labelText: "Search By Consumer Number",
+                                            labelText: getTranslated(context, 'Search By Consumer Number'),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
                                           maxLength: 10,
@@ -493,7 +493,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
-                                            labelText: "Select Status",
+                                            labelText: getTranslated(context, 'Select Status'),
                                             hintStyle: TextStyle(color: Colors.white),
                                             labelStyle: TextStyle(color: Colors.white),
                                           ),
@@ -531,7 +531,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                 statuss = "FAILED";
                                               });
                                             }
-
 
                                           },
                                         ),
@@ -733,7 +732,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                     ),
                   ),
                   content: originalItems.length == 0 ? Container(
-                    margin: EdgeInsets.only(top: 20),
+                    margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                     child: Center(
                       child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
                           fontSize: 20,
@@ -755,7 +754,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                           margin: EdgeInsets.only(left: 0,right: 0,top: 20),
                           color: SecondaryColor,
                           child: FlatButton(
-                            child: Text("Load More",style: TextStyle(color: Colors.white),),
+                            child: Text(getTranslated(context, 'Load More'),style: TextStyle(color: Colors.white),),
                             onPressed: () {
                               setState(() {
                                 if((present + perPage )> originalItems.length) {
@@ -902,7 +901,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                   ],
                                                 ),
                                                 SizedBox(height: 1,),
-                                                Text("Amount \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
+                                                Text(getTranslated(context, 'Amount') +" \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
                                               ],
                                             ),
                                           ),
@@ -924,7 +923,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Date & Time".toUpperCase(),textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
+                                                Text(getTranslated(context, 'Date & Time'),textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
                                                 SizedBox(height: 3,),
                                                 Text(items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
 
@@ -938,7 +937,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                             crossAxisAlignment: CrossAxisAlignment.end,
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Text("My Earn".toUpperCase(),textAlign: TextAlign.start,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
+                                              Text(getTranslated(context, 'My Earn'),textAlign: TextAlign.start,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
                                               Row(
                                                 children: [
                                                   Text("\u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.end,),
@@ -1007,7 +1006,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                           crossAxisAlignment: CrossAxisAlignment.start,
                                                           children: [
                                                             Text(
-                                                              "Requst ID ".toUpperCase(),
+                                                              getTranslated(context, 'Requst ID'),
                                                               style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
                                                               overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
                                                             SizedBox(height: 2,),
@@ -1024,7 +1023,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                           crossAxisAlignment: CrossAxisAlignment.end,
                                                           children: [
                                                             Text(
-                                                              "Operator ID ".toUpperCase(),
+                                                              getTranslated(context, 'Operator ID'),
                                                               style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
                                                               overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                             SizedBox(height: 2,),
@@ -1070,7 +1069,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                         alignment: Alignment.center,
                                                         child: Column(
                                                           children: [
-                                                            items[index]["Creditamount"] == 0.0 ? Text("Debit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            items[index]["Creditamount"] == 0.0 ? Text(getTranslated(context, 'Debit') + "\u{20B9}",style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,) : Text("Credit \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                             SizedBox(height: 2,),
                                                             items[index]["Creditamount"] == 0.0 ? Text("\u{20B9} "+items[index]["Debitamount"].toString(),textAlign: TextAlign.right,) : Text("\u{20B9} "+items[index]["Creditamount"].toString(),textAlign: TextAlign.right,)
                                                           ],

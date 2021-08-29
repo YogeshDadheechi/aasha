@@ -228,8 +228,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                   title: status,
                   icon: Icons.dangerous,
                   onpress: (){
-                    Navigator.of(context).pop();
-                    },
+                    Navigator.of(context).pop();},
                 );
 
               });

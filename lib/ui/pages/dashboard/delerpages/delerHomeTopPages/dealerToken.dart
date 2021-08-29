@@ -213,8 +213,8 @@ class _DealerTokenState extends State<DealerToken> {
     Color color = PrimaryColor;
     return SimpleAppBarWidget(
       title: LeftAppBar(
-        topText: "Purchase Use Token",
-        selectedItemName: "Now Remain",
+        topText: getTranslated(context, 'Purchase Use Token'),
+        selectedItemName: getTranslated(context, 'Now Remain'),
         sellName: remainToken.toString(),
       ),
 
@@ -264,7 +264,7 @@ class _DealerTokenState extends State<DealerToken> {
                               right: 16,
                               top: 14.5,
                               bottom: 14.5),
-                          hintText: "Enter Token",
+                          hintText: getTranslated(context, 'Enter Token'),
                           labelStyle: labelStyle,
                           fillColor: Colors.white,
                           hintStyle: labelStyle,
@@ -343,7 +343,7 @@ class _DealerTokenState extends State<DealerToken> {
                             visible: onTap,
                             maintainSize: false,
                             child: Text(
-                              "Go To Purchase".toUpperCase(),
+                              getTranslated(context, 'Go To Purchase'),
                               style: TextStyle(color: Colors.white),
                             ),
                           ),
@@ -395,12 +395,12 @@ class _DealerTokenState extends State<DealerToken> {
                                   Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Purchased Token".toUpperCase(),
+                                    getTranslated(context, 'Purchased Token'),
                                     style: tabTextStyle2,
                                   ),
                                 ],
                               ):Text(
-                                "Purchased Token".toUpperCase(),
+                                getTranslated(context, 'Purchased Token'),
                                 style: tabTextStyle,
                               ),
                             ),
@@ -429,11 +429,11 @@ class _DealerTokenState extends State<DealerToken> {
                                   Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                   SizedBox(width: 2,),
                                   Text(
-                                    "Used Token".toUpperCase(),
+                                    getTranslated(context, 'Used Token'),
                                     style: tabTextStyle2,
                                   ),
                                 ],
-                              ): Text("Used Token".toUpperCase(),
+                              ): Text(getTranslated(context, 'Used Token'),
                                 style: tabTextStyle,
                               ),
                             ),

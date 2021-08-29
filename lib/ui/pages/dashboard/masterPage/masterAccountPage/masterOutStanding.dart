@@ -111,7 +111,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("OutStanding",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'OutStanding'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -181,7 +181,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                                   child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Firm Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'FirmName'),style: TextStyle(fontSize: 10,),),
                                                         Text (masterInfoReport[index]["FarmName"] == null ? "....." :masterInfoReport[index]["FarmName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                 ),
@@ -219,7 +219,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
-                                                      Text("Credit",style: TextStyle(fontSize: 10),),
+                                                      Text(getTranslated(context, 'Credit'),style: TextStyle(fontSize: 10),),
                                                       Text("\u{20B9} " + masterInfoReport[index]["cr"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["cr"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                     ],
                                                   ),

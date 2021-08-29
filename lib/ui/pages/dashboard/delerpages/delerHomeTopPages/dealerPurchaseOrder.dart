@@ -347,7 +347,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                   margin: EdgeInsets.only(top: 10),
                   child: Center(
                       child: Text(
-                        "Add Main Wallet",
+                        getTranslated(context, 'Add Main Wallet'),
                         style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
                       )),
                 ),
@@ -358,7 +358,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Available Main Wallet Balance ",
+                          getTranslated(context, 'Available Main Wallet Balance'),
                           style: TextStyle(
                             fontSize: 14,
                           ),
@@ -403,7 +403,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                 ),
                 Container(
                     child: MainButton(
-                      btnText: "Add Money",
+                      btnText: getTranslated(context, 'Add Money'),
                       onPressed: (){
 
                         var g = amountController.text;
@@ -447,7 +447,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 2,right: 2),
-                          child: Text("Charges Information"),),
+                          child: Text(getTranslated(context, 'Charges Information')),),
                         Expanded(
                           child: Container(
                             height: 1,
@@ -463,58 +463,58 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                     children: [
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "UPI",
+                        text: getTranslated(context, 'UPI'),
                         text3:Text("% "+upi.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "QR Code",
+                        text: getTranslated(context, 'QR Code'),
                         text3:Text("% "+upi.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Credit Card",
+                        text: getTranslated(context, 'Credit Card'),
                         text3:Text("% "+creditcard.toString()) ,
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Debit Card Upto 2000",
+                        text: getTranslated(context, 'Debit Card'),
                         text3:Text("% "+debitupto.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Debit Card Above 2000",
+                        text: getTranslated(context, 'Debit Card Above'),
                         text3:Text("% "+debitabove.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Prepaid Card",
+                        text: getTranslated(context, 'Prepaid Card'),
                         text3:Text("% "+prepaidupto.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "International Card",
+                        text: getTranslated(context, 'International Card'),
                         text3: Text("% "+internationalcard.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Rupay Card",
+                        text: getTranslated(context, 'Rupay Card'),
                         text3: Text("Free"),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Amax Card",
+                        text: getTranslated(context, 'Amax Card'),
                         text3: Text("% "+amex.toString()),
                       ),
 
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Net Banking",
+                        text: getTranslated(context, 'Net Banking'),
                         text3:Text("% "+netbanking.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
-                        text: "Wallets",
+                        text: getTranslated(context, 'Wallets'),
                         text3: Text("% "+wallet.toString()),
                       ),
                       SizedBox(height: 5,),
@@ -727,7 +727,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Hold Amount",
+                          getTranslated(context, 'Hold Amount'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8,
@@ -792,7 +792,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Pos Wallet",
+                        getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8,

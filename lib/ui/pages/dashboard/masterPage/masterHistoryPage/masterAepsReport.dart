@@ -227,7 +227,7 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Dealer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Dealer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -318,8 +318,8 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text( "Name :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'Name') +" : " +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -363,7 +363,7 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(getTranslated(context, 'Name')  +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -483,7 +483,7 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("AEPS Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'AEPS Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
@@ -716,7 +716,7 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
                                                         Text(getTranslated(context, 'Name') ,style: TextStyle(fontSize: 10,),),
-                                                        Text (delHistory[index]["retailername"] == "" ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                        Text (delHistory[index]["retailername"] == null ? "....." :delHistory[index]["retailername"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                 ],
                                               ),
@@ -746,12 +746,12 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "Sender NO.",
+                                                      getTranslated(context, 'Sender No'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 10),
                                                       textAlign: TextAlign.left,
                                                     ),
-                                                    Text(delHistory[index]["senderno"].toString(),
+                                                    Text(delHistory[index]["senderno"]==null ? "...":delHistory[index]["senderno"].toString(),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,
                                                       style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
@@ -798,7 +798,7 @@ class _MasterAepsReportState extends State<MasterAepsReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Net Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Net Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["totalamount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),

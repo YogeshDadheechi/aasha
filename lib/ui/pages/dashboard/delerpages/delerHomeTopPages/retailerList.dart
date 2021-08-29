@@ -161,7 +161,7 @@ class _RetailerListState extends State<RetailerList> {
                             offset: Offset(.0,.0),)
                           ],
                         ),
-                        margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                        margin: EdgeInsets.only(left: 8, right: 10, top: 5, bottom: 0),
                         child: Column(
                           children: [
                             Container(
@@ -174,103 +174,107 @@ class _RetailerListState extends State<RetailerList> {
                               ),
                               child: Column(
                                 children: [
-                                  Stack(
-                                    fit: StackFit.loose,
-                                    alignment: Alignment.center,
+                                  Row(
                                     children: [
-                                      Row(
+                                      Expanded(child: Stack(
+                                        fit: StackFit.loose,
+                                        alignment: Alignment.center,
                                         children: [
-                                          Container(
-                                            margin: EdgeInsets.only(left: 5,top: 4, right: 0, bottom: 0),
-                                            child: Container(
-                                              child: Stack(
-                                                fit: StackFit.loose,
-                                                alignment: Alignment.center,
+                                          Row(
+                                            children: [
+                                              Container(
+                                                margin: EdgeInsets.only(left: 5,top: 4, right: 0, bottom: 0),
+                                                child: Container(
+                                                  child: Stack(
+                                                    alignment: Alignment.center,
+                                                    children: [
+                                                      Container(
+                                                        height: 30,
+                                                        width: 30,
+                                                        child: ClipRRect(
+                                                          borderRadius:
+                                                          BorderRadius.circular(50),
+                                                          child: Image(
+                                                            fit: BoxFit.cover,
+                                                            image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
+                                                                : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                            width: 20,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Positioned(
+                                                        top: 1,
+                                                        right: 0,
+                                                        child: Container(
+                                                            decoration:BoxDecoration(
+                                                              borderRadius: BorderRadius.all(Radius.circular(100),),
+                                                              color: Colors.white,
+                                                            ),
+                                                            child: retailerlist[index]["Status"] == "Y" ? Icon(
+                                                              Icons.check_circle,
+                                                              color: Colors.green,
+                                                              size: 10,
+                                                            )
+                                                                : Icon(Icons.cancel, color: Colors.red, size: 10,)
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
+                                                  retailerlist[index]["Status"] == "Y" ?
                                                   Container(
-                                                    height: 30,
-                                                    width: 30,
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                      BorderRadius.circular(50),
-                                                      child: Image(
-                                                        fit: BoxFit.cover,
-                                                        image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                            : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
-                                                        width: 20,
+                                                    padding: EdgeInsets.only(top: 5),
+                                                    width: 250,
+                                                    alignment: Alignment.center,
+                                                    child: Text(retailerlist[index]["firmName"].toString(),
+                                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold,
                                                       ),
                                                     ),
-                                                  ),
-                                                  Positioned(
-                                                    top: 1,
-                                                    right: 0,
-                                                    child: Container(
-                                                        decoration:BoxDecoration(
-                                                          borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                          color: Colors.white,
-                                                        ),
-                                                        child: retailerlist[index]["Status"] == "Y" ? Icon(
-                                                          Icons.check_circle,
-                                                          color: Colors.green,
-                                                          size: 10,
-                                                        )
-                                                            : Icon(Icons.cancel, color: Colors.red, size: 10,)
+                                                  )
+                                                      : Container(
+                                                    width: 290,
+                                                    alignment: Alignment.center,
+                                                    child: Text(retailerlist[index]["firmName"].toString(),
+                                                      textAlign: TextAlign.center,
+                                                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,),
                                                     ),
                                                   ),
                                                 ],
                                               ),
-                                            ),
-                                          ),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              retailerlist[index]["Status"] == "Y" ?
-                                              Container(
-                                                padding: EdgeInsets.only(top: 5),
-                                                width: 300,
-                                                alignment: Alignment.center,
-                                                child: Text(retailerlist[index]["firmName"].toString(),
-                                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              )
-                                                  : Container(
-                                                width: 290,
-                                                alignment: Alignment.center,
-                                                child: Text(retailerlist[index]["firmName"].toString(),
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,),
-                                                ),
-                                              ),
                                             ],
                                           ),
+                                          retailerlist[index]["Status"] == "Y" ?
+                                          Container(
+                                            transform: Matrix4.translationValues(0.0, -18, 0.0),
+                                            alignment: Alignment.center,
+                                            width: 80,
+                                            decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(50),
+                                                border: Border.all(width: 1, color: Colors.white),
+                                                color: Colors.green),
+                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                            ),
+                                          )
+                                              : Container(
+                                            transform: Matrix4.translationValues(0.0, -18, 0.0),
+                                            alignment: Alignment.center,
+                                            width: 80,
+                                            decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(50),
+                                                border: Border.all(width: 1, color: Colors.white),
+                                                color: Colors.red),
+                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                            ),
+                                          ),
                                         ],
-                                      ),
-                                      retailerlist[index]["Status"] == "Y" ?
-                                      Container(
-                                        transform: Matrix4.translationValues(0.0, -18, 0.0),
-                                        alignment: Alignment.center,
-                                        width: 80,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
-                                            color: Colors.green),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
-                                        ),
-                                      )
-                                          : Container(
-                                        transform: Matrix4.translationValues(0.0, -18, 0.0),
-                                        alignment: Alignment.center,
-                                        width: 80,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
-                                            color: Colors.red),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
-                                        ),
-                                      ),
+                                      ),)
                                     ],
-                                  ),
+                                  )
+
                                 ],
                               ),
                             ),
@@ -299,7 +303,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Main Wallet',
+                                              getTranslated(context, 'Main Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -334,7 +338,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Pos Wallet',
+                                              getTranslated(context, 'Pos Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -365,7 +369,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Hold Amount',
+                                              getTranslated(context, 'Hold Amount'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -399,7 +403,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Outstanding',
+                                              getTranslated(context, 'Outstanding'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -428,7 +432,7 @@ class _RetailerListState extends State<RetailerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Retailer Name',
+                                    getTranslated(context, 'Retailer Name'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -453,7 +457,7 @@ class _RetailerListState extends State<RetailerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Registered Mobile',
+                                    getTranslated(context, 'Registered Mobile'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -493,7 +497,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Email',
+                                      getTranslated(context, 'Email'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -519,7 +523,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Join Date',
+                                      getTranslated(context, 'Join Date'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -544,7 +548,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'State',
+                                      getTranslated(context, 'State'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -569,7 +573,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'District',
+                                      getTranslated(context, 'District'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -594,7 +598,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Full Address',
+                                      getTranslated(context, 'Full Address'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Container(
@@ -726,7 +730,7 @@ class _RetailerListState extends State<RetailerList> {
                             offset: Offset(.0,.0),)
                           ],
                         ),
-                        margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
+                        margin: EdgeInsets.only(left: 8, right: 8, top: 5, bottom: 0),
                         child: Column(
                           children: [
                             Container(
@@ -820,7 +824,7 @@ class _RetailerListState extends State<RetailerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.green),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       )
                                           : Container(
@@ -831,7 +835,7 @@ class _RetailerListState extends State<RetailerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.red),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       ),
                                     ],
@@ -864,7 +868,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Main Wallet',
+                                              getTranslated(context, 'Main Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -899,7 +903,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Pos Wallet',
+                                              getTranslated(context, 'Pos Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -930,7 +934,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Hold Amount',
+                                              getTranslated(context, 'Hold Amount'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -964,7 +968,7 @@ class _RetailerListState extends State<RetailerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Outstanding',
+                                              getTranslated(context, 'Outstanding'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -993,7 +997,7 @@ class _RetailerListState extends State<RetailerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Retailer Name',
+                                    getTranslated(context, 'Retailer Name'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -1018,7 +1022,7 @@ class _RetailerListState extends State<RetailerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Registered Mobile',
+                                    getTranslated(context, 'Registered Mobile'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -1058,7 +1062,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Email',
+                                      getTranslated(context, 'Email'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1084,7 +1088,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Join Date',
+                                      getTranslated(context, 'Join Date'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1109,7 +1113,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'State',
+                                      getTranslated(context, 'State'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1134,7 +1138,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'District',
+                                      getTranslated(context, 'District'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1159,7 +1163,7 @@ class _RetailerListState extends State<RetailerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Full Address',
+                                      getTranslated(context, 'Full Address'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Container(

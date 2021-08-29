@@ -224,7 +224,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Recharge & Utility",style: style,),
+                                              Text(getTranslated(context, 'Recharge Utility'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -247,7 +247,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Aeps & Aadhar",style: style,),
+                                              Text(getTranslated(context, 'Aeps & Aadhar'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -270,7 +270,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Money Transfer",style: style,),
+                                              Text(getTranslated(context, 'Money Transfer'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -321,7 +321,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Pos ATM",textAlign: TextAlign.center,style: style,),
+                                              Text(getTranslated(context, 'Pos ATM'),textAlign: TextAlign.center,style: style,),
                                             ],
                                           ),
                                         ),
@@ -345,7 +345,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("PanCard",style: style,),
+                                              Text(getTranslated(context, 'pancard'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -373,7 +373,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Travel",style: style,),
+                                              Text(getTranslated(context, 'Travel'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -420,7 +420,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Other",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'Other'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -445,15 +445,15 @@ class _DealerHistoryState extends State<DealerHistory> {
                                 )));
 
                               },
-                              btnText: check ? "Recharge utility History":
-                              check1 ? "Aeps Aadhar History":
-                              check2 ? "Money Transfer History":
-                              check3 ? "Add Money History":
-                              check4 ? "Travel History":
-                              check5 ? "PanCard History":
-                              check6 ? "Pos ATM History":
-                              check7 ? "Security History":
-                              check8 ? "Others History": "Recharge History",
+                              btnText: check ? getTranslated(context, 'Recharge Utility History'):
+                              check1 ? getTranslated(context, 'Aeps Aadhar History'):
+                              check2 ? getTranslated(context, 'Money Transfer History'):
+                              check3 ? getTranslated(context, 'Add Money History'):
+                              check4 ? getTranslated(context, 'Travel History'):
+                              check5 ? getTranslated(context, 'Pan Card History'):
+                              check6 ? getTranslated(context, 'Pos ATM History'):
+                              check7 ? getTranslated(context, 'Security History'):
+                              check8 ? getTranslated(context, 'Others History'): getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

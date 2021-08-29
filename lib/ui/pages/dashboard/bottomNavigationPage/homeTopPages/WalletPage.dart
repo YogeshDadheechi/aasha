@@ -191,7 +191,7 @@ class _UserInputPageState extends State<UserInputPage>
                               child: Image.asset('assets/pngImages/wallets.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Wallet",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Wallet'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),

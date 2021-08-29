@@ -50,7 +50,7 @@ class _LoginInformationState extends State<LoginInformation> {
   String spStatus = "100";
 
   DateTime selectedDate = DateTime.now();
-  DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 5));
+  DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
@@ -532,8 +532,15 @@ class _LoginInformationState extends State<LoginInformation> {
                   content: Column(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      dataload ? DoteLoader() : ListView.builder(
+                    children: [inforeport.length == 0 ? Container(
+                  margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                  child: Center(
+                    child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold
+                    ),),
+                  ),
+                ) : ListView.builder(
                           controller: _controllerList,
                           shrinkWrap: true,
                           scrollDirection: Axis.vertical,
@@ -617,7 +624,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                                   .start,
                                                               children: [
                                                                 Text(
-                                                                  "Location/City",
+                                                                  getTranslated(context, 'Location/City'),
                                                                   style: TextStyle(
                                                                       fontSize:
                                                                       11,
@@ -632,7 +639,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                                     : inforeport[index]["City1"] ==
                                                                     null
                                                                     ? Text(
-                                                                  "Unknown location",
+                                                                  getTranslated(context, 'Unknown location'),
                                                                   style: TextStyle(
                                                                       color: PrimaryColor),)
                                                                     : Text(
@@ -654,7 +661,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                     Column(
                                                       children: [
                                                         Text(
-                                                          "Login By",
+                                                          getTranslated(context, 'Login By'),
                                                           style: TextStyle(
                                                               fontSize: 11,
                                                               color:
@@ -694,7 +701,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                                   children: [
-                                                    Text("Login Time",
+                                                    Text(getTranslated(context, 'Login Time'),
                                                       style: TextStyle(
                                                           color: PrimaryColor),),
                                                     inforeport[index]["Currentlogin"] ==

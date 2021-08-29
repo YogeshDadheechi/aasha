@@ -169,14 +169,14 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                      "TOKEN",
+                                                      getTranslated(context, 'TOKEN'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 12),
                                                       textAlign: TextAlign.left,
                                                     ),
                                                     SizedBox(height: 1,),
                                                     Text(
-                                                      'QTY',
+                                                      getTranslated(context, 'QTY'),
                                                       overflow: TextOverflow.ellipsis,
                                                       maxLines: 1,
                                                       style: TextStyle(fontWeight: FontWeight.bold),
@@ -203,7 +203,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                         alignment: Alignment.center,
                                         child: Column(
                                           children: [
-                                            Text("Token Prize".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                            Text(getTranslated(context, 'Token Prize'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                             SizedBox(height: 1,),
                                             Text(purchasetoken[index]["TotalTokenValue"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],
@@ -224,7 +224,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            Text("Total Amount".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                            Text(getTranslated(context, 'Total Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                             SizedBox(height: 1,),
                                             Text(purchasetoken[index]["TotalDebit"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],
@@ -246,7 +246,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                   children: [
 
                                     Text(
-                                      'Transaction Date',
+                                      getTranslated(context, 'Transaction Date'),
                                       style: TextStyle(fontSize: 16),
                                     ),
 
@@ -283,7 +283,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text("Pre Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                            Text(getTranslated(context, 'Pre Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                             SizedBox(height: 1,),
                                             Text(purchasetoken[index]["DealerPre"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.left,)
                                           ],
@@ -297,7 +297,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                         alignment: Alignment.center,
                                         child: Column(
                                           children: [
-                                            Text("Add Token".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                            Text(getTranslated(context, 'Add Token').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                             SizedBox(height: 1,),
                                             Text('1',style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],
@@ -312,7 +312,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            Text("Post Stock".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                            Text(getTranslated(context, 'Post Stock'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                             SizedBox(height: 1,),
                                             Text(purchasetoken[index]["DealerPost"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                           ],

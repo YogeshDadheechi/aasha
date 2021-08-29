@@ -164,21 +164,21 @@ class _AppSettingsState extends State<AppSettings> {
 
       if(typee == "ALLOFF"){
 
-        printType = "LoginSecurity OFF";
+        printType = getTranslated(context, 'LoginSecurity OFF');
       }else if(typee == "OTP"){
 
-        printType = "OneTime Password";
+        printType = getTranslated(context, 'OneTime Password');
 
       }else if(typee == "PERDAY"){
 
-        printType = "Day PassCode";
+        printType = getTranslated(context, 'Day PassCode');
 
       }else if(typee == "WEAKS"){
 
-        printType = "Week PassCode";
+        printType = getTranslated(context, 'Week PassCode');
       }else if(typee == "MONTHS"){
 
-        printType = "Month PassCode";
+        printType = getTranslated(context, 'Month PassCode');
       }
 
 
@@ -275,7 +275,8 @@ class _AppSettingsState extends State<AppSettings> {
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       });
-    });
+    }
+    );
 
     print(response);
 
@@ -408,7 +409,7 @@ class _AppSettingsState extends State<AppSettings> {
                                       Container(
 
                                         child: Text(
-                                          "Manage Login Security",
+                                          getTranslated(context, 'Manage Login Security'),
                                           style: TextStyle(
                                               fontSize: 18, color: Colors.white),
                                         ),
@@ -471,7 +472,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                     visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? "Daily Passcode" :printType,
+                                                Text(printType == null ? getTranslated(context, 'Daily Passcode') :printType,
                                                   style:style,
                                                 ),
                                               ],
@@ -529,7 +530,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                   visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? "Weekly Passcode" :printType,
+                                                Text(printType == null ? getTranslated(context, 'Weekly Passcode') :printType,
                                                   style: style,
                                                 ),
                                               ],
@@ -589,7 +590,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                     visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? "Monthly Passcode" :printType,
+                                                Text(printType == null ? getTranslated(context, 'Monthly Passcode') :printType,
                                                   style:style,
                                                 ),
                                               ],
@@ -648,7 +649,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                     visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? "One Time Password" :printType,
+                                                Text(printType == null ? getTranslated(context, 'One Time Password') :printType,
                                                     style:style
                                                 ),
                                               ],
@@ -710,7 +711,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                     visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? "Login Security Off" :printType,
+                                                Text(printType == null ? getTranslated(context, 'Login Security Off') :printType,
                                                   style:style,
                                                 ),
                                               ],
@@ -726,7 +727,7 @@ class _AppSettingsState extends State<AppSettings> {
                             Container(
                               padding: EdgeInsets.only(left: 25,right: 25,bottom: 12),
                               child: Text(
-                                "Dear Retailer, We are very concerned about your safety, please take advantage of the protective features, it is for your own safety.",
+                                getTranslated(context, 'usermsg'),
                                 style: TextStyle(color: Colors.white,fontSize: 10.5),
                                 textAlign: TextAlign.justify,
 
@@ -773,11 +774,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                 Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                                 SizedBox(width: 2,),
                                                 Text(
-                                                  "Change Password".toUpperCase(),
+                                                  getTranslated(context, 'Change Password'),
                                                   style: tabTextStyle,
                                                 ),
                                               ],
-                                            ): Text("Change Password".toUpperCase(),
+                                            ): Text(getTranslated(context, 'Change Password'),
                                               style: tabTextStyle,
                                             ),
                                           ),
@@ -808,12 +809,12 @@ class _AppSettingsState extends State<AppSettings> {
                                               Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                               SizedBox(width: 2,),
                                               Text(
-                                                "Change Pin".toUpperCase(),
+                                                getTranslated(context, 'Change Pin'),
                                                 style: tabTextStyle,
                                               ),
                                             ],
                                           ):Text(
-                                            "Change Pin".toUpperCase(),
+                                            getTranslated(context, 'Change Pin'),
                                             style: tabTextStyle,
                                           ),
                                         ),
@@ -840,12 +841,12 @@ class _AppSettingsState extends State<AppSettings> {
                                               Icon(Icons.check_circle,size: 18,color: Colors.white,),
                                               SizedBox(width: 2,),
                                               Text(
-                                                "Forgot Pin".toUpperCase(),
+                                                getTranslated(context, 'Forgot Pin'),
                                                 style: tabTextStyle,
                                               ),
                                             ],
                                           ):Text(
-                                            "Forgot Pin".toUpperCase(),
+                                            getTranslated(context, 'Forgot Pin'),
                                             style: tabTextStyle,
                                           ),
                                         ),
@@ -886,13 +887,13 @@ class _AppSettingsState extends State<AppSettings> {
                                       Column(
                                         children: [
                                           SizedBox(height: 4,),
-                                          Text("Login Platform",textAlign: TextAlign.center,style: TextStyle(fontSize: 20,),),
+                                          Text(getTranslated(context, 'Login Platform'),textAlign: TextAlign.center,style: TextStyle(fontSize: 20,),),
 
                                           SizedBox(height: 5,),
                                           Divider(height: 0.5,color: PrimaryColor,thickness: 1),
                                           SizedBox(height: 5,),
 
-                                          Text("The following login platforms are available to you for security. You need to change login platform then please call customer care.",overflow: TextOverflow.clip,textAlign: TextAlign.justify,style: TextStyle(fontSize: 14),)
+                                          Text(getTranslated(context, 'loginPlateMsg'),overflow: TextOverflow.clip,textAlign: TextAlign.justify,style: TextStyle(fontSize: 14),)
                                         ],
                                       ),
                                       SizedBox(height: 10,),
@@ -920,7 +921,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               ),
                                                               child: Column(
                                                                 children: [
-                                                                  Text("App Login Permission",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                                  Text(getTranslated(context, 'App Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                                   SizedBox(
                                                                     height: 2 ,
                                                                   ),
@@ -953,7 +954,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                 ),
                                                                                 Container(
                                                                                   child: Text(
-                                                                                    "Enable".toUpperCase(),
+                                                                                    getTranslated(context, 'Enabled'),
                                                                                     style: TextStyle(
                                                                                         fontWeight: FontWeight.normal),
                                                                                   ),
@@ -988,7 +989,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               ),
                                                               child: Column(
                                                                 children: [
-                                                                  Text("App Login Permission",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                                  Text(getTranslated(context, 'App Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                                   SizedBox(
                                                                     height: 2 ,
                                                                   ),
@@ -1021,7 +1022,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                 ),
                                                                                 Container(
                                                                                   child: Text(
-                                                                                    "Disabled".toUpperCase(),
+                                                                                    getTranslated(context, 'Disabled'),
                                                                                     style: TextStyle(
                                                                                         fontWeight: FontWeight.normal),
                                                                                   ),
@@ -1065,7 +1066,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
-                                                                  Text("Web Login Permission",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                                  Text(getTranslated(context, 'Web Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                                   SizedBox(
                                                                     height: 2 ,
                                                                   ),
@@ -1098,7 +1099,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                 ),
                                                                                 Container(
                                                                                   child: Text(
-                                                                                    "Enabled".toUpperCase(),
+                                                                                    getTranslated(context, 'Enabled'),
                                                                                     style: TextStyle(
                                                                                         fontWeight: FontWeight.normal),
                                                                                   ),
@@ -1135,7 +1136,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
-                                                                  Text("Web Login Permission",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                                  Text(getTranslated(context, 'Web Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                                   SizedBox(
                                                                     height: 2 ,
                                                                   ),
@@ -1168,7 +1169,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                 ),
                                                                                 Container(
                                                                                   child: Text(
-                                                                                    "Disabled".toUpperCase(),
+                                                                                    getTranslated(context, 'Disabled'),
                                                                                     style: TextStyle(
                                                                                         fontWeight: FontWeight.normal),
                                                                                   ),
@@ -1221,14 +1222,14 @@ class _AppSettingsState extends State<AppSettings> {
                                       Column(
                                         children: [
                                           SizedBox(height: 4,),
-                                          Text("Location Security",textAlign: TextAlign.center,style: TextStyle(fontSize: 20,),),
+                                          Text(getTranslated(context, 'Location Security'),textAlign: TextAlign.center,style: TextStyle(fontSize: 20,),),
 
                                           SizedBox(height: 5,),
                                           Divider(height: 0.5,color: PrimaryColor,thickness: 1),
                                           SizedBox(height: 5,),
                                           Visibility(
                                             visible: visibleDescription,
-                                            child: Text("Dear Business Partner Your safety is our main priority, you can manage login and transaction permissions according to your region. We can add login permission up to 3 cities for security purpose.",overflow: TextOverflow.clip,textAlign: TextAlign.justify,style: TextStyle(fontSize: 14),)
+                                            child: Text(getTranslated(context, 'locationMsg'),overflow: TextOverflow.clip,textAlign: TextAlign.justify,style: TextStyle(fontSize: 14),)
                                           ),
                                           SizedBox(height: 10,),
                                           Container(
@@ -1251,7 +1252,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Location/City",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                          Text(getTranslated(context, 'Location/City'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                           SizedBox(
                                                             height: 2 ,
                                                           ),
@@ -1278,7 +1279,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Location/City",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                          Text(getTranslated(context, 'Location/City'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                           SizedBox(
                                                             height: 2 ,
                                                           ),
@@ -1305,7 +1306,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                      child: Column(
                                                        crossAxisAlignment: CrossAxisAlignment.center,
                                                        children: [
-                                                         Text("Location/City",style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                         Text(getTranslated(context, 'Location/City'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
                                                          SizedBox(
                                                            height: 2 ,
                                                          ),

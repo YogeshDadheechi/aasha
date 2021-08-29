@@ -229,7 +229,7 @@ class _UserInputPageState extends State<UserInputPage>
                               child: Image.asset('assets/pngImages/Debitcard.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text("Debit Card",style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Debit Card01'),style: TextStyle(color: Colors.white,fontSize: 18,),)
                           ],
                         ),
                       ),

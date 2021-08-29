@@ -525,7 +525,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -939,7 +939,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
                                                         children: [
-                                                          Text("Credit",style: TextStyle(fontSize: 10),),
+                                                          Text(getTranslated(context, 'Credit'),style: TextStyle(fontSize: 10),),
                                                           Text("\u{20B9} " + dealerInfoReport[index]["cr"].toString() == null ? "": "\u{20B9} " + dealerInfoReport[index]["cr"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                         ],
                                                       ),

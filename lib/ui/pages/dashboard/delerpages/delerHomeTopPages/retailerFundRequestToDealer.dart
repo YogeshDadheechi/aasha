@@ -436,7 +436,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    "Payment Mode",
+                                                    getTranslated(context, 'Payment Mode'),
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                     textAlign: TextAlign.left,
@@ -488,7 +488,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text("Net Amount",style: TextStyle(fontSize: 10),),
+                                                  Text(getTranslated(context, 'Net Amount'),style: TextStyle(fontSize: 10),),
                                                   Text("\u{20B9} " + requestList[index]["finalAmount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                 ],
                                               ),

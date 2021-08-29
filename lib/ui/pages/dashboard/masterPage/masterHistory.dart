@@ -329,7 +329,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Recharge Utility ",style: style,),
+                                              Text(getTranslated(context, 'Recharge Utility'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -352,7 +352,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Pos ATM History",style: style,),
+                                              Text(getTranslated(context, 'Pos ATM History'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -375,7 +375,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Money \n Transfer",style: style,),
+                                              Text(getTranslated(context, 'Money Transfer'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -403,7 +403,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Aadhar",style: style,),
+                                              Text(getTranslated(context, 'Aadhar'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -426,7 +426,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Pos \n ATM",textAlign: TextAlign.center,style: style,),
+                                              Text(getTranslated(context, 'Pos ATM'),textAlign: TextAlign.center,style: style,),
                                             ],
                                           ),
                                         ),
@@ -449,7 +449,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("PanCard",style: style,),
+                                              Text(getTranslated(context, 'pancard'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -477,7 +477,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Travel",style: style,),
+                                              Text(getTranslated(context, 'Travel'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -523,7 +523,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Other",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'Other'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -545,15 +545,15 @@ class _MasterHistoryState extends State<MasterHistory> {
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
                                 )));
                               },
-                              btnText: check ? "Recharge Utility History":
-                              check1 ? "Pos ATM History":
-                              check2 ? "Money Transfer History":
-                              check3 ? "Aadhar History":
-                              check4 ? "histoy":
-                              check5 ? "PanCard History":
-                              check6 ? "Travel History":
-                              check7 ? "Security History":
-                              check8 ? "Others History": "Recharge History",
+                              btnText: check ? getTranslated(context, 'Recharge Utility History'):
+                              check1 ? getTranslated(context, 'Pos ATM History'):
+                              check2 ? getTranslated(context, 'Money Transfer History'):
+                              check3 ? getTranslated(context, 'Aadhar History'):
+                              check4 ? getTranslated(context, 'History'):
+                              check5 ? getTranslated(context, 'Pan Card History'):
+                              check6 ? getTranslated(context, 'Travel History'):
+                              check7 ? getTranslated(context, 'Security History'):
+                              check8 ? getTranslated(context, 'Others History'): getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

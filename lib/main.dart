@@ -23,20 +23,18 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
-import 'CommanWidget/buttons.dart';
 import 'CommanWidget/dialogBox.dart';
 import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
 
 
 
-void main() => runApp(MyApp());
-
-
+Future<void> main() async {
+  runApp(MyApp());
+}
 
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
-
 
   static void setLocale(BuildContext context, Locale newLocale) {
     _MyAppState state = context.findAncestorStateOfType<_MyAppState>();
@@ -48,6 +46,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+
   Locale _locale;
   setLocale(Locale locale) {
     setState(() {
@@ -68,7 +67,6 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
       debugShowCheckedModeBanner:false,
       themeMode: ThemeMode.system,
@@ -98,7 +96,6 @@ class _MyAppState extends State<MyApp> {
       },
       home: permissions(),
     );
-
   }
 }
 
@@ -386,12 +383,11 @@ class _permissionsState extends State<permissions> {
     } on SocketException catch (_) {
 
       Navigator.pushReplacement(context,
-          MaterialPageRoute(builder: (context) => DataConnectionLostOne()));
+          MaterialPageRoute(builder: (context) => DataConnectionLost()));
 
 
     }
   }
-
 
   @override
   void initState() {
@@ -402,6 +398,7 @@ class _permissionsState extends State<permissions> {
     checkversion();
   }
   @override
+
   Widget build(BuildContext context) {
     return Material(
       child: Center(
@@ -567,141 +564,3 @@ class _permissionsState extends State<permissions> {
 //     );
 //   }
 // }
-
-
-
-class DataConnectionLostOne extends StatefulWidget {
-  const DataConnectionLostOne({Key key}) : super(key: key);
-
-  @override
-  _DataConnectionLostOneState createState() => _DataConnectionLostOneState();
-}
-
-class _DataConnectionLostOneState extends State<DataConnectionLostOne> with SingleTickerProviderStateMixin {
-
-
-
-
-
-
-  Future<String> dataconnection() async{
-
-    try {
-      final result = await InternetAddress.lookup('example.com');
-      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-
-         Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) => MyApp()));
-      }
-    } on SocketException catch (_) {
-
-      Navigator.pushReplacement(context,
-          MaterialPageRoute(builder: (context) => DataConnectionLostOne()));
-
-
-    }
-  }
-  _getRequests()async{
-
-  }
-
-  @override
-  Widget build(BuildContext context) {
-
-    return Material(
-      child: SafeArea(
-        child: Container(
-          color:PrimaryColor,
-          child: Container(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child:Container(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  SizedBox(height: 10,),
-                                  Container(
-                                      width: 100,
-                                      height: 100,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Transform.translate(
-                                        offset: Offset(0,-5),
-                                        child: Center(
-                                          child:Image(
-                                            width: 70,
-                                            image: AssetImage('assets/complain.png'),
-                                          ) ,
-                                        ),
-                                      )
-                                  ),
-                                  SizedBox(height: 10,),
-                                  Column(
-                                    children: [
-                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: Colors.white),),
-                                      SizedBox(height: 10,),
-                                      Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
-                                    ],
-                                  )
-                                ],
-                              ))
-
-                      )
-                    ],
-                  ),
-                ),
-                Expanded(
-                    child: Container(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Container(
-                            margin: EdgeInsets.only(left: 10,right: 10),
-                            width: MediaQuery.of(context).size.width,
-                            child: Image(
-                              fit: BoxFit.cover,
-                              image: AssetImage("assets/network.png"),
-                            ),
-                          ),
-                          Container(
-                            margin: EdgeInsets.only(bottom: 15),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  child: MainButton(
-                                    onPressed: (){
-
-                                      dataconnection();
-
-                                    },
-                                    color: SecondaryColor,
-                                    btnText: "Retry",
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                )
-              ],
-
-            ),
-          ),
-
-        ),
-      ),
-    );
-  }
-
-}

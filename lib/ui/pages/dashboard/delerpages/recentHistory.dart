@@ -478,7 +478,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(getTranslated(context, 'Commission').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -854,7 +854,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(getTranslated(context, 'Commission').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],
@@ -1227,7 +1227,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text("Commission".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(getTranslated(context, 'Commission').toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],

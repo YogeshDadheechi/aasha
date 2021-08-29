@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 
 class TimeOutBar extends StatefulWidget {
   const TimeOutBar({Key key}) : super(key: key);
@@ -13,7 +14,7 @@ class _TimeOutBarState extends State<TimeOutBar> {
     return Scaffold(
       body: SnackBar(
         backgroundColor: Colors.red[900],
-            content: Text("Data Not Found",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: Colors.white),)),
+            content: Text("Data Not Found",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: TextColor),)),
 
     );
   }

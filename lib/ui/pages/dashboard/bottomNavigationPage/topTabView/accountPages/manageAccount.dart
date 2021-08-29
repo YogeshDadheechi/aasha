@@ -94,7 +94,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     Row(
                       children: [
                         Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
-                        Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: Colors.white,),),
+                        Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: TextColor,),),
                       ],
                     ),
                     Container(
@@ -107,7 +107,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                           borderRadius: new BorderRadius.circular(50),),
                         padding: EdgeInsets.all(0),
                         onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
                     ),
 
@@ -124,7 +124,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 2,
@@ -159,7 +159,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 2,
@@ -219,7 +219,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     Row(
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
-                        Text(getTranslated(context, 'View Cancel Cheque')  , style: TextStyle(fontSize: 18,color: Colors.white),),
+                        Text(getTranslated(context, 'View Cancel Cheque')  , style: TextStyle(fontSize: 18,color: TextColor),),
                       ],
                     ),
                     Container(
@@ -232,7 +232,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                           borderRadius: new BorderRadius.circular(50),),
                         padding: EdgeInsets.all(0),
                         onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
                     ),
 
@@ -665,7 +665,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Your Bank'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -687,28 +687,28 @@ class _ManageAccountsState extends State<ManageAccounts> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -825,7 +825,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
       controller3.text = accBranch;
     });*/
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: TextColor,
       body: Material(
         child: SafeArea(
           child: SingleChildScrollView(
@@ -907,7 +907,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(lastUpdateStatus == null ? "status" :lastUpdateStatus.toUpperCase(),
-                                style: TextStyle(color: Colors.white),
+                                style: TextStyle(color: TextColor),
                               ),
                             ],
                           )
@@ -932,7 +932,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                       margin: EdgeInsets.only(
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         padding:EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                         child: Column(
                           children: [
@@ -977,7 +977,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                           alignment: Alignment.centerRight,
                                           height: 28,
                                           child: FlatButton(
-                                              color: Colors.white,
+                                              color: TextColor,
                                               shape:RoundedRectangleBorder(side: BorderSide(
                                                   color: SecondaryColor.withOpacity(0.8),
                                                   width: 1,
@@ -1682,7 +1682,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                           height: 20,
                                                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                                         ),) :
-                                                        Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),)
+                                                        Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),)
                                                     )
                                                 ),),
                                           ),

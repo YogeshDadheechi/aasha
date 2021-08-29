@@ -22,7 +22,7 @@ class _MasterSelTokenListState extends State<MasterSelTokenList> {
                 height: double.maxFinite,
                 width: double.infinity,
                 alignment: Alignment.center,
-                color: Colors.white,
+                color: TextColor,
                 child: ListView.builder(
                     itemCount: 50,
                     itemBuilder: (BuildContext context, int index) {

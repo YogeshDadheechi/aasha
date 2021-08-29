@@ -658,7 +658,7 @@ class _AadharpayState extends State<Aadharpay> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Your Bank'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -680,28 +680,28 @@ class _AadharpayState extends State<Aadharpay> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -838,7 +838,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   ),
                                   Text(getTranslated(context, 'Aadhar Pay Receipt'),
                                     style:
-                                    TextStyle(color: Colors.white, fontSize: 18,),
+                                    TextStyle(color: TextColor, fontSize: 18,),
                                   ),
                                 ],
                               ),
@@ -866,7 +866,7 @@ class _AadharpayState extends State<Aadharpay> {
                       ],
                     ),
                     child: Container(
-                      color: Colors.white,
+                      color: TextColor,
                       padding: EdgeInsets.only(
                           top: 10, bottom: 0, left: 5, right: 5),
                       child: Column(
@@ -940,11 +940,11 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     child: Row(
                                       children: [
-                                        Icon(Icons.share,color: Colors.white,size: 16,),
+                                        Icon(Icons.share,color: TextColor,size: 16,),
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: Colors.white,fontSize: 12),),
+                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: TextColor,fontSize: 12),),
                                       ],
                                     )
                                 ),
@@ -964,11 +964,11 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     child: Row(
                                       children: [
-                                        Icon(Icons.clear,color: Colors.white,size: 16,),
+                                        Icon(Icons.clear,color: TextColor,size: 16,),
                                         SizedBox(
                                           width: 4,
                                         ),
-                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: Colors.white,fontSize: 12)),
+                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
                                       ],
                                     )
                                 ),
@@ -1302,7 +1302,7 @@ class _AadharpayState extends State<Aadharpay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                           ),
                         ],
                       ),
@@ -1452,7 +1452,7 @@ class _AadharpayState extends State<Aadharpay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                           ),
                         ],
                       ),
@@ -1496,7 +1496,7 @@ class _AadharpayState extends State<Aadharpay> {
                                   ),
                                   color: SecondaryColor
                               ),
-                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: Colors.white,fontSize: 12),)
+                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: TextColor,fontSize: 12),)
                           ),
                         ),
                       ),
@@ -1523,7 +1523,7 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text(getTranslated(context, 'Mini-Statement'),style: TextStyle(color: Colors.white,fontSize: 12),)
+                                child: Text(getTranslated(context, 'Mini-Statement'),style: TextStyle(color: TextColor,fontSize: 12),)
                             ),
                           ),
                           SizedBox(
@@ -1550,7 +1550,7 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: Colors.white,fontSize: 12))
+                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: TextColor,fontSize: 12))
                             ),
                           )
                         ],

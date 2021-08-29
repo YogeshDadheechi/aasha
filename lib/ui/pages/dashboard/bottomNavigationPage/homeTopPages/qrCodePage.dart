@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -97,7 +98,7 @@ class _QRCodePageState extends State<QRCodePage> {
 
     return Material(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
@@ -136,7 +137,7 @@ class _QRCodePageState extends State<QRCodePage> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.all(Radius.circular(100),
                                 ),
-                                color: Colors.white,
+                                color: TextColor,
                               ),
                               child: Icon(Icons.check_circle,color: Colors.green,)
                           ),
@@ -184,7 +185,7 @@ class _QRCodePageState extends State<QRCodePage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
-                              child:Text(getTranslated(context, 'Scan QR Code'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                              child:Text(getTranslated(context, 'Scan QR Code'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                           ),
                         ],
                       )

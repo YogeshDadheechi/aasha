@@ -104,10 +104,10 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
         child: SingleChildScrollView(
           child: Container(
             child: Container(
-              color: Colors.white,
+              color: TextColor,
               child: StickyHeader(
                   header: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -128,7 +128,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                             child: Text(
                                               getTranslated(context, 'My Current Credit'),
                                               style: TextStyle(
-                                                  fontSize: 18, color: Colors.white),
+                                                  fontSize: 18, color: TextColor),
                                             ),
                                           ),
                                           Container(
@@ -140,7 +140,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 50,
-                                                  color: Colors.white),
+                                                  color: TextColor),
                                             ),
                                           ),
                                         ],
@@ -175,12 +175,12 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                         getTranslated(context, 'Company Credit'),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
-                                            color: Colors.white, fontSize: 12),
+                                            color: TextColor, fontSize: 12),
                                       ),
                                       adminCreditBalance == null ? DoteLoaderWhiteColor():Text(
                                         "\u{20B9}" + adminCreditBalance.toString(),
                                         style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 16,
                                             fontWeight: FontWeight.bold),
                                       )
@@ -191,7 +191,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                               Container(
                                 height: 35,
                                 width: 1,
-                                color: Colors.white,
+                                color: TextColor,
                               ),
                               Expanded(
                                 child: Container(
@@ -203,13 +203,13 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
                                         getTranslated(context, 'Distributor Credit'),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
-                                            fontSize: 12, color: Colors.white),
+                                            fontSize: 12, color: TextColor),
                                       ),
                                       dealerBalance == null ? DoteLoaderWhiteColor():Text(
                                         "\u{20B9}" +dealerBalance.toString(),
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 16),
                                       )
                                     ],
@@ -654,7 +654,7 @@ class _ReportListState extends State<ReportList> {
                 child: Container(
                   margin: EdgeInsets.only(left: 0.5, right: 0.5,top: 0.5,bottom: 0.5),
                   child: Container(
-                    color: Colors.white.withOpacity(0.5),
+                    color: TextColor.withOpacity(0.5),
                     padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,

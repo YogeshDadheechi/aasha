@@ -354,7 +354,7 @@ class Loanpagestate extends State<Loanpage> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Your Operator'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -376,28 +376,28 @@ class Loanpagestate extends State<Loanpage> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -883,7 +883,7 @@ class Loanpagestate extends State<Loanpage> {
                                       padding: MaterialStateProperty.all(EdgeInsets.zero),
                                       backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
                                     ),
-                                    child: Text(getTranslated(context, 'Info'),style: TextStyle(color: Colors.white),),
+                                    child: Text(getTranslated(context, 'Info'),style: TextStyle(color: TextColor),),
                                     onPressed: () {
 
                                       FocusScopeNode currentFocus = FocusScope.of(context);
@@ -1042,7 +1042,7 @@ class Loanpagestate extends State<Loanpage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                              ),) : Text(getTranslated(context, 'Pay'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                           ),
                         ],
                       )

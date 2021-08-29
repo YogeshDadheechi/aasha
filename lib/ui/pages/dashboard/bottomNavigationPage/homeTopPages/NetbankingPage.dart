@@ -181,17 +181,17 @@ class _UserInputPageState extends State<UserInputPage>
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     width: 1,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   borderRadius: const BorderRadius.all(
                                     const Radius.circular(100),
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Image.asset('assets/pngImages/netBanking.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Net Banking'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Net Banking'),style: TextStyle(color: TextColor,fontSize: 18,),)
                           ],
                         ),
                       ),

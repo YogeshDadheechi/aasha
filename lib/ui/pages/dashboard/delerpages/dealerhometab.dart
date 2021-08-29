@@ -88,7 +88,7 @@ class _DealerTabState extends State<DealerTab> {
                           child: Text(
                             getTranslated(context, 'Recent Transaction'),
                             style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                                 fontSize: 18,
                                 fontWeight: viewVisible1
                                     ? FontWeight.bold

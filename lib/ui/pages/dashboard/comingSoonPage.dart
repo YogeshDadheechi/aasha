@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
@@ -15,9 +16,9 @@ class _ComingSoonState extends State<ComingSoon> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: Container(
-        color: Colors.white,
+        color: TextColor,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,

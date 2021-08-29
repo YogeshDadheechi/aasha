@@ -82,11 +82,11 @@ class _TravelsHotelState extends State<TravelsHotel> {
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white,
+              color: TextColor,
             ),
             child: Container(
               padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 5),
-              color: PrimaryColor.withOpacity(0.9),
+              color: DashboardCardPrimaryColor.withOpacity(0.9),
               child: Column(
                 children: [
                   Row(
@@ -97,7 +97,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
                                 getTranslated(context, 'Travels & Hotels'),
-                                style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                style: TextStyle(fontSize: 12,color: TextColor),)))
                     ],
                   ),
                   Row(
@@ -112,7 +112,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image1,
                           colors: Colors.white,
                           text:getTranslated(context, 'Bus'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -125,7 +125,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image2,
                           colors: Colors.white,
                           text:getTranslated(context, 'Flight'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -136,7 +136,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image3,
                           colors: Colors.white,
                           text:getTranslated(context, 'Train'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -147,7 +147,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image4,
                           colors: Colors.white,
                           text: getTranslated(context, 'Hotels'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -163,11 +163,11 @@ class _TravelsHotelState extends State<TravelsHotel> {
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white,
+              color: TextColor,
             ),
             child: Container(
               padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 10),
-              color: PrimaryColor.withOpacity(0.9),
+              color: DashboardCardPrimaryColor.withOpacity(0.9),
               child: Column(
                 children: [
                   Row(
@@ -178,7 +178,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
                                 getTranslated(context, 'Digital & Physical Gift Card'),
-                                style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                style: TextStyle(fontSize: 12,color: TextColor),)))
                     ],
                   ),
                   Row(
@@ -189,9 +189,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
 
                           },
                           icon:image5,
-                          colors: Colors.white,
+                          colors: DashboardCardPrimaryColor,
                           text:getTranslated(context, 'All'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -202,9 +202,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
                             children: [
                               ClipOval(
                                 child: Material(
-                                  color: Colors.white, // button color
+                                  color: IconBackgroundPrimaryColor, // button color
                                   child: InkWell(
-                                    splashColor: PrimaryColor, // inkwell color
+                                    splashColor: DashboardCardPrimaryColor, // inkwell color
                                     child: SizedBox(
                                         width: 50,
                                         height: 50,
@@ -223,7 +223,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                               ),
                               Text(
                                 getTranslated(context, 'health'),
-                                style: TextStyle(color: Colors.white, fontSize: 10),
+                                style: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                                 textAlign: TextAlign.center,
                               )
                             ],
@@ -238,9 +238,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
                             children: [
                               ClipOval(
                                 child: Material(
-                                  color: Colors.white, // button color
+                                  color: IconBackgroundPrimaryColor, // button color
                                   child: InkWell(
-                                    splashColor: PrimaryColor, // inkwell color
+                                    splashColor: IconBackgroundPrimaryColor, // inkwell color
                                     child: SizedBox(
                                         width: 50,
                                         height: 50,
@@ -259,7 +259,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                               ),
                               Text(
                                 getTranslated(context, 'Entertainment'),
-                                style: TextStyle(color: Colors.white, fontSize: 10),
+                                style: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                                 textAlign: TextAlign.center,
                               )
                             ],
@@ -274,7 +274,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image9,
                           colors: Colors.white,
                           text:getTranslated(context, 'Jewellery'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -290,7 +290,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image8,
                           colors: Colors.white,
                           text:getTranslated(context, 'EcoOnline'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -301,7 +301,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image13,
                           colors: Colors.white,
                           text:getTranslated(context, 'Package'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -312,7 +312,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image10,
                           colors: Colors.white,
                           text:getTranslated(context, 'FashionLife'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -323,7 +323,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           icon:image11,
                           colors: Colors.white,
                           text:getTranslated(context, 'SportFoot'),
-                          textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -337,11 +337,12 @@ class _TravelsHotelState extends State<TravelsHotel> {
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white,
+              color: TextColor,
             ),
             child: Container(
+
               padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 5),
-              color: PrimaryColor.withOpacity(0.9),
+              color: DashboardCardPrimaryColor.withOpacity(0.9),
               child: Column(
                 children: [
                   Row(
@@ -350,7 +351,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           child: Container(
                               margin: EdgeInsets.only(left: 5,top: 6,bottom: 6),
                               child: Text(getTranslated(context, 'Device Security'),
-                                style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                style: TextStyle(fontSize: 12,color: TextColor),)))
                     ],
                   ),
                   Row(
@@ -366,7 +367,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                         icon:image12,
                         colors: Colors.white,
                         text: getTranslated(context, 'Security'),
-                        textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                       ),
 
 

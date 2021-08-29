@@ -48,11 +48,11 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(),
@@ -96,11 +96,11 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(),
@@ -188,7 +188,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
         child: SingleChildScrollView(
           child: StickyHeader(
             header: Container(
-              color: Colors.white,
+              color: TextColor,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -198,7 +198,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          color: Colors.white.withOpacity(0.1),
+                          color: TextColor.withOpacity(0.1),
                           padding: EdgeInsets.only(top: 5),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.end,
@@ -229,7 +229,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                             child: Icon(
                                               Icons.calendar_today_outlined,
                                               size: 25,
-                                              color: Colors.white,
+                                              color: TextColor,
                                             ),
                                           ),
                                           GestureDetector(
@@ -244,14 +244,14 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                                   getTranslated(context, 'From Date'),
                                                   style: TextStyle(
                                                       fontSize: 10,
-                                                      color: Colors.white),
+                                                      color: TextColor),
                                                 ),
                                                 Text(
                                                   "${selectedDate2.toLocal()}"
                                                       .split(' ')[0],
                                                   style: TextStyle(
                                                       fontSize: 14,
-                                                      color: Colors.white),
+                                                      color: TextColor),
                                                 ),
                                               ],
                                             ),
@@ -281,7 +281,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                             child: Icon(
                                               Icons.calendar_today_outlined,
                                               size: 25,
-                                              color: Colors.white,
+                                              color: TextColor,
                                             ),
                                           ),
                                           GestureDetector(
@@ -297,14 +297,14 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                                       context, 'To Date'),
                                                   style: TextStyle(
                                                       fontSize: 10,
-                                                      color: Colors.white),
+                                                      color: TextColor),
                                                 ),
                                                 Text(
                                                   "${selectedDate2.toLocal()}"
                                                       .split(' ')[0],
                                                   style: TextStyle(
                                                       fontSize: 14,
-                                                      color: Colors.white),
+                                                      color: TextColor),
                                                 ),
                                               ],
                                             ),
@@ -329,7 +329,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                         Icons.search,
                                       ),
                                       iconSize: 25,
-                                      color: Colors.white,
+                                      color: TextColor,
                                       splashColor: Colors.purple,
                                       onPressed: () {
                                         frmDate = "${selectedDate2.toLocal()}"
@@ -368,7 +368,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                       return Text(
                                         dropdownValue,
                                         style: const TextStyle(
-                                            color: Colors.white),
+                                            color: TextColor),
                                       );
                                     }).toList();
                                   },
@@ -392,7 +392,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
             ),
             content: Container(
               alignment: Alignment.center,
-              color: Colors.white,
+              color: TextColor,
               child: fundrecive.length == 0
                   ? Container(height: 50, child: DoteLoader())
                   : ListView.builder(
@@ -419,7 +419,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                     left: 0, right: 0, top: 6, bottom: 0),
                                 padding: EdgeInsets.all(1.0),
                                 child: Container(
-                                  color: Colors.white.withOpacity(0.5),
+                                  color: TextColor.withOpacity(0.5),
                                   padding: EdgeInsets.all(4),
                                   child: Column(
                                     children: [
@@ -531,7 +531,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                         padding:
                                             const EdgeInsets.only(top: 0.0),
                                         child: Container(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           padding: EdgeInsets.only(
                                               bottom: 4,
                                               top: 4,
@@ -560,7 +560,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                             const EdgeInsets.only(top: 0.0),
                                         child: Container(
                                           margin: EdgeInsets.only(top: 5),
-                                          color: Colors.white,
+                                          color: TextColor,
                                           padding: EdgeInsets.only(
                                               bottom: 4,
                                               top: 4,
@@ -590,7 +590,7 @@ class _DealerAddMoneyHistoryState extends State<DealerAddMoneyHistory> {
                                         margin: EdgeInsets.only(top: 4),
                                         padding:
                                             EdgeInsets.fromLTRB(4, 2, 2, 4),
-                                        color: Colors.white,
+                                        color: TextColor,
                                         child: Padding(
                                           padding:
                                               const EdgeInsets.only(top: 0.0),

@@ -679,7 +679,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     return Material(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
@@ -701,7 +701,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                     child: Text(getTranslated(context, 'Add Amount'),
                                         style: TextStyle(
                                             fontSize: 18,
-                                            color: Colors.white
+                                            color: TextColor
                                         ))),
                               ),
                               Container(
@@ -710,7 +710,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 50,
-                                      color: Colors.white
+                                      color: TextColor
                                   ),
                                 ),
                               ),
@@ -732,24 +732,24 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                       getTranslated(context, 'Transaction Charges'),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           fontSize: 12
                                       ),
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                        Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                         Text(check ? widget.upicharge2:check1 ? widget.upicharge2:check2 ? widget.creditcharge2 : check3 ? widget.debitcharge2
                                             : check4 ? widget.netbankingcharge2 : check5 ? widget.walletcharge2 : check6 ? widget.prepaidcharge2 :"0.0" ,
-                                          style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                          style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                       ],
                                     )
                                   ],
                                 ),
                               ),
                             ),
-                            Container(height: 35,width: 1,color: Colors.white,),
+                            Container(height: 35,width: 1,color: TextColor,),
                             Expanded(
                               child: Container(
                                 padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
@@ -760,15 +760,15 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           fontSize: 12,
-                                          color: Colors.white
+                                          color: TextColor
                                       ),
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                        Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                         Text(check ? widget.upinet3:check1 ? widget.upinet3:check2 ? widget.creditnet2 : check3 ? widget.debitnet2
-                                            : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white,fontSize: 16),),
+                                            : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: TextColor,fontSize: 16),),
                                       ],
                                     )
                                   ],

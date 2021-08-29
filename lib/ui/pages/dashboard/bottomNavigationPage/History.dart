@@ -269,7 +269,7 @@ class _HistoryState extends State<History> {
                                     onTap2();
                                   },
                                   color1:
-                                  check2 ? Colors.white : Colors.transparent,
+                                  check2 ? TextColor : Colors.transparent,
                                   color2: check2 ? Colors.green : Colors.black38,
                                   color3:
                                   check2 ? Colors.green : Colors.transparent,
@@ -279,7 +279,7 @@ class _HistoryState extends State<History> {
                                         color: Colors.orange,
                                       ),
 
-                                      child: Center(child: Text("\u{20B9}",style: TextStyle(fontSize: 28,color: Colors.white ),)))
+                                      child: Center(child: Text("\u{20B9}",style: TextStyle(fontSize: 28,color: TextColor ),)))
                               ),
                             ),
                             SizedBox(
@@ -305,7 +305,7 @@ class _HistoryState extends State<History> {
                                     onTap1();
                                   },
                                   color1: check1
-                                      ? Colors.white
+                                      ? TextColor
                                       : Colors.transparent,
                                   color2:
                                   check1 ? Colors.green : Colors.black38,
@@ -349,7 +349,7 @@ class _HistoryState extends State<History> {
                                   onTap();
                                 },
                                 color1:
-                                check ? Colors.white : Colors.transparent,
+                                check ? TextColor : Colors.transparent,
                                 color2: check ? Colors.green : Colors.black38,
                                 color3:
                                 check ? Colors.green : Colors.transparent,
@@ -388,7 +388,7 @@ class _HistoryState extends State<History> {
                                   onTap3();
                                 },
                                 color1:
-                                check3 ? Colors.white : Colors.transparent,
+                                check3 ? TextColor : Colors.transparent,
                                 color2: check3 ? Colors.green : Colors.black38,
                                 color3:
                                 check3 ? Colors.green : Colors.transparent,
@@ -421,7 +421,7 @@ class _HistoryState extends State<History> {
                                   onTap6();
                                 },
                                 color1:
-                                check6 ? Colors.white : Colors.transparent,
+                                check6 ? TextColor : Colors.transparent,
                                 color2: check6 ? Colors.green : Colors.black38,
                                 color3:
                                 check6 ? Colors.green : Colors.transparent,
@@ -463,7 +463,7 @@ class _HistoryState extends State<History> {
                                     onTap5();
                                   },
                                   color1: check5
-                                      ? Colors.white
+                                      ? TextColor
                                       : Colors.transparent,
                                   color2:
                                   check5 ? Colors.green : Colors.black38,
@@ -513,7 +513,7 @@ class _HistoryState extends State<History> {
                                     onTap4();
                                   },
                                   color1: check4
-                                      ? Colors.white
+                                      ? TextColor
                                       : Colors.transparent,
                                   color2:
                                   check4 ? Colors.green : Colors.black38,
@@ -560,7 +560,7 @@ class _HistoryState extends State<History> {
                                     onTap7();
                                   },
                                   color1: check7
-                                      ? Colors.white
+                                      ? TextColor
                                       : Colors.transparent,
                                   color2:
                                   check7 ? Colors.green : Colors.black38,
@@ -606,7 +606,7 @@ class _HistoryState extends State<History> {
                                   onTap8();
                                 },
                                 color1:
-                                check8 ? Colors.white : Colors.transparent,
+                                check8 ? TextColor : Colors.transparent,
                                 color2: check8 ? Colors.green : Colors.black38,
                                 color3:
                                 check8 ? Colors.green : Colors.transparent,
@@ -657,7 +657,7 @@ class _HistoryState extends State<History> {
                                     onTap9();
                                   },
                                   color1: check9
-                                      ? Colors.white
+                                      ? TextColor
                                       : Colors.transparent,
                                   color2:
                                   check9 ? Colors.green : Colors.black38,
@@ -702,7 +702,7 @@ class _HistoryState extends State<History> {
                                   onTap10();
                                 },
                                 color1:
-                                check10 ? Colors.white : Colors.transparent,
+                                check10 ? TextColor : Colors.transparent,
                                 color2: check10 ? Colors.green : Colors.black38,
                                 color3:
                                 check10 ? Colors.green : Colors.transparent,
@@ -744,7 +744,7 @@ class _HistoryState extends State<History> {
                                   onTap11();
                                 },
                                 color1:
-                                check11 ? Colors.white : Colors.transparent,
+                                check11 ? TextColor : Colors.transparent,
                                 color2: check11 ? Colors.green : Colors.black38,
                                 color3:
                                 check11 ? Colors.green : Colors.transparent,

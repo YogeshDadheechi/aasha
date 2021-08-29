@@ -87,7 +87,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                 height: double.maxFinite,
                 width: double.infinity,
                 alignment: Alignment.center,
-                color: Colors.white,
+                color: TextColor,
                 child: tokenList.length == 0?
                     Column(
                       children: [
@@ -152,7 +152,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
                                                                 color: SecondaryColor,
                                                               ),
                                                               borderRadius: BorderRadius.all(Radius.circular(50)),
-                                                              color: Colors.white
+                                                              color: TextColor
                                                           ),
                                                           child: Text(tokenList[index]["RemainTokenPost"].toString(),
                                                             style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),

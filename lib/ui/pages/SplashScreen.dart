@@ -6,6 +6,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/app_logo.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     "App version 6",
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.white,
+                      color: TextColor,
                       fontWeight: FontWeight.bold
                     ),
                   ),

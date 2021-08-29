@@ -23,7 +23,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
 
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -62,7 +62,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                           ),
                           padding: const EdgeInsets.all(10),
                           margin: const EdgeInsets.only(left:70),
-                          child: Icon(Icons.share,color: Colors.white,size: 70,),
+                          child: Icon(Icons.share,color: TextColor,size: 70,),
                         ),
                       ],
                     ),
@@ -71,10 +71,10 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                     padding: EdgeInsets.only(left: 15,right: 15,),
                     child:Column(
                       children: [
-                        Text(getTranslated(context, 'apkShare'),style: TextStyle(fontSize: 18,color: Colors.white,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
+                        Text(getTranslated(context, 'apkShare'),style: TextStyle(fontSize: 18,color: TextColor,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
                         SizedBox(height: 5,),
                         Text(getTranslated(context, 'apkMsg'),
-                        style: TextStyle(fontSize: 12,color: Colors.white,fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
+                        style: TextStyle(fontSize: 12,color: TextColor,fontWeight: FontWeight.bold),textAlign: TextAlign.justify,),
                       ],
                     ),
                   ),
@@ -101,7 +101,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                 )
               ),
               child: Container(
-                color: Colors.white.withOpacity(0.5),
+                color: TextColor.withOpacity(0.5),
                 padding: EdgeInsets.only(top: 1, bottom: 0, left: 1, right: 1),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -123,7 +123,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                               children: [
                                 Image.asset("assets/pngImages/android.png",width: 30,height: 30,),
                                 SizedBox(width: 5,),
-                                Expanded(child: Text(getTranslated(context, 'androidApk'),style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
+                                Expanded(child: Text(getTranslated(context, 'androidApk'),style: TextStyle(fontSize: 13,color: TextColor), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
 
                               ]
                             ),
@@ -149,7 +149,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                         margin: EdgeInsets.only(right: 4),
                                         alignment: Alignment.center,
                                         child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: PrimaryColor.withOpacity(0.2),
                                               width: 1,
@@ -191,7 +191,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                         margin: EdgeInsets.only(right: 4),
                                         alignment: Alignment.centerRight,
                                         child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: PrimaryColor.withOpacity(0.2),
                                               width: 1,
@@ -262,7 +262,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                   )
               ),
               child: Container(
-                color: Colors.white.withOpacity(0.5),
+                color: TextColor.withOpacity(0.5),
                 padding: EdgeInsets.only(top: 1, bottom: 0, left: 1, right: 1),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -284,7 +284,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                 children: [
                                   Image.asset("assets/pngImages/apple.png",width: 30,height: 30,),
                                   SizedBox(width: 5,),
-                                  Expanded(child: Text(getTranslated(context, 'iosMsg'),style: TextStyle(fontSize: 13,color: Colors.white), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
+                                  Expanded(child: Text(getTranslated(context, 'iosMsg'),style: TextStyle(fontSize: 13,color: TextColor), overflow: TextOverflow.clip,textAlign: TextAlign.justify,)),
 
                                 ]
                             ),
@@ -310,7 +310,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                         margin: EdgeInsets.only(right: 4),
                                         alignment: Alignment.center,
                                         child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: PrimaryColor.withOpacity(0.2),
                                               width: 1,
@@ -350,7 +350,7 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                         margin: EdgeInsets.only(right: 4),
                                         alignment: Alignment.centerRight,
                                         child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: PrimaryColor.withOpacity(0.2),
                                               width: 1,

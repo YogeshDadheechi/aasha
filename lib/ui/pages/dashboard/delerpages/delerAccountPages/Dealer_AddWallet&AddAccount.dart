@@ -372,7 +372,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
         child: SimpleAppBarWidget(
           title:Align(
               alignment:  Alignment(-.3, 0),
-              child: Text(getTranslated(context, 'Add Account & Add Wallet'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Add Account & Add Wallet'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -394,7 +394,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                       margin: EdgeInsets.only(
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                         child: Column(
                           children: [
@@ -441,9 +441,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               Icon(
                                                 Icons.add_outlined,
                                                 size: 14,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),
-                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: TextColor),),
                                             ],
                                           ),
                                         ),
@@ -476,7 +476,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                       margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
                                       padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
                                       decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           border: Border.all(
                                             color: PrimaryColor.withOpacity(0.1),
                                             width: 1,
@@ -694,7 +694,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                       margin: EdgeInsets.only(
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                         child: Column(
                           children: [
@@ -744,9 +744,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               /*Icon(
                                                 Icons.save_rounded,
                                                 size: 14,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),*/
-                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
                                             ],
                                           ),
                                         ),
@@ -1056,7 +1056,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                       margin: EdgeInsets.only(
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                         child: Column(
                           children: [
@@ -1103,9 +1103,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               Icon(
                                                 Icons.add_outlined,
                                                 size: 14,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),
-                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: TextColor),),
                                             ],
                                           ),
                                         ),
@@ -1129,7 +1129,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                       margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
                                       padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
                                       decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           border: Border.all(
                                             color: PrimaryColor.withOpacity(0.1),
                                             width: 1,
@@ -1273,7 +1273,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                       margin: EdgeInsets.only(
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                         child: Column(
                           children: [
@@ -1323,9 +1323,9 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
                                               /*Icon(
                                                 Icons.save_rounded,
                                                 size: 14,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),*/
-                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                              Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
                                             ],
                                           ),
                                         ),

@@ -70,13 +70,13 @@ class _DealerDayBookState extends State<DealerDayBook> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -125,13 +125,13 @@ class _DealerDayBookState extends State<DealerDayBook> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -307,13 +307,13 @@ class _DealerDayBookState extends State<DealerDayBook> {
       child: Material(
         color: PrimaryColor,
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           child: SafeArea(
             child: Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: TextColor,
               appBar: AppBar(
                 title: Container(margin: EdgeInsets.only(left: 50),
-                    child: Text(getTranslated(context, 'Day Book'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                    child: Text(getTranslated(context, 'Day Book'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
                 backgroundColor: PrimaryColor,
                 toolbarHeight: 39,
                 elevation: 0,
@@ -326,9 +326,9 @@ class _DealerDayBookState extends State<DealerDayBook> {
                       width: 70,
                       padding: EdgeInsets.only(top: 5,bottom: 5,right: 5),
                       child: FlatButton(
-                        color: Colors.white,
+                        color: TextColor,
                         shape:RoundedRectangleBorder(side: BorderSide(
-                            color: Colors.white,
+                            color: TextColor,
                             width: 1,
                             style: BorderStyle.solid
                         ),borderRadius: new BorderRadius.circular(2),),
@@ -385,10 +385,10 @@ class _DealerDayBookState extends State<DealerDayBook> {
               body: SingleChildScrollView(
                 child: Container(
                   child: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     child: StickyHeader(
                       header: Container(
-                        color: Colors.white,
+                        color: TextColor,
                         margin: EdgeInsets.only(bottom: 10),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -418,7 +418,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                               children: [
                                                 Padding(
                                                   padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                                 ),
                                                 GestureDetector(
                                                   onTap: (){
@@ -430,12 +430,12 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                                       Text(
                                                         getTranslated(context, 'From Date'),
                                                         style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
+                                                            fontSize: 10, color: TextColor),
                                                       ),
                                                       Text(
                                                         "${selectedDate2.toLocal()}".split(' ')[0],
                                                         style: TextStyle(
-                                                            fontSize: 14, color: Colors.white),
+                                                            fontSize: 14, color: TextColor),
 
                                                       ),
                                                     ],
@@ -460,7 +460,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                               children: [
                                                 Padding(
                                                   padding: const EdgeInsets.all(4.0),
-                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                                 ),
                                                 GestureDetector(
                                                   onTap: (){
@@ -472,11 +472,11 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                                       Text(
                                                         getTranslated(context, 'To Date'),
                                                         style: TextStyle(
-                                                            fontSize: 10, color: Colors.white),
+                                                            fontSize: 10, color: TextColor),
                                                       ),
                                                       Text(
                                                         "${selectedDate.toLocal()}".split(' ')[0],
-                                                        style: TextStyle(fontSize: 14, color: Colors.white),
+                                                        style: TextStyle(fontSize: 14, color: TextColor),
 
                                                       ),
                                                     ],
@@ -503,7 +503,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                               Icons.search,
                                             ),
                                             iconSize: 25,
-                                            color: Colors.white,
+                                            color: TextColor,
                                             splashColor: Colors.purple,
                                             onPressed: () {
 
@@ -932,10 +932,10 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                                                   child:image9
                                                               ),
                                                             ),
-                                                            Text (getTranslated(context, 'Other Differance') ,style:  inforeport[index]["DIFF"] != 0.0  ? TextStyle(fontSize: 12,color: Colors.white):TextStyle(fontSize: 12,color: PrimaryColor),),
+                                                            Text (getTranslated(context, 'Other Differance') ,style:  inforeport[index]["DIFF"] != 0.0  ? TextStyle(fontSize: 12,color: TextColor):TextStyle(fontSize: 12,color: PrimaryColor),),
                                                           ],
                                                         ),
-                                                        Text ("\u{20B9} " + inforeport[index]["DIFF"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["DIFF"].toString(),style: inforeport[index]["DIFF"] != 0.0   ? TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: Colors.white):TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: PrimaryColor),),
+                                                        Text ("\u{20B9} " + inforeport[index]["DIFF"].toString() ==null ? "..." : "\u{20B9} " + inforeport[index]["DIFF"].toString(),style: inforeport[index]["DIFF"] != 0.0   ? TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: TextColor):TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: PrimaryColor),),
 
                                                       ],
                                                     ),

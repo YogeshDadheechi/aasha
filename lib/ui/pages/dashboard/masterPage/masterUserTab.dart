@@ -51,7 +51,7 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
-            color: Colors.white.withOpacity(0.2),
+            color: TextColor.withOpacity(0.2),
             padding: EdgeInsets.only(bottom: 10,top: 10,right: 10,left: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

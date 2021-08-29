@@ -22,7 +22,7 @@ class _MasterRemainTokenState extends State<MasterRemainToken> {
               Container(height: double.maxFinite,
                 width: double.infinity,
                 alignment: Alignment.center,
-                color: Colors.white,
+                color: TextColor,
                 child: ListView.builder(
                     itemCount: 50,
                     itemBuilder: (BuildContext context, int index) {

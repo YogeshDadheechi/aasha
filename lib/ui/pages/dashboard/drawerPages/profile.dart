@@ -1195,7 +1195,7 @@ class _ProfileState extends State<Profile> {
                         borderRadius: new BorderRadius.circular(50),),
                       padding: EdgeInsets.all(0),
                       onPressed: () => Navigator.of(context).pop(),
-                      child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                      child:Icon(Icons.clear,color: TextColor,size: 22,),
                     ),
                   ),
 
@@ -1211,7 +1211,7 @@ class _ProfileState extends State<Profile> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 1,
@@ -1252,7 +1252,7 @@ class _ProfileState extends State<Profile> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 1,
@@ -1320,7 +1320,7 @@ class _ProfileState extends State<Profile> {
                     Row(
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
-                        Text(getTranslated(context, 'Image'), style: TextStyle(fontSize: 18,color: Colors.white),),
+                        Text(getTranslated(context, 'Image'), style: TextStyle(fontSize: 18,color: TextColor),),
                       ],
                     ),
                     Container(
@@ -1333,7 +1333,7 @@ class _ProfileState extends State<Profile> {
                           borderRadius: new BorderRadius.circular(50),),
                         padding: EdgeInsets.all(0),
                         onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
                     ),
 
@@ -1450,7 +1450,7 @@ class _ProfileState extends State<Profile> {
                     Row(
                       children: [
                         Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
-                        Text(uploadType.toUpperCase() == getTranslated(context, 'upload PanCard Pic') ? getTranslated(context, 'Upload pan Card') :uploadType.toUpperCase(), style: TextStyle(fontSize: 18,color: Colors.white,),),
+                        Text(uploadType.toUpperCase() == getTranslated(context, 'upload PanCard Pic') ? getTranslated(context, 'Upload pan Card') :uploadType.toUpperCase(), style: TextStyle(fontSize: 18,color: TextColor,),),
                       ],
                     ),
                     Container(
@@ -1463,7 +1463,7 @@ class _ProfileState extends State<Profile> {
                           borderRadius: new BorderRadius.circular(50),),
                         padding: EdgeInsets.all(0),
                         onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
                     ),
 
@@ -1480,7 +1480,7 @@ class _ProfileState extends State<Profile> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 2,
@@ -1515,7 +1515,7 @@ class _ProfileState extends State<Profile> {
                         alignment: Alignment.centerRight,
                         height: 30,
                         child: FlatButton(
-                          color: Colors.white,
+                          color: TextColor,
                           shape:RoundedRectangleBorder(side: BorderSide(
                               color: SecondaryColor.withOpacity(0.8),
                               width: 2,
@@ -1575,7 +1575,7 @@ class _ProfileState extends State<Profile> {
                     Row(
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
-                        Text(viewType == getTranslated(context, 'View panCard pic') ? getTranslated(context, 'View PanCard') :viewType, style: TextStyle(fontSize: 18,color: Colors.white),),
+                        Text(viewType == getTranslated(context, 'View panCard pic') ? getTranslated(context, 'View PanCard') :viewType, style: TextStyle(fontSize: 18,color: TextColor),),
                       ],
                     ),
                     Container(
@@ -1588,7 +1588,7 @@ class _ProfileState extends State<Profile> {
                           borderRadius: new BorderRadius.circular(50),),
                         padding: EdgeInsets.all(0),
                         onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
                     ),
 
@@ -1679,7 +1679,7 @@ class _ProfileState extends State<Profile> {
                               Text(
                                 getTranslated(context, 'Select Your State'),
                                 style: TextStyle(
-                                    color: Colors.white, fontSize: 20),
+                                    color: TextColor, fontSize: 20),
                                 textAlign: TextAlign.center,
                               ),
                               CloseButton(color: SecondaryColor,)
@@ -1699,31 +1699,31 @@ class _ProfileState extends State<Profile> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
                             suffixIcon: Icon(
                               Icons.search,
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                             focusedBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                           ),
-                          style: TextStyle(color: Colors.white, fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor, fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -1881,7 +1881,7 @@ class _ProfileState extends State<Profile> {
                               Text(
                                 getTranslated(context, 'Select Your district'),
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: TextColor,
                                   fontSize: 18,
                                 ),
                                 textAlign: TextAlign.center,
@@ -1903,34 +1903,34 @@ class _ProfileState extends State<Profile> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
                             suffixIcon: Icon(
                               Icons.search,
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                             focusedBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                BorderSide(width: 1, color: Colors.white)),
+                                BorderSide(width: 1, color: TextColor)),
                           ),
                           style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 18,
                           ),
-                          cursorColor: Colors.white,
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -2080,7 +2080,7 @@ class _ProfileState extends State<Profile> {
 
     return WillPopScope(child: SafeArea(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: SingleChildScrollView(
 
           child: Column(
@@ -2109,7 +2109,7 @@ class _ProfileState extends State<Profile> {
                                       Icon(
                                         Icons.add_business,
                                         size: 16,
-                                        color: Colors.white,
+                                        color: TextColor,
                                       ),
                                       SizedBox(
                                         width: 5,
@@ -2117,7 +2117,7 @@ class _ProfileState extends State<Profile> {
                                       Text(
                                         getTranslated(context, 'Business Name'),
                                         style: TextStyle(
-                                            fontSize: 14, color: Colors.white),
+                                            fontSize: 14, color: TextColor),
                                         textAlign: TextAlign.left,
                                       ),
                                     ],
@@ -2128,7 +2128,7 @@ class _ProfileState extends State<Profile> {
                                         margin: EdgeInsets.only(top: 3),
                                         child: DoteLoaderWhiteColor()):Text(firmName1,
                                       style:
-                                      TextStyle(fontSize: 20, color: Colors.white,fontWeight: FontWeight.bold),
+                                      TextStyle(fontSize: 20, color: TextColor,fontWeight: FontWeight.bold),
                                       overflow: TextOverflow.clip,
                                     ),
                                   ),
@@ -2241,7 +2241,7 @@ class _ProfileState extends State<Profile> {
                                               height: 80,
                                               width: 80,
                                               fit: BoxFit.cover,
-                                              color: Colors.white,
+                                              color: TextColor,
                                               image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
                                             ),
                                           ),
@@ -2252,8 +2252,8 @@ class _ProfileState extends State<Profile> {
                                               height: 20,
                                               width: 20,
                                               child: FlatButton(
-                                                color: Colors.white,
-                                                shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                color: TextColor,
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: TextColor, width: 1, style: BorderStyle.solid),
                                                   borderRadius: new BorderRadius.circular(50),),
                                                 padding: EdgeInsets.all(0),
                                                 child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
@@ -2285,8 +2285,8 @@ class _ProfileState extends State<Profile> {
                                               height: 20,
                                               width: 20,
                                               child: FlatButton(
-                                                color: Colors.white,
-                                                shape:RoundedRectangleBorder(side: BorderSide(color: Colors.white, width: 1, style: BorderStyle.solid),
+                                                color: TextColor,
+                                                shape:RoundedRectangleBorder(side: BorderSide(color: TextColor, width: 1, style: BorderStyle.solid),
                                                   borderRadius: new BorderRadius.circular(50),),
                                                 padding: EdgeInsets.all(0),
                                                 child: Icon(Icons.camera_alt_rounded,size: 12,color: SecondaryColor,),
@@ -2339,7 +2339,7 @@ class _ProfileState extends State<Profile> {
                     margin: EdgeInsets.only(
                         left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                       child: Column(
                         children: [
@@ -2381,7 +2381,7 @@ class _ProfileState extends State<Profile> {
                                         child: Icon(
                                           Icons.edit_outlined,
                                           size: 14,
-                                          color: Colors.white,
+                                          color: TextColor,
                                         ),
                                       ),
                                     ),
@@ -2606,7 +2606,7 @@ class _ProfileState extends State<Profile> {
                                       alignment: Alignment.centerRight,
                                       height: 28,
                                       child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: SecondaryColor.withOpacity(0.8),
                                               width: 1,
@@ -2686,7 +2686,7 @@ class _ProfileState extends State<Profile> {
                                       alignment: Alignment.centerRight,
                                       height: 28,
                                       child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: SecondaryColor.withOpacity(0.8),
                                               width: 1,
@@ -2780,7 +2780,7 @@ class _ProfileState extends State<Profile> {
                                       alignment: Alignment.centerRight,
                                       height: 28,
                                       child: FlatButton(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           shape:RoundedRectangleBorder(side: BorderSide(
                                               color: SecondaryColor.withOpacity(0.8),
                                               width: 1,
@@ -2850,7 +2850,7 @@ class _ProfileState extends State<Profile> {
                                         alignment: Alignment.centerRight,
                                         padding: EdgeInsets.all(2),
                                         decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           border: Border.all(
                                             color: PrimaryColor.withOpacity(0.3),
                                           ),),
@@ -2905,7 +2905,7 @@ class _ProfileState extends State<Profile> {
                                         alignment: Alignment.centerRight,
                                         padding: EdgeInsets.all(2),
                                         decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           border: Border.all(
                                             color: PrimaryColor.withOpacity(0.3),
                                           ),),
@@ -2959,7 +2959,7 @@ class _ProfileState extends State<Profile> {
                                         alignment: Alignment.centerRight,
                                         padding: EdgeInsets.all(2),
                                         decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color: TextColor,
                                           border: Border.all(
                                             color: PrimaryColor.withOpacity(0.3),
                                           ),),
@@ -3024,7 +3024,7 @@ class _ProfileState extends State<Profile> {
                     margin: EdgeInsets.only(
                         left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                       child: Column(
                         children: [
@@ -3066,7 +3066,7 @@ class _ProfileState extends State<Profile> {
 
                                               });
                                             },
-                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),),
                                           ),
                                         ),
                                         SizedBox(width: 3,),
@@ -3096,7 +3096,7 @@ class _ProfileState extends State<Profile> {
 
 
                                             },
-                                            child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                            child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
                                           ),
                                         ),
                                       ],
@@ -3189,13 +3189,13 @@ class _ProfileState extends State<Profile> {
                                                         ),
                                                         inputDecorationTheme: InputDecorationTheme(
                                                           border: OutlineInputBorder(
-                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                              borderSide:BorderSide(width: 1,color: TextColor)
                                                           ),
                                                           focusedBorder: OutlineInputBorder(
-                                                              borderSide:BorderSide(width: 1,color: Colors.white)
+                                                              borderSide:BorderSide(width: 1,color: TextColor)
                                                           ),
                                                           hintStyle: TextStyle(
-                                                            color: Colors.white,
+                                                            color: TextColor,
                                                           ),
                                                         ),
                                                         textTheme: TextTheme(
@@ -3502,7 +3502,7 @@ class _ProfileState extends State<Profile> {
                     margin: EdgeInsets.only(
                         left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding:
                       EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                       child: Column(
@@ -3544,7 +3544,7 @@ class _ProfileState extends State<Profile> {
                                         child: Icon(
                                           Icons.edit_outlined,
                                           size: 14,
-                                          color: Colors.white,
+                                          color: TextColor,
                                         ),
                                       ),
                                     ),
@@ -3687,7 +3687,7 @@ class _ProfileState extends State<Profile> {
                     margin: EdgeInsets.only(
                         left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding:
                       EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                       child: Column(
@@ -3727,7 +3727,7 @@ class _ProfileState extends State<Profile> {
 
                                           });
                                         },
-                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),),
                                       ),
                                     ),
                                     Container(
@@ -3768,7 +3768,7 @@ class _ProfileState extends State<Profile> {
 
                                           });
                                         },
-                                        child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: Colors.white),),
+                                        child:Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
                                       ),
                                     ),
                                   ],

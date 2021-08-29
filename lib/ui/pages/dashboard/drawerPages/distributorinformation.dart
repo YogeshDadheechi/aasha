@@ -148,12 +148,12 @@ class _DistributorInformationState extends State<DistributorInformation> {
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                       width: 1,
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                     borderRadius: const BorderRadius.all(
                                       const Radius.circular(50.0),
                                     ),
-                                    color: Colors.white
+                                    color: TextColor
                                 ),
                                 child: Icon(Icons.account_box
                                   ,color: SecondaryColor,size: 60,),
@@ -162,7 +162,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                           ),
                         ),
                         SizedBox(height: 5,),
-                        Text("Distributor Information",style: TextStyle(color: Colors.white,fontSize: 18,),),
+                        Text("Distributor Information",style: TextStyle(color: TextColor,fontSize: 18,),),
                         Container(
                           child: Container(
                             padding: const EdgeInsets.only(top: 10,left: 10,bottom: 10,right: 10,),
@@ -182,7 +182,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                               children: [
                                 firmname.length <1 ? DoteLoaderWhiteColor():Text(firmname.toUpperCase(),
                                   overflow: TextOverflow.clip,
-                                  style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
+                                  style: TextStyle(color: TextColor,fontSize: 18,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
                               ],
                             ),
 
@@ -223,7 +223,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                     margin: EdgeInsets.only(
                         left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding: EdgeInsets.only(
                           top: 0, bottom: 0, left: 5, right: 5),
                       child: Row(
@@ -267,7 +267,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                   margin: EdgeInsets.only(
                       left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                   child: Container(
-                    color: Colors.white.withOpacity(0.5),
+                    color: TextColor.withOpacity(0.5),
                     padding: EdgeInsets.only(
                         top: 5, bottom: 0, left: 5, right: 5),
                     child: Column(
@@ -370,7 +370,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                                           "Click To call",
                                           textScaleFactor: 1,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 8,
                                           ),
                                         ),
@@ -411,7 +411,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                                           "Click To Send Email",
                                           textScaleFactor: 1,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 8,
                                           ),
                                         ),

@@ -48,13 +48,13 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -103,13 +103,13 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -211,14 +211,14 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
-            color: Colors.white,
+            color: TextColor,
             child: StickyHeader(
               header: Container(
-                color: Colors.white,
+                color: TextColor,
                 margin: EdgeInsets.only(bottom: 10),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -248,7 +248,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(4.0),
-                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                         ),
                                         GestureDetector(
                                           onTap: (){
@@ -260,12 +260,12 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               Text(
                                                 getTranslated(context, 'From Date'),
                                                 style: TextStyle(
-                                                    fontSize: 10, color: Colors.white),
+                                                    fontSize: 10, color: TextColor),
                                               ),
                                               Text(
                                                 "${selectedDate2.toLocal()}".split(' ')[0],
                                                 style: TextStyle(
-                                                    fontSize: 14, color: Colors.white),
+                                                    fontSize: 14, color: TextColor),
 
                                               ),
                                             ],
@@ -290,7 +290,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(4.0),
-                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                         ),
                                         GestureDetector(
                                           onTap: (){
@@ -302,12 +302,12 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                               Text(
                                                 getTranslated(context, 'To Date'),
                                                 style: TextStyle(
-                                                    fontSize: 10, color: Colors.white),
+                                                    fontSize: 10, color: TextColor),
                                               ),
                                               Text(
                                                 "${selectedDate.toLocal()}".split(' ')[0],
                                                 style: TextStyle(
-                                                    fontSize: 14, color: Colors.white),
+                                                    fontSize: 14, color: TextColor),
 
                                               ),
                                             ],
@@ -334,7 +334,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
                                       Icons.search,
                                     ),
                                     iconSize: 25,
-                                    color: Colors.white,
+                                    color: TextColor,
                                     splashColor: Colors.purple,
                                     onPressed: () {
 

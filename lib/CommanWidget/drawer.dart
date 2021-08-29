@@ -93,14 +93,14 @@ class _MyDrawerState extends State<MyDrawer> {
         child: SingleChildScrollView(
           child: Container(
             alignment: Alignment.center,
-            color: Colors.white,
+            color: TextColor,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 StickyHeader(
                   overlapHeaders: false,
                   header:Container(
-                    color: Colors.white,
+                    color: TextColor,
                     child: Column(
                       children: [
                         Container(
@@ -110,26 +110,26 @@ class _MyDrawerState extends State<MyDrawer> {
                             child: Container(
                               decoration: BoxDecoration(
                                 color: SecondaryColor,
-                                border: Border.all(width: 2,color: Colors.white),
+                                border: Border.all(width: 2,color: TextColor),
                               ),
                               margin: EdgeInsets.only(left: 10,right: 10),
                               child: Row(
                                 children: [
-                                  Container(color: Colors.white,width: 5,height: 33,margin: EdgeInsets.only(),),
+                                  Container(color: TextColor,width: 5,height: 33,margin: EdgeInsets.only(),),
                                   Container(
                                     alignment: Alignment.centerLeft,
                                     margin: EdgeInsets.only(right: 10),
                                     width: 35,
                                     height: 33,
-                                    color: Colors.white,
+                                    color: TextColor,
                                     child: Icon(Icons.confirmation_num_sharp,color: SecondaryColor,size: 30,),
                                   ),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Container(margin: EdgeInsets.only(left: 5),child: Text(getTranslated(context, 'Referral Karo'),style: TextStyle(color: Colors.white,fontSize: 9.75),)),
-                                        referlcode == null ? Center(child: DoteLoaderWhiteColor()) :Text( referlcode,style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
+                                        Container(margin: EdgeInsets.only(left: 5),child: Text(getTranslated(context, 'Referral Karo'),style: TextStyle(color: TextColor,fontSize: 9.75),)),
+                                        referlcode == null ? Center(child: DoteLoaderWhiteColor()) :Text( referlcode,style: TextStyle(color: TextColor,fontSize: 18,fontWeight: FontWeight.bold,letterSpacing: 5)),
 
                                       ],
                                     ),
@@ -167,7 +167,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                               height: 50,
                                               width: 50,
                                               fit: BoxFit.cover,
-                                              color: Colors.white,
+                                              color: TextColor,
                                               image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
                                             ),
                                           ),
@@ -195,7 +195,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                           blTest ? DoteLoaderWhiteColor():Text(
                                             widget.firmname == null ? "":widget.firmname,
                                             style: TextStyle(
-                                                color: Colors.white,
+                                                color: TextColor,
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.bold),
                                             overflow: TextOverflow.ellipsis,
@@ -206,7 +206,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                             child: Text(
                                               getTranslated(context, 'AppName'),
                                               style: TextStyle(
-                                                color: Colors.white,fontSize: 12,
+                                                color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
                                               softWrap: false,maxLines: 1,),
                                           ),
@@ -215,7 +215,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                     ),
                                   ),
                                   Container(
-                                    child: Icon(Icons.arrow_forward_ios_outlined,size: 18,color: Colors.white,),
+                                    child: Icon(Icons.arrow_forward_ios_outlined,size: 18,color: TextColor,),
                                   )
                                 ],
                               ),

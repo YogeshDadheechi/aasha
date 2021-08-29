@@ -65,7 +65,7 @@ class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTic
                                       width: 100,
                                       height: 100,
                                       decoration: BoxDecoration(
-                                        color: Colors.white,
+                                        color: TextColor,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Transform.translate(
@@ -81,7 +81,7 @@ class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTic
                                   SizedBox(height: 10,),
                                   Column(
                                     children: [
-                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: TextColor),),
                                       SizedBox(height: 10,),
                                       Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
                                     ],

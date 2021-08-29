@@ -41,7 +41,7 @@ class _MasterHomTabState extends State<MasterHomTab> {
                         child: Text(
                           getTranslated(context, 'Recent Transaction'),
                           style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 18,
                               fontWeight:FontWeight.bold),
                         ),

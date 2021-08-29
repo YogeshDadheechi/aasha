@@ -101,12 +101,12 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                       width: 1,
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                     borderRadius: const BorderRadius.all(
                                       const Radius.circular(50.0),
                                     ),
-                                    color: Colors.white),
+                                    color: TextColor),
                                 child: image1),
                           ],
                         ),
@@ -117,7 +117,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                       Text(
                         getTranslated(context, 'Flight Booking'),
                         style: TextStyle(
-                          color: Colors.white,
+                          color: TextColor,
                           fontSize: 18,
                         ),
                       ),
@@ -299,7 +299,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
                     Expanded(child: MainButton(
                       color: SecondaryColor,
                       btnText:getTranslated(context, 'Submit'),
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: TextColor),
                       onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (_) => FlightBookingList()));
                       },

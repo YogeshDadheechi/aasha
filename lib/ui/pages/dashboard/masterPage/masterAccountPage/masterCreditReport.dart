@@ -65,13 +65,13 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -120,13 +120,13 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -246,7 +246,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Dealer'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -268,28 +268,28 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -479,11 +479,11 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text(getTranslated(context, 'Credit Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'Credit Report'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -493,7 +493,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: Colors.white.withOpacity(0.1),
+                            color: TextColor.withOpacity(0.1),
                             padding: EdgeInsets.only(top: 5),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -516,7 +516,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                           children: [
                                             Padding(
                                               padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                             ),
                                             GestureDetector(
                                               onTap: (){
@@ -528,12 +528,12 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                   Text(
                                                     getTranslated(context, 'From Date'),
                                                     style: TextStyle(
-                                                        fontSize: 10, color: Colors.white),
+                                                        fontSize: 10, color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate2.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
-                                                        fontSize: 14, color: Colors.white),
+                                                        fontSize: 14, color: TextColor),
                                                   ),
                                                 ],
                                               ),
@@ -557,7 +557,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                           children: [
                                             Padding(
                                               padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                             ),
                                             GestureDetector(
                                               onTap: (){
@@ -569,12 +569,12 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                                   Text(
                                                     getTranslated(context, 'To Date'),
                                                     style: TextStyle(
-                                                        fontSize: 10, color: Colors.white),
+                                                        fontSize: 10, color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
-                                                        fontSize: 14, color: Colors.white),
+                                                        fontSize: 14, color: TextColor),
                                                   ),
                                                 ],
                                               ),
@@ -600,7 +600,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                           Icons.search,
                                         ),
                                         iconSize: 25,
-                                        color: Colors.white,
+                                        color: TextColor,
                                         splashColor: Colors.purple,
                                         onPressed: () {
 
@@ -619,8 +619,8 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Text(getTranslated(context, 'Admin Credit'),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: Colors.white),),
-                                      Text(adminCredit.toString(),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: Colors.white),)
+                                      Text(getTranslated(context, 'Admin Credit'),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: TextColor),),
+                                      Text(adminCredit.toString(),style: TextStyle(fontSize: 16,fontWeight:FontWeight.bold,color: TextColor),)
                                     ],
                                   ),
                                 )
@@ -637,16 +637,16 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
                                     autofocus: false,
                                     color:Colors.transparent ,
                                     highlightColor:Colors.transparent ,
-                                    highlightedBorderColor: Colors.white,
-                                    focusColor: Colors.white,
-                                    borderSide: BorderSide(width: 1,color: Colors.white,),
+                                    highlightedBorderColor: TextColor,
+                                    focusColor: TextColor,
+                                    borderSide: BorderSide(width: 1,color: TextColor,),
                                     onPressed: dealerListdialog,
                                     child: Container(
                                       width: 320,
                                       child: Row(
                                         children: [
-                                          Expanded(child: Text(retailerName,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                                          Expanded(child: Text(retailerName,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
                                         ],
                                       ),
                                     ),
@@ -664,7 +664,7 @@ class _MasterCreditReportState extends State<MasterCreditReport> {
               content: Container(
                 margin: EdgeInsets.only(top: 15),
                 alignment: Alignment.center,
-                color: Colors.white,
+                color: TextColor,
                 child: delHistory.length == 0?Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [

@@ -50,7 +50,7 @@ class _MasterSellTokenState extends State<MasterSellToken> {
             children: [
               Container(
                 child: Container(
-                  color: Colors.white,
+                  color: TextColor,
                   padding: EdgeInsets.only(bottom: 0,top: 0),
                   child: Container(
                     color:Colors.white.withOpacity(0.5),
@@ -133,7 +133,7 @@ class _MasterSellTokenState extends State<MasterSellToken> {
               ),
 
               Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Container(
                   padding: EdgeInsets.only(top: 0),
                   child: _widgetOptions.elementAt(selectedIndex),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 
 class NumericPad extends StatelessWidget {
 
@@ -82,7 +83,7 @@ class NumericPad extends StatelessWidget {
           padding: EdgeInsets.all(10),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: TextColor,
               borderRadius: BorderRadius.all(
                 Radius.circular(15),
               ),
@@ -113,7 +114,7 @@ class NumericPad extends StatelessWidget {
           padding: EdgeInsets.all(10),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: TextColor,
               borderRadius: BorderRadius.all(
                 Radius.circular(15),
               ),

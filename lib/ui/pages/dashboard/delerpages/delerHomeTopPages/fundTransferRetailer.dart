@@ -102,7 +102,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Payment Mode',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -261,7 +261,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Payment Type',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -331,7 +331,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Distributer Bank',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -404,7 +404,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Wallet',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -672,7 +672,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Retailer'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -694,28 +694,28 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -945,7 +945,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: TextColor,
       child: SingleChildScrollView(
         child: SafeArea(
           child: Column(
@@ -1501,7 +1501,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                   ),) :
-                                  Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                  Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                               ),
                             ],
                           )
@@ -1752,7 +1752,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                   ),) :
-                                  Text(getTranslated(context, 'Confirm Transfer'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                  Text(getTranslated(context, 'Confirm Transfer'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                               )
                             ],
                           )

@@ -199,7 +199,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -231,17 +231,17 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     width: 1,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   borderRadius: const BorderRadius.all(
                                     const Radius.circular(100),
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Image.asset('assets/pngImages/Pos.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Purchase'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Purchase'),style: TextStyle(color: TextColor,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -340,7 +340,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white,fontSize: 18),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor,fontSize: 18),)
                           ),
                         ],
                       ),
@@ -383,7 +383,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
                           ),
@@ -410,7 +410,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
                           ),

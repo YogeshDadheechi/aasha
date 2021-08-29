@@ -201,7 +201,7 @@ class _ToSelfState extends State<ToSelf> {
                             child: Text(
                               getTranslated(context, 'Wallet Charges'),
                               style:
-                              TextStyle(color: Colors.white, fontSize: 22),
+                              TextStyle(color: TextColor, fontSize: 22),
                             ),
                           ),
                         ),
@@ -209,7 +209,7 @@ class _ToSelfState extends State<ToSelf> {
                           onPressed: () => Navigator.of(context).pop(),
                           icon: Icon(
                             Icons.clear,
-                            color: Colors.white,
+                            color: TextColor,
                             size: 30,
                           ),
                         ),
@@ -384,7 +384,7 @@ class _ToSelfState extends State<ToSelf> {
               child: StickyHeader(
                 overlapHeaders: false,
                 header: Container(
-                  color: Colors.white,
+                  color: TextColor,
                   padding: EdgeInsets.only(bottom: 20),
                   child: Column(
                     children: [
@@ -699,7 +699,7 @@ class _ToSelfState extends State<ToSelf> {
                                         child: Icon(
                                           Icons
                                               .swap_horizontal_circle_sharp,
-                                          color: Colors.white,
+                                          color: TextColor,
                                           size: 30,
                                         ),
                                       )
@@ -769,7 +769,7 @@ class _ToSelfState extends State<ToSelf> {
                                               : Text(
                                             getTranslated(context, 'Submit'),
                                             style: TextStyle(
-                                              color: Colors.white,
+                                              color: TextColor,
                                               fontWeight:
                                               FontWeight.bold,
                                               fontSize: 18,
@@ -893,7 +893,7 @@ class _ToSelfState extends State<ToSelf> {
                                               : Text(
                                             getTranslated(context, 'Submit'),
                                             style: TextStyle(
-                                              color: Colors.white,
+                                              color: TextColor,
                                               fontWeight:
                                               FontWeight.bold,
                                               fontSize: 18,

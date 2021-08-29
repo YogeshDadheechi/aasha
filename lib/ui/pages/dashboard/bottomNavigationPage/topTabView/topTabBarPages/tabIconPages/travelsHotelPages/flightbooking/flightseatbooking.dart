@@ -44,13 +44,13 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
-    TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
-    TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
+    TextStyle tabTextStyle= TextStyle(fontSize: 14,color: TextColor);
+    TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: TextColor);
     return Material(
       child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.3, 0),
-              child: Text("Jaipur To Delhi",style: TextStyle(color: Colors.white,fontSize: 18),)),
+              child: Text("Jaipur To Delhi",style: TextStyle(color: TextColor,fontSize: 18),)),
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(
@@ -58,7 +58,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                   Container(
                     color: PrimaryColor,
                     child: Container(
-                      color: Colors.white.withOpacity(0.1),
+                      color: TextColor.withOpacity(0.1),
                       padding: EdgeInsets.only(bottom: 15,top: 10),
                       child: Column(
                         children: [
@@ -73,7 +73,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                                   child: Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                        color:firstTap ? SecondaryColor: Colors.white,
+                                        color:firstTap ? SecondaryColor: TextColor,
                                       ),
                                       borderRadius: BorderRadius.all(Radius.circular(50)),
                                       color: secondTap ? Colors.transparent: SecondaryColor,
@@ -87,7 +87,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                                       child:firstTap ? Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
-                                          Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                          Icon(Icons.check_circle,size: 18,color: TextColor,),
                                           SizedBox(width: 2,),
                                           Text(
                                             "Business Class".toUpperCase(),
@@ -106,7 +106,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                                   child: Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                        color:secondTap ? SecondaryColor: Colors.white,
+                                        color:secondTap ? SecondaryColor: TextColor,
                                       ),
                                       borderRadius: BorderRadius.all(Radius.circular(50)),
                                       color: firstTap ? Colors.transparent : SecondaryColor,
@@ -120,7 +120,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                                       child:secondTap ? Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
-                                          Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                          Icon(Icons.check_circle,size: 18,color: TextColor,),
                                           SizedBox(width: 2,),
                                           Text(
                                             "Economic Class".toUpperCase(),
@@ -201,7 +201,7 @@ class _FlightSeatBookState extends State<FlightSeatBook>with SingleTickerProvide
                       ),
                       Container(
                         width: 270,
-                        color: Colors.white.withOpacity(0.5),
+                        color: TextColor.withOpacity(0.5),
                         child: Column(
                           children: [
                             Container(

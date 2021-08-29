@@ -474,12 +474,12 @@ class _State extends State<LoginPage> {
                               children: [
                                 Expanded(
                                   child: Text(getTranslated(context, 'Forgot Password'),
-                                    style: TextStyle(color: Colors.white,fontSize: 20),
+                                    style: TextStyle(color: TextColor,fontSize: 20),
                                     textAlign: TextAlign.left,
                                   ),
                                 ),
                                 CloseButton(
-                                  color: Colors.white,
+                                  color: TextColor,
                                 ),
                               ],
                             ),
@@ -523,7 +523,7 @@ class _State extends State<LoginPage> {
                                             height: 10,
                                             width: 40,
                                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                                       ),
                                     ],
                                   )
@@ -657,7 +657,7 @@ class _State extends State<LoginPage> {
     return WillPopScope(
       onWillPop: _onbackpress,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
@@ -687,7 +687,7 @@ class _State extends State<LoginPage> {
                                 getTranslated(context, 'AppName'),
                                 style: TextStyle(
                                     height: 1.5,
-                                    color: Colors.white,
+                                    color: TextColor,
                                     fontWeight: FontWeight.w500,
                                     fontSize: 20),
                                 overflow: TextOverflow.ellipsis,
@@ -888,7 +888,7 @@ class _State extends State<LoginPage> {
                                       ),)
                                           :Text(getTranslated(context, 'Login'),
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 18,
                                           )),

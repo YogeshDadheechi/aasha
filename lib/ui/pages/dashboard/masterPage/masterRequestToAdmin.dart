@@ -266,7 +266,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Payment Mode',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -406,7 +406,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Payment Type',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -476,7 +476,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Admin Bank',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -562,7 +562,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                 color: PrimaryColor,
                 child: Text(
                   'Select Wallet',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -672,7 +672,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.all(Radius.circular(100),
                               ),
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             child: Icon(Icons.check_circle,color: Colors.green,)
                         ),
@@ -1125,7 +1125,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),) :
-                            Text(getTranslated(context, 'Submit'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                         )
                       ],
                     )

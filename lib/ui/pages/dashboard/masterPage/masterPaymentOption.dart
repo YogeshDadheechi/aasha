@@ -173,7 +173,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                   child: Text(getTranslated(context, 'Add Amount'),
                                       style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.white
+                                          color: TextColor
                                       ))),
                             ),
 
@@ -183,7 +183,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 50,
-                                    color: Colors.white
+                                    color: TextColor
                                 ),
                               ),
                             ),

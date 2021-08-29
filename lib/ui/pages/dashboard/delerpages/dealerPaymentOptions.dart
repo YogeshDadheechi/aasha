@@ -196,7 +196,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                   child: Text(getTranslated(context, 'Add Amount'),
                                       style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.white
+                                          color: TextColor
                                       ))),
                             ),
                             Container(
@@ -205,7 +205,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 50,
-                                    color: Colors.white
+                                    color: TextColor
                                 ),
                               ),
                             ),
@@ -227,24 +227,24 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                     getTranslated(context, 'Transaction Charges'),
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
-                                        color: Colors.white,
+                                        color: TextColor,
                                         fontSize: 12
                                     ),
                                   ),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                      Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                       Text(check ? widget.upicharge2:check1 ? widget.upicharge2:check2 ? widget.creditcharge2 : check3 ? widget.debitcharge2
                                           : check4 ? widget.netbankingcharge2 : check5 ? widget.walletcharge2 : check6 ? widget.prepaidcharge2 :"0.0" ,
-                                        style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                        style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                     ],
                                   )
                                 ],
                               ),
                             ),
                           ),
-                          Container(height: 35,width: 1,color: Colors.white,),
+                          Container(height: 35,width: 1,color: TextColor,),
                           Expanded(
                             child: Container(
                               padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
@@ -255,15 +255,15 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                         fontSize: 12,
-                                        color: Colors.white
+                                        color: TextColor
                                     ),
                                   ),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Text("\u{20B9}",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.bold),),
+                                      Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                       Text(check ? widget.upinet3:check1 ? widget.upinet3:check2 ? widget.creditnet2 : check3 ? widget.debitnet2
-                                          : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white,fontSize: 16),),
+                                          : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: TextColor,fontSize: 16),),
                                     ],
                                   )
                                 ],
@@ -293,7 +293,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap();
                                         },
-                                        color1: check ? Colors.white: Colors.transparent,
+                                        color1: check ? TextColor: Colors.transparent,
                                         color2:check ? Colors.green: Colors.black38,
                                         color3: check ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/UPI.png',height: 35,),
@@ -316,7 +316,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap1();
                                         },
-                                        color1: check1 ? Colors.white: Colors.transparent,
+                                        color1: check1 ? TextColor: Colors.transparent,
                                         color2:check1 ? Colors.green: Colors.black38,
                                         color3: check1 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/qr-code.png',height: 35,),
@@ -339,7 +339,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap2();
                                         },
-                                        color1: check2 ? Colors.white: Colors.transparent,
+                                        color1: check2 ? TextColor: Colors.transparent,
                                         color2:check2 ? Colors.green: Colors.black38,
                                         color3: check2 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/creditCard.png',height: 38,),
@@ -367,7 +367,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap3();
                                         },
-                                        color1: check3 ? Colors.white: Colors.transparent,
+                                        color1: check3 ? TextColor: Colors.transparent,
                                         color2:check3 ? Colors.green: Colors.black38,
                                         color3: check3 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/Debitcard.png',),
@@ -390,7 +390,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap4();
                                         },
-                                        color1: check4 ? Colors.white: Colors.transparent,
+                                        color1: check4 ? TextColor: Colors.transparent,
                                         color2:check4 ? Colors.green: Colors.black38,
                                         color3: check4 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/netBanking.png',height: 35,),
@@ -414,7 +414,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap5();
                                         },
-                                        color1: check5 ? Colors.white: Colors.transparent,
+                                        color1: check5 ? TextColor: Colors.transparent,
                                         color2:check5 ? Colors.green: Colors.black38,
                                         color3: check5 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
@@ -443,7 +443,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap6();
                                         },
-                                        color1: check6 ? Colors.white: Colors.transparent,
+                                        color1: check6 ? TextColor: Colors.transparent,
                                         color2:check6 ? Colors.green: Colors.black38,
                                         color3: check6 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/internationalCard.png',height: 35,),
@@ -467,7 +467,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap7();
                                         },
-                                        color1: check7 ? Colors.white: Colors.transparent,
+                                        color1: check7 ? TextColor: Colors.transparent,
                                         color2:check7 ? Colors.green: Colors.black38,
                                         color3: check7 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
@@ -490,7 +490,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         onPressed: (){
                                           onTap8();
                                         },
-                                        color1: check8 ? Colors.white: Colors.transparent,
+                                        color1: check8 ? TextColor: Colors.transparent,
                                         color2:check8 ? Colors.green: Colors.black38,
                                         color3: check8 ? Colors.green:Colors.transparent,
                                         widget: Image.asset('assets/pngImages/reqToAdmin.png',height: 35,),

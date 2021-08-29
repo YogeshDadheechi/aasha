@@ -376,14 +376,14 @@ class _AppSettingsState extends State<AppSettings> {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(fontSize: 22,color: Colors.white);
+    final style = TextStyle(fontSize: 22,color: TextColor);
     final padding = EdgeInsets.only(left: 10,right: 10);
     double width = 265;
-    TextStyle tabTextStyle= TextStyle(fontSize: 12,color: Colors.white);
+    TextStyle tabTextStyle= TextStyle(fontSize: 12,color: TextColor);
     return Material(
       child: SafeArea(
           child: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: TextColor,
             body: Container(
               child: SafeArea(
                 child: SingleChildScrollView(
@@ -391,7 +391,7 @@ class _AppSettingsState extends State<AppSettings> {
                   child: StickyHeader(
                     overlapHeaders: false,
                     header:Container(
-                      color: Colors.white,
+                      color: TextColor,
                       child: Container(
                         color: PrimaryColor.withOpacity(0.9),
                         child: Column(
@@ -411,7 +411,7 @@ class _AppSettingsState extends State<AppSettings> {
                                         child: Text(
                                           getTranslated(context, 'Manage Login Security'),
                                           style: TextStyle(
-                                              fontSize: 18, color: Colors.white),
+                                              fontSize: 18, color: TextColor),
                                         ),
 
                                       ),
@@ -466,11 +466,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                   child: SizedBox(
                                                       height: 22,
                                                       width: 22,
-                                                      child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,)),
+                                                      child: CircularProgressIndicator(color: TextColor,strokeWidth: 2,)),
                                                 ),
                                                 Visibility(
                                                     visible: loading == true ? false:true,
-                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
+                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
                                                 Text(printType == null ? getTranslated(context, 'Daily Passcode') :printType,
                                                   style:style,
@@ -524,11 +524,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                   child: SizedBox(
                                                       height: 22,
                                                       width: 22,
-                                                      child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,)),
+                                                      child: CircularProgressIndicator(color: TextColor,strokeWidth: 2,)),
                                                 ),
                                                 Visibility(
                                                   visible: loading == true ? false:true,
-                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
+                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
                                                 Text(printType == null ? getTranslated(context, 'Weekly Passcode') :printType,
                                                   style: style,
@@ -584,11 +584,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                   child: SizedBox(
                                                       height: 22,
                                                       width: 22,
-                                                      child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,)),
+                                                      child: CircularProgressIndicator(color: TextColor,strokeWidth: 2,)),
                                                 ),
                                                 Visibility(
                                                     visible: loading == true ? false:true,
-                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
+                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
                                                 Text(printType == null ? getTranslated(context, 'Monthly Passcode') :printType,
                                                   style:style,
@@ -643,11 +643,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                   child: SizedBox(
                                                       height: 22,
                                                       width: 22,
-                                                      child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,)),
+                                                      child: CircularProgressIndicator(color: TextColor,strokeWidth: 2,)),
                                                 ),
                                                 Visibility(
                                                     visible: loading == true ? false:true,
-                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
+                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
                                                 Text(printType == null ? getTranslated(context, 'One Time Password') :printType,
                                                     style:style
@@ -705,11 +705,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                   child: SizedBox(
                                                       height: 22,
                                                       width: 22,
-                                                      child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2,)),
+                                                      child: CircularProgressIndicator(color: TextColor,strokeWidth: 2,)),
                                                 ),
                                                 Visibility(
                                                     visible: loading == true ? false:true,
-                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: Colors.white,size: 30,)),
+                                                    child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
                                                 Text(printType == null ? getTranslated(context, 'Login Security Off') :printType,
                                                   style:style,
@@ -728,7 +728,7 @@ class _AppSettingsState extends State<AppSettings> {
                               padding: EdgeInsets.only(left: 25,right: 25,bottom: 12),
                               child: Text(
                                 getTranslated(context, 'usermsg'),
-                                style: TextStyle(color: Colors.white,fontSize: 10.5),
+                                style: TextStyle(color: TextColor,fontSize: 10.5),
                                 textAlign: TextAlign.justify,
 
                               ),
@@ -771,7 +771,7 @@ class _AppSettingsState extends State<AppSettings> {
                                             child:firstTap ? Row(
                                               mainAxisAlignment: MainAxisAlignment.center,
                                               children: [
-                                                Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                                Icon(Icons.check_circle,size: 18,color: TextColor,),
                                                 SizedBox(width: 2,),
                                                 Text(
                                                   getTranslated(context, 'Change Password'),
@@ -806,7 +806,7 @@ class _AppSettingsState extends State<AppSettings> {
                                           child:secondTap ? Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                              Icon(Icons.check_circle,size: 18,color: TextColor,),
                                               SizedBox(width: 2,),
                                               Text(
                                                 getTranslated(context, 'Change Pin'),
@@ -838,7 +838,7 @@ class _AppSettingsState extends State<AppSettings> {
                                           child:thirdTap ? Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                              Icon(Icons.check_circle,size: 18,color: TextColor,),
                                               SizedBox(width: 2,),
                                               Text(
                                                 getTranslated(context, 'Forgot Pin'),
@@ -880,7 +880,7 @@ class _AppSettingsState extends State<AppSettings> {
                                 margin: EdgeInsets.only(left: 10,right: 10,top: 20),
                                 child: Container(
                                   padding: EdgeInsets.only(top: 5,bottom: 5),
-                                  color: Colors.white.withOpacity(0.5),
+                                  color: TextColor.withOpacity(0.5),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -917,7 +917,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                       width: 1,
                                                                       color: PrimaryColor.withOpacity(0.2)
                                                                   ),
-                                                                  color: Colors.white
+                                                                  color: TextColor
                                                               ),
                                                               child: Column(
                                                                 children: [
@@ -945,7 +945,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                     child: Icon(
                                                                                       Icons.check,
                                                                                       size: 14,
-                                                                                      color: Colors.white,
+                                                                                      color: TextColor,
                                                                                     ),
                                                                                   ),
                                                                                 ),
@@ -985,7 +985,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                       width: 1,
                                                                       color: PrimaryColor.withOpacity(0.2)
                                                                   ),
-                                                                  color: Colors.white
+                                                                  color: TextColor
                                                               ),
                                                               child: Column(
                                                                 children: [
@@ -1013,7 +1013,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                     child: Icon(
                                                                                       Icons.close,
                                                                                       size: 14,
-                                                                                      color: Colors.white,
+                                                                                      color: TextColor,
                                                                                     ),
                                                                                   ),
                                                                                 ),
@@ -1061,7 +1061,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                       width: 1,
                                                                       color: PrimaryColor.withOpacity(0.2)
                                                                   ),
-                                                                  color: Colors.white
+                                                                  color: TextColor
                                                               ),
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -1090,7 +1090,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                     child: Icon(
                                                                                       Icons.check,
                                                                                       size: 14,
-                                                                                      color: Colors.white,
+                                                                                      color: TextColor,
                                                                                     ),
                                                                                   ),
                                                                                 ),
@@ -1131,7 +1131,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                       width: 1,
                                                                       color: PrimaryColor.withOpacity(0.2)
                                                                   ),
-                                                                  color: Colors.white
+                                                                  color: TextColor
                                                               ),
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -1160,7 +1160,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                                                     child: Icon(
                                                                                       Icons.close,
                                                                                       size: 14,
-                                                                                      color: Colors.white,
+                                                                                      color: TextColor,
                                                                                     ),
                                                                                   ),
                                                                                 ),
@@ -1215,7 +1215,7 @@ class _AppSettingsState extends State<AppSettings> {
                                 margin: EdgeInsets.only(left: 10,right: 10,top: 20,bottom: 10),
                                 child: Container(
                                   padding: EdgeInsets.only(top: 5,bottom: 5),
-                                  color: Colors.white.withOpacity(0.5),
+                                  color: TextColor.withOpacity(0.5),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -1247,7 +1247,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               width: 1,
                                                               color: PrimaryColor.withOpacity(0.2)
                                                           ),
-                                                          color: Colors.white
+                                                          color: TextColor
                                                       ),
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1274,7 +1274,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               width: 1,
                                                               color: PrimaryColor.withOpacity(0.2)
                                                           ),
-                                                          color: Colors.white
+                                                          color: TextColor
                                                       ),
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1301,7 +1301,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                              width: 1,
                                                              color: PrimaryColor.withOpacity(0.2)
                                                          ),
-                                                         color: Colors.white
+                                                         color: TextColor
                                                      ),
                                                      child: Column(
                                                        crossAxisAlignment: CrossAxisAlignment.center,

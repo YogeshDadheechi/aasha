@@ -337,7 +337,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                         child: Icon(
                           Icons.account_balance_wallet,
                           size: 80,
-                          color: Colors.white,
+                          color: TextColor,
                         ),
                       ),
                     ),
@@ -431,7 +431,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
 
                       },
                       color: SecondaryColor,
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: TextColor),
                     )
                 ),
 
@@ -706,10 +706,10 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
     return Container(
       color: PrimaryColor,
       child: Container(
-        color: Colors.white.withOpacity(0.5),
+        color: TextColor.withOpacity(0.5),
         child: SafeArea(
           child: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: TextColor,
             appBar: AppBar(
               title: widget.title,
               backgroundColor: PrimaryColor,
@@ -729,7 +729,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                         Text(
                           getTranslated(context, 'Hold Amount'),
                           style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 8,
                               fontWeight: FontWeight.bold),
                         ),
@@ -739,7 +739,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                         Text(
                           holdBalance.toString(),
                           style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 13,
                               fontWeight: FontWeight.bold),
                         ),
@@ -749,7 +749,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                 ),
                 Container(
                   width: 1,
-                  color: Colors.white,
+                  color: TextColor,
                   margin: EdgeInsets.only(top: 8, bottom: 8, left: 4, right: 2),
                 ),
                 Container(
@@ -762,7 +762,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       Text(
                         "Credit Amount",
                         style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 8,
                             fontWeight: FontWeight.bold),
                       ),
@@ -772,7 +772,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       Text(
                         creditBalance.toString(),
                         style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 13,
                             fontWeight: FontWeight.bold),
                       ),
@@ -781,7 +781,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                 ),
                 Container(
                   width: 1,
-                  color: Colors.white,
+                  color: TextColor,
                   margin: EdgeInsets.only(top: 8, bottom: 8, left: 0, right: 2),
                 ),
                 Container(
@@ -794,7 +794,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       Text(
                         getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 8,
                             fontWeight: FontWeight.bold),
                       ),
@@ -804,7 +804,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       Text(
                         posBalance.toString(),
                         style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 13,
                             fontWeight: FontWeight.bold),
                       ),

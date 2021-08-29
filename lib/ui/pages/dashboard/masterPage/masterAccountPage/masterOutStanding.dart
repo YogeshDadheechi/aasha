@@ -111,11 +111,11 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'OutStanding'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'OutStanding'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
-            color: Colors.white,
+            color: TextColor,
             child: StickyHeader(
               header: Container(
                 color: PrimaryColor.withOpacity(0.8),

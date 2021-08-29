@@ -157,7 +157,7 @@ class _registervm30State extends State<registervm30> {
                   }
 
                 },
-                btnText: Text(getTranslated(context, 'Active Device'),style: TextStyle(color: Colors.white),),
+                btnText: Text(getTranslated(context, 'Active Device'),style: TextStyle(color: TextColor),),
               ),
             )
           ],

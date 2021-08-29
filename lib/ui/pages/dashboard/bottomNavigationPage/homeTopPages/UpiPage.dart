@@ -260,15 +260,15 @@ class _UpimainpageState extends State<Upimainpage> {
                           decoration: BoxDecoration(
                               border: Border.all(
                                 width: 0,
-                                color: Colors.white,
+                                color: TextColor,
                               ),
                               shape: BoxShape.circle,
-                              color: Colors.white
+                              color: TextColor
                           ),
                           child: Image.asset('assets/pngImages/UPI.png',width: 60,),
                         ),
                         SizedBox(height: 8,),
-                        Text(getTranslated(context, 'UPI'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                        Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
                       ],
                     ),
                   ),
@@ -346,7 +346,7 @@ class _UpimainpageState extends State<Upimainpage> {
                 }
 
               },
-              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: Colors.white),),
+              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: TextColor),),
             ),
             Visibility(
               visible: visible,

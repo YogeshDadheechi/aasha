@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:marquee_widget/marquee_widget.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerhometab.dart';
@@ -28,7 +29,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
             Container(
                 alignment: Alignment.center,
                 height: 35,
-                color: Colors.white,
+                color: TextColor,
                 child: Marquee(
                   child: Row(
                     children: users
@@ -80,7 +81,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                 )),
             Container(
                 height: 78,
-                color: Colors.white.withOpacity(0.1),
+                color: TextColor.withOpacity(0.1),
                 child: Padding(
                   padding: const EdgeInsets.all(0.0),
                   child: Column(
@@ -100,7 +101,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 colors: Colors.white,
                                 text: getTranslated(context, 'Add Token'),
                                 textStyle: TextStyle(
-                                    color: Colors.white, fontSize: 11),
+                                    color: TextColor, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -116,7 +117,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 colors: Colors.white,
                                 text: getTranslated(context, 'Users'),
                                 textStyle: TextStyle(
-                                    color: Colors.white, fontSize: 11),
+                                    color: TextColor, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -132,7 +133,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 colors: Colors.white,
                                 text: getTranslated(context, 'Fund Transfer'),
                                 textStyle: TextStyle(
-                                    color: Colors.white, fontSize: 11),
+                                    color: TextColor, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -149,7 +150,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
                                 colors: Colors.white,
                                 text: getTranslated(context, 'Purchase Order'),
                                 textStyle: TextStyle(
-                                    color: Colors.white, fontSize: 11),
+                                    color: TextColor, fontSize: 11),
                                 iconSize: 20.0,
                               ),
                             ),
@@ -162,7 +163,7 @@ class _DealerDashboardState extends State<DealerDashboard> {
             ),
             Expanded(
               child: Container(
-                color: Colors.white,
+                color: TextColor,
                 margin: EdgeInsets.only(left: 4, right: 4),
                 child: DealerTab(),
               ),

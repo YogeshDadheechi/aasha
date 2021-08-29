@@ -863,7 +863,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Your Operator'),
-                                  style: TextStyle(color: Colors.white, fontSize: 18,),
+                                  style: TextStyle(color: TextColor, fontSize: 18,),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -885,28 +885,28 @@ class _MobileRechargeState extends State<MobileRecharge>
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white, fontSize: 18,),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor, fontSize: 18,),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -1067,7 +1067,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                             children: [
                               Expanded(
                                 child: Text('Select Your Circle'.toUpperCase(),
-                                  style: TextStyle(color: Colors.white, fontSize: 18,),
+                                  style: TextStyle(color: TextColor, fontSize: 18,),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -1089,29 +1089,29 @@ class _MobileRechargeState extends State<MobileRecharge>
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white, fontSize: 18,
+                          style: TextStyle(color: TextColor, fontSize: 18,
                           ),
-                          cursorColor: Colors.white,
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -1723,7 +1723,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                           StickyHeader(
                                           overlapHeaders: false,
                                             header: Container(
-                                              color: Colors.white,
+                                              color: TextColor,
                                               child: Column(children: [
                                                 Container(
                                                   padding: EdgeInsets.fromLTRB(10, 10, 10, 0),
@@ -1914,7 +1914,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                 Visibility(
                                                   visible: _isvisible3,
                                                   child: Container(
-                                                    color: Colors.white,
+                                                    color: TextColor,
                                                     child: Column(
                                                       children:[
                                                         Padding(
@@ -2066,7 +2066,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
@@ -2122,7 +2122,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
@@ -2182,7 +2182,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:(){
                                                                         setState(() {
@@ -2248,7 +2248,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {
@@ -2343,7 +2343,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {
@@ -2438,7 +2438,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {
@@ -2533,7 +2533,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {
@@ -2628,7 +2628,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {
@@ -2723,7 +2723,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 child: Container(
                                                                   margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                                                                   child: Container(
-                                                                    color: Colors.white.withOpacity(0.5),
+                                                                    color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
                                                                       onTap:
                                                                           () {

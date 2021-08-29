@@ -22,7 +22,7 @@ class _FundTransferUserState extends State<FundTransferUser> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Container(

@@ -257,7 +257,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
       ),
 
       child: Container(
-        color: Colors.white,
+        color: TextColor,
         child: Column(
           children: [
             Container(
@@ -397,7 +397,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       ),) : Text(
                           getTranslated(context, 'Create User'),
                           style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           )

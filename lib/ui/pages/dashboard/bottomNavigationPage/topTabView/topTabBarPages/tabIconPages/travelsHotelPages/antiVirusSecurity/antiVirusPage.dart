@@ -239,12 +239,12 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                   children: [
                                     Expanded(
                                       child: Text(getTranslated(context, 'Purchase'),
-                                        style: TextStyle(color: Colors.white,fontSize: 20),
+                                        style: TextStyle(color: TextColor,fontSize: 20),
                                         textAlign: TextAlign.left,
                                       ),
                                     ),
                                     CloseButton(
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                   ],
                                 ),
@@ -286,7 +286,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                   child: MainButton(
                                     color: SecondaryColor,
                                     btnText: getTranslated(context, 'ConfirmPay'),
-                                    style: TextStyle(color: Colors.white),
+                                    style: TextStyle(color: TextColor),
                                     onPressed: (){
 
                                       setState(() async {
@@ -341,7 +341,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
       child: SimpleAppBarWidget(
         title: Align(
             alignment:  Alignment(-.4, 0),
-            child: Text(getTranslated(context, 'Security'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+            child: Text(getTranslated(context, 'Security'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
 
         body: SafeArea(
           child: SingleChildScrollView(
@@ -498,7 +498,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                       Container(
                                         padding: EdgeInsets.only(top: 8,bottom: 8,),
                                         decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             border: Border.all(
                                             )
                                         ),
@@ -701,7 +701,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                               children: [
                                                 Expanded(
                                                     child:
-                                                    Text(getTranslated(context, 'Purchase Now'),textAlign: TextAlign.center,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),)
+                                                    Text(getTranslated(context, 'Purchase Now'),textAlign: TextAlign.center,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: TextColor),)
                                                 ),
                                               ],
                                             )

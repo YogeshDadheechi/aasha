@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ThemeColor/Color.dart';
 
 class BlanceHome extends StatelessWidget {
 
@@ -21,7 +22,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text(balance, style: TextStyle(fontSize: 12,color: Colors.white),)
+                          Text(balance, style: TextStyle(fontSize: 12,color: TextColor),)
                       ),
                     ),
                   ),
@@ -30,17 +31,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('0.0', style: TextStyle(fontSize: 12,color: Colors.white),)
-                      ),
-                    ),
-
-                  ),
-
-                  Expanded(
-
-                    child: Center(
-                      child: (
-                          Text('0.0', style: TextStyle(fontSize: 12,color: Colors.white),)
+                          Text('0.0', style: TextStyle(fontSize: 12,color: TextColor),)
                       ),
                     ),
 
@@ -50,7 +41,17 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('0.0', style: TextStyle(fontSize: 12,color: Colors.white),)
+                          Text('0.0', style: TextStyle(fontSize: 12,color: TextColor),)
+                      ),
+                    ),
+
+                  ),
+
+                  Expanded(
+
+                    child: Center(
+                      child: (
+                          Text('0.0', style: TextStyle(fontSize: 12,color: TextColor),)
                       ),
                     ),
 
@@ -64,7 +65,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('Wallet', style: TextStyle(fontSize: 10,color: Colors.white),)
+                          Text('Wallet', style: TextStyle(fontSize: 10,color: TextColor),)
                       ),
                     ),
 
@@ -74,7 +75,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('Credit', style: TextStyle(fontSize: 10,color: Colors.white),)
+                          Text('Credit', style: TextStyle(fontSize: 10,color: TextColor),)
                       ),
                     ),
 
@@ -84,7 +85,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('Hold', style: TextStyle(fontSize: 10,color: Colors.white),)
+                          Text('Hold', style: TextStyle(fontSize: 10,color: TextColor),)
                       ),
                     ),
 
@@ -94,7 +95,7 @@ class BlanceHome extends StatelessWidget {
 
                     child: Center(
                       child: (
-                          Text('Total', style: TextStyle(fontSize: 10,color: Colors.white),)
+                          Text('Total', style: TextStyle(fontSize: 10,color: TextColor),)
                       ),
                     ),
 

@@ -69,11 +69,11 @@ class _LoginInformationState extends State<LoginInformation> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1, color: Colors.white)),
+                      borderSide: BorderSide(width: 1, color: TextColor)),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(),
@@ -118,11 +118,11 @@ class _LoginInformationState extends State<LoginInformation> {
               ),
               inputDecorationTheme: InputDecorationTheme(
                 border: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1, color: Colors.white)),
+                    borderSide: BorderSide(width: 1, color: TextColor)),
                 focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1, color: Colors.white)),
+                    borderSide: BorderSide(width: 1, color: TextColor)),
                 hintStyle: TextStyle(
-                  color: Colors.white,
+                  color: TextColor,
                 ),
               ),
               textTheme: TextTheme(),
@@ -327,20 +327,20 @@ class _LoginInformationState extends State<LoginInformation> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           appBar: AppBar(
             leading: IconButton(
               onPressed: () => Navigator.of(context).pop(),
               icon: Icon(
                 Icons.arrow_back,
-                color: Colors.white,
+                color: TextColor,
               ),
             ),
             title: Align(
                 alignment: Alignment(-.4, 0),
                 child: Text(
                   getTranslated(context, 'Login History'),
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: TextColor),
                   textAlign: TextAlign.center,
                 )),
             elevation: 0,
@@ -351,10 +351,10 @@ class _LoginInformationState extends State<LoginInformation> {
           body: SingleChildScrollView(
             child: Container(
               child: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: StickyHeader(
                   header: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     margin: EdgeInsets.only(bottom: 10),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -375,7 +375,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                           borderRadius:
                                           BorderRadius.circular(3),
                                           border: Border.all(
-                                            color: Colors.white,
+                                            color: TextColor,
                                           )),
                                       margin:
                                       EdgeInsets.only(left: 10, right: 2),
@@ -395,7 +395,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                               child: Icon(
                                                 Icons.calendar_today_outlined,
                                                 size: 25,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),
                                             ),
                                             GestureDetector(
@@ -410,14 +410,14 @@ class _LoginInformationState extends State<LoginInformation> {
                                                     getTranslated(context, 'From Date'),
                                                     style: TextStyle(
                                                         fontSize: 10,
-                                                        color: Colors.white),
+                                                        color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate2.toLocal()}"
                                                         .split(' ')[0],
                                                     style: TextStyle(
                                                         fontSize: 14,
-                                                        color: Colors.white),
+                                                        color: TextColor),
                                                   ),
                                                 ],
                                               ),
@@ -433,7 +433,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                           borderRadius:
                                           BorderRadius.circular(3),
                                           border: Border.all(
-                                            color: Colors.white,
+                                            color: TextColor,
                                           )),
                                       child: Padding(
                                         padding: const EdgeInsets.only(
@@ -451,7 +451,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                               child: Icon(
                                                 Icons.calendar_today_outlined,
                                                 size: 25,
-                                                color: Colors.white,
+                                                color: TextColor,
                                               ),
                                             ),
                                             GestureDetector(
@@ -466,14 +466,14 @@ class _LoginInformationState extends State<LoginInformation> {
                                                     getTranslated(context, 'To Date'),
                                                     style: TextStyle(
                                                         fontSize: 10,
-                                                        color: Colors.white),
+                                                        color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate.toLocal()}"
                                                         .split(' ')[0],
                                                     style: TextStyle(
                                                         fontSize: 14,
-                                                        color: Colors.white),
+                                                        color: TextColor),
                                                   ),
                                                 ],
                                               ),
@@ -499,7 +499,7 @@ class _LoginInformationState extends State<LoginInformation> {
                                           Icons.search,
                                         ),
                                         iconSize: 25,
-                                        color: Colors.white,
+                                        color: TextColor,
                                         splashColor: Colors.purple,
                                         onPressed: () {
                                           spStatus = "100";

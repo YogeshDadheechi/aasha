@@ -275,16 +275,16 @@ class _DealerAccountState extends State<DealerAccount> {
 
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
-      color: Colors.white,
+      color: TextColor,
       child: SafeArea(
         child: SingleChildScrollView(
           child: Container(
             child: Container(
-              color: Colors.white,
+              color: TextColor,
               padding: EdgeInsets.only(bottom: 38),
               child: StickyHeader(
                   header: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -294,7 +294,7 @@ class _DealerAccountState extends State<DealerAccount> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                color: Colors.white.withOpacity(0.1),
+                                color: TextColor.withOpacity(0.1),
                                 padding: EdgeInsets.only(top: 5),
 
                                 child: Column(
@@ -312,7 +312,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                       ),
 
                                       child: Text(getTranslated(context, 'accMsg'),
-                                      style: TextStyle(color: Colors.white,),),
+                                      style: TextStyle(color: TextColor,),),
                                     ),
 
                                   ],

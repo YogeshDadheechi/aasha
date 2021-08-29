@@ -186,9 +186,9 @@ class _DealerHistoryState extends State<DealerHistory> {
     return Material(
       child: SafeArea(
         child: Container(
-          color: Colors.white,
+          color: TextColor,
           child: Container(
-            color: Colors.white,
+            color: TextColor,
                 child: Column(
                   children: [
                     Container(

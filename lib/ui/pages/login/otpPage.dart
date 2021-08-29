@@ -203,7 +203,7 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
                           'Email OTP received on your Registered Email Id.',
                           style: TextStyle(
                               height: 1.5,
-                              color: Colors.white,
+                              color: TextColor,
                               fontWeight: FontWeight.w400,
                               fontSize: 12),
                         )
@@ -545,7 +545,7 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),) :
-                            Text("Verify OTP",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                            Text("Verify OTP",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                         )
                       ],
                     )

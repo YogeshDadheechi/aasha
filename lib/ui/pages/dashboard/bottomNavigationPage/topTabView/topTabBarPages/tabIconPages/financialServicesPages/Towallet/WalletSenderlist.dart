@@ -250,7 +250,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
   Widget build(BuildContext context) {
     Color colorWhite = Colors.white;
     TextStyle labelStyle = TextStyle(
-      color: Colors.white,
+      color: TextColor,
       fontSize: 17,
     );
     Color color = PrimaryColor;
@@ -263,7 +263,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                 children: [
                   StickyHeader(
                     header: Container(
-                      color: Colors.white,
+                      color: TextColor,
                       child: Container(
                         color: PrimaryColor.withOpacity(0.9),
                         child: Column(
@@ -316,7 +316,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                               child: Text(
                                                 sendname,
                                                 style: TextStyle(
-                                                    color: Colors.white,
+                                                    color: TextColor,
                                                     fontSize: 16),
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -402,7 +402,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                             margin: EdgeInsets.only(top: 10,left: 10, right: 10),
                             child: Text(
                               "Hi " + "Ramniwas",
-                              style: TextStyle(color: Colors.white, fontSize: 16),
+                              style: TextStyle(color: TextColor, fontSize: 16),
                             ),
                           ),*/
                             Container(
@@ -422,7 +422,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                             child: TextFormField(
                                               maxLength: 10,
                                               controller: editsennumber,
-                                              cursorColor: Colors.white,
+                                              cursorColor: TextColor,
                                               keyboardType:
                                               TextInputType.number,
                                               buildCounter: (BuildContext
@@ -479,7 +479,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                     bottom: 15),
                                                 hintText: getTranslated(context, 'Enter Mobile No'),
                                                 labelStyle: labelStyle,
-                                                fillColor: Colors.white,
+                                                fillColor:TextColor,
                                                 hintStyle: labelStyle,
                                                 suffixIcon: SizedBox(
                                                   height: 20,
@@ -491,7 +491,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                         top: 10,
                                                         bottom: 10,
                                                         left: 5),
-                                                    color: Colors.white
+                                                    color: TextColor
                                                         .withOpacity(0.3),
                                                     child: TextButton(
                                                       style: ButtonStyle(
@@ -554,7 +554,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                 }
                                               },
                                               style: TextStyle(
-                                                  color: Colors.white,
+                                                  color: TextColor,
                                                   fontSize: 16,
                                                   letterSpacing: 1),
                                             ),
@@ -575,7 +575,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                     child: Text(
                                                       sendnum,
                                                       style: TextStyle(
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                           fontSize: 16,
                                                           letterSpacing: 1),
                                                     )),
@@ -587,7 +587,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                   child: Container(
                                                     height: 28,
                                                     width: 33,
-                                                    color: Colors.white
+                                                    color: TextColor
                                                         .withOpacity(0.2),
                                                     child: TextButton(
                                                       style: ButtonStyle(
@@ -661,7 +661,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                       children: [
                                                         Icon(
                                                           Icons.add_box_sharp,
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                           size: 14,
                                                         ),
                                                         SizedBox(
@@ -681,7 +681,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                     Text("Wallet ID",
                                                       style: TextStyle(
                                                           fontSize: 9,
-                                                          color: Colors.white),
+                                                          color: TextColor),
                                                     ),
                                                   ],
                                                 ),
@@ -741,7 +741,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                 child: Container(
                                   margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                                   child: Container(
-                                    color: Colors.white.withOpacity(0.5),
+                                    color: TextColor.withOpacity(0.5),
                                     padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
                                     child: Column(
                                       children: [
@@ -877,11 +877,11 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                             child: Icon(
                                                               Icons.delete_outline_outlined,
                                                               size: 16,
-                                                              color: Colors.white,
+                                                              color: TextColor,
                                                             )),
                                                         Text(getTranslated(context, 'SURE'),
                                                           style: TextStyle(
-                                                              color: Colors.white,
+                                                              color: TextColor,
                                                               fontSize: 12),
                                                         )
                                                       ],

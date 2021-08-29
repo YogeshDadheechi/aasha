@@ -90,14 +90,14 @@ class _TopTabBarState extends State<TopTabBar> {
                             Image.asset(
                               "assets/pngImages/RechargeBill.png",
                               width: 22,
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             SizedBox(
                               width: 5,
                             ),
                             Text(
                               "Recharge \n& Utilities",
-                              style: TextStyle(fontSize: 12, color: Colors.white),
+                              style: TextStyle(fontSize: 12, color: DashboardCardTextColor),
                             )
                           ],
                         ),
@@ -126,13 +126,13 @@ class _TopTabBarState extends State<TopTabBar> {
                           Image.asset(
                             "assets/pngImages/buldings.png",
                             width: 23,
-                            color: Colors.white,
+                            color: TextColor,
                           ),
                           SizedBox(
                             width: 5,
                           ),
                           Text("Financial \nServices",
-                              style: TextStyle(fontSize: 12,color: Colors.white))
+                              style: TextStyle(fontSize: 12,color: TextColor))
                         ],
                       ),
                     ),
@@ -158,13 +158,13 @@ class _TopTabBarState extends State<TopTabBar> {
                           SvgPicture.asset(
                             "assets/pngImages/bus.svg",
                             width: 23,
-                            color: Colors.white,
+                            color: TextColor,
                           ),
                           SizedBox(
                             width: 5,
                           ),
                           Text("Travels\n& Other",
-                              style: TextStyle(fontSize: 12,color: Colors.white))
+                              style: TextStyle(fontSize: 12,color: TextColor))
                         ],
                       ),
                     ),

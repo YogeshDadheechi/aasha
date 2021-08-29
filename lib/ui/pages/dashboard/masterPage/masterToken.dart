@@ -180,7 +180,7 @@ class _MasterTokenState extends State<MasterToken> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Dealer'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -202,28 +202,28 @@ class _MasterTokenState extends State<MasterToken> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                             focusedBorder:  OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
-                                borderSide: BorderSide(width: 1,color: Colors.white)
+                                borderSide: BorderSide(width: 1,color: TextColor)
                             ),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -433,11 +433,11 @@ class _MasterTokenState extends State<MasterToken> {
   }
 
   ScrollController listScroll = ScrollController();
-  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
-  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
+  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: TextColor);
+  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: TextColor);
   @override
   Widget build(BuildContext context) {
-    TextStyle style = TextStyle(color: Colors.white, fontSize: 16);
+    TextStyle style = TextStyle(color: TextColor, fontSize: 16);
     TextStyle labelStyle = TextStyle(
       color: PrimaryColor,
       fontSize: 14,
@@ -516,7 +516,7 @@ class _MasterTokenState extends State<MasterToken> {
                                 contentPadding: EdgeInsets.only(left: 10, right: 16,),
                                 hintText: getTranslated(context, 'Enter Token'),
                                 labelStyle: labelStyle,
-                                fillColor: Colors.white,
+                                fillColor:TextColor,
                                 hintStyle: labelStyle,
                               ),
                               style: TextStyle(
@@ -555,7 +555,7 @@ class _MasterTokenState extends State<MasterToken> {
                               ),
                               child: Text(
                                     getTranslated(context, 'Sale Token'),
-                                    style: TextStyle(color: Colors.white),
+                                    style: TextStyle(color: TextColor),
                                   ),
                               onPressed: () {
                                 setState(() {
@@ -603,7 +603,7 @@ class _MasterTokenState extends State<MasterToken> {
             content: SingleChildScrollView(
               child: Container(
                 alignment: Alignment.center,
-                color: Colors.white,
+                color: TextColor,
                 child: tokenList.length == 0 ? Container(
                     child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 16),)) : Container(
                       child: FutureBuilder(
@@ -672,7 +672,7 @@ class _MasterTokenState extends State<MasterToken> {
                                                               color: SecondaryColor,
                                                             ),
                                                             borderRadius: BorderRadius.all(Radius.circular(50)),
-                                                            color: Colors.white
+                                                            color: TextColor
                                                         ),
                                                         child: Text(tokenList[index]["RemainTokenPost"].toString(),
                                                           style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),

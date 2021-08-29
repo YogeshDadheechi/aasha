@@ -68,13 +68,13 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -122,13 +122,13 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -267,12 +267,12 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
 
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           appBar: AppBar(
-            leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
+            leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: TextColor,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text(getTranslated(context, 'm-ATM History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'm-ATM History'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -281,11 +281,11 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
           body: SingleChildScrollView(
             child: Container(
               child: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: StickyHeader(
                   overlapHeaders: false,
                   header: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     margin: EdgeInsets.only(bottom: 10),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -312,19 +312,19 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           keyboardType: TextInputType.number,
                                           controller: _rechanumber,
                                           decoration: InputDecoration(
-                                            focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                            enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                            errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                            border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                            focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                            enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                            errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                            border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
                                             isDense: true,
                                             isCollapsed: true,
                                             contentPadding: EdgeInsets.fromLTRB(8, 14, 8, 14),
                                             labelText: getTranslated(context, 'Search By Sender Acc Number'),
-                                            labelStyle: TextStyle(color: Colors.white),
+                                            labelStyle: TextStyle(color: TextColor),
                                           ),
                                           maxLength: 10,
-                                          cursorColor: Colors.white,
-                                          style: TextStyle(color: Colors.white),
+                                          cursorColor: TextColor,
+                                          style: TextStyle(color: TextColor),
                                         ),
                                       ),
                                       SizedBox(height: 5,),
@@ -338,23 +338,23 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                 padding: EdgeInsets.only(top: 0, left: 0, right: 0),
                                                 child: DropdownButtonFormField<String>(
                                                   dropdownColor: PrimaryColor,
-                                                  iconEnabledColor: Colors.white,
+                                                  iconEnabledColor: TextColor,
                                                   decoration: InputDecoration(
-                                                    focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                    enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                    errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                    border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                                    focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                    enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                    errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                    border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
                                                     isDense: true,
                                                     isCollapsed: true,
                                                     contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
                                                     labelText: getTranslated(context, 'Select Status'),
-                                                    hintStyle: TextStyle(color: Colors.white),
-                                                    labelStyle: TextStyle(color: Colors.white),
+                                                    hintStyle: TextStyle(color: TextColor),
+                                                    labelStyle: TextStyle(color: TextColor),
                                                   ),
 
                                                   items:["ALL","Success","Pending","Failed",].map((item) {
                                                     return new DropdownMenuItem(
-                                                      child: Text(item,style: TextStyle(color: Colors.white),),
+                                                      child: Text(item,style: TextStyle(color: TextColor),),
                                                       value: item,
 
                                                     );
@@ -398,21 +398,21 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   padding: EdgeInsets.only(top: 0, left: 0, right: 0),
                                                   child: DropdownButtonFormField<String>(
                                                     dropdownColor: PrimaryColor,
-                                                    iconEnabledColor: Colors.white,
+                                                    iconEnabledColor: TextColor,
                                                     decoration: InputDecoration(
-                                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
-                                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: Colors.white)),
+                                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
+                                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: TextColor)),
                                                       isDense: true,
                                                       isCollapsed: true,
                                                       contentPadding: EdgeInsets.fromLTRB(8, 10, 8, 10),
                                                       labelText:getTranslated(context, 'Service Mode'),
-                                                      labelStyle: TextStyle(color: Colors.white),
+                                                      labelStyle: TextStyle(color: TextColor),
                                                     ),
                                                     items:["All","Microatm","Cash & Pos","Purchase","Balance Check"].map((item) {
                                                       return new DropdownMenuItem(
-                                                        child:   Text(item,style: TextStyle(color: Colors.white),),
+                                                        child:   Text(item,style: TextStyle(color: TextColor),),
                                                         value: item,
                                                       );
                                                     })?.toList() ??
@@ -518,7 +518,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   )
                                                 /*Image.asset(
                                                 'assets/pngImages/upicon2.png',
-                                                color: Colors.white,),*/
+                                                color: TextColor,),*/
                                               )
                                           )),
                                     ),
@@ -527,7 +527,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
 
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
-                                            color: Colors.white,
+                                            color: TextColor,
                                           )
                                       ),
                                       margin: EdgeInsets.only(left: 8,right: 5),
@@ -538,7 +538,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           children: [
                                             Padding(
                                               padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                             ),
                                             GestureDetector(
                                               onTap: (){
@@ -550,12 +550,12 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   Text(
                                                     getTranslated(context, 'From Date'),
                                                     style: TextStyle(
-                                                        fontSize: 10, color: Colors.white),
+                                                        fontSize: 10, color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate2.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
-                                                        fontSize: 14, color: Colors.white),
+                                                        fontSize: 14, color: TextColor),
 
                                                   ),
                                                 ],
@@ -570,7 +570,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
-                                            color: Colors.white,
+                                            color: TextColor,
                                           )
                                       ),
                                       child: Padding(
@@ -580,7 +580,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           children: [
                                             Padding(
                                               padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                             ),
                                             GestureDetector(
                                               onTap: (){
@@ -592,12 +592,12 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   Text(
                                                     getTranslated(context, 'To Date'),
                                                     style: TextStyle(
-                                                        fontSize: 10, color: Colors.white),
+                                                        fontSize: 10, color: TextColor),
                                                   ),
                                                   Text(
                                                     "${selectedDate.toLocal()}".split(' ')[0],
                                                     style: TextStyle(
-                                                        fontSize: 14, color: Colors.white),
+                                                        fontSize: 14, color: TextColor),
 
                                                   ),
                                                 ],
@@ -624,7 +624,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           Icons.search,
                                         ),
                                         iconSize: 25,
-                                        color: Colors.white,
+                                        color: TextColor,
                                         splashColor: Colors.purple,
                                         onPressed: () async{
 

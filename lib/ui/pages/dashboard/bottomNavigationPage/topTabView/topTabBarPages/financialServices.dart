@@ -463,11 +463,11 @@ class _FinancialServicesState extends State<FinancialServices> {
               margin: EdgeInsets.only(left: 8,right: 8,top: 12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white,
+                color: TextColor,
               ),
               child: Container(
                 padding: EdgeInsets.all(5),
-                color: PrimaryColor.withOpacity(0.9),
+                color: DashboardCardPrimaryColor.withOpacity(0.9),
                 child: Column(
                   children: [
                     Row(
@@ -478,7 +478,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Money Transfer Services'),
-                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                  style: TextStyle(fontSize: 12,color: TextColor),)))
                       ],
                     ),
                     Row(
@@ -495,7 +495,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'To Account'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -511,7 +511,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'To UPI'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -525,7 +525,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'To Wallet'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -539,7 +539,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Cash Deposit') ,
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                       ],
@@ -554,11 +554,11 @@ class _FinancialServicesState extends State<FinancialServices> {
               margin: EdgeInsets.only(left: 8, right: 8, top: 12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white,
+                color: TextColor,
               ),
               child: Container(
                 padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 10),
-                color: PrimaryColor.withOpacity(0.9),
+                color: DashboardCardPrimaryColor.withOpacity(0.9),
                 child: Column(
                   children: [
                     Row(
@@ -569,7 +569,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Pos & Aadhaar Services'),
-                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                  style: TextStyle(fontSize: 12,color: TextColor),)))
                       ],
                     ),
                     Row(
@@ -588,7 +588,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Micro ATM'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -605,7 +605,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'CashPos'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -621,7 +621,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Purchase'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -638,7 +638,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Check Balance'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                       ],
@@ -658,7 +658,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Aeps'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -673,7 +673,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Aadhaar Pay'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -690,7 +690,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             colors: Colors.white,
                             text:getTranslated(context, 'Mini Statement'),
                             textStyle:
-                            TextStyle(color: Colors.white, fontSize: 10),
+                            TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                         Expanded(
@@ -704,7 +704,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             icon:image12,
                             colors: Colors.white,
                             text:getTranslated(context, 'Check Balance'),
-                            textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
                         ),
                       ],
@@ -718,11 +718,11 @@ class _FinancialServicesState extends State<FinancialServices> {
               margin: EdgeInsets.only(left: 8,right: 8,top: 12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Colors.white,
+                color: TextColor,
               ),
               child: Container(
                 padding: EdgeInsets.all(5),
-                color: PrimaryColor.withOpacity(0.9),
+                color:DashboardCardPrimaryColor.withOpacity(0.9),
                 child: Column(
                   children: [
                     Row(
@@ -733,7 +733,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Other services'),
-                                  style: TextStyle(fontSize: 12,color: Colors.white),)))
+                                  style: TextStyle(fontSize: 12,color: TextColor),)))
                       ],
                     ),
                     Row(
@@ -748,7 +748,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                             icon:image13,
                             colors: Colors.white,
                             text:getTranslated(context, 'Pan Card'),
-                            textStyle: TextStyle(color: Colors.white, fontSize: 10),
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
 
                         ),

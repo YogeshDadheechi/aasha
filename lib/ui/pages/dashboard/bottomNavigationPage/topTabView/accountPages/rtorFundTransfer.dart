@@ -255,7 +255,7 @@ class _RToRFundState extends State<RToRFund> {
                             child: Text(
                               getTranslated(context, 'Retailer Info'),
                               style:
-                              TextStyle(color: Colors.white, fontSize: 18),
+                              TextStyle(color: TextColor, fontSize: 18),
                             ),
                           ),
                         ),
@@ -263,7 +263,7 @@ class _RToRFundState extends State<RToRFund> {
                           onPressed: () => Navigator.of(context).pop(),
                           icon: Icon(
                             Icons.clear,
-                            color: Colors.white,
+                            color: TextColor,
                             size: 25,
                           ),
                         ),
@@ -521,7 +521,7 @@ class _RToRFundState extends State<RToRFund> {
                       height: 20,
                       child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                     ),) :
-                    Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: Colors.white),)
+                    Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: TextColor),)
                 )
             ),
 

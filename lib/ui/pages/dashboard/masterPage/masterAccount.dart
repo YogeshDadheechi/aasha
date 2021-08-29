@@ -180,7 +180,7 @@ class _MasterAccountState extends State<MasterAccount> {
     return Material(
       child: SafeArea(
         child: Container(
-          color: Colors.white,
+          color: TextColor,
           padding: EdgeInsets.only(bottom: 38),
           child: Column(
               children: [
@@ -209,7 +209,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                     ),
 
                                     child: Text(getTranslated(context, 'accMsg'),
-                                      style: TextStyle(color: Colors.white,),),
+                                      style: TextStyle(color: TextColor,),),
                                   ),
 
                                 ],

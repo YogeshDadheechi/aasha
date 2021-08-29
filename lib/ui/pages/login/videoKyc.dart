@@ -474,7 +474,7 @@ class _VideoKycState extends State<VideoKyc> {
                             text: TextSpan(children: <InlineSpan>[
                               TextSpan(
                                   text: 'Hi ${name} Please Complete Your Video KYC',
-                                  style: TextStyle(color: Colors.white,fontSize: 16,)),
+                                  style: TextStyle(color: TextColor,fontSize: 16,)),
                               TextSpan(
                                   text: ' Now !',
                                   style: TextStyle(
@@ -508,7 +508,7 @@ class _VideoKycState extends State<VideoKyc> {
                                         children: [
                                           Container(
                                             child: Text('View Recording Information With Both Language ',
-                                              style: TextStyle(fontSize: 14,color: Colors.white,),
+                                              style: TextStyle(fontSize: 14,color: TextColor,),
                                             ),
                                           ),
 
@@ -725,9 +725,9 @@ class _VideoKycState extends State<VideoKyc> {
                                           child:Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Icon(Icons.photo_camera_front,size:35,color: Colors.white,),
+                                              Icon(Icons.photo_camera_front,size:35,color: TextColor,),
                                               SizedBox(width: 5,),
-                                              Text("Start Now",style: TextStyle(color: Colors.white,fontSize: 30,),),
+                                              Text("Start Now",style: TextStyle(color: TextColor,fontSize: 30,),),
                                             ],
                                           )
 
@@ -753,7 +753,7 @@ class _VideoKycState extends State<VideoKyc> {
                                               MaterialPageRoute(builder: (context) => LoginPage()));
 
                                         },
-                                        child: Icon(Icons.power_settings_new_outlined,color: Colors.white,size: 33,)
+                                        child: Icon(Icons.power_settings_new_outlined,color: TextColor,size: 33,)
 
                                     ),
                                   ),
@@ -781,7 +781,7 @@ class _VideoKycState extends State<VideoKyc> {
                                           child: FlatButton(
                                               shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                               padding: EdgeInsets.all(0),
-                                              color: Colors.white,
+                                              color: TextColor,
                                               onPressed: () {
 
                                                 setState(() {
@@ -811,7 +811,7 @@ class _VideoKycState extends State<VideoKyc> {
                                           child: FlatButton(
                                               shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                               padding: EdgeInsets.all(0),
-                                              color: Colors.white,
+                                              color: TextColor,
                                               onPressed: () {
 
                                                 setState(() {
@@ -842,7 +842,7 @@ class _VideoKycState extends State<VideoKyc> {
                                         child: FlatButton(
                                             shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                             padding: EdgeInsets.all(0),
-                                            color: Colors.white,
+                                            color: TextColor,
                                             onPressed: () {
                                               setState(() {
                                                 _isloading = true;
@@ -874,7 +874,7 @@ class _VideoKycState extends State<VideoKyc> {
                                         child: FlatButton(
                                             shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                             padding: EdgeInsets.all(0),
-                                            color: Colors.white,
+                                            color: TextColor,
                                             onPressed: () {
                                               setState(() {
                                                 _isloading3 = true;
@@ -915,7 +915,7 @@ class _VideoKycState extends State<VideoKyc> {
                                       child: FlatButton(
                                           shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(3.0)),
                                           padding: EdgeInsets.all(0),
-                                          color: Colors.white,
+                                          color: TextColor,
                                           onPressed: () {
                                             setState(() {
                                               content = true;

@@ -186,7 +186,7 @@ class _PancardpageState extends State<Pancardpage> {
                                               decoration: BoxDecoration(
                                                 border: Border.all(width: 1,color: PrimaryColor),
                                                 borderRadius: BorderRadius.circular(0),
-                                                color: Colors.white.withOpacity(0.8),
+                                                color: TextColor.withOpacity(0.8),
                                               ),
                                               child: Container(
                                                 child: Row(
@@ -215,7 +215,7 @@ class _PancardpageState extends State<Pancardpage> {
                                       onPressed: (){
                                         _launchURL();
                                       },
-                                      child: Text(getTranslated(context, 'Login UTR'),style: TextStyle(color: Colors.white),),
+                                      child: Text(getTranslated(context, 'Login UTR'),style: TextStyle(color: TextColor),),
                                     ),
                                   ),
 
@@ -457,7 +457,7 @@ class _PancardpageState extends State<Pancardpage> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text(getTranslated(context, 'Purchase'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Purchase'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                             ),
                           ],
                         )

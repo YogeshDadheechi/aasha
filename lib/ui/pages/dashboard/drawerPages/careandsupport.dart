@@ -342,13 +342,13 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   width: 1,
-                                  color: Colors.white,
+                                  color: TextColor,
                                 ),
                                 borderRadius: const BorderRadius.all(
                                   const Radius.circular(50.0),
                                 ),
                               ),
-                              child: Icon(Icons.call,color: Colors.white,size: 20,),
+                              child: Icon(Icons.call,color: TextColor,size: 20,),
                             ),
                             SizedBox(width: 7,),
                             Column(
@@ -365,14 +365,14 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                                    getTranslated(context, 'Click To Phone Call'),
                                     textScaleFactor:1,
                                     style: TextStyle(
-                                      color: Colors.white,
+                                      color: TextColor,
                                       fontSize: 8,
                                     ),
                                   ),
                                 ),
                                 Text(careMobile,
                                   style: TextStyle(
-                                    color: Colors.white,fontSize: 22,letterSpacing: 2,
+                                    color: TextColor,fontSize: 22,letterSpacing: 2,
                                     shadows: <Shadow>[
                                       Shadow(
                                         offset: Offset(1.0, 1.0),
@@ -426,13 +426,13 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   width: 1,
-                                  color: Colors.white,
+                                  color: TextColor,
                                 ),
                                 borderRadius: const BorderRadius.all(
                                   const Radius.circular(50.0),
                                 ),
                               ),
-                              child: Icon(Icons.mail_outline,color: Colors.white,size: 20,),
+                              child: Icon(Icons.mail_outline,color: TextColor,size: 20,),
                             ),
                             SizedBox(width: 10,),
                             Container(
@@ -459,7 +459,7 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                                     child: Text(careEmail,
                                       overflow: TextOverflow.clip,
                                       maxLines: 2,
-                                      style: TextStyle(color: Colors.white,fontSize: 20,
+                                      style: TextStyle(color: TextColor,fontSize: 20,
                                         shadows: <Shadow>[
                                           Shadow(
                                             offset: Offset(1.0, 1.0),
@@ -504,7 +504,7 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                   margin: EdgeInsets.only(
                       left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                   child: Container(
-                    color: Colors.white.withOpacity(0.5),
+                    color: TextColor.withOpacity(0.5),
                     padding: EdgeInsets.only(
                         top: 10, bottom: 5, left: 5, right: 5),
                     child: Column(

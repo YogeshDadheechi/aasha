@@ -54,13 +54,13 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -148,12 +148,12 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                       width: 1,
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                     borderRadius: const BorderRadius.all(
                                       const Radius.circular(50.0),
                                     ),
-                                    color: Colors.white),
+                                    color: TextColor),
                                 child: image1),
                           ],
                         ),
@@ -164,7 +164,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                       Text(
                         getTranslated(context, 'Bus Booking'),
                         style: TextStyle(
-                          color: Colors.white,
+                          color: TextColor,
                           fontSize: 18,
                         ),
                       ),
@@ -346,7 +346,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                     Expanded(child: MainButton(
                       color: SecondaryColor,
                       btnText:getTranslated(context, 'Submit'),
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: TextColor),
                       onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (_) => BusBookingList()));
                       },

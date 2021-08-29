@@ -63,7 +63,7 @@ class _UpiresponseState extends State<Upiresponse> {
       child: Container(
         color: PrimaryColor,
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           child: SafeArea(
             child: Material(
                 child: Container(
@@ -85,7 +85,7 @@ class _UpiresponseState extends State<Upiresponse> {
                                       borderRadius: BorderRadius.circular(50),
                                       color: widget.status == getTranslated(context, 'Failed') ? Colors.red:Colors.transparent,
                                     ),
-                                    child: widget.status == getTranslated(context, 'Success') ? Icon(Icons.check_circle,color: Colors.green,size: 50,):widget.status == getTranslated(context, 'Failed') ? Icon(Icons.close_rounded,color: Colors.white,size: 50,):Icon(Icons.info,color: Colors.yellow,size: 50,),
+                                    child: widget.status == getTranslated(context, 'Success') ? Icon(Icons.check_circle,color: Colors.green,size: 50,):widget.status == getTranslated(context, 'Failed') ? Icon(Icons.close_rounded,color: TextColor,size: 50,):Icon(Icons.info,color: Colors.yellow,size: 50,),
                                   ),
                                 ),
                               ),
@@ -301,9 +301,9 @@ class _UpiresponseState extends State<Upiresponse> {
                                     context, MaterialPageRoute(builder: (context) => Dashboard()),);
 
                                 },
-                                child: Icon(Icons.home,color: Colors.white,),
+                                child: Icon(Icons.home,color: TextColor,),
                                 /*Text(
-                                  "Home",style: TextStyle(color: Colors.white,fontSize: 18),)*/
+                                  "Home",style: TextStyle(color: TextColor,fontSize: 18),)*/
                               ),
                             ),
                             SizedBox(width: 5,),
@@ -325,7 +325,7 @@ class _UpiresponseState extends State<Upiresponse> {
 
                                   }
                                 },
-                                child: Text(getTranslated(context, 'Pay Again'),style: TextStyle(color: Colors.white,fontSize: 14),),
+                                child: Text(getTranslated(context, 'Pay Again'),style: TextStyle(color: TextColor,fontSize: 14),),
                               ),
                             ),
                             SizedBox(width: 5,),
@@ -359,7 +359,7 @@ class _UpiresponseState extends State<Upiresponse> {
 
                                     _onShareData(context);
                                   },
-                                  child: Text("Share",style: TextStyle(color: Colors.white),),
+                                  child: Text("Share",style: TextStyle(color: TextColor),),
                                 )
                             ),
                             /* Expanded(
@@ -368,7 +368,7 @@ class _UpiresponseState extends State<Upiresponse> {
                               onPressed: (){
 
                               },
-                              child: Text("E-mail",style: TextStyle(color: Colors.white,fontSize: 18),),
+                              child: Text("E-mail",style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                           ),
                           SizedBox(width: 5,),
@@ -378,7 +378,7 @@ class _UpiresponseState extends State<Upiresponse> {
                               onPressed: (){
 
                               },
-                              child: Text("ok",style: TextStyle(color: Colors.white,fontSize: 18),),
+                              child: Text("ok",style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                           ),
                           SizedBox(width: 5,),
@@ -389,7 +389,7 @@ class _UpiresponseState extends State<Upiresponse> {
 
 
                               },
-                              child: Text("ok",style: TextStyle(color: Colors.white,fontSize: 18),),
+                              child: Text("ok",style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                           ),*/
 

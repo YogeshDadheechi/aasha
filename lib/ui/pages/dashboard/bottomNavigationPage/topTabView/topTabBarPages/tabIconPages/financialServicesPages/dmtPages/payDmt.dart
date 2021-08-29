@@ -420,7 +420,7 @@ class _DmtPayState extends State<DmtPay> {
                         decoration: BoxDecoration(
                           border: Border.all(width: 1,color: PrimaryColor),
                           borderRadius: BorderRadius.circular(0),
-                          color: Colors.white.withOpacity(0.8),
+                          color: TextColor.withOpacity(0.8),
                         ),
                         child: Column(
                           children: [
@@ -542,8 +542,8 @@ class _DmtPayState extends State<DmtPay> {
                             Container(
                               child: Row(
                                 children: [
-                                  Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: Colors.white),),
-                                  Icon(Icons.play_arrow_outlined,color: Colors.white,),
+                                  Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: TextColor),),
+                                  Icon(Icons.play_arrow_outlined,color: TextColor,),
                                 ],
                               ),
                             ),
@@ -569,7 +569,7 @@ class _DmtPayState extends State<DmtPay> {
                                     },
                                   ),
                                   Text(getTranslated(context, 'Aadhaar'),
-                                    style: new TextStyle(fontSize: 12,color: Colors.white),
+                                    style: new TextStyle(fontSize: 12,color: TextColor),
                                   ),
                                 ],
                               ),
@@ -599,7 +599,7 @@ class _DmtPayState extends State<DmtPay> {
                                   Text(getTranslated(context, 'pancard'),
                                     style: new TextStyle(
                                         fontSize: 12,
-                                        color: Colors.white
+                                        color: TextColor
                                     ),
                                   ),
                                 ],
@@ -629,7 +629,7 @@ class _DmtPayState extends State<DmtPay> {
                                   },
                                 ),
                                 Text(getTranslated(context, 'none'),
-                                  style: new TextStyle(fontSize: 12,color: Colors.white),
+                                  style: new TextStyle(fontSize: 12,color: TextColor),
                                 )
                               ],
                             ))
@@ -1001,7 +1001,7 @@ class _DmtPayState extends State<DmtPay> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                           ),
                         ],
                       )

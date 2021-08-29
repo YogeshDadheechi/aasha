@@ -111,7 +111,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -130,17 +130,17 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     width: 1,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   borderRadius: const BorderRadius.all(
                                     const Radius.circular(100),
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Image.asset('assets/pngImages/Check-Bal.png',width: 50,),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Micro ATM Check Balance'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Micro ATM Check Balance'),style: TextStyle(color: TextColor,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -201,7 +201,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   child: _isloading ? Center(child: SizedBox(
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                  ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                               ),
                             ],
                           ),
@@ -241,7 +241,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
                           ),
@@ -265,7 +265,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   border: Border.all(
                                       color: SecondaryColor
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
                           ),

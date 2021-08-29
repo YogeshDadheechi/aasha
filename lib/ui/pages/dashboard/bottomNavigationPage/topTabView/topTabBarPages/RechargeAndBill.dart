@@ -126,11 +126,11 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white,
+              color: TextColor,
             ),
             child: Container(
               padding: EdgeInsets.all(5),
-              color: PrimaryColor.withOpacity(0.9),
+              color:DashboardCardPrimaryColor.withOpacity(0.9),
               child: Column(
                 children: [
                   Row(
@@ -141,7 +141,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                               child: Text(
                                 getTranslated(context, 'Recharges & Bills'),
                                 style:
-                                TextStyle(fontSize: 12, color: Colors.white),
+                                TextStyle(fontSize: 12, color: DashboardCardTextColor),
                               )))
                     ],
                   ),
@@ -159,7 +159,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text: getTranslated(context, 'Mobile'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
 
@@ -175,7 +175,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text: getTranslated(context, 'DTH'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -187,7 +187,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text: getTranslated(context, 'Landline'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -199,7 +199,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text: getTranslated(context, 'Gas Cylinder') ,
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -218,7 +218,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Electricity') ,
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -234,7 +234,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'FASTag') ,
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -250,7 +250,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Water Bill'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -265,7 +265,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Loan'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -281,11 +281,11 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
             margin: EdgeInsets.only(left: 8, right: 8,top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: Colors.white,
+              color: TextColor,
             ),
             child: Container(
               padding: EdgeInsets.all(5),
-              color: PrimaryColor.withOpacity(0.9),
+              color: DashboardCardPrimaryColor.withOpacity(0.9),
               child: Column(
                 children: [
                   Row(
@@ -296,7 +296,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                               child: Text(
                                 getTranslated(context, 'Other Utility Services'),
                                 style:
-                                TextStyle(fontSize: 12, color: Colors.white),
+                                TextStyle(fontSize: 12, color: DashboardCardTextColor),
                               )))
                     ],
                   ),
@@ -315,7 +315,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Piped Gas'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -327,7 +327,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Education Fee'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -339,7 +339,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Hospital') ,
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -353,7 +353,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Google Play'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -372,7 +372,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Cable TV'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -384,7 +384,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Insurance') ,
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -396,7 +396,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Broadband'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -408,7 +408,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text: getTranslated(context, 'Municipal Tax'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -427,7 +427,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Housing So'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -439,7 +439,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Credit Card'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -451,7 +451,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Subscription'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -463,7 +463,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           colors: Colors.white,
                           text:getTranslated(context, 'Clubs & Ass'),
                           textStyle:
-                          TextStyle(color: Colors.white, fontSize: 10),
+                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],
@@ -496,7 +496,7 @@ class SvgIconWithCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 0,
-      color: Colors.white,
+      color: TextColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
           5,

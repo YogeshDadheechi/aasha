@@ -217,7 +217,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
   @override
   Widget build(BuildContext context) {
 
-    TextStyle style = TextStyle(color: Colors.white, fontSize: 16);
+    TextStyle style = TextStyle(color: TextColor, fontSize: 16);
     TextStyle labelStyle = TextStyle(
       color: PrimaryColor,
       fontSize: 14,
@@ -245,7 +245,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                               child: Container(
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white,
+                                  color: TextColor,
                                 ),
                                 child: Icon(
                                   Icons.person_add_alt_1,
@@ -261,7 +261,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                           child: Center(
                               child: Text(
                                 getTranslated(context, 'Register New Remitter'),
-                                style: TextStyle(fontSize: 16,color: Colors.white),
+                                style: TextStyle(fontSize: 16,color: TextColor),
                               )),
                         ),
 
@@ -272,7 +272,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                           decoration: BoxDecoration(
                             border: Border.all(width: 1,color: PrimaryColor),
                             borderRadius: BorderRadius.circular(5),
-                            color: Colors.white.withOpacity(0.8),
+                            color: TextColor.withOpacity(0.8),
                           ),
                           child: Column(
                             children: [
@@ -313,7 +313,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                             padding: EdgeInsets.only(top: 8,bottom: 0,right: 10,left: 10),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
-                              color: Colors.white.withOpacity(0.8),
+                              color: TextColor.withOpacity(0.8),
                             ),
                             child: Column(
                               children: [
@@ -403,7 +403,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                                         bottom: 14.5),
                                     hintText: getTranslated(context, 'Enter Remitter Name'),
                                     labelStyle: labelStyle,
-                                    fillColor: Colors.white,
+                                    fillColor:TextColor,
                                     hintStyle: labelStyle,
                                     suffixIcon: Container(
                                       margin: EdgeInsets.only(right: 3,top: 3,bottom: 3),
@@ -427,7 +427,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                                         ),
                                         child: Text(
                                           getTranslated(context, 'Next'),
-                                          style: TextStyle(color: Colors.white),
+                                          style: TextStyle(color: TextColor),
                                         ),
                                         onPressed: (){
                                           if(remname.text.isNotEmpty){
@@ -654,7 +654,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                             ),
                           ],
                         ),

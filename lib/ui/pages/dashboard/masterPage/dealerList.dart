@@ -327,7 +327,7 @@ class _DealerListState extends State<DealerList> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Retailer'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -349,16 +349,16 @@ class _DealerListState extends State<DealerList> {
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
-                            suffixIcon:Icon(Icons.search,color: Colors.white,) ,
-                            border: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
-                            enabledBorder: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
-                            focusedBorder:  OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: Colors.white)),
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
+                            border: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: TextColor)),
+                            enabledBorder: OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: TextColor)),
+                            focusedBorder:  OutlineInputBorder(gapPadding: 1, borderRadius: BorderRadius.circular(50), borderSide: BorderSide(width: 1,color: TextColor)),
                           ),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -501,14 +501,14 @@ class _DealerListState extends State<DealerList> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: TextColor,
       child: Column(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
             height: 45,
-            color: Colors.white.withOpacity(0.1),
+            color: TextColor.withOpacity(0.1),
             padding: EdgeInsets.only(top: 6, left: 10, right: 10),
             child: TextField(
               onChanged: (value) {
@@ -604,7 +604,7 @@ class _DealerListState extends State<DealerList> {
                                                     child: Container(
                                                         decoration:BoxDecoration(
                                                           borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                         ),
                                                         child: dealerlist[index]["Status"] == "Y" ? Icon(
                                                           Icons.check_circle,
@@ -652,9 +652,9 @@ class _DealerListState extends State<DealerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.green),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       )
                                           : Container(
@@ -663,9 +663,9 @@ class _DealerListState extends State<DealerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.red),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       ),
                                     ],
@@ -1140,7 +1140,7 @@ class _DealerListState extends State<DealerList> {
                                                     child: Container(
                                                         decoration:BoxDecoration(
                                                           borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                         ),
                                                         child: dealerlist[index]["Status"] == "Y" ? Icon(
                                                           Icons.check_circle,
@@ -1188,9 +1188,9 @@ class _DealerListState extends State<DealerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.green),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       )
                                           : Container(
@@ -1199,9 +1199,9 @@ class _DealerListState extends State<DealerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.red),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       ),
                                     ],

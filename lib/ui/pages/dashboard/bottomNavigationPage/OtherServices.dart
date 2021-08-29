@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class OtherServices extends StatefulWidget {
@@ -14,7 +15,7 @@ class _OtherServicesState extends State<OtherServices> {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        color: Colors.white,
+        color: TextColor,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,

@@ -86,7 +86,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
     return SingleChildScrollView(
       child: Container(
         alignment: Alignment.center,
-        color: Colors.white,
+        color: TextColor,
         child: usetoken.length == 0 ? Container(
             height: 50,
             child: DoteLoader()) :ListView.builder(

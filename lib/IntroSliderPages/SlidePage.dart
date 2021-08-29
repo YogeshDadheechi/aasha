@@ -142,7 +142,7 @@ class _SlidePageState extends State<SlidePage> {
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white
+                              color: TextColor
                           ),
                           textAlign: TextAlign.center
                           ,),
@@ -154,7 +154,7 @@ class _SlidePageState extends State<SlidePage> {
                           child: Text(desc1,
                             style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.white
+                                color: TextColor
                             ),
                             textAlign: TextAlign.justify
                             ,),
@@ -172,7 +172,7 @@ class _SlidePageState extends State<SlidePage> {
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white
+                              color: TextColor
                           ),
                           textAlign: TextAlign.center
                           ,),
@@ -184,7 +184,7 @@ class _SlidePageState extends State<SlidePage> {
                           child: Text(desc2,
                             style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.white
+                                color: TextColor
                             ),
                             textAlign: TextAlign.justify
                             ,),
@@ -203,7 +203,7 @@ class _SlidePageState extends State<SlidePage> {
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white
+                              color: TextColor
                           ),
                           textAlign: TextAlign.center
                           ,),
@@ -215,7 +215,7 @@ class _SlidePageState extends State<SlidePage> {
                           child: Text(desc3,
                             style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.white
+                                color: TextColor
                             ),
                             textAlign: TextAlign.justify
                             ,),
@@ -233,7 +233,7 @@ class _SlidePageState extends State<SlidePage> {
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white
+                              color: TextColor
                           ),
                           textAlign: TextAlign.center
                           ,),
@@ -245,7 +245,7 @@ class _SlidePageState extends State<SlidePage> {
                           child: Text(desc4,
                             style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.white
+                                color: TextColor
                             ),
                             textAlign: TextAlign.justify
                             ,),

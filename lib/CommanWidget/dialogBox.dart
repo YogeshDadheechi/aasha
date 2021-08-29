@@ -57,12 +57,12 @@ class _CustomDialogState extends State<CustomDialog> {
           ),
           margin: EdgeInsets.only(top: 0),
           decoration: new BoxDecoration(
-            color: Colors.white,
+            color: TextColor,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.white,
+                color: TextColor,
                 blurRadius: 1.0,
                 offset: const Offset(0.0, 0.0),
               ),
@@ -98,7 +98,7 @@ class _CustomDialogState extends State<CustomDialog> {
                     FlatButton(
                       color: widget.color,
                       onPressed: widget.onpress,
-                      child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
+                      child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
                     ),
                   ],
                 ),
@@ -166,12 +166,12 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
           Container(
             margin: EdgeInsets.only(top: 0),
             decoration: new BoxDecoration(
-              color: Colors.white,
+              color: TextColor,
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.white,
+                  color: TextColor,
                   blurRadius: 1.0,
                   offset: const Offset(0.0, 0.0),
                 ),
@@ -189,7 +189,7 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                       CircleAvatar(
                           backgroundColor: PrimaryColor,
                           radius: 40,
-                          child: Icon(widget.icon,size: 90,color: Colors.white,)
+                          child: Icon(widget.icon,size: 90,color: TextColor,)
                       ),
                       SizedBox(height: 15,),
                       Row(
@@ -198,7 +198,7 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                           Text(
                             widget.title,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w700,
                             ),
@@ -233,7 +233,7 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                           ),
                         ],
                       ),
-                      Container(height: 2,color: Colors.white,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
                       Text(
                         widget.description1,
                         textAlign: TextAlign.left,
@@ -246,7 +246,7 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                           textAlign: TextAlign.left,
                           style: widget.textStyle
                       ),
-                      Container(height: 2,color: Colors.white,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
                       Text(
                         widget.description2,
                         textAlign: TextAlign.left,
@@ -259,7 +259,7 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                           textAlign: TextAlign.right,
                           style: widget.textStyle
                       ),
-                      Container(height: 2,color: Colors.white,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
                       SizedBox(height: 5.0),
                       Align(
                         alignment: Alignment.center,
@@ -271,14 +271,14 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                             FlatButton(
                               color: widget.buttonColor1,
                               onPressed: widget.onpress,
-                              child: Text(widget.buttonText1,style: TextStyle(color: Colors.white,fontSize: 18),),
+                              child: Text(widget.buttonText1,style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                             SizedBox(width: 10,),
                             // ignore: deprecated_member_use
                             FlatButton(
                               color: widget.buttonColor,
                               onPressed:widget.onpress2,
-                              child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
+                              child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                           ],
                         ),
@@ -336,7 +336,7 @@ class _CustomDialogState2 extends State<CustomDialog2> {
     return Stack(
       children: [
         Container(
-            color: Colors.white,
+            color: TextColor,
             child: Column(
               children: [
                 Container(
@@ -349,7 +349,7 @@ class _CustomDialogState2 extends State<CustomDialog2> {
                     decoration: BoxDecoration(
                       border: Border.all(width: 1,color: PrimaryColor),
                       borderRadius: BorderRadius.circular(5),
-                      color: Colors.white.withOpacity(0.8),
+                      color: TextColor.withOpacity(0.8),
                     ),
                     child: Column(
                       children: [
@@ -488,7 +488,7 @@ class _CustomDialogState2 extends State<CustomDialog2> {
                           child: FlatButton(
                             color: SecondaryColor,
                             onPressed: (){},
-                            child: Text("ok",style: TextStyle(color: Colors.white,fontSize: 18),),
+                            child: Text("ok",style: TextStyle(color: TextColor,fontSize: 18),),
                           ),
                         ),
 
@@ -557,12 +557,12 @@ class _updatedialogState extends State<updatedialog> {
           ),
           margin: EdgeInsets.only(top: 0),
           decoration: new BoxDecoration(
-            color: Colors.white,
+            color: TextColor,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.white,
+                color: TextColor,
                 blurRadius: 1.0,
                 offset: const Offset(0.0, 0.0),
               ),
@@ -620,7 +620,7 @@ class _updatedialogState extends State<updatedialog> {
                     FlatButton(
                       color: widget.color,
                       onPressed: widget.onpress,
-                      child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
+                      child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
                     ),
 
                   ],

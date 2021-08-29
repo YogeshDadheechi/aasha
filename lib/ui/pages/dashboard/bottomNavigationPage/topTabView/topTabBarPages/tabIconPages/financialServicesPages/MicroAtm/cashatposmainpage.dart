@@ -203,7 +203,7 @@ class _CashatposPageState extends State<CashatposPage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -235,17 +235,17 @@ class _CashatposPageState extends State<CashatposPage> {
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     width: 1,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   borderRadius: const BorderRadius.all(
                                     const Radius.circular(100),
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Image.asset('assets/pngImages/cashPos.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'cashposh'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'cashposh'),style: TextStyle(color: TextColor,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -357,7 +357,7 @@ class _CashatposPageState extends State<CashatposPage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white,fontSize: 18),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor,fontSize: 18),)
                           ),
                         ],
                       ),
@@ -395,7 +395,7 @@ class _CashatposPageState extends State<CashatposPage> {
                               border: Border.all(
                                   color: SecondaryColor
                               ),
-                              color: Colors.white
+                              color: TextColor
 
                           ),
                           child: Text(getTranslated(context, 'Withdraw'),style: TextStyle(color: PrimaryColor))

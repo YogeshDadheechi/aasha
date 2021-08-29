@@ -251,10 +251,10 @@ class _DashboardState extends State<Dashboard> {
     return WillPopScope(child: Container(
       color: PrimaryColor,
       child: Container(
-        color: Colors.white.withOpacity(0.5),
+        color: TextColor.withOpacity(0.5),
         child: SafeArea(
           child: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: TextColor,
             key: _scaffoldKey,
             drawer: new MyDrawer(firmname: this.firmname),
             appBar: AppBar(
@@ -265,7 +265,7 @@ class _DashboardState extends State<Dashboard> {
                 alignment: Alignment.centerLeft,
                 padding: EdgeInsets.only(
                     left: 2,top: 0,bottom: 0,right: 0),
-                icon: Icon(Icons.menu_open_rounded,color: Colors.white,size: 30,),
+                icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
                 onPressed: () => _scaffoldKey.currentState.openDrawer(),
               ),
               /*title: Text(getTranslated(context, 'AppName'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
@@ -275,9 +275,9 @@ class _DashboardState extends State<Dashboard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(firmname, style: TextStyle(fontSize: 8,color: Colors.white),),
+                      Text(firmname, style: TextStyle(fontSize: 8,color: TextColor),),
                       SizedBox(height: 3,),
-                      Text(adminfirmname, style: TextStyle(fontSize: 12,color: Colors.white),
+                      Text(adminfirmname, style: TextStyle(fontSize: 12,color: TextColor),
                       ),
                     ],
                   )
@@ -295,18 +295,18 @@ class _DashboardState extends State<Dashboard> {
                         Text(
                           getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 8
                           ),),
                         SizedBox(height:blTest ? 8: 2,),
-                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: Colors.white,fontSize: 12),),
+                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12),),
                       ],
                     ),
                   ),
                 ),
                 Container(
                   width: 1,
-                  color: Colors.white,
+                  color: TextColor,
                   margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),),
                 Container(
                   alignment: Alignment.center,
@@ -317,13 +317,13 @@ class _DashboardState extends State<Dashboard> {
                     children: [
                       Text(getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 8
                         ),),
                       SizedBox(height:blTest1 ? 6: 2,),
                       blTest1 ? DoteLoaderWhiteColor():Text(posBalance,
                         style: TextStyle(
-                            color: Colors.white,fontSize: 12
+                            color: TextColor,fontSize: 12
                         ),
                         textAlign: TextAlign.center,),
                     ],
@@ -343,37 +343,37 @@ class _DashboardState extends State<Dashboard> {
                 BottomNavyBarItem(
                   icon: Icon(Icons.home),
                   title: Text(getTranslated(context,  'Home',)),
-                  inactiveColor: Colors.white,
-                  activeColor: Colors.white,
+                  inactiveColor: TextColor,
+                  activeColor: TextColor,
                   textAlign: TextAlign.center,
 
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.person),
                   title:Text(getTranslated(context, 'Account'),),
-                  inactiveColor: Colors.white,
-                  activeColor: Colors.white,
+                  inactiveColor: TextColor,
+                  activeColor: TextColor,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.shopping_cart),
                   title: Text(getTranslated(context, 'E-commerce'),),
-                  inactiveColor: Colors.white,
-                  activeColor: Colors.white,
+                  inactiveColor: TextColor,
+                  activeColor: TextColor,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.wallet_giftcard),
                   title:Text(getTranslated(context, 'Services'),),
-                  inactiveColor: Colors.white,
-                  activeColor: Colors.white,
+                  inactiveColor: TextColor,
+                  activeColor: TextColor,
                   textAlign: TextAlign.center,
                 ),
                 BottomNavyBarItem(
                   icon: Icon(Icons.history),
                   title:Text(getTranslated(context, 'History'),),
-                  inactiveColor: Colors.white,
-                  activeColor: Colors.white,
+                  inactiveColor: TextColor,
+                  activeColor: TextColor,
                   textAlign: TextAlign.center,
 
                 ),
@@ -495,10 +495,10 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return Material(
       color: PrimaryColor,
       child: Container(
-        color: Colors.white.withOpacity(0.5),
+        color: TextColor.withOpacity(0.5),
         child: SafeArea(
           child: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: TextColor,
             appBar: AppBar(
               title: widget.title,
               backgroundColor: PrimaryColor,
@@ -518,12 +518,12 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       children: [
                         Text(getTranslated(context, 'Main Wallet'),
                           style: TextStyle(
-                              color: Colors.white,
+                              color: TextColor,
                               fontSize: 8,
                               fontWeight: FontWeight.bold
                           ),),
                         SizedBox( height: blTest ? 8 : 2,),
-                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: Colors.white,fontSize: 12,fontWeight: FontWeight.bold),),
+                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12,fontWeight: FontWeight.bold),),
                       ],
                     ),
                   ),
@@ -557,10 +557,10 @@ class _SimpleAppBarWidgetState extends State<SimpleAppBarWidget> {
     return Container(
       color: PrimaryColor,
       child: Container(
-        color: Colors.white.withOpacity(0.5),
+        color: TextColor.withOpacity(0.5),
         child: SafeArea(
           child: Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: TextColor,
             appBar: AppBar(
               title: widget.title,
               backgroundColor: PrimaryColor,
@@ -604,10 +604,10 @@ class DoteLoaderWhiteColor extends StatelessWidget {
   Widget build(BuildContext context) {
     return CollectionScaleTransition(
       children: <Widget>[
-        Icon(Icons.circle, size: 8, color: Colors.white,),
-        Icon(Icons.circle, size: 8, color: Colors.white),
-        Icon(Icons.circle, size: 8, color: Colors.white),
-        Icon(Icons.circle, size: 8, color: Colors.white),
+        Icon(Icons.circle, size: 8, color: TextColor,),
+        Icon(Icons.circle, size: 8, color: TextColor),
+        Icon(Icons.circle, size: 8, color: TextColor),
+        Icon(Icons.circle, size: 8, color: TextColor),
       ],
     );
   }

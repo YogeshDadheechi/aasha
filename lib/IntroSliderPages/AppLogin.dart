@@ -73,7 +73,7 @@ class _AppLoginButtonState extends State<AppLoginButton> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(getTranslated(context, 'Version'),
-                  style: TextStyle(color: Colors.white),),
+                  style: TextStyle(color: TextColor),),
                 TextButtons(
                   onPressed:  () {
                     Navigator.pushReplacement(
@@ -82,7 +82,7 @@ class _AppLoginButtonState extends State<AppLoginButton> {
                   textButtonText:getTranslated(context, 'notaccount'),
                   buttonText: getTranslated(context, 'Sign Up'),
                   textButtonStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                     fontSize: 14,
                   ),
                 ),

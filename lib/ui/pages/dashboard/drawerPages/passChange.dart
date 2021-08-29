@@ -244,9 +244,9 @@ class _PasswordChangeState extends State<PasswordChange> {
                         Expanded(
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(TextColor),),
                             ),) :
-                            Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                            Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                         ),
                       ],
                     )

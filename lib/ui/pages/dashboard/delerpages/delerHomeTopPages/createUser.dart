@@ -365,7 +365,7 @@ class _CreateUserState extends State<CreateUser> {
       Material(
         color: PrimaryColor,
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           child: SafeArea(
             child: Container(
               padding: EdgeInsets.all(1),
@@ -373,7 +373,7 @@ class _CreateUserState extends State<CreateUser> {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Column(
                   children: [
                     Container(
@@ -637,7 +637,7 @@ class _CreateUserState extends State<CreateUser> {
                               ),) : Text(
                                   getTranslated(context, 'Create User'),
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: TextColor,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18,
                                   )

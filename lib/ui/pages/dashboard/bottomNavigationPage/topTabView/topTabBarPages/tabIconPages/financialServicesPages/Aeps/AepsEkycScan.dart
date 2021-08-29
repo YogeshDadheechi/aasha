@@ -438,7 +438,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("SCAN",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text("SCAN",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                           ),
                         ],
                       )

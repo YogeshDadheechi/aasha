@@ -196,7 +196,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
               color: Colors.black,
             ),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           elevation: 0,
           centerTitle: true,
           textTheme: Theme.of(context).textTheme,
@@ -208,7 +208,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
 
                 Expanded(
                   child: Container(
-                    color: Colors.white,
+                    color: TextColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
@@ -306,7 +306,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
                               ),)
                                   :Text("Verify PassCode",
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: TextColor,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18,
                                   )),

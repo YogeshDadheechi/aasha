@@ -155,7 +155,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
           selectedItemName: "Services Purchase",
         ),
         body: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: Container(
             child: SafeArea(
               child: Column(
@@ -220,7 +220,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                                      });
                                      Servicecharge("ALL");
                                    },
-                                   child: Text("ALL Services",style: TextStyle(color: Colors.white),),
+                                   child: Text("ALL Services",style: TextStyle(color: TextColor),),
                                  ),
                                ),
                              ])),
@@ -251,7 +251,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                                      });
                                      Servicecharge(widget.typename);
                                    },
-                                   child: Text(widget.typename,style: TextStyle(color: Colors.white),),
+                                   child: Text(widget.typename,style: TextStyle(color: TextColor),),
                                  ),
                                ),
                              ]))
@@ -310,7 +310,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
                               child: _isloading ? Center(child: SizedBox(
                                 height: 20,
                                 child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                              ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                           ),
                         ],
                       )

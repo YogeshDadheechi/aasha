@@ -208,7 +208,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -241,17 +241,17 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     width: 1,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   borderRadius: const BorderRadius.all(
                                     const Radius.circular(100),
                                   ),
-                                  color: Colors.white
+                                  color: TextColor
                               ),
                               child: Image.asset('assets/pngImages/atm-machine.png'),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Micro ATM'),style: TextStyle(color: Colors.white,fontSize: 18,),)
+                            Text(getTranslated(context, 'Micro ATM'),style: TextStyle(color: TextColor,fontSize: 18,),)
                           ],
                         ),
                       ),
@@ -361,7 +361,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                   child: _isloading ? Center(child: SizedBox(
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white,fontSize: 18),)
+                                  ),) : Text(getTranslated(context, 'Pay'),textAlign: TextAlign.center,style: TextStyle(color: TextColor,fontSize: 18),)
                               ),
                             ],
                           ),
@@ -404,7 +404,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             border: Border.all(
                               color: SecondaryColor
                             ),
-                            color: Colors.white
+                            color: TextColor
                           ),
                           child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor))
                       ),

@@ -194,16 +194,16 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: Colors.white,),),
+        leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: TextColor,),),
         title: Align(
             alignment:  Alignment(-.4, 0),
-            child: Text("",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+            child: Text("",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
         elevation: 0,
         toolbarHeight: 39,
         leadingWidth: 60,
         backgroundColor: PrimaryColor,
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: TextColor,
       body: Column(
         children: [
           Visibility(
@@ -234,7 +234,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
                       statuscheck();
                     },
-                    btnText: Text(getTranslated(context, 'Check Status'),style: TextStyle(color: Colors.white),),
+                    btnText: Text(getTranslated(context, 'Check Status'),style: TextStyle(color: TextColor),),
                   ),
                 )
               ],
@@ -300,7 +300,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                         onPressed:(){
                           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
                         },
-                        child: Text(getTranslated(context, 'Cancle'),style: TextStyle(color: Colors.white),),
+                        child: Text(getTranslated(context, 'Cancle'),style: TextStyle(color: TextColor),),
                       ),
                     ),
                     SizedBox(
@@ -319,7 +319,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                           reffsubmit(panname.text,pananum.text);
 
                         },
-                        child: Text(getTranslated(context, "UPDATE"),style: TextStyle(color: Colors.white),),
+                        child: Text(getTranslated(context, "UPDATE"),style: TextStyle(color: TextColor),),
                       ),
                     ),
                   ],

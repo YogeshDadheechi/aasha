@@ -179,7 +179,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                         hintText: 'Type Text Here...',
                         hintStyle: TextStyle(color: Colors.grey),
                         filled: true,
-                        fillColor: Colors.white70,
+                        fillColor:TextColor,
                         contentPadding: EdgeInsets.only(
                             left: 15, right: 15, bottom: 10, top: 10),
                         enabledBorder: OutlineInputBorder(
@@ -240,10 +240,10 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
       child: Container(
         color: PrimaryColor,
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           child: SafeArea(
             child: Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: TextColor,
               appBar: AppBar(
                 title: Container(
                   child: Row(
@@ -254,7 +254,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                         width: 25,
                         child: Icon(
                           Icons.comment_outlined,
-                          color: Colors.white,
+                          color: TextColor,
                           size: 28,
                         ),
                       ),
@@ -267,7 +267,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                           Text(
                             getTranslated(context, 'Selected Info'),
                             style: TextStyle(
-                                color: Colors.white,
+                                color: TextColor,
                                 fontSize: 8,
                                 fontWeight: FontWeight.bold),
                           ),
@@ -277,7 +277,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                           Text(
                             getTranslated(context, 'Complain Chat'),
                             style: TextStyle(
-                                color: Colors.white, fontSize: 13),
+                                color: TextColor, fontSize: 13),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
@@ -292,7 +292,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                 leadingWidth: 60,
               ),
               body: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Column(children: [
                   Expanded(
                     child: Container(

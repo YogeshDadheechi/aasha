@@ -177,7 +177,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                       height: 78,
                       color:PrimaryColor,
                       child: Container(
-                        color:  Colors.white.withOpacity(0.1),
+                        color:  TextColor.withOpacity(0.1),
                         child: Padding(
                           padding: const EdgeInsets.all(0.0),
                           child: Column(
@@ -194,10 +194,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                                   builder: (_) => AddMoneyPage()));
                                         },
                                         icon: Icons.account_balance_wallet,
-                                        colors: Colors.white,
+                                        colors: IconPrimaryWhite,
                                         text: getTranslated(context, 'Add Money'),
                                         textStyle:
-                                        TextStyle(color: Colors.white, fontSize: 11),
+                                        TextStyle(color: TextColor, fontSize: 11),
                                         iconSize: 20.0,
                                       ),
                                     ),
@@ -210,10 +210,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                                   builder: (_) => ToSelf()));
                                         },
                                         icon: Icons.replay_circle_filled,
-                                        colors: Colors.white,
+                                        colors: TextColor,
                                         text: getTranslated(context, 'To Self'),
                                         textStyle:
-                                        TextStyle(color: Colors.white, fontSize: 11),
+                                        TextStyle(color: TextColor, fontSize: 11),
                                         iconSize: 20.0,
                                       ),
                                     ),
@@ -226,10 +226,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                                   builder: (_) => HoldAndCreditPage()));
                                         },
                                         icon: Icons.motion_photos_pause_sharp ,
-                                        colors: Colors.white,
+                                        colors: IconPrimaryWhite,
                                         text: getTranslated(context, 'Hold & Credit'),
                                         textStyle:
-                                        TextStyle(color: Colors.white, fontSize: 11),
+                                        TextStyle(color: TextColor, fontSize: 11),
                                         iconSize: 20.0,
                                       ),
                                     ),
@@ -242,10 +242,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                                   builder: (_) => RecentHistory()));
                                         },
                                         icon: Icons.update,
-                                        colors: Colors.white,
+                                        colors: IconPrimaryWhite,
                                         text: getTranslated(context, 'Recent hi'),
                                         textStyle:
-                                        TextStyle(color: Colors.white, fontSize: 11),
+                                        TextStyle(color: TextColor, fontSize: 11),
                                         iconSize: 20.0,
                                       ),
                                     ),
@@ -260,7 +260,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                         child: Container(
                           alignment: Alignment.center,
                           height: 35,
-                          color: Colors.white,
+                          color: TextColor,
                           child:Marquee(
                             child:Row(
                               children: users.map((item) =>
@@ -302,7 +302,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                     child: Column(
                       children: [
                         Container(
-                          color: Colors.white,
+                          color: TextColor,
                           child: Container(
                             padding: EdgeInsets.only(top: 18,left: 0,right: 0),
                             color: PrimaryColor.withOpacity(0.9),
@@ -333,7 +333,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                             Image.asset(
                                               "assets/pngImages/RechargeBill.png",
                                               width: 26,
-                                              color: Colors.white,
+                                              color: TextColor,
                                             ),
                                             SizedBox(
                                               width: 5,
@@ -370,13 +370,13 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           Image.asset(
                                             "assets/pngImages/buldings.png",
                                             width: 23,
-                                            color: Colors.white,
+                                            color: TextColor,
                                           ),
                                           SizedBox(
                                             width: 5,
                                           ),
                                           Text(getTranslated(context, 'Financial Services'),
-                                              style: TextStyle(fontSize: 12,color: Colors.white))
+                                              style: TextStyle(fontSize: 12,color: TextColor))
                                         ],
                                       ),
                                     ),
@@ -402,13 +402,13 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           SvgPicture.asset(
                                             "assets/pngImages/bus.svg",
                                             width: 23,
-                                            color: Colors.white,
+                                            color: TextColor,
                                           ),
                                           SizedBox(
                                             width: 5,
                                           ),
                                           Text(getTranslated(context, 'Travels & others'),
-                                              style: TextStyle(fontSize: 12,color: Colors.white))
+                                              style: TextStyle(fontSize: 12,color: TextColor))
                                         ],
                                       ),
                                     ),
@@ -461,7 +461,7 @@ class IconButtonInk extends StatelessWidget {
           children: [
             ClipOval(
               child: Material(
-                color: SecondaryColor, // button color
+                color: IconBackgroundSecondaryColor, // button color
                 child: InkWell(
                   splashColor: PrimaryColor, // inkwell color
                   child: SizedBox(
@@ -516,7 +516,7 @@ class IconButtonInk1 extends StatelessWidget {
           children: [
             ClipOval(
               child: Material(
-                color: Colors.white, // button color
+                color: IconBackgroundPrimaryColor, // button color
                 child: InkWell(
                   splashColor: PrimaryColor, // inkwell color
                   child: SizedBox(

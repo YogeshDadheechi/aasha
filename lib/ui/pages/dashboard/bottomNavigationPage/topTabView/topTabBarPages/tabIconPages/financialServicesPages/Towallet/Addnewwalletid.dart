@@ -277,7 +277,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
   Widget build(BuildContext context) {
     return Material(
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: TextColor,
         body: SingleChildScrollView(
           child: SafeArea(
               child: Column(
@@ -300,9 +300,9 @@ class _AddnewwalletState extends State<Addnewwallet> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.add_box_sharp,size: 20,color: Colors.white,),
+                              Icon(Icons.add_box_sharp,size: 20,color: TextColor,),
                               SizedBox(width: 5,),
-                              Text("ADD Wallet ID",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,fontSize: 18),),
+                              Text("ADD Wallet ID",style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 18),),
                             ],
                           ),
                         ),
@@ -388,7 +388,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text("Add Wallet ID",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                ),) : Text("Add Wallet ID",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                             ),
                           ],
                         )
@@ -405,7 +405,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Verify Wallet ID",style: TextStyle(color: Colors.white),)
+                            ),) : Text("Verify Wallet ID",style: TextStyle(color: TextColor),)
                         )
                     ),),
                   SizedBox(height: 10,),

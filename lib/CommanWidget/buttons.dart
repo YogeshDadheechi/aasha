@@ -44,7 +44,7 @@ class MainButton extends StatelessWidget {
               child: Text(
                   btnText,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
                   )
@@ -98,7 +98,7 @@ class BackButtonsApBar extends StatelessWidget {
           /*Text("Back",style: TextStyle(color: SecondaryColor,fontSize: 8),),*/
           SvgIconBack(
           svgImage: 'assets/pngImages/backArrow.png',
-            color: Colors.white,
+            color: TextColor,
             width: 36,
 
         )

@@ -91,7 +91,7 @@ class _walletPayState extends State<walletPay> {
                 EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
                 color: PrimaryColor,
                 child: Text(getTranslated(context, 'Select Wallet'),
-                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  style: TextStyle(color: TextColor, fontSize: 22),
                 ),
               ),
               content: Container(
@@ -457,7 +457,7 @@ class _walletPayState extends State<walletPay> {
                           height: 20,
                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                         ),) :
-                        Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                        Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                     ),
                   ],
                 )

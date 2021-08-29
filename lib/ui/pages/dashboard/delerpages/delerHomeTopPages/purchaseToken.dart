@@ -90,7 +90,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
     return SingleChildScrollView(
       child: Container(
         alignment: Alignment.center,
-        color: Colors.white,
+        color: TextColor,
         child: purchasetoken.length == 0 ? Container(
           height: 50,
             child: DoteLoader()) : ListView.builder(
@@ -151,7 +151,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                                                   color: SecondaryColor,
                                                 ),
                                                 borderRadius: BorderRadius.all(Radius.circular(50)),
-                                                color: Colors.white
+                                                color: TextColor
                                                 ),
                                               child: Text(purchasetoken[index]["Tokens"].toString(),
                                                 style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),
@@ -239,7 +239,7 @@ class _PurchaseTokenDealerState extends State<PurchaseTokenDealer> {
                             Padding(
                               padding: const EdgeInsets.only(top: 0.0),
                               child: Container(
-                                color: Colors.white,
+                                color: TextColor,
                                 padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

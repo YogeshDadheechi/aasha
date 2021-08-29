@@ -113,7 +113,7 @@ class _walletsenderpageState extends State<walletsenderpage> {
   @override
   Widget build(BuildContext context) {
 
-    TextStyle style = TextStyle(color: Colors.white, fontSize: 16);
+    TextStyle style = TextStyle(color: TextColor, fontSize: 16);
     TextStyle labelStyle = TextStyle(
       color: PrimaryColor,
       fontSize: 14,
@@ -190,7 +190,7 @@ class _walletsenderpageState extends State<walletsenderpage> {
                                       bottom: 14.5),
                                   hintText: getTranslated(context, 'Enter 10 Digit Mobile Number'),
                                   labelStyle: labelStyle,
-                                  fillColor: Colors.white,
+                                  fillColor:TextColor,
                                   hintStyle: labelStyle,
                                 ),
                                 style: TextStyle(
@@ -268,7 +268,7 @@ class _walletsenderpageState extends State<walletsenderpage> {
                                     maintainSize: false,
                                     child: Text(
                                       getTranslated(context, 'Next'),
-                                      style: TextStyle(color: Colors.white),
+                                      style: TextStyle(color: TextColor),
                                     ),
                                   ),
                                   onPressed: nxtbtn == false ? null :() {

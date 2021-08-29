@@ -201,11 +201,11 @@ class _DealerTokenState extends State<DealerToken> {
 
   }
   
-  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
-  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
+  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: TextColor);
+  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: TextColor);
   @override
   Widget build(BuildContext context) {
-    TextStyle style = TextStyle(color: Colors.white, fontSize: 16);
+    TextStyle style = TextStyle(color: TextColor, fontSize: 16);
     TextStyle labelStyle = TextStyle(
       color: PrimaryColor,
       fontSize: 14,
@@ -266,7 +266,7 @@ class _DealerTokenState extends State<DealerToken> {
                               bottom: 14.5),
                           hintText: getTranslated(context, 'Enter Token'),
                           labelStyle: labelStyle,
-                          fillColor: Colors.white,
+                          fillColor:TextColor,
                           hintStyle: labelStyle,
                         ),
                         style: TextStyle(
@@ -344,7 +344,7 @@ class _DealerTokenState extends State<DealerToken> {
                             maintainSize: false,
                             child: Text(
                               getTranslated(context, 'Go To Purchase'),
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(color: TextColor),
                             ),
                           ),
                           onPressed: () {
@@ -364,7 +364,7 @@ class _DealerTokenState extends State<DealerToken> {
 
               Container(
                 child: Container(
-                  color: Colors.white,
+                  color: TextColor,
                   padding: EdgeInsets.only(bottom: 0,top: 0),
                   child: Container(
                     height: 40,
@@ -392,7 +392,7 @@ class _DealerTokenState extends State<DealerToken> {
                               child:firstTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                  Icon(Icons.check_circle,size: 18,color: TextColor,),
                                   SizedBox(width: 2,),
                                   Text(
                                     getTranslated(context, 'Purchased Token'),
@@ -426,7 +426,7 @@ class _DealerTokenState extends State<DealerToken> {
                               child:secondTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                  Icon(Icons.check_circle,size: 18,color: TextColor,),
                                   SizedBox(width: 2,),
                                   Text(
                                     getTranslated(context, 'Used Token'),
@@ -452,7 +452,7 @@ class _DealerTokenState extends State<DealerToken> {
 
 
         content: Container(
-          color: Colors.white,
+          color: TextColor,
           child: Container(
             padding: EdgeInsets.only(top: 0),
             child: _widgetOptions.elementAt(selectedIndex),

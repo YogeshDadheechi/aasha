@@ -51,13 +51,13 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -108,13 +108,13 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -288,7 +288,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                     children: [
                       Container(
                         child: Text('Receive From'.toUpperCase(),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          style: TextStyle(color: TextColor,fontSize: 20),
                         ),
                       ),
                       Container(
@@ -301,7 +301,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                             borderRadius: new BorderRadius.circular(100),),
                           padding: EdgeInsets.all(0),
                           onPressed: () => Navigator.of(context).pop(),
-                          child:Icon(Icons.clear,color: Colors.white,size: 22,),
+                          child:Icon(Icons.clear,color: TextColor,size: 22,),
                         ),
                       ),
                     ],
@@ -377,11 +377,11 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Fund Receive History'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Fund Receive History'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
             child: Container(
-              color: Colors.white,
+              color: TextColor,
             child: StickyHeader(
               header: Container(
                 margin: EdgeInsets.only(bottom: 10),
@@ -403,13 +403,13 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                         highlightedBorderColor: PrimaryColor,
                         focusColor:PrimaryColor ,
                         padding: EdgeInsets.only(left: 10,right: 10),
-                        borderSide: BorderSide(width: 1,color: Colors.white),
+                        borderSide: BorderSide(width: 1,color: TextColor),
                         onPressed: fundReciveListdialog,
                         child: Container(
                           child: Row(
                             children: [
-                              Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
-                              SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                              Expanded(child: Text(receive,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                              SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
                             ],
                           ),
                         ),
@@ -439,7 +439,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(4.0),
-                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                         ),
                                         GestureDetector(
                                           onTap: (){
@@ -451,12 +451,12 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                               Text(
                                                 getTranslated(context, 'From Date'),
                                                 style: TextStyle(
-                                                    fontSize: 10, color: Colors.white),
+                                                    fontSize: 10, color: TextColor),
                                               ),
                                               Text(
                                                 "${selectedDate2.toLocal()}".split(' ')[0],
                                                 style: TextStyle(
-                                                    fontSize: 14, color: Colors.white),
+                                                    fontSize: 14, color: TextColor),
 
                                               ),
                                             ],
@@ -482,7 +482,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(4.0),
-                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: Colors.white,),
+                                          child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
                                         ),
                                         GestureDetector(
                                           onTap: (){
@@ -494,12 +494,12 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                               Text(
                                                 getTranslated(context, 'To Date'),
                                                 style: TextStyle(
-                                                    fontSize: 10, color: Colors.white),
+                                                    fontSize: 10, color: TextColor),
                                               ),
                                               Text(
                                                 "${selectedDate.toLocal()}".split(' ')[0],
                                                 style: TextStyle(
-                                                    fontSize: 14, color: Colors.white),
+                                                    fontSize: 14, color: TextColor),
 
                                               ),
                                             ],
@@ -527,7 +527,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                       Icons.search,
                                     ),
                                     iconSize: 25,
-                                    color: Colors.white,
+                                    color: TextColor,
                                     splashColor: Colors.purple,
                                     onPressed: () {
 

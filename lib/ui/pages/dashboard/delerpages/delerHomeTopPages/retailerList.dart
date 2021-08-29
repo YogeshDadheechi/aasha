@@ -100,14 +100,14 @@ class _RetailerListState extends State<RetailerList> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: TextColor,
       child: Column(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
             height: 45,
-            color: Colors.white.withOpacity(0.1),
+            color: TextColor.withOpacity(0.1),
             padding: EdgeInsets.only(top: 6, left: 10, right: 10),
             child: TextField(
               onChanged: (value) {
@@ -208,7 +208,7 @@ class _RetailerListState extends State<RetailerList> {
                                                         child: Container(
                                                             decoration:BoxDecoration(
                                                               borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                              color: Colors.white,
+                                                              color: TextColor,
                                                             ),
                                                             child: retailerlist[index]["Status"] == "Y" ? Icon(
                                                               Icons.check_circle,
@@ -254,9 +254,9 @@ class _RetailerListState extends State<RetailerList> {
                                             width: 80,
                                             decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.circular(50),
-                                                border: Border.all(width: 1, color: Colors.white),
+                                                border: Border.all(width: 1, color: TextColor),
                                                 color: Colors.green),
-                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                             ),
                                           )
                                               : Container(
@@ -265,9 +265,9 @@ class _RetailerListState extends State<RetailerList> {
                                             width: 80,
                                             decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.circular(50),
-                                                border: Border.all(width: 1, color: Colors.white),
+                                                border: Border.all(width: 1, color: TextColor),
                                                 color: Colors.red),
-                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                            child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                             ),
                                           ),
                                         ],
@@ -776,7 +776,7 @@ class _RetailerListState extends State<RetailerList> {
                                                     child: Container(
                                                         decoration:BoxDecoration(
                                                           borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                         ),
                                                         child: retailerlist[index]["Status"] == "Y" ? Icon(
                                                           Icons.check_circle,
@@ -822,9 +822,9 @@ class _RetailerListState extends State<RetailerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.green),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       )
                                           : Container(
@@ -833,9 +833,9 @@ class _RetailerListState extends State<RetailerList> {
                                         width: 80,
                                         decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(50),
-                                            border: Border.all(width: 1, color: Colors.white),
+                                            border: Border.all(width: 1, color: TextColor),
                                             color: Colors.red),
-                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       ),
                                     ],

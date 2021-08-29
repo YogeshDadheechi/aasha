@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/utility.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 class TabHome extends StatelessWidget {
@@ -12,7 +13,7 @@ class TabHome extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 toolbarHeight: 50,
-                backgroundColor: Colors.white,
+                backgroundColor: TextColor,
                 elevation: 0,
                 bottom: TabBar(
                     unselectedLabelColor: Colors.purple,

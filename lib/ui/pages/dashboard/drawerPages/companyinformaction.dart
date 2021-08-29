@@ -158,12 +158,12 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                       decoration: BoxDecoration(
                                           border: Border.all(
                                             width: 1,
-                                            color: Colors.white,
+                                            color: TextColor,
                                           ),
                                           borderRadius: const BorderRadius.all(
                                             const Radius.circular(50.0),
                                           ),
-                                          color: Colors.white),
+                                          color: TextColor),
                                       child: Icon(
                                         Icons.apartment,
                                         color: SecondaryColor,
@@ -182,7 +182,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                         Text(
                           getTranslated(context, 'Company Information'),
                           style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 18,
                           ),
                         ),
@@ -226,7 +226,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                 children: [
                                   Icon(
                                     CupertinoIcons.globe,
-                                    color: Colors.white,
+                                    color: TextColor,
                                   ),
                                   SizedBox(
                                     width: 10,
@@ -247,7 +247,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                           getTranslated(context, 'Click To Visit Website'),
                                           textScaleFactor: 1,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 8,
                                           ),
                                         ),
@@ -256,7 +256,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                         child: Text(firmname.toUpperCase(),
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
-                                              color: Colors.white,
+                                              color: TextColor,
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold),
                                           textAlign: TextAlign.center,
@@ -303,7 +303,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                       });
                     },
                     child: Container(
-                      color: Colors.white.withOpacity(0.5),
+                      color: TextColor.withOpacity(0.5),
                       padding:
                       EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                       child: Column(
@@ -369,7 +369,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                 child: Container(
                   margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                   child: Container(
-                    color: Colors.white.withOpacity(0.5),
+                    color: TextColor.withOpacity(0.5),
                     padding:
                     EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                     child: Column(
@@ -562,7 +562,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                           "Click To call",
                                           textScaleFactor: 1,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 8,
                                           ),
                                         ),
@@ -616,7 +616,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                           "Click To Send Email",
                                           textScaleFactor: 1,
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: TextColor,
                                             fontSize: 8,
                                           ),
                                         ),

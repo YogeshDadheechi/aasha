@@ -21,7 +21,7 @@ class _BusBookingListState extends State<BusBookingList> {
         child: SimpleAppBarWidget(
           title:Align(
               alignment:  Alignment(-.3, 0),
-              child: Text("Select Bus",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text("Select Bus",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -35,7 +35,7 @@ class _BusBookingListState extends State<BusBookingList> {
                     children: [
                       Image(image: AssetImage("assets/pngImages/bus.png",),width: 40,),
                       SizedBox(width: 10,),
-                      Text("Jaipur To Sikar",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),)
+                      Text("Jaipur To Sikar",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: TextColor),)
                    ],
                   ),
                 ),

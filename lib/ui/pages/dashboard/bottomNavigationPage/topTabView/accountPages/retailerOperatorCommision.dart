@@ -126,7 +126,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                     children: [
                       Expanded(
                         child: Text(getTranslated(context, 'Select Category'),
-                          style: TextStyle(color: Colors.white,fontSize: 20),
+                          style: TextStyle(color: TextColor,fontSize: 20),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -202,7 +202,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Column(children: [
           Container(
@@ -225,13 +225,13 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                     highlightedBorderColor: PrimaryColor,
                     focusColor:PrimaryColor ,
                     padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
-                    borderSide: BorderSide(width: 1,color: Colors.white),
+                    borderSide: BorderSide(width: 1,color: TextColor),
                     onPressed: operatorCommisiondialog,
                     child: Container(
                       child: Row(
                         children: [
-                          Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
-                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                          Expanded(child: Text(receive,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                          SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
                         ],
                       ),
                     ),
@@ -244,7 +244,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
           SingleChildScrollView(
             child: Container(
               child: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Column(
                   children: [
                     receive == "Money"?
@@ -258,8 +258,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(child: Text(getTranslated(context, 'Up vs To'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                              Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                              Expanded(child: Text(getTranslated(context, 'Up vs To'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                             ],
                           ),
                         ),
@@ -323,7 +323,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -351,7 +351,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -379,7 +379,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -407,7 +407,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -435,7 +435,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -463,7 +463,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -491,7 +491,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -519,7 +519,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -547,7 +547,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -575,7 +575,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -603,7 +603,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -631,7 +631,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -659,7 +659,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                         ),
                                                         Container(
                                                           padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                          decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                          decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                           child: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                             children: [
@@ -1415,8 +1415,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
@@ -1480,7 +1480,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
@@ -1508,7 +1508,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
@@ -1536,7 +1536,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                             ),
                                                             Container(
                                                               padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                                              decoration: BoxDecoration(color: Colors.white,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                 children: [
@@ -1594,8 +1594,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
@@ -1692,8 +1692,8 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                                  Expanded(child: Text(getTranslated(context, 'Particulars'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                                  Expanded(child: Text(getTranslated(context, 'Commission') +"(%)",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                                 ],
                               ),
                             ),
@@ -2765,9 +2765,9 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.start,)),
-                              Expanded(child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.center,)),
-                              Expanded(child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: Colors.white),textAlign: TextAlign.end,)),
+                              Expanded(child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                              Expanded(child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
+                              Expanded(child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                             ],
                           ),
                         ),

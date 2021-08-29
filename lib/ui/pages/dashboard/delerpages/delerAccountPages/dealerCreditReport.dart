@@ -62,13 +62,13 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -119,13 +119,13 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                 ),
                 inputDecorationTheme: InputDecorationTheme(
                   border: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   focusedBorder: OutlineInputBorder(
-                      borderSide:BorderSide(width: 1,color: Colors.white)
+                      borderSide:BorderSide(width: 1,color: TextColor)
                   ),
                   hintStyle: TextStyle(
-                    color: Colors.white,
+                    color: TextColor,
                   ),
                 ),
                 textTheme: TextTheme(
@@ -417,7 +417,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             children: [
                               Expanded(
                                 child: Text('Credit From'.toUpperCase(),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -526,7 +526,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             children: [
                               Expanded(
                                 child: Text(getTranslated(context, 'Select Retailer'),
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -738,11 +738,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("Credit History",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text("Credit History",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
-            color: Colors.white,
+            color: TextColor,
             child: StickyHeader(
                 header: Container(
                   color: PrimaryColor.withOpacity(0.8),
@@ -764,13 +764,13 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                           highlightedBorderColor: PrimaryColor,
                           focusColor:PrimaryColor ,
                           padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
-                          borderSide: BorderSide(width: 1,color: Colors.white),
+                          borderSide: BorderSide(width: 1,color: TextColor),
                           onPressed: creditListdialog,
                           child: Container(
                             child: Row(
                               children: [
-                                Expanded(child: Text(receive,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                                Expanded(child: Text(receive,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
                               ],
                             ),
                           ),
@@ -793,13 +793,13 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
                             highlightedBorderColor: PrimaryColor,
                             focusColor:PrimaryColor ,
                             padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
-                            borderSide: BorderSide(width: 1,color: Colors.white),
+                            borderSide: BorderSide(width: 1,color: TextColor),
                             onPressed: retailerListdialog,
                             child: Container(
                               child: Row(
                                 children: [
-                                  Expanded(child: Text(retailerName,style: TextStyle(color: Colors.white,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: Colors.white,),)
+                                  Expanded(child: Text(retailerName,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
                                 ],
                               ),
                             ),

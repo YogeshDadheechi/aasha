@@ -64,8 +64,8 @@ class _RecentHistoryState extends State<RecentHistory> {
 
   @override
   Widget build(BuildContext context) {
-    TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
-    TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
+    TextStyle tabTextStyle= TextStyle(fontSize: 14,color: TextColor);
+    TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: TextColor);
     return AppBarWidget(
       title:Container(
         child: Row(
@@ -74,7 +74,7 @@ class _RecentHistoryState extends State<RecentHistory> {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(50),
-                color: Colors.white
+                color: TextColor
               ),
               height: 25,
               width: 25,
@@ -86,13 +86,13 @@ class _RecentHistoryState extends State<RecentHistory> {
               children: [
                 Text(getTranslated(context, 'Selected Info'),
                   style: TextStyle(
-                      color: Colors.white,
+                      color: TextColor,
                       fontSize: 8,
                       fontWeight: FontWeight.bold
                   ),),
                 SizedBox(height: 1,),
                 Text("Recent History",
-                  style: TextStyle(color: Colors.white,fontSize: 13),
+                  style: TextStyle(color: TextColor,fontSize: 13),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
@@ -114,7 +114,7 @@ class _RecentHistoryState extends State<RecentHistory> {
               header: Container(
                 color: PrimaryColor,
                 child: Container(
-                  color: Colors.white.withOpacity(0.1),
+                  color: TextColor.withOpacity(0.1),
                   padding: EdgeInsets.only(bottom: 15,top: 0),
                   child: Container(
                     height: 40,
@@ -127,7 +127,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                           child: Container(
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color:firstTap ? SecondaryColor: Colors.white,
+                                color:firstTap ? SecondaryColor: TextColor,
                               ),
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color: thirdTap ? Colors.transparent : secondTap ? Colors.transparent : SecondaryColor,
@@ -141,7 +141,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                               child:firstTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                  Icon(Icons.check_circle,size: 18,color: TextColor,),
                                   SizedBox(width: 2,),
                                   Text(
                                     "Top 10".toUpperCase(),
@@ -160,7 +160,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                           child: Container(
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color:secondTap ? SecondaryColor: Colors.white,
+                                color:secondTap ? SecondaryColor: TextColor,
                               ),
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color:thirdTap ? Colors.transparent : firstTap ? Colors.transparent : SecondaryColor,
@@ -174,7 +174,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                               child:secondTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                  Icon(Icons.check_circle,size: 18,color: TextColor,),
                                   SizedBox(width: 2,),
                                   Text(
                                     "Top 50".toUpperCase(),
@@ -192,7 +192,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                           child: Container(
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color:thirdTap ? SecondaryColor: Colors.white,
+                                color:thirdTap ? SecondaryColor: TextColor,
                               ),
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color:firstTap ? Colors.transparent : secondTap ? Colors.transparent : SecondaryColor,
@@ -206,7 +206,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                               child: thirdTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.check_circle,size: 18,color: Colors.white,),
+                                  Icon(Icons.check_circle,size: 18,color: TextColor,),
                                   SizedBox(width: 2,),
                                   Text(
                                     "Top 100".toUpperCase(),
@@ -225,7 +225,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                 ),
               ),
               content: Container(
-                color: Colors.white,
+                color: TextColor,
                 child: Container(
                   padding: EdgeInsets.only(top: 15),
                   child: _widgetOptions.elementAt(selectedIndex),

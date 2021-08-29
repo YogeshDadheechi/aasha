@@ -54,7 +54,7 @@ class MyThemes {
       selectionHandleColor: PrimaryColor,
       selectionColor: PrimaryColor.withOpacity(0.5)
     ) ,
-    primaryColor: Colors.white,
+    primaryColor: TextColor,
     colorScheme: ColorScheme.light(),
     disabledColor: PrimaryColor,
 

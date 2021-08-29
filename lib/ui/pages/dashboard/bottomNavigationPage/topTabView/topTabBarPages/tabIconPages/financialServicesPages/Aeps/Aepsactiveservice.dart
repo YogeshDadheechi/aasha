@@ -165,7 +165,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text("ACTIVE NOW",textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text("ACTIVE NOW",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                             ),
                           ],
                         )
@@ -241,7 +241,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
                                 child: _isloading ? Center(child: SizedBox(
                                   height: 20,
                                   child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                ),) : Text(getTranslated(context, 'Submit Otp'),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)
+                                ),) : Text(getTranslated(context, 'Submit Otp'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                             ),
                           ],
                         )

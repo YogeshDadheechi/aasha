@@ -138,12 +138,12 @@ class _BankHolidaysState extends State<BankHolidays> {
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                       width: 1,
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                     borderRadius: const BorderRadius.all(
                                       const Radius.circular(50.0),
                                     ),
-                                    color: Colors.white
+                                    color: TextColor
                                 ),
                                 child: Icon(Icons.domain_disabled
                                   ,color: SecondaryColor,size: 60,),
@@ -152,7 +152,7 @@ class _BankHolidaysState extends State<BankHolidays> {
                           ),
                         ),
                         SizedBox(height: 5,),
-                        Text(getTranslated(context, 'Upcoming Bank Holidays'),style: TextStyle(color: Colors.white,fontSize: 18,),),
+                        Text(getTranslated(context, 'Upcoming Bank Holidays'),style: TextStyle(color: TextColor,fontSize: 18,),),
                       ],
                     )
                   ],
@@ -183,7 +183,7 @@ class _BankHolidaysState extends State<BankHolidays> {
                           margin: EdgeInsets.only(
                               left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
                           child: Container(
-                            color: Colors.white.withOpacity(0.5),
+                            color: TextColor.withOpacity(0.5),
                             padding: EdgeInsets.only(
                                 top: 10, bottom: 5, left: 5, right: 5),
                             child: Column(

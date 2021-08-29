@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import '../../main.dart';
 import 'Languages/language.dart';
 import 'Languages/localization/language_constants.dart';
@@ -29,7 +30,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: TextColor,
       body: SafeArea(
         child: Column(
           children: [

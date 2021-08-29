@@ -382,7 +382,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               Text(
                                 getTranslated(context, 'Select Your State'),
                                 style: TextStyle(
-                                    color: Colors.white, fontSize: 20),
+                                    color: TextColor, fontSize: 20),
                                 textAlign: TextAlign.center,
                               ),
                               CloseButton(color: SecondaryColor,)
@@ -402,31 +402,31 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
                             suffixIcon: Icon(
                               Icons.search,
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                             focusedBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                           ),
-                          style: TextStyle(color: Colors.white, fontSize: 20),
-                          cursorColor: Colors.white,
+                          style: TextStyle(color: TextColor, fontSize: 20),
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -586,7 +586,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               Text(
                                 getTranslated(context, 'Select Your district'),
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: TextColor,
                                   fontSize: 18,
                                 ),
                                 textAlign: TextAlign.center,
@@ -608,34 +608,34 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           decoration: InputDecoration(
                             labelText:getTranslated(context, 'Search'),
                             hintText:getTranslated(context, 'Search'),
-                            labelStyle: TextStyle(color: Colors.white),
-                            hintStyle: TextStyle(color: Colors.white),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
                             suffixIcon: Icon(
                               Icons.search,
-                              color: Colors.white,
+                              color: TextColor,
                             ),
                             border: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                             enabledBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                             focusedBorder: OutlineInputBorder(
                                 gapPadding: 1,
                                 borderRadius: BorderRadius.circular(50),
                                 borderSide:
-                                    BorderSide(width: 1, color: Colors.white)),
+                                    BorderSide(width: 1, color: TextColor)),
                           ),
                           style: TextStyle(
-                            color: Colors.white,
+                            color: TextColor,
                             fontSize: 18,
                           ),
-                          cursorColor: Colors.white,
+                          cursorColor: TextColor,
                           cursorHeight: 20,
                         ),
                       ),
@@ -832,7 +832,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
       onWillPop: _onbackpress,
       child: Material(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(
@@ -861,7 +861,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                   getTranslated(context, 'AppName'),
                                   style: TextStyle(
                                       height: 1.5,
-                                      color: Colors.white,
+                                      color: TextColor,
                                       fontWeight: FontWeight.w500,
                                       fontSize: 20),
                                   overflow: TextOverflow.ellipsis,
@@ -894,7 +894,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 shape: MaterialStateProperty.all<OutlinedBorder>(
                                     RoundedRectangleBorder(
                                         borderRadius: BorderRadius.zero,
-                                        side: BorderSide(color: Colors.white)
+                                        side: BorderSide(color: TextColor)
                                     )
                                 ),
                                 backgroundColor: MaterialStateProperty.all(SecondaryColor),
@@ -908,7 +908,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                   children: [
                                     Row(
                                       children: [
-                                        Icon(Icons.qr_code_sharp,color: Colors.white,size: 28,),
+                                        Icon(Icons.qr_code_sharp,color: TextColor,size: 28,),
                                         SizedBox(width: 5,),
                                         Row(
                                           children: [
@@ -920,7 +920,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                                     Container(
                                                       padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
                                                       decoration: BoxDecoration(
-                                                          color: Colors.white,
+                                                          color: TextColor,
                                                           shape: BoxShape.rectangle,
                                                           borderRadius: BorderRadius.circular(5)
                                                       ),
@@ -941,7 +941,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                         child: Container(
                                           padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
                                       decoration: BoxDecoration(
-                                        color: Colors.white,
+                                        color: TextColor,
                                         shape: BoxShape.rectangle,
                                         borderRadius: BorderRadius.circular(5)
                                       ),
@@ -1216,7 +1216,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             )
                                 : Text(getTranslated(context, 'Request To Join Us'),
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: TextColor,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
                                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 
 class alertdialog extends StatelessWidget {
   @override
@@ -53,7 +54,7 @@ class alertdialog extends StatelessWidget {
               child: Icon(
                 Icons.assistant_photo,
                 size: 20,
-                color: Colors.white,
+                color: TextColor,
               ),
             ),
           )

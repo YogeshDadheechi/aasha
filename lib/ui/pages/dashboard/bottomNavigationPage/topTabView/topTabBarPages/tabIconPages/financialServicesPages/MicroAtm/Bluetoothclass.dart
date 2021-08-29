@@ -145,7 +145,7 @@ class _bluetoothState extends State<bluetooth> {
     return Material(
       child: SafeArea(
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: TextColor,
           body: Column(
             children: [
               Container(
@@ -178,12 +178,12 @@ class _bluetoothState extends State<bluetooth> {
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                       width: 1,
-                                      color: Colors.white,
+                                      color: TextColor,
                                     ),
                                     borderRadius: const BorderRadius.all(
                                       const Radius.circular(100),
                                     ),
-                                    color: Colors.white
+                                    color: TextColor
                                 ),
                                 child: Icon(Icons.bluetooth,size: 50,),
                               ),
@@ -198,8 +198,8 @@ class _bluetoothState extends State<bluetooth> {
                                   ),
                                   child: Row(
                                     children: [
-                                      Text(getTranslated(context, 'Device Number'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
-                                      Text(" :  " + widget.deviceid,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.white),),
+                                      Text(getTranslated(context, 'Device Number'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: TextColor),),
+                                      Text(" :  " + widget.deviceid,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: TextColor),),
                                     ],
                                   )
                               ),

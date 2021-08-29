@@ -49,14 +49,14 @@ class _MasterBankAddState extends State<MasterBankAdd> {
     }
   }
 
-  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: Colors.white);
-  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: Colors.white);
+  TextStyle tabTextStyle= TextStyle(fontSize: 14,color: TextColor);
+  TextStyle tabTextStyle2= TextStyle(fontSize: 14,color: TextColor);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
 
-      backgroundColor: Colors.white,
+      backgroundColor: TextColor,
 
       body: Material(
 
@@ -130,7 +130,7 @@ class _MasterBankAddState extends State<MasterBankAdd> {
                                                   child:firstTap ? Row(
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Icon(Icons.check_circle,size: 16,color: Colors.white,),
+                                                      Icon(Icons.check_circle,size: 16,color: TextColor,),
                                                       SizedBox(width: 2,),
                                                       Text(
                                                         "Bank Account".toUpperCase(),
@@ -164,7 +164,7 @@ class _MasterBankAddState extends State<MasterBankAdd> {
                                                   child:secondTap ? Row(
                                                     mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      Icon(Icons.check_circle,size: 16,color: Colors.white,),
+                                                      Icon(Icons.check_circle,size: 16,color: TextColor,),
                                                       SizedBox(width: 2,),
                                                       Text(
                                                         "Wallet".toUpperCase(),
@@ -237,7 +237,7 @@ class _MasterWalletState extends State<MasterWallet> {
         margin: EdgeInsets.only(
             left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           padding:EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
           child: Column(
             children: [
@@ -540,7 +540,7 @@ class _MasterWalletState extends State<MasterWallet> {
                                       });
                                     },
                                     style: TextStyle(
-                                        color: Colors.white),
+                                        color: TextColor),
                                     color: SecondaryColor,
                                     btnText: getTranslated(context, 'Save'),
                                   )),
@@ -587,7 +587,7 @@ class _MasterBankState extends State<MasterBank> {
         margin: EdgeInsets.only(
             left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
         child: Container(
-          color: Colors.white.withOpacity(0.5),
+          color: TextColor.withOpacity(0.5),
           padding:EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
           child: Column(
             children: [
@@ -961,7 +961,7 @@ class _MasterBankState extends State<MasterBank> {
                                       });
                                     },
                                     style: TextStyle(
-                                        color: Colors.white),
+                                        color: TextColor),
                                     color: SecondaryColor,
                                     btnText: getTranslated(context, 'Save'),
                                   )),

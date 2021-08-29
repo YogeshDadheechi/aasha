@@ -66,8 +66,8 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                       padding: EdgeInsets.only(
                         top: viewVisible1 ? 7 : 6,
                         bottom: viewVisible1 ? 8 : 6,
-                        right: viewVisible1 ? 20 : 8,
-                        left: viewVisible1 ? 20 : 8,
+                        right: viewVisible1 ? 14 : 8,
+                        left: viewVisible1 ? 16 : 8,
                       ),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -99,7 +99,7 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                                       ? FontWeight.bold
                                       : viewVisible1
                                       ? FontWeight.normal
-                                      : FontWeight.normal),
+                                      : FontWeight.normal,fontSize: 12),
                             ),
                           )
                         ],
@@ -107,7 +107,7 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                     ),
                   ),
                 ),
-                SizedBox(width: 10,),
+                SizedBox(width: 5,),
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
@@ -117,8 +117,8 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                       padding: EdgeInsets.only(
                         top: viewVisible ? 7 : 6,
                         bottom: viewVisible ? 7 : 6,
-                        right: viewVisible ? 18 : 5,
-                        left: viewVisible ? 18 : 5,
+                        right: viewVisible ? 10 : 0,
+                        left: viewVisible ? 16 : 3,
                       ),
                       alignment: Alignment.center,
 
@@ -144,14 +144,14 @@ class _FundTrasnferTabState extends State<FundTrasnferTab> {
                           ),
                           Container(
                             child: Text(
-                              "Retailer Request".toUpperCase(),
+                              getTranslated(context, 'Retailer Request'),
                               style: TextStyle(
                                   color: SecondaryColor,
                                   fontWeight: viewVisible1
                                       ? FontWeight.bold
                                       : viewVisible
                                       ? FontWeight.normal
-                                      : FontWeight.normal),
+                                      : FontWeight.normal,fontSize: 12),
                             ),
                           )
                         ],

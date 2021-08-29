@@ -741,7 +741,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
                                                               child:image2
                                                           ),
                                                         ),
-                                                        Text (getTranslated(context, 'Purchasearge') ,style: TextStyle(fontSize: 12,),),
+                                                        Text (getTranslated(context, 'Purchase') ,style: TextStyle(fontSize: 12,),),
                                                       ],
                                                     ),
                                                     Text ("\u{20B9} " + inforeport[index]["PURCHASE"].toString() == null ? "0 0 0" : "\u{20B9} " +inforeport[index]["PURCHASE"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),

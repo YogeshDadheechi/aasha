@@ -213,7 +213,7 @@ class _DealerPurchaseOrderReportState extends State<DealerPurchaseOrderReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,maxLines: 1,)),
       body: SingleChildScrollView(
         child: Container(
           child: Container(
@@ -407,7 +407,7 @@ class _DealerPurchaseOrderReportState extends State<DealerPurchaseOrderReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text (getTranslated(context, 'Order No') ,style: TextStyle(fontSize: 10,),),
-                                                Text (inforeport[index]["orderno"] == "" ? "..." :inforeport[index]["orderno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                Text (inforeport[index]["orderno"] == null ? "..." :inforeport[index]["orderno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                               ],),
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,

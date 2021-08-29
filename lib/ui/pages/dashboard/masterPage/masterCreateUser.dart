@@ -6,7 +6,6 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart' as http;
@@ -214,7 +213,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: msz,
-                title: "Warning",
+                title: getTranslated(context, 'Warning'),
                 icon: Icons.dangerous,
                 onpress: (){
 
@@ -273,7 +272,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                     ),
                     SignInInput(
                       controller: firmController,
-                      labelName: "Firm Name",
+                      labelName: getTranslated(context, 'FirmName'),
 
                     ),
                     SignInInput(
@@ -286,17 +285,17 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                     ),
                     SignInInput(
                       controller: panController,
-                      labelName: getTranslated(context, 'Pancard'),
+                      labelName: getTranslated(context, 'pancard'),
 
                     ),
                     SignInInput(
                       controller: aadharController,
-                      labelName: "Aadhar Card",
+                      labelName: getTranslated(context, 'Aadhar'),
 
                     ),
                     SignInInput(
                       controller: gstController,
-                      labelName: "Gst Number",
+                      labelName: getTranslated(context, 'Gst Number'),
 
                     ),
 
@@ -305,7 +304,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       child: DropdownButtonFormField<String>(
                         decoration: InputDecoration(
                           border: OutlineInputBorder(),
-                          labelText: "Select State",
+                          labelText: getTranslated(context, 'Select State'),
                           contentPadding: EdgeInsets.fromLTRB(10, 18, 10, 18),
                         ),
                         items:statesList?.map((item) {
@@ -330,7 +329,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       child: DropdownButtonFormField<String>(
                         decoration: InputDecoration(
                           border: OutlineInputBorder(),
-                          labelText: "Select Distric",
+                          labelText: getTranslated(context, 'Select Distric'),
                           contentPadding: EdgeInsets.fromLTRB(10, 18, 10, 18),
                         ),
                         items:districtlist?.map((item) {
@@ -356,7 +355,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
                     SignInInput(
                       controller: addressController,
-                      labelName: "Address",
+                      labelName: getTranslated(context, 'Address'),
                     ),
                   ],
                 ),
@@ -396,7 +395,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
                       },
                       child: _isloading ? Center(child: SizedBox(height: 20, child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                       ),) : Text(
-                          "Create User",
+                          getTranslated(context, 'Create User'),
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,

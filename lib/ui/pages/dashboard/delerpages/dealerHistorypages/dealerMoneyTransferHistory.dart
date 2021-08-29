@@ -218,7 +218,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -310,7 +310,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text( getTranslated(context, 'Name') + " :" + retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -354,7 +354,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
 
                                               ],
                                             ),
@@ -447,7 +447,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
         child: SimpleAppBarWidget(
           title: Align(
               alignment:  Alignment(-.4, 0),
-              child: Text("money Transfer Report ",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
+              child: Text(getTranslated(context, 'money Transfer Report'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)),
           body: SingleChildScrollView(
             child: StickyHeader(
               header: Container(
@@ -763,7 +763,7 @@ class _DealerMoneyTransferReportState extends State<DealerMoneyTransferReport> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text("Net Amount",style: TextStyle(fontSize: 10),),
+                                                    Text(getTranslated(context, 'Net Amount'),style: TextStyle(fontSize: 10),),
                                                     Text("\u{20B9} " + delHistory[index]["totalamount"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),

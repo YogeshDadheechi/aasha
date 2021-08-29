@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterRecentTra.dart';
 
 
@@ -38,7 +39,7 @@ class _MasterHomTabState extends State<MasterHomTab> {
 
                       Container(
                         child: Text(
-                          "Recent Transaction".toUpperCase(),
+                          getTranslated(context, 'Recent Transaction'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 18,

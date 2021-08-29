@@ -382,7 +382,7 @@ class _MasterWalletState extends State<MasterWallet> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Wallet Holder",
+                            getTranslated(context, 'Wallet Holder'),
                             style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
@@ -484,7 +484,7 @@ class _MasterWalletState extends State<MasterWallet> {
                                       controller: controller1,
                                       decoration:InputDecoration(
                                           contentPadding:EdgeInsets.only(left: 10),
-                                          labelText: "Wallet Holder",
+                                          labelText: getTranslated(context, 'Wallet Holder'),
                                           labelStyle: TextStyle(color: PrimaryColor)
                                       ),
                                     ))),
@@ -686,7 +686,7 @@ class _MasterBankState extends State<MasterBank> {
                             controller: controller4,
                             decoration:InputDecoration(
                                 contentPadding:EdgeInsets.only(left: 10),
-                                labelText: "Bank Name",
+                                labelText: getTranslated(context, 'Bank Name'),
                                 labelStyle: TextStyle(color: PrimaryColor)
                             ),
                           )),

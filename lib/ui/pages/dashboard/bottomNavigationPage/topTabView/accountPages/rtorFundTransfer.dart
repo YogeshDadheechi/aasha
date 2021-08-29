@@ -302,7 +302,7 @@ class _RToRFundState extends State<RToRFund> {
                     Row(
                       children: [
                         Text(
-                          getTranslated(context, 'Firm Name') +": ",
+                          getTranslated(context, getTranslated(context, 'Firm Name')) +": ",
                           style: TextStyle(fontSize: 14,),
                         ),
                         Expanded(

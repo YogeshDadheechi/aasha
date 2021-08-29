@@ -326,7 +326,7 @@ class _DealerListState extends State<DealerList> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -374,7 +374,7 @@ class _DealerListState extends State<DealerList> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Container(
-                                  child: Text("No Retailer",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
+                                  child: Text(getTranslated(context, 'No Retailer'),style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),),
                                 )
                               ],
                             )
@@ -419,9 +419,9 @@ class _DealerListState extends State<DealerList> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text( getTranslated(context, 'Name') +" :" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("Mobile No. :" +retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Current Amount') +" : " +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Mobile No') +" : " +retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                 Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                               ],
                                             ),
@@ -467,8 +467,8 @@ class _DealerListState extends State<DealerList> {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Text( getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                    Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                    Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text( getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                    Text(getTranslated(context, 'Current Amount')+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                     Text(getTranslated(context, 'Mobile No')+retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                                   ],
                                                 ),
@@ -654,7 +654,7 @@ class _DealerListState extends State<DealerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.green),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       )
                                           : Container(
@@ -665,7 +665,7 @@ class _DealerListState extends State<DealerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.red),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       ),
                                     ],
@@ -692,7 +692,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Main Wallet',
+                                              getTranslated(context, 'Main Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -727,7 +727,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Pos Wallet',
+                                              getTranslated(context, 'Pos Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -758,7 +758,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Hold Amount',
+                                              getTranslated(context, 'Hold Amount'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -787,7 +787,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Outstanding',
+                                              getTranslated(context, 'Outstanding'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -816,7 +816,7 @@ class _DealerListState extends State<DealerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Retailer Name',
+                                    getTranslated(context, 'Retailer Name'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -841,7 +841,7 @@ class _DealerListState extends State<DealerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Registered Mobile',
+                                    getTranslated(context, 'Registered Mobile'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -881,7 +881,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Email',
+                                      getTranslated(context, 'Email'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -907,7 +907,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Join Date',
+                                      getTranslated(context, 'Join Date'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Text(
@@ -929,7 +929,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'State',
+                                      getTranslated(context, 'State'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -954,7 +954,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'District',
+                                      getTranslated(context, 'District'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -979,7 +979,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Full Address',
+                                      getTranslated(context, 'Full Address'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1190,7 +1190,7 @@ class _DealerListState extends State<DealerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.green),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       )
                                           : Container(
@@ -1201,7 +1201,7 @@ class _DealerListState extends State<DealerList> {
                                             borderRadius: BorderRadius.circular(50),
                                             border: Border.all(width: 1, color: Colors.white),
                                             color: Colors.red),
-                                        child: Text('Firm Name', style: TextStyle(fontSize: 8, color: Colors.white),
+                                        child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: Colors.white),
                                         ),
                                       ),
                                     ],
@@ -1228,7 +1228,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Main Wallet',
+                                              getTranslated(context, 'Main Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -1263,7 +1263,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Pos Wallet',
+                                              getTranslated(context, 'Pos Wallet'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -1294,7 +1294,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Hold Amount',
+                                              getTranslated(context, 'Hold Amount'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -1323,7 +1323,7 @@ class _DealerListState extends State<DealerList> {
                                         child: Column(
                                           children: [
                                             Text(
-                                              'Outstanding',
+                                              getTranslated(context, 'Outstanding'),
                                               style: TextStyle(
                                                   fontSize: 8),
                                             ),
@@ -1352,7 +1352,7 @@ class _DealerListState extends State<DealerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Retailer Name',
+                                    getTranslated(context, 'Retailer Name'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -1377,7 +1377,7 @@ class _DealerListState extends State<DealerList> {
                                 MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Registered Mobile',
+                                    getTranslated(context, 'Registered Mobile'),
                                     style: TextStyle(fontSize: 14),
                                   ),
                                   Text(
@@ -1417,7 +1417,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Email',
+                                      getTranslated(context, 'Email'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1443,7 +1443,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Join Date',
+                                      getTranslated(context, 'Join Date'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Text(
@@ -1465,7 +1465,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'State',
+                                      getTranslated(context, 'State'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1490,7 +1490,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'District',
+                                      getTranslated(context, 'District'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(
@@ -1515,7 +1515,7 @@ class _DealerListState extends State<DealerList> {
                                   MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Full Address',
+                                      getTranslated(context, 'Full Address'),
                                       style: TextStyle(fontSize: 14),
                                     ),
                                     Expanded(

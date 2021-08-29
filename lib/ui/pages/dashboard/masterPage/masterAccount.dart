@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterAddBankAddWallet.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFund%20TransferReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFundReceive.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterOutStanding.dart';
-import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'masterAccountPage/masterIncomeReport.dart';
 import 'masterAccountPage/masterOperatorCommission.dart';
 
@@ -208,7 +208,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                       color: PrimaryColor,
                                     ),
 
-                                    child: Text('Below are The Links of accounts activity, Which you can search at your convenience',
+                                    child: Text(getTranslated(context, 'accMsg'),
                                       style: TextStyle(color: Colors.white,),),
                                   ),
 
@@ -256,7 +256,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Day & Month \n Book",style: style,textAlign: TextAlign.center),
+                                              Text(getTranslated(context, 'Day & Month Book'),style: style,textAlign: TextAlign.center),
                                             ],
                                           ),
                                         ),
@@ -279,7 +279,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Ledger",style: style,),
+                                              Text(getTranslated(context, 'Ledger'),style: style,),
                                             ],
                                           ),
                                         ),
@@ -302,7 +302,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Day Earn",style: style,textAlign: TextAlign.center),
+                                              Text(getTranslated(context, 'Day Earn'),style: style,textAlign: TextAlign.center),
                                             ],
                                           ),
                                         ),
@@ -330,7 +330,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Add Money \n History",style: style,textAlign: TextAlign.center),
+                                              Text(getTranslated(context, 'Add Money History'),style: style,textAlign: TextAlign.center),
                                             ],
                                           ),
                                         ),
@@ -354,7 +354,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Fund Transfer \n History",style: style,textAlign: TextAlign.center),
+                                              Text(getTranslated(context, 'Fund Transfer History'),style: style,textAlign: TextAlign.center),
                                             ],
                                           ),
                                         ),
@@ -378,7 +378,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Add & Manage \n Account",style: style,textAlign: TextAlign.center),
+                                              Text(getTranslated(context, 'Add & Manage Account'),style: style,textAlign: TextAlign.center),
                                             ],
                                           ),
                                         ),
@@ -406,7 +406,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Fund Receive",textAlign: TextAlign.center,style: style,),
+                                              Text(getTranslated(context, 'Fund Receive'),textAlign: TextAlign.center,style: style,),
                                             ],
                                           ),
                                         ),
@@ -430,7 +430,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("OutStanding",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'OutStanding'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -453,7 +453,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("Commission",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'Commission'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -479,15 +479,15 @@ class _MasterAccountState extends State<MasterAccount> {
                                 Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
 
                               },
-                              btnText: check ? "Day & Month Book":
-                              check1 ? "Ledger":
-                              check2 ? "Day Earn":
-                              check3 ? "Add Money History":
-                              check4 ? "Fund Transfer History":
-                              check5 ? "Add & Manage Account":
-                              check6 ? "Fund Receive":
-                              check7 ? "OutStanding":
-                              check8 ? "Commission": "Day & Month Book",
+                              btnText: check ? getTranslated(context, 'Day & Month Book'):
+                              check1 ? getTranslated(context, 'Ledger'):
+                              check2 ? getTranslated(context, 'Day Earn'):
+                              check3 ? getTranslated(context, 'Add Money History'):
+                              check4 ? getTranslated(context, 'Fund Transfer History'):
+                              check5 ? getTranslated(context, 'Add & Manage Account'):
+                              check6 ? getTranslated(context, 'Fund Receive'):
+                              check7 ? getTranslated(context, 'OutStanding'):
+                              check8 ? getTranslated(context, 'Commission'): getTranslated(context, 'Day & Month Book'),
                               color: SecondaryColor,
                             ),
                           ),

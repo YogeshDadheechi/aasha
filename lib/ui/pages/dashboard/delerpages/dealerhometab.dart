@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerRecentTr.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
 
@@ -85,7 +86,7 @@ class _DealerTabState extends State<DealerTab> {
 
                         Container(
                           child: Text(
-                            "Recent Transaction".toUpperCase(),
+                            getTranslated(context, 'Recent Transaction'),
                             style: TextStyle(
                               color: Colors.white,
                                 fontSize: 18,

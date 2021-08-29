@@ -179,7 +179,7 @@ class _MasterTokenState extends State<MasterToken> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Dealer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Dealer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -267,7 +267,7 @@ class _MasterTokenState extends State<MasterToken> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(getTranslated(context, 'Name')+ " :" +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +dealer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                           ],
                                         ),
                                       ),
@@ -306,7 +306,7 @@ class _MasterTokenState extends State<MasterToken> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text( getTranslated(context, 'Name') +dealer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text( "FirmName" +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'FirmName') +dealer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                               ],
                                             ),
                                           ),
@@ -366,7 +366,10 @@ class _MasterTokenState extends State<MasterToken> {
     final storage = new FlutterSecureStorage();
     var b = await storage.read(key: "userId");
     userid = b;
-    /*dealerList(userid);*/
+    setState(() {
+      dealerList(userid);
+    });
+
   }
 
 
@@ -377,7 +380,7 @@ class _MasterTokenState extends State<MasterToken> {
     super.initState();
     masterid();
     masteruserdetails();
-    dealerList(userid);
+   /* dealerList(userid);*/
     tokenReport();
   }
 
@@ -442,8 +445,8 @@ class _MasterTokenState extends State<MasterToken> {
     Color color = PrimaryColor;
     return AppBarWidget(
       title: LeftAppBar(
-        topText: "Purchase Use Token",
-        selectedItemName: "Now Remain",
+        topText: getTranslated(context, 'Purchase Use Token'),
+        selectedItemName: getTranslated(context, 'Now Remain'),
         sellName: remainToken.toString(),
       ),
       body: SingleChildScrollView(
@@ -511,14 +514,14 @@ class _MasterTokenState extends State<MasterToken> {
                                   borderSide: BorderSide(width: 1, color: SecondaryColor),
                                   borderRadius: BorderRadius.circular(0),),
                                 contentPadding: EdgeInsets.only(left: 10, right: 16,),
-                                hintText: "Enter Token",
+                                hintText: getTranslated(context, 'Enter Token'),
                                 labelStyle: labelStyle,
                                 fillColor: Colors.white,
                                 hintStyle: labelStyle,
                               ),
                               style: TextStyle(
                                 color: PrimaryColor,
-                                fontSize: 18,
+                                fontSize: 16,
                               ),
 
                             ),
@@ -551,7 +554,7 @@ class _MasterTokenState extends State<MasterToken> {
                                     EdgeInsets.zero),
                               ),
                               child: Text(
-                                    "Sale Token".toUpperCase(),
+                                    getTranslated(context, 'Sale Token'),
                                     style: TextStyle(color: Colors.white),
                                   ),
                               onPressed: () {
@@ -581,7 +584,7 @@ class _MasterTokenState extends State<MasterToken> {
                                   children: [
                                     SizedBox(width: 2,),
                                     Text(
-                                      "Token Report".toUpperCase(),
+                                      getTranslated(context, 'Token Report'),
                                       style: tabTextStyle2,
                                     ),
                                   ],
@@ -603,7 +606,15 @@ class _MasterTokenState extends State<MasterToken> {
                 color: Colors.white,
                 child: tokenList.length == 0 ? Container(
                     child: Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 16),)) : Container(
-                      child: ListView.builder(
+                      child: FutureBuilder(
+                          builder: (context, projectSnap) {
+                            if (projectSnap.connectionState ==
+                                ConnectionState.none &&
+                                projectSnap.hasData == null) {
+                              //print('project snapshot data is: ${projectSnap.data}');
+                              return Container();
+                            }
+                            return  ListView.builder(
                       controller: listScroll,
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
@@ -679,17 +690,17 @@ class _MasterTokenState extends State<MasterToken> {
                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               Text(
-                                                                "TOKEN",
+                                                                getTranslated(context, 'TOKEN'),
                                                                 softWrap: true,
                                                                 style: TextStyle(fontSize: 12),
                                                                 textAlign: TextAlign.left,
                                                               ),
                                                               SizedBox(height: 1,),
                                                               Text(
-                                                                'QTY',
+                                                                getTranslated(context, 'QTY'),
                                                                 overflow: TextOverflow.ellipsis,
                                                                 maxLines: 1,
-                                                                style: TextStyle(fontWeight: FontWeight.bold),
+                                                                style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),
                                                                 textAlign: TextAlign.left,
                                                               ),
                                                             ],
@@ -713,9 +724,9 @@ class _MasterTokenState extends State<MasterToken> {
                                                   alignment: Alignment.center,
                                                   child: Column(
                                                     children: [
-                                                      Text("Dealer Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                      Text(getTranslated(context, 'Dealer Name'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                                       SizedBox(height: 1,),
-                                                      Text(tokenList[index]["DealerName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                      Text(tokenList[index]["DealerName"].toString(),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.left,overflow: TextOverflow.ellipsis,)
                                                     ],
                                                   ),
                                                 ),
@@ -734,9 +745,9 @@ class _MasterTokenState extends State<MasterToken> {
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.end,
                                                     children: [
-                                                      Text("Firm Name".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                      Text(getTranslated(context, 'FirmName'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                       SizedBox(height: 1,),
-                                                      Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                      Text(tokenList[index]["FarmName"].toString(),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12),textAlign: TextAlign.left,)
                                                     ],
                                                   ),
                                                 ),
@@ -762,7 +773,10 @@ class _MasterTokenState extends State<MasterToken> {
 
                         );
 
-                      }),
+                      });
+                    },
+                          future: tokenReport(),
+                    )
                     ),
               ),
             ),

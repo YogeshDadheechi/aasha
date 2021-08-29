@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
@@ -20,8 +21,8 @@ class _DealerUserState extends State<DealerUser> {
     return AppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
-        topText: "All",
-        selectedItemName: viewVisible1 ? "To Main Wallet":"Users ",
+        topText: getTranslated(context, 'All'),
+        selectedItemName: viewVisible1 ? "To Main Wallet":getTranslated(context, 'Users'),
       ),
       body: SingleChildScrollView(
         child: SafeArea(

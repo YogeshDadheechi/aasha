@@ -659,6 +659,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                       )
                                     ],
                                   ),
+                                  margin: EdgeInsets.only(top: 8),
                                   child: Container(
                                     margin: EdgeInsets.only(left: 0.5,right: 0.5,
                                         top: 0.5,bottom: 0.5),
@@ -791,7 +792,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("D " +items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
+                                                      Text(getTranslated(context, 'Date') + items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
 
                                                     ],
                                                   ),
@@ -803,7 +804,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
-                                                    Text(getTranslated(context, 'My Earn') + "  \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
+                                                    Text(getTranslated(context, 'My Earn') + " \u{20B9} " +items[index]["Commision"].toString(),textAlign: TextAlign.right,),
                                                     Icon(Icons.arrow_drop_down_sharp)
                                                   ],
                                                 ),

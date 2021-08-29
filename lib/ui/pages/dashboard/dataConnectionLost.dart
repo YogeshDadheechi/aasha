@@ -13,7 +13,7 @@ class DataConnectionLost extends StatefulWidget {
   _DataConnectionLostState createState() => _DataConnectionLostState();
 }
 
-class _DataConnectionLostState extends State<DataConnectionLost> with SingleTickerProviderStateMixin {
+class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTickerProviderStateMixin {
 
 
 

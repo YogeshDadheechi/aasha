@@ -139,7 +139,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                   margin: EdgeInsets.only(top: 10),
                   child: Center(
                       child: Text(
-                        "Add Main Wallet",
+                        getTranslated(context, 'Add Main Wallet'),
                         style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
                       )),
                 ),
@@ -150,7 +150,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Available Main Wallet Balance ",
+                          getTranslated(context, 'Available Main Wallet Balance'),
                           style: TextStyle(
                             fontSize: 14,
                           ),
@@ -195,7 +195,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                 ),
                 Container(
                     child: MainButton(
-                      btnText: "Add Money",
+                      btnText: getTranslated(context, 'Add Money'),
                       onPressed: (){
 
                         var g = amountController.text;
@@ -435,7 +435,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Hold Amount",
+                          getTranslated(context, 'Hold Amount'),
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 8,
@@ -500,7 +500,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Pos Wallet",
+                        getTranslated(context, 'Pos Wallet'),
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 8,

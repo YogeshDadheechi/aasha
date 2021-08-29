@@ -278,7 +278,7 @@ class _ChangePinState extends State<ChangePin> {
                     InputTextField(
 
                       controller: oldPin,
-                      label: "Old Pin",
+                      label: getTranslated(context, 'Old Pin'),
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -292,7 +292,7 @@ class _ChangePinState extends State<ChangePin> {
                     ),
                     InputTextField(
                       controller: newPin,
-                      label: "New Pin",
+                      label:getTranslated(context, 'New Pin'),
                       obscureText: false,
                       errorText: _validate  ? "false": null,
                       labelStyle: TextStyle(
@@ -323,7 +323,7 @@ class _ChangePinState extends State<ChangePin> {
                     ),
                     InputTextField(
                       controller: confirmPin,
-                      label: "Confirm Pin",
+                      label: getTranslated(context, 'Confirm Pin'),
                       errorText: _validate  ? "false": null,
                       obscureText: false,
                       labelStyle: TextStyle(

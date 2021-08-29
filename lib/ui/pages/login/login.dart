@@ -91,7 +91,7 @@ class _State extends State<LoginPage> {
                   buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
-                  title: "Warning",
+                  title: getTranslated(context, 'Warning'),
                   icon: Icons.dangerous,
                   onpress: (){ Navigator.of(context).pop();},
                 );
@@ -121,7 +121,7 @@ class _State extends State<LoginPage> {
                 buttonText:getTranslated(context, 'ok'),
                 color: Colors.red,
                 description: message.toUpperCase(),
-                title: "Warning",
+                title: getTranslated(context, 'Warning'),
                 icon: Icons.dangerous,
                 onpress: (){ Navigator.of(context).pop();},
               );
@@ -163,7 +163,7 @@ class _State extends State<LoginPage> {
               buttonText:getTranslated(context, 'ok'),
               color: Colors.red,
               description: "Service Error",
-              title: "Warning",
+              title: getTranslated(context, 'Warning'),
               icon: Icons.dangerous,
               onpress: (){ Navigator.of(context).pop();},
             );
@@ -300,7 +300,7 @@ class _State extends State<LoginPage> {
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
                     description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
-                    title: "Warning",
+                    title: getTranslated(context, 'Warning'),
                     icon: Icons.dangerous,
                     onpress: (){
                       Navigator.of(context).pop();},
@@ -328,7 +328,7 @@ class _State extends State<LoginPage> {
                   buttonText:getTranslated(context, 'ok'),
                   color: Colors.red,
                   description: message.toUpperCase(),
-                  title: "Warning",
+                  title: getTranslated(context, 'Warning'),
                   icon: Icons.dangerous,
                   onpress: (){ Navigator.of(context).pop();},
                 );

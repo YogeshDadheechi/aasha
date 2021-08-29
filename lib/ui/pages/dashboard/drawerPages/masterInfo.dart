@@ -172,7 +172,7 @@ class _MasterInfoState extends State<MasterInfo> {
                           ),
                         ),
                         SizedBox(height: 5,),
-                        Text("Master Information",style: TextStyle(color: Colors.white,fontSize: 18,),),
+                        Text(getTranslated(context, 'Master Information'),style: TextStyle(color: Colors.white,fontSize: 18,),),
                         Container(
                           child: Container(
                             padding: const EdgeInsets.only(top: 10,left: 10,bottom: 10,right: 10,),

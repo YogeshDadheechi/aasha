@@ -639,7 +639,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Name') ,style: TextStyle(fontSize: 10,),),
                                                         Text (masterInfoReport[index]["SuperstokistName"] == null ? "....." :masterInfoReport[index]["SuperstokistName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                   Column(
@@ -789,7 +789,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                   Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Text("Name",style: TextStyle(fontSize: 10,),),
+                                                        Text(getTranslated(context, 'Name') ,style: TextStyle(fontSize: 10,),),
                                                         Text (adminInfoReport[index]["Name"] == null ? "....." :adminInfoReport[index]["Name"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
                                                   Column(

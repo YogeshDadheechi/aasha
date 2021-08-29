@@ -671,7 +671,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: Text('Select Retailer'.toUpperCase(),
+                                child: Text(getTranslated(context, 'Select Retailer'),
                                   style: TextStyle(color: Colors.white,fontSize: 20),
                                   textAlign: TextAlign.center,
                                 ),
@@ -764,8 +764,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(getTranslated(context, 'name')  + ":" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text( "FirmName :" +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                            Text("Current Amount :" +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text(getTranslated(context, 'Current Amount') +" : " +retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                             Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
                                           ],
                                         ),
@@ -810,8 +810,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text( getTranslated(context, 'Name')  +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text( "FirmName" +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
-                                                Text("Current Amount"+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Current Amount')+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                               ],
                                             ),
                                           ),
@@ -1082,7 +1082,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                             controller: walletController,
                             checkenable:  false,
-                            hint:  "Wallet No.",
+                            hint:  getTranslated(context, 'Wallet No'),
                             label: dealerwalletno,
                             obscureText: false,
 
@@ -1135,7 +1135,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           child: InputTextField(
                             controller: accountController,
                             checkenable: false,
-                            hint: "Account No.",
+                            hint: getTranslated(context, 'Account No'),
                             label: dealerbankacc,
                             obscureText: false,
                             labelStyle: TextStyle(
@@ -1156,7 +1156,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: depositslipcontroller,
-                            label: "Deposit Slip No.",
+                            label: getTranslated(context, 'Deposit Slip No'),
                             obscureText: false,
 
                             labelStyle: TextStyle(
@@ -1177,7 +1177,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: utrController,
-                            label: "UTR NO.",
+                            label: getTranslated(context, 'UTR NO'),
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1217,7 +1217,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: transactioncontroller,
-                            label: "transaction No.",
+                            label: getTranslated(context, 'transaction No'),
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
@@ -1252,7 +1252,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: collectionController,
-                            label: "Collection By",
+                            label: getTranslated(context, 'Collection By'),
                             obscureText: false,
                             errorText:  _validate ? '' : null,
                             labelStyle: TextStyle(
@@ -1273,7 +1273,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: subjectController,
-                            label: "Subject (Reason)",
+                            label: getTranslated(context, 'Subject Reason'),
                             errorText:  _validate ? '' : null,
                             obscureText: false,
                             labelStyle: TextStyle(
@@ -1294,7 +1294,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           margin: EdgeInsets.only(top: 10),
                           child: InputTextField(
                             controller: commentController,
-                            label: "Comment",
+                            label: getTranslated(context, 'Comment'),
                             errorText:  _validate ? '' : null,
                             obscureText: false,
                             labelStyle: TextStyle(
@@ -1318,7 +1318,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Collection" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1328,7 +1328,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1353,7 +1353,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1378,7 +1378,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Subject" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Subject') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1388,7 +1388,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1413,7 +1413,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Deposit No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Deposit No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1423,7 +1423,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1448,7 +1448,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Trasaction No." + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Trasaction No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1458,7 +1458,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 final snackBar2 = SnackBar(
                                   backgroundColor: Colors.red[900],
-                                  content: Text("Please Enter Comment" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                 );
 
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -1530,7 +1530,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Trasaction ID ",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Trasaction ID'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1557,7 +1557,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Payment Type",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Payment Type'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1584,7 +1584,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Order Amount",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Order Amount'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1611,7 +1611,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Old Credit",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Old Credit'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1638,7 +1638,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Net Transfer",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Net Transfer'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1665,7 +1665,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                           children: [
                             Expanded(
-                              child: Text("Retailer Current Bal",style: TextStyle(fontSize: 14,),
+                              child: Text(getTranslated(context, 'Retailer Current Bal'),style: TextStyle(fontSize: 14,),
                                 overflow: TextOverflow.clip,
                                 textAlign: TextAlign.start,
                               ),
@@ -1685,7 +1685,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         child:InputTextField(
                           keyBordType: TextInputType.number,
                           controller: pinController,
-                          label: "Trans Pin",
+                          label: getTranslated(context, 'Trans Pin'),
                           obscureText: false,
                           labelStyle: TextStyle(
                             color: PrimaryColor,
@@ -1752,7 +1752,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                     height: 20,
                                     child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                   ),) :
-                                  Text("Confirm Transfer",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
+                                  Text(getTranslated(context, 'Confirm Transfer'),style: TextStyle(color: Colors.white),textAlign: TextAlign.center,)
                               )
                             ],
                           )

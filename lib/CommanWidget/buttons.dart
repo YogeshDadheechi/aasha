@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 class MainButton extends StatelessWidget {
   final String btnText;
@@ -80,6 +81,32 @@ class BackButtons extends StatelessWidget {
   }
 }
 
+class BackButtons1 extends StatelessWidget {
+  final String btnText;
+  final VoidCallback onPressed;
+
+  const BackButtons1({
+    Key key, this.btnText, this.onPressed,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed:onPressed ,
+      child: Row(
+        children: [
+          Icon(
+            Icons.arrow_back,
+            size: 20,
+            color: SecondaryColor,
+          ),
+          Text(getTranslated(context, 'back'),style: TextStyle(color: SecondaryColor),)
+        ],
+      ),
+    );
+  }
+}
+
 class BackButtonsApBar extends StatelessWidget {
   final String btnText;
   final VoidCallback onPressed;
@@ -102,6 +129,41 @@ class BackButtonsApBar extends StatelessWidget {
             width: 36,
 
         )
+
+        ],
+      ),
+    );
+  }
+}
+class BackButtonsApBar1 extends StatelessWidget {
+  final String btnText;
+  final VoidCallback onPressed;
+
+  const BackButtonsApBar1({
+    Key key, this.btnText, this.onPressed,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed:(){
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Dashboard(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+      },
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          /*Text("Back",style: TextStyle(color: SecondaryColor,fontSize: 8),),*/
+          SvgIconBack(
+            svgImage: 'assets/pngImages/backArrow.png',
+            color: TextColor,
+            width: 36,
+
+          )
 
         ],
       ),

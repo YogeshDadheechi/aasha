@@ -18,6 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../dashboard.dart';
+
 class Purchasemainpage extends StatefulWidget {
   const Purchasemainpage({Key key}) : super(key: key);
 
@@ -214,7 +216,14 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                       Container(
                         margin: EdgeInsets.only(top: 0),
                         child: IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
+                          onPressed:(){
+                            Navigator.pushReplacement(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),);
+                          },
                           icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
                         ),

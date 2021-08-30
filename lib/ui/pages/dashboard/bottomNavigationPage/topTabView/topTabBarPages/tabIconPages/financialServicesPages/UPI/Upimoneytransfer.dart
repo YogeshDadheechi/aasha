@@ -134,8 +134,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         var detsils = data["data"];
         statuss = detsils[0]["Status"];
         bnkrrid = detsils[0]["bankrefid"];
-
-        Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,),
+            transitionDuration: Duration(seconds: 0),
+          ),);
       } else {
         _isloading = false;
         throw Exception('Failed');
@@ -219,7 +223,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       bnkrrid = detsils[0]["bankrefid"];
       /* txnidd = detsils[0]["txnids"];*/
 
-      Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          pageBuilder: (context, animation1, animation2) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,),
+          transitionDuration: Duration(seconds: 0),
+        ),);
     } else {
       _isloading = false;
       throw Exception('Failed');

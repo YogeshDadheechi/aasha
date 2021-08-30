@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../dashboard.dart';
 import 'MicroatmmainPage.dart';
 import 'cashatposmainpage.dart';
 
@@ -150,7 +151,14 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                         child:Container(
                           margin: EdgeInsets.only(top: 0),
                           child: IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
+                            onPressed:(){
+                              Navigator.pushReplacement(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),);
+                            },
                             icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
                           ),

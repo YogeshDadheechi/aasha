@@ -81,8 +81,13 @@ class _walletsenderpageState extends State<walletsenderpage> {
           onTap1 = false;
           onTap = true;
         });
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => walletsenderlist()),);
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+
 
 
       }else if(status == "RNF"){
@@ -92,8 +97,12 @@ class _walletsenderpageState extends State<walletsenderpage> {
           onTap1 = false;
           onTap = true;
         });
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => Upinumberregister()),);
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Upinumberregister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
 
       }
 
@@ -119,7 +128,7 @@ class _walletsenderpageState extends State<walletsenderpage> {
       fontSize: 14,
     );
     Color color = PrimaryColor;
-    return AppBarWidget(
+    return AppBarWidget1(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: getTranslated(context, 'Selected Info'),

@@ -151,14 +151,19 @@ class _FinancialServicesState extends State<FinancialServices> {
         vm30activiation();
 
       }else if(status == "StatusCheck"){
-
+        Navigator.push( context, MaterialPageRoute( builder: (context) => mAtmstatuscheck()), ).then((value) => setState(() {}));
+/*
         Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
+*/
 
 
       }else if (status == "Device"){
 
         devicesrn = data["devicesr"];
+        Navigator.push( context, MaterialPageRoute( builder: (context) => registervm30()), ).then((value) => setState(() {}));
+/*
         Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
+*/
 
 
       }else if(status == "REGISTER"){
@@ -207,11 +212,13 @@ class _FinancialServicesState extends State<FinancialServices> {
       var pass = data["Password"];
 
       if(isvalid == true){
-
-        Navigator.push(
+        Navigator.push( context, MaterialPageRoute( builder: (context) => bluetooth(
+          deviceid:devicesrn,pagenamee: pagename,)), ).then((value) => setState(() {}));
+       /* Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => bluetooth(deviceid:devicesrn,pagenamee: pagename,)));
+                builder: (context) => bluetooth(
+                  deviceid:devicesrn,pagenamee: pagename,)));*/
 
 
       }else{
@@ -250,8 +257,10 @@ class _FinancialServicesState extends State<FinancialServices> {
       var msz = data["msg"];
 
       if(status == "Success"){
-
+        Navigator.push( context, MaterialPageRoute( builder: (context) => mAtmstatuscheck()), ).then((value) => setState(() {}));
+/*
         Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
+*/
 
 
       }else{
@@ -297,15 +306,19 @@ class _FinancialServicesState extends State<FinancialServices> {
 
 
       }else if(msz == "REQUIREDOTP"){
+        Navigator.push( context, MaterialPageRoute( builder: (context) => Aepsekyc()), ).then((value) => setState(() {}));
 
-        Navigator.push(
+        /*Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => Aepsekyc()));
+                builder: (context) => Aepsekyc()));*/
 
       }else if(msz == "REQUIREDSCAN"){
+        Navigator.push( context, MaterialPageRoute( builder: (context) => Aepsekycscan()), ).then((value) => setState(() {}));
 
+/*
         Navigator.push(context, MaterialPageRoute(builder: (context) => Aepsekycscan()));
+*/
 
 
       }else{

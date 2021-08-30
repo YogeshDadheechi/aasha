@@ -15,6 +15,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/MposHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/microatmrentalreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
 
 import 'homeTopPages/paymentOptions.dart';
@@ -682,8 +683,7 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(
-                              getTranslated(context, 'Hotel Booking'),
+                            Text("MicroATM \n Rental Report",
                               style: style,
                             ),
                           ],
@@ -793,7 +793,7 @@ class _HistoryState extends State<History> {
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => PancardHistory())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => BusbookingHistoryPage())):
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => CashDepositeHistoryPage())):
-                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => HotelbookHistoryPage())):
+                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MicroAtmRentalReport())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => ecommhistorypage())):
                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => giftcardhistory())):
                   Navigator.push(
@@ -802,7 +802,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? "MicroATM Rental Report" : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

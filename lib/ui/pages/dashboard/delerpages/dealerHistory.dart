@@ -5,6 +5,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerAepsHistory.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMicroAtmRentalReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMpossHistory.dart';
 import 'dealerHistorypages/dealerMoneyTransferHistory.dart';
 import 'dealerHistorypages/dealerPanHistory.dart';
@@ -420,7 +421,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Other'),style: style,textAlign: TextAlign.center,),
+                                              Text("MicroAtm Rental Report",style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -440,6 +441,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                 check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
                                 check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
                                 check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
+                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMicroAtmRentalReport())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
 
                                 )));
@@ -453,7 +455,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                               check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? getTranslated(context, 'Pos ATM History'):
                               check7 ? getTranslated(context, 'Security History'):
-                              check8 ? getTranslated(context, 'Others History'): getTranslated(context, 'Recharge History'),
+                              check8 ? "MicroAtm Rental Report": getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

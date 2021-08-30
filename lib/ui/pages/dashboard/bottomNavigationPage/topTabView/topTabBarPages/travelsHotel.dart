@@ -69,6 +69,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
     precacheImage(image13.image, context);
 
   }
+
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -97,7 +99,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
                                 getTranslated(context, 'Travels & Hotels'),
-                                style: TextStyle(fontSize: 12,color: TextColor),)))
+                                style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                     ],
                   ),
                   Row(
@@ -178,7 +180,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                   left: 5,top: 6,bottom: 6),
                               child: Text(
                                 getTranslated(context, 'Digital & Physical Gift Card'),
-                                style: TextStyle(fontSize: 12,color: TextColor),)))
+                                style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                     ],
                   ),
                   Row(
@@ -351,7 +353,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           child: Container(
                               margin: EdgeInsets.only(left: 5,top: 6,bottom: 6),
                               child: Text(getTranslated(context, 'Device Security'),
-                                style: TextStyle(fontSize: 12,color: TextColor),)))
+                                style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                     ],
                   ),
                   Row(

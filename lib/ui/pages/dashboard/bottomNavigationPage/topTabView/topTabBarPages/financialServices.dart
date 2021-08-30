@@ -478,7 +478,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Money Transfer Services'),
-                                  style: TextStyle(fontSize: 12,color: TextColor),)))
+                                  style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                       ],
                     ),
                     Row(
@@ -569,7 +569,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Pos & Aadhaar Services'),
-                                  style: TextStyle(fontSize: 12,color: TextColor),)))
+                                  style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                       ],
                     ),
                     Row(
@@ -733,7 +733,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                     left: 5,top: 6,bottom: 6),
                                 child: Text(
                                   getTranslated(context, 'Other services'),
-                                  style: TextStyle(fontSize: 12,color: TextColor),)))
+                                  style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                       ],
                     ),
                     Row(

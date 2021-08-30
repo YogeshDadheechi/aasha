@@ -152,16 +152,10 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
         prefs.setString('sendname', remmname);
         prefs.setString('consumelim', consumelimit);
         prefs.setString('remainlim', remainlimit);
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => RegisterSenderPage()),
-        );
+        Navigator.pop(context);
       } else if (status == "RNF") {
         prefs.setString('sendnum', number);
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => NumberRegister()),
-        );
+        Navigator.pop(context);
       }
     } else {
       throw Exception('Failed to load themes');
@@ -209,10 +203,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
       if (result == "0") {
 
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => RegisterSenderPage()));
+        Navigator.pop(context);
 
       } else {}
     } else {
@@ -702,7 +693,15 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                   ) :
                      Container(
                       margin:EdgeInsets.only(top: 10),
-                      child: ListView.builder(
+                      child:FutureBuilder(
+                        builder: (context, projectSnap) {
+                          if (projectSnap.connectionState ==
+                              ConnectionState.none &&
+                              projectSnap.hasData == null) {
+                            //print('project snapshot data is: ${projectSnap.data}');
+                            return Container();
+                          }
+                          return  ListView.builder(
                               padding: EdgeInsets.all(0),
                               shrinkWrap: true,
                               controller: scollable,
@@ -1028,7 +1027,12 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                     ),
                                   ),
                                 );
-                              })
+                              });
+                        },
+                        future: checksendernumber(
+                            editsennumber.text),
+                      ),
+
 
                   ),)
 

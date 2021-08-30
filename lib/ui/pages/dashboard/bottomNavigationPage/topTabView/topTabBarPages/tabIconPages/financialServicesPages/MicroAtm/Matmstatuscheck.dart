@@ -194,7 +194,14 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: TextColor,),),
+        leading: IconButton(onPressed: (){
+          Navigator.pushReplacement(
+            context,
+            PageRouteBuilder(
+              pageBuilder: (context, animation1, animation2) => Dashboard(),
+              transitionDuration: Duration(seconds: 0),
+            ),);
+        },icon: Icon(Icons.arrow_back,color: TextColor,),),
         title: Align(
             alignment:  Alignment(-.4, 0),
             child: Text("",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),

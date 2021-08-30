@@ -92,6 +92,72 @@ class _MyAppState extends State<MyApp> {
     super.didChangeDependencies();
   }
 
+  String titile,dis;
+  List<String> notificationlist = List<String>();
+  List<String> notificationlist2 = List<String>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      RemoteNotification notification = message.notification;
+      AndroidNotification android = message.notification?.android;
+      if (notification != null && android != null) {
+        flutterLocalNotificationsPlugin.show(
+            notification.hashCode,
+            notification.title,
+            notification.body,
+            NotificationDetails(
+              android: AndroidNotificationDetails(
+                channel.id,
+                channel.name,
+                channel.description,
+                color: Colors.blue,
+                playSound: true,
+                icon: '@mipmap/ic_launcher',
+              ),
+            ));
+
+
+        setState(() async{
+          titile = notification.title.toString();
+          dis = notification.body.toString();
+          SharedPreferences prefs = await SharedPreferences.getInstance();
+          notificationlist.add(titile);
+          notificationlist2.add(dis);
+          prefs.setStringList('Categories', notificationlist);
+          prefs.setStringList('Categories2', notificationlist2);
+        });
+
+
+      }
+    });
+
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print('A new onMessageOpenedApp event was published!');
+      RemoteNotification notification = message.notification;
+      AndroidNotification android = message.notification?.android;
+      if (notification != null && android != null) {
+        showDialog(
+            context: context,
+            builder: (_) {
+              return AlertDialog(
+                title: Text(notification.title),
+                content: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [Text(notification.body)],
+                  ),
+                ),
+              );
+            });
+      }
+    });
+
+  }
+
 
   @override
   Widget build(BuildContext context) {

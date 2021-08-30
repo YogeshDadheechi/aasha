@@ -15,6 +15,7 @@ import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers.dart';
 
 import 'Addnewwalletid.dart';
+import 'WalletSender.dart';
 import 'Walletsendmoney.dart';
 
 class walletsenderlist extends StatefulWidget {
@@ -172,10 +173,13 @@ class _walletsenderlistState extends State<walletsenderlist> {
         prefs.setString('sendname', remmname);
         prefs.setString('consumelim', consumelimit);
         prefs.setString('remainlim', remainlimit);
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => walletsenderlist()),
-        );
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+
       } else if (status == "RNF") {
         prefs.setString('sendnum', number);
         Navigator.push(
@@ -223,8 +227,13 @@ class _walletsenderlistState extends State<walletsenderlist> {
       var status = data["ADDINFO"];
 
       if (result == "0") {
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
 
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => walletsenderlist()));
 
       } else {
 
@@ -248,6 +257,9 @@ class _walletsenderlistState extends State<walletsenderlist> {
 
   @override
   Widget build(BuildContext context) {
+    setState(() {
+      remeterdetails(sendnum);
+    });
     Color colorWhite = Colors.white;
     TextStyle labelStyle = TextStyle(
       color: TextColor,
@@ -288,8 +300,14 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                     child: Container(
                                       alignment: Alignment.centerLeft,
                                       child: TextButton(
-                                        onPressed: () =>
-                                            Navigator.of(context).pop(),
+                                        onPressed:(){
+                                          Navigator.pushReplacement(
+                                            context,
+                                            PageRouteBuilder(
+                                              pageBuilder: (context, animation1, animation2) => walletsenderpage(),
+                                              transitionDuration: Duration(seconds: 0),
+                                            ),);
+                                        },
                                         child: Column(
                                           crossAxisAlignment:
                                           CrossAxisAlignment.start,

@@ -10,6 +10,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/AddnewBeneficary.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/numberRegister.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers.dart';
@@ -86,11 +87,12 @@ class _UpisenderlistState extends State<Upisenderlist> {
         });
       } else if (status == "RNF") {
         prefs.setString('sendnum', number);
-
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => NumberRegister()),
-        );
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => NumberRegister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
       }else{
 
         final snackBar2 = SnackBar(
@@ -171,16 +173,23 @@ class _UpisenderlistState extends State<Upisenderlist> {
         prefs.setString('sendname', remmname);
         prefs.setString('consumelim', consumelimit);
         prefs.setString('remainlim', remainlimit);
-        Navigator.push(
+
+        Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => Upisenderlist()),
-        );
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Upisenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+
       } else if (status == "RNF") {
         prefs.setString('sendnum', number);
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => NumberRegister()),
-        );
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => NumberRegister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+
       }
     } else {
       throw Exception('Failed to load themes');
@@ -223,7 +232,12 @@ class _UpisenderlistState extends State<Upisenderlist> {
 
       if (result == "0") {
 
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Upisenderlist()));
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Upisenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
 
       } else {
 
@@ -287,8 +301,14 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                     child: Container(
                                       alignment: Alignment.centerLeft,
                                       child: TextButton(
-                                        onPressed: () =>
-                                            Navigator.of(context).pop(),
+                                        onPressed: (){
+                                          Navigator.pushReplacement(
+                                            context,
+                                            PageRouteBuilder(
+                                              pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                              transitionDuration: Duration(seconds: 0),
+                                            ),);
+                                        },
                                         child: Column(
                                           crossAxisAlignment:
                                           CrossAxisAlignment.start,

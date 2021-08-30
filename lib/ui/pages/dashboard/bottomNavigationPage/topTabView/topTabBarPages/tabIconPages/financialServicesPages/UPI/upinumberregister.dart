@@ -163,7 +163,14 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));},
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => MoneyTransferPage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),
+                  );
+                  },
               );
 
             });

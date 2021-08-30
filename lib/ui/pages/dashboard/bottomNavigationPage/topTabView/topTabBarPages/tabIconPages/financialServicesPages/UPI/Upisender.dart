@@ -79,8 +79,12 @@ class _UpisenderPageState extends State<UpisenderPage> {
           onTap1 = false;
           onTap = true;
         });
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => Upisenderlist()),);
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => Upisenderlist(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
 
 
       }else if(status == "RNF"){
@@ -117,7 +121,7 @@ class _UpisenderPageState extends State<UpisenderPage> {
       fontSize: 14,
     );
     Color color = PrimaryColor;
-    return AppBarWidget(
+    return AppBarWidget1(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: getTranslated(context, 'Selected Info'),

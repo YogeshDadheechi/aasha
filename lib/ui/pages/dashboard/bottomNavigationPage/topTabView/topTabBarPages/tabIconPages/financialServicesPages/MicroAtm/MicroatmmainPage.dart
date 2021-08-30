@@ -18,6 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../dashboard.dart';
+
 class MatmMainPage extends StatefulWidget {
   const MatmMainPage({Key key}) : super(key: key);
 
@@ -202,10 +204,13 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
   }
 
+  Future<bool> hh(){
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    return WillPopScope(child: Material(
       child: SafeArea(
         child: Scaffold(
           backgroundColor: TextColor,
@@ -217,14 +222,21 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   padding: EdgeInsets.only(top: 15,bottom: 15,),
                   decoration: BoxDecoration(
                     color:PrimaryColor.withOpacity(0.9),),
-                    child:Row(
+                  child:Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
                         margin: EdgeInsets.only(top: 0),
                         child: IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
+                          onPressed:(){
+                            Navigator.pushReplacement(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),);
+                          },
                           icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
                         ),
@@ -305,7 +317,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
-                            onPressed:()async{
+                          onPressed:()async{
 
                             int amnt = int.parse(amount.text);
 
@@ -390,21 +402,21 @@ class _MatmMainPageState extends State<MatmMainPage> {
                     GestureDetector(
                       onTap: (){
                         Navigator.pushReplacement(
-                            context,
-                            PageRouteBuilder(
-                              pageBuilder: (context, animation1, animation2) => CashatposPage(),
-                              transitionDuration: Duration(seconds: 0),
-                            ),);
+                          context,
+                          PageRouteBuilder(
+                            pageBuilder: (context, animation1, animation2) => CashatposPage(),
+                            transitionDuration: Duration(seconds: 0),
+                          ),);
                       },
                       child: Container(
-                        margin: EdgeInsets.only(right: 10),
-                        padding: EdgeInsets.all(5),
+                          margin: EdgeInsets.only(right: 10),
+                          padding: EdgeInsets.all(5),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3),
-                            border: Border.all(
-                              color: SecondaryColor
-                            ),
-                            color: TextColor
+                              borderRadius: BorderRadius.circular(3),
+                              border: Border.all(
+                                  color: SecondaryColor
+                              ),
+                              color: TextColor
                           ),
                           child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor))
                       ),
@@ -417,7 +429,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
           ),
         ),
       ),
-    );
+    ), onWillPop: hh);
 
 
 

@@ -11,6 +11,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/MicroatmmainPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/cashatposmainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/purchasemainpage.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 
 class bluetooth extends StatefulWidget {
@@ -29,12 +30,14 @@ class _bluetoothState extends State<bluetooth> {
   void initState() {
     super.initState();
     startDiscovery();
+
   }
 
 
   var concatenate = StringBuffer();
 
   List<BluetoothDiscoveryResult> results = List<BluetoothDiscoveryResult>();
+
 
   List bluelist = [];
 
@@ -56,29 +59,38 @@ class _bluetoothState extends State<bluetooth> {
               if (r.device.isBonded) {
 
                 if(widget.pagenamee == "microatm"){
-
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => MatmMainPage()));
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => MatmMainPage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
 
                 }else if(widget.pagenamee == "cashpos"){
-
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => CashatposPage()));
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => CashatposPage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
 
                 }else if(widget.pagenamee == "purchase"){
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => Purchasemainpage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
 
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => Purchasemainpage()));
 
                 }else if(widget.pagenamee == "checkbalnce"){
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => CheckbalancePage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
 
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => CheckbalancePage()));
 
                 }
 
@@ -161,7 +173,14 @@ class _bluetoothState extends State<bluetooth> {
                         Container(
                           margin: EdgeInsets.only(top: 0),
                           child: IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
+                            onPressed:(){
+                              Navigator.pushReplacement(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),);
+                            },
                             icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
                           ),
@@ -350,6 +369,7 @@ class _bluetoothState extends State<bluetooth> {
                         );
                       },
                     ),
+
                   ),
                 ],
               )

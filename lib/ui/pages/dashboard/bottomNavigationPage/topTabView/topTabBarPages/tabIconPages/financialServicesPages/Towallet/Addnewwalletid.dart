@@ -95,7 +95,13 @@ class _AddnewwalletState extends State<Addnewwallet> {
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => walletsenderlist()));},
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
+                  },
               );
 
             });
@@ -414,8 +420,16 @@ class _AddnewwalletState extends State<Addnewwallet> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        BackButtons(
+                        BackButtons1(
                           btnText: getTranslated(context, 'back'),
+                          onPressed: (){
+                            Navigator.pushReplacement(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),);
+                          },
                         ),
                         Visibility(
                           visible: verifybtn,

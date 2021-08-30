@@ -165,7 +165,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String refcode, String key, String vi, String usercmp) async {
+  Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String key, String vi, String usercmp) async {
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/Register");
     Map map = {
       "Email": email,
@@ -177,7 +177,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
       "distict": dis,
       "PIN": "1234",
       "PinCode": pincode,
-      "ReferralCode": refcode,
+      "ReferralCode": refcodeController.text,
       "CompanyName": usercmp,
       "valuess1": key,
       "valuesss2": vi
@@ -192,6 +192,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     );
 
     print(response);
+
+
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
@@ -584,7 +586,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                getTranslated(context, 'Select Your district'),
+                                "Select Your district",
                                 style: TextStyle(
                                   color: TextColor,
                                   fontSize: 18,
@@ -606,8 +608,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           },
                           controller: _textController,
                           decoration: InputDecoration(
-                            labelText:getTranslated(context, 'Search'),
-                            hintText:getTranslated(context, 'Search'),
+                            labelText:"Search",
+                            hintText:"Search",
                             labelStyle: TextStyle(color: TextColor),
                             hintStyle: TextStyle(color: TextColor),
                             contentPadding: EdgeInsets.only(left: 25),
@@ -1043,8 +1045,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             child: Column(
                               children: [
                                 OutlineButton(
-                                  onPressed:
-                                      disbtn == false ? null : districtdialog,
+                                  onPressed: districtdialog,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(4),
                                   ),
@@ -1186,11 +1187,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 setState(() {
                                   _validate6 = true;
                                 });
-                              } else if (refcodeController.text == "" || refcodeController.text == "0") {
-                                setState(() {
-                                  _validate7 = true;
-                                });
-                              } else if (compnameController.text == "" || compnameController.text == "0") {
+                              }  else if (compnameController.text == "" || compnameController.text == "0") {
                                 setState(() {
                                   _validate8 = true;
                                 });
@@ -1200,7 +1197,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                   _isloading = true;
                                 });
 
-                                newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, refcodeController.text, compnameController.text);
+                                newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, compnameController.text);
                               }
                             },
                             btnText:  _isloading
@@ -1259,7 +1256,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     );
   }
 
-  void newuserdata(String name, String mobile, String email, String state, String dis, String pincode, String pass, String refcode, String compname) async {
+  void newuserdata(String name, String mobile, String email, String state, String dis, String pincode, String pass, String compname) async {
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0, 16);
     var ivstr = uuid.v4().substring(0, 16);
@@ -1283,7 +1280,6 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     final encrypted5 = encrypter.encrypt(dis, iv: iv);
     final encrypted6 = encrypter.encrypt(pincode, iv: iv);
     final encrypted7 = encrypter.encrypt(pass, iv: iv);
-    final encrypted8 = encrypter.encrypt(refcode, iv: iv);
     final encrypted9 = encrypter.encrypt(compname, iv: iv);
 
     String username = encrypted1.base64;
@@ -1293,11 +1289,10 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     String userdis = encrypted5.base64;
     String userpin = encrypted6.base64;
     String userpass = encrypted7.base64;
-    String userref = encrypted8.base64;
     String usercmp = encrypted9.base64;
 
     Registeruser(username, mobilenum, useremail, userstate, userdis, pincode,
-        userpass, userref, keyencoded, viencoded, usercmp);
+        userpass, keyencoded, viencoded, usercmp);
   }
 
   @override

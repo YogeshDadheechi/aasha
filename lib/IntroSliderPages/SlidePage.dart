@@ -134,8 +134,8 @@ class _SlidePageState extends State<SlidePage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
 
-                        //image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
-                        Image.asset('assets/Sl10.png'),
+                        image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
+                        //Image.asset('assets/Sl10.png'),
 
                         SizedBox(height: 10,),
                         Text(header1,
@@ -165,8 +165,8 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        //image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
-                        Image.asset('assets/Sl4.png'),
+                        image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
+                        //Image.asset('assets/Sl4.png'),
                         SizedBox(height: 10,),
                         Text(header2,
                           style: TextStyle(
@@ -196,8 +196,8 @@ class _SlidePageState extends State<SlidePage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
 
-                        // image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
-                        Image.asset('assets/SL02.png'),
+                         image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
+                        //Image.asset('assets/SL02.png'),
                         SizedBox(height: 10,),
                         Text(header3,
                           style: TextStyle(
@@ -225,8 +225,8 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        //image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
-                        Image.asset('assets/SL3.png'),
+                        image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
+                        //Image.asset('assets/SL3.png'),
 
                         SizedBox(height: 10,),
                         Text(header4,

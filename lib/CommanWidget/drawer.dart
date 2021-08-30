@@ -6,6 +6,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/Notification.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
@@ -284,6 +285,29 @@ class _MyDrawerState extends State<MyDrawer> {
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text(getTranslated(context, 'Bank Holidays'),
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+
+
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:(){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => NotificationPage()));
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.notification_important_outlined,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Notifications",
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

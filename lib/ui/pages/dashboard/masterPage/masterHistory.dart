@@ -4,6 +4,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterAepsReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMicroAtmRentalReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMoneyTransferReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterMpossReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistoryPage/masterRechargeReport.dart';
@@ -523,7 +524,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Other'),style: style,textAlign: TextAlign.center,),
+                                              Text("MicroAtm \nRental Report",style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -542,6 +543,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                 check?  Navigator.push(context,  MaterialPageRoute(builder: (_) => MasterRechargeReport())):
                                 check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterMoneyTransferReport())):
                                 check3? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAepsReport())):
+                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterMicroAtmRentalReport())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
                                 )));
                               },
@@ -553,7 +555,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                               check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? getTranslated(context, 'Travel History'):
                               check7 ? getTranslated(context, 'Security History'):
-                              check8 ? getTranslated(context, 'Others History'): getTranslated(context, 'Recharge History'),
+                              check8 ? "MicroAtm Rental Report": getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

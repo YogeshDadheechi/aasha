@@ -660,7 +660,8 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                             }
 
                           },
-                        ),),
+                        ),
+                      ),
                     )
                 ),
               ),

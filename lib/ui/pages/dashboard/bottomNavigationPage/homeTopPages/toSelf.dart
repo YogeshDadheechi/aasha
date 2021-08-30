@@ -448,7 +448,7 @@ class _ToSelfState extends State<ToSelf> {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                     border: Border.all(
-                                      color: Colors.red[500],
+                                      color: SecondaryColor,
                                     ),
                                     borderRadius: BorderRadius.all(
                                         Radius.circular(50))),
@@ -493,7 +493,7 @@ class _ToSelfState extends State<ToSelf> {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                     border: Border.all(
-                                      color: Colors.red[500],
+                                      color: SecondaryColor,
                                     ),
                                     borderRadius: BorderRadius.all(
                                         Radius.circular(50))),
@@ -503,7 +503,7 @@ class _ToSelfState extends State<ToSelf> {
                                     Icon(
                                       viewVisible1
                                           ? Icons.check_circle
-                                          : Icons.check_circle,
+                                          : Icons.check_circle,color:SecondaryColor,
                                       size: viewVisible1 ? 19 : 0,
                                     ),
                                     SizedBox(

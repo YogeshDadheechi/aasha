@@ -724,7 +724,6 @@ class _MobileRechargeState extends State<MobileRecharge>
     }
   }
 
-
   Future<void> rechtask(String id, String num, String opt, String amnt, String lat, String long, String city, String address, String pin, String intype, String ipadd, String model, String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -1372,7 +1371,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1382,7 +1381,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible ? 19 : 0,
                               ),
                               SizedBox(
@@ -1425,7 +1424,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1435,7 +1434,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible1
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible1 ? 19 : 0,
                               ),
                               SizedBox(

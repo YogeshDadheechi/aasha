@@ -135,9 +135,8 @@ class _UserTabState extends State<UserTab> {
                           Icon(
                             viewVisible1
                                 ? Icons.check_circle
-                                : Icons.check_circle,
+                                : Icons.check_circle,color:SecondaryColor,
                             size: viewVisible1 ? 19 : 0,
-                            color: SecondaryColor,
                           ),
                           SizedBox(
                             width: viewVisible1 ? 5 : 0,

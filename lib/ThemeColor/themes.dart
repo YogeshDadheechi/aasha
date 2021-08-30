@@ -28,7 +28,7 @@ class MyThemes {
     backgroundColor: PrimaryColor,
     primaryColor: Colors.black,
     colorScheme: ColorScheme.dark(),
-    iconTheme: IconThemeData(color: Colors.purple, opacity: 0.8),
+    iconTheme: IconThemeData(color: SecondaryColor, opacity: 0.8),
   );
 
   static final lightTheme = ThemeData(
@@ -58,7 +58,7 @@ class MyThemes {
     colorScheme: ColorScheme.light(),
     disabledColor: PrimaryColor,
 
-    iconTheme: IconThemeData(color: Colors.red, opacity: 0.8),
+    iconTheme: IconThemeData(color: SecondaryColor, opacity: 0.8),
 
 
   );

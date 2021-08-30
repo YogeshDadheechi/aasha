@@ -134,9 +134,8 @@ class _MasterUserTabsState extends State<MasterUserTabs> {
                           Icon(
                             viewVisible1
                                 ? Icons.check_circle
-                                : Icons.check_circle,
+                                : Icons.check_circle,color:SecondaryColor,
                             size: viewVisible1 ? 19 : 0,
-                            color: SecondaryColor,
                           ),
                           SizedBox(
                             width: viewVisible1 ? 5 : 0,

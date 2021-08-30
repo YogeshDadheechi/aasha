@@ -803,7 +803,6 @@ class _FASTagState extends State<FASTag> {
                       color: PrimaryColor,
                     ),
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return "null";
@@ -819,7 +818,6 @@ class _FASTagState extends State<FASTag> {
 
                         _isloading = true;
                       });
-
 
                       final prefs = await SharedPreferences.getInstance();
                       var dd= IpHelper().getCurrentLocation();
@@ -839,7 +837,6 @@ class _FASTagState extends State<FASTag> {
                       postcode = prefs.getString('post2');
                       netname = prefs.getString('conntype');
                       ipadd = prefs.getString('ipaddress');
-
 
                       showDialog(
                           barrierDismissible: false,
@@ -874,7 +871,6 @@ class _FASTagState extends State<FASTag> {
 
                                 Navigator.of(context).pop();
                               },
-
 
                             );
                           });

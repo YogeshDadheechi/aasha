@@ -1372,7 +1372,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1382,7 +1382,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible ? 19 : 0,
                               ),
                               SizedBox(
@@ -1425,7 +1425,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1435,7 +1435,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible1
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible1 ? 19 : 0,
                               ),
                               SizedBox(

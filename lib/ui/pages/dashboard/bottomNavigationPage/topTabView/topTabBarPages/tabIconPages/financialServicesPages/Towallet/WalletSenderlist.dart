@@ -952,8 +952,6 @@ class _walletsenderlistState extends State<walletsenderlist> {
                             })
                     ),)
 
-
-
                 ],
               ),
             ),

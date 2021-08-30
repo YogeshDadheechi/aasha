@@ -210,7 +210,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                                   builder: (_) => ToSelf()));
                                         },
                                         icon: Icons.replay_circle_filled,
-                                        colors: TextColor,
+                                        colors: IconPrimaryWhite,
                                         text: getTranslated(context, 'To Self'),
                                         textStyle:
                                         TextStyle(color: TextColor, fontSize: 11),

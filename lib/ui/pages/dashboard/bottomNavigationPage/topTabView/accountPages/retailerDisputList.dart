@@ -401,16 +401,16 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                           children: [
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text (getTranslated(context, 'Recharge No') ,style: TextStyle(fontSize: 10,),),
-                                              Text (inforeport[index]["Rechargeno"] == "" ? "..." :inforeport[index]["Rechargeno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
-                                            ],),
+                                              children: [
+                                                Text ("Recharge No.",style: TextStyle(fontSize: 10,),),
+                                                Text (inforeport[index]["Rechargeno"] == "" ? "..." :inforeport[index]["Rechargeno"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                              ],),
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                              Text (getTranslated(context, 'Response Time') ,style: TextStyle(fontSize: 10,),),
-                                              Text (inforeport[index]["Responsetime"] == null ? "0 0 0" :inforeport[index]["Responsetime"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
-                                            ],),
+                                                Text ("Response Time",style: TextStyle(fontSize: 10,),),
+                                                Text (inforeport[index]["Responsetime"] == null ? "0 0 0" :inforeport[index]["Responsetime"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                              ],),
 
                                           ],
                                         ),
@@ -426,7 +426,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    getTranslated(context, 'Amount'),
+                                                    "Amount",
                                                     softWrap: true,
                                                     style: TextStyle(fontSize: 10),
                                                   ),
@@ -444,12 +444,12 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                             child: Container(
                                               alignment: Alignment.center,
                                               decoration: BoxDecoration(
-                                                border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                               right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1),))
+                                                  border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                      right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1),))
                                               ),
                                               child: Column(
                                                 children: [
-                                                  Text(getTranslated(context, 'Operator') ,style: TextStyle(fontSize: 10),),
+                                                  Text("Operator",style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["opt"] == null ?"..." :inforeport[index]["opt"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -460,7 +460,7 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
-                                                  Text(getTranslated(context, 'Status'),style: TextStyle(fontSize: 10),),
+                                                  Text("Status",style: TextStyle(fontSize: 10),),
                                                   Text(inforeport[index]["Status"] ==null ? "..." : inforeport[index]["Status"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
                                                 ],
                                               ),
@@ -471,7 +471,26 @@ class _RetailerDisputListState extends State<RetailerDisputList> {
                                       ),
                                       SizedBox(
                                         height: 5,
-                                      )
+                                      ),
+                                      Container(
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "Response",
+                                              softWrap: true,
+                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                            ),
+                                            Text(
+                                              inforeport[index]["Response"].toString(),
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),

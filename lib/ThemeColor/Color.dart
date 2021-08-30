@@ -24,7 +24,6 @@ const DashboardCardPrimaryColor = const Color(0xff2f2f2b);
 const TextColor = const Color(0xffffffff);
 const DashboardCardTextColor = const Color(0xffffffff);
 const SecondaryTextColor  = const Color(0xFFff7129);
-
 //
 
 

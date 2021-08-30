@@ -83,10 +83,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       } else if (status == "RNF") {
         prefs.setString('sendnum', number);
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => NumberRegister()),
-        );
+        Navigator.pop(context);
       }
     } else {
       throw Exception('Failed to load themes');
@@ -706,332 +703,333 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                      Container(
                       margin:EdgeInsets.only(top: 10),
                       child: ListView.builder(
-                          padding: EdgeInsets.all(0),
-                          shrinkWrap: true,
-                          controller: scollable,
-                          itemCount: benificiarylist.length,
-                          itemBuilder: (context, index) {
-                            return Container(
+                              padding: EdgeInsets.all(0),
+                              shrinkWrap: true,
+                              controller: scollable,
+                              itemCount: benificiarylist.length,
+                              itemBuilder: (context, index) {
+                                return Container(
                                   decoration: BoxDecoration(
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: PrimaryColor.withOpacity(0.08),
-                                    blurRadius: .5,
-                                    spreadRadius: 1,
-                                    offset: Offset(.0,
-                                        .0), // shadow direction: bottom right
-                                  )
-                                  ],
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: PrimaryColor.withOpacity(0.08),
+                                        blurRadius: .5,
+                                        spreadRadius: 1,
+                                        offset: Offset(.0,
+                                            .0), // shadow direction: bottom right
+                                      )
+                                    ],
                                   ),
                                   margin: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 10),
                                   child: Container(
-                                  margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
-                                  child: Container(
-                                  color: TextColor.withOpacity(0.5),
-                                  padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                  child: Column(
-                                    children: [
+                                    margin: EdgeInsets.only(left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                                    child: Container(
+                                      color: TextColor.withOpacity(0.5),
+                                      padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                                      child: Column(
+                                        children: [
 
-                                      SizedBox(
-                                        height: 45,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                          SizedBox(
+                                            height: 45,
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    benificiarylist[index]["isverified"] == false ? Text(
-                                                      getTranslated(context, 'Name'),
-                                                      style: TextStyle(
-                                                          fontWeight: FontWeight.bold),
-                                                      textAlign: TextAlign.left,
-                                                    )
-                                                        :Row(
+                                                    Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Icon(Icons.check_circle,color: Colors.green,size: 18,),
-                                                        SizedBox(width: 5,),
-                                                        Text(
-                                                          getTranslated(context, 'Verified'),
+                                                        benificiarylist[index]["isverified"] == false ? Text(
+                                                          getTranslated(context, 'Name'),
                                                           style: TextStyle(
-                                                              color: Colors.green,
-                                                              fontSize: 14),
+                                                              fontWeight: FontWeight.bold),
+                                                          textAlign: TextAlign.left,
                                                         )
+                                                            :Row(
+                                                          children: [
+                                                            Icon(Icons.check_circle,color: Colors.green,size: 18,),
+                                                            SizedBox(width: 5,),
+                                                            Text(
+                                                              getTranslated(context, 'Verified'),
+                                                              style: TextStyle(
+                                                                  color: Colors.green,
+                                                                  fontSize: 14),
+                                                            )
+                                                          ],
+                                                        ),
                                                       ],
                                                     ),
+                                                    SizedBox(
+                                                      height: 5,
+                                                    ),
+                                                    Text(benificiarylist[index]
+                                                    ["name"]),
                                                   ],
                                                 ),
-                                                SizedBox(
-                                                  height: 5,
+                                                Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text(getTranslated(context, 'Bank AC No'),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .bold),textAlign: TextAlign.right,),
+                                                    SizedBox(
+                                                      height: 5,
+                                                    ),
+                                                    Text(benificiarylist[index]
+                                                    ["account"]),
+                                                  ],
                                                 ),
-                                                Text(benificiarylist[index]
-                                                ["name"]),
                                               ],
                                             ),
-                                            Column(
-                                              crossAxisAlignment: CrossAxisAlignment.end,
+                                          ),
+                                          Container(
+                                            height: 1,
+                                            color:
+                                            PrimaryColor.withOpacity(0.1),
+                                          ),
+                                          SizedBox(
+                                            height: 40,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .spaceBetween,
                                               children: [
-                                                Text(getTranslated(context, 'Bank AC No'),
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                      FontWeight
-                                                          .bold),textAlign: TextAlign.right,),
-                                                SizedBox(
-                                                  height: 5,
-                                                ),
-                                                Text(benificiarylist[index]
-                                                ["account"]),
+                                                Text(getTranslated(context, 'Bank'),
+                                                    style: TextStyle(
+                                                        fontWeight:
+                                                        FontWeight.bold)),
+                                                Expanded(
+                                                    child: Text(
+                                                      benificiarylist[index]
+                                                      ["bank"],
+                                                      textAlign: TextAlign.right,
+                                                    )),
                                               ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        height: 1,
-                                        color:
-                                        PrimaryColor.withOpacity(0.1),
-                                      ),
-                                      SizedBox(
-                                        height: 40,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment
-                                              .spaceBetween,
-                                          children: [
-                                            Text(getTranslated(context, 'Bank'),
-                                                style: TextStyle(
-                                                    fontWeight:
-                                                    FontWeight.bold)),
-                                            Expanded(
-                                                child: Text(
-                                                  benificiarylist[index]
-                                                  ["bank"],
-                                                  textAlign: TextAlign.right,
-                                                )),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        height: 1,
-                                        color:
-                                        PrimaryColor.withOpacity(0.1),
-                                      ),
-                                      Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                                          ),
+                                          Container(
+                                            height: 1,
+                                            color:
+                                            PrimaryColor.withOpacity(0.1),
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Text(getTranslated(context, 'IFS Code'),
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                      FontWeight.bold)),
-                                              Text(benificiarylist[index]
-                                              ["ifsc"]),
-                                            ],
-                                          ),
-                                          TextButton(
-                                            style: ButtonStyle(
-                                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                    RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.zero,
-                                                        side: BorderSide(color:PrimaryColor)
-                                                    )
+                                              Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                                                children: [
+                                                  Text(getTranslated(context, 'IFS Code'),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                          FontWeight.bold)),
+                                                  Text(benificiarylist[index]
+                                                  ["ifsc"]),
+                                                ],
+                                              ),
+                                              TextButton(
+                                                style: ButtonStyle(
+                                                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                        RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.zero,
+                                                            side: BorderSide(color:PrimaryColor)
+                                                        )
+                                                    ),
+                                                    padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                    backgroundColor: MaterialStateProperty.all(Colors.white)
                                                 ),
-                                                padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                backgroundColor: MaterialStateProperty.all(Colors.white)
-                                            ),
-                                            onPressed: () {
+                                                onPressed: () {
 
-                                              mode = "IMPS";
-                                              String name = benificiarylist[index]["name"];
-                                              String bnkname = benificiarylist[index]["bank"];
-                                              String acn = benificiarylist[index]["account"];
-                                              String ifccode = benificiarylist[index]["ifsc"];
-                                              String remid = benificiarylist[index]["id"];
+                                                  mode = "IMPS";
+                                                  String name = benificiarylist[index]["name"];
+                                                  String bnkname = benificiarylist[index]["bank"];
+                                                  String acn = benificiarylist[index]["account"];
+                                                  String ifccode = benificiarylist[index]["ifsc"];
+                                                  String remid = benificiarylist[index]["id"];
 
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      DmtPay(
-                                                        name: name,
-                                                        bankname: bnkname,
-                                                        accnum: acn,
-                                                        ifscc: ifccode,
-                                                        remid: remid,
-                                                        mode: mode,
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          DmtPay(
+                                                            name: name,
+                                                            bankname: bnkname,
+                                                            accnum: acn,
+                                                            ifscc: ifccode,
+                                                            remid: remid,
+                                                            mode: mode,
+                                                          ),
+                                                    ),
+                                                  );
+                                                },
+                                                child: Column(
+                                                  children: [
+                                                    SizedBox(
+                                                      width: 16,
+                                                      child: Image(
+                                                        image: AssetImage("assets/pngImages/money-transfer.png",),
                                                       ),
-                                                ),
-                                              );
-                                            },
-                                            child: Column(
-                                              children: [
-                                                SizedBox(
-                                                  width: 16,
-                                                  child: Image(
-                                                    image: AssetImage("assets/pngImages/money-transfer.png",),
-                                                  ),
-                                                ),
-                                                Text(getTranslated(context, 'IMPS'),
-                                                  style: TextStyle(
-                                                      color: color,
-                                                      fontSize: 12),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          TextButton(
-                                            style: ButtonStyle(
-                                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                    RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.zero,
-                                                        side: BorderSide(color:PrimaryColor)
+                                                    ),
+                                                    Text(getTranslated(context, 'IMPS'),
+                                                      style: TextStyle(
+                                                          color: color,
+                                                          fontSize: 12),
                                                     )
+                                                  ],
                                                 ),
-                                                padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                backgroundColor: MaterialStateProperty.all(Colors.white)
-                                            ),
-                                            onPressed: () {
-
-                                              mode = "NEFT";
-                                              String name = benificiarylist[index]["name"];
-                                              String bnkname = benificiarylist[index]["bank"];
-                                              String acn = benificiarylist[index]["account"];
-                                              String ifccode = benificiarylist[index]["ifsc"];
-                                              String remid = benificiarylist[index]["id"];
-
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        DmtPay(
-                                                          name: name,
-                                                          bankname: bnkname,
-                                                          accnum: acn,
-                                                          ifscc: ifccode,
-                                                          remid: remid,
-                                                          mode: mode,
-                                                        )),
-                                              );
-
-                                            },
-                                            child: Column(
-                                              children: [
-                                                SizedBox(
-                                                  width: 16,
-                                                  child: Icon(
-                                                    Icons.account_balance_sharp,
-                                                    color: Colors.black,size: 16,),
-                                                ),
-                                                Text(getTranslated(context, 'NEFT'),
-                                                  style: TextStyle(
-                                                      color: color,
-                                                      fontSize: 12),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          Visibility(
-                                            replacement: TextButton(
-                                              style: ButtonStyle(
-                                                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                      RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.zero,
-                                                          side: BorderSide(color:Colors.red)
-                                                      )
-                                                  ),
-                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                  backgroundColor: MaterialStateProperty.all(Colors.red)
                                               ),
-                                              onPressed: () {
+                                              TextButton(
+                                                style: ButtonStyle(
+                                                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                        RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.zero,
+                                                            side: BorderSide(color:PrimaryColor)
+                                                        )
+                                                    ),
+                                                    padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                    backgroundColor: MaterialStateProperty.all(Colors.white)
+                                                ),
+                                                onPressed: () {
 
-                                                String ifccode = benificiarylist[index]["ifsc"];
-                                                benefid = benificiarylist[index]["id"];
-                                                deletebeneficiary(sendnum, ifccode, remid, benefid);
+                                                  mode = "NEFT";
+                                                  String name = benificiarylist[index]["name"];
+                                                  String bnkname = benificiarylist[index]["bank"];
+                                                  String acn = benificiarylist[index]["account"];
+                                                  String ifccode = benificiarylist[index]["ifsc"];
+                                                  String remid = benificiarylist[index]["id"];
 
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            DmtPay(
+                                                              name: name,
+                                                              bankname: bnkname,
+                                                              accnum: acn,
+                                                              ifscc: ifccode,
+                                                              remid: remid,
+                                                              mode: mode,
+                                                            )),
+                                                  );
 
-                                              },
-                                              child: Column(
-                                                children: [
-                                                  SizedBox(
+                                                },
+                                                child: Column(
+                                                  children: [
+                                                    SizedBox(
                                                       width: 16,
                                                       child: Icon(
-                                                        Icons.delete_outline_outlined,
-                                                        size: 16,
-                                                        color: TextColor,
-                                                      )),
-                                                  Text(getTranslated(context, 'SURE'),
-                                                    style: TextStyle(
-                                                        color: TextColor,
-                                                        fontSize: 12),
-                                                  )
-                                                ],
+                                                        Icons.account_balance_sharp,
+                                                        color: Colors.black,size: 16,),
+                                                    ),
+                                                    Text(getTranslated(context, 'NEFT'),
+                                                      style: TextStyle(
+                                                          color: color,
+                                                          fontSize: 12),
+                                                    )
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                            maintainSize: false,
-                                            visible: buttonFirst,
-                                            child: TextButton(
-                                              style: ButtonStyle(
-                                                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                                      RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.zero,
-                                                          side: BorderSide(color:Colors.red)
-                                                      )
+                                              Visibility(
+                                                replacement: TextButton(
+                                                  style: ButtonStyle(
+                                                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                          RoundedRectangleBorder(
+                                                              borderRadius: BorderRadius.zero,
+                                                              side: BorderSide(color:Colors.red)
+                                                          )
+                                                      ),
+                                                      padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                      backgroundColor: MaterialStateProperty.all(Colors.red)
                                                   ),
-                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
-                                                  backgroundColor: MaterialStateProperty.all(Colors.white)
-                                              ),
-                                              onPressed: () {
-                                                setState(() {
+                                                  onPressed: () {
 
-                                                  String aa = index.toString();
-                                                  buttonSecond = true;
-                                                  buttonFirst = false;
-                                                });
+                                                    String ifccode = benificiarylist[index]["ifsc"];
+                                                    benefid = benificiarylist[index]["id"];
+                                                    deletebeneficiary(sendnum, ifccode, remid, benefid);
 
-                                              },
-                                              child: Column(
-                                                children: [
-                                                  SizedBox(
-                                                      width: 16,
-                                                      child: Icon(
-                                                        Icons.delete,
-                                                        size: 16,
-                                                        color: Colors.red,
-                                                      )),
-                                                  Text(
-                                                    getTranslated(context, 'DELETE success'),
-                                                    style: TextStyle(
-                                                        color: Colors.red,
-                                                        fontSize: 12),
-                                                  )
-                                                ],
+
+                                                  },
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                          width: 16,
+                                                          child: Icon(
+                                                            Icons.delete_outline_outlined,
+                                                            size: 16,
+                                                            color: TextColor,
+                                                          )),
+                                                      Text(getTranslated(context, 'SURE'),
+                                                        style: TextStyle(
+                                                            color: TextColor,
+                                                            fontSize: 12),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
+                                                maintainSize: false,
+                                                visible: buttonFirst,
+                                                child: TextButton(
+                                                  style: ButtonStyle(
+                                                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                          RoundedRectangleBorder(
+                                                              borderRadius: BorderRadius.zero,
+                                                              side: BorderSide(color:Colors.red)
+                                                          )
+                                                      ),
+                                                      padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                      backgroundColor: MaterialStateProperty.all(Colors.white)
+                                                  ),
+                                                  onPressed: () {
+                                                    setState(() {
+
+                                                      String aa = index.toString();
+                                                      buttonSecond = true;
+                                                      buttonFirst = false;
+                                                    });
+
+                                                  },
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                          width: 16,
+                                                          child: Icon(
+                                                            Icons.delete,
+                                                            size: 16,
+                                                            color: Colors.red,
+                                                          )),
+                                                      Text(
+                                                        getTranslated(context, 'DELETE'),
+                                                        style: TextStyle(
+                                                            color: Colors.red,
+                                                            fontSize: 12),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
                                               ),
-                                            ),
-                                          ),
-                                          /*Visibility(
+                                              /*Visibility(
                                           maintainSize: false,
                                           visible: buttonSecond,
                                           child:
                                         )*/
+                                            ],
+                                          ),
+                                          Container(
+                                            height: 1,
+                                            color:
+                                            PrimaryColor.withOpacity(0.1),
+                                          ),
+
                                         ],
                                       ),
-                                      Container(
-                                        height: 1,
-                                        color:
-                                        PrimaryColor.withOpacity(0.1),
-                                      ),
-
-                                    ],
+                                    ),
                                   ),
-                                ),
-                              ),
-                            );
-                          })
+                                );
+                              })
+
                   ),)
 
 

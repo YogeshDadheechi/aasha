@@ -541,7 +541,158 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   }
 }
 
+class AppBarWidget1 extends StatefulWidget {
 
+  final body;
+  final Widget title;
+  const AppBarWidget1({
+    key, this.body, this.title,
+  }) : super(key: key);
+
+  @override
+  _AppBarWidget1State createState() => _AppBarWidget1State();
+}
+
+class _AppBarWidget1State extends State<AppBarWidget1> {
+  String balance = "";
+  Timer timer;
+
+  Future<void> userdetails() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data = dataa["data"];
+      var keyy = data["kkkk"];
+      var vii = data["vvvv"];
+      var remainbal = data["remainbal"];
+
+      var keee = base64.decode(keyy);
+      var viii = base64.decode(vii);
+
+      String keySTR = utf8.decode(keee);
+      String ivSTR = utf8.decode(viii);
+
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypter = encrypt.Encrypter(
+          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+
+
+      balance = decrypted2.toString();
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+    setState(() {
+      balance;
+    });
+
+  }
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    userdetails();
+    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => userdetails());
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+
+  bool blTest = false;
+
+
+  @override
+  Widget build(BuildContext context) {
+    setState(() {
+      if(balance.length <1){
+        blTest = true;
+      }
+      else{
+        blTest=false;
+      }
+    });
+
+    return Material(
+      color: PrimaryColor,
+      child: Container(
+        color: TextColor.withOpacity(0.5),
+        child: SafeArea(
+          child: Scaffold(
+            backgroundColor: TextColor,
+            appBar: AppBar(
+              title: widget.title,
+              backgroundColor: PrimaryColor,
+              toolbarHeight: 39,
+              elevation: 0,
+              leading: BackButtonsApBar1(),
+              leadingWidth: 60,
+              actions:[
+                Transform.translate(
+                  offset: Offset(5.0, 0.0),
+                  child: Container(
+                    margin: EdgeInsets.only(top: 2),
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.all(5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(getTranslated(context, 'Main Wallet'),
+                          style: TextStyle(
+                              color: TextColor,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold
+                          ),),
+                        SizedBox( height: blTest ? 8 : 2,),
+                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12,fontWeight: FontWeight.bold),),
+                      ],
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 1,
+                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 5),),
+              ],
+            ),
+            body: widget.body,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class SimpleAppBarWidget extends StatefulWidget {
   final Widget title,body;

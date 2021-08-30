@@ -331,7 +331,7 @@ class _MobileRechargeState extends State<MobileRecharge>
       var offelist = data["Response"];
 
 
-     /* if (offelist.contains(null) ||
+      /* if (offelist.contains(null) ||
           offerlist1.length == "" ||
           offerlist1.length == 0) {
         plancheking(operator, circle, "FULLTT", "mobile");
@@ -1372,7 +1372,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1382,7 +1382,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible ? 19 : 0,
                               ),
                               SizedBox(
@@ -1390,7 +1390,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               ),
                               Container(
                                 child: Text(
-                                    getTranslated(context, 'Prepaid').toUpperCase(),
+                                  getTranslated(context, 'Prepaid').toUpperCase(),
                                   style: TextStyle(
                                       fontWeight: viewVisible
                                           ? FontWeight.bold
@@ -1425,7 +1425,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.red[500],
+                                color: SecondaryColor,
                               ),
                               borderRadius:
                               BorderRadius.all(Radius.circular(50))),
@@ -1435,7 +1435,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               Icon(
                                 viewVisible1
                                     ? Icons.check_circle
-                                    : Icons.check_circle,
+                                    : Icons.check_circle,color:SecondaryColor,
                                 size: viewVisible1 ? 19 : 0,
                               ),
                               SizedBox(
@@ -1443,7 +1443,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                               ),
                               Container(
                                 child: Text(
-                                    getTranslated(context, 'Postpaid'),
+                                  getTranslated(context, 'Postpaid'),
                                   style: TextStyle(
                                       fontWeight: viewVisible1
                                           ? FontWeight.bold
@@ -1721,7 +1721,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 0,
                                           ),
                                           StickyHeader(
-                                          overlapHeaders: false,
+                                            overlapHeaders: false,
                                             header: Container(
                                               color: TextColor,
                                               child: Column(children: [
@@ -2025,7 +2025,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         ],
                                                       ),
                                                     ) : Center(
-                                                      child: Text("No Data Found")
+                                                        child: Text("No Data Found")
                                                     ),
                                                   )
                                                       : Visibility(
@@ -3309,7 +3309,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
       Placemark place = p[0];
 
-     setState(() {
+      setState(() {
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;

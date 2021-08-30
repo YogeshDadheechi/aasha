@@ -79,9 +79,12 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
           onTap1 = false;
           onTap = true;
         });
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => RegisterSenderPage()),);
-
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
 
       }else if(status == "RNF"){
         prefs.setString('sendnum', number);
@@ -90,9 +93,12 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
           onTap1 = false;
           onTap = true;
         });
-        Navigator.push(
-          context, MaterialPageRoute(builder: (context) => NumberRegister()),);
-
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => NumberRegister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
       }
 
 
@@ -117,7 +123,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
       fontSize: 14,
     );
     Color color = PrimaryColor;
-    return AppBarWidget(
+    return AppBarWidget1(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
         topText: getTranslated(context, 'Selected Info'),

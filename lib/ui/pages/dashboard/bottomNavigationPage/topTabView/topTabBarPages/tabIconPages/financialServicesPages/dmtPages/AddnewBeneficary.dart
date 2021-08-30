@@ -140,8 +140,13 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => RegisterSenderPage()));},
-              );
+                  Navigator.pushReplacement(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+                      transitionDuration: Duration(seconds: 0),
+                    ),);
+              });
 
             });
 
@@ -997,8 +1002,16 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      BackButtons(
+                      BackButtons1(
                         btnText: getTranslated(context, 'back'),
+                        onPressed: (){
+                          Navigator.pushReplacement(
+                            context,
+                            PageRouteBuilder(
+                              pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+                              transitionDuration: Duration(seconds: 0),
+                            ),);
+                        },
                       ),
                       Visibility(
                         visible: verifybtn,

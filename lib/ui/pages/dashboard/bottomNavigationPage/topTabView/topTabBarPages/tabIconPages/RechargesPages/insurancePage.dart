@@ -176,11 +176,9 @@ class insurancestate extends State<insurancePage> {
                   onpress: (){
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
-
               });
 
         }else{
-
           showDialog(
               context: context,
               builder: (BuildContext context) {
@@ -193,6 +191,10 @@ class insurancestate extends State<insurancePage> {
                   onpress: (){
                     Navigator.of(context).pop();},
                 );
+
+
+
+
 
               });
         }

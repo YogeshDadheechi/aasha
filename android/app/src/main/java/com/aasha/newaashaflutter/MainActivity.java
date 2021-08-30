@@ -117,6 +117,7 @@ public class MainActivity extends FlutterActivity {
                     }else if (call.method.equals("aadhar")){
 
                         aadharscan();
+
                     }else if (call.method.equals("deviceconnect")){
 
                         selectedPackage = "";
@@ -158,6 +159,7 @@ public class MainActivity extends FlutterActivity {
                     };
 
                 });
+
     }
 
     public void payAmount(boolean isChangePassword) {

@@ -2,8 +2,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoder/geocoder.dart';
@@ -29,10 +31,37 @@ import 'ThemeColor/themes.dart';
 
 
 
-Future<void> main() async {
-  runApp(MyApp());
+const AndroidNotificationChannel channel = AndroidNotificationChannel(
+    'high_importance_channel', // id
+    'High Importance Notifications', // title
+    'This channel is used for important notifications.', // description
+    importance: Importance.high,
+    playSound: true);
+
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+FlutterLocalNotificationsPlugin();
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print('A bg message just showed up :  ${message.messageId}');
 }
 
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  await flutterLocalNotificationsPlugin
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+      ?.createNotificationChannel(channel);
+
+  await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+  runApp(MyApp());
+}
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
 
@@ -394,7 +423,6 @@ class _permissionsState extends State<permissions> {
     // TODO: implement initState
     super.initState();
     dataconnection();
-    getCurrentLocation();
     checkversion();
   }
   @override
@@ -407,44 +435,6 @@ class _permissionsState extends State<permissions> {
     );
   }
 
-  getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
-        .then((Position position) {
-      setState(() {
-        _currentPosition = position;
-      });
-
-      _getAddressFromLatLng();
-    }).catchError((e) {
-      print(e);
-    });
-  }
-
-  _getAddressFromLatLng() async {
-    try {
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-          _currentPosition.latitude, _currentPosition.longitude);
-      Placemark place = placemarks[0];
-      String late = _currentPosition.latitude.toString();
-      String long = _currentPosition.longitude.toString();
-      String address = place.street;
-      String city = place.locality;
-      String postalcode = place.postalCode;
-
-      final prefs = await SharedPreferences.getInstance();
-      prefs.setString('lat2', late);
-      prefs.setString('long2', long);
-      prefs.setString('add2', address);
-      prefs.setString('city2', city);
-      prefs.setString('post2', postalcode);
-
-
-    } catch (e) {
-
-      print(e);
-    }
-  }
 
 }
 

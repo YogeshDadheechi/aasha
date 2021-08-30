@@ -234,6 +234,365 @@ class _State extends State<LoginPage> {
 
         if (status == "SUCCESS") {
 
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+          passType = data["message"]["BOXTYPE"];
+
+
+          if(loginsts == "Y"){
+
+            if(message == "BOXOPEN"){
+
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+
+
+            }
+
+            if (message == "BOXNOTOPEN") {
+              _isloading = false;
+
+              if(role == "Retailer"){
+
+                var kycvideostatus = data["message"]["VIDEOKYC"];
+                var referalcode = data["message"]["SELFREFFERALCODE"];
+                prefs.setString('referlcode', referalcode);
+                prefs.setString('kyvvideostatus', kycvideostatus);
+
+                if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                } else {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => Dashboard()));
+                }
+
+              }else if (role == "Dealer"){
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }else{
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
+              }
+
+            } else {
+
+            }
+
+          }else{
+
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+
+            setState(() {
+              _isloading = false;
+
+            });
+
+            showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return CustomDialog(
+                    buttonText:getTranslated(context, 'ok'),
+                    color: Colors.red,
+                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
+                    title: getTranslated(context, 'Warning'),
+                    icon: Icons.dangerous,
+                    onpress: (){
+                      Navigator.of(context).pop();},
+                  );
+
+                });
+          }
+
+
+        } else {
+
+
+          authtask2();
+
+         /* String message = data["message"];
+          final storage = new FlutterSecureStorage();
+          storage.deleteAll();
+
+          setState(() {
+            _isloading = false;
+
+          });
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText:getTranslated(context, 'ok'),
+                  color: Colors.red,
+                  description: message.toUpperCase(),
+                  title: getTranslated(context, 'Warning'),
+                  icon: Icons.dangerous,
+                  onpress: (){ Navigator.of(context).pop();},
+                );
+
+
+              });
+*/
+        }
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
+  Future<void> authtask2() async {
+    final storage = new FlutterSecureStorage();
+    final prefs = await SharedPreferences.getInstance();
+    var token = await storage.read(key: "accessToken");
+    role = await storage.read(key: "role");
+
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+        "Devicetoken": "fcmtoken",
+        "ImeiNo": androidid,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":netname
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+        // ignore: unnecessary_statements
+        SnackBar;
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      }).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        _isloading = false;
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+        if (status == "SUCCESS") {
+
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+          passType = data["message"]["BOXTYPE"];
+
+
+          if(loginsts == "Y"){
+
+            if(message == "BOXOPEN"){
+
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+
+
+            }
+
+            if (message == "BOXNOTOPEN") {
+              _isloading = false;
+
+              if(role == "Retailer"){
+
+                var kycvideostatus = data["message"]["VIDEOKYC"];
+                var referalcode = data["message"]["SELFREFFERALCODE"];
+                prefs.setString('referlcode', referalcode);
+                prefs.setString('kyvvideostatus', kycvideostatus);
+
+                if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                } else {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => Dashboard()));
+                }
+
+              }else if (role == "Dealer"){
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }else{
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
+              }
+
+            } else {
+
+            }
+
+          }else{
+
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+
+            setState(() {
+              _isloading = false;
+
+            });
+
+            showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return CustomDialog(
+                    buttonText:getTranslated(context, 'ok'),
+                    color: Colors.red,
+                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
+                    title: getTranslated(context, 'Warning'),
+                    icon: Icons.dangerous,
+                    onpress: (){
+                      Navigator.of(context).pop();},
+                  );
+
+                });
+          }
+
+
+        } else {
+
+
+          authtask3();
+
+          /*String message = data["message"];
+          final storage = new FlutterSecureStorage();
+          storage.deleteAll();
+
+          setState(() {
+            _isloading = false;
+
+          });
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText:getTranslated(context, 'ok'),
+                  color: Colors.red,
+                  description: message.toUpperCase(),
+                  title: getTranslated(context, 'Warning'),
+                  icon: Icons.dangerous,
+                  onpress: (){ Navigator.of(context).pop();},
+                );
+
+
+              });*/
+
+        }
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
+  Future<void> authtask3() async {
+    final storage = new FlutterSecureStorage();
+    final prefs = await SharedPreferences.getInstance();
+    var token = await storage.read(key: "accessToken");
+    role = await storage.read(key: "role");
+
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+        "Devicetoken": "fcmtoken",
+        "ImeiNo": androidid,
+        "Latitude": "lat",
+        "Longitude": "long",
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": "address",
+        "City": "city",
+        "PostalCode": "postcode",
+        "InternetTYPE":netname
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+        // ignore: unnecessary_statements
+        SnackBar;
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      }).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        _isloading = false;
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+        if (status == "SUCCESS") {
 
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
@@ -411,8 +770,6 @@ class _State extends State<LoginPage> {
 
   TextEditingController inputController = TextEditingController();
 
-
-
   void rremember()async{
 
     final prefs = await SharedPreferences.getInstance();
@@ -445,7 +802,6 @@ class _State extends State<LoginPage> {
 
 
   }
-
 
   void forgotPassworddialoge(){
     showDialog(

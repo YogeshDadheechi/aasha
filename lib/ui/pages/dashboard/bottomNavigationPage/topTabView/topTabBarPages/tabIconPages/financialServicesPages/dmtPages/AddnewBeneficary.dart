@@ -955,11 +955,16 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
                         },
                         color: SecondaryColor,
-                        btnText:Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text(getTranslated(context, 'Verify Account'),style: TextStyle(color: TextColor),)
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child: _isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) : Text(getTranslated(context, 'Verify Account'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                            ),
+                          ],
                         )
                     ),),
                 Visibility(
@@ -990,11 +995,16 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
 
                       color: SecondaryColor,
-                      btnText:Expanded(
-                          child: _isloading ? Center(child: SizedBox(
-                            height: 20,
-                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                          ),) : Text(getTranslated(context, 'Re-Verify Account'),style: TextStyle(color: TextColor),)
+                      btnText:Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                              child: _isloading ? Center(child: SizedBox(
+                                height: 20,
+                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                              ),) : Text(getTranslated(context, 'Re-Verify Account'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                          ),
+                        ],
                       )
                   ),),
                 SizedBox(height: 10,),

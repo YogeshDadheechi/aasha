@@ -9,23 +9,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:geocoder/geocoder.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/IntroSliderPages/IntroSlider.dart';
 import 'package:myapp/ui/pages/Languages/localization/demo_localization.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/SplashScreen.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
-import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
-import 'package:myapp/ui/pages/login/login.dart';
-import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import 'CommanWidget/buttons.dart';
 import 'CommanWidget/dialogBox.dart';
 import 'ThemeColor/Color.dart';
 import 'ThemeColor/themes.dart';
@@ -619,3 +614,139 @@ class _permissionsState extends State<permissions> {
 //     );
 //   }
 // }
+
+class DataConnectionLost extends StatefulWidget {
+  const DataConnectionLost({Key key}) : super(key: key);
+
+  @override
+  _DataConnectionLostState createState() => _DataConnectionLostState();
+}
+
+class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTickerProviderStateMixin {
+
+
+
+
+
+
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+
+        /* Navigator.pushReplacement(context,
+            MaterialPageRoute(builder: (context) => Dashboard()));*/
+        Navigator.pushReplacement(context,
+            MaterialPageRoute(builder: (context) => permissions()));
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+
+    }
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Material(
+      child: SafeArea(
+        child: Container(
+          color:PrimaryColor,
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  child: Row(
+                    children: [
+                      Expanded(
+                          child:Container(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(height: 10,),
+                                  Container(
+                                      width: 100,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        color: TextColor,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Transform.translate(
+                                        offset: Offset(0,-5),
+                                        child: Center(
+                                          child:Image(
+                                            width: 70,
+                                            image: AssetImage('assets/complain.png'),
+                                          ) ,
+                                        ),
+                                      )
+                                  ),
+                                  SizedBox(height: 10,),
+                                  Column(
+                                    children: [
+                                      Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: TextColor),),
+                                      SizedBox(height: 10,),
+                                      Text("Please Re-Check Your Internet Connection",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: SecondaryColor),),
+                                    ],
+                                  )
+                                ],
+                              ))
+
+                      )
+                    ],
+                  ),
+                ),
+                Expanded(
+                    child: Container(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(left: 10,right: 10),
+                            width: MediaQuery.of(context).size.width,
+                            child: Image(
+                              fit: BoxFit.cover,
+                              image: AssetImage("assets/network.png"),
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(bottom: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: MainButton(
+                                    onPressed: (){
+
+                                      dataconnection();
+
+                                    },
+                                    color: SecondaryColor,
+                                    btnText: "Retry",
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                )
+              ],
+
+            ),
+          ),
+
+        ),
+      ),
+    );
+  }
+
+}

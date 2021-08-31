@@ -407,11 +407,16 @@ class _AddnewwalletState extends State<Addnewwallet> {
 
                         },
                         color: SecondaryColor,
-                        btnText:Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Verify Wallet ID",style: TextStyle(color: TextColor),)
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child: _isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) : Text("Verify Wallet ID",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                            ),
+                          ],
                         )
                     ),),
                   SizedBox(height: 10,),

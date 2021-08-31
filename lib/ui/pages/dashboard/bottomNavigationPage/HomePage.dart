@@ -165,8 +165,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       }
     });
     return Material(
-      color: PrimaryColor,
+      color: Colors.white,
       child: Scaffold(
+        backgroundColor: PrimaryColor,
         body: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

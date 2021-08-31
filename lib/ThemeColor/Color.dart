@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-const PrimaryColor = const Color(0xff2f2f2b);
+const PrimaryColor = const Color(0xff129ad7);
 
 
-const SecondaryColor  = const Color(0xFFff7129);
+const SecondaryColor  = const Color(0xffd00606);
 
 
 const BackButtonColor  = const Color(0xffe0c7b3);
@@ -19,7 +19,7 @@ const IconBackgroundPrimaryColor = const Color(0x95FFFFFF);
 const IconBackgroundSecondaryColor = const Color(0xFFff7129);
 
 //DashBoard Card Color
-const DashboardCardPrimaryColor = const Color(0xff2f2f2b);
+const DashboardCardPrimaryColor = const Color(0x97a08888);
 //Text Color------
 const TextColor = const Color(0xffffffff);
 const DashboardCardTextColor = const Color(0xffffffff);

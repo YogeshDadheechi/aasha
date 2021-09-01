@@ -624,6 +624,48 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
 
+                                  if(lat == null){
+
+                                    setState(() {
+                                      lat = "null";
+                                    });
+                                  }
+
+                                  if (long == null){
+
+                                    setState(() {
+                                      long = "null";
+                                    });
+
+                                  }
+
+
+                                  if (city == null){
+
+                                    setState(() {
+                                      city = "null";
+                                    });
+
+                                  }
+
+
+                                  if (address == null){
+
+                                    setState(() {
+                                      address = "null";
+                                    });
+
+                                  }
+
+
+                                  if (postcode == null){
+
+                                    setState(() {
+                                      postcode = "null";
+                                    });
+
+                                  }
+
 
                                   showDialog(
                                       barrierDismissible: false,

@@ -217,71 +217,69 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
         context: context,
         useSafeArea: false,
         builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setStatee){
-            return Flexible(
-                child: Container(
-                  color: Colors.black.withOpacity(0.8),
-                  child: AlertDialog(
-                      buttonPadding: EdgeInsets.all(0),
-                      titlePadding: EdgeInsets.all(0),
-                      contentPadding: EdgeInsets.only(left: 5,right: 5),
-                      title: Container(
-                        child: Column(
-                          children: [
-                            Container(
-                              color:PrimaryColor,
-                              padding: EdgeInsets.only(top: 8,),
-                              child: Container(
-                                margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
-                                color: PrimaryColor,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Expanded(
-                                      child: Text(getTranslated(context, 'Purchase'),
-                                        style: TextStyle(color: TextColor,fontSize: 20),
-                                        textAlign: TextAlign.left,
-                                      ),
-                                    ),
-                                    CloseButton(
-                                      color: TextColor,
-                                    ),
-                                  ],
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 5,right: 5),
+                  title: Container(
+                    child: Column(
+                      children: [
+                        Container(
+                          color:PrimaryColor,
+                          padding: EdgeInsets.only(top: 8,),
+                          child: Container(
+                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                            color: PrimaryColor,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Text(getTranslated(context, 'Purchase'),
+                                    style: TextStyle(color: TextColor,fontSize: 20),
+                                    textAlign: TextAlign.left,
+                                  ),
                                 ),
-
-                              ),
+                                CloseButton(
+                                  color: TextColor,
+                                ),
+                              ],
                             ),
-                          ],
+
+                          ),
                         ),
-                      ),
-                      content: Container(
-                        margin: EdgeInsets.only(bottom: 10),
-                        child: Container(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: 10,),
-                              InputTextField(
-                                controller: mobileController,
-                                hint:getTranslated(context, 'Mobile Number'),
-                                labelStyle: TextStyle(color: PrimaryColor),
-                                label: getTranslated(context, 'Mobile Number'),
-                                obscureText: false,
-                              ),
-                              InputTextField(
-                                controller: emailController,
-                                labelStyle: TextStyle(color: PrimaryColor),
-                                hint:getTranslated(context, 'Enter Email'),
-                                label:getTranslated(context, 'Enter Email'),
-                                obscureText: false,
-                              ),
-                              Text(getTranslated(context, 'Note'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
-                                  textAlign: TextAlign.left),
-                              Text(getTranslated(context, '1sec'),
-                                style: TextStyle(fontSize: 14),),
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: Container(
+                      ],
+                    ),
+                  ),
+                  content: Container(
+                      margin: EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          Expanded(child: Container(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(height: 10,),
+                                InputTextField(
+                                  controller: mobileController,
+                                  hint:getTranslated(context, 'Mobile Number'),
+                                  labelStyle: TextStyle(color: PrimaryColor),
+                                  label: getTranslated(context, 'Mobile Number'),
+                                  obscureText: false,
+                                ),
+                                InputTextField(
+                                  controller: emailController,
+                                  labelStyle: TextStyle(color: PrimaryColor),
+                                  hint:getTranslated(context, 'Enter Email'),
+                                  label:getTranslated(context, 'Enter Email'),
+                                  obscureText: false,
+                                ),
+                                Text(getTranslated(context, 'Note'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+                                    textAlign: TextAlign.left),
+                                Text(getTranslated(context, '1sec'),
+                                  style: TextStyle(fontSize: 14),),
+                                Container(
                                   alignment: Alignment.centerRight,
                                   child: MainButton(
                                     color: SecondaryColor,
@@ -318,15 +316,14 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                                     },
                                   ),
                                 ),
-                              )
-                            ],
-                          ),
-                        ),
+                              ],
+                            ),
+                          ),)
+                        ],
                       )
-                  ),
-                )
+                  )
+              ),
             );
-          });
         });
 
   }

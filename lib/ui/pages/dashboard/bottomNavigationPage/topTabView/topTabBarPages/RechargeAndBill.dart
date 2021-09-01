@@ -119,6 +119,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      color: PrimaryColor,
       padding: EdgeInsets.only(left: 8,right: 8),
       child: Column(
         children: [

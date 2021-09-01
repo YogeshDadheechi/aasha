@@ -75,8 +75,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: PrimaryColor
       ),
-      margin: EdgeInsets.only(left: 8,right: 8,top: 0),
+      padding: EdgeInsets.only(left: 8,right: 8,top: 0),
       child: Column(
         children: [
           /*Travels ================*/

@@ -395,12 +395,18 @@ class _AddnewupidState extends State<Addnewupid> {
 
                         },
                         color: SecondaryColor,
-                        btnText:Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Verify VPA ID",style: TextStyle(color: TextColor),)
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child: _isloading ? Center(child: SizedBox(
+                                  height: 20,
+                                  child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                ),) : Text("Verify VPA ID",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                            ),
+                          ],
                         )
+
                     ),),
                   SizedBox(height: 10,),
                   Container(

@@ -9,14 +9,12 @@ import 'Languages/localization/language_constants.dart';
 
 class HomePage extends StatefulWidget {
   final int id;
-  final String flag;
   final String name;
   final String languageCode;
 
   HomePage({
     Key key,
     this.id,
-    this.flag,
     this.name,
     this.languageCode,
   }) : super(key: key);
@@ -39,7 +37,7 @@ class _HomePageState extends State<HomePage> {
   List lang = Language.languageList();
 
 
-  String language = "English";
+  String language = "";
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +45,33 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: TextColor,
       body: SafeArea(
-        child:Column(
+        child: Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: DropdownButton<Language>(
+                underline: SizedBox(),
+                hint: Text(getTranslated(context, 'change_language')),
+                onChanged: (Language language) {
+                  _changeLanguage(language);
+                },
+                items: Language.languageList().map<DropdownMenuItem<Language>>(
+                      (e) => DropdownMenuItem<Language>(
+                    value: e,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: <Widget>[
+                        Text(e.name)
+                      ],
+                    ),
+                  ),
+                )
+                    .toList(),
+              ),
+            ),
+          ],
+        ),
+        /*Column(
           children: [
             FlatButton(
               onPressed: (){
@@ -79,7 +103,7 @@ class _HomePageState extends State<HomePage> {
               onPressed: (){
 
                 setState(() {
-                  language = "Hindi";
+                  language = "हिंदी";
                 });
                 _changeLanguage(lang[1]);
               },
@@ -90,18 +114,44 @@ class _HomePageState extends State<HomePage> {
                     Container(
                       height: 20,
                       width: 20,
-                      child: language == "Hindi" ? Icon(Icons.check):Text(""),
+                      child: language == "हिंदी" ? Icon(Icons.check):Text(""),
                     ),
                     SizedBox(
                       width: 20,
                     ),
-                    Expanded(child: Text("Hindi")),
+                    Expanded(child: Text("हिंदी")),
                   ],
                 ),
               ) ,
-            )
+            ),
+            FlatButton(
+              onPressed: (){
+
+                setState(() {
+                  language = "मराठी";
+                });
+                _changeLanguage(lang[2]);
+              },
+              child:Container(
+                margin: EdgeInsets.only(left: 10, right: 10),
+                child: Row(
+                  children: [
+                    Container(
+                      height: 20,
+                      width: 20,
+                      child: language == "मराठी" ? Icon(Icons.check):Text(""),
+                    ),
+                    SizedBox(
+                      width: 20,
+                    ),
+                    Expanded(child: Text("मराठी")),
+                  ],
+                ),
+              ) ,
+            ),
           ],
-        )
+        )*/
+
         /*ListView.builder(
           itemCount: lang.length,
           itemBuilder: (BuildContext context, int index) {
@@ -129,7 +179,8 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ) ,
               )
-              *//* GestureDetector(
+              */
+        /* GestureDetector(
                 onTap: () {
                   _changeLanguage(lang[index]);
                 },
@@ -149,7 +200,8 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-              )*//*,
+              )*/
+        /*,
             );
           },
         ),*/

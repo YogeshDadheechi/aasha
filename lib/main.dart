@@ -164,9 +164,9 @@ class _MyAppState extends State<MyApp> {
       locale: _locale,
       supportedLocales: [
         Locale("en", "US"),
-        Locale("fa", "IR"),
         Locale("ar", "SA"),
-        Locale("hi", "IN")
+        Locale("hi", "IN"),
+        Locale("mr", "IN"),
       ],
       localizationsDelegates: [
         DemoLocalization.delegate,

@@ -516,12 +516,17 @@ class _RToRFundState extends State<RToRFund> {
                   }
                 },
                 color: SecondaryColor,
-                btnText:Expanded(
-                    child: _isloading ? Center(child: SizedBox(
-                      height: 20,
-                      child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                    ),) :
-                    Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: TextColor),)
+                btnText:Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                        child: _isloading ? Center(child: SizedBox(
+                          height: 20,
+                          child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                        ),) :
+                        Text(getTranslated(context, 'Fund Transfer'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                    )
+                  ],
                 )
             ),
 

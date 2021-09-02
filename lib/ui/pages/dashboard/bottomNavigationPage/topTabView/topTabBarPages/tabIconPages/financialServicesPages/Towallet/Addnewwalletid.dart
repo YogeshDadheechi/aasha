@@ -32,9 +32,9 @@ class _AddnewwalletState extends State<Addnewwallet> {
   bool _isloading = false;
   List Banklist = [];
   var sendnum,remmid;
-  bool verifybtn = true;
+  bool verifybtn = false;
   bool reverifybtn = false;
-  bool addaccbtn = false;
+  bool addaccbtn = true;
   bool ifsccodr = false;
   bool btnclick = false;
   bool banklistttt = false;

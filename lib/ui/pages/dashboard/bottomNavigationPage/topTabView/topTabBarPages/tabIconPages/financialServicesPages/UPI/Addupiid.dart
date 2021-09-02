@@ -30,9 +30,9 @@ class _AddnewupidState extends State<Addnewupid> {
   bool _isloading = false;
   List Banklist = [];
   var sendnum,remmid;
-  bool verifybtn = true;
+  bool verifybtn = false;
   bool reverifybtn = false;
-  bool addaccbtn = false;
+  bool addaccbtn = true;
   bool ifsccodr = false;
   bool btnclick = false;
   bool banklistttt = false;
@@ -346,7 +346,7 @@ class _AddnewupidState extends State<Addnewupid> {
                     child: MainButtonSecodn(
                         onPressed:() async{
 
-                          if(vpaidcont.text == ""){
+                          if(vpaidcont.text == "" || !vpaidcont.text.contains("@")){
 
                             final snackBar2 = SnackBar(
                               backgroundColor: Colors.red[900],

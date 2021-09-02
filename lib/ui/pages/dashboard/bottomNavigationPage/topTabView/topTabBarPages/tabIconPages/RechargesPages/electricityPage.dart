@@ -317,10 +317,12 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
       var data = json.decode(response.body);
       var resp = data["ADDINFO"];
+
       String status = resp["IsSuccess"].toString();
       msz = resp["Message"];
 
       if(status.contains("true")){
+
 
         var billinfo = resp["BillInfo"];
 
@@ -352,8 +354,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
         });
 
       }
-
-
 
 
 

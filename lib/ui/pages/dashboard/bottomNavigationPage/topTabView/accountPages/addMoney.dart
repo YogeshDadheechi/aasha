@@ -446,8 +446,18 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,),),
-                                                    Text("\u{20B9} " + inforeport[index]["amt"].toString() == null ? "" :inforeport[index]["amt"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+
+                                                    Text(inforeport[index]["PayerName"],style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
+                                                    Row(
+
+                                                      children: [
+                                                        Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
+                                                        SizedBox(
+                                                          width: 5,
+                                                        ),
+                                                        Text("\u{20B9} " + inforeport[index]["amt"].toString() == null ? "" :inforeport[index]["amt"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                      ],
+                                                    )
                                                   ],
                                                 ),
                                               ],

@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:contact_picker/contact_picker.dart';
 import 'package:device_info/device_info.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -65,6 +66,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   Position _currentPosition;
 
   Timer timer;
+  final FirebaseAnalytics _firebaseAnalytics = FirebaseAnalytics();
 
   String netname,
       ipadd,
@@ -1848,6 +1850,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   });
                                                                 }
 
+
+
                                                                 if (long == null){
 
                                                                   setState(() {
@@ -1855,6 +1859,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   });
 
                                                                 }
+
+                                                                await _firebaseAnalytics.logEvent(
+                                                                  name: 'checklat_long',
+                                                                  parameters: {
+                                                                    'lat': lat,
+                                                                    'long': long,
+                                                                  },
+                                                                );
+
                                                                 if (city == null){
 
                                                                   setState(() {

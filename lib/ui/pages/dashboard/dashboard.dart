@@ -146,16 +146,7 @@ class _DashboardState extends State<Dashboard> {
         'Authorization': 'Bearer $token',
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
 
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-      });
     });
 
     print(response);
@@ -248,9 +239,11 @@ class _DashboardState extends State<Dashboard> {
       }
     });
 
-    return WillPopScope(child: Container(
-      color: PrimaryColor,
-      child: Container(
+    return WillPopScope(
+
+        child: Container(
+        color: PrimaryColor,
+        child: Container(
         color: TextColor.withOpacity(0.5),
         child: SafeArea(
           child: Scaffold(
@@ -382,7 +375,8 @@ class _DashboardState extends State<Dashboard> {
           ),
         ),
       ),
-    ), onWillPop: _onbackpress);
+    ),
+        onWillPop: _onbackpress);
   }
 
 

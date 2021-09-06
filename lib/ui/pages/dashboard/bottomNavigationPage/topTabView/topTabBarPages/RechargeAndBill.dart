@@ -347,8 +347,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                         child: IconButtonInk1(
                           onPressed: () {
 
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => Sikda()));
-
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => MyApp2()));
                           },
                           icon:image12,
                           colors: Colors.white,

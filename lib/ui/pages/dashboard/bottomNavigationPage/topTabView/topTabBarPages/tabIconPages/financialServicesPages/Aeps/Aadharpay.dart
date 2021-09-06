@@ -1597,8 +1597,28 @@ class _AadharpayState extends State<Aadharpay> {
         long = _currentPosition.longitude.toString();
         address = place.street;
 
-
       });
+      if(lat == null){
+
+        setState(() {
+          lat = "location not get";
+        });
+      }
+
+      if (long == null){
+
+        setState(() {
+          long = "location not get";
+        });
+
+      }
+
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
 
 
     } catch (e) {

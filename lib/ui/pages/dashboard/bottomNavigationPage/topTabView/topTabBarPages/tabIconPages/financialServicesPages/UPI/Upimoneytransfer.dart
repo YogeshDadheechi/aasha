@@ -1117,35 +1117,37 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       if(lat == null){
 
         setState(() {
-          lat = prefs.getString('lat2');
+          lat = "location not get";
         });
+      }
 
-      }else if(long == null){
+      if (long == null){
 
         setState(() {
-          long = prefs.getString('long2');
+          long = "location not get";
         });
 
-      }else if(city == null){
+      }
+      if (city == null){
 
         setState(() {
-          city = prefs.getString('city2');
+          city = "location not get";
         });
 
+      }
 
-      }else if (address == null){
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
+      if (postcode == null){
 
         setState(() {
-          address = prefs.getString('add2');
+          postcode = "location not get";
         });
-
-
-      }else if (postcode == null){
-
-        setState(() {
-          postcode = prefs.getString('post2');
-        });
-
 
       }
 

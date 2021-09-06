@@ -1249,6 +1249,28 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       });
 
 
+      if(lat == null){
+
+        setState(() {
+          lat = "location not get";
+        });
+      }
+
+      if (long == null){
+
+        setState(() {
+          long = "location not get";
+        });
+
+      }
+
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
     } catch (e) {
       print(e);
     }

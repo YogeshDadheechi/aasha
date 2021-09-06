@@ -1836,58 +1836,14 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 androidDeviceInfo =
                                                                 await deviceInfo.androidInfo;
 
-                                                                modelname =
-                                                                    androidDeviceInfo.model;
-                                                                androidid =
-                                                                    androidDeviceInfo.androidId;
+                                                                modelname = androidDeviceInfo.model;
+                                                                androidid = androidDeviceInfo.androidId;
 
-                                                                netname =
-                                                                    prefs.getString('conntype');
-                                                                ipadd =
-                                                                    prefs.getString('ipaddress');
+                                                                netname = prefs.getString('conntype');
+                                                                ipadd = prefs.getString('ipaddress');
 
 
-                                                                if(lat == null){
 
-                                                                  setState(() {
-                                                                    lat = "null";
-                                                                  });
-                                                                }
-
-                                                                if (long == null){
-
-                                                                  setState(() {
-                                                                    long = "null";
-                                                                  });
-
-                                                                }
-
-
-                                                                if (city == null){
-
-                                                                  setState(() {
-                                                                    city = "null";
-                                                                  });
-
-                                                                }
-
-
-                                                                if (address == null){
-
-                                                                  setState(() {
-                                                                    address = "null";
-                                                                  });
-
-                                                                }
-
-
-                                                                if (postcode == null){
-
-                                                                  setState(() {
-                                                                    postcode = "null";
-                                                                  });
-
-                                                                }
 
                                                                 showDialog(
                                                                     barrierDismissible: false,
@@ -1909,7 +1865,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                          rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {
@@ -3252,7 +3208,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   onpress2:
                                                                       () {
                                                                     Navigator.of(context).pop();
-                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                   },
                                                                   onpress:
                                                                       () {

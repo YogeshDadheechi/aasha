@@ -624,7 +624,42 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
 
+                                  if(lat == null){
 
+                                    setState(() {
+                                      lat = "location not get";
+                                    });
+                                  }
+
+                                  if (long == null){
+
+                                    setState(() {
+                                      long = "location not get";
+                                    });
+
+                                  }
+                                  if (city == null){
+
+                                    setState(() {
+                                      city = "location not get";
+                                    });
+
+                                  }
+
+                                  if (address == null){
+                                    setState(() {
+                                      address = "location not get";
+                                    });
+
+                                  }
+
+                                  if (postcode == null){
+
+                                    setState(() {
+                                      postcode = "location not get";
+                                    });
+
+                                  }
 
 
                                   showDialog(
@@ -648,7 +683,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,"lat","long",'city','address','postcode',netname,ipadd,androidid);
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
                                           },
                                           onpress: (){
 

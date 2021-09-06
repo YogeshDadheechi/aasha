@@ -1459,7 +1459,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                   ),
                 ),
 
-
                 Container(
                   child: Column(
                     children: [
@@ -1842,6 +1841,42 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 netname = prefs.getString('conntype');
                                                                 ipadd = prefs.getString('ipaddress');
 
+                                                                if(lat == null){
+
+                                                                  setState(() {
+                                                                    lat = "location not get";
+                                                                  });
+                                                                }
+
+                                                                if (long == null){
+
+                                                                  setState(() {
+                                                                    long = "location not get";
+                                                                  });
+
+                                                                }
+                                                                if (city == null){
+
+                                                                  setState(() {
+                                                                    city = "location not get";
+                                                                  });
+
+                                                                }
+
+                                                                if (address == null){
+                                                                  setState(() {
+                                                                    address = "location not get";
+                                                                  });
+
+                                                                }
+
+                                                                if (postcode == null){
+
+                                                                  setState(() {
+                                                                    postcode = "location not get";
+                                                                  });
+
+                                                                }
 
 
 
@@ -1865,7 +1900,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
+                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {
@@ -3124,63 +3159,48 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           DeviceInfoPlugin
                                                           deviceInfo =
                                                           DeviceInfoPlugin();
-                                                          AndroidDeviceInfo
-                                                          androidDeviceInfo =
-                                                          await deviceInfo
-                                                              .androidInfo;
 
-                                                          modelname =
-                                                              androidDeviceInfo
-                                                                  .model;
-                                                          androidid =
-                                                              androidDeviceInfo
-                                                                  .androidId;
+                                                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
-                                                          netname = prefs
-                                                              .getString(
-                                                              'conntype');
-                                                          ipadd = prefs
-                                                              .getString(
-                                                              'ipaddress');
+                                                          modelname = androidDeviceInfo.model;
+                                                          androidid = androidDeviceInfo.androidId;
+
+                                                          netname = prefs.getString('conntype');
+                                                          ipadd = prefs.getString('ipaddress');
 
                                                           if(lat == null){
 
                                                             setState(() {
-                                                              lat = "null";
+                                                              lat = "location not get";
                                                             });
                                                           }
 
                                                           if (long == null){
 
                                                             setState(() {
-                                                              long = "null";
+                                                              long = "location not get";
                                                             });
 
                                                           }
-
-
                                                           if (city == null){
 
                                                             setState(() {
-                                                              city = "null";
+                                                              city = "location not get";
                                                             });
 
                                                           }
-
 
                                                           if (address == null){
-
                                                             setState(() {
-                                                              address = "null";
+                                                              address = "location not get";
                                                             });
 
                                                           }
-
 
                                                           if (postcode == null){
 
                                                             setState(() {
-                                                              postcode = "null";
+                                                              postcode = "location not get";
                                                             });
 
                                                           }
@@ -3208,7 +3228,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   onpress2:
                                                                       () {
                                                                     Navigator.of(context).pop();
-                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
+                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
                                                                   },
                                                                   onpress:
                                                                       () {
@@ -3401,6 +3421,8 @@ class _MobileRechargeState extends State<MobileRecharge>
       print(e);
     }
   }
+
+
 }
 
 class PlansWidget extends StatelessWidget {

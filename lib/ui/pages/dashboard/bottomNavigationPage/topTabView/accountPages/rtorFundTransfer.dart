@@ -120,7 +120,7 @@ class _RToRFundState extends State<RToRFund> {
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Account()));
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
                 },
               );
             });

@@ -1860,14 +1860,6 @@ class _MobileRechargeState extends State<MobileRecharge>
 
                                                                 }
 
-                                                                await _firebaseAnalytics.logEvent(
-                                                                  name: 'checklat_long',
-                                                                  parameters: {
-                                                                    'lat': lat,
-                                                                    'long': long,
-                                                                  },
-                                                                );
-
                                                                 if (city == null){
 
                                                                   setState(() {
@@ -1891,6 +1883,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
                                                                 }
 
+                                                                debugPrint("ipadd$ipadd");
 
 
                                                                 showDialog(

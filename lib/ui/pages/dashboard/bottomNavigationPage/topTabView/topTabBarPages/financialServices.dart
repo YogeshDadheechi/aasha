@@ -207,19 +207,35 @@ class _FinancialServicesState extends State<FinancialServices> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var isvalid = data["IsValidCustomer"];
-      var isnewlog = data["IsNewLogin"];
-      var loginid = data["LoginId"];
-      var pass = data["Password"];
 
       if(isvalid == true){
-        Navigator.push( context, MaterialPageRoute( builder: (context) => bluetooth(
-          deviceid:devicesrn,pagenamee: pagename,)), ).then((value) => setState(() {}));
-       /* Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => bluetooth(
-                  deviceid:devicesrn,pagenamee: pagename,)));*/
 
+        if(pagename == "microatm"){
+
+          Navigator.push(context, MaterialPageRoute(builder: (context) => MatmMainPage()));
+
+        }else if(pagename == "cashpos"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => CashatposPage()));
+
+        }else if(pagename == "purchase"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => Purchasemainpage()));
+
+        }else if(pagename == "checkbalnce"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => CheckbalancePage()));
+
+        }
 
       }else{
 

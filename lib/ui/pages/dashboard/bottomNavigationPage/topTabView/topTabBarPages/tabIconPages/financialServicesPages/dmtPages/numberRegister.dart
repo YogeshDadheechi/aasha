@@ -149,9 +149,8 @@ class _NumberRegisterState extends State<NumberRegister> {
 
 
 
-      if(result == 0){
+      if(result == "0"){
 
-        var status = data["ADDINFO"]["statuscode"];
 
         showDialog(
             context: context,

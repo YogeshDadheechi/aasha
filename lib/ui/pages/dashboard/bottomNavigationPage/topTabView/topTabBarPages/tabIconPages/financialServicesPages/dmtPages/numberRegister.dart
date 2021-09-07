@@ -162,7 +162,9 @@ class _NumberRegisterState extends State<NumberRegister> {
                 title: getTranslated(context, 'Success'),
                 icon: Icons.check_circle,
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));},
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));
+
+                  },
               );
 
             });

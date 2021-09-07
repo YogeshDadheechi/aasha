@@ -39,6 +39,7 @@ class _CashatposPageState extends State<CashatposPage> {
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
+  bool btnclick = true;
 
   Future<void> vm30activiation() async {
 
@@ -123,6 +124,7 @@ class _CashatposPageState extends State<CashatposPage> {
 
           setState(() {
             _isloading = false;
+            btnclick = true;
           });
           _credoLpogin(false);
           /*Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => CredoPay()));
@@ -309,7 +311,7 @@ class _CashatposPageState extends State<CashatposPage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
-                          onPressed:()async{
+                          onPressed:btnclick == false ? null :()async{
 
                             int amnt = int.parse(amount.text);
 
@@ -325,6 +327,7 @@ class _CashatposPageState extends State<CashatposPage> {
 
                               setState(() {
                                 _isloading = true;
+                                btnclick = false;
                               });
 
                               var uuid = Uuid();

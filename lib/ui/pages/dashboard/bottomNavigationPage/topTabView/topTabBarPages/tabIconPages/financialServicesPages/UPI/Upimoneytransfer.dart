@@ -123,6 +123,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
         setState(() {
           _isloading = false;
+          btnclick = true;
         });
 
         var data = json.decode(response.body);
@@ -210,6 +211,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
       setState(() {
         _isloading = false;
+        btnclick = true;
       });
 
       var data = json.decode(response.body);
@@ -891,6 +893,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkaadhar(aadharcard.text);
@@ -900,6 +903,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkpannumr(pancard.text);
@@ -928,6 +932,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                             setState(() {
                               _isloading = true;
                               _validate = false;
+                              btnclick = false;
                             });
 
                             sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);

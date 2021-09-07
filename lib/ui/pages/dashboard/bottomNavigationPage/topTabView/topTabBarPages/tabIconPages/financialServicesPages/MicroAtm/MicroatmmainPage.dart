@@ -42,6 +42,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
+  bool btnclick = true;
 
   Future<void> vm30activiation() async {
 
@@ -126,6 +127,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
           setState(() {
             _isloading = false;
              chkbalance = false;
+            btnclick = true;
           });
 
 
@@ -317,7 +319,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
-                          onPressed:()async{
+                            onPressed:btnclick == false ? null :()async{
 
                             int amnt = int.parse(amount.text);
 
@@ -333,6 +335,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
                               setState(() {
                                 _isloading = true;
+                                btnclick = false;
                               });
 
                               var uuid = Uuid();

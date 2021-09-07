@@ -109,6 +109,11 @@ class _RToRFundState extends State<RToRFund> {
       var msz = data1["Message"];
 
       if (status == "Success") {
+
+        setState(() {
+          btnclick = true;
+        });
+
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -486,6 +491,7 @@ class _RToRFundState extends State<RToRFund> {
                     setState(() {
                       _validate = false;
                       _isloading = true;
+                      btnclick = false;
                     });
 
                     final prefs = await SharedPreferences.getInstance();

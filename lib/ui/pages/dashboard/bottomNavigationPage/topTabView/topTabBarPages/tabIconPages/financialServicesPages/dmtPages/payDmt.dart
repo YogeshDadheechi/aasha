@@ -122,6 +122,7 @@ class _DmtPayState extends State<DmtPay> {
 
         setState(() {
           _isloading = false;
+          btnclick = true;
         });
 
         var data = json.decode(response.body);
@@ -205,6 +206,7 @@ class _DmtPayState extends State<DmtPay> {
 
         setState(() {
           _isloading = false;
+          btnclick = true;
         });
 
         var data = json.decode(response.body);
@@ -948,6 +950,7 @@ class _DmtPayState extends State<DmtPay> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkaadhar(aadharcard.text);
@@ -957,6 +960,7 @@ class _DmtPayState extends State<DmtPay> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkpannumr(pancard.text);
@@ -985,6 +989,7 @@ class _DmtPayState extends State<DmtPay> {
                             setState(() {
                               _isloading = true;
                               _validate = false;
+                              btnclick = false;
                             });
 
                             sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);

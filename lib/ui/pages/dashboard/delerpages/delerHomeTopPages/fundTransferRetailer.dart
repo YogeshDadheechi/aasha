@@ -79,7 +79,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
 
   bool _isloading = false;
-
+  bool btnclick = true;
 
 
 
@@ -583,6 +583,10 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       var  msz = data["Message"];
 
       if (status == "Success") {
+
+        setState(() {
+          btnclick = true;
+        });
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -1702,12 +1706,11 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                       ),
 
                       MainButtonSecodn(
-                          onPressed: () {
+                          onPressed:btnclick == false ? null : () {
 
                             setState(() {
-
                               _isloading = true;
-
+                              btnclick = false;
                             });
 
                             if(paymentMode1 == "Cash"){

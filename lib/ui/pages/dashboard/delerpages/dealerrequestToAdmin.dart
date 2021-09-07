@@ -46,6 +46,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
   int _value = 1;
   String paymentMode1 = "Select Payment Mode";
   String paymentType1 = "Payment Type";
+  bool btnclick = true;
 
   TextEditingController collectionController = TextEditingController();
   TextEditingController commentController = TextEditingController();
@@ -203,7 +204,11 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+
+      setState(() {
+        btnclick = true;
+        _isloading = false;
+      });
 
       var data = json.decode(response.body);
       var  status = data["Response"];
@@ -955,11 +960,11 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed: () async{
+                    onPressed:btnclick == false ? null : () async{
 
                       setState(() {
-
                         _isloading = true;
+                        btnclick = false;
                       });
 
                       if(paymentMode1 == "Cash"){

@@ -77,6 +77,8 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
   String roll = "Master";
   String roll1 = "Dealer";
 
+  bool btnclick = true;
+
   Future<void> adminMasterBankList() async {
 
     final storage = new FlutterSecureStorage();
@@ -180,7 +182,10 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+      setState(() {
+        btnclick = true;
+        _isloading = false;
+      });
 
       var data = json.decode(response.body);
       var  status = data["Response"];
@@ -935,11 +940,11 @@ class _DealerRequestToMasterState extends State<DealerRequestToMaster> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed: () {
+                    onPressed: btnclick == false ? null :() {
 
                       setState(() {
                         _isloading = true;
-
+                        btnclick = false;
                       });
 
                       if(paymentMode1 == "Cash"){

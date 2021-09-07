@@ -42,6 +42,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
   int _value = 1;
   String paymentMode1 = "Select Payment Mode";
   String paymentType1 = "Payment Type";
+  bool btnclick = true;
 
   TextEditingController collectionController = TextEditingController();
   TextEditingController commentController = TextEditingController();
@@ -225,13 +226,17 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+      setState(() {
+        _isloading = false;
+        btnclick = true;
+      });
 
       var data = json.decode(response.body);
       var  status = data["Response"];
       var  msz = data["Message"];
 
       if (status == "Success") {
+
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -1020,11 +1025,11 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed: () async{
+                    onPressed: btnclick == false ? null : () async{
 
                       setState(() {
-
                         _isloading = true;
+                        btnclick = false;
                       });
 
                       if(paymentMode1 == getTranslated(context, 'Cash')){

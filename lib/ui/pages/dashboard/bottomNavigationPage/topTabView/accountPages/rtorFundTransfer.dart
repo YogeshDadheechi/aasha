@@ -102,17 +102,17 @@ class _RToRFundState extends State<RToRFund> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+      setState(() {
+        btnclick = true;
+        _isloading = false;
+      });
+
 
       var data1 = json.decode(response.body);
       var status = data1["Response"];
       var msz = data1["Message"];
 
       if (status == "Success") {
-
-        setState(() {
-          btnclick = true;
-        });
 
         showDialog(
             context: context,

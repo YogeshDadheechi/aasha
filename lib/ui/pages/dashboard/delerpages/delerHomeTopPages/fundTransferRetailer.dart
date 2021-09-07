@@ -576,7 +576,10 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+      setState(() {
+        btnclick = true;
+        _isloading = false;
+      });
 
       var data = json.decode(response.body);
       var  status = data["Response"];
@@ -584,9 +587,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
       if (status == "Success") {
 
-        setState(() {
-          btnclick = true;
-        });
+
         showDialog(
             context: context,
             builder: (BuildContext context) {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -769,8 +770,17 @@ class _State extends State<LoginPage> {
   }
 
   TextEditingController inputController = TextEditingController();
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
 
   void rremember()async{
+
+   /* _firebaseMessaging.getToken().then((token){
+      fcmtoken = token;
+      print("token - $fcmtoken");
+    });
+*/
+
 
     final prefs = await SharedPreferences.getInstance();
     String eml = prefs.getString("emailidd");

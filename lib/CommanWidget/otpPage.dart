@@ -8,6 +8,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/numeric_pad.dart';
+import 'package:myapp/CommanWidget/passcodePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/networkConfig/ApiBaseHelper.dart';
@@ -17,6 +18,7 @@ import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/login.dart';
+import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -36,35 +38,20 @@ class _VerifyPhoneState extends State<VerifyPhone> {
   String code = "";
   bool _isloading = false;
   String netname,ipadd,modelname,androidid;
+  String passType;
 
-
-  String roll1 = "";
+  String role;
   Position _currentPosition;
   String lat,long,city,address,postcode;
 
 
-  void userRoll() async{
-
-    final storage = new FlutterSecureStorage();
-    var b = await storage.read(key: "role");
-    roll1 = b;
-
-    setState(() {
-      roll1;
-    });
-
-
-
-  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    userRoll();
     getCurrentLocation();
   }
-
 
   Future<void> _executeLogin(String otp) async {
     Map body = {
@@ -78,10 +65,13 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       var flutterStorage = FlutterStorageHelper();
       flutterStorage.addNewItem('accessToken', response['access_token']);
       flutterStorage.addNewItem('userId', response['userId']);
-
+      flutterStorage.addNewItem('role', response['role']);
       authtask();
 
     } catch (e) {
+
+
+      print(e);
 
       setState(() {
         _isloading = false;
@@ -107,15 +97,16 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
   Future<void> authtask() async {
     final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-    String token = a;
+    var token = await storage.read(key: "accessToken");
+    role = await storage.read(key: "role");
+
 
 
     try{
 
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/api/data/authenticate", {
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "testing",
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -153,26 +144,61 @@ class _VerifyPhoneState extends State<VerifyPhone> {
         String status = data["status"].toString();
 
         if (status == "SUCCESS") {
+
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
+          passType = data["message"]["BOXTYPE"];
 
           if(loginsts == "Y"){
+
+            if(message == "BOXOPEN"){
+
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+
+
+            }
 
             if (message == "BOXNOTOPEN") {
               _isloading = false;
 
-              if(roll1 == "Retailer"){
+              if(role == "Retailer"){
 
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
-              }else if(roll1 == "Dealer"){
+                var kycvideostatus = data["message"]["VIDEOKYC"];
 
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+                if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                } else {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => Dashboard()));
+                }
+
+              }else if (role == "Dealer"){
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }else{
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
               }
 
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
-            } else {}
+            } else {
+
+            }
 
           }else{
+
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+
+            setState(() {
+              _isloading = false;
+
+            });
 
             showDialog(
                 context: context,
@@ -180,17 +206,18 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                   return CustomDialog(
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
-                    description: loginsts,
+                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
                     title: getTranslated(context, 'Warning'),
                     icon: Icons.dangerous,
-                    onpress: (){ Navigator.of(context).pop();},
+                    onpress: (){
+                      Navigator.of(context).pop();},
                   );
 
                 });
           }
 
 
-        } else {
+        }else {
 
           String message = data["message"];
           final storage = new FlutterSecureStorage();

@@ -872,7 +872,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
-                                                    Text(getTranslated(context, 'PAN Number'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                    Text(getTranslated(context, 'CARD NUMBER'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     items[index]["masked_pan"] == null || items[index]["masked_pan"] == "" ? Text("") :Text(items[index]["masked_pan"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],

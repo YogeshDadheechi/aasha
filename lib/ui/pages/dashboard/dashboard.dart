@@ -97,8 +97,18 @@ class _DashboardState extends State<Dashboard> {
       final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
       final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
       final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted4 = encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
 
+      if(adminfirmnam == null){
+
+        setState(() {
+          adminfirmname = "No Firm Name";
+        });
+
+      }else{
+
+        final decrypted4 = encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
+        adminfirmname = decrypted4.toString();
+      }
 
       if(photoo == null){
          photoo = "";
@@ -109,7 +119,6 @@ class _DashboardState extends State<Dashboard> {
 
       firmname = decrypted1.toString();
       balance = decrypted2.toString();
-      adminfirmname = decrypted4.toString();
 
       allBalanceShow();
 
@@ -120,6 +129,7 @@ class _DashboardState extends State<Dashboard> {
 
     setState(() {
       firmname;
+      adminfirmname;
     });
     setState(() {
       if(balance == null || posBalance == null){
@@ -449,7 +459,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -466,7 +475,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
 
   bool blTest = false;
-
 
   @override
   Widget build(BuildContext context) {

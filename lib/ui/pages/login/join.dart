@@ -21,7 +21,6 @@ import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
-import '../testing.dart';
 
 class JoinPage extends StatefulWidget {
   @override

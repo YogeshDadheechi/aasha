@@ -1898,7 +1898,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
   }
 
-
   void fundTransferBackEncription(String mode,String subject2, String comment,String userId,String pinNo,String transId) async{
 
 
@@ -1953,8 +1952,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
 
   }
-
-
 
   void fundTransferBranchEncription(String mode,String bank,String account, String deposit, String comment,String userId,String pinNo,String transId) async{
 
@@ -2016,8 +2013,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
   }
 
-
-
   void fundTransferOnlineEncription(String mode,String bank, String type,String utrno , String account,String userId,String pinNo,String transId ) async{
 
 
@@ -2077,7 +2072,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
 
   }
-
 
   void fundTransferWalletEncription(String mode,String walletbank, String walletno,String transaction,String comment,String userId,String pinNo,String transId) async{
 
@@ -2140,6 +2134,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
 
   }
+
 
 }
 

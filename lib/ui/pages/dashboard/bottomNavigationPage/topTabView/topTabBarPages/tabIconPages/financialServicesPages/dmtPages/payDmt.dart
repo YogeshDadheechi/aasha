@@ -400,6 +400,11 @@ class _DmtPayState extends State<DmtPay> {
   }
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
+
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/money-transfer.png',

@@ -1225,8 +1225,11 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         onChange: (String value) {
 
                           if(status == "Y") {
+
                             if (maxlength == minlength) {
+
                               if (value.length == maxlength) {
+
                                 FocusScopeNode currentFocus = FocusScope.of(
                                     context);
                                 currentFocus.unfocus();
@@ -1239,11 +1242,10 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                   elecnodatalay = false;
                                 });
 
-                                viewbill(elecconsumernumber.text, eleccode,
-                                    agencycode.text);
+                                viewbill(elecconsumernumber.text, eleccode, agencycode.text);
                               } else {
                                 setState(() {
-                                  textButton = false;
+                                  textButton = true;
                                   _isloading2 = false;
                                 });
                               }
@@ -1263,7 +1265,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                           }else{
 
                             setState(() {
-                              textButton = false;
+                              textButton = true;
                               _isloading2 = false;
                             });
                           }
@@ -1319,7 +1321,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;
-
 
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');

@@ -167,6 +167,7 @@ class _AepsmainState extends State<Aepsmain> {
         lodervisi = false;
         deviconn = false;
         devicename = "STARTEK";
+
       }else if(response == "com.scl.rdservice"){
 
         _responseFromNativeCode = "Device is Connected";
@@ -339,6 +340,10 @@ class _AepsmainState extends State<Aepsmain> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
 
       var data = json.decode(response.body);
       var status = data["status"];
@@ -927,6 +932,10 @@ class _AepsmainState extends State<Aepsmain> {
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aeps.png',

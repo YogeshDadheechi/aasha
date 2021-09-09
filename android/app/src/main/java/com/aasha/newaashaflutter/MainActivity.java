@@ -794,7 +794,8 @@ public class MainActivity extends FlutterActivity {
         }else{
             if (isRDReady) {
                 rdList.add(argPackName + ": READY");
-
+                selectedPackage = argPackName;
+                result.success(selectedPackage);
 
 
             } else {

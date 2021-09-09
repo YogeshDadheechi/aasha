@@ -200,8 +200,12 @@ class _CashatposPageState extends State<CashatposPage> {
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
     final snackBar = SnackBar(
-      content: Text(getTranslated(context, 'Amount Should'),style: TextStyle(color: Colors.yellowAccent),),
+      content: Text('Amount Should be between \u{20B9} 200 To \u{20B9} 2000',style: TextStyle(color: Colors.yellowAccent),),
     );
     return Material(
       child: SafeArea(
@@ -333,7 +337,7 @@ class _CashatposPageState extends State<CashatposPage> {
 
                             int amnt = int.parse(amount.text);
 
-                            if(amount.text == "" || amnt <= 200){
+                            if(amount.text == "" || amnt < 200 || amnt >2001){
 
                               setState(() {
                                 _validate = true;
@@ -561,35 +565,37 @@ class _CashatposPageState extends State<CashatposPage> {
       if(lat == null){
 
         setState(() {
-          lat = prefs.getString('lat2');
+          lat = "location not get";
         });
+      }
 
-      }else if(long == null){
+      if (long == null){
 
         setState(() {
-          long = prefs.getString('long2');
+          long = "location not get";
         });
 
-      }else if(city == null){
+      }
+      if (city == null){
 
         setState(() {
-          city = prefs.getString('city2');
+          city = "location not get";
         });
 
+      }
 
-      }else if (address == null){
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
+      if (postcode == null){
 
         setState(() {
-          address = prefs.getString('add2');
+          postcode = "location not get";
         });
-
-
-      }else if (postcode == null){
-
-        setState(() {
-          postcode = prefs.getString('post2');
-        });
-
 
       }
 

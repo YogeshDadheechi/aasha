@@ -803,6 +803,73 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   }
 
+  Future<void> checkaadhar(String aadharnum) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+      "aadharnumber": aadharnum,
+    });
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+      if(status == true){
+
+        responseFromNativeCode2();
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
   List<String> imagePaths = [];
   var scr= new GlobalKey();
   static GlobalKey previewContainer = new GlobalKey();
@@ -825,6 +892,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   Widget build(BuildContext context) {
 
+    setState(() {
+      getCurrentLocation();
+    });
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 
@@ -1087,7 +1157,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         imei = androidDeviceInfo.androidId;
 
-                        responseFromNativeCode2();
+
+                        checkaadhar(aadharnum.text);
+
 
                       }
 

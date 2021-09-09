@@ -4,6 +4,8 @@ import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -37,7 +39,7 @@ class _RToRFundState extends State<RToRFund> {
 
   String modelname,androidid,lat,long,city,address,postcode,netname,ipadd;
   String deviceToken = "token";
-
+  Position _currentPosition;
   bool btnclick = false;
   bool _isloading = false;
   bool _validate = false;
@@ -46,8 +48,6 @@ class _RToRFundState extends State<RToRFund> {
   String retailerEmail = "";
   String retailerMobile = "";
   String retailerName = "";
-
-
 
 
   Future<void> rtorFundTransfer(String retailer2, String amount1,String comment2,String ip2,
@@ -159,10 +159,6 @@ class _RToRFundState extends State<RToRFund> {
     }
   }
 
-
-
-
-
   Future<void> retailerInformation(String retailer) async {
 
 
@@ -225,8 +221,6 @@ class _RToRFundState extends State<RToRFund> {
       throw Exception('Failed to load data from internet');
     }
   }
-
-
 
   void retailerDetailsdialog() {
     showDialog(
@@ -357,10 +351,20 @@ class _RToRFundState extends State<RToRFund> {
         });
   }
 
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getCurrentLocation();
+  }
 
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation;
+    });
     return SimpleAppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',
@@ -504,13 +508,6 @@ class _RToRFundState extends State<RToRFund> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    lat =     prefs.getString('lat2');
-                    long =    prefs.getString('long2');
-                    city =     prefs.getString('city2');
-                    address = prefs.getString('add2');
-                    postcode=prefs.getString('post2');
-                    netname = prefs.getString('conntype');
-                    ipadd =   prefs.getString('ipaddress');
 
                     retailerFundEncription(mobileController.text,commentController.text,
                     ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
@@ -601,6 +598,81 @@ class _RToRFundState extends State<RToRFund> {
         postal1,internet1,address1,keyencoded,viencoded);
 
   }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+      final prefs = await SharedPreferences.getInstance();
+
+      if(lat == null){
+
+        setState(() {
+          lat = "location not get";
+        });
+      }
+
+      if (long == null){
+
+        setState(() {
+          long = "location not get";
+        });
+
+      }
+      if (city == null){
+
+        setState(() {
+          city = "location not get";
+        });
+
+      }
+
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
+      if (postcode == null){
+
+        setState(() {
+          postcode = "location not get";
+        });
+
+      }
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
 
 
 }

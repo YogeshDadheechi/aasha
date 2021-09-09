@@ -78,50 +78,71 @@ class _HomePageState extends State<HomePage> {
         child: Column(
             children: [
               Container(
-                height: 39,
-                color: PrimaryColor,
-                child: Stack(
-                  fit: StackFit.expand,
-                  alignment: Alignment.center,
+                padding: EdgeInsets.only(top: 15,bottom: 15,),
+                decoration: BoxDecoration(
+                  color:PrimaryColor.withOpacity(0.9),),
+                child:Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Text(
-                            getTranslated(context, 'Select Your Language'),
-                              style: TextStyle(color: Colors.white,fontSize: 18),
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
+                    Expanded(
+                      child: Container(
+                        child: Container(
+                          child: Container(
+                            child: Stack(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      alignment: Alignment.center,
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            height: 120,
+                                            width: 120,
+                                            padding: const EdgeInsets.all(20),
+                                            decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  width: 1,
+                                                  color: TextColor,
+                                                ),
+                                                borderRadius: const BorderRadius.all(
+                                                  const Radius.circular(100),
+                                                ),
+                                                color: TextColor
+                                            ),
+                                            child: Icon(Icons.local_library_sharp,size: 80,color: PrimaryColor,),
+                                          ),
+                                          SizedBox(height: 5,),
+                                          Text("Your Selected Language",overflow: TextOverflow.ellipsis,maxLines: 1,style: TextStyle(fontSize: 16,color: Colors.white),),
+                                          SizedBox(height: 5,),
+                                          Text(_locale.languageCode== "hi"? "HINDI":
+                                          _locale.languageCode== "mr"? "Marathi".toUpperCase():
+                                          _locale.languageCode== "gu"? "Gujarati".toUpperCase():
+                                          _locale.languageCode== "ta"? "Tamil".toUpperCase():"English".toUpperCase(),style: TextStyle(fontSize: 22,color: Colors.white,fontWeight: FontWeight.bold),),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Positioned(
+                                    left: 0,
+                                    child: BackButton(
+                                      color: SecondaryColor,
+                                    ))
+
+                              ],
+                            ),
                           ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
-                    Positioned(
-                      left: 0,
-                        child: BackButton(
-                      color: SecondaryColor,
-                    ))
                   ],
                 ),
               ),
-              Container(
-                padding: EdgeInsets.only(top: 5),
-                margin: EdgeInsets.only(left: 15,right: 15,top: 5,bottom: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(getTranslated(context, 'Selected Language'),overflow: TextOverflow.ellipsis,maxLines: 1,),
-                    Text(_locale.languageCode== "hi"? getTranslated(context, 'hindi'):
-                    _locale.languageCode== "mr"? getTranslated(context, 'Marathi'):
-                    _locale.languageCode== "gu"? getTranslated(context, 'Gujarati'):
-                    _locale.languageCode== "ta"? getTranslated(context, 'Tamil'):getTranslated(context, 'English')),
-                  ],
-                ),
-              ),
+
+
               Container(
                 margin: EdgeInsets.only(top: 3),
                 decoration: BoxDecoration(

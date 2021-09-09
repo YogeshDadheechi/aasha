@@ -205,7 +205,7 @@ class permissions extends StatefulWidget {
 class _permissionsState extends State<permissions> {
 
   _launchURL() async {
-    const url = 'https://play.google.com/store/apps/details?id=com.solutions.com.fourgsolutions';
+    const url = 'https://play.google.com/store/apps/details?id=com.aasha.newaashaflutter';
     if (await canLaunch(url)) {
       await launch(url);
     } else {

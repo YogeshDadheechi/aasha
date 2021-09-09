@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:contact_picker/contact_picker.dart';
 import 'package:device_info/device_info.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -65,6 +66,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   Position _currentPosition;
 
   Timer timer;
+  final FirebaseAnalytics _firebaseAnalytics = FirebaseAnalytics();
 
   String netname,
       ipadd,
@@ -1459,7 +1461,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                   ),
                 ),
 
-
                 Container(
                   child: Column(
                     children: [
@@ -1836,58 +1837,54 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 androidDeviceInfo =
                                                                 await deviceInfo.androidInfo;
 
-                                                                modelname =
-                                                                    androidDeviceInfo.model;
-                                                                androidid =
-                                                                    androidDeviceInfo.androidId;
+                                                                modelname = androidDeviceInfo.model;
+                                                                androidid = androidDeviceInfo.androidId;
 
-                                                                netname =
-                                                                    prefs.getString('conntype');
-                                                                ipadd =
-                                                                    prefs.getString('ipaddress');
-
+                                                                netname = prefs.getString('conntype');
+                                                                ipadd = prefs.getString('ipaddress');
 
                                                                 if(lat == null){
 
                                                                   setState(() {
-                                                                    lat = "null";
+                                                                    lat = "location not get";
                                                                   });
                                                                 }
+
+
 
                                                                 if (long == null){
 
                                                                   setState(() {
-                                                                    long = "null";
+                                                                    long = "location not get";
                                                                   });
 
                                                                 }
-
 
                                                                 if (city == null){
 
                                                                   setState(() {
-                                                                    city = "null";
+                                                                    city = "location not get";
                                                                   });
 
                                                                 }
-
 
                                                                 if (address == null){
-
                                                                   setState(() {
-                                                                    address = "null";
+                                                                    address = "location not get";
                                                                   });
 
                                                                 }
-
 
                                                                 if (postcode == null){
 
                                                                   setState(() {
-                                                                    postcode = "null";
+                                                                    postcode = "location not get";
                                                                   });
 
                                                                 }
+
+                                                                debugPrint("ipadd$ipadd");
+
 
                                                                 showDialog(
                                                                     barrierDismissible: false,
@@ -3168,63 +3165,48 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           DeviceInfoPlugin
                                                           deviceInfo =
                                                           DeviceInfoPlugin();
-                                                          AndroidDeviceInfo
-                                                          androidDeviceInfo =
-                                                          await deviceInfo
-                                                              .androidInfo;
 
-                                                          modelname =
-                                                              androidDeviceInfo
-                                                                  .model;
-                                                          androidid =
-                                                              androidDeviceInfo
-                                                                  .androidId;
+                                                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
-                                                          netname = prefs
-                                                              .getString(
-                                                              'conntype');
-                                                          ipadd = prefs
-                                                              .getString(
-                                                              'ipaddress');
+                                                          modelname = androidDeviceInfo.model;
+                                                          androidid = androidDeviceInfo.androidId;
+
+                                                          netname = prefs.getString('conntype');
+                                                          ipadd = prefs.getString('ipaddress');
 
                                                           if(lat == null){
 
                                                             setState(() {
-                                                              lat = "null";
+                                                              lat = "location not get";
                                                             });
                                                           }
 
                                                           if (long == null){
 
                                                             setState(() {
-                                                              long = "null";
+                                                              long = "location not get";
                                                             });
 
                                                           }
-
-
                                                           if (city == null){
 
                                                             setState(() {
-                                                              city = "null";
+                                                              city = "location not get";
                                                             });
 
                                                           }
-
 
                                                           if (address == null){
-
                                                             setState(() {
-                                                              address = "null";
+                                                              address = "location not get";
                                                             });
 
                                                           }
-
 
                                                           if (postcode == null){
 
                                                             setState(() {
-                                                              postcode = "null";
+                                                              postcode = "location not get";
                                                             });
 
                                                           }
@@ -3445,6 +3427,8 @@ class _MobileRechargeState extends State<MobileRecharge>
       print(e);
     }
   }
+
+
 }
 
 class PlansWidget extends StatelessWidget {

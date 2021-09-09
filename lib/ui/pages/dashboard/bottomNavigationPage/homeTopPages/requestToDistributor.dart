@@ -71,7 +71,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
   bool paymentwalletbank = false;
 
   bool _isloading = false;
-
+  bool btnclick = true;
 
   String roll = "Distributor";
   String roll1 = "Retailer";
@@ -203,7 +203,10 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
 
       if (response.statusCode == 200) {
 
-        _isloading = false;
+        setState(() {
+          _isloading = false;
+          btnclick = true;
+        });
 
         var data = json.decode(response.body);
        var  status = data["Response"];
@@ -999,7 +1002,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed: () {
+                    onPressed: btnclick == false ? null :() {
 
                       setState(() {
                         _isloading = true;

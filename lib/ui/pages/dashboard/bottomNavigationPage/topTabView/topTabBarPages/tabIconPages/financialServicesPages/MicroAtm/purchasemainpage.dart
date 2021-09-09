@@ -41,6 +41,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
   Position _currentPosition;
   String _currentAddress = "";
+  bool btnclick = true;
 
   Future<void> vm30activiation() async {
 
@@ -125,6 +126,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
           setState(() {
             _isloading = false;
+            btnclick = true;
           });
           _credoLpogin(false);
           /*Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => CredoPay()));
@@ -306,10 +308,11 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
-                            onPressed:()async{
+                            onPressed:btnclick == false ? null :()async{
 
                               setState(() {
                                 _isloading = true;
+                                btnclick = false;
                               });
 
                               var uuid = Uuid();
@@ -327,6 +330,43 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               androidid = androidDeviceInfo.androidId;
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
+
+                              if(lat == null){
+
+                                setState(() {
+                                  lat = "location not get";
+                                });
+                              }
+
+                              if (long == null){
+
+                                setState(() {
+                                  long = "location not get";
+                                });
+
+                              }
+                              if (city == null){
+
+                                setState(() {
+                                  city = "location not get";
+                                });
+
+                              }
+
+                              if (address == null){
+                                setState(() {
+                                  address = "location not get";
+                                });
+
+                              }
+
+                              if (postcode == null){
+
+                                setState(() {
+                                  postcode = "location not get";
+                                });
+
+                              }
 
 
                               Apitransitionsencrypt(

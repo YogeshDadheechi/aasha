@@ -122,6 +122,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
         setState(() {
           _isloading = false;
+          btnclick = true;
         });
 
         var data = json.decode(response.body);
@@ -206,6 +207,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
       setState(() {
         _isloading = false;
+        btnclick = true;
       });
 
       var data = json.decode(response.body);
@@ -882,6 +884,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkaadhar(aadharcard.text);
@@ -891,6 +894,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                               setState(() {
                                 _isloading = true;
                                 _validate = false;
+                                btnclick = false;
                               });
 
                               checkpannumr(pancard.text);
@@ -919,6 +923,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                             setState(() {
                               _isloading = true;
                               _validate = false;
+                              btnclick = false;
                             });
 
                             sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
@@ -1112,35 +1117,37 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       if(lat == null){
 
         setState(() {
-          lat = prefs.getString('lat2');
+          lat = "location not get";
         });
+      }
 
-      }else if(long == null){
+      if (long == null){
 
         setState(() {
-          long = prefs.getString('long2');
+          long = "location not get";
         });
 
-      }else if(city == null){
+      }
+      if (city == null){
 
         setState(() {
-          city = prefs.getString('city2');
+          city = "location not get";
         });
 
+      }
 
-      }else if (address == null){
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
+      if (postcode == null){
 
         setState(() {
-          address = prefs.getString('add2');
+          postcode = "location not get";
         });
-
-
-      }else if (postcode == null){
-
-        setState(() {
-          postcode = prefs.getString('post2');
-        });
-
 
       }
 

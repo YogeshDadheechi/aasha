@@ -16,6 +16,7 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
 
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
     <uses-feature android:name="android.hardware.usb.host" />
 
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
@@ -24,7 +25,9 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /> <!-- <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" /> -->
     <uses-permission android:name="android.permission.BATTERY_STATS" />
 
-    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+
+
+
 
     <application
         android:icon="@mipmap/ic_launcher"
@@ -32,11 +35,6 @@
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:label="newaashaflutter">
-        <activity android:name=".AepsActivity"></activity>
-        <activity
-            android:name=".AadharScanActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateAlwaysHidden" />
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"

@@ -102,13 +102,18 @@ class _RToRFundState extends State<RToRFund> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+      setState(() {
+        btnclick = true;
+        _isloading = false;
+      });
+
 
       var data1 = json.decode(response.body);
       var status = data1["Response"];
       var msz = data1["Message"];
 
       if (status == "Success") {
+
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -120,7 +125,7 @@ class _RToRFundState extends State<RToRFund> {
                 icon: Icons.check_circle,
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Account()));
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
                 },
               );
             });
@@ -486,6 +491,7 @@ class _RToRFundState extends State<RToRFund> {
                     setState(() {
                       _validate = false;
                       _isloading = true;
+                      btnclick = false;
                     });
 
                     final prefs = await SharedPreferences.getInstance();

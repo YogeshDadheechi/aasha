@@ -627,41 +627,36 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   if(lat == null){
 
                                     setState(() {
-                                      lat = "null";
+                                      lat = "location not get";
                                     });
                                   }
 
                                   if (long == null){
 
                                     setState(() {
-                                      long = "null";
+                                      long = "location not get";
                                     });
 
                                   }
-
-
                                   if (city == null){
 
                                     setState(() {
-                                      city = "null";
+                                      city = "location not get";
                                     });
 
                                   }
-
 
                                   if (address == null){
-
                                     setState(() {
-                                      address = "null";
+                                      address = "location not get";
                                     });
 
                                   }
-
 
                                   if (postcode == null){
 
                                     setState(() {
-                                      postcode = "null";
+                                      postcode = "location not get";
                                     });
 
                                   }

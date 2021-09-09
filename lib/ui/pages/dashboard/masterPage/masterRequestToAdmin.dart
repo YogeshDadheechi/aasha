@@ -71,6 +71,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
   bool paymentwalletbank = false;
 
   bool _isloading = false;
+  bool btnclick = true;
 
   String roll = "Admin";
   String roll1 = "Dealer";
@@ -197,7 +198,11 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
 
     if (response.statusCode == 200) {
 
-      _isloading = false;
+
+      setState(() {
+        _isloading = false;
+        btnclick = true;
+      });
 
       var data = json.decode(response.body);
       var  status = data["Response"];
@@ -974,7 +979,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed: () async{
+                    onPressed: btnclick == false ? null : () async{
 
                       setState(() {
 

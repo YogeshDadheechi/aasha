@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -288,6 +289,72 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
     } else {
       throw Exception('Failed to load themes');
+    }
+  }
+
+
+  Future<void> heavyRequest(String optName,String optNumber) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/DTH_Heavy_request", {
+      "optname": optName,
+      "mobileno":optNumber,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      String data = json.decode(response.body);
+      String alfa = data.replaceAll('"', '');
+
+      if (alfa == "OK") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description:"Heavy Request Success!!",
+                title: "OK",
+                icon: Icons.check_circle,
+                onpress: () => Navigator.of(context).pop(),
+
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Heavy Request Failed!!",
+                title: "NOT OK",
+                icon: Icons.dangerous,
+                onpress: () {
+
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+      }
+
+
+
+
+      setState(() {
+
+      });
+    } else {
+      throw Exception('Failed');
     }
   }
 
@@ -961,6 +1028,44 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
 
                                       ],
+                                    ),
+                                    Visibility(
+                                      visible: items[index]["operator_type"] == "DTH" && items[index]["Status"] == "SUCCESS"?true:false,
+                                      child: Row(
+                                        crossAxisAlignment:CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text("Heavy Request",textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
+                                                  SizedBox(height: 2,),
+                                                  IconButton(
+                                                    onPressed: (){
+                                                      String opeStatus = items[index]["Status"];
+                                                      if(opeStatus == "SUCCESS"){
+
+                                                        String opeConsumer = items[index]["Operator_name"];
+                                                        String opeNumber = items[index]["Recharge_number"];
+                                                        heavyRequest(opeConsumer, opeNumber);
+
+                                                      }
+
+                                                    },
+                                                    icon: Icon(Icons.refresh,color: SecondaryColor,),
+                                                  ),
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+
+
+                                        ],
+                                      ),
                                     ),
 
 

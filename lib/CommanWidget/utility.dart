@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/testing.dart';
 
 class Utility extends StatelessWidget {
   @override

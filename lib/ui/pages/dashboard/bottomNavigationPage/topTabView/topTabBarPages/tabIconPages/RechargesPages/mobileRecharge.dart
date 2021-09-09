@@ -5,7 +5,6 @@ import 'dart:io';
 
 import 'package:contact_picker/contact_picker.dart';
 import 'package:device_info/device_info.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -66,17 +65,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   Position _currentPosition;
 
   Timer timer;
-  final FirebaseAnalytics _firebaseAnalytics = FirebaseAnalytics();
-
-  String netname,
-      ipadd,
-      modelname,
-      androidid,
-      lat,
-      long,
-      city,
-      address,
-      postcode;
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
   var status, msz;
 
   List statesList;

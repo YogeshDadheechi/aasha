@@ -362,6 +362,8 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                           style: TextStyle(
                             fontSize: 14,
                           ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
                         SizedBox(width: 5,),
                         Text("\u{20B9} " + balance,
@@ -499,7 +501,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                       SizedBox(height: 5,),
                       ChargeInfoText(
                         text: getTranslated(context, 'Rupay Card'),
-                        text3: Text("Free"),
+                        text3: Text(getTranslated(context, 'Free')),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(

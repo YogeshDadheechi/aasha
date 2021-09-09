@@ -103,6 +103,9 @@ flutter:
     - assets/language/fr.json
     - assets/language/hi.json
     - assets/language/mr.json
+    - assets/language/gu.json
+    - assets/language/ta.json
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

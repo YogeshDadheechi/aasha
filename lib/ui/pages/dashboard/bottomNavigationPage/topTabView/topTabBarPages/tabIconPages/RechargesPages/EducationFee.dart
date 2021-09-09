@@ -12,6 +12,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/localization/demo_localization.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
@@ -79,6 +80,7 @@ class EducationState extends State<EducationPage> {
   String disid,stateid;
   String Educationoptcode,duedate,rechargeamnt,customerstatus,balance;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+
 
 
   Future<void> statelist() async {
@@ -411,7 +413,6 @@ class EducationState extends State<EducationPage> {
 
   String key1,key2,key3;
   var keytyp,keytyp2,keytyp3;
-  
 
   void statedialog(){
     showDialog(
@@ -1208,8 +1209,12 @@ class EducationState extends State<EducationPage> {
     statelist();
   }
 
+
   @override
   Widget build(BuildContext context) {
+    setState(() {
+
+    });
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',

@@ -152,144 +152,155 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      insetPadding:  EdgeInsets.only(left:18.0,right: 18,top: 15,bottom: 15),
-      clipBehavior: Clip.antiAliasWithSaveLayer,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-      elevation: 1.0,
-      backgroundColor: Colors.transparent,
-      child: Stack(
-        fit:StackFit.loose ,
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: 0),
-            decoration: new BoxDecoration(
-              color: TextColor,
-              shape: BoxShape.rectangle,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  color: TextColor,
-                  blurRadius: 1.0,
-                  offset: const Offset(0.0, 0.0),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min, // To make the card compact
-              children:[
-                Container(
-                  padding: EdgeInsets.only(top: 10,bottom: 10),
-                  color: PrimaryColor,
-                  child: Column(
-                    children: [
-                      CircleAvatar(
-                          backgroundColor: PrimaryColor,
-                          radius: 40,
-                          child: Icon(widget.icon,size: 90,color: TextColor,)
-                      ),
-                      SizedBox(height: 15,),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            widget.title,
-                            style: TextStyle(
-                              color: TextColor,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8,)
-                    ],
+    return Flexible(
+      child: Dialog(
+        insetPadding:  EdgeInsets.only(left:18.0,right: 18,top: 15,bottom: 15),
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        elevation: 1.0,
+        backgroundColor: Colors.transparent,
+        child: Stack(
+          fit:StackFit.loose ,
+          children: [
+            Container(
+              margin: EdgeInsets.only(top: 0),
+              decoration: new BoxDecoration(
+                color: TextColor,
+                shape: BoxShape.rectangle,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: TextColor,
+                    blurRadius: 1.0,
+                    offset: const Offset(0.0, 0.0),
                   ),
-                ),
-                Container(
-                  color: PrimaryColor.withOpacity(0.1),
-                  padding: EdgeInsets.only(left: 10,right: 10,bottom: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 10,),
-                      Text(
-                        widget.description,
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 14.0,
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min, // To make the card compact
+                children:[
+                  Container(
+                    padding: EdgeInsets.only(top: 10,bottom: 10),
+                    color: PrimaryColor,
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                            backgroundColor: PrimaryColor,
+                            radius: 40,
+                            child: Icon(widget.icon,size: 90,color: TextColor,)
                         ),
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                              widget.description0,
-                              textAlign: TextAlign.right,
-                              style:widget.textStyle
-                          ),
-                        ],
-                      ),
-                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
-                      Text(
-                        widget.description1,
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 14.0,
-                        ),
-                      ),
-                      Text(
-                          widget.description01,
-                          textAlign: TextAlign.left,
-                          style: widget.textStyle
-                      ),
-                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
-                      Text(
-                        widget.description2,
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 14.0,
-                        ),
-                      ),
-                      Text(
-                          widget.description02,
-                          textAlign: TextAlign.right,
-                          style: widget.textStyle
-                      ),
-                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
-                      SizedBox(height: 5.0),
-                      Align(
-                        alignment: Alignment.center,
-                        // ignore: deprecated_member_use
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
+                        SizedBox(height: 15,),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            // ignore: deprecated_member_use
-                            FlatButton(
-                              color: widget.buttonColor1,
-                              onPressed: widget.onpress,
-                              child: Text(widget.buttonText1,style: TextStyle(color: TextColor,fontSize: 18),),
-                            ),
-                            SizedBox(width: 10,),
-                            // ignore: deprecated_member_use
-                            FlatButton(
-                              color: widget.buttonColor,
-                              onPressed:widget.onpress2,
-                              child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
+                            Flexible(
+                              child: Text(
+                                widget.title,
+                                style: TextStyle(
+                                  color: TextColor,
+                                  fontSize: 20.0,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.clip,
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                        SizedBox(height: 8,)
+                      ],
+                    ),
                   ),
-                )
-              ],
+                  Container(
+                    color: PrimaryColor.withOpacity(0.1),
+                    padding: EdgeInsets.only(left: 10,right: 10,bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 10,),
+                        Text(
+                          widget.description,
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            fontSize: 14.0,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                                widget.description0,
+                                textAlign: TextAlign.right,
+                                style:widget.textStyle
+                            ),
+                          ],
+                        ),
+                        Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                        Text(
+                          widget.description1,
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            fontSize: 14.0,
+                          ),
+                        ),
+                        Text(
+                            widget.description01,
+                            textAlign: TextAlign.left,
+                            style: widget.textStyle
+                        ),
+                        Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                        Text(
+                          widget.description2,
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            fontSize: 14.0,
+                          ),
+                        ),
+                        Text(
+                            widget.description02,
+                            textAlign: TextAlign.right,
+                            style: widget.textStyle
+                        ),
+                        Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                        SizedBox(height: 5.0),
+                        Align(
+                          alignment: Alignment.center,
+                          // ignore: deprecated_member_use
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              // ignore: deprecated_member_use
+                              FlatButton(
+                                color: widget.buttonColor1,
+                                onPressed: widget.onpress,
+                                child: Text(widget.buttonText1,style: TextStyle(color: TextColor,fontSize: 18),),
+                              ),
+                              SizedBox(width: 10,),
+                              // ignore: deprecated_member_use
+                              Flexible(
+                                child: FlatButton(
+                                  color: widget.buttonColor,
+                                  onPressed:widget.onpress2,
+                                  child: Text(widget.buttonText,
+                                    style: TextStyle(color: TextColor,fontSize: 18),
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

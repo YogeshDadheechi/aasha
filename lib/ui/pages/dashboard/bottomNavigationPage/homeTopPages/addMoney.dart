@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/Languages/language.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/paymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
@@ -352,12 +353,14 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.only(top: 10),
-                  child: Center(
-                      child: Text(
-                        getTranslated(context, 'Add Main Wallet'),
-                        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-                      )),
+                  margin: EdgeInsets.only(top: 10,left: 10,right: 10),
+                  alignment: Alignment.center,
+                  child: Text(
+                    getTranslated(context, 'Add Main Wallet'),
+                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
                 ),
                 Container(
                   margin: EdgeInsets.only(top: 10),
@@ -365,10 +368,15 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          getTranslated(context, 'Available Main Wallet Balance'),
-                          style: TextStyle(
-                            fontSize: 14,
+                        Container(
+                          width:200,
+                          child: Text(
+                            getTranslated(context, 'Available Main Wallet Balance'),
+                            style: TextStyle(
+                              fontSize: 14,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
                           ),
                         ),
                         SizedBox(width: 5,),
@@ -507,7 +515,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                       SizedBox(height: 5,),
                       ChargeInfoText(
                         text:getTranslated(context, 'Rupay Card'),
-                        text3: Text(getTranslated(context, 'Free')),
+                        text3: Text(getTranslated(context, 'Free'),overflow: TextOverflow.ellipsis,),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(
@@ -557,7 +565,7 @@ class _ChargeInfoTextState extends State<ChargeInfoText> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(widget.text)),
+        Expanded(child: Text(widget.text,overflow: TextOverflow.ellipsis,maxLines: 1,),),
         Container(
           alignment: Alignment.centerRight,
           width: 60,

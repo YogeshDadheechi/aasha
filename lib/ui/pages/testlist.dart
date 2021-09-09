@@ -1,11 +1,12 @@
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerDayBook.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import '../../main.dart';
 import 'Languages/language.dart';
 import 'Languages/localization/language_constants.dart';
+import 'dashboard/DealerMainPage.dart';
 
 class HomePage extends StatefulWidget {
   final int id;
@@ -26,9 +27,15 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final GlobalKey<FormState> _key = GlobalKey<FormState>();
 
+   Locale _locale;
+
+
   void _changeLanguage(Language language) async {
-    Locale _locale = await setLocale(language.languageCode);
+     _locale = await setLocale(language.languageCode);
+    print(_locale);
     MyApp.setLocale(context, _locale);
+
+
   }
 
   TextEditingController _textController = TextEditingController();
@@ -36,177 +43,277 @@ class _HomePageState extends State<HomePage> {
 
   List lang = Language.languageList();
 
+  void didChangeDependencies() {
+    getLocale().then((locale) {
+      setState(() {
 
-  String language = "";
+        this._locale = locale;
+      });
+    });
+    super.didChangeDependencies();
+  }
+
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    setState(() {
+      didChangeDependencies();
+    });
+
+  }
+
 
 
   @override
   Widget build(BuildContext context) {
     print(lang);
+    print(_locale.languageCode);
+    setState(() {
+
+    });
     return Scaffold(
       backgroundColor: TextColor,
       body: SafeArea(
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: DropdownButton<Language>(
-                underline: SizedBox(),
-                hint: Text(getTranslated(context, 'change_language')),
-                onChanged: (Language language) {
-                  _changeLanguage(language);
-                },
-                items: Language.languageList().map<DropdownMenuItem<Language>>(
-                      (e) => DropdownMenuItem<Language>(
-                    value: e,
+        child: Column(
+            children: [
+              Container(
+                height: 39,
+                color: PrimaryColor,
+                child: Stack(
+                  fit: StackFit.expand,
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Text(
+                            getTranslated(context, 'Select Your Language'),
+                              style: TextStyle(color: Colors.white,fontSize: 18),
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                          ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                        child: BackButton(
+                      color: SecondaryColor,
+                    ))
+                  ],
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.only(top: 5),
+                margin: EdgeInsets.only(left: 15,right: 15,top: 5,bottom: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(getTranslated(context, 'Selected Language'),overflow: TextOverflow.ellipsis,maxLines: 1,),
+                    Text(_locale.languageCode== "hi"? getTranslated(context, 'hindi'):
+                    _locale.languageCode== "mr"? getTranslated(context, 'Marathi'):
+                    _locale.languageCode== "gu"? getTranslated(context, 'Gujarati'):
+                    _locale.languageCode== "ta"? getTranslated(context, 'Tamil'):getTranslated(context, 'English')),
+                  ],
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 3),
+                decoration: BoxDecoration(
+                  color: PrimaryColor.withOpacity(0.05),
+                ),
+
+                child: FlatButton(
+                  splashColor: Colors.transparent,
+                  hoverColor:Colors.transparent,
+                  focusColor:Colors.transparent,
+                  color:Colors.transparent,
+                  highlightColor:Colors.transparent,
+                  onPressed: (){
+                    setState(() {
+                    });
+                    _changeLanguage(lang[0]);
+
+                  },
+                  child:Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: <Widget>[
-                        Text(e.name)
+                      children: [
+                        Container(
+                            height: 20,
+                            width: 20,
+                            child:_locale.languageCode == "en" ?Icon(Icons.check_box,color: Colors.red,):
+                            Icon(Icons.check_box_outline_blank)
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(child: Text("English")),
                       ],
                     ),
-                  ),
-                )
-                    .toList(),
+                  ) ,
+                ),
               ),
-            ),
-          ],
-        ),
-        /*Column(
-          children: [
-            FlatButton(
-              onPressed: (){
-                setState(() {
+              Container(
+                margin: EdgeInsets.only(top: 3),
+                decoration: BoxDecoration(
+                color: PrimaryColor.withOpacity(0.05),
+              ),
 
-                  language = "English";
-                });
-                _changeLanguage(lang[0]);
+                child: FlatButton(
+                  splashColor: Colors.transparent,
+                  hoverColor:Colors.transparent,
+                  focusColor:Colors.transparent,
+                  color:Colors.transparent,
+                  highlightColor:Colors.transparent,
+                  onPressed: (){
 
-              },
-              child:Container(
-                margin: EdgeInsets.only(left: 10, right: 10),
-                child: Row(
-                  children: [
-                    Container(
-                      height: 20,
-                      width: 20,
-                      child:language == "English"? Icon(Icons.check):Text(""),
+                    setState(() {
+                    });
+                    _changeLanguage(lang[1]);
+                  },
+                  child:Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                            height: 20,
+                            width: 20,
+                            child: _locale.languageCode == "hi" ? Icon(Icons.check_box,color: Colors.red,):
+                            Icon(Icons.check_box_outline_blank)
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(child: Text("Hindi")),
+                      ],
                     ),
-                    SizedBox(
-                      width: 20,
-                    ),
-                    Expanded(child: Text("English")),
-                  ],
+                  ) ,
                 ),
-              ) ,
-            ),
-            FlatButton(
-              onPressed: (){
-
-                setState(() {
-                  language = "हिंदी";
-                });
-                _changeLanguage(lang[1]);
-              },
-              child:Container(
-                margin: EdgeInsets.only(left: 10, right: 10),
-                child: Row(
-                  children: [
-                    Container(
-                      height: 20,
-                      width: 20,
-                      child: language == "हिंदी" ? Icon(Icons.check):Text(""),
-                    ),
-                    SizedBox(
-                      width: 20,
-                    ),
-                    Expanded(child: Text("हिंदी")),
-                  ],
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 3),
+                decoration: BoxDecoration(
+                  color: PrimaryColor.withOpacity(0.05),
                 ),
-              ) ,
-            ),
-            FlatButton(
-              onPressed: (){
 
-                setState(() {
-                  language = "मराठी";
-                });
-                _changeLanguage(lang[2]);
-              },
-              child:Container(
-                margin: EdgeInsets.only(left: 10, right: 10),
-                child: Row(
-                  children: [
-                    Container(
-                      height: 20,
-                      width: 20,
-                      child: language == "मराठी" ? Icon(Icons.check):Text(""),
-                    ),
-                    SizedBox(
-                      width: 20,
-                    ),
-                    Expanded(child: Text("मराठी")),
-                  ],
-                ),
-              ) ,
-            ),
-          ],
-        )*/
+                child: FlatButton(
+                  splashColor: Colors.transparent,
+                  hoverColor:Colors.transparent,
+                  focusColor:Colors.transparent,
+                  color:Colors.transparent,
+                  highlightColor:Colors.transparent,
+                  onPressed: (){
 
-        /*ListView.builder(
-          itemCount: lang.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Container(
-              margin: EdgeInsets.only(left: 10,right: 10,top: 5),
-              child:FlatButton(
-                onPressed: (){
-                  _changeLanguage(lang[index]);
-                  test=true;
-                },
-                child:Container(
-                  margin: EdgeInsets.only(left: 10, right: 10),
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 20,
-                        width: 20,
-                        child: test ? Icon(Icons.check):Text("")
-                      ),
-                      SizedBox(
-                        width: 20,
-                      ),
-                      Expanded(child: Text(lang[index]))
-                    ],
-                  ),
-                ) ,
-              )
-              */
-        /* GestureDetector(
-                onTap: () {
-                  _changeLanguage(lang[index]);
-                },
-                child: Container(
-                  margin: EdgeInsets.only(left: 10, right: 10),
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 20,
-                        width: 20,
-                        child: Icon(Icons.check),
-                      ),
-                      SizedBox(
-                        width: 20,
-                      ),
-                      Expanded(child: Text(lang[index].name))
-                    ],
-                  ),
+                    setState(() {
+                    });
+                    _changeLanguage(lang[2]);
+                  },
+                  child:Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                            height: 20,
+                            width: 20,
+                            child: _locale.languageCode == "mr" ? Icon(Icons.check_box,color: Colors.red,):
+                            Icon(Icons.check_box_outline_blank)
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(child: Text("Marathi")),
+                      ],
+                    ),
+                  ) ,
                 ),
-              )*/
-        /*,
-            );
-          },
-        ),*/
-      ),
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 3),
+                decoration: BoxDecoration(
+                  color: PrimaryColor.withOpacity(0.05),
+                ),
+
+                child: FlatButton(
+                  splashColor: Colors.transparent,
+                  hoverColor:Colors.transparent,
+                  focusColor:Colors.transparent,
+                  color:Colors.transparent,
+                  highlightColor:Colors.transparent,
+                  onPressed: (){
+
+                    setState(() {
+                    });
+                    _changeLanguage(lang[3]);
+                  },
+                  child:Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                            height: 20,
+                            width: 20,
+                            child: _locale.languageCode == "gu" ? Icon(Icons.check_box,color: Colors.red,):
+                            Icon(Icons.check_box_outline_blank)
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(child: Text("Gujarati")),
+                      ],
+                    ),
+                  ) ,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 3),
+                decoration: BoxDecoration(
+                  color: PrimaryColor.withOpacity(0.05),
+                ),
+
+                child: FlatButton(
+                  splashColor: Colors.transparent,
+                  hoverColor:Colors.transparent,
+                  focusColor:Colors.transparent,
+                  color:Colors.transparent,
+                  highlightColor:Colors.transparent,
+                  onPressed: (){
+
+                    setState(() {
+
+                    });
+                    _changeLanguage(lang[4]);
+                  },
+                  child:Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                            height: 20,
+                            width: 20,
+                            child: _locale.languageCode == 'ta' ? Icon(Icons.check_box,color: Colors.red,):
+                            Icon(Icons.check_box_outline_blank)
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(child: Text("Tamil")),
+                      ],
+                    ),
+                  ) ,
+                ),
+              ),
+            ],
+          ),
+
+
+
+    )
     );
   }
 }

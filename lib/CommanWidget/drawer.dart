@@ -182,7 +182,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image: NetworkImage(
-                                            "https://test.vastwebindia.com/" + dpPicture,scale: 1),
+                                            "http://test.vastwebindia.com/" + dpPicture,scale: 1),
                                       ),
                                     ),
 
@@ -240,7 +240,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.support_agent,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Care & Support'),
+                                  child: Text(getTranslated(context, 'Care & Support'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -262,7 +262,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.comment_outlined,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Complain Chat'),
+                                  child: Text(getTranslated(context, 'Complain Chat'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -284,7 +284,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.today_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Bank Holidays'),
+                                  child: Text(getTranslated(context, 'Bank Holidays'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -307,7 +307,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.notification_important_outlined,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text("Notifications",
+                                  child: Text(getTranslated(context, 'Notifications'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -331,7 +331,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.share,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Share Apk Link'),
+                                  child: Text(getTranslated(context, 'Share Apk Link'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -354,7 +354,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.apartment,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Company Info'),
+                                  child: Text(getTranslated(context, 'Company Info'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -377,7 +377,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.account_box,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Distributor'),
+                                  child: Text(getTranslated(context, 'Distributor'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -399,7 +399,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.local_library_sharp,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'App Language'),
+                                  child: Text(getTranslated(context, 'App Language'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -422,7 +422,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.miscellaneous_services,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Login Setting'),
+                                  child: Text(getTranslated(context, 'Login Setting'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -446,6 +446,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text(getTranslated(context, 'Login History'),
+                                    overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),
@@ -472,7 +473,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Icon(Icons.power_settings_new,color: SecondaryColor,),
                                 SizedBox(width: 14,),
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Logout APP'),
+                                  child: Text(getTranslated(context, 'Logout APP'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

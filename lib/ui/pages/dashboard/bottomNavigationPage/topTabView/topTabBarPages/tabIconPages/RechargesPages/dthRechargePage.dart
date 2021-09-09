@@ -503,7 +503,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                             visible: textButton1,
                             child: SizedBox(
                                 height: 10,
-                                width: 75,
+                                width: 79,
                                 child: Container(
                                     margin: EdgeInsets.only(
                                         top: 10, left: 10, right: 10, bottom: 10),

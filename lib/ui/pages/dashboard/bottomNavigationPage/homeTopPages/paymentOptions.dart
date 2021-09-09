@@ -735,6 +735,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                           color: TextColor,
                                           fontSize: 12
                                       ),
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
@@ -978,7 +980,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Request Distributor'),style: style,textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,maxLines: 1,),
+                                      Text(getTranslated(context, 'Request Distributor'),style: style,textAlign: TextAlign.center,),
                                     ],
                                   ),
                                 ),

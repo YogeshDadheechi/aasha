@@ -932,6 +932,10 @@ class _AepsmainState extends State<Aepsmain> {
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
     return AppBarWidget(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aeps.png',

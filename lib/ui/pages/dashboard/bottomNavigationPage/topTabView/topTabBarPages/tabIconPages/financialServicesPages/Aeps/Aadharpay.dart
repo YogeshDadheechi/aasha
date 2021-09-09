@@ -245,6 +245,11 @@ class _AadharpayState extends State<Aadharpay> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
+
       var dataa = json.decode(response.body);
       debugPrint('dffaasha$dataa');
       var result = dataa["RESULT"].toString();
@@ -287,6 +292,7 @@ class _AadharpayState extends State<Aadharpay> {
     }
   }
 
+
   @override
   void initState() {
     super.initState();
@@ -301,6 +307,7 @@ class _AadharpayState extends State<Aadharpay> {
     _getPorts();
 
   }
+
 
   void funt(){
 
@@ -404,9 +411,9 @@ class _AadharpayState extends State<Aadharpay> {
         'namee': consumername.text,
         'banknam' : bankname,
         'bankid':bankid,
-        'lat' : lat,
-        'long' : long,
-        'address' : address,
+        'lat' : "lat",
+        'long' : "long",
+        'address' : "address",
         'imei' : imei,
         'otp' : otp,
         'date': datee
@@ -481,10 +488,6 @@ class _AadharpayState extends State<Aadharpay> {
     print(response);
 
     if (response.statusCode == 200) {
-
-      setState(() {
-        _isloading = false;
-      });
 
       var data = json.decode(response.body);
       var status = data["status"];
@@ -634,7 +637,6 @@ class _AadharpayState extends State<Aadharpay> {
           sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
     }
   }
-
 
   void aepsbanklistdialog(){
     showDialog(
@@ -992,6 +994,10 @@ class _AadharpayState extends State<Aadharpay> {
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
 
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
@@ -1602,6 +1608,8 @@ class _AadharpayState extends State<Aadharpay> {
         address = place.street;
 
       });
+
+
       if(lat == null){
 
         setState(() {
@@ -1609,20 +1617,20 @@ class _AadharpayState extends State<Aadharpay> {
         });
       }
 
-      if (long == null){
+      if(long == null){
 
         setState(() {
           long = "location not get";
         });
-
       }
 
-      if (address == null){
+      if(address == null){
+
         setState(() {
           address = "location not get";
         });
-
       }
+
 
 
     } catch (e) {

@@ -892,6 +892,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   Widget build(BuildContext context) {
 
+    setState(() {
+      getCurrentLocation();
+    });
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 

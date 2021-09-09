@@ -194,7 +194,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
 
   final snackBar = SnackBar(
-    content: Text('Amount Should be equal or more then \u{20B9} 201 !',style: TextStyle(color: Colors.yellowAccent),),
+    content: Text('Amount Should be between \u{20B9} 201 To \u{20B9} 10000',style: TextStyle(color: Colors.yellowAccent),),
   );
 
   @override
@@ -212,6 +212,10 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
   @override
   Widget build(BuildContext context) {
+
+    setState(() {
+      getCurrentLocation();
+    });
     return WillPopScope(child: Material(
       child: SafeArea(
         child: Scaffold(
@@ -323,7 +327,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
                             int amnt = int.parse(amount.text);
 
-                            if(amount.text == "" || amnt <= 200){
+                            if(amount.text == "" || amnt <= 200 || amnt >10001){
 
                               setState(() {
                                 _validate = true;
@@ -558,35 +562,37 @@ class _MatmMainPageState extends State<MatmMainPage> {
       if(lat == null){
 
         setState(() {
-          lat = prefs.getString('lat2');
+          lat = "location not get";
         });
+      }
 
-      }else if(long == null){
+      if (long == null){
 
         setState(() {
-          long = prefs.getString('long2');
+          long = "location not get";
         });
 
-      }else if(city == null){
+      }
+      if (city == null){
 
         setState(() {
-          city = prefs.getString('city2');
+          city = "location not get";
         });
 
+      }
 
-      }else if (address == null){
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+
+      }
+
+      if (postcode == null){
 
         setState(() {
-          address = prefs.getString('add2');
+          postcode = "location not get";
         });
-
-
-      }else if (postcode == null){
-
-        setState(() {
-          postcode = prefs.getString('post2');
-        });
-
 
       }
 

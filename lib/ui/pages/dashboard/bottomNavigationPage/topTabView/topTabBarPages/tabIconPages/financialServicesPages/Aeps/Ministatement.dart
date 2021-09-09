@@ -963,6 +963,9 @@ class _MinistatementState extends State<Ministatement> {
   @override
   Widget build(BuildContext context) {
 
+    setState(() {
+      getCurrentLocation();
+    });
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 

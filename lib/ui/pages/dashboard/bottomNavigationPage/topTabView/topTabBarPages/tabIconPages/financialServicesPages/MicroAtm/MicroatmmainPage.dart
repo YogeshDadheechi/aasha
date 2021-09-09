@@ -226,47 +226,65 @@ class _MatmMainPageState extends State<MatmMainPage> {
                     color:PrimaryColor.withOpacity(0.9),),
                   child:Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(top: 0),
-                        child: IconButton(
-                          onPressed:(){
-                            Navigator.pushReplacement(
-                              context,
-                              PageRouteBuilder(
-                                pageBuilder: (context, animation1, animation2) => Dashboard(),
-                                transitionDuration: Duration(seconds: 0),
-                              ),);
-                          },
-                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
+                      Expanded(
+                        child: Container(
+                          child: Container(
+                            child: Container(
+                              child: Stack(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        alignment: Alignment.center,
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 120,
+                                              width: 120,
+                                              padding: const EdgeInsets.all(20),
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    width: 1,
+                                                    color: TextColor,
+                                                  ),
+                                                  borderRadius: const BorderRadius.all(
+                                                    const Radius.circular(100),
+                                                  ),
+                                                  color: TextColor
+                                              ),
+                                              child: Image.asset('assets/pngImages/atm-machine.png'),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Micro ATM'),style: TextStyle(color: TextColor,fontSize: 18,),)
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    child: IconButton(
+                                      onPressed:(){
+                                        Navigator.pushReplacement(
+                                          context,
+                                          PageRouteBuilder(
+                                            pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                            transitionDuration: Duration(seconds: 0),
+                                          ),);
+                                      },
+                                      icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
-                        ),
-                      ),
-                      Container(
-                        alignment: Alignment.center,
-                        margin: EdgeInsets.only(left: 75),
-                        child: Column(
-                          children: [
-                            Container(
-                              height: 120,
-                              width: 120,
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 1,
-                                    color: TextColor,
+                                    ),
                                   ),
-                                  borderRadius: const BorderRadius.all(
-                                    const Radius.circular(100),
-                                  ),
-                                  color: TextColor
+
+                                ],
                               ),
-                              child: Image.asset('assets/pngImages/atm-machine.png'),
                             ),
-                            SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Micro ATM'),style: TextStyle(color: TextColor,fontSize: 18,),)
-                          ],
+                          ),
                         ),
                       ),
                     ],
@@ -430,35 +448,35 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      // decoration: BoxDecoration(
-                      //   color: PrimaryColor.withOpacity(0.2),
-                      //   borderRadius: BorderRadius.circular(5)
-                      // ),
+                      width: 200,
                       margin: EdgeInsets.only(left: 10),
                       padding: EdgeInsets.only(top: 3,bottom: 3,left: 5,right: 5),
                       alignment: Alignment.centerLeft,
-                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 16,fontWeight: FontWeight.w500),overflow: TextOverflow.ellipsis,),
                     ),
-                    GestureDetector(
-                      onTap: (){
-                        Navigator.pushReplacement(
-                          context,
-                          PageRouteBuilder(
-                            pageBuilder: (context, animation1, animation2) => CashatposPage(),
-                            transitionDuration: Duration(seconds: 0),
-                          ),);
-                      },
-                      child: Container(
-                          margin: EdgeInsets.only(right: 10),
-                          padding: EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(3),
-                              border: Border.all(
-                                  color: SecondaryColor
-                              ),
-                              color: TextColor
-                          ),
-                          child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor))
+                    Container(
+                      child: GestureDetector(
+                        onTap: (){
+                          Navigator.pushReplacement(
+                            context,
+                            PageRouteBuilder(
+                              pageBuilder: (context, animation1, animation2) => CashatposPage(),
+                              transitionDuration: Duration(seconds: 0),
+                            ),);
+                        },
+                        child: Container(
+                            width: 100,
+                            margin: EdgeInsets.only(right: 10),
+                            padding: EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(3),
+                                border: Border.all(
+                                    color: SecondaryColor
+                                ),
+                                color: TextColor
+                            ),
+                            child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor),overflow: TextOverflow.ellipsis,)
+                        ),
                       ),
                     )
                   ],

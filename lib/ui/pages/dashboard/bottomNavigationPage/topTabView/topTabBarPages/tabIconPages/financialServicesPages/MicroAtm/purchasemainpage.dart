@@ -215,47 +215,69 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(top: 0),
-                        child: IconButton(
-                          onPressed:(){
-                            Navigator.pushReplacement(
-                              context,
-                              PageRouteBuilder(
-                                pageBuilder: (context, animation1, animation2) => Dashboard(),
-                                transitionDuration: Duration(seconds: 0),
-                              ),);
-                          },
-                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
+                      Expanded(
+                        child: Container(
+                          child: Container(
+                            child: Container(
+                              child: Stack(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        alignment: Alignment.center,
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 120,
+                                              width: 120,
+                                              padding: const EdgeInsets.all(20),
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    width: 1,
+                                                    color: TextColor,
+                                                  ),
+                                                  borderRadius: const BorderRadius.all(
+                                                    const Radius.circular(100),
+                                                  ),
+                                                  color: TextColor
+                                              ),
+                                              child: Image.asset('assets/pngImages/Pos.png'),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Purchase'),style: TextStyle(color: TextColor,fontSize: 18,),)
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    child: Container(
+                                        width: 80,alignment: Alignment.centerLeft,
+                                        child: IconButton(
+                                          onPressed:(){
+                                            Navigator.pushReplacement(
+                                              context,
+                                              PageRouteBuilder(
+                                                pageBuilder: (context, animation1, animation2) => Dashboard(),
+                                                transitionDuration: Duration(seconds: 0),
+                                              ),);
+                                          },
+                                          icon: Icon(Icons.arrow_back,color: SecondaryColor,),
 
-                        ),
-                      ),
-                      Container(
-                        alignment: Alignment.center,
-                        margin: EdgeInsets.only(left: 75),
-                        child: Column(
-                          children: [
-                            Container(
-                              height: 120,
-                              width: 120,
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 1,
-                                    color: TextColor,
+                                        ),
+                                    ),
                                   ),
-                                  borderRadius: const BorderRadius.all(
-                                    const Radius.circular(100),
-                                  ),
-                                  color: TextColor
+
+                                ],
                               ),
-                              child: Image.asset('assets/pngImages/Pos.png'),
                             ),
-                            SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Purchase'),style: TextStyle(color: TextColor,fontSize: 18,),)
-                          ],
+                          ),
                         ),
                       ),
+
                     ],
                   ),
                 ),
@@ -406,9 +428,10 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
+                      width: 160,
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),overflow: TextOverflow.ellipsis,),
                     ),
                     Row(
                       children: [
@@ -425,6 +448,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
                           },
                           child: Container(
+                            width: 100,
                               margin: EdgeInsets.only(right: 1),
                               padding: EdgeInsets.all(5),
                               decoration: BoxDecoration(
@@ -434,7 +458,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   ),
                                   color: TextColor
                               ),
-                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                           ),
                         ),
                         SizedBox(
@@ -452,6 +476,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                 );
                           },
                           child: Container(
+                            width: 70,
                               margin: EdgeInsets.only(right: 10),
                               padding: EdgeInsets.all(5),
                               decoration: BoxDecoration(
@@ -461,7 +486,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                   ),
                                   color: TextColor
                               ),
-                              child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text(getTranslated(context, 'Withdraw'),style: TextStyle(color: PrimaryColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                           ),
                         )
                       ],

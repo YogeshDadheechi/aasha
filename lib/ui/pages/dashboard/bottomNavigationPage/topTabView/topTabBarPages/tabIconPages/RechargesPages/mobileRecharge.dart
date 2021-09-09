@@ -1474,8 +1474,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 10,
                                           ),
                                           Container(
-                                            padding: EdgeInsets.fromLTRB(
-                                                10, 10, 10, 0),
+                                            padding: EdgeInsets.fromLTRB(10, 10, 10, 0),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                               const BorderRadius.all(
@@ -1608,14 +1607,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     highlightColor:Colors.transparent,
                                                     highlightedBorderColor: PrimaryColor,
                                                     focusColor: PrimaryColor,
-                                                    padding: EdgeInsets.only(
-                                                        top: 16,
-                                                        bottom: 16,
-                                                        left: 10,
-                                                        right: 10),
-                                                    borderSide: BorderSide(
-                                                        width: 1,
-                                                        color: PrimaryColor),
+                                                    padding: EdgeInsets.only(top: 16, bottom: 16, left: 10, right: 10),
+                                                    borderSide: BorderSide(width: 1, color: PrimaryColor),
                                                     child: Container(
                                                       child: Row(
                                                         children: [
@@ -1630,11 +1623,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           ),
                                                           SizedBox(
                                                             width: 20,
-                                                            child: Icon(
-                                                              Icons
-                                                                  .arrow_drop_down,
-                                                              color:
-                                                              PrimaryColor,
+                                                            child: Icon(Icons.arrow_drop_down, color: PrimaryColor,
                                                             ),
                                                           )
                                                         ],
@@ -1665,14 +1654,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     highlightedBorderColor:
                                                     PrimaryColor,
                                                     focusColor: PrimaryColor,
-                                                    padding: EdgeInsets.only(
-                                                        top: 16,
-                                                        bottom: 16,
-                                                        left: 10,
-                                                        right: 10),
-                                                    borderSide: BorderSide(
-                                                        width: 1,
-                                                        color: PrimaryColor),
+                                                    padding: EdgeInsets.only(top: 16, bottom: 16, left: 10, right: 10),
+                                                    borderSide: BorderSide(width: 1, color: PrimaryColor),
                                                     child: Container(
                                                       child: Row(
                                                         children: [
@@ -1680,22 +1663,13 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                             child: Text(circle, overflow: TextOverflow.ellipsis,
                                                               maxLines: 1,
                                                               softWrap: true,
-                                                              style: TextStyle(
-                                                                color:
-                                                                PrimaryColor,
-                                                                fontWeight:
-                                                                FontWeight
-                                                                    .normal, fontSize: 18,
+                                                              style: TextStyle(color: PrimaryColor, fontWeight: FontWeight.normal, fontSize: 18,
                                                               ),
                                                             ),
                                                           ),
                                                           SizedBox(
                                                             width: 20,
-                                                            child: Icon(
-                                                              Icons
-                                                                  .arrow_drop_down,
-                                                              color:
-                                                              PrimaryColor,
+                                                            child: Icon(Icons.arrow_drop_down, color: PrimaryColor,
                                                             ),
                                                           )
                                                         ],
@@ -1743,33 +1717,23 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     onChanged: (String value) {
                                                       if (value.length > 0) {
                                                         setState(() {
-                                                          _isButtonDisabled =
-                                                          true;
+                                                          _isButtonDisabled = true;
                                                         });
-                                                      } else if (value.length ==
-                                                          0) {
+                                                      } else if (value.length == 0) {
                                                         setState(() {
-                                                          _isButtonDisabled =
-                                                          false;
+                                                          _isButtonDisabled = false;
                                                         });
                                                       }
                                                     },
                                                     buildCounter: (BuildContext
-                                                    context,
-                                                        {int currentLength,
-                                                          int maxLength,
-                                                          bool isFocused}) =>
-                                                    null,
+                                                    context, {int currentLength, int maxLength, bool isFocused}) => null,
                                                     validator: (value) {
-                                                      if (value == null ||
-                                                          value.isEmpty) {
+                                                      if (value == null || value.isEmpty) {
                                                         return "null";
                                                       }
                                                       return null;
                                                     },
-                                                    style: TextStyle( fontSize: 18,
-                                                        color: PrimaryColor),
-
+                                                    style: TextStyle( fontSize: 18, color: PrimaryColor),
                                                   ),
                                                 ),
                                                 SizedBox(
@@ -1782,50 +1746,23 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         child: Visibility(
                                                           visible: btnvisible,
                                                           child: Container(
-                                                            margin:
-                                                            EdgeInsets.only(
-                                                                left: 10,
-                                                                right: 10,
-                                                                top: 10),
-                                                            child:
-                                                            OutlinedButton(
-                                                              style: OutlinedButton
-                                                                  .styleFrom(
-                                                                padding:
-                                                                EdgeInsets
-                                                                    .all(
-                                                                    15),
+                                                            margin: EdgeInsets.only(left: 10, right: 10, top: 10),
+                                                            child: OutlinedButton(
+                                                              style: OutlinedButton.styleFrom(padding: EdgeInsets.all(15),
                                                                 backgroundColor: SecondaryColor,
-                                                                shadowColor: Colors
-                                                                    .transparent,
+                                                                shadowColor: Colors.transparent,
                                                               ),
-                                                              onPressed:
-                                                              _isButtonDisabled ==
-                                                                  false
-                                                                  ? null
-                                                                  : () async {
-                                                                setState(
-                                                                        () {
-                                                                      _isloading4 =
-                                                                      true;
+                                                              onPressed: _isButtonDisabled == false ? null : () async {
+                                                                setState(() {
+                                                                      _isloading4 = true;
                                                                     });
+                                                                final prefs = await SharedPreferences.getInstance();
+                                                                var dd = IpHelper().getCurrentLocation();
+                                                                var hu = IpHelper().getconnectivity();
+                                                                var hdddu = IpHelper().getLocalIpAddress();
 
-                                                                final prefs =
-                                                                await SharedPreferences.getInstance();
-                                                                var dd =
-                                                                IpHelper().getCurrentLocation();
-                                                                var hu =
-                                                                IpHelper().getconnectivity();
-                                                                var hdddu =
-                                                                IpHelper().getLocalIpAddress();
-
-                                                                DeviceInfoPlugin
-                                                                deviceInfo =
-                                                                DeviceInfoPlugin();
-                                                                AndroidDeviceInfo
-                                                                androidDeviceInfo =
-                                                                await deviceInfo.androidInfo;
-
+                                                                DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                                                AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
                                                                 modelname = androidDeviceInfo.model;
                                                                 androidid = androidDeviceInfo.androidId;
 
@@ -1838,8 +1775,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                     lat = "location not get";
                                                                   });
                                                                 }
-
-
 
                                                                 if (long == null){
 
@@ -1871,9 +1806,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   });
 
                                                                 }
-
-                                                                debugPrint("ipadd$ipadd");
-
 
                                                                 showDialog(
                                                                     barrierDismissible: false,
@@ -1907,12 +1839,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                       );
                                                                     });
                                                               },
-                                                              child: _isloading4
-                                                                  ? Center(
-                                                                child:
-                                                                SizedBox(
-                                                                  height:
-                                                                  20,
+                                                              child: _isloading4 ? Center(
+                                                                child: SizedBox(height: 20,
                                                                   child:
                                                                   LinearProgressIndicator(
                                                                     backgroundColor:
@@ -1922,15 +1850,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   ),
                                                                 ),
                                                               )
-                                                                  : Text(getTranslated(context, 'Pay'),
-                                                                  style:
-                                                                  TextStyle(
-                                                                    color: Colors
-                                                                        .white,
-                                                                    fontWeight:
-                                                                    FontWeight.bold,
-                                                                    fontSize:
-                                                                    18,
+                                                                  : Text(getTranslated(context, 'Pay'), style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18,
                                                                   )),
                                                             ),
                                                           ),
@@ -1945,47 +1865,17 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     color: TextColor,
                                                     child: Column(
                                                       children:[
-                                                        Padding(
-                                                          padding:
-                                                          const EdgeInsets
-                                                              .symmetric(
-                                                              vertical: 10,
-                                                              horizontal:
-                                                              5),
+                                                        Padding(padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                                                           child: TabBar(
-                                                              controller:
-                                                              _tabController,
-                                                              labelColor:
-                                                              SecondaryColor,
-                                                              isScrollable:
-                                                              true,
-                                                              labelPadding:
-                                                              EdgeInsets.only(
-                                                                  top: 5,
-                                                                  left: 8,
-                                                                  right: 8,
-                                                                  bottom:
-                                                                  10),
-                                                              indicatorColor:
-                                                              Colors
-                                                                  .transparent,
-                                                              unselectedLabelColor:
-                                                              Colors.grey,
-                                                              unselectedLabelStyle:
-                                                              TextStyle(
-                                                                fontSize: 14,
-                                                                color:
-                                                                Colors.grey,
-                                                                fontWeight:
-                                                                FontWeight
-                                                                    .w700,
+                                                              controller: _tabController,
+                                                              labelColor: SecondaryColor,
+                                                              isScrollable: true,
+                                                              labelPadding: EdgeInsets.only(top: 5, left: 8, right: 8, bottom: 10),
+                                                              indicatorColor: Colors.transparent,
+                                                              unselectedLabelColor: Colors.grey,
+                                                              unselectedLabelStyle: TextStyle(fontSize: 14, color: Colors.grey, fontWeight: FontWeight.w700,
                                                               ),
-                                                              labelStyle:
-                                                              TextStyle(
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                FontWeight
-                                                                    .w700,
+                                                              labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w700,
                                                               ),
                                                               tabs: [
 
@@ -2059,10 +1949,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       : Visibility(
                                                     visible: _isvisible,
                                                     maintainSize: false,
-                                                    child: _isloading2
-                                                        ? Center(
-                                                      child:
-                                                      CollectionScaleTransition(
+                                                    child: _isloading2 ? Center(child: CollectionScaleTransition(
                                                         children: <
                                                             Widget>[
                                                           Icon(Icons.circle, size: 10,color: SecondaryColor,),
@@ -2070,8 +1957,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
-                                                      ),
-                                                    ) :
+                                                      ),) :
                                                     ListView.builder(
                                                         itemCount: offerlist.length,
                                                         itemBuilder: (context, index) {
@@ -2216,15 +2102,11 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         setState(() {
                                                                           _isButtonDisabled = true;
                                                                         });
-                                                                        amntcontroller.text =
-                                                                        planlist2[index]["price"];
+                                                                        amntcontroller.text = planlist2[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist2[index]["price"],
-                                                                      dayCount:
-                                                                      planlist2[index]["Validity"],
-                                                                      userName:
-                                                                      planlist2[index]["description"],
+                                                                      textAmount: planlist2[index]["price"],
+                                                                      dayCount: planlist2[index]["Validity"],
+                                                                      userName: planlist2[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2247,17 +2129,9 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       ),
                                                     )
                                                         : ListView.builder(
-                                                        itemCount: planlist3
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist3
-                                                              .contains(
-                                                              null) ||
-                                                              planlist3
-                                                                  .length <
-                                                                  0)
+                                                        itemCount: planlist3.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist3.contains(null) || planlist3.length < 0)
                                                             return Center(
                                                                 child: CircularProgressIndicator());
                                                           return Column(
@@ -2278,22 +2152,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   child: Container(
                                                                     color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
+                                                                      onTap: () {
+                                                                        setState(() {
+                                                                              _isButtonDisabled = true;
                                                                             });
-                                                                        amntcontroller.text =
-                                                                        planlist3[index]["price"];
+                                                                        amntcontroller.text = planlist3[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist3[index]["price"],
-                                                                      dayCount:
-                                                                      planlist3[index]["Validity"],
-                                                                      userName:
-                                                                      planlist3[index]["description"],
+                                                                      textAmount: planlist3[index]["price"],
+                                                                      dayCount: planlist3[index]["Validity"],
+                                                                      userName: planlist3[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2311,47 +2178,75 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         ? Center(
                                                       child:
                                                       CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color:
-                                                            SecondaryColor,
-                                                          ),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
+                                                        children: <Widget>[
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor,),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),
                                                     )
                                                         : ListView.builder(
-                                                        itemCount: planlist4
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist4
-                                                              .contains(
-                                                              null) ||
-                                                              planlist4
-                                                                  .length <
-                                                                  0)
+                                                        itemCount: planlist4.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist4.contains(null) || planlist4.length < 0)
+                                                            return Center(
+                                                               child: CircularProgressIndicator());
+                                                          return Column(
+                                                            children: [
+                                                              Container(
+                                                                decoration: BoxDecoration(
+                                                                  boxShadow: [
+                                                                    BoxShadow(
+                                                                      color: PrimaryColor.withOpacity(0.08),
+                                                                      blurRadius: 0,
+                                                                      spreadRadius: 1,
+                                                                      offset: Offset(.0, .0), // shadow direction: bottom right
+                                                                    )
+                                                                  ],
+                                                                ),
+                                                                child: Container(
+                                                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
+                                                                  child: Container(
+                                                                    color: TextColor.withOpacity(0.5),
+                                                                    child: PlansWidget(
+                                                                      onTap: () {
+                                                                        setState(() {_isButtonDisabled = true;
+                                                                            });
+                                                                        amntcontroller.text = planlist4[index]["price"];
+                                                                      },
+                                                                      textAmount: planlist4[index]["price"],
+                                                                      dayCount: planlist4[index]["Validity"],
+                                                                      userName: planlist4[index]["description"],
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                height: 10,
+                                                              )
+                                                            ],
+                                                          );
+                                                        }),
+                                                  ),
+                                                  Visibility(
+                                                    visible: _isvisible2,
+                                                    child: _isloading3
+                                                        ? Center(
+                                                      child:
+                                                      CollectionScaleTransition(
+                                                        children: <Widget>[
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor,),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                        ],
+                                                      ),
+                                                    )
+                                                        : ListView.builder(
+                                                        itemCount: planlist5.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist5.contains(null) || planlist5.length < 0)
                                                             return Center(
                                                                 child:
                                                                 CircularProgressIndicator());
@@ -2373,22 +2268,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   child: Container(
                                                                     color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
+                                                                      onTap: () {
+                                                                        setState(() {
+                                                                              _isButtonDisabled = true;
                                                                             });
-                                                                        amntcontroller.text =
-                                                                        planlist4[index]["price"];
+                                                                        amntcontroller.text = planlist5[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist4[index]["price"],
-                                                                      dayCount:
-                                                                      planlist4[index]["Validity"],
-                                                                      userName:
-                                                                      planlist4[index]["description"],
+                                                                      textAmount: planlist5[index]["price"],
+                                                                      dayCount: planlist5[index]["Validity"],
+                                                                      userName: planlist5[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2406,47 +2294,18 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         ? Center(
                                                       child:
                                                       CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color:
-                                                            SecondaryColor,
-                                                          ),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
+                                                        children: <Widget>[
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),
                                                     )
                                                         : ListView.builder(
-                                                        itemCount: planlist5
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist5
-                                                              .contains(
-                                                              null) ||
-                                                              planlist5
-                                                                  .length <
-                                                                  0)
+                                                        itemCount: planlist6.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist6.contains(null) || planlist6.length < 0)
                                                             return Center(
                                                                 child:
                                                                 CircularProgressIndicator());
@@ -2468,22 +2327,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   child: Container(
                                                                     color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
+                                                                      onTap: () {
+                                                                        setState(() {
+                                                                              _isButtonDisabled = true;
                                                                             });
-                                                                        amntcontroller.text =
-                                                                        planlist5[index]["price"];
+                                                                        amntcontroller.text = planlist6[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist5[index]["price"],
-                                                                      dayCount:
-                                                                      planlist5[index]["Validity"],
-                                                                      userName:
-                                                                      planlist5[index]["description"],
+                                                                      textAmount: planlist6[index]["price"],
+                                                                      dayCount: planlist6[index]["Validity"],
+                                                                      userName: planlist6[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2501,47 +2353,18 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         ? Center(
                                                       child:
                                                       CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color:
-                                                            SecondaryColor,
-                                                          ),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
+                                                        children: <Widget>[
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor,),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),
                                                     )
                                                         : ListView.builder(
-                                                        itemCount: planlist6
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist6
-                                                              .contains(
-                                                              null) ||
-                                                              planlist6
-                                                                  .length <
-                                                                  0)
+                                                        itemCount: planlist7.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist7.contains(null) || planlist7.length < 0)
                                                             return Center(
                                                                 child:
                                                                 CircularProgressIndicator());
@@ -2563,22 +2386,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   child: Container(
                                                                     color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
+                                                                      onTap: () {
+                                                                        setState(() {
+                                                                              _isButtonDisabled = true;
                                                                             });
-                                                                        amntcontroller.text =
-                                                                        planlist6[index]["price"];
+                                                                        amntcontroller.text = planlist7[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist6[index]["price"],
-                                                                      dayCount:
-                                                                      planlist6[index]["Validity"],
-                                                                      userName:
-                                                                      planlist6[index]["description"],
+                                                                      textAmount: planlist7[index]["price"],
+                                                                      dayCount: planlist7[index]["Validity"],
+                                                                      userName: planlist7[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2596,47 +2412,18 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         ? Center(
                                                       child:
                                                       CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color:
-                                                            SecondaryColor,
-                                                          ),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
+                                                        children: <Widget>[
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor,),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),
                                                     )
                                                         : ListView.builder(
-                                                        itemCount: planlist7
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist7
-                                                              .contains(
-                                                              null) ||
-                                                              planlist7
-                                                                  .length <
-                                                                  0)
+                                                        itemCount: planlist8.length,
+                                                        itemBuilder: (context, index) {
+                                                          if (planlist8.contains(null) || planlist8.length < 0)
                                                             return Center(
                                                                 child:
                                                                 CircularProgressIndicator());
@@ -2658,117 +2445,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   child: Container(
                                                                     color: TextColor.withOpacity(0.5),
                                                                     child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
+                                                                      onTap: () {
+                                                                        setState(() {
+                                                                              _isButtonDisabled = true;
                                                                             });
-                                                                        amntcontroller.text =
-                                                                        planlist7[index]["price"];
+                                                                        amntcontroller.text = planlist8[index]["price"];
                                                                       },
-                                                                      textAmount:
-                                                                      planlist7[index]["price"],
-                                                                      dayCount:
-                                                                      planlist7[index]["Validity"],
-                                                                      userName:
-                                                                      planlist7[index]["description"],
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                              SizedBox(
-                                                                height: 10,
-                                                              )
-                                                            ],
-                                                          );
-                                                        }),
-                                                  ),
-                                                  Visibility(
-                                                    visible: _isvisible2,
-                                                    child: _isloading3
-                                                        ? Center(
-                                                      child:
-                                                      CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color:
-                                                            SecondaryColor,
-                                                          ),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                          Icon(
-                                                              Icons
-                                                                  .circle,
-                                                              size: 10,
-                                                              color:
-                                                              SecondaryColor),
-                                                        ],
-                                                      ),
-                                                    )
-                                                        : ListView.builder(
-                                                        itemCount: planlist8
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context,
-                                                            index) {
-                                                          if (planlist8
-                                                              .contains(
-                                                              null) ||
-                                                              planlist8
-                                                                  .length <
-                                                                  0)
-                                                            return Center(
-                                                                child:
-                                                                CircularProgressIndicator());
-                                                          return Column(
-                                                            children: [
-                                                              Container(
-                                                                decoration: BoxDecoration(
-                                                                  boxShadow: [
-                                                                    BoxShadow(
-                                                                      color: PrimaryColor.withOpacity(0.08),
-                                                                      blurRadius: 0,
-                                                                      spreadRadius: 1,
-                                                                      offset: Offset(.0, .0), // shadow direction: bottom right
-                                                                    )
-                                                                  ],
-                                                                ),
-                                                                child: Container(
-                                                                  margin: EdgeInsets.only(left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
-                                                                  child: Container(
-                                                                    color: TextColor.withOpacity(0.5),
-                                                                    child: PlansWidget(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                                () {
-                                                                              _isButtonDisabled =
-                                                                              true;
-                                                                            });
-                                                                        amntcontroller.text =
-                                                                        planlist8[index]["price"];
-                                                                      },
-                                                                      textAmount:
-                                                                      planlist8[index]["price"],
-                                                                      dayCount:
-                                                                      planlist8[index]["Validity"],
-                                                                      userName:
-                                                                      planlist8[index]["description"],
+                                                                      textAmount: planlist8[index]["price"],
+                                                                      dayCount: planlist8[index]["Validity"],
+                                                                      userName: planlist8[index]["description"],
                                                                     ),
                                                                   ),
                                                                 ),
@@ -2916,10 +2601,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       isbuttondis2 == false
                                                           ? null
                                                           : operatordialog,
-                                                      shape: RoundedRectangleBorder(
-                                                          borderRadius:
-                                                          BorderRadius.circular(
-                                                              4)),
+                                                      shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4)),
                                                       splashColor:
                                                       Colors.transparent,
                                                       hoverColor:
@@ -2936,40 +2618,20 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       focusColor: PrimaryColor,
                                                       disabledBorderColor:
                                                       PrimaryColor,
-                                                      padding: EdgeInsets.only(
-                                                          top: 16,
-                                                          bottom: 16,
-                                                          left: 10,
-                                                          right: 10),
-                                                      borderSide: BorderSide(
-                                                          width: 1,
-                                                          color: PrimaryColor),
+                                                      padding: EdgeInsets.only(top: 16, bottom: 16, left: 10, right: 10),
+                                                      borderSide: BorderSide(width: 1, color: PrimaryColor),
                                                       child: Container(
                                                         child: Row(
                                                           children: [
                                                             Expanded(
-                                                              child: Text(
-                                                                operator2,
-                                                                overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                                softWrap: true,
-                                                                maxLines: 1,
-                                                                style: TextStyle(
-                                                                  color:
-                                                                  PrimaryColor,
-                                                                  fontWeight:
-                                                                  FontWeight
-                                                                      .normal, fontSize: 18,
+                                                              child: Text(operator2, overflow: TextOverflow.ellipsis, softWrap: true, maxLines: 1,
+                                                                style: TextStyle(color: PrimaryColor, fontWeight: FontWeight.normal, fontSize: 18,
                                                                 ),
                                                               ),
                                                             ),
                                                             SizedBox(
                                                               width: 20,
-                                                              child: Icon(
-                                                                Icons
-                                                                    .arrow_drop_down,
-                                                                color: PrimaryColor,
+                                                              child: Icon(Icons.arrow_drop_down, color: PrimaryColor,
                                                               ),
                                                             )
                                                           ],
@@ -2981,18 +2643,10 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   child: Container(
                                                     margin: EdgeInsets.all(10),
                                                     child: OutlineButton(
-                                                      onPressed:
-                                                      isbuttondis2 == false
-                                                          ? null
-                                                          : statedialog,
-                                                      shape: RoundedRectangleBorder(
-                                                          borderRadius:
-                                                          BorderRadius.circular(
-                                                              4)),
-                                                      splashColor:
-                                                      Colors.transparent,
-                                                      hoverColor:
-                                                      Colors.transparent,
+                                                      onPressed: isbuttondis2 == false ? null : statedialog,
+                                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                                                      splashColor: Colors.transparent,
+                                                      hoverColor: Colors.transparent,
                                                       clipBehavior: Clip.none,
                                                       autofocus: false,
                                                       disabledBorderColor:
@@ -3003,38 +2657,17 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       highlightedBorderColor:
                                                       PrimaryColor,
                                                       focusColor: PrimaryColor,
-                                                      padding: EdgeInsets.only(
-                                                          top: 16,
-                                                          bottom: 16,
-                                                          left: 10,
-                                                          right: 10),
-                                                      borderSide: BorderSide(
-                                                          width: 1,
-                                                          color: PrimaryColor),
+                                                      padding: EdgeInsets.only(top: 16, bottom: 16, left: 10, right: 10),
+                                                      borderSide: BorderSide(width: 1, color: PrimaryColor),
                                                       child: Container(
                                                         child: Row(
                                                           children: [
                                                             Expanded(
-                                                                child: Text(
-                                                                  circle2,
-                                                                  overflow: TextOverflow
-                                                                      .ellipsis,
-                                                                  maxLines: 1,
-                                                                  softWrap: true,
-                                                                  style: TextStyle(
-                                                                    color:
-                                                                    PrimaryColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .normal, fontSize: 18,
-                                                                  ),
+                                                                child: Text(circle2, overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: true, style: TextStyle(color: PrimaryColor, fontWeight: FontWeight.normal, fontSize: 18,),
                                                                 )),
                                                             SizedBox(
                                                               width: 20,
-                                                              child: Icon(
-                                                                Icons
-                                                                    .arrow_drop_down,
-                                                                color: PrimaryColor,
+                                                              child: Icon(Icons.arrow_drop_down, color: PrimaryColor,
                                                               ),
                                                             )
                                                           ],
@@ -3082,22 +2715,15 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   });
                                                 }
                                               },
-                                              buildCounter:
-                                                  (BuildContext context,
-                                                  {int currentLength,
-                                                    int maxLength,
-                                                    bool isFocused}) =>
-                                              null,
+                                              buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
                                               validator: (value) {
-                                                if (value == null ||
-                                                    value.isEmpty) {
+                                                if (value == null || value.isEmpty) {
                                                   return "null";
                                                 }
                                                 return null;
                                               },
                                               style: TextStyle(
                                                   fontSize: 18,
-
                                                   color: PrimaryColor),
                                             ),
                                           ),
@@ -3112,48 +2738,24 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   child: Visibility(
                                                     visible: btnvisible,
                                                     child: Container(
-                                                      margin: EdgeInsets.only(
-                                                          left: 10,
-                                                          right: 10,
-                                                          top: 10),
+                                                      margin: EdgeInsets.only(left: 10, right: 10, top: 10),
                                                       child: OutlinedButton(
-                                                        style: OutlinedButton
-                                                            .styleFrom(
-                                                          padding:
-                                                          EdgeInsets.all(
-                                                              15),
-                                                          backgroundColor:
-                                                          SecondaryColor,
-                                                          shadowColor: Colors
-                                                              .transparent,
+                                                        style: OutlinedButton.styleFrom(
+                                                          padding: EdgeInsets.all(15),
+                                                          backgroundColor: SecondaryColor,
+                                                          shadowColor: Colors.transparent,
                                                         ),
-                                                        onPressed:
-                                                        _isButtonDisabled2 ==
-                                                            false
-                                                            ? null
-                                                            : () async {
-                                                          setState(
-                                                                  () {
-                                                                _isloading4 =
-                                                                true;
+                                                        onPressed: _isButtonDisabled2 == false ? null : () async {
+                                                          setState(() {
+                                                                _isloading4 = true;
                                                               });
 
-                                                          final prefs =
-                                                          await SharedPreferences
-                                                              .getInstance();
-                                                          var dd =
-                                                          IpHelper()
-                                                              .getCurrentLocation();
-                                                          var hu =
-                                                          IpHelper()
-                                                              .getconnectivity();
-                                                          var hdddu =
-                                                          IpHelper()
-                                                              .getLocalIpAddress();
+                                                          final prefs = await SharedPreferences.getInstance();
+                                                          var dd = IpHelper().getCurrentLocation();
+                                                          var hu = IpHelper().getconnectivity();
+                                                          var hdddu = IpHelper().getLocalIpAddress();
 
-                                                          DeviceInfoPlugin
-                                                          deviceInfo =
-                                                          DeviceInfoPlugin();
+                                                          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 
                                                           AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
@@ -3200,12 +2802,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
                                                           }
 
-                                                          showDialog(
-                                                              context:
-                                                              context,
-                                                              builder:
-                                                                  (BuildContext
-                                                              context) {
+                                                          showDialog(context: context, builder: (BuildContextcontext) {
                                                                 return CustomDialogWidget(
                                                                   buttonText: getTranslated(context, 'Pay Now'),
                                                                   description:getTranslated(context, 'Mobile Number'),
@@ -3225,8 +2822,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                     Navigator.of(context).pop();
                                                                     rechdetails(postnumber.text, optcode, postamntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
                                                                   },
-                                                                  onpress:
-                                                                      () {
+                                                                  onpress: () {
                                                                     setState(() {
                                                                       _isloading4 = false;
                                                                     });
@@ -3240,26 +2836,17 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                             ? Center(
                                                           child: SizedBox(
                                                             height: 20,
-                                                            child:
-                                                            LinearProgressIndicator(
-                                                              backgroundColor:
-                                                              PrimaryColor,
-                                                              valueColor: AlwaysStoppedAnimation<
-                                                                  Color>(
-                                                                  Colors
-                                                                      .white),
+                                                            child: LinearProgressIndicator(
+                                                              backgroundColor: PrimaryColor,
+                                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                                                             ),
                                                           ),
                                                         )
                                                             : Text(
                                                           getTranslated(context, 'Pay'),
                                                           style:
-                                                          TextStyle(
-                                                            color: Colors
-                                                                .white,
-                                                            fontWeight:
-                                                            FontWeight
-                                                                .bold,
+                                                          TextStyle(color: Colors.white,
+                                                            fontWeight: FontWeight.bold,
                                                             fontSize: 18,
                                                           ),
                                                         ),
@@ -3290,7 +2877,6 @@ class _MobileRechargeState extends State<MobileRecharge>
       ),
     );
   }
-
 
   void rechdetails(String number, String operator, String amnt, String lat, String long, String city, String address, String pascode, String contype, String ipadd, String andid) async {
 
@@ -3342,7 +2928,6 @@ class _MobileRechargeState extends State<MobileRecharge>
         pascode1, cont1, ipd1, andiddd, keyencoded, viencoded);
   }
 
-
   getCurrentLocation() {
     Geolocator
         .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
@@ -3356,7 +2941,6 @@ class _MobileRechargeState extends State<MobileRecharge>
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(
@@ -3416,7 +3000,6 @@ class _MobileRechargeState extends State<MobileRecharge>
       print(e);
     }
   }
-
 
 }
 

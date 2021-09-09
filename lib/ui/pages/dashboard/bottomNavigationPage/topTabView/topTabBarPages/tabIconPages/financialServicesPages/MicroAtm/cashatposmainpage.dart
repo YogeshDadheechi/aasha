@@ -173,7 +173,6 @@ class _CashatposPageState extends State<CashatposPage> {
   static const platform = const MethodChannel('com.aasha/credoPay');
   String _responseFromNativeCode = 'Waiting for Response...';
 
-
   Future<Null> _credoLpogin(bool isChangedPassword) async {
 
     try {
@@ -187,7 +186,6 @@ class _CashatposPageState extends State<CashatposPage> {
 
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -195,8 +193,6 @@ class _CashatposPageState extends State<CashatposPage> {
     vm30activiation();
     getCurrentLocation();
   }
-
-  
 
   @override
   Widget build(BuildContext context) {

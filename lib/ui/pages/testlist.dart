@@ -112,7 +112,7 @@ class _HomePageState extends State<HomePage> {
                                                 ),
                                                 color: TextColor
                                             ),
-                                            child: Icon(Icons.local_library_sharp,size: 80,color: PrimaryColor,),
+                                            child: Icon(Icons.local_library_sharp,size: 80,color: SecondaryColor,),
                                           ),
                                           SizedBox(height: 5,),
                                           Text("Your Selected Language",overflow: TextOverflow.ellipsis,maxLines: 1,style: TextStyle(fontSize: 16,color: Colors.white),),

@@ -10,6 +10,9 @@ const String ENGLISH = 'en';
 const String FARSI = 'fa';
 const String ARABIC = 'ar';
 const String HINDI = 'hi';
+const String MARATHI = 'mr';
+const String GUJARATI = 'gu';
+const String TAMIL = 'ta';
 
 Future<Locale> setLocale(String languageCode) async {
   SharedPreferences _prefs = await SharedPreferences.getInstance();
@@ -33,6 +36,12 @@ Locale _locale(String languageCode) {
       return Locale(ARABIC, "SA");
     case HINDI:
       return Locale(HINDI, "IN");
+    case MARATHI:
+      return Locale(MARATHI, "IN");
+    case GUJARATI:
+      return Locale(GUJARATI, "IN");
+    case TAMIL:
+      return Locale(TAMIL, "IN");
     default:
       return Locale(ENGLISH, 'US');
   }

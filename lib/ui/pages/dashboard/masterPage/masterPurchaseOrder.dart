@@ -154,6 +154,8 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                           style: TextStyle(
                             fontSize: 14,
                           ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
                         SizedBox(width: 5,),
                         Text("\u{20B9} " + balance,

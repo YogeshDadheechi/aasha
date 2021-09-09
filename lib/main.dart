@@ -151,6 +151,9 @@ class _MyAppState extends State<MyApp> {
       }
     });
 
+    _locale;
+    print(_locale);
+
   }
 
 
@@ -167,12 +170,15 @@ class _MyAppState extends State<MyApp> {
         Locale("ar", "SA"),
         Locale("hi", "IN"),
         Locale("mr", "IN"),
+        Locale("gu", "IN"),
+        Locale("ta", "IN"),
       ],
       localizationsDelegates: [
         DemoLocalization.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
+
       ],
       localeResolutionCallback: (locale, supportedLocales) {
         for (var supportedLocale in supportedLocales) {
@@ -183,6 +189,7 @@ class _MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
+
       home: permissions(),
     );
   }

@@ -1205,23 +1205,26 @@ class CenterAppbarTitle extends StatelessWidget {
               ),
             ),
             SizedBox(width: 3,),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  topText,
-                  style: TextStyle(
-                      color: TextColor,
-                      fontSize: 8,
-                      fontWeight: FontWeight.bold
-                  ),),
-                SizedBox(height: 1,),
-                Text(selectedItemName,
-                  style: TextStyle(color: TextColor,fontSize: 13),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-              ],
+            Container(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    topText,
+                    style: TextStyle(
+                        color: TextColor,
+                        fontSize: 8,
+                        fontWeight: FontWeight.bold
+                    ),),
+                  SizedBox(height: 1,),
+                  Text(selectedItemName,
+                    style: TextStyle(color: TextColor,fontSize: 13),
+                    overflow: TextOverflow.clip,
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
+                ],
+              ),
             ),
 
           ],

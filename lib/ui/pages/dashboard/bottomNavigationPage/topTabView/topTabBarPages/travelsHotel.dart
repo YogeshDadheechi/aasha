@@ -228,6 +228,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                 getTranslated(context, 'health'),
                                 style: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                                 textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               )
                             ],
                           ),
@@ -264,6 +266,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
                                 getTranslated(context, 'Entertainment'),
                                 style: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                                 textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               )
                             ],
                           ),

@@ -255,7 +255,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + cancelCheckPath1),
+                        image: NetworkImage("http://test.vastwebindia.com/" + cancelCheckPath1),
                       )
                     ),
 

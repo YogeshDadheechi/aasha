@@ -428,6 +428,7 @@
   "Registered Business Address": "नोंदणीकृत व्यवसायाचा पत्ता",
   "State": "राज्य",
   "District": "जिल्हा",
+  "Pin": "पिन",
   "City": "शहर",
   "Address": "पत्ता",
   "space": "जागा",
@@ -750,5 +751,20 @@
   "Use Token": "टोकन वापरा",
   "Retailer Request": "रिटेलर विनंती",
   "Request to Master": "ला विनंती\n मास्टर",
-  "CARD NUMBER": "कार्ड नंबर"
+  "Notifications": "अधिसूचना",
+  "Select Your Language": "आपली भाषा निवडा",
+  "Selected Language": "निवडलेली भाषा",
+  "hindi": "हिंदी",
+  "Marathi": "मराठी",
+  "Gujarati": "गुजराती",
+  "Tamil": "तमिळ",
+  "English": "इंग्रजी",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": ""
+
+
+
 }

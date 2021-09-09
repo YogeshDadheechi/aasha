@@ -407,9 +407,13 @@ class _ToSelfState extends State<ToSelf> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                getTranslated(context, 'Available Pos Balance'),
-                                style: TextStyle(fontSize: 16),
+                              Container(
+                                width: 160,
+                                child: Text(
+                                  getTranslated(context, 'Available Pos Balance'),
+                                  style: TextStyle(fontSize: 16),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                               SizedBox(
                                 width: 5,
@@ -465,6 +469,7 @@ class _ToSelfState extends State<ToSelf> {
                                       width: viewVisible ? 5 : 0,
                                     ),
                                     Container(
+                                      width: 90,
                                       child: Text(
                                           getTranslated(context, 'To Bank Ac').toUpperCase(),
                                         style: TextStyle(
@@ -473,6 +478,7 @@ class _ToSelfState extends State<ToSelf> {
                                                 : viewVisible1
                                                 ? FontWeight.normal
                                                 : FontWeight.normal),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     )
                                   ],
@@ -510,6 +516,7 @@ class _ToSelfState extends State<ToSelf> {
                                       width: viewVisible1 ? 5 : 0,
                                     ),
                                     Container(
+                                      width: 120,
                                       child: Text(
                                           getTranslated(context, 'To Main Wallet').toUpperCase(),
                                         style: TextStyle(
@@ -518,6 +525,7 @@ class _ToSelfState extends State<ToSelf> {
                                                 : viewVisible
                                                 ? FontWeight.normal
                                                 : FontWeight.normal),
+                                          overflow: TextOverflow.ellipsis,
                                       ),
                                     )
                                   ],

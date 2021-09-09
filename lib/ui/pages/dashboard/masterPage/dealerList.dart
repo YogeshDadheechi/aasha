@@ -595,7 +595,7 @@ class _DealerListState extends State<DealerList> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
+                                                              : NetworkImage("http://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
                                                     ),
                                                   ),
                                                   Positioned(
@@ -1131,7 +1131,7 @@ class _DealerListState extends State<DealerList> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
+                                                              : NetworkImage("http://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
                                                     ),
                                                   ),
                                                   Positioned(

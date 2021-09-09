@@ -1357,7 +1357,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                 width: 290,
                                 height: 170,
                                 fit: BoxFit.fill,
-                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharFrontPath1),
+                                image: NetworkImage("http://test.vastwebindia.com/" + checkAadharFrontPath1),
                               ),
                             ),
 
@@ -1394,7 +1394,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                 width: 290,
                                 height: 170,
                                 fit: BoxFit.fill,
-                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharbackpath1),
+                                image: NetworkImage("http://test.vastwebindia.com/" + checkAadharbackpath1),
                               ),
                             ),
                           ),
@@ -1593,25 +1593,25 @@ class _MasterProfileState extends State<MasterProfile> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkPanPath1),
+                        image: NetworkImage("http://test.vastwebindia.com/" + checkPanPath1),
                       )
                           : viewType == getTranslated(context, 'Selfie View') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkSelfieShop1),
+                        image: NetworkImage("http://test.vastwebindia.com/" + checkSelfieShop1),
                       )
                           : viewType == getTranslated(context, 'View Gst pic') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkRegisterPath1),
+                        image: NetworkImage("http://test.vastwebindia.com/" + checkRegisterPath1),
                       )
                           : viewType == getTranslated(context, 'View Service Agreement') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkServiceAgrementPath1),
+                        image: NetworkImage("http://test.vastwebindia.com/" + checkServiceAgrementPath1),
                       )
                           : Image(
                         width: 290,
@@ -2286,7 +2286,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                               height: 80,
                                               width: 80,
                                               fit: BoxFit.cover,
-                                              image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
+                                              image: NetworkImage("http://test.vastwebindia.com/" + retailerPhoto1),
                                             ),
                                           ),
                                           Positioned(

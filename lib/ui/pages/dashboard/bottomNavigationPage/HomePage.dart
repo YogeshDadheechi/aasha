@@ -339,9 +339,12 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                             SizedBox(
                                               width: 5,
                                             ),
-                                            Text(
-                                              getTranslated(context, 'Recharge & Utilities'),
-                                              style: TextStyle(fontSize: 12, color: Colors.white),
+                                            Flexible(
+                                              child: Text(
+                                                getTranslated(context, 'Recharge & Utilities'),
+                                                style: TextStyle(fontSize: 12, color: Colors.white),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             )
                                           ],
                                         ),
@@ -376,8 +379,13 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           SizedBox(
                                             width: 5,
                                           ),
-                                          Text(getTranslated(context, 'Financial Services'),
-                                              style: TextStyle(fontSize: 12,color: TextColor))
+                                          Flexible(
+                                            child: Text(getTranslated(context, 'Financial Services'),
+                                                style: TextStyle(fontSize: 12,color: TextColor),
+                                              overflow: TextOverflow.clip,
+                                              maxLines: 2,
+                                            ),
+                                          )
                                         ],
                                       ),
                                     ),
@@ -408,8 +416,13 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           SizedBox(
                                             width: 5,
                                           ),
-                                          Text(getTranslated(context, 'Travels & others'),
-                                              style: TextStyle(fontSize: 12,color: TextColor))
+                                          Flexible(
+                                            child: Text(getTranslated(context, 'Travels & others'),
+                                                style: TextStyle(fontSize: 12,color: TextColor),
+                                              overflow: TextOverflow.clip,
+                                              maxLines: 2,
+                                            ),
+                                          )
                                         ],
                                       ),
                                     ),
@@ -484,6 +497,7 @@ class IconButtonInk extends StatelessWidget {
               text,
               style: textStyle,
               textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
             )
           ],
         ));
@@ -538,6 +552,8 @@ class IconButtonInk1 extends StatelessWidget {
               text,
               style: textStyle,
               textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
             )
           ],
         ),

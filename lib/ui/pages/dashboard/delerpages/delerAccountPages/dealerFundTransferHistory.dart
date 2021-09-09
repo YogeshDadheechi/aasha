@@ -705,7 +705,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: delHistory[index]["ProfileImages"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              :NetworkImage("https://test.vastwebindia.com/" + delHistory[index]["ProfileImages"])),
+                                                              :NetworkImage("http://test.vastwebindia.com/" + delHistory[index]["ProfileImages"])),
                                                     ),),
                                                   SizedBox(
                                                     width: 5,

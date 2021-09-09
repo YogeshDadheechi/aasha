@@ -48,7 +48,9 @@ class MainButton extends StatelessWidget {
                     color: TextColor,
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                  )
+                  ),
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
               ),
             ),
           ),

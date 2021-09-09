@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/testing.dart';
 
 class Utility extends StatelessWidget {
@@ -90,7 +91,7 @@ class Utility extends StatelessWidget {
                           Icon(
                               Icons.home
                           ),
-                          Text("Landline")
+                          Text(getTranslated(context, 'Landline'),overflow: TextOverflow.ellipsis,maxLines: 1,)
                         ],
                       ),
                     ),

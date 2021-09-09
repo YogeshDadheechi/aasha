@@ -230,6 +230,8 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                         color: TextColor,
                                         fontSize: 12
                                     ),
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
                                   ),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,

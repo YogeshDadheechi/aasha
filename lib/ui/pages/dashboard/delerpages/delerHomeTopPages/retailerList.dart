@@ -197,7 +197,7 @@ class _RetailerListState extends State<RetailerList> {
                                                           child: Image(
                                                             fit: BoxFit.cover,
                                                             image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                                : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                                : NetworkImage("http://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
                                                             width: 20,
                                                           ),
                                                         ),
@@ -765,7 +765,7 @@ class _RetailerListState extends State<RetailerList> {
                                                       child: Image(
                                                         fit: BoxFit.cover,
                                                         image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                            : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                            : NetworkImage("http://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
                                                         width: 20,
                                                       ),
                                                     ),

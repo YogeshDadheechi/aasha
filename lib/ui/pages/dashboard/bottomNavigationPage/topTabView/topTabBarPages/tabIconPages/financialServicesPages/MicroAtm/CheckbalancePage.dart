@@ -179,7 +179,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                 ),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: Text(getTranslated(context, '2mtm'),textAlign: TextAlign.justify,),
+                  child: Text(getTranslated(context, '2matm'),textAlign: TextAlign.justify,),
                 ),
                 SizedBox(
                   height: 20,
@@ -226,9 +226,10 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
+                      width: 150,
                       margin: EdgeInsets.only(left: 10),
                       alignment: Alignment.centerLeft,
-                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),),
+                      child: Text(getTranslated(context, 'trmode'),style: TextStyle(color:SecondaryColor,fontSize: 14,fontWeight: FontWeight.w500),overflow: TextOverflow.ellipsis,),
                     ),
                     Row(
                       children: [
@@ -242,6 +243,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
 
                           },
                           child: Container(
+                            width: 100,
                               margin: EdgeInsets.only(right: 1),
                               padding: EdgeInsets.all(5),
                               decoration: BoxDecoration(
@@ -251,7 +253,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   ),
                                   color: TextColor
                               ),
-                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),)
+                              child: Text(getTranslated(context, 'cashposh'),style: TextStyle(color: PrimaryColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                           ),
                         ),
                         SizedBox(
@@ -266,6 +268,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                     builder: (context) => MatmMainPage()));
                           },
                           child: Container(
+                            width: 80,
                               margin: EdgeInsets.only(right: 10),
                               padding: EdgeInsets.all(5),
                               decoration: BoxDecoration(
@@ -275,7 +278,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
                                   ),
                                   color: TextColor
                               ),
-                              child: Text(getTranslated(context, 'Withdrawl'),style: TextStyle(color: PrimaryColor,fontSize: 12))
+                              child: Text(getTranslated(context, 'Withdraw'),style: TextStyle(color: PrimaryColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                           ),
                         )
                       ],

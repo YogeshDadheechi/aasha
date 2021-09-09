@@ -1255,7 +1255,7 @@ class _AepsmainState extends State<Aepsmain> {
                             child: _isloading ? Center(child: SizedBox(
                               height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text("Cash Withdrawl",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
+                            ),) : Text("Cash Withdraw",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
                         ),
                       ],
                     ),
@@ -1299,7 +1299,7 @@ class _AepsmainState extends State<Aepsmain> {
                                   ),
                                   color: SecondaryColor
                               ),
-                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: TextColor,fontSize: 12),)
+                              child: Text(getTranslated(context, 'History'),style: TextStyle(color: TextColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                           ),
                         ),
                       ),
@@ -1318,6 +1318,7 @@ class _AepsmainState extends State<Aepsmain> {
                               );
                             },
                             child: Container(
+                              width: 105,
                                 margin: EdgeInsets.only(right: 1),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -1327,7 +1328,7 @@ class _AepsmainState extends State<Aepsmain> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text(getTranslated(context, 'Mini-Statement'),style: TextStyle(color: TextColor,fontSize: 12),)
+                                child: Text(getTranslated(context, 'Mini-Statement'),style: TextStyle(color: TextColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                             ),
                           ),
                           SizedBox(
@@ -1346,6 +1347,7 @@ class _AepsmainState extends State<Aepsmain> {
                               );
                             },
                             child: Container(
+                              width: 120,
                                 margin: EdgeInsets.only(right: 10),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -1355,7 +1357,7 @@ class _AepsmainState extends State<Aepsmain> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: TextColor,fontSize: 12))
+                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: TextColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                             ),
                           )
                         ],

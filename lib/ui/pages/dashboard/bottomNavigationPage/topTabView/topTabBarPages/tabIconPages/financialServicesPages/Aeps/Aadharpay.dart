@@ -957,7 +957,11 @@ class _AadharpayState extends State<Aadharpay> {
                               ),
 
                               GestureDetector(
-                                onTap: () => Navigator.of(context).pop(),
+                                onTap: () {
+
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                },
                                 child: Container(
                                     margin: EdgeInsets.only(right: 0),
                                     padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
@@ -1002,7 +1006,7 @@ class _AadharpayState extends State<Aadharpay> {
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aadhaar-Pay.png',
         topText:getTranslated(context, 'Aeps'),

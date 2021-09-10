@@ -4,6 +4,8 @@ import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -1283,7 +1285,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
         });
 
   }
-
+  Position _currentPosition;
 
 
   @override
@@ -1293,7 +1295,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     super.initState();
     operatorlist("LPG Gas");
     statelist();
-
+    getCurrentLocation();
   }
 
   @override
@@ -1521,13 +1523,45 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                             modelname = androidDeviceInfo.model;
                             androidid = androidDeviceInfo.androidId;
 
-                            lat = prefs.getString('lat2');
-                            long = prefs.getString('long2');
-                            city = prefs.getString('city2');
-                            address = prefs.getString('add2');
-                            postcode = prefs.getString('post2');
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
+
+                            if(lat == null){
+
+                              setState(() {
+                                lat = "location not get";
+                              });
+                            }
+
+                            if (long == null){
+
+                              setState(() {
+                                long = "location not get";
+                              });
+
+                            }
+                            if (city == null){
+
+                              setState(() {
+                                city = "location not get";
+                              });
+
+                            }
+
+                            if (address == null){
+                              setState(() {
+                                address = "location not get";
+                              });
+
+                            }
+
+                            if (postcode == null){
+
+                              setState(() {
+                                postcode = "location not get";
+                              });
+
+                            }
 
 
                             showDialog(
@@ -1710,6 +1744,42 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
     gasrechtask(useridd,numberr,opert,amnt,lat1,long1,city1,addre1,pascode1,cont1,ipd1,andiddd,keyencoded,viencoded);
 
+  }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+
+
+    } catch (e) {
+      print(e);
+    }
   }
 
 }

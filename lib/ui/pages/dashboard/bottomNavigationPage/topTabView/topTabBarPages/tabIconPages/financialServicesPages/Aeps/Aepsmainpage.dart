@@ -616,7 +616,11 @@ class _AepsmainState extends State<Aepsmain> {
                               ),
 
                               GestureDetector(
-                                onTap: () => Navigator.of(context).pop(),
+                                onTap: (){
+
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                },
                                 child: Container(
                                     margin: EdgeInsets.only(right: 0),
                                     padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
@@ -936,7 +940,7 @@ class _AepsmainState extends State<Aepsmain> {
     setState(() {
       getCurrentLocation();
     });
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aeps.png',
         topText:getTranslated(context, 'Aeps'),

@@ -397,7 +397,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   Future<void> responseFromNativeCode2() async  {
     String response = "";
 
-
+    debugPrint("datssfeee:");
     try {
       final result = await platform.invokeMethod('scandevice',{
 
@@ -421,6 +421,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
         var dddfe = json.decode(captureResponse);
         var dsdsd = json.decode(cardnumberORUID);
+
+        debugPrint("output:$dddfe");
+        debugPrint("output2:$dsdsd");
 
         balanceinq(dddfe,dsdsd);
       });
@@ -595,7 +598,11 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                               ),
 
                               GestureDetector(
-                                onTap: () => Navigator.of(context).pop(),
+                                onTap: () {
+
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                },
                                 child: Container(
                                     margin: EdgeInsets.only(right: 0),
                                     padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
@@ -842,6 +849,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       });
 
       var data = json.decode(response.body);
+      debugPrint("dateee:$data");
       var status = data["status"];
 
       if(status == true){
@@ -898,7 +906,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Check-Bal.png',
         topText:getTranslated(context, 'Aeps'),

@@ -6,6 +6,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -357,7 +359,7 @@ class Broadbandstate extends State<Broadbandpage> {
   ScrollController listSlide = ScrollController();
   String key1,key2,key3;
   var keytyp,keytyp2,keytyp3;
-
+  Position _currentPosition;
   void Broadbandoperatordialog(){
     showDialog(
         barrierDismissible: false,
@@ -794,6 +796,7 @@ class Broadbandstate extends State<Broadbandpage> {
     // TODO: implement initState
     super.initState();
     operatorlist("Broadband");
+    getCurrentLocation();
   }
 
   @override
@@ -1025,14 +1028,45 @@ class Broadbandstate extends State<Broadbandpage> {
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;
 
-                        lat = prefs.getString('lat2');
-                        long = prefs.getString('long2');
-                        city = prefs.getString('city2');
-                        address = prefs.getString('add2');
-                        postcode = prefs.getString('post2');
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');
 
+                        if(lat == null){
+
+                          setState(() {
+                            lat = "location not get";
+                          });
+                        }
+
+                        if (long == null){
+
+                          setState(() {
+                            long = "location not get";
+                          });
+
+                        }
+                        if (city == null){
+
+                          setState(() {
+                            city = "location not get";
+                          });
+
+                        }
+
+                        if (address == null){
+                          setState(() {
+                            address = "location not get";
+                          });
+
+                        }
+
+                        if (postcode == null){
+
+                          setState(() {
+                            postcode = "location not get";
+                          });
+
+                        }
 
                         showDialog(
                             barrierDismissible: false,
@@ -1217,6 +1251,41 @@ class Broadbandstate extends State<Broadbandpage> {
 
   }
 
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
 
 }
 
@@ -1315,6 +1384,8 @@ class _CenterAppbarTitleSecondState extends State<CenterAppbarTitleSecond> {
           ],
         ));
   }
+
+
 }
 
 class CustomerInfo extends StatelessWidget {

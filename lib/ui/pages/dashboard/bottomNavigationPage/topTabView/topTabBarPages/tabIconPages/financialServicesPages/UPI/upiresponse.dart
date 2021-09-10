@@ -92,7 +92,7 @@ class _UpiresponseState extends State<Upiresponse> {
                               Container(
                                 margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                                 padding: EdgeInsets.only(top: 0,bottom: 0,right: 10,left: 10),
-                                child: Text("TRANSACTON " + widget.status.toUpperCase(),style: TextStyle(fontSize: 28,fontWeight: FontWeight.bold,color:widget.status == getTranslated(context, 'Failed') ? Colors.red:widget.status == getTranslated(context, 'Success') ? Colors.green:Colors.yellow[800]),),
+                                child: Text("TRANSACTION " + widget.status.toUpperCase(),style: TextStyle(fontSize: 28,fontWeight: FontWeight.bold,color:widget.status == getTranslated(context, 'Failed') ? Colors.red:widget.status == getTranslated(context, 'Success') ? Colors.green:Colors.yellow[800]),),
                               ),
                               Container(
                                 height: 2,

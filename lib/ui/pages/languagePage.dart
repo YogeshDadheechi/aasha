@@ -1,37 +1,32 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerDayBook.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import '../../main.dart';
 import 'Languages/language.dart';
 import 'Languages/localization/language_constants.dart';
-import 'dashboard/DealerMainPage.dart';
 
-class HomePage extends StatefulWidget {
+
+
+class LanguageChange extends StatefulWidget {
   final int id;
   final String name;
   final String languageCode;
 
-  HomePage({
-    Key key,
-    this.id,
-    this.name,
-    this.languageCode,
-  }) : super(key: key);
+
+  const LanguageChange({Key key, this.id, this.name, this.languageCode}) : super(key: key);
 
   @override
-  _HomePageState createState() => _HomePageState();
+  _LanguageChangeState createState() => _LanguageChangeState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _LanguageChangeState extends State<LanguageChange> {
   final GlobalKey<FormState> _key = GlobalKey<FormState>();
 
-   Locale _locale;
+  Locale _locale;
 
 
   void _changeLanguage(Language language) async {
-     _locale = await setLocale(language.languageCode);
+    _locale = await setLocale(language.languageCode);
     print(_locale);
     MyApp.setLocale(context, _locale);
 
@@ -53,7 +48,7 @@ class _HomePageState extends State<HomePage> {
     super.didChangeDependencies();
   }
 
-@override
+  @override
   void initState() {
     // TODO: implement initState
     super.initState();
@@ -73,9 +68,9 @@ class _HomePageState extends State<HomePage> {
 
     });
     return Scaffold(
-      backgroundColor: TextColor,
-      body: SafeArea(
-        child: Column(
+        backgroundColor: TextColor,
+        body: SafeArea(
+          child: Column(
             children: [
               Container(
                 padding: EdgeInsets.only(top: 15,bottom: 15,),
@@ -183,8 +178,8 @@ class _HomePageState extends State<HomePage> {
               Container(
                 margin: EdgeInsets.only(top: 3),
                 decoration: BoxDecoration(
-                color: PrimaryColor.withOpacity(0.05),
-              ),
+                  color: PrimaryColor.withOpacity(0.05),
+                ),
 
                 child: FlatButton(
                   splashColor: Colors.transparent,
@@ -334,7 +329,7 @@ class _HomePageState extends State<HomePage> {
 
 
 
-    )
+        )
     );
   }
 }

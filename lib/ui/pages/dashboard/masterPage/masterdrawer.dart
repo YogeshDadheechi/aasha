@@ -15,7 +15,7 @@ import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
-import '../../testlist.dart';
+import '../../languagePage.dart';
 
 class MyDrawerMaster extends StatefulWidget {
   final String firmname;
@@ -179,7 +179,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              getTranslated(context, 'Aasha Digital India'),
+                                              "Aasha Digital India",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -322,7 +322,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (_) => HomePage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => LanguageChange()));
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),

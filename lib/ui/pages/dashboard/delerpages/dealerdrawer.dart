@@ -1,24 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
-import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/dealerProfile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/masterInfo.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
-import 'package:myapp/ui/pages/dashboard/drawerPages/distributorinformation.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
-import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
-import 'package:myapp/ui/pages/testlist.dart';
+import '../../languagePage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
@@ -198,7 +193,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              getTranslated(context, 'Aasha Digital India'),
+                                              "Aasha Digital India",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -364,7 +359,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (_) => HomePage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => LanguageChange()));
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),

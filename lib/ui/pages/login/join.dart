@@ -859,7 +859,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               Container(
                                 width: 250,
                                 child: Text(
-                                  getTranslated(context, 'Aasha Digital India'),
+                                  "Aasha Digital India",
                                   style: TextStyle(
                                       height: 1.5,
                                       color: TextColor,

@@ -1,22 +1,15 @@
 import 'dart:async';
 import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:safexpay/constants/strings.dart';
-import 'package:safexpay/constants/utility.dart';
 import 'package:safexpay/safexpay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:uuid/uuid.dart';
 
-import '../../../testlist.dart';
-import '../../dashboard.dart';
 
 void main() {
   runApp(debitgetway());

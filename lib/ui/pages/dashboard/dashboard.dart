@@ -271,7 +271,7 @@ class _DashboardState extends State<Dashboard> {
                 icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
                 onPressed: () => _scaffoldKey.currentState.openDrawer(),
               ),
-              /*title: Text(getTranslated(context, 'Aasha Digital India'),style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
+              /*title: Text("Aasha Digital India",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
               title: Transform.translate(
                   offset: Offset(-30.0, 0.0),
                   child: Column(

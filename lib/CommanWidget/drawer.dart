@@ -15,9 +15,9 @@ import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
+import 'package:myapp/ui/pages/languagePage.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
-import 'package:myapp/ui/pages/testlist.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 
@@ -205,7 +205,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              getTranslated(context, 'Aasha Digital India'),
+                                              "Aasha Digital India",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -390,7 +390,7 @@ class _MyDrawerState extends State<MyDrawer> {
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (_) => HomePage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => LanguageChange()));
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),

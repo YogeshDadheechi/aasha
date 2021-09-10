@@ -1870,7 +1870,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text(getTranslated(context, 'Max') +" (\u{20B9})",style: TextStyle(fontSize: 11,),),
+                                                                                    Text(getTranslated(context, 'Max') +" (\u{20B9})",style: TextStyle(fontSize: 11,),textAlign: TextAlign.center,),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2626,7 +2626,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text(getTranslated(context, 'Min Value'),style: TextStyle(fontSize: 10,),),
+                                                                                    Container(width: 60,child: Text(getTranslated(context, 'Min Value'),style: TextStyle(fontSize: 10,),overflow: TextOverflow.ellipsis,)),
                                                                                   ],
                                                                                 )
                                                                             )),
@@ -2636,7 +2636,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                                                 child: Row(
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   children: [
-                                                                                    Text(getTranslated(context, 'Max Value'),style: TextStyle(fontSize: 10,),),
+                                                                                    Container(width: 60,child: Text(getTranslated(context, 'Max Value'),style: TextStyle(fontSize: 10,),overflow: TextOverflow.ellipsis,)),
                                                                                   ],
                                                                                 )
                                                                             )),

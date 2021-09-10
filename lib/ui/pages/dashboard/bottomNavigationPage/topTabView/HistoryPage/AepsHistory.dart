@@ -547,7 +547,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                             color: TextColor,
                                           )
                                       ),
-                                      margin: EdgeInsets.only(left: 8,right: 5),
+                                      margin: EdgeInsets.only(left: 5,right: 4),
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
                                         child: Row(
@@ -583,7 +583,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(left: 5,right: 5),
+                                      margin: EdgeInsets.only(left: 3,right: 3),
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
@@ -625,7 +625,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(right: 5,left: 0),
+                                      margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
                                       width: 50,
                                       decoration: BoxDecoration(
@@ -794,7 +794,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                                 Container(
                                                                   width: 200,
                                                                   child: Text(
-                                                                    items[index]["BankId"] == "" ? "....." : items[index]["BankId"],
+                                                                    items[index]["BankId"] == null ? "....." : items[index]["BankId"],
                                                                     textAlign: TextAlign.left,
                                                                     maxLines: 1,
                                                                     overflow: TextOverflow.ellipsis,

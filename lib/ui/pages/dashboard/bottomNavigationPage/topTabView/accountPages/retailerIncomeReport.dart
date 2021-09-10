@@ -447,7 +447,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                 alignment: Alignment.center,
                                                 child: Column(
                                                   children: [
-                                                    Text(getTranslated(context, 'Total Pending'),style: TextStyle(fontSize: 12),),
+                                                    Text(getTranslated(context, 'Total Pending'),style: TextStyle(fontSize: 12),maxLines: 1,overflow: TextOverflow.ellipsis,),
                                                     SizedBox(height: 1,),
                                                     Text("\u{20B9} " + inforeport[index]["TotalPending"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                                   ],

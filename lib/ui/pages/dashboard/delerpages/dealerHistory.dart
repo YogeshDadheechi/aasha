@@ -421,7 +421,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text("MicroAtm Rental Report",style: style,textAlign: TextAlign.center,),
+                                              Text(getTranslated(context, 'MicroATM Rental Report'),style: style,textAlign: TextAlign.center,),
                                             ],
                                           ),
                                         ),
@@ -455,7 +455,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                               check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? getTranslated(context, 'Pos ATM History'):
                               check7 ? getTranslated(context, 'Security History'):
-                              check8 ? "MicroAtm Rental Report": getTranslated(context, 'Recharge History'),
+                              check8 ? getTranslated(context, 'MicroATM Rental Report'): getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

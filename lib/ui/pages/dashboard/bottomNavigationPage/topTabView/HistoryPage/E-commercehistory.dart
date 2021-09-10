@@ -264,7 +264,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
             leading: IconButton(onPressed: () => Navigator.of(context).pop(),icon: Icon(Icons.arrow_back,color: TextColor,),),
             title: Align(
                 alignment:  Alignment(-.4, 0),
-                child: Text(getTranslated(context, 'E-Commerce History'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
+                child: Text(getTranslated(context, 'E-Commerce History'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,maxLines: 1,),),
             elevation: 0,
             toolbarHeight: 39,
             leadingWidth: 60,
@@ -406,7 +406,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                               border: Border.all(width: 2,color: SecondaryColor),
                                               borderRadius: BorderRadius.circular(3)
                                           ),
-                                          margin: EdgeInsets.only(left: 6),
+                                          margin: EdgeInsets.only(left: 5),
                                           child: TextButton(
 
                                             onPressed: (){
@@ -429,7 +429,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                                   border: Border.all(width: 2,color: SecondaryColor),
                                                   borderRadius: BorderRadius.circular(3)
                                               ),
-                                              margin: EdgeInsets.only(left: 6),
+                                              margin: EdgeInsets.only(left: 5),
                                               child: TextButton(
                                                   onPressed: (){
 
@@ -462,7 +462,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                             color: TextColor,
                                           )
                                       ),
-                                      margin: EdgeInsets.only(left: 8,right: 5),
+                                      margin: EdgeInsets.only(left: 5,right: 4),
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
                                         child: Row(
@@ -498,7 +498,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(left: 5,right: 5),
+                                      margin: EdgeInsets.only(left: 3,right: 3),
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
@@ -540,7 +540,7 @@ class _ecommhistorypageState extends State<ecommhistorypage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(right: 5,left: 0),
+                                      margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
                                       width: 50,
                                       decoration: BoxDecoration(

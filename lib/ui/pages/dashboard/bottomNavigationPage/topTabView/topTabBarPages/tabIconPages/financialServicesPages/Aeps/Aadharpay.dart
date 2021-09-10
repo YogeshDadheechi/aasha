@@ -1551,6 +1551,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                             },
                             child: Container(
+                              width: 100,
                                 margin: EdgeInsets.only(right: 10),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -1560,7 +1561,7 @@ class _AadharpayState extends State<Aadharpay> {
                                     ),
                                     color: PrimaryColor
                                 ),
-                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: TextColor,fontSize: 12))
+                                child: Text(getTranslated(context, 'Check Balance'),style: TextStyle(color: TextColor,fontSize: 12),overflow: TextOverflow.ellipsis,)
                             ),
                           )
                         ],

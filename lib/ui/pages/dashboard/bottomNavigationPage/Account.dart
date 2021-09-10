@@ -405,6 +405,7 @@ class _AccountState extends State<Account> {
                             Text(
                               getTranslated(context, 'Added Money'),
                               style: style,
+                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
@@ -491,6 +492,7 @@ class _AccountState extends State<Account> {
                             Text(
                               getTranslated(context, 'R To R Report'),
                               style: style,
+                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
@@ -545,6 +547,7 @@ class _AccountState extends State<Account> {
                             Text(
                               getTranslated(context, 'Fund Receive Report'),
                               style: style,
+                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
@@ -674,7 +677,7 @@ class _AccountState extends State<Account> {
                                   )),
                             ),
                             SizedBox(height: 5,),
-                            Text(getTranslated(context, 'Purchase order Report'), style: style,),
+                            Text(getTranslated(context, 'Purchase order Report'), style: style,textAlign: TextAlign.center,maxLines: 2,),
                           ],
                         ),
                       ),

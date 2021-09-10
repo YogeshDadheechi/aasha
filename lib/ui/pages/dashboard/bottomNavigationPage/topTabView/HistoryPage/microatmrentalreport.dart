@@ -210,7 +210,7 @@ class _MicroAtmRentalReportState extends State<MicroAtmRentalReport> {
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text("MicroAtm Rental Report",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'MicroATM Rental Report'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,maxLines: 1,),),
       body: SingleChildScrollView(
         child: Container(
           child: Container(

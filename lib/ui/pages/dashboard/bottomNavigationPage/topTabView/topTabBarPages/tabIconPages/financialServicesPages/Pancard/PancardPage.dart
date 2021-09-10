@@ -191,10 +191,12 @@ class _PancardpageState extends State<Pancardpage> {
                                               child: Container(
                                                 child: Row(
                                                   children: [
-                                                    Text(getTranslated(context, 'PSA ID'),style: style,),
-                                                    Text(" : " + widget.psaid,style: TextStyle(
-                                                        fontSize: 14,fontWeight: FontWeight.bold
-                                                    ),),
+                                                    Text(getTranslated(context, 'PSA ID'),style: style,overflow: TextOverflow.ellipsis,),
+                                                    Flexible(
+                                                      child: Text(" : " + widget.psaid,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+                                                        overflow: TextOverflow.clip,
+                                                      ),
+                                                    ),
                                                   ],
                                                 ),
                                               )
@@ -204,6 +206,7 @@ class _PancardpageState extends State<Pancardpage> {
                                     ),
                                   ),
                                   Container(
+                                    width: 120,
                                     decoration: BoxDecoration(
                                         color: SecondaryColor,
                                         border: Border.all(
@@ -215,7 +218,7 @@ class _PancardpageState extends State<Pancardpage> {
                                       onPressed: (){
                                         _launchURL();
                                       },
-                                      child: Text(getTranslated(context, 'Login UTR'),style: TextStyle(color: TextColor),),
+                                      child: Text(getTranslated(context, 'Login UTR'),style: TextStyle(color: TextColor),overflow: TextOverflow.ellipsis,),
                                     ),
                                   ),
 
@@ -252,75 +255,82 @@ class _PancardpageState extends State<Pancardpage> {
                       height: 30,
                     ),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: EdgeInsets.only(left: 20,right: 20),
+                          padding: EdgeInsets.only(left: 10,right: 10),
                           alignment: Alignment.centerLeft,
-                          child: Text(getTranslated(context, 'Physical Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                          child: Text(getTranslated(context, 'Physical Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),),
                         ),
-                        Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                color: SecondaryColor,
-                                border: Border.all(
-                                    width: 1,
-                                    color: PrimaryColor
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                    color: SecondaryColor,
+                                    border: Border.all(
+                                        width: 1,
+                                        color: PrimaryColor
+                                    )
+                                ),
+                                child: Center(
+                                  child: FlatButton(
+                                      onPressed: (){
+                                        setState(() {
+                                          setState(() {
+                                            phytoken--;
+                                          });
+                                        });
+                                      },
+                                      child: Icon(Icons.remove,color: Colors.black,size: 20,)
+                                  ),
                                 )
                             ),
-                            child: Center(
-                              child: FlatButton(
-                                  onPressed: (){
-                                    setState(() {
-                                      setState(() {
-                                        phytoken--;
-                                      });
-                                    });
-                                  },
-                                  child: Icon(Icons.remove,color: Colors.black,size: 20,)
-                              ),
-                            )
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  width: 1,
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      width: 1,
+                                    )
+                                ),
+                                child: Center(
+                                  child: Text(phytoken.toString()),
                                 )
                             ),
-                            child: Center(
-                              child: Text(phytoken.toString()),
-                            )
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                color: SecondaryColor,
-                                border: Border.all(
-                                    width: 1,
-                                    color: PrimaryColor
-                                )
+                            SizedBox(
+                              width: 5,
                             ),
-                            child: Center(
-                              child: FlatButton(
-                                onPressed: (){
+                            Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                    color: SecondaryColor,
+                                    border: Border.all(
+                                        width: 1,
+                                        color: PrimaryColor
+                                    )
+                                ),
+                                child: Center(
+                                  child: FlatButton(
+                                    onPressed: (){
 
-                                  setState(() {
-                                    phytoken++;
-                                  });
-                                },
-                                child: Icon(Icons.add,color: Colors.black,size: 20,),
-                              ),
-                            )
-                        ),
+                                      setState(() {
+                                        phytoken++;
+                                      });
+                                    },
+                                    child: Icon(Icons.add,color: Colors.black,size: 20,),
+                                  ),
+                                )
+                            ),
+                            SizedBox(width: 10,)
+                          ],
+                        )
 
                       ],
                     ),
@@ -328,78 +338,86 @@ class _PancardpageState extends State<Pancardpage> {
                       height: 10,
                     ),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: EdgeInsets.only(left: 20),
+                          padding: EdgeInsets.only(left: 10),
                           alignment: Alignment.centerLeft,
-                          child: Text(getTranslated(context, 'Digital Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                          child: Text(getTranslated(context, 'Digital Token'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),overflow: TextOverflow.ellipsis,),
                         ),
-                        Container(
-                          padding: EdgeInsets.only(left: 40),
-                          child: Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                  color: SecondaryColor,
-                                  border: Border.all(
-                                      width: 1,
-                                      color: PrimaryColor
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.only(left: 10),
+                              child: Container(
+                                  height: 50,
+                                  width: 50,
+                                  decoration: BoxDecoration(
+                                      color: SecondaryColor,
+                                      border: Border.all(
+                                          width: 1,
+                                          color: PrimaryColor
+                                      )
+                                  ),
+                                  child: Center(
+                                    child: FlatButton(
+                                        onPressed: (){
+                                          setState(() {
+                                            setState(() {
+                                              digtoken--;
+                                            });
+                                          });
+                                        },
+                                        child: Icon(Icons.remove,color: Colors.black,size: 20,)
+                                    ),
                                   )
                               ),
-                              child: Center(
-                                child: FlatButton(
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      width: 1,
+                                    )
+                                ),
+                                child: Center(
+                                  child: Text(digtoken.toString()),
+                                )
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                    color: SecondaryColor,
+                                    border: Border.all(
+                                        width: 1,
+                                        color: PrimaryColor
+                                    )
+                                ),
+                                child: Center(
+                                  child: FlatButton(
                                     onPressed: (){
+
                                       setState(() {
-                                        setState(() {
-                                          digtoken--;
-                                        });
+                                        digtoken++;
                                       });
                                     },
-                                    child: Icon(Icons.remove,color: Colors.black,size: 20,)
-                                ),
-                              )
-                          ),
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  width: 1,
+                                    child: Icon(Icons.add,color: Colors.black,size: 20,),
+                                  ),
                                 )
                             ),
-                            child: Center(
-                              child: Text(digtoken.toString()),
-                            )
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                                color: SecondaryColor,
-                                border: Border.all(
-                                    width: 1,
-                                    color: PrimaryColor
-                                )
-                            ),
-                            child: Center(
-                              child: FlatButton(
-                                onPressed: (){
+                            SizedBox(width: 10,)
+                          ],
+                        )
 
-                                  setState(() {
-                                    digtoken++;
-                                  });
-                                },
-                                child: Icon(Icons.add,color: Colors.black,size: 20,),
-                              ),
-                            )
-                        ),
 
                       ],
                     ),

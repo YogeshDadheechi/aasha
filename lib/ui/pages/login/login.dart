@@ -889,7 +889,7 @@ class _State extends State<LoginPage> {
                                             height: 10,
                                             width: 40,
                                             child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
+                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),overflow: TextOverflow.ellipsis,maxLines: 1,)
                                       ),
                                     ],
                                   )
@@ -1162,23 +1162,42 @@ class _State extends State<LoginPage> {
                                         });
                                       },
                                     ),
-                                    Text(getTranslated(context, 'Remember Password'),style: TextStyle(
-                                        color: SecondaryColor,
-                                        fontSize: 14
-                                    ),)
+                                    Container(
+                                      width: 130,
+                                      child: Text(getTranslated(context, 'Remember Password'),style: TextStyle(
+                                          color: SecondaryColor,
+                                          fontSize: 14,
+                                      ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
                               Container(
                                 margin: EdgeInsets.only(left: 10,right: 10),
-                                child: TextButtons(
-                                  onPressed: forgotPassworddialoge,
-                                  buttonText: getTranslated(context, 'Forgot Password'),
-                                  textButtonText: "",
-                                  textButtonStyle: TextStyle(
-                                    color: PrimaryColor,
-                                    fontSize: 14,
-                                  ),),
+                                child: TextButton(
+                                  clipBehavior: Clip.none,
+                                  autofocus: true,
+                                  onPressed:forgotPassworddialoge,
+                                  child: Container(
+                                    width: 140,
+                                    child: Text(
+                                        getTranslated(context, 'Forgot Password'),
+                                        style: TextStyle(
+                                          color: SecondaryColor,
+                                          fontSize: 16,
+                                        ),
+                                        overflow: TextOverflow.ellipsis
+
+                                    ),
+                                  ),
+                                  style:TextButton.styleFrom(
+                                    padding: EdgeInsets.all(0),
+                                    primary: Colors.white,
+                                    backgroundColor: Colors.transparent,
+                                  ),
+                                )
                               ),
                             ],
                           ),

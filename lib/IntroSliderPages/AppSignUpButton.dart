@@ -20,6 +20,7 @@ class TextButtons extends StatelessWidget {
         Text(
           textButtonText,
           style: textButtonStyle,
+          overflow: TextOverflow.ellipsis,
         ),
         TextButton(
           clipBehavior: Clip.none,
@@ -31,6 +32,7 @@ class TextButtons extends StatelessWidget {
             color: SecondaryColor,
             fontSize: 16,
           ),
+              overflow: TextOverflow.ellipsis
 
         ),
           style:TextButton.styleFrom(

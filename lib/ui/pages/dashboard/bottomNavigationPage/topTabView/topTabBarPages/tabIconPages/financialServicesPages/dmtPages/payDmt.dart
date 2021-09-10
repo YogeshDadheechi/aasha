@@ -603,10 +603,14 @@ class _DmtPayState extends State<DmtPay> {
                                       });
                                     },
                                   ),
-                                  Text(getTranslated(context, 'pancard'),
-                                    style: new TextStyle(
-                                        fontSize: 12,
-                                        color: TextColor
+                                  Container(
+                                    width: 50,
+                                    child: Text(getTranslated(context, 'pancard'),
+                                      style: new TextStyle(
+                                          fontSize: 12,
+                                          color: TextColor
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ],

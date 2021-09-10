@@ -94,7 +94,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                     Row(
                       children: [
                         Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
-                        Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: TextColor,),),
+                        Container(width: MediaQuery.of(context).size.width/1.6,child: Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: TextColor,),overflow: TextOverflow.ellipsis,)),
                       ],
                     ),
                     Container(
@@ -143,9 +143,13 @@ class _ManageAccountsState extends State<ManageAccounts> {
                             children: [
                               Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
                               SizedBox(width: 2,),
-                              Text(
-                                getTranslated(context, 'Upload From Gallery'),
-                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              Container(
+                                width: 100,
+                                child: Text(
+                                  getTranslated(context, 'Upload From Gallery'),
+                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
 
                             ],
@@ -178,9 +182,13 @@ class _ManageAccountsState extends State<ManageAccounts> {
                             children: [
                               Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
                               SizedBox(width: 2,),
-                              Text(
-                                getTranslated(context, 'Upload From Camera'),
-                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              Container(
+                                width: 100,
+                                child: Text(
+                                  getTranslated(context, 'Upload From Camera'),
+                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
 
                             ],

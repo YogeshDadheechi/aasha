@@ -928,8 +928,9 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                                       child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
                                                     ),
                                                     Container(
+                                                      width: MediaQuery.of(context).size.width/1.2,
                                                         margin: EdgeInsets.only(top: 3),
-                                                        child: Text(getTranslated(context, 'aadhaarscan'),style: TextStyle(color: _color),)),
+                                                        child: Text(getTranslated(context, 'aadhaarscan'),style: TextStyle(color: _color),overflow: TextOverflow.ellipsis,)),
                                                   ],
                                                 )),
                                           ],

@@ -321,11 +321,15 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Corporate Office Address'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.3,
+                                      child: Text(
+                                        getTranslated(context, 'Corporate Office Address'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       padding: EdgeInsets.only(top: 0, bottom: 0),

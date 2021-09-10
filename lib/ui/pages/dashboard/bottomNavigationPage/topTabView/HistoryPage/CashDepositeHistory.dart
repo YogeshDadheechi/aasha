@@ -414,7 +414,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                               border: Border.all(width: 2,color: SecondaryColor),
                                               borderRadius: BorderRadius.circular(3)
                                           ),
-                                          margin: EdgeInsets.only(left: 6),
+                                          margin: EdgeInsets.only(left: 5),
                                           child: TextButton(
 
                                             onPressed: (){
@@ -437,7 +437,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                                   border: Border.all(width: 2,color: SecondaryColor),
                                                   borderRadius: BorderRadius.circular(3)
                                               ),
-                                              margin: EdgeInsets.only(left: 6),
+                                              margin: EdgeInsets.only(left: 5),
                                               child: TextButton(
                                                   onPressed: (){
 
@@ -470,7 +470,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                             color: TextColor,
                                           )
                                       ),
-                                      margin: EdgeInsets.only(left: 8,right: 5),
+                                      margin: EdgeInsets.only(left: 5,right: 4),
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
                                         child: Row(
@@ -506,7 +506,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(left: 5,right: 5),
+                                      margin: EdgeInsets.only(left: 3,right: 3),
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
@@ -548,7 +548,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                       ),
                                     ),
                                     Container(
-                                      margin: EdgeInsets.only(right: 5,left: 0),
+                                      margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
                                       width: 50,
                                       decoration: BoxDecoration(

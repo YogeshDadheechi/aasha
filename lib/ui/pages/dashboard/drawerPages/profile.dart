@@ -1575,7 +1575,9 @@ class _ProfileState extends State<Profile> {
                     Row(
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
-                        Text(viewType == getTranslated(context, 'View panCard pic') ? getTranslated(context, 'View PanCard') :viewType, style: TextStyle(fontSize: 18,color: TextColor),),
+                        Container(
+                          width: MediaQuery.of(context).size.width/1.5,
+                            child: Text(viewType == getTranslated(context, 'View panCard') ? getTranslated(context, 'View PanCard pic') :viewType == null ?"":viewType, style: TextStyle(fontSize: 18,color: TextColor),overflow: TextOverflow.ellipsis,)),
                       ],
                     ),
                     Container(
@@ -2357,11 +2359,15 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: 220,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                          overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
 
                                     Container(
@@ -2594,6 +2600,7 @@ class _ProfileState extends State<Profile> {
                                               getTranslated(context, 'Aadhaar Card'),
                                               style: TextStyle(
                                                 fontSize: 12,),
+                                              overflow: TextOverflow.ellipsis,
                                             ),
                                           ],
                                         ),
@@ -2857,7 +2864,7 @@ class _ProfileState extends State<Profile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text(getTranslated(context, 'Selfie With Representative'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Selfie With Representative'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -2912,7 +2919,7 @@ class _ProfileState extends State<Profile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text(getTranslated(context, 'Work Service Agreement'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'Work Service Agreement'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -2966,7 +2973,7 @@ class _ProfileState extends State<Profile> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text(getTranslated(context, 'View Status My Video KYC'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,),
+                                            Text(getTranslated(context, 'View Status My Video KYC'),style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
                                             Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
@@ -3042,11 +3049,15 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: 220,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
@@ -3066,7 +3077,7 @@ class _ProfileState extends State<Profile> {
 
                                               });
                                             },
-                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),),
+                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),overflow: TextOverflow.ellipsis,),
                                           ),
                                         ),
                                         SizedBox(width: 3,),
@@ -3521,11 +3532,15 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 27,
@@ -3706,11 +3721,15 @@ class _ProfileState extends State<Profile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                          overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 26,
@@ -3727,7 +3746,7 @@ class _ProfileState extends State<Profile> {
 
                                           });
                                         },
-                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),),
+                                        child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),overflow: TextOverflow.ellipsis,),
                                       ),
                                     ),
                                     Container(

@@ -174,7 +174,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(
                           width: 20,
                         ),
-                        Expanded(child: Text("English")),
+                        Expanded(child: Text("English",style: TextStyle(fontWeight: FontWeight.bold),)),
                       ],
                     ),
                   ) ,
@@ -211,7 +211,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(
                           width: 20,
                         ),
-                        Expanded(child: Text("Hindi")),
+                        Expanded(child: Text("Hindi",style: TextStyle(fontWeight: FontWeight.bold))),
                       ],
                     ),
                   ) ,
@@ -248,7 +248,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(
                           width: 20,
                         ),
-                        Expanded(child: Text("Marathi")),
+                        Expanded(child: Text("Marathi",style: TextStyle(fontWeight: FontWeight.bold))),
                       ],
                     ),
                   ) ,
@@ -285,7 +285,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(
                           width: 20,
                         ),
-                        Expanded(child: Text("Gujarati")),
+                        Expanded(child: Text("Gujarati",style: TextStyle(fontWeight: FontWeight.bold))),
                       ],
                     ),
                   ) ,
@@ -323,7 +323,7 @@ class _HomePageState extends State<HomePage> {
                         SizedBox(
                           width: 20,
                         ),
-                        Expanded(child: Text("Tamil")),
+                        Expanded(child: Text("Tamil",style: TextStyle(fontWeight: FontWeight.bold))),
                       ],
                     ),
                   ) ,

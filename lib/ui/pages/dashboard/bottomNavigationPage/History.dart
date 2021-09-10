@@ -683,8 +683,10 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text("MicroATM \n Rental Report",
+                            Text(getTranslated(context, 'MicroATM Rental Report'),
                               style: style,
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
@@ -724,7 +726,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              getTranslated(context, 'E-commerce'),
+                              getTranslated(context, 'E-commerce') +"\n",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -802,7 +804,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? "MicroATM Rental Report" : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'MicroATM Rental Report') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

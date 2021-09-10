@@ -555,7 +555,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                               check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? getTranslated(context, 'Travel History'):
                               check7 ? getTranslated(context, 'Security History'):
-                              check8 ? "MicroAtm Rental Report": getTranslated(context, 'Recharge History'),
+                              check8 ? getTranslated(context, 'MicroATM Rental Report'): getTranslated(context, 'Recharge History'),
                               color: SecondaryColor,
                             ),
                           ),

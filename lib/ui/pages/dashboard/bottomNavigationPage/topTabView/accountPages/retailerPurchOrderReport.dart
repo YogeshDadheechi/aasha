@@ -211,7 +211,7 @@ class _RetailerPurchaseOrderReportState extends State<RetailerPurchaseOrderRepor
     return SimpleAppBarWidget(
       title: Align(
           alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
+          child: Text(getTranslated(context, 'Purchase order Report'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,overflow: TextOverflow.ellipsis,maxLines: 1,),),
       body: SingleChildScrollView(
         child: Container(
           child: Container(

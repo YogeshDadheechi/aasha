@@ -407,16 +407,13 @@ class _AppSettingsState extends State<AppSettings> {
                                     children: [
                                       Container(width: 80,alignment: Alignment.centerLeft,child: BackButton(color:SecondaryColor,)),
                                       Container(
-
                                         child: Text(
                                           getTranslated(context, 'Manage Login Security'),
-                                          style: TextStyle(
-                                              fontSize: 18, color: TextColor),
+                                          style: TextStyle(fontSize: 18, color: TextColor),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
                                         ),
-
                                       ),
-
-
                                     ],
                                   ),
                                   Visibility(
@@ -472,8 +469,11 @@ class _AppSettingsState extends State<AppSettings> {
                                                     visible: loading == true ? false:true,
                                                     child: Icon(Icons.swap_horizontal_circle_sharp,color: TextColor,size: 30,)),
                                                 SizedBox(width: 10,),
-                                                Text(printType == null ? getTranslated(context, 'Daily Passcode') :printType,
-                                                  style:style,
+                                                Container(
+                                                  child: Text(printType == null ? getTranslated(context, 'Daily Passcode') :printType,
+                                                    style:style,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
                                                 ),
                                               ],
                                             ),
@@ -773,13 +773,18 @@ class _AppSettingsState extends State<AppSettings> {
                                               children: [
                                                 Icon(Icons.check_circle,size: 18,color: TextColor,),
                                                 SizedBox(width: 2,),
-                                                Text(
-                                                  getTranslated(context, 'Change Password'),
-                                                  style: tabTextStyle,
+                                                Container(
+                                                  width: 80,
+                                                  child: Text(
+                                                    getTranslated(context, 'Change Password'),
+                                                    style: tabTextStyle,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
                                                 ),
                                               ],
                                             ): Text(getTranslated(context, 'Change Password'),
                                               style: tabTextStyle,
+                                              overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
                                         ),
@@ -921,7 +926,7 @@ class _AppSettingsState extends State<AppSettings> {
                                                               ),
                                                               child: Column(
                                                                 children: [
-                                                                  Text(getTranslated(context, 'App Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),),
+                                                                  Container(width:150,child: Text(getTranslated(context, 'App Login Permission'),style: TextStyle(fontSize: 9,color: PrimaryColor),overflow: TextOverflow.ellipsis,)),
                                                                   SizedBox(
                                                                     height: 2 ,
                                                                   ),

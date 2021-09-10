@@ -747,7 +747,10 @@ class _MinistatementState extends State<Ministatement> {
                               ),
 
                               GestureDetector(
-                                onTap: () => Navigator.of(context).pop(),
+                                onTap: () {
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                },
                                 child: Container(
                                     margin: EdgeInsets.only(right: 0),
                                     padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),

@@ -772,7 +772,6 @@ class _State extends State<LoginPage> {
   TextEditingController inputController = TextEditingController();
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
-
   void rremember()async{
 
    /* _firebaseMessaging.getToken().then((token){

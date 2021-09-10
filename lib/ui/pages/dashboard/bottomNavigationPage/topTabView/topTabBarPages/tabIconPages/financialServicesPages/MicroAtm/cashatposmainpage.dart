@@ -200,6 +200,7 @@ class _CashatposPageState extends State<CashatposPage> {
     setState(() {
       getCurrentLocation();
     });
+
     final snackBar = SnackBar(
       content: Text('Amount Should be between \u{20B9} 200 To \u{20B9} 2000',style: TextStyle(color: Colors.yellowAccent),),
     );

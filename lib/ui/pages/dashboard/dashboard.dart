@@ -84,7 +84,6 @@ class _DashboardState extends State<Dashboard> {
       var adminfirmnam = data["adminfarmname"];
       var passcode = data["passcodests"]["Status"];
 
-
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
 
@@ -121,7 +120,6 @@ class _DashboardState extends State<Dashboard> {
       balance = decrypted2.toString();
 
       allBalanceShow();
-
 
     } else {
       throw Exception('Failed to load themes');

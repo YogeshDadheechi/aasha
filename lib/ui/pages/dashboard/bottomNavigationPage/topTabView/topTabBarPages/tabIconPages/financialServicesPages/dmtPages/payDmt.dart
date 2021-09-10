@@ -1187,43 +1187,35 @@ class _DmtPayState extends State<DmtPay> {
         postcode = place.postalCode;
       });
 
-      final prefs = await SharedPreferences.getInstance();
 
       if(lat == null){
-
         setState(() {
           lat = "location not get";
         });
       }
 
       if (long == null){
-
         setState(() {
           long = "location not get";
         });
-
       }
-      if (city == null){
 
+      if (city == null){
         setState(() {
           city = "location not get";
         });
-
       }
 
       if (address == null){
         setState(() {
           address = "location not get";
         });
-
       }
 
       if (postcode == null){
-
         setState(() {
           postcode = "location not get";
         });
-
       }
 
     } catch (e) {

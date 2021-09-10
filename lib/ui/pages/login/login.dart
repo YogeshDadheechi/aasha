@@ -1050,7 +1050,7 @@ class _State extends State<LoginPage> {
                             Container(
                               width: 250,
                               child: Text(
-                                getTranslated(context, 'AppName'),
+                                getTranslated(context, 'Aasha Digital India'),
                                 style: TextStyle(
                                     height: 1.5,
                                     color: TextColor,

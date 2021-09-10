@@ -2328,11 +2328,16 @@ class _DealerProfileState extends State<DealerProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
 
                                     Container(
@@ -3013,11 +3018,15 @@ class _DealerProfileState extends State<DealerProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
@@ -3037,7 +3046,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
                                               });
                                             },
-                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),),
+                                            child:Text(getTranslated(context, 'Close'),style: TextStyle(fontSize: 12,color: TextColor),overflow: TextOverflow.ellipsis,),
                                           ),
                                         ),
                                         SizedBox(width: 3,),
@@ -3464,9 +3473,13 @@ class _DealerProfileState extends State<DealerProfile> {
                                                 children: [
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'Upload'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                  Container(
+                                                    width: 60,
+                                                    child: Text(
+                                                      getTranslated(context, 'Upload'),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                    ),
                                                   ),
 
                                                 ],
@@ -3744,11 +3757,15 @@ class _DealerProfileState extends State<DealerProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 27,
@@ -3929,11 +3946,15 @@ class _DealerProfileState extends State<DealerProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 26,

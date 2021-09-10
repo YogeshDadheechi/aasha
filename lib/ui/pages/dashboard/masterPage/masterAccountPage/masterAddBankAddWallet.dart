@@ -407,7 +407,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                   Container(
                                     alignment: Alignment.center,
                                     height: 26,
-                                    width: 45,
+                                    width: 60,
                                     margin: EdgeInsets.only(top: 2),
                                     child: FlatButton(
                                       color: SecondaryColor,
@@ -1276,7 +1276,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                   Container(
                                     alignment: Alignment.center,
                                     height: 26,
-                                    width: 45,
+                                    width: 60,
                                     margin: EdgeInsets.only(top: 2),
                                     child: FlatButton(
                                       color: SecondaryColor,
@@ -1300,11 +1300,14 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
                                             size: 14,
                                             color: TextColor,
                                           ),
-                                          Text(
-                                            getTranslated(context, 'Add'),
-                                            style: TextStyle(
-                                                fontSize: 12,
-                                                color: TextColor),
+                                          Container(
+                                            child: Text(
+                                              getTranslated(context, 'Add'),
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: TextColor),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
                                           ),
                                         ],
                                       ),

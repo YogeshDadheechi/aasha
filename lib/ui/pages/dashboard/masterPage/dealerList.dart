@@ -562,7 +562,6 @@ class _DealerListState extends State<DealerList> {
                             offset: Offset(.0,.0),)
                           ],
                         ),
-                        margin: EdgeInsets.only(left: 8, right: 8, top: 5, bottom: 0),
                         child: Column(
                           children: [
                             Container(
@@ -815,9 +814,13 @@ class _DealerListState extends State<DealerList> {
                                 mainAxisAlignment:
                                 MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    getTranslated(context, 'Retailer Name'),
-                                    style: TextStyle(fontSize: 14),
+                                  Container(
+                                    width:120,
+                                    child: Text(
+                                      getTranslated(context, 'Retailer Name'),
+                                      style: TextStyle(fontSize: 14),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                   Text(
                                     dealerlist[index]["Name"]

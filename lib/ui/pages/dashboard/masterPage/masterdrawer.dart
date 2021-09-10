@@ -179,7 +179,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              getTranslated(context, 'AppName'),
+                                              getTranslated(context, 'Aasha Digital India'),
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,

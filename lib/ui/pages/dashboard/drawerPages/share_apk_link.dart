@@ -167,16 +167,25 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               SizedBox(width: 10,),
                                               Column(
                                                 children: [
-                                                  Text(
-                                                    getTranslated(context, 'Play Store'),
-                                                    style: TextStyle(fontSize: 12),
+                                                  Container(
+                                                    width:80,
+                                                    child: Text(
+                                                      getTranslated(context, 'Play Store'),
+                                                      style: TextStyle(fontSize: 12),
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
-                                                  Text(
-                                                    getTranslated(context, 'Link'),
-                                                    style: TextStyle(fontSize: 14),
+                                                  Container(
+                                                    width: 80,
+                                                    child: Text(
+                                                        getTranslated(context, 'Link'),
+                                                        style: TextStyle(fontSize: 14),
+                                                        overflow: TextOverflow.ellipsis
+                                                    ),
                                                   ),
                                                 ],
                                               ),
+
 
                                             ],
                                           ),
@@ -209,16 +218,25 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               SizedBox(width: 10,),
                                               Column(
                                                 children: [
-                                                  Text(
-                                                    getTranslated(context, 'Web Site'),
-                                                    style: TextStyle(fontSize: 12),
+                                                  Container(
+                                                    width:80,
+                                                    child: Text(
+                                                      getTranslated(context, 'Web Site'),
+                                                      style: TextStyle(fontSize: 12),
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
-                                                  Text(
-                                                    getTranslated(context, 'Link'),
-                                                    style: TextStyle(fontSize: 14),
+                                                  Container(
+                                                    width: 80,
+                                                    child: Text(
+                                                        getTranslated(context, 'Link'),
+                                                        style: TextStyle(fontSize: 14),
+                                                        overflow: TextOverflow.ellipsis
+                                                    ),
                                                   ),
                                                 ],
                                               ),
+
 
                                             ],
                                           ),
@@ -326,15 +344,24 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               SizedBox(width: 5,),
                                               Image.asset("assets/pngImages/app-store.png",width: 20,height: 22,),
                                               SizedBox(width: 10,),
+
                                               Column(
                                                 children: [
-                                                  Text(
-                                                    getTranslated(context, 'App Store'),
-                                                    style: TextStyle(fontSize: 12),
+                                                  Container(
+                                                    width:80,
+                                                    child: Text(
+                                                      getTranslated(context, 'App Store'),
+                                                      style: TextStyle(fontSize: 12),
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
-                                                  Text(
-                                                    getTranslated(context, 'Link'),
-                                                    style: TextStyle(fontSize: 14),
+                                                  Container(
+                                                    width: 80,
+                                                    child: Text(
+                                                        getTranslated(context, 'Link'),
+                                                        style: TextStyle(fontSize: 14),
+                                                        overflow: TextOverflow.ellipsis
+                                                    ),
                                                   ),
                                                 ],
                                               ),
@@ -366,15 +393,23 @@ class _ShareApkLinkState extends State<ShareApkLink> {
                                               SizedBox(width: 5,),
                                               Icon(CupertinoIcons.globe, size: 22,color: Colors.red,),
                                               SizedBox(width: 10,),
-                                              Column(
+                                             Column(
                                                 children: [
-                                                  Text(
-                                                    getTranslated(context, 'Web Site'),
-                                                    style: TextStyle(fontSize: 12),
+                                                  Container(
+                                                    width:80,
+                                                    child: Text(
+                                                      getTranslated(context, 'Web Site'),
+                                                      style: TextStyle(fontSize: 12),
+                                                      overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
-                                                  Text(
-                                                    getTranslated(context, 'Link'),
-                                                    style: TextStyle(fontSize: 14),
+                                                  Container(
+                                                    width: 80,
+                                                    child: Text(
+                                                      getTranslated(context, 'Link'),
+                                                      style: TextStyle(fontSize: 14),
+                                                        overflow: TextOverflow.ellipsis
+                                                    ),
                                                   ),
                                                 ],
                                               ),

@@ -2134,7 +2134,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                   ),
                                   Container(
                                     padding: EdgeInsets.only(top: 0, bottom: 0),
-                                    child:firmName1.length <1 ? Container(
+                                    child:firmName1== null  ? Container(
                                         margin: EdgeInsets.only(top: 3),
                                         child: DoteLoaderWhiteColor()):Text(firmName1,
                                       style:
@@ -2216,7 +2216,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                                   children: [
                                                     Container(
                                                       padding: EdgeInsets.only(top: 0, bottom: 0),
-                                                      child:dateNow.length <1  ? DoteLoader(): Text(dateNow,
+                                                      child:dateNow== null   ? DoteLoader(): Text(dateNow,
                                                         style:
                                                         TextStyle(fontSize: 12, color: SecondaryColor,fontWeight: FontWeight.bold),
                                                         overflow: TextOverflow.clip,
@@ -2368,11 +2368,15 @@ class _MasterProfileState extends State<MasterProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
 
                                     Container(
@@ -2435,7 +2439,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child:name1.length <1  ? DoteLoader():  Text(name1,
+                                      child:name1== null   ? DoteLoader():  Text(name1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2493,7 +2497,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
-                                      child: mobile1.length <1  ? DoteLoader(): Text(mobile1,
+                                      child: mobile1== null   ? DoteLoader(): Text(mobile1,
                                         style: TextStyle(
                                             fontSize: 14,fontWeight: FontWeight.bold),
                                         textAlign: TextAlign.left,
@@ -2501,7 +2505,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                       ),
                                     ),
                                     Expanded(
-                                      child:email1.length <1  ? Row(
+                                      child:email1== null   ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
                                           DoteLoader(),
@@ -2608,7 +2612,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                             ),
                                           ],
                                         ),
-                                        aadharNumber1.length <1  ? Container(
+                                        aadharNumber1== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
                                       ],
@@ -2687,7 +2691,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                             ),
                                           ],
                                         ),
-                                        panNumber1.length <1  ? Container(
+                                        panNumber1== null   ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(panNumber1,style: TextStyle(fontSize: 16,),)
 
@@ -2781,7 +2785,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                             ),
                                           ],
                                         ),
-                                        gstNumber1.length <1  ? Container(
+                                        gstNumber1== null   ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
                                             child: DoteLoader()): Text(gstNumber1,style: TextStyle(fontSize: 16,),)
 
@@ -3053,11 +3057,15 @@ class _MasterProfileState extends State<MasterProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Personal Info'),
-                                      style: TextStyle(
-                                          fontSize: 20, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Personal Info'),
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
@@ -3504,9 +3512,13 @@ class _MasterProfileState extends State<MasterProfile> {
                                                 children: [
                                                   Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
                                                   SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'Upload'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                  Container(
+                                                    width: 60,
+                                                    child: Text(
+                                                      getTranslated(context, 'Upload'),
+                                                      style: TextStyle(color: SecondaryColor,fontSize: 16),
+                                                        overflow: TextOverflow.ellipsis,
+                                                    ),
                                                   ),
 
                                                 ],
@@ -3784,11 +3796,15 @@ class _MasterProfileState extends State<MasterProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 27,
@@ -3815,7 +3831,7 @@ class _MasterProfileState extends State<MasterProfile> {
                                 ),
                                 Row(
                                   children: [
-                                    address1.length <1  ? Container(
+                                    address1== null   ? Container(
                                         margin: EdgeInsets.only(left: 3,top: 2),
                                         child: DoteLoader()): Container(
                                       padding: EdgeInsets.only(top: 5,bottom: 5),
@@ -3860,12 +3876,12 @@ class _MasterProfileState extends State<MasterProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    state1.length <1  ? Container(
+                                    state1== null   ? Container(
                                         margin: EdgeInsets.only(left: 3,top: 2),
                                         child: DoteLoader()): Text(state1, style: TextStyle(
                                         fontSize: 14,fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,),
-                                    district1.length <1  ? Row(
+                                    district1== null   ? Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         DoteLoader(),
@@ -3969,11 +3985,15 @@ class _MasterProfileState extends State<MasterProfile> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Registered Business Address'),
-                                      style: TextStyle(
-                                          fontSize: 18, color: SecondaryColor),
-                                      textAlign: TextAlign.left,
+                                    Container(
+                                      width: MediaQuery.of(context).size.width/1.6,
+                                      child: Text(
+                                        getTranslated(context, 'Registered Business Address'),
+                                        style: TextStyle(
+                                            fontSize: 18, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                     Container(
                                       height: 26,

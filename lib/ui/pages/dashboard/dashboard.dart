@@ -678,6 +678,141 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
   }
 }
 
+class AppBarWidget3 extends StatefulWidget {
+
+  final body;
+  final Widget title;
+  const AppBarWidget3({
+    key, this.body, this.title,
+  }) : super(key: key);
+
+  @override
+  _AppBarWidgetState3 createState() => _AppBarWidgetState3();
+}
+
+class _AppBarWidgetState3 extends State<AppBarWidget3> {
+  String posBalance = "";
+  Timer timer;
+
+  Future<void> allBalanceShow() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        /*  final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var dataa1 = dataa["data"];
+
+      debugPrint("posbaak:$dataa");
+      posBalance =  dataa1[0]["posremain"].toString();
+
+
+      setState(() {
+        posBalance;
+      });
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    allBalanceShow();
+    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => allBalanceShow());
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+
+  bool blTest = false;
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Material(
+      color: PrimaryColor,
+      child: Container(
+        color: TextColor.withOpacity(0.5),
+        child: SafeArea(
+          child: Scaffold(
+            backgroundColor: TextColor,
+            appBar: AppBar(
+              title: widget.title,
+              backgroundColor: PrimaryColor,
+              toolbarHeight: 39,
+              elevation: 0,
+              leading: BackButtonsApBar(),
+              leadingWidth: 60,
+              actions:[
+                Transform.translate(
+                  offset: Offset(5.0, 0.0),
+                  child: Container(
+                    margin: EdgeInsets.only(top: 2),
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.all(5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(getTranslated(context, 'Pos Wallet'),
+                          style: TextStyle(
+                              color: TextColor,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold
+                          ),),
+                        SizedBox( height: blTest ? 8 : 2,),
+                        blTest ? DoteLoaderWhiteColor():Text(posBalance,style: TextStyle(color: TextColor,fontSize: 12,fontWeight: FontWeight.bold),),
+                      ],
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 1,
+                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 5),),
+              ],
+            ),
+            body: widget.body,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class SimpleAppBarWidget extends StatefulWidget {
   final Widget title,body;
   const SimpleAppBarWidget({key, this.title, this.body}) : super(key: key);

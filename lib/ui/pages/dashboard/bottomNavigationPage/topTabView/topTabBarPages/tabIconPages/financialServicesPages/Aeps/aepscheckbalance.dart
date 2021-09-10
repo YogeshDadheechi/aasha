@@ -906,7 +906,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Check-Bal.png',
         topText:getTranslated(context, 'Aeps'),

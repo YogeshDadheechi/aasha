@@ -940,7 +940,7 @@ class _AepsmainState extends State<Aepsmain> {
     setState(() {
       getCurrentLocation();
     });
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aeps.png',
         topText:getTranslated(context, 'Aeps'),

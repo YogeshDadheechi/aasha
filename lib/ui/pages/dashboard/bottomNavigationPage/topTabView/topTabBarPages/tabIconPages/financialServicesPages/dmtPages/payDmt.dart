@@ -841,7 +841,7 @@ class _DmtPayState extends State<DmtPay> {
                       label: getTranslated(context, 'Enter Transaction PIN'),
                       checkenable: trnoin,
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                      obscureText: false,
+                      obscureText: true,
                       maxLength: 4,
                       controller: transpin,
                       keyBordType: TextInputType.number,

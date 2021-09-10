@@ -972,7 +972,7 @@ class _MinistatementState extends State<Ministatement> {
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
 
-    return AppBarWidget(
+    return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Mini-ststment.png',
         topText:getTranslated(context, 'Aeps'),

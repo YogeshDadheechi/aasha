@@ -1385,7 +1385,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 onpress2: (){
 
                                   Navigator.of(context).pop();
-                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,"lat","long","city","address","postcode",netname,ipadd,androidid);
                                 },
                                 onpress: (){
 

@@ -683,7 +683,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,"lat","long",'city',"address","postcode",netname,ipadd,androidid);
                                           },
                                           onpress: (){
 

@@ -519,7 +519,6 @@ class _CustomDialogState2 extends State<CustomDialog2> {
 
 /*======================================Playstore dialog====================================================*/
 
-
 class updatedialog extends StatefulWidget {
   final String title, description, buttonText, oldversion, newversion;
   final IconData icon;
@@ -566,12 +565,12 @@ class _updatedialogState extends State<updatedialog> {
           ),
           margin: EdgeInsets.only(top: 0),
           decoration: new BoxDecoration(
-            color: TextColor,
+            color: Colors.white,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: TextColor,
+                color: Colors.white,
                 blurRadius: 1.0,
                 offset: const Offset(0.0, 0.0),
               ),
@@ -629,7 +628,7 @@ class _updatedialogState extends State<updatedialog> {
                     FlatButton(
                       color: widget.color,
                       onPressed: widget.onpress,
-                      child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
+                      child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
                     ),
 
                   ],

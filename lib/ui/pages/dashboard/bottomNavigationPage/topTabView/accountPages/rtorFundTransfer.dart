@@ -507,7 +507,8 @@ class _RToRFundState extends State<RToRFund> {
 
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
-
+                    netname = prefs.getString('conntype');
+                    ipadd = prefs.getString('ipaddress');
 
                     retailerFundEncription(mobileController.text,commentController.text,
                     ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);

@@ -171,8 +171,8 @@ class _AepsekycState extends State<Aepsekyc> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/Aeps.png',
         topText:getTranslated(context, 'Aeps'),
         selectedItemName: "E-Kyc",
       ),

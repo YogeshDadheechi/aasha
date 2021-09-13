@@ -149,8 +149,8 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-        title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/pancard.svg',
+        title: CenterAppbarTitleImage(
+          svgImage: 'assets/pngImages/pancard.png',
           topText: "ALl",
           selectedItemName: "Services Purchase",
         ),

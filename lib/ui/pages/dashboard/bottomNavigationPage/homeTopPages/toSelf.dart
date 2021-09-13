@@ -372,8 +372,8 @@ class _ToSelfState extends State<ToSelf> {
   Widget build(BuildContext context) {
     return Material(
       child: AppBarWidget(
-        title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/BBPS.png',
+        title: CenterAppbarTitleWithIcon(
+          icon: Icon(Icons.replay_circle_filled,color: Colors.white,),
           topText:getTranslated(context, 'Selected Info'),
           selectedItemName: viewVisible1 ? getTranslated(context, 'To Main Wallet') :getTranslated(context, 'To Bank Account') ,
         ),

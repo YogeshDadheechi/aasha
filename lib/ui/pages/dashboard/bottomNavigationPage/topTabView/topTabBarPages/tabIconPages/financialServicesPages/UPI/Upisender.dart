@@ -122,8 +122,8 @@ class _UpisenderPageState extends State<UpisenderPage> {
     );
     Color color = PrimaryColor;
     return AppBarWidget1(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/UPI.png',
         topText: getTranslated(context, 'Selected Info'),
         selectedItemName:getTranslated(context, 'UPI'),
       ),

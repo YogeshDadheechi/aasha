@@ -124,8 +124,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
     );
     Color color = PrimaryColor;
     return AppBarWidget1(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/money-transfer.png',
         topText: getTranslated(context, 'Selected Info'),
         selectedItemName:getTranslated(context, 'Money Transfer'),
       ),

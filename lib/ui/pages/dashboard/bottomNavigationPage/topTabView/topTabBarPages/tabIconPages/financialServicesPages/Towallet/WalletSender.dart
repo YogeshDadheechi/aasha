@@ -129,8 +129,8 @@ class _walletsenderpageState extends State<walletsenderpage> {
     );
     Color color = PrimaryColor;
     return AppBarWidget1(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/wallet2.png',
         topText: getTranslated(context, 'Selected Info'),
         selectedItemName:getTranslated(context, 'To Wallet'),
       ),

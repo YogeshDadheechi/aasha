@@ -9,7 +9,7 @@ class LocationHelper {
 
   Future<dynamic> getCurrentLocation() {
     Geolocation.enableLocationServices().then((result) {
-      Geolocation.currentLocation(accuracy: LocationAccuracy.best)
+      Geolocation.currentLocation(accuracy: LocationAccuracy.medium)
           .listen((result) {
         if (result.isSuccessful) {
           final Map<String, String> location = {

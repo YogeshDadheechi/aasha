@@ -20,6 +20,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/loanpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/paipegaspage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/waterbillpage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/IRCTC/irctcrailway.dart';
 import '../../../../../../ThemeColor/Color.dart';
 import '../../HomePage.dart';
 import 'tabIconPages/RechargesPages/electricityPage.dart';
@@ -344,8 +345,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-
-
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
                           },
                           icon:image12,
                           colors: Colors.white,

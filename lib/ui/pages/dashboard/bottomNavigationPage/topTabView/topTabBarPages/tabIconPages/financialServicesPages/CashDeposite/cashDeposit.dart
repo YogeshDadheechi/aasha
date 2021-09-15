@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -558,17 +560,14 @@ class _CashDepositState extends State<CashDeposit> {
   }
 
 
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     checkDeposit();
-
+    getCurrentLocation();
   }
-
-
-
+  Position _currentPosition;
 
   @override
   Widget build(BuildContext context) {
@@ -755,10 +754,6 @@ class _CashDepositState extends State<CashDeposit> {
                       modelname = androidDeviceInfo.model;
                       androidid = androidDeviceInfo.androidId;
 
-                      lat = prefs.getString('lat2');
-                      long = prefs.getString('long2');
-
-
                       otpInput = true;
                       otpButton = false;
                       submitOtpButton = true;
@@ -806,9 +801,6 @@ class _CashDepositState extends State<CashDeposit> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    lat = prefs.getString('lat2');
-                    long = prefs.getString('long2');
-
                     setState(() {
 
                       verifyOtp(lat,long,mobileController.text,bankiin,reAmountController.text,
@@ -852,9 +844,6 @@ class _CashDepositState extends State<CashDeposit> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    lat = prefs.getString('lat2');
-                    long = prefs.getString('long2');
-
                     setState(() {
 
                       makePaymentEncription(lat,long,mobileController.text,bankiin,
@@ -894,9 +883,7 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
-
-  void makePaymentEncription(String lat1, String long1,String mobile1, String iin1,String account1,String fing1,
-      String otp1,String bank,String benname, String device1) async{
+  void makePaymentEncription(String lat1, String long1,String mobile1, String iin1,String account1,String fing1, String otp1,String bank,String benname, String device1) async{
 
 
     var uuid = Uuid();
@@ -950,8 +937,38 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+      });
 
 
+
+    } catch (e) {
+      print(e);
+    }
+  }
 
 
 

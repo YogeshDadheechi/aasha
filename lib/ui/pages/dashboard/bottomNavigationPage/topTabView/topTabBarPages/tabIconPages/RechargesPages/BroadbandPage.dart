@@ -113,6 +113,8 @@ class Broadbandstate extends State<Broadbandpage> {
     }
   }
 
+
+
   final TextEditingController consumernumber = TextEditingController();
 
   final TextEditingController amount = TextEditingController();
@@ -360,6 +362,8 @@ class Broadbandstate extends State<Broadbandpage> {
   String key1,key2,key3;
   var keytyp,keytyp2,keytyp3;
   Position _currentPosition;
+
+
   void Broadbandoperatordialog(){
     showDialog(
         barrierDismissible: false,
@@ -1031,43 +1035,6 @@ class Broadbandstate extends State<Broadbandpage> {
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');
 
-                        if(lat == null){
-
-                          setState(() {
-                            lat = "location not get";
-                          });
-                        }
-
-                        if (long == null){
-
-                          setState(() {
-                            long = "location not get";
-                          });
-
-                        }
-                        if (city == null){
-
-                          setState(() {
-                            city = "location not get";
-                          });
-
-                        }
-
-                        if (address == null){
-                          setState(() {
-                            address = "location not get";
-                          });
-
-                        }
-
-                        if (postcode == null){
-
-                          setState(() {
-                            postcode = "location not get";
-                          });
-
-                        }
-
                         showDialog(
                             barrierDismissible: false,
                             context: context,
@@ -1246,14 +1213,12 @@ class Broadbandstate extends State<Broadbandpage> {
     String ipd1 = encrypted11.base64;
     String andiddd = encrypted12.base64;
 
-
     Broadbandrechtask(useridd,numberr,opert,amnt,lat1,long1,city1,addre1,pascode1,cont1,ipd1,andiddd,keyencoded,viencoded);
-
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

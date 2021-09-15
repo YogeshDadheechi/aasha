@@ -184,9 +184,15 @@ class _DthRechargePageState extends State<DthRechargePage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 30), onTimeout: (){
+      ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
           _isloading = false;
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.greenAccent,
+            content: Text("Submit Successfully",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
       });
@@ -624,43 +630,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
 
-                                  if(lat == null){
-
-                                    setState(() {
-                                      lat = "location not get";
-                                    });
-                                  }
-
-                                  if (long == null){
-
-                                    setState(() {
-                                      long = "location not get";
-                                    });
-
-                                  }
-                                  if (city == null){
-
-                                    setState(() {
-                                      city = "location not get";
-                                    });
-
-                                  }
-
-                                  if (address == null){
-                                    setState(() {
-                                      address = "location not get";
-                                    });
-
-                                  }
-
-                                  if (postcode == null){
-
-                                    setState(() {
-                                      postcode = "location not get";
-                                    });
-
-                                  }
-
 
                                   showDialog(
                                       barrierDismissible: false,
@@ -683,7 +652,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,"lat","long",'city',"address","postcode",netname,ipadd,androidid);
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
                                           },
                                           onpress: (){
 
@@ -839,7 +808,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

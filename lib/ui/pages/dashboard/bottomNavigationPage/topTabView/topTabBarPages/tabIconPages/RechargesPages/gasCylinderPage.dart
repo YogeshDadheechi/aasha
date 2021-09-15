@@ -1526,43 +1526,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
 
-                            if(lat == null){
-
-                              setState(() {
-                                lat = "location not get";
-                              });
-                            }
-
-                            if (long == null){
-
-                              setState(() {
-                                long = "location not get";
-                              });
-
-                            }
-                            if (city == null){
-
-                              setState(() {
-                                city = "location not get";
-                              });
-
-                            }
-
-                            if (address == null){
-                              setState(() {
-                                address = "location not get";
-                              });
-
-                            }
-
-                            if (postcode == null){
-
-                              setState(() {
-                                postcode = "location not get";
-                              });
-
-                            }
-
 
                             showDialog(
                                 barrierDismissible: false,
@@ -1748,7 +1711,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

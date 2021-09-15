@@ -1160,7 +1160,7 @@ class _DmtPayState extends State<DmtPay> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;
@@ -1187,36 +1187,6 @@ class _DmtPayState extends State<DmtPay> {
         postcode = place.postalCode;
       });
 
-
-      if(lat == null){
-        setState(() {
-          lat = "location not get";
-        });
-      }
-
-      if (long == null){
-        setState(() {
-          long = "location not get";
-        });
-      }
-
-      if (city == null){
-        setState(() {
-          city = "location not get";
-        });
-      }
-
-      if (address == null){
-        setState(() {
-          address = "location not get";
-        });
-      }
-
-      if (postcode == null){
-        setState(() {
-          postcode = "location not get";
-        });
-      }
 
     } catch (e) {
       print(e);

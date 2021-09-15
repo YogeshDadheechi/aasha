@@ -759,12 +759,11 @@ class _MobileRechargeState extends State<MobileRecharge>
           _isloading4 = false;
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.greenAccent,
-            content: Text("Submit Successfully",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+            backgroundColor: Colors.red[900],
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -1770,46 +1769,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 netname = prefs.getString('conntype');
                                                                 ipadd = prefs.getString('ipaddress');
 
-                                                                if(lat == null){
-
-                                                                  setState(() {
-                                                                    lat = "location not get";
-                                                                  });
-                                                                }
-
-                                                                if (long == null){
-
-                                                                  setState(() {
-                                                                    long = "location not get";
-                                                                  });
-
-                                                                }
-
-                                                                if (city == null){
-
-                                                                  setState(() {
-                                                                    city = "location not get";
-                                                                  });
-
-                                                                }
-
-                                                                if (address == null){
-                                                                  setState(() {
-                                                                    address = "location not get";
-                                                                  });
-
-                                                                }
-
-                                                                if (postcode == null){
-
-                                                                  setState(() {
-                                                                    postcode = "location not get";
-                                                                  });
-
-                                                                }
-
-
-
 
 
                                                                 showDialog(
@@ -1832,7 +1791,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
+                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {
@@ -2770,42 +2729,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           netname = prefs.getString('conntype');
                                                           ipadd = prefs.getString('ipaddress');
 
-                                                          if(lat == null){
-
-                                                            setState(() {
-                                                              lat = "location not get";
-                                                            });
-                                                          }
-
-                                                          if (long == null){
-
-                                                            setState(() {
-                                                              long = "location not get";
-                                                            });
-
-                                                          }
-                                                          if (city == null){
-
-                                                            setState(() {
-                                                              city = "location not get";
-                                                            });
-
-                                                          }
-
-                                                          if (address == null){
-                                                            setState(() {
-                                                              address = "location not get";
-                                                            });
-
-                                                          }
-
-                                                          if (postcode == null){
-
-                                                            setState(() {
-                                                              postcode = "location not get";
-                                                            });
-
-                                                          }
 
                                                           showDialog(context: context, builder: (BuildContextcontext) {
                                                                 return CustomDialogWidget(
@@ -2825,7 +2748,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   onpress2:
                                                                       () {
                                                                     Navigator.of(context).pop();
-                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", 'address', 'postcode', netname, ipadd, androidid);
+                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
                                                                   },
                                                                   onpress: () {
                                                                     setState(() {
@@ -2934,18 +2857,18 @@ class _MobileRechargeState extends State<MobileRecharge>
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;
+        print(_currentPosition);
       });
-
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);
     });
   }
+
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

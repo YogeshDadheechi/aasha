@@ -74,7 +74,7 @@ class IpHelper{
 
   Future<String> getCurrentLocation() {
     Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.best,
+        desiredAccuracy: LocationAccuracy.medium,
         forceAndroidLocationManager: true)
         .then((Position position) {
       _currentPosition = position;

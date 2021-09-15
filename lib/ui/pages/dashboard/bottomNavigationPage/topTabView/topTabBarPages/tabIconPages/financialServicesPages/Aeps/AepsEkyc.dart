@@ -353,7 +353,7 @@ class _AepsekycState extends State<Aepsekyc> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

@@ -1381,7 +1381,7 @@ class _AepsmainState extends State<Aepsmain> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

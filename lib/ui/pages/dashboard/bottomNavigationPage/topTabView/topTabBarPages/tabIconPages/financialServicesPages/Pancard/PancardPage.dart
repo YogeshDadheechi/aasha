@@ -4,6 +4,8 @@ import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -20,7 +22,6 @@ import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
-
 class Pancardpage extends StatefulWidget {
   const Pancardpage({Key key, this.psaid}) : super(key: key);
 
@@ -30,8 +31,6 @@ class Pancardpage extends StatefulWidget {
 }
 
 class _PancardpageState extends State<Pancardpage> {
-
-
 
   TextStyle style = TextStyle(color: Colors.black, fontSize: 16,fontWeight: FontWeight.bold);
   TextStyle labelStyle = TextStyle(
@@ -55,7 +54,7 @@ class _PancardpageState extends State<Pancardpage> {
   bool _isloading = false;
 
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
-
+  Position _currentPosition;
 
   Future<void> tokenpurchase(String digitaltoken, String phystoken, String ipaddr, String lat,String long, String model,String city, String postcode,String intype,String address,String key, String iv) async {
     final storage = new FlutterSecureStorage();
@@ -146,6 +145,12 @@ class _PancardpageState extends State<Pancardpage> {
 
   }
 
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getCurrentLocation();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -452,11 +457,6 @@ class _PancardpageState extends State<Pancardpage> {
                             modelname = androidDeviceInfo.model;
                             androidid = androidDeviceInfo.androidId;
 
-                            lat = prefs.getString('lat2');
-                            long = prefs.getString('long2');
-                            city = prefs.getString('city2');
-                            address = prefs.getString('add2');
-                            postcode = prefs.getString('post2');
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
 
@@ -542,6 +542,72 @@ class _PancardpageState extends State<Pancardpage> {
     tokenpurchase(dig,phy,ipda,lat1,long1,modell,city1,pascode1,connty,addre1,keyencoded,viencoded);
 
   }
+
+  getCurrentLocation() {
+    Geolocator
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+      });
+
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+
+      if(lat == null){
+        setState(() {
+          lat = "location not get";
+        });
+      }
+
+      if (long == null){
+        setState(() {
+          long = "location not get";
+        });
+      }
+
+      if (city == null){
+        setState(() {
+          city = "location not get";
+        });
+      }
+
+      if (address == null){
+        setState(() {
+          address = "location not get";
+        });
+      }
+
+      if (postcode == null){
+        setState(() {
+          postcode = "location not get";
+        });
+      }
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
 
 }
 

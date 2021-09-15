@@ -1112,7 +1112,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   getCurrentLocation() {
     Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;
@@ -1139,42 +1139,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         postcode = place.postalCode;
       });
 
-      final prefs = await SharedPreferences.getInstance();
 
-      if(lat == null){
-
-        setState(() {
-          lat = prefs.getString('lat2');
-        });
-
-      }else if(long == null){
-
-        setState(() {
-          long = prefs.getString('long2');
-        });
-
-      }else if(city == null){
-
-        setState(() {
-          city = prefs.getString('city2');
-        });
-
-
-      }else if (address == null){
-
-        setState(() {
-          address = prefs.getString('add2');
-        });
-
-
-      }else if (postcode == null){
-
-        setState(() {
-          postcode = prefs.getString('post2');
-        });
-
-
-      }
 
 
     } catch (e) {

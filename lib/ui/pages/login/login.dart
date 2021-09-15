@@ -152,6 +152,7 @@ class _State extends State<LoginPage> {
       flutterStorage.addNewItem('accessToken', response['access_token']);
       flutterStorage.addNewItem('userId', response['userId']);
       flutterStorage.addNewItem('role', response['role']);
+      flutterStorage.addNewItem('tokendate', response['.expires']);
 
 
       authtask();

@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -16,6 +17,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
@@ -43,6 +45,37 @@ class _DashboardState extends State<Dashboard> {
   List users = [];
   var News = "";
   String posBalance  = "";
+
+  Future<String> SessionOut() async{
+
+    final storage = new FlutterSecureStorage();
+    var tokendate = await storage.read(key: "tokendate");
+    String token1 = tokendate;
+
+    DateTime parsedDate = HttpDate.parse(token1);
+    String datetoken = DateFormat.yMd().format(parsedDate);
+
+    /* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*/
+
+    DateTime selectedDate = DateTime.now();
+    /* var aadad = selectedDate.add(Duration(days: 6));*/
+    String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
+    DateTime dateJoin = DateTime.parse(frmDate);
+    String dateNow = DateFormat.yMd().format(dateJoin);
+
+
+    if(datetoken == dateNow){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginPage()),
+      );
+
+    }
+  }
+
 
   Future<void> userdetails() async {
 
@@ -213,6 +246,7 @@ class _DashboardState extends State<Dashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    SessionOut();
     userdetails();
     timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
   }

@@ -225,10 +225,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                         child: IconButtonInk1(
                           onPressed: () {
 
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => FASTag()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => FASTag()));
                           },
                           icon:image6,
                           colors: Colors.white,
@@ -345,7 +342,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
+                            //Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
                           },
                           icon:image12,
                           colors: Colors.white,

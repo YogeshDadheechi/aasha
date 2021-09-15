@@ -78,7 +78,6 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
-
   Future<void> userdetails() async {
 
     final prefs = await SharedPreferences.getInstance();
@@ -569,8 +568,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     );
   }
 }
-
-
 
 class AppBarWidget1 extends StatefulWidget {
 

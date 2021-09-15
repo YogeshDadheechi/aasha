@@ -409,6 +409,8 @@ class _permissionsState extends State<permissions> {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
+    print(token);
+
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
         {

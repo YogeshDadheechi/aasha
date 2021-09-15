@@ -1317,8 +1317,8 @@ class _MobileRechargeState extends State<MobileRecharge>
   Widget build(BuildContext context) {
 
     return AppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/mobile-phone.png',
         topText:getTranslated(context, 'Selected Info'),
         selectedItemName:getTranslated(context, 'Mobile Recharge'),
       ),

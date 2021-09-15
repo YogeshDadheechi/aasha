@@ -46,8 +46,8 @@ class _NotificationPageState extends State<NotificationPage> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-        title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/BBPS.png',
+        title: CenterAppbarTitleWithIcon(
+          icon: Icon(Icons.notification_important_outlined,color: Colors.white,),
           topText: "Selected Information",
           selectedItemName: "Notification",
         ),

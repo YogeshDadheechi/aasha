@@ -447,8 +447,8 @@ class _DthRechargePageState extends State<DthRechargePage> {
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
-        title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/BBPS.png',
+        title: CenterAppbarTitleImage(
+          svgImage: 'assets/pngImages/DTH.png',
           topText: getTranslated(context, 'Selected Info'),
           selectedItemName:getTranslated(context, 'DTH Recharge'),
         ),
@@ -866,6 +866,99 @@ class CenterAppbarTitle extends StatelessWidget {
                 width:20,
                 color: TextColor,
               )
+            ),
+            SizedBox(width: 3,),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  topText,
+                  style: TextStyle(
+                      color: TextColor,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold
+                  ),),
+                SizedBox(height: 1,),
+                Text(selectedItemName,
+                  style: TextStyle(color: TextColor,fontSize: 13),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+              ],
+            ),
+
+          ],
+        ));
+  }
+}
+
+class CenterAppbarTitleImage extends StatelessWidget {
+  final String topText, selectedItemName;
+  final svgImage;
+  final Color color;
+  const CenterAppbarTitleImage({
+    Key key, this.topText, this.selectedItemName, this.svgImage, this.color,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+                height: 25,
+                width: 25,
+                child: Image.asset(
+                  svgImage,
+                  width:20,
+                  color: color,
+                )
+            ),
+            SizedBox(width: 3,),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  topText,
+                  style: TextStyle(
+                      color: TextColor,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold
+                  ),),
+                SizedBox(height: 1,),
+                Text(selectedItemName,
+                  style: TextStyle(color: TextColor,fontSize: 13),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
+              ],
+            ),
+
+          ],
+        ));
+  }
+}
+
+class CenterAppbarTitleWithIcon extends StatelessWidget {
+  final String topText, selectedItemName;
+  final icon;
+  const CenterAppbarTitleWithIcon({
+    Key key, this.topText, this.selectedItemName, this.icon,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+                height: 25,
+                width: 25,
+                child:icon
             ),
             SizedBox(width: 3,),
             Column(

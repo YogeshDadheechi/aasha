@@ -572,8 +572,8 @@ class _CashDepositState extends State<CashDeposit> {
   @override
   Widget build(BuildContext context) {
     return SimpleAppBarWidget(
-      title: CenterAppbarTitle(
-        svgImage: 'assets/pngImages/BBPS.png',
+      title: CenterAppbarTitleImage(
+        svgImage: 'assets/pngImages/cashDeposit.png',
         topText: getTranslated(context, 'Selected Info'),
         selectedItemName:getTranslated(context, 'Cash Deposit'),
       ),

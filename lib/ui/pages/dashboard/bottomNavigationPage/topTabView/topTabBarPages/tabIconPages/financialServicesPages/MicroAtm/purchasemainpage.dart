@@ -201,9 +201,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
   @override
   Widget build(BuildContext context) {
 
-    setState(() {
-      getCurrentLocation();
-    });
     return Material(
       child: SafeArea(
         child: Scaffold(
@@ -357,56 +354,9 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(lat == null){
 
-                                setState(() {
-                                  lat = "location not get";
-                                });
-                              }
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "purchase", lat, long, modelname, city, postcode, netname, address);
 
-                              if (long == null){
-
-                                setState(() {
-                                  long = "location not get";
-                                });
-
-                              }
-                              if (city == null){
-
-                                setState(() {
-                                  city = "location not get";
-                                });
-
-                              }
-
-                              if (address == null){
-                                setState(() {
-                                  address = "location not get";
-                                });
-
-                              }
-
-                              if (postcode == null){
-
-                                setState(() {
-                                  postcode = "location not get";
-                                });
-
-                              }
-
-
-                              Apitransitionsencrypt(
-                                  trnsidd,
-                                  amount.text,
-                                  ipadd,
-                                  "microatm",
-                                  lat,
-                                  long,
-                                  modelname,
-                                  city,
-                                  postcode,
-                                  netname,
-                                  address);
                             },
                           child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -583,44 +533,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
         postcode = place.postalCode;
       });
 
-      final prefs = await SharedPreferences.getInstance();
-
-      if(lat == null){
-
-        setState(() {
-          lat = "location not get";
-        });
-      }
-
-      if (long == null){
-
-        setState(() {
-          long = "location not get";
-        });
-
-      }
-      if (city == null){
-
-        setState(() {
-          city = "location not get";
-        });
-
-      }
-
-      if (address == null){
-        setState(() {
-          address = "location not get";
-        });
-
-      }
-
-      if (postcode == null){
-
-        setState(() {
-          postcode = "location not get";
-        });
-
-      }
 
     } catch (e) {
       print(e);

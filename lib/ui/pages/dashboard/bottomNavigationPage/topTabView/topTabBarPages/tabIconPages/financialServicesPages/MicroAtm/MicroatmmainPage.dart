@@ -213,9 +213,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
   @override
   Widget build(BuildContext context) {
 
-    setState(() {
-      getCurrentLocation();
-    });
     return WillPopScope(child: Material(
       child: SafeArea(
         child: Scaffold(
@@ -376,56 +373,9 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(lat == null){
-
-                                setState(() {
-                                  lat = "location not get";
-                                });
-                              }
-
-                              if (long == null){
-
-                                setState(() {
-                                  long = "location not get";
-                                });
-
-                              }
-                              if (city == null){
-
-                                setState(() {
-                                  city = "location not get";
-                                });
-
-                              }
-
-                              if (address == null){
-                                setState(() {
-                                  address = "location not get";
-                                });
-
-                              }
-
-                              if (postcode == null){
-
-                                setState(() {
-                                  postcode = "location not get";
-                                });
-
-                              }
 
 
-                              Apitransitionsencrypt(
-                                  trnsidd,
-                                  amount.text,
-                                  ipadd,
-                                  "microatm",
-                                  lat,
-                                  long,
-                                  modelname,
-                                  city,
-                                  postcode,
-                                  netname,
-                                  address);
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
                             }
                           },
                           child: Row(
@@ -575,44 +525,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
         postcode = place.postalCode;
       });
 
-      final prefs = await SharedPreferences.getInstance();
-
-      if(lat == null){
-
-        setState(() {
-          lat = "location not get";
-        });
-      }
-
-      if (long == null){
-
-        setState(() {
-          long = "location not get";
-        });
-
-      }
-      if (city == null){
-
-        setState(() {
-          city = "location not get";
-        });
-
-      }
-
-      if (address == null){
-        setState(() {
-          address = "location not get";
-        });
-
-      }
-
-      if (postcode == null){
-
-        setState(() {
-          postcode = "location not get";
-        });
-
-      }
 
 
     } catch (e) {

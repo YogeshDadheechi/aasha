@@ -966,12 +966,8 @@ class _MinistatementState extends State<Ministatement> {
   @override
   Widget build(BuildContext context) {
 
-    setState(() {
-      getCurrentLocation();
-    });
     String pickedFile = imagePaths ==null?"":imagePaths.toString();
     String trimmedFileName = pickedFile.split("/").last;
-
     return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Mini-ststment.png',
@@ -1381,35 +1377,12 @@ class _MinistatementState extends State<Ministatement> {
       Placemark place = p[0];
 
       setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
-
-
       });
 
-      if(lat == null){
 
-        setState(() {
-          lat = "location not get";
-        });
-      }
-
-      if (long == null){
-
-        setState(() {
-          long = "location not get";
-        });
-
-      }
-
-      if (address == null){
-        setState(() {
-          address = "location not get";
-        });
-
-      }
 
     } catch (e) {
       print(e);

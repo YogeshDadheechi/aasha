@@ -758,6 +758,7 @@ class _FASTagState extends State<FASTag> {
                             viewbill(fastconsumernumber.text, fastcode);
                           } else {
                             setState(() {
+                              textButton = true;
                               _isloading2 = false;
                               amonuntenable = false;
                             });
@@ -934,7 +935,7 @@ class _FASTagState extends State<FASTag> {
                               Visibility(
                                 visible: duedatee,
                                 child: CustomerInfo(
-                                firstText: getTranslated(context, 'Due date'),
+                                firstText: getTranslated(context, 'Due Date'),
                                 secondText: billduedate,
                               ),
                               )

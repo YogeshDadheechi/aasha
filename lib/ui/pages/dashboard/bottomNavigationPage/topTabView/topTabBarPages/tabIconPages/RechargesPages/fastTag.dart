@@ -265,7 +265,7 @@ class _FASTagState extends State<FASTag> {
       var result = data["RESULT"];
       var resp = data["ADDINFO"];
 
-      if(result == "0"){
+      if(result == 0){
 
         var billinfo = resp["BillInfo"];
 

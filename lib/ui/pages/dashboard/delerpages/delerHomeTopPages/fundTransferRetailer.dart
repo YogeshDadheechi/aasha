@@ -1690,7 +1690,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         child:InputTextField(
                           keyBordType: TextInputType.number,
                           controller: pinController,
-                          label: getTranslated(context, 'Trans Pin'),
+                          label: getTranslated(context, 'Enter Trans Pin'),
                           obscureText: false,
                           labelStyle: TextStyle(
                             color: PrimaryColor,

@@ -27,6 +27,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   TabController _tabController;
   String Message = "";
   var msz;
+
   String firmname = "";
   String balance = "";
   String photo = "";

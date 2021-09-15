@@ -64,6 +64,8 @@ class _DashboardState extends State<Dashboard> {
     DateTime dateJoin = DateTime.parse(frmDate);
     String dateNow = DateFormat.yMd().format(dateJoin);
 
+    debugPrint(datetoken);
+    debugPrint(dateNow);
 
     if(datetoken == dateNow){
       final storage = new FlutterSecureStorage();

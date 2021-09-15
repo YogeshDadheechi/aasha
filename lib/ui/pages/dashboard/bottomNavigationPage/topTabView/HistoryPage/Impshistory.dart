@@ -1014,7 +1014,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             width: 18,
                                                             decoration: BoxDecoration(
                                                                 color: PrimaryColor.withOpacity(0.3),
-                                                                borderRadius: BorderRadius.circular(3)
+                                                                shape: BoxShape.circle
                                                             ),
                                                             padding: EdgeInsets.only(right: 0),
                                                             margin: EdgeInsets.only(left: 3,right: 0,top: 2,bottom: 2),
@@ -1117,7 +1117,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                     ),
                                                                   ),
                                                                   SizedBox(
-                                                                    width: 2,
+                                                                    width: 1,
                                                                     height: 28,
                                                                     child: Container(
                                                                       width: 2,
@@ -1137,7 +1137,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                     ),
                                                                   ),
                                                                   SizedBox(
-                                                                    width: 2,
+                                                                    width: 1,
                                                                     height: 28,
                                                                     child: Container(
                                                                       width: 2,
@@ -1182,7 +1182,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                   ),
                                                                 ),
                                                                 SizedBox(
-                                                                  width: 2,
+                                                                  width: 1,
                                                                   height: 28,
                                                                   child: Container(
                                                                     width: 2,
@@ -1202,7 +1202,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                   ),
                                                                 ),
                                                                 SizedBox(
-                                                                  width: 2,
+                                                                  width: 1,
                                                                   height: 28,
                                                                   child: Container(
                                                                     width: 2,

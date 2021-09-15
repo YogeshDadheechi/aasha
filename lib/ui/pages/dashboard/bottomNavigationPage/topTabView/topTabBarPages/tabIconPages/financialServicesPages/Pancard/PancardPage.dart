@@ -62,8 +62,7 @@ class _PancardpageState extends State<Pancardpage> {
 
     try{
 
-      var uri =
-      new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2", {
+      var uri = new Uri.http("api.vastwebindia.com", "/PAN/api/PAN/Pancardbuy", {
         "digitalCount": digitaltoken,
         "physicalCount": phystoken,
         "ipaddress": ipaddr,
@@ -78,6 +77,9 @@ class _PancardpageState extends State<Pancardpage> {
         "value1":key,
         "value2":iv
       });
+
+
+
       final http.Response response = await http.post(
         uri,
         headers: {

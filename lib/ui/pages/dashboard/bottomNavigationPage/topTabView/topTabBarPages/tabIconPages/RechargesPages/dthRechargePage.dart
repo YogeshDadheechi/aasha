@@ -630,6 +630,17 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
 
+                                  if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                                    setState(() {
+                                      lat = "location not get";
+                                      long = "location not get";
+                                      city = "location not get";
+                                      address = "location not get";
+                                      postcode = "location not get";
+                                    });
+
+                                  }
 
                                   showDialog(
                                       barrierDismissible: false,
@@ -807,13 +818,56 @@ class _DthRechargePageState extends State<DthRechargePage> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);
@@ -827,14 +881,13 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
       Placemark place = p[0];
 
-     setState(() {
+      setState(() {
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
         city = place.locality;
         postcode = place.postalCode;
       });
-
 
 
     } catch (e) {

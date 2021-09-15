@@ -836,6 +836,19 @@ class _FASTagState extends State<FASTag> {
                       netname = prefs.getString('conntype');
                       ipadd = prefs.getString('ipaddress');
 
+                      if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                        setState(() {
+                          lat = "location not get";
+                          long = "location not get";
+                          city = "location not get";
+                          address = "location not get";
+                          postcode = "location not get";
+                        });
+
+                      }
+
+
                       showDialog(
                           barrierDismissible: false,
                           context: context,
@@ -1025,13 +1038,56 @@ class _FASTagState extends State<FASTag> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);

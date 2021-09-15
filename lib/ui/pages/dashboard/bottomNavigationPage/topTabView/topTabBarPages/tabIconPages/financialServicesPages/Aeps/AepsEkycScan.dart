@@ -452,13 +452,56 @@ class _AepsekycscanState extends State<Aepsekycscan> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);

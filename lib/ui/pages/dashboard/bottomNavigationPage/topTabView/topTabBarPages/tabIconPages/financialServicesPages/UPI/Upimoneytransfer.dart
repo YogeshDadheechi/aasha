@@ -379,6 +379,19 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
       imagepath = base64Encode(bytes1);
 
+      if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+        setState(() {
+          lat = "location not get";
+          long = "location not get";
+          city = "location not get";
+          address = "location not get";
+          postcode = "location not get";
+        });
+
+      }
+
+
       sendmoneydetails2(sendnum, "ifscc", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
 
 
@@ -935,6 +948,19 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               btnclick = false;
                             });
 
+                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                              setState(() {
+                                lat = "location not get";
+                                long = "location not get";
+                                city = "location not get";
+                                address = "location not get";
+                                postcode = "location not get";
+                              });
+
+                            }
+
+
                             sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
@@ -1089,13 +1115,56 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);
@@ -1116,7 +1185,6 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
 
 
     } catch (e) {

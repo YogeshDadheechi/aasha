@@ -50,7 +50,22 @@ class _SlidePageState extends State<SlidePage> {
       var dataa = json.decode(response.body);
       data   = dataa['data'];
 
-      if(data.length == 0){
+      for( int i = 0; i<data.length; i++){
+
+        var img1 = data[i]["Imagesss"];
+        image1 = base64.decode(img1);
+
+
+        imagelist.add(image1);
+
+      }
+
+
+      setState(() {
+        imagelist;
+      });
+
+     /* if(data.length == 0){
 
         setState(() {
           imgee = "null";
@@ -83,7 +98,7 @@ class _SlidePageState extends State<SlidePage> {
           image1;
         });
 
-      }
+      }*/
 
     } else {
       throw Exception('Failed');
@@ -128,132 +143,41 @@ class _SlidePageState extends State<SlidePage> {
                   dotPosition: DotPosition.bottomCenter,
                   autoplay: true,
                   showIndicator: true,
-                  images: [
+                  images: imagelist.map((e) =>
 
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
 
-                        image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
-                        //Image.asset('assets/Sl10.png'),
+                          e != null ? Image.memory(e) : Image.asset('assets/Sl10.png'),
+                          //Image.asset('assets/Sl10.png'),
 
-                        SizedBox(height: 10,),
-                        Text(header1,
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: TextColor
-                          ),
-                          textAlign: TextAlign.center
-                          ,),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(left: 10,right: 10),
-                          child: Text(desc1,
+                          SizedBox(height: 10,),
+                          Text(header1,
                             style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
                                 color: TextColor
                             ),
-                            textAlign: TextAlign.justify
+                            textAlign: TextAlign.center
                             ,),
-                        )
-
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
-                        //Image.asset('assets/Sl4.png'),
-                        SizedBox(height: 10,),
-                        Text(header2,
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: TextColor
+                          SizedBox(
+                            height: 5,
                           ),
-                          textAlign: TextAlign.center
-                          ,),
-                        SizedBox(
-                          height: 3,
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(left: 10,right: 10),
-                          child: Text(desc2,
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: TextColor
-                            ),
-                            textAlign: TextAlign.justify
-                            ,),
-                        )
+                          Container(
+                            padding: EdgeInsets.only(left: 10,right: 10),
+                            child: Text(desc1,
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: TextColor
+                              ),
+                              textAlign: TextAlign.justify
+                              ,),
+                          )
+                        ],
+                      ),
 
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-
-                         image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
-                        //Image.asset('assets/SL02.png'),
-                        SizedBox(height: 10,),
-                        Text(header3,
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: TextColor
-                          ),
-                          textAlign: TextAlign.center
-                          ,),
-                        SizedBox(
-                          height: 3,
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(left: 10,right: 10),
-                          child: Text(desc3,
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: TextColor
-                            ),
-                            textAlign: TextAlign.justify
-                            ,),
-                        )
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
-                        //Image.asset('assets/SL3.png'),
-
-                        SizedBox(height: 10,),
-                        Text(header4,
-                          style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: TextColor
-                          ),
-                          textAlign: TextAlign.center
-                          ,),
-                        SizedBox(
-                          height: 3,
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(left: 10,right: 10),
-                          child: Text(desc4,
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: TextColor
-                            ),
-                            textAlign: TextAlign.justify
-                            ,),
-                        )
-                      ],
-                    ),
-
-                  ],
+                  ).toList()
                 ),
               ),
             ],

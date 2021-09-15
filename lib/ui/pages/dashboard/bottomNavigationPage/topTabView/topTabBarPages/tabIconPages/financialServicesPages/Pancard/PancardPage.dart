@@ -460,6 +460,18 @@ class _PancardpageState extends State<Pancardpage> {
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
 
+                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                              setState(() {
+                                lat = "location not get";
+                                long = "location not get";
+                                city = "location not get";
+                                address = "location not get";
+                                postcode = "location not get";
+                              });
+
+                            }
+
 
                             tokenpur(digtoken.toString(), phytoken.toString(), ipadd, lat, long, modelname, city, postcode, netname, address);
 
@@ -544,13 +556,56 @@ class _PancardpageState extends State<Pancardpage> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);
@@ -572,36 +627,6 @@ class _PancardpageState extends State<Pancardpage> {
         postcode = place.postalCode;
       });
 
-
-      if(lat == null){
-        setState(() {
-          lat = "location not get";
-        });
-      }
-
-      if (long == null){
-        setState(() {
-          long = "location not get";
-        });
-      }
-
-      if (city == null){
-        setState(() {
-          city = "location not get";
-        });
-      }
-
-      if (address == null){
-        setState(() {
-          address = "location not get";
-        });
-      }
-
-      if (postcode == null){
-        setState(() {
-          postcode = "location not get";
-        });
-      }
 
     } catch (e) {
       print(e);

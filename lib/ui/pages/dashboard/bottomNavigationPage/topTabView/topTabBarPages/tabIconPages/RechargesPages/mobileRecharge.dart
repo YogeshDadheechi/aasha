@@ -1211,7 +1211,6 @@ class _MobileRechargeState extends State<MobileRecharge>
     _tabController.addListener(_handleTabIndex);
     super.initState();
     getCurrentLocation();
-    timer = Timer.periodic(Duration(seconds: 2), (Timer t) => getCurrentLocation());
     operatorlist("Prepaid");
 
   }
@@ -1769,7 +1768,17 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 netname = prefs.getString('conntype');
                                                                 ipadd = prefs.getString('ipaddress');
 
+                                                                if(_currentPosition.latitude == null && _currentPosition.longitude == null){
 
+                                                                  setState(() {
+                                                                    lat = "location not get";
+                                                                    long = "location not get";
+                                                                    city = "location not get";
+                                                                    address = "location not get";
+                                                                    postcode = "location not get";
+                                                                  });
+
+                                                                }
 
                                                                 showDialog(
                                                                     barrierDismissible: false,
@@ -2729,6 +2738,18 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           netname = prefs.getString('conntype');
                                                           ipadd = prefs.getString('ipaddress');
 
+                                                          if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                                                            setState(() {
+                                                              lat = "location not get";
+                                                              long = "location not get";
+                                                              city = "location not get";
+                                                              address = "location not get";
+                                                              postcode = "location not get";
+                                                            });
+
+                                                          }
+
 
                                                           showDialog(context: context, builder: (BuildContextcontext) {
                                                                 return CustomDialogWidget(
@@ -2857,7 +2878,51 @@ class _MobileRechargeState extends State<MobileRecharge>
   }
 
   getCurrentLocation() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
+        .then((Position position) {
+
+      setState(() {
+        _currentPosition = position;
+      });
+
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

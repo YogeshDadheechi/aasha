@@ -27,6 +27,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   TabController _tabController;
   String Message = "";
   var msz;
+
   String firmname = "";
   String balance = "";
   String photo = "";
@@ -259,36 +260,36 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                     children: [
                       Expanded(
                         child: Container(
-                          alignment: Alignment.center,
-                          height: 35,
-                          color: TextColor,
-                          child:Marquee(
-                            child:Row(
-                              children: users.map((item) =>
-                              new  Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,)== null ? Image.asset('assets/pngImages/live.png',height:22,):Image.network(item["images"],height: 22,),
-                                  /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
-                                  SizedBox(
-                                    width: 5,
-                                  ),
-                                  Text(
-                                    item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
-                                    style: TextStyle(color: Colors.black, fontSize: 18),
-                                  ),
-                                  SizedBox(
-                                    width: 20,
-                                  ),
-                                ],
-                              ), ).toList(),
-                            ),
-                            textDirection : TextDirection.ltr,
-                            directionMarguee: DirectionMarguee.TwoDirection,
-                            autoRepeat: true,
-                            direction: Axis.horizontal,
+                            alignment: Alignment.center,
+                            height: 35,
+                            color: TextColor,
+                            child:Marquee(
+                              child:Row(
+                                children: users.map((item) =>
+                                new  Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,)== null ? Image.asset('assets/pngImages/live.png',height:22,):Image.network(item["images"],height: 22,),
+                                    /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Text(
+                                      item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
+                                      style: TextStyle(color: Colors.black, fontSize: 18),
+                                    ),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                  ],
+                                ), ).toList(),
+                              ),
+                              textDirection : TextDirection.ltr,
+                              directionMarguee: DirectionMarguee.TwoDirection,
+                              autoRepeat: true,
+                              direction: Axis.horizontal,
 
-                          )
+                            )
                         ),
                       ),
                     ],
@@ -381,7 +382,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           ),
                                           Flexible(
                                             child: Text(getTranslated(context, 'Financial Services'),
-                                                style: TextStyle(fontSize: 12,color: TextColor),
+                                              style: TextStyle(fontSize: 12,color: TextColor),
                                               overflow: TextOverflow.clip,
                                               maxLines: 2,
                                             ),
@@ -418,7 +419,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           ),
                                           Flexible(
                                             child: Text(getTranslated(context, 'Travels & others'),
-                                                style: TextStyle(fontSize: 12,color: TextColor),
+                                              style: TextStyle(fontSize: 12,color: TextColor),
                                               overflow: TextOverflow.clip,
                                               maxLines: 2,
                                             ),
@@ -525,38 +526,38 @@ class IconButtonInk1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        alignment: Alignment.center,
-        padding: EdgeInsets.all(5),
-        child: Column(
-          children: [
-            ClipOval(
-              child: Material(
-                color: IconBackgroundPrimaryColor, // button color
-                child: InkWell(
-                  splashColor: PrimaryColor, // inkwell color
-                  child: SizedBox(
-                      width: 50,
-                      height: 50,
-                      child: Container(
-                          padding: EdgeInsets.all(10),
-                          child: icon)
-                  ),
-                  onTap: onPressed,
+      alignment: Alignment.center,
+      padding: EdgeInsets.all(5),
+      child: Column(
+        children: [
+          ClipOval(
+            child: Material(
+              color: IconBackgroundPrimaryColor, // button color
+              child: InkWell(
+                splashColor: PrimaryColor, // inkwell color
+                child: SizedBox(
+                    width: 50,
+                    height: 50,
+                    child: Container(
+                        padding: EdgeInsets.all(10),
+                        child: icon)
                 ),
+                onTap: onPressed,
               ),
             ),
-            SizedBox(
-              height: 6,
-            ),
-            Text(
-              text,
-              style: textStyle,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-            )
-          ],
-        ),
+          ),
+          SizedBox(
+            height: 6,
+          ),
+          Text(
+            text,
+            style: textStyle,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          )
+        ],
+      ),
     );
   }
 }

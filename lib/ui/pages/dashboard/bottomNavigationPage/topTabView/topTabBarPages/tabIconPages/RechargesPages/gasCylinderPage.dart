@@ -1502,20 +1502,11 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                               _isloading = true;
                             });
 
-
                             final prefs = await SharedPreferences.getInstance();
-
-
 
                             var dd= IpHelper().getCurrentLocation();
                             var hu= IpHelper().getconnectivity();
                             var hdddu= IpHelper().getLocalIpAddress();
-
-
-
-
-
-
 
                             DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                             AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
@@ -1525,6 +1516,18 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
+
+                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+
+                              setState(() {
+                                lat = "location not get";
+                                long = "location not get";
+                                city = "location not get";
+                                address = "location not get";
+                                postcode = "location not get";
+                              });
+
+                            }
 
 
                             showDialog(
@@ -1710,13 +1713,56 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
       });
 
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation2();
+
+      }
+
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation2() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+
+      });
+      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+
+        _getAddressFromLatLng();
+
+      }else{
+
+        getCurrentLocation3();
+
+      }
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  getCurrentLocation3() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
       _getAddressFromLatLng();
     }).catchError((e) {
       print(e);
@@ -1737,7 +1783,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
 
 
     } catch (e) {

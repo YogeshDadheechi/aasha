@@ -246,7 +246,7 @@ class _FASTagState extends State<FASTag> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 12), onTimeout: (){
+    ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
         loader = false;
         _isloading2 = false;

@@ -16,6 +16,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/microatmrentalreport.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/walletUnloadHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
 
 import 'homeTopPages/paymentOptions.dart';
@@ -767,8 +768,7 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(
-                              getTranslated(context, 'Digital Gift Card'),
+                            Text("Wallet Unload \n History",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -797,14 +797,14 @@ class _HistoryState extends State<History> {
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => CashDepositeHistoryPage())):
                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MicroAtmRentalReport())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => ecommhistorypage())):
-                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => giftcardhistory())):
+                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
                   Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => ManageAccounts())
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge & Utilities')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'MicroATM Rental Report') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? "Wallet Unload Report" : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge & Utilities')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'MicroATM Rental Report') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

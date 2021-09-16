@@ -414,7 +414,7 @@ class _permissionsState extends State<permissions> {
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
         {
-          "vs_no":"3"
+          "vs_no":"1.0.0"
         });
     final http.Response response = await http.get(
       url,

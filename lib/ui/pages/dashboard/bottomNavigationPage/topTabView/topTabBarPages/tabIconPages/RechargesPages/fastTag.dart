@@ -800,7 +800,6 @@ class _FASTagState extends State<FASTag> {
                     child:  InputTextField(
                       inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                       controller: fastamount,
-                    checkenable: amonuntenable,
                     label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,
                     obscureText: false,

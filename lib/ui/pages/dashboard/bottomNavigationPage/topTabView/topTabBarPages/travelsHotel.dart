@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/Busbooking/busBookingPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/IRCTC/irctcrailway.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/antiVirusSecurity/antiVirusPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookingpage.dart';
 
@@ -134,7 +135,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: (){
-
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
                           },
                           icon:image3,
                           colors: Colors.white,

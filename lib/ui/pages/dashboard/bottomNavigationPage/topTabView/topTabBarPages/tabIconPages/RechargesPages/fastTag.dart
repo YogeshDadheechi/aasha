@@ -760,8 +760,8 @@ class _FASTagState extends State<FASTag> {
                           } else {
                             setState(() {
                               textButton = true;
+                              amonuntenable = true;
                               _isloading2 = false;
-                              amonuntenable = false;
                             });
                           }
                         }else{

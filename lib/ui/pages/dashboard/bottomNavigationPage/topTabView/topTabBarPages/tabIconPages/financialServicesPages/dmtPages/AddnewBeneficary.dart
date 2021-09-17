@@ -38,7 +38,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
   bool accnovis = false;
   bool verfybtnnn = false;
   var unqid,androidid;
-
+  String orgifsc;
   bool _validate = false;
 
 
@@ -97,7 +97,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
       "Mobile": "",
       "SenderNo": sendnum,
       "remitterid": remid,
-      "ifscoriginal": ifsc,
+      "ifscoriginal": orgifsc,
     });
     final http.Response response = await http.post(
       url,
@@ -600,6 +600,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                                             setState(() {
                                               bankhint = Banklist[index]["bank_name"];
                                               ifsccontroler.text = Banklist[index]["branch_ifsc"];
+                                              orgifsc = Banklist[index]["branch_ifsc"];
                                               ifsccodr = true;
                                               btnclick = true;
                                             });
@@ -637,6 +638,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                                             setState(() {
                                               bankhint = Banklist[index]["bank_name"];
                                               ifsccontroler.text = Banklist[index]["branch_ifsc"];
+                                              orgifsc = Banklist[index]["branch_ifsc"];
                                               ifsccodr = true;
                                               btnclick = true;
                                             });
@@ -870,6 +872,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                       ifsccontroler.value = TextEditingValue(
                           text: val.toUpperCase(),
                           selection: ifsccontroler.selection);
+
                       if(val.length > 4){
 
                         setState(() {

@@ -55,6 +55,8 @@ class _FASTagState extends State<FASTag> {
 
   bool _isloading = false;
   bool _isloading2 = false;
+
+
   bool _isloading3 = false;
 
   List fastoperatorlist = [];
@@ -362,7 +364,6 @@ class _FASTagState extends State<FASTag> {
       throw Exception('Failed');
     }
   }
-
 
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();

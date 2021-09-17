@@ -395,6 +395,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      debugPrint("status: $data");
       status = data["RESULT"];
 
       setState(() {

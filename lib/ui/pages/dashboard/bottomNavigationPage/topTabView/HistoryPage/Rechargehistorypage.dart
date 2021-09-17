@@ -1138,7 +1138,10 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                       style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
                                                                       overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
                                                                     SizedBox(height: 2,),
-                                                                    Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
+                                                                    SelectableText(
+                                                                      items[index]["Request_ID"].toString(),textAlign: TextAlign.right,
+                                                                    )
+                                                                    //Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
                                                                   ],
                                                                 ),
                                                               ),
@@ -1245,6 +1248,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                 ),
                                                               ),
                                                             ) : Text(""),
+
                                                           ],
                                                         ),
 

@@ -596,7 +596,7 @@ class _updatedialogState extends State<updatedialog> {
                 ),
               ),
               SizedBox(height: 10.0),
-              Row(
+              Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // ignore: deprecated_member_use
@@ -607,11 +607,13 @@ class _updatedialogState extends State<updatedialog> {
                       fontSize: 16.0,
                     ),
                   ),
+                  SizedBox(height: 10.0),
                   Text(
                     widget.newversion,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 16.0,
+                      fontWeight: FontWeight.bold
                     ),
                   ),
 

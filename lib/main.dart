@@ -443,12 +443,12 @@ class _permissionsState extends State<permissions> {
             builder: (BuildContext context) {
               return updatedialog(
                 buttonText: "Update",
-                color: Colors.greenAccent,
-                description: "You have old version app so Uninstall and Install from playstore",
-                title: "Notification",
+                color: Colors.yellow[800],
+                description: "Sorry for the inconvenience, Updated application is available with some improvements, you can update it by clicking the button below, if any inconvenience please uninstall the application and reinstall it",
+                title: " Update Notification",
                 icon: Icons.notification_important,
-                newversion: "New v 1.0.4",
-                oldversion: "Old v 1.0.3",
+                newversion: "NEW APP VERSION IS : 1.0.4",
+                oldversion: "CURRENT APP VERSION IS : 1.0.3",
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   _launchURL();

@@ -459,7 +459,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -481,7 +481,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

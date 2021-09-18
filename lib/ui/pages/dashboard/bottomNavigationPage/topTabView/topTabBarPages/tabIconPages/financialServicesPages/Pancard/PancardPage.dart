@@ -462,14 +462,14 @@ class _PancardpageState extends State<Pancardpage> {
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
 
-                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+                            if(_currentPosition == null){
 
                               setState(() {
-                                lat = "location not get";
-                                long = "location not get";
-                                city = "location not get";
-                                address = "location not get";
-                                postcode = "location not get";
+                                lat = "null";
+                                long = "null";
+                                city = "null";
+                                address = "null";
+                                postcode = "null";
                               });
 
                             }
@@ -565,7 +565,7 @@ class _PancardpageState extends State<Pancardpage> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -587,7 +587,7 @@ class _PancardpageState extends State<Pancardpage> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

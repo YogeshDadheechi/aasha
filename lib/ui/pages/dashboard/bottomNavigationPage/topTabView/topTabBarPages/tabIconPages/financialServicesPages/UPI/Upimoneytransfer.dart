@@ -379,14 +379,14 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
       imagepath = base64Encode(bytes1);
 
-      if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+      if(_currentPosition == null){
 
         setState(() {
-          lat = "location not get";
-          long = "location not get";
-          city = "location not get";
-          address = "location not get";
-          postcode = "location not get";
+          lat = "null";
+          long = "null";
+          city = "null";
+          address = "null";
+          postcode = "null";
         });
 
       }
@@ -948,14 +948,14 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               btnclick = false;
                             });
 
-                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+                            if(_currentPosition == null){
 
                               setState(() {
-                                lat = "location not get";
-                                long = "location not get";
-                                city = "location not get";
-                                address = "location not get";
-                                postcode = "location not get";
+                                lat = "null";
+                                long = "null";
+                                city = "null";
+                                address = "null";
+                                postcode = "null";
                               });
 
                             }
@@ -1122,7 +1122,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -1144,7 +1144,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

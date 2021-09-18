@@ -503,7 +503,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,)));
 
 
-      }else {
+      }else if(msz =="Create") {
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,)));
+
+      } else {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],

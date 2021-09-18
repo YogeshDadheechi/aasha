@@ -8,11 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 
 
@@ -29,7 +32,58 @@ class _QRCodePageState extends State<QRCodePage> {
 
   Uint8List showqr;
   var qrcode1;
+  var mszz = "Create";
 
+  Future<void> Qrcodestatus() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Status"];
+      mszz = data["Message"];
+
+
+      if(status == "Success"){
+
+        showqrcode();
+
+      }else{
+
+        setState(() {
+          mszz;
+        });
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
 
   Future<void> showqrcode() async {
 
@@ -82,11 +136,86 @@ class _QRCodePageState extends State<QRCodePage> {
 
   }
 
+  Future<void> generateqrcode() async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/ADD_UPI_Transfer");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Status"].toString();
+      var msz = data["Message"].toString();
+
+      if (status == "Success") {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description:getTranslated(context, 'Add SuccessFully'),
+                title: status,
+                icon: Icons.check_circle,
+                /*onpress: () => Navigator.of(context).pop(),*/
+                onpress: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                },
+              );
+            });
+      } else {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: msz,
+                title: status,
+                icon: Icons.dangerous,
+                onpress: () {
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    showqrcode();
+    Qrcodestatus();
+
   }
 
 
@@ -161,21 +290,19 @@ class _QRCodePageState extends State<QRCodePage> {
                     height: 30,
                   ),
                   Container(
-                    child: showqr != null ? Image.memory(showqr) : Image.asset('assets/pngImages/qr-code.png',height: 35),
+                    child: mszz == "Create" ? Image.asset('assets/pngImages/qr-code.png',height: 35) :Image.memory(showqr) ,
                   ),
                   SizedBox(
                     height: 30,
                   ),
-                  MainButtonSecodn(
+                  Visibility(
+                    visible: mszz == "Create" ? true : false,
+                    child: MainButtonSecodn(
                       onPressed: () async{
 
                         setState(() {
 
-
-                          /*Navigator.push(
-                              context, MaterialPageRoute(
-                              builder: (_) => MyTesting()));
-*/
+                          generateqrcode();
 
                         });
                       },
@@ -185,12 +312,11 @@ class _QRCodePageState extends State<QRCodePage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
-                              child:Text(getTranslated(context, 'Scan QR Code'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                              child:Text("Generate QR Code",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
                           ),
                         ],
                       )
-                  ),
-
+                  ),),
                   Container(
                     margin: EdgeInsets.only(right: 15,left: 5),
                     child: Row(

@@ -249,7 +249,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -272,7 +271,6 @@ class _MyDrawerState extends State<MyDrawer> {
                           ),
                         ),
                         Divider(height: 1,),
-
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => BankHolidays()));
@@ -293,8 +291,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -316,7 +312,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -340,13 +335,11 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => CompanyInformation()));
-
-                          },
+                            },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -363,12 +356,10 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => DistributorInformation()));
-
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
@@ -386,7 +377,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
@@ -408,13 +398,11 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => AppSettings()));
-
-                          },
+                            },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -431,13 +419,11 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => LoginInformation()));
-
-                          },
+                            },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -455,7 +441,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:()async {
@@ -486,7 +471,6 @@ class _MyDrawerState extends State<MyDrawer> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),

@@ -32,7 +32,7 @@ class _FlightBookingListState extends State<FlightBookingList> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Image(image: AssetImage("assets/pngImages/airplane.png",),width: 40,),
+                      Image(image: AssetImage("assets/pngImages/Flight.png",),width: 40,),
                       SizedBox(width: 10,),
                       Text("Jaipur To Delhi",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: TextColor),)
                     ],
@@ -93,7 +93,7 @@ class _FlightBookingListState extends State<FlightBookingList> {
                                                     border: Border.all(width: 1,color: SecondaryColor),
                                                     shape: BoxShape.circle,
                                                   ),
-                                                  child: Image(image: AssetImage("assets/pngImages/airplane.png",),width: 25,)),
+                                                  child: Image(image: AssetImage("assets/pngImages/Flight.png",),width: 25,)),
                                               SizedBox(width: 5,),
                                               Column(
                                                 mainAxisAlignment: MainAxisAlignment.center,

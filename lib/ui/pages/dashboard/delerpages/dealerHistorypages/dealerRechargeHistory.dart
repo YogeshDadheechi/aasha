@@ -701,7 +701,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                                               :items[index]["operator_type"] == "DTH" ?
                                                           Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
                                                               :items[index]["operator_type"] == "Flight" ?
-                                                          Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                                          Image.asset("assets/pngImages/Flight.png",width: 25,height: 25,)
                                                               :items[index]["operator_type"] == "PAN" ?
                                                           Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
                                                               :items[index]["operator_type"] == "Electricity" ?

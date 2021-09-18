@@ -688,7 +688,7 @@ class _FlighthistoryPageState extends State<FlighthistoryPage> {
 
                                                       child: CircleAvatar(
                                                           backgroundColor: Colors.transparent,
-                                                          child: Image.asset('assets/pngImages/airplane.png')
+                                                          child: Image.asset('assets/pngImages/Flight.png')
                                                       ),
 
                                                     ),

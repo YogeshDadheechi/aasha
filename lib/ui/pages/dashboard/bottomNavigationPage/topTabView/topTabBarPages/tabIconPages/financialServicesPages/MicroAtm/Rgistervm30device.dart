@@ -97,7 +97,7 @@ class _registervm30State extends State<registervm30> {
   Widget build(BuildContext context) {
 
     return Material(
-      child: AppBarWidget(
+      child:AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText: "",

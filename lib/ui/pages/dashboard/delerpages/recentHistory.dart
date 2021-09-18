@@ -391,7 +391,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                                                 :recentTenList[index]["Operator_type"] == "DTH" ?
                                             Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
                                                 :recentTenList[index]["Operator_type"] == "Flight" ?
-                                            Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                            Image.asset("assets/pngImages/Flight.png",width: 25,height: 25,)
                                                 :recentTenList[index]["Operator_type"] == "PAN" ?
                                             Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
                                                 :recentTenList[index]["Operator_type"] == "Electricity" ?
@@ -767,7 +767,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
                                               :recentTenList[index]["Operator_type"] == "DTH" ?
                                           Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "Flight" ?
-                                          Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                          Image.asset("assets/pngImages/Flight.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "PAN" ?
                                           Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "Electricity" ?
@@ -1140,7 +1140,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
                                               :recentTenList[index]["Operator_type"] == "DTH" ?
                                           Image.asset("assets/pngImages/DTH.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "Flight" ?
-                                          Image.asset("assets/pngImages/airplane.png",width: 25,height: 25,)
+                                          Image.asset("assets/pngImages/Flight.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "PAN" ?
                                           Image.asset("assets/pngImages/penCard.png",width: 25,height: 25,)
                                               :recentTenList[index]["Operator_type"] == "Electricity" ?

@@ -474,7 +474,7 @@ class _MasterHistoryState extends State<MasterHistory> {
                                                   color1: check4 ? Colors.white: Colors.transparent,
                                                   color2:check4 ? Colors.green: Colors.black38,
                                                   color3: check4 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/airplane',height: 35,),
+                                                  widget: Image.asset('assets/pngImages/Flight',height: 35,),
                                                 ),
                                               ),
                                               SizedBox(height: 5,),

@@ -27,7 +27,7 @@ class _FlightBookingState extends State<FlightBooking>with SingleTickerProviderS
     super.initState();
     _controller = AnimationController(vsync: this, duration: Duration(seconds: 1));
     frmDate = "${selectedDate.toLocal()}".split(' ')[0];
-    image1 = Image.asset('assets/pngImages/airplane.png', width: 40,);
+    image1 = Image.asset('assets/pngImages/Flight.png', width: 40,);
   }
 
   DateTime selectedDate = DateTime.now();

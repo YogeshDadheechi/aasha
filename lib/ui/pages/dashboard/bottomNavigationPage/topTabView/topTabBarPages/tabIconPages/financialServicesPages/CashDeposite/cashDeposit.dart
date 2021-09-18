@@ -847,8 +847,8 @@ class _CashDepositState extends State<CashDeposit> {
                     if(_currentPosition == null && _currentPosition == null){
 
                       setState(() {
-                        lat = "location not get";
-                        long = "location not get";
+                        lat = "null";
+                        long = "null";
                       });
 
                     }

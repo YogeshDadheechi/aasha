@@ -382,11 +382,11 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       if(_currentPosition == null && _currentPosition == null){
 
         setState(() {
-          lat = "location not get";
-          long = "location not get";
-          city = "location not get";
-          address = "location not get";
-          postcode = "location not get";
+          lat = "null";
+          long = "null";
+          city = "null";
+          address = "null";
+          postcode = "null";
         });
 
       }
@@ -951,11 +951,11 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                             if(_currentPosition == null && _currentPosition == null){
 
                               setState(() {
-                                lat = "location not get";
-                                long = "location not get";
-                                city = "location not get";
-                                address = "location not get";
-                                postcode = "location not get";
+                                lat = "null";
+                                long = "null";
+                                city = "null";
+                                address = "null";
+                                postcode = "null";
                               });
 
                             }

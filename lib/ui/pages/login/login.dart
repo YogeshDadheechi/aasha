@@ -367,13 +367,13 @@ class _State extends State<LoginPage> {
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
-        "Latitude": "location not get",
-        "Longitude": "location not get",
+        "Latitude": "null",
+        "Longitude": "null",
         "ModelNo": modelname,
         "IPAddress": ipadd,
-        "Address": "location not get",
-        "City": "location not get",
-        "PostalCode": "location not get",
+        "Address": "null",
+        "City": "null",
+        "PostalCode": "null",
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(

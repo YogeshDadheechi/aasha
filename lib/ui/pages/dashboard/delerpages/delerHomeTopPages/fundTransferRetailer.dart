@@ -60,8 +60,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   TextEditingController walletbankController = TextEditingController();
   TextEditingController subjectController = TextEditingController();
 
-
-
   int _ratingController;
 
   bool paymentOptions = false;
@@ -77,11 +75,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   bool paymentwalletbank = false;
   bool paymentSubject = false;
 
-
   bool _isloading = false;
   bool btnclick = true;
-
-
 
   void paymentModedialog() {
     showDialog(
@@ -152,7 +147,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                             paymenttrasaction = false;
                             paymentSubject = false;
 
-
                           }else if (paymentMode1 == "Branch/Cms Deposit"){
                             paymentslip = true;
                             paymentbank = true;
@@ -165,7 +159,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                             paymentwallet = false;
                             paymenttrasaction = false;
                             paymentSubject = false;
-
 
                           }else if (paymentMode1 == "Online Transfer"){
 
@@ -586,8 +579,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       var  msz = data["Message"];
 
       if (status == "Success") {
-
-
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -622,7 +613,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                   Navigator.of(context).pop();
 
-
                 },
               );
             });
@@ -634,8 +624,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       throw Exception('Failed');
     }
   }
-
-
 
   List retailer = [];
 
@@ -945,7 +933,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     adminDealerBankList();
 
   }
-
 
   @override
   Widget build(BuildContext context) {

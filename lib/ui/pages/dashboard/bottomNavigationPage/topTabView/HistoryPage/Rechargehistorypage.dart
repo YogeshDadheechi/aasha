@@ -8,7 +8,6 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
 
 class Rechargehistory extends StatefulWidget {
@@ -786,8 +785,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                   color: TextColor,
                                   splashColor: Colors.purple,
                                   onPressed: () async{
-
-
                                     setState(() {
                                       loadersho =true;
                                     });
@@ -1026,6 +1023,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                         SizedBox(height: 3,),
                                                         Text(items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
 
+
                                                       ],
                                                     ),
                                                   ),
@@ -1099,8 +1097,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                 ],
                                               ),
                                             ),
-
-
                                           ],
                                         ),
                                       ),
@@ -1158,7 +1154,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                       style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
                                                                       overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
                                                                     SizedBox(height: 2,),
-                                                                    Text(items[index]["Operatorid"].toString(),textAlign: TextAlign.right,)
+                                                                    SelectableText(items[index]["Operatorid"].toString(),textAlign: TextAlign.right,)
                                                                   ],
                                                                 ),
                                                               ),
@@ -1248,14 +1244,11 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                 ),
                                                               ),
                                                             ) : Text(""),
-
                                                           ],
                                                         ),
-
                                                       ],
                                                     ),
                                                   ),
-
                                                   SizedBox(
                                                     height: 5,
                                                   ),

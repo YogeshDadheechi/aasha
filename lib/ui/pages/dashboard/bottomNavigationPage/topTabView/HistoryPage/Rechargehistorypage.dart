@@ -1022,8 +1022,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                         Text(getTranslated(context, 'Date & Time'),textAlign: TextAlign.left,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
                                                         SizedBox(height: 3,),
                                                         Text(items[index]["Reqesttime"].toString(),textAlign: TextAlign.right,),
-
-
                                                       ],
                                                     ),
                                                   ),

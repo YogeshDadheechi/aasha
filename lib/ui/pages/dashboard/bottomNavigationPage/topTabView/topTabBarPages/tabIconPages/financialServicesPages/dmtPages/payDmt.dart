@@ -370,7 +370,7 @@ class _DmtPayState extends State<DmtPay> {
      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
      imagepath = base64Encode(bytes1);
 
-     if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+     if(_currentPosition == null && _currentPosition == null){
 
        setState(() {
          lat = "location not get";
@@ -1014,7 +1014,7 @@ class _DmtPayState extends State<DmtPay> {
                               btnclick = false;
                             });
 
-                            if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+                            if(_currentPosition == null && _currentPosition == null){
 
                               setState(() {
                                 lat = "location not get";

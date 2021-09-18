@@ -373,7 +373,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+                              if(_currentPosition == null && _currentPosition == null){
 
                                 setState(() {
                                   lat = "location not get";

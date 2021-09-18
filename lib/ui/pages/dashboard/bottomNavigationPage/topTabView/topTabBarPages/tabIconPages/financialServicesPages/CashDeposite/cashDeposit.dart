@@ -844,7 +844,7 @@ class _CashDepositState extends State<CashDeposit> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    if(_currentPosition.latitude == null && _currentPosition.longitude == null){
+                    if(_currentPosition == null && _currentPosition == null){
 
                       setState(() {
                         lat = "location not get";

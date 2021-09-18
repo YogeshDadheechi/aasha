@@ -72,6 +72,8 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      debugPrint("datata: $data");
+
       var addinfo = data["ADDINFO"];
       var status = addinfo["statuscode"];
 
@@ -775,8 +777,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   SizedBox(
                                                     height: 5,
                                                   ),
-                                                  Text(benificiarylist[index]
-                                                  ["name"]),
+                                                  Text(benificiarylist[index]["name"]),
                                                 ],
                                               ),
                                               Column(

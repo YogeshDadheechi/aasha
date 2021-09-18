@@ -434,801 +434,912 @@ class _IrctcRailwayState extends State<IrctcRailway> {
   Widget build(BuildContext context) {
     return Material(
       child: AppBarWidget(
-        title: Text("IRCTC Token"),
+        title: Row(
+          children: [
+            Expanded(child: Text("IRCTC".toUpperCase(),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)),
+          ],
+        ),
         body: SingleChildScrollView(
           child: Container(
-            child: Visibility(
-              visible: statuss,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(
-                      10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PrimaryColor.withOpacity(0.8),
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.only(
-                            top: 0,
-                            left: 0,
-                            bottom: 10,
-                            right: 0,
-                          ),
-                          decoration: BoxDecoration(),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                  padding: const EdgeInsets.all(15),
-                                  decoration: BoxDecoration(
-                                      border: Border.all(
-                                        width: 1,
-                                        color: TextColor,
-                                      ),
-                                      borderRadius: const BorderRadius.all(
-                                        const Radius.circular(50.0),
-                                      ),
-                                      color: TextColor),
-                                  child: Image.asset(
-                                    'assets/pngImages/train.png',
-                                    width: 40,
-                                  )),
-                            ],
-                          ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Visibility(
+                  visible: false/*statuss*/,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(
+                          10,
                         ),
-                        SizedBox(
-                          height: 5,
+                        decoration: BoxDecoration(
+                          color: PrimaryColor.withOpacity(0.8),
                         ),
-                        Text("Add Passanger Details",
-                          style: TextStyle(
-                            color: TextColor,
-                            fontSize: 18,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _firstname,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "First Name",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _lastname,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Last Name",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.number,
-                                controller: _mobilenum,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Mobile Number",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                maxLength: 10,
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _emailid,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Email Id",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _address,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Address",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _country,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Country",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _state,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "State",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _city,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "City",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _firmname,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Firm Name",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _charge,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Charge",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _pannumber,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Pan Card Number",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                maxLength: 10,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    decoration: BoxDecoration(),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                        child: Column(
                           children: [
-                            Expanded(
-                              child: Container(
-                                padding: EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  color: TextColor,
-                                  border: Border.all(
-                                    color: PrimaryColor.withOpacity(0.3),
-                                  ),),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Pancard Image",style: TextStyle(fontSize: 14,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Container(
-                                          height: 20,
-                                          width: 45,
-                                          margin: EdgeInsets.only(top: 2),
-                                          child: FlatButton(
-                                            color: SecondaryColor.withOpacity(0.4),
-                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                            padding: EdgeInsets.all(0),
-                                            onPressed: () {
-                                              setState(() {
-
-                                                viewpandialog();
-                                              });
-
-
-
-                                            },
-                                            child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                            Container(
+                              padding: EdgeInsets.only(
+                                top: 0,
+                                left: 0,
+                                bottom: 10,
+                                right: 0,
+                              ),
+                              decoration: BoxDecoration(),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                      padding: const EdgeInsets.all(15),
+                                      decoration: BoxDecoration(
+                                          border: Border.all(
+                                            width: 1,
+                                            color: TextColor,
                                           ),
-                                        ),
-                                      ],
-                                    )
-                                  ],
-                                ),
+                                          borderRadius: const BorderRadius.all(
+                                            const Radius.circular(50.0),
+                                          ),
+                                          color: TextColor),
+                                      child: Image.asset(
+                                        'assets/pngImages/train.png',
+                                        width: 40,
+                                      )),
+                                ],
                               ),
                             ),
-                            SizedBox(width: 10,),
-                            Expanded(
-                              child: Container(
-                                padding: EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  color: TextColor,
-                                  border: Border.all(
-                                    color: PrimaryColor.withOpacity(0.3),
-                                  ),),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Register Cert..",style: TextStyle(fontSize: 14,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Container(
-                                          height: 20,
-                                          width: 45,
-                                          margin: EdgeInsets.only(top: 2),
-                                          child: FlatButton(
-                                            color: SecondaryColor.withOpacity(0.4),
-                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                            padding: EdgeInsets.all(0),
-                                            onPressed: () {
-                                              setState(() {
-
-                                                viewregisdialog();
-
-                                              });
-                                            },
-                                            child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  ],
-                                ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Text("Add Passanger Details",
+                              style: TextStyle(
+                                color: TextColor,
+                                fontSize: 18,
                               ),
                             ),
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _firstname,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "First Name",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _lastname,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Last Name",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.number,
+                                    controller: _mobilenum,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Mobile Number",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    maxLength: 10,
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _emailid,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Email Id",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _address,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Address",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _country,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Country",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _state,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "State",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _city,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "City",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _firmname,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Firm Name",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _charge,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Charge",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _pannumber,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Pan Card Number",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    maxLength: 10,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        decoration: BoxDecoration(),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    padding: EdgeInsets.all(2),
+                                    decoration: BoxDecoration(
+                                      color: TextColor,
+                                      border: Border.all(
+                                        color: PrimaryColor.withOpacity(0.3),
+                                      ),),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Pancard Image",style: TextStyle(fontSize: 14,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Container(
+                                              height: 20,
+                                              width: 45,
+                                              margin: EdgeInsets.only(top: 2),
+                                              child: FlatButton(
+                                                color: SecondaryColor.withOpacity(0.4),
+                                                shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                padding: EdgeInsets.all(0),
+                                                onPressed: () {
+                                                  setState(() {
+
+                                                    viewpandialog();
+                                                  });
+
+
+
+                                                },
+                                                child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 10,),
+                                Expanded(
+                                  child: Container(
+                                    padding: EdgeInsets.all(2),
+                                    decoration: BoxDecoration(
+                                      color: TextColor,
+                                      border: Border.all(
+                                        color: PrimaryColor.withOpacity(0.3),
+                                      ),),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Register Cert..",style: TextStyle(fontSize: 14,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Container(
+                                              height: 20,
+                                              width: 45,
+                                              margin: EdgeInsets.only(top: 2),
+                                              child: FlatButton(
+                                                color: SecondaryColor.withOpacity(0.4),
+                                                shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                padding: EdgeInsets.all(0),
+                                                onPressed: () {
+                                                  setState(() {
+
+                                                    viewregisdialog();
+
+                                                  });
+                                                },
+                                                child:Text(getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.number,
+                                    controller: _pincode,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Pin Code",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _gstnum,
+                                    readOnly: true,
+                                    enabled: false,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "GST Number",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.number,
+                                    controller: _secondarynum,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Secondary Number",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    maxLength: 10,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(left: 10,right: 10),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  TextFormField(
+                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                    keyboardType: TextInputType.text,
+                                    controller: _secondaryemail,
+                                    decoration: InputDecoration(
+                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
+                                      isDense: true,
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
+                                      labelText: "Secondary Email",
+                                      labelStyle: TextStyle(color: PrimaryColor),
+                                      hintStyle: TextStyle(color: PrimaryColor),
+                                    ),
+                                    cursorColor: Colors.black,
+                                    maxLength: 10,
+                                    style: TextStyle(color: Colors.black),
+                                  ),
+                                  SizedBox(height: 15,),
+
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      MainButtonSecodn(
+                          onPressed: btnclick == false ? null : ()async{
+
+                            FocusScopeNode currentFocus = FocusScope.of(context);
+                            currentFocus.unfocus();
+
+                            setState(() {
+                              _isloading = true;
+                              btnclick = false;
+                            });
+
+                            submitinfo(_secondarynum.text, _secondaryemail.text, panbase64, regibase64);
+
+                          },
+                          color: SecondaryColor,
+                          btnText:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: _isloading ? Center(child: SizedBox(
+                                    height: 20,
+                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                  ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
+                              ),
+                            ],
+                          )
+                      )
+                    ],
                   ),
-                  SizedBox(
+                  replacement: Visibility(
+                    visible: /*status == "Pending" ? true : false*/false,
+                    child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color:PrimaryColor.withOpacity(0.9),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+
+                                  Container(
+                                    child: Column(
+                                      children: [
+                                        SizedBox(
+                                          height: 1,
+                                        ),
+                                        Icon(Icons.pending_sharp,color: Colors.yellow,size: 100,),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18,color: Colors.white),),
+                                        MainButton(
+                                          style: TextStyle(color: Colors.white),
+                                          color: SecondaryColor,
+                                          onPressed: (){},
+                                          btnText: "Check Status",
+                                        ),
+                                        SizedBox(height: 10,),
+                                      ],
+                                    ),
+                                  ),
+
+
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: EdgeInsets.only(left: 20,right: 20),
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: 40,
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("Registration Date --")),
+                                      Expanded(child: Text("18/09/2021",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+
+
+                                  SizedBox(height: 8,),
+                                  Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                  SizedBox(height: 8,),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("Registration Amount --")),
+                                      Expanded(child: Text("2000",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+                                  SizedBox(height: 8,),
+                                  Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                  SizedBox(height: 8,),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("User ID--")),
+                                      Expanded(child: Text("Ramniwas08",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+                                  SizedBox(height: 8,),
+                                  Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                  SizedBox(height: 8,),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("Next Renewal Date --")),
+                                      Expanded(child: Text("21/09/2021",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+                                  SizedBox(height: 8,),
+                                  Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                  SizedBox(height: 8,),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("Registred Mobile Number --")),
+                                      Expanded(child: Text("742489....",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+                                  SizedBox(height: 8,),
+                                  Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                  SizedBox(height: 8,),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(child: Text("Reg Email Id --")),
+                                      Expanded(child: Text("ramniwassharan902@gmail.com",textAlign: TextAlign.end,)),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            )
+
+                          ],
+                        )
+                    ),
+                    replacement: Center(
+                        child: Column(
+                  children: [
+                        Icon(Icons.check_circle_outline,color: Colors.green,size: 100,),
+                        SizedBox(
                     height: 10,
                   ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.number,
-                                controller: _pincode,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Pin Code",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _gstnum,
-                                readOnly: true,
-                                enabled: false,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "GST Number",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.number,
-                                controller: _secondarynum,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Secondary Number",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                maxLength: 10,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-
-
-                      ],
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10,right: 10),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                                keyboardType: TextInputType.text,
-                                controller: _secondaryemail,
-                                decoration: InputDecoration(
-                                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  errorBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  border: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
-                                  isDense: true,
-                                  isCollapsed: true,
-                                  contentPadding: EdgeInsets.fromLTRB(15, 16, 8, 16),
-                                  labelText: "Secondary Email",
-                                  labelStyle: TextStyle(color: PrimaryColor),
-                                  hintStyle: TextStyle(color: PrimaryColor),
-                                ),
-                                cursorColor: Colors.black,
-                                maxLength: 10,
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              SizedBox(height: 15,),
-
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  MainButtonSecodn(
-                      onPressed: btnclick == false ? null : ()async{
-
-                        FocusScopeNode currentFocus = FocusScope.of(context);
-                        currentFocus.unfocus();
-
-                        setState(() {
-                          _isloading = true;
-                          btnclick = false;
-                        });
-
-                        submitinfo(_secondarynum.text, _secondaryemail.text, panbase64, regibase64);
-
-                      },
-                      color: SecondaryColor,
-                      btnText:Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                              child: _isloading ? Center(child: SizedBox(
-                                height: 20,
-                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                              ),) : Text("Submit",textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
-                          ),
-                        ],
-                      )
-                  )
-                ],
-              ),
-              replacement: Visibility(
-                visible: status == "Pending" ? true : false,
-                child: Center(
-                    child: Column(
-                      children: [
-                        Icon(Icons.pending,color: Colors.yellow,size: 100,),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),),
-                      ],
-                    )
-                ),
-                replacement: Center(
-                    child: Column(
-              children: [
-                    Icon(Icons.check_circle_outline,color: Colors.green,size: 100,),
-                    SizedBox(
-                height: 10,
-              ),
-                    Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)
-              ],
-            )
+                        Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)
+                  ],
+                )
           )),
+                ),
+              ],
             ),
           ),
         ),

@@ -1326,7 +1326,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');
 
-                        if(_currentPosition == null && _currentPosition == null){
+                        if(_currentPosition == null){
 
                           setState(() {
                             lat = "null";
@@ -1530,7 +1530,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -1552,7 +1552,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

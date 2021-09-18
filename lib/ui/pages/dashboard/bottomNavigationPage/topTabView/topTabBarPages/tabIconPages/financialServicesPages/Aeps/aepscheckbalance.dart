@@ -1303,7 +1303,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -1325,7 +1325,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

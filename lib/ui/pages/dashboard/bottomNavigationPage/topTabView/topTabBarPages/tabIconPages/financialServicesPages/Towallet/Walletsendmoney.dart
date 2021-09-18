@@ -370,7 +370,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
       imagepath = base64Encode(bytes1);
 
-      if(_currentPosition == null && _currentPosition == null){
+      if(_currentPosition == null){
 
         setState(() {
           lat = "null";
@@ -942,7 +942,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                               btnclick = false;
                             });
 
-                            if(_currentPosition == null && _currentPosition == null){
+                            if(_currentPosition == null){
 
                               setState(() {
                                 lat = "null";
@@ -1120,7 +1120,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -1142,7 +1142,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

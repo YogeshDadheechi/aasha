@@ -373,7 +373,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(_currentPosition == null && _currentPosition == null){
+                              if(_currentPosition == null){
 
                                 setState(() {
                                   lat = "null";
@@ -515,7 +515,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -537,7 +537,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

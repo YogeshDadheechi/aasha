@@ -844,7 +844,7 @@ class _CashDepositState extends State<CashDeposit> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    if(_currentPosition == null && _currentPosition == null){
+                    if(_currentPosition == null){
 
                       setState(() {
                         lat = "null";
@@ -952,7 +952,7 @@ class _CashDepositState extends State<CashDeposit> {
         _currentPosition = position;
       });
 
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 
@@ -974,7 +974,7 @@ class _CashDepositState extends State<CashDeposit> {
         _currentPosition = position;
 
       });
-      if(_currentPosition.latitude != null && _currentPosition.longitude != null){
+      if(_currentPosition != null){
 
         _getAddressFromLatLng();
 

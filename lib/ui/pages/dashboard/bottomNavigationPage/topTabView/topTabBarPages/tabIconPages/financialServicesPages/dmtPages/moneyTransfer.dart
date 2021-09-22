@@ -48,7 +48,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 12), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
         onTap1 = false;
         onTap = true;

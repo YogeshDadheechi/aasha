@@ -55,7 +55,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         final snackBar2 = SnackBar(
@@ -125,7 +125,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         final snackBar2 = SnackBar(
@@ -195,7 +195,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         final snackBar2 = SnackBar(

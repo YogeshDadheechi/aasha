@@ -109,7 +109,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
         },
         body: body,
 
-      ).timeout(Duration(seconds: 22), onTimeout: () {
+      ).timeout(Duration(seconds: 30), onTimeout: () {
 
         setState(() {
           _isloading = false;
@@ -194,7 +194,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 22), onTimeout: () {
+    ).timeout(Duration(seconds: 30), onTimeout: () {
 
       setState(() {
         _isloading = false;

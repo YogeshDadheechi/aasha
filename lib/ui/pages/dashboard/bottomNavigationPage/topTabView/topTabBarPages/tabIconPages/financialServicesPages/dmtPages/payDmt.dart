@@ -109,7 +109,7 @@ class _DmtPayState extends State<DmtPay> {
         },
         body: body,
 
-      ).timeout(Duration(seconds: 22), onTimeout: () {
+      ).timeout(Duration(seconds: 30), onTimeout: () {
 
         setState(() {
           _isloading = false;
@@ -193,7 +193,7 @@ class _DmtPayState extends State<DmtPay> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 22), onTimeout: () {
+    ).timeout(Duration(seconds: 30), onTimeout: () {
 
       setState(() {
         _isloading = false;

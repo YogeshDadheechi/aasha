@@ -153,7 +153,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         _isloading = false;

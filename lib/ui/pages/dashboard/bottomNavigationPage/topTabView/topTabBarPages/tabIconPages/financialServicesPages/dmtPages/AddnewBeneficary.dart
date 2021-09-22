@@ -264,7 +264,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         _isloading = false;
@@ -400,7 +400,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         _isloading = false;

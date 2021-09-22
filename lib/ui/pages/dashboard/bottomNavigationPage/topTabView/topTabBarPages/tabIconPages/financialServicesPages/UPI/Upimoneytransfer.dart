@@ -110,7 +110,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
         },
         body: body,
 
-      ).timeout(Duration(seconds: 22), onTimeout: () {
+      ).timeout(Duration(seconds: 30), onTimeout: () {
 
         setState(() {
           _isloading = false;
@@ -198,7 +198,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 22), onTimeout: () {
+    ).timeout(Duration(seconds: 30), onTimeout: () {
 
       setState(() {
         _isloading = false;

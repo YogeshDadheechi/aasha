@@ -41,7 +41,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
     image6 = Image.asset('assets/pngImages/healthcare.png', width: 32,);
     image7 = Image.asset('assets/pngImages/Entertainment.png', width: 32,);
     image5 = Image.asset('assets/pngImages/allgift.png', width: 32,);
-    image8 = Image.asset('assets/pngImages/eco.png', width: 32,);
+    image8 = Image.asset('assets/pngImages/ecommerce.png', width: 32,);
     image9 = Image.asset('assets/pngImages/Jewellery.png', width: 32,);
     image10 = Image.asset('assets/pngImages/fashion.png', width: 32,);
     image11 = Image.asset('assets/pngImages/sports.png', width: 32,);
@@ -111,7 +111,6 @@ class _TravelsHotelState extends State<TravelsHotel> {
                           onPressed: (){
 
                             Navigator.push(context, MaterialPageRoute(builder: (_) => BusBooking()));
-
                           },
                           icon:image1,
                           colors: Colors.white,

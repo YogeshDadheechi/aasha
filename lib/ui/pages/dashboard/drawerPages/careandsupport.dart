@@ -456,9 +456,13 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                                     ),
                                   ),
                                   Container(
-                                    child: Text(careEmail,
-                                      overflow: TextOverflow.clip,
-                                      maxLines: 2,
+                                    constraints: BoxConstraints(
+                                        maxWidth: 270 // set a correct maxWidth
+                                    ),
+                                   clipBehavior: Clip.none,
+                                    child: Text(careEmail ,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
                                       style: TextStyle(color: TextColor,fontSize: 20,
                                         shadows: <Shadow>[
                                           Shadow(

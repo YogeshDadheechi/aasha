@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -40,8 +41,15 @@ class _IrctcRailwayState extends State<IrctcRailway> {
   bool btnclick = true;
   String checkPanPath1,checkregicer;
   String  status = "";
-  var panbase64,regibase64;
+  String regdate= "";
+  String regamnt= "";
+  String expdate= "";
+  String regmobi= "";
+  String regemail= "";
+  String regname= "";
 
+  var idnoo;
+  var panbase64,regibase64;
 
   Future<void> retailerinfo() async {
     final storage = new FlutterSecureStorage();
@@ -112,6 +120,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
         setState(() {
           statuss = false;
           status;
+          checkhistory();
         });
       }
 
@@ -152,6 +161,78 @@ class _IrctcRailwayState extends State<IrctcRailway> {
     }
   }
 
+  Future<void> checkhistory() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/IRCTCTC_REPORST");
+
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataaa = json.decode(response.body);
+      idnoo = dataaa[0]["idno"].toString();
+     var regdatee = dataaa[0]["txn_date"].toString();
+      regamnt = dataaa[0]["amount"].toString();
+     var expdated = dataaa[0]["expire_time"].toString();
+      regmobi = dataaa[0]["remmobile"].toString();
+      regemail = dataaa[0]["remEmail"].toString();
+      regname = dataaa[0]["RetailerName"].toString();
+
+      DateTime tempDate1 = DateTime.parse(regdatee);
+      var gg = DateFormat.yMMMMd().format(tempDate1);
+
+      DateTime tempDate2 = DateTime.parse(expdated);
+      var gg2 = DateFormat.yMMMMd().format(tempDate2);
+
+      setState(() {
+        idnoo;
+        regdate;
+        regdate = gg;
+        expdate = gg2;
+      });
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> checkstatus(String idno) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Status_IRCTC_CHECK",{
+      "idno":idno
+    });
+
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataaa = json.decode(response.body);
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
 
   Future<void> submitinfo(String Secmob, String Secemail, String panpath, String regispath) async {
 
@@ -239,7 +320,6 @@ class _IrctcRailwayState extends State<IrctcRailway> {
       throw Exception('Failed to load data from internet');
     }
   }
-
 
   Future<String> networkImageToBase64() async {
 
@@ -429,7 +509,6 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
   bool statuss = true;
 
-
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -451,21 +530,14 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Container(
-                        padding: EdgeInsets.all(
-                          10,
-                        ),
+                        padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: PrimaryColor.withOpacity(0.8),
                         ),
                         child: Column(
                           children: [
                             Container(
-                              padding: EdgeInsets.only(
-                                top: 0,
-                                left: 0,
-                                bottom: 10,
-                                right: 0,
-                              ),
+                              padding: EdgeInsets.only(top: 0, left: 0, bottom: 10, right: 0),
                               decoration: BoxDecoration(),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -474,17 +546,10 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Container(
                                       padding: const EdgeInsets.all(15),
                                       decoration: BoxDecoration(
-                                          border: Border.all(
-                                            width: 1,
-                                            color: TextColor,
-                                          ),
-                                          borderRadius: const BorderRadius.all(
-                                            const Radius.circular(50.0),
-                                          ),
+                                          border: Border.all(width: 1, color: TextColor,),
+                                          borderRadius: const BorderRadius.all(const Radius.circular(50.0),),
                                           color: TextColor),
-                                      child: Image.asset(
-                                        'assets/pngImages/train.png',
-                                        width: 40,
+                                      child: Image.asset('assets/pngImages/train.png', width: 40,
                                       )),
                                 ],
                               ),
@@ -502,8 +567,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                         ),
                       ),
                       SizedBox(
-                        height: 20,
-                      ),
+                        height: 20),
                       Container(
                         margin: EdgeInsets.only(left: 10,right: 10),
                         child: Stack(
@@ -534,12 +598,9 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                     style: TextStyle(color: Colors.black),
                                   ),
                                   SizedBox(height: 15,),
-
                                 ],
                               ),
                             ),
-
-
                           ],
                         ),
                       ),
@@ -1242,7 +1303,10 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                         MainButton(
                                           style: TextStyle(color: Colors.white),
                                           color: SecondaryColor,
-                                          onPressed: (){},
+                                          onPressed: (){
+
+                                            checkstatus(idnoo);
+                                          },
                                           btnText: "Check Status",
                                         ),
                                         SizedBox(height: 10,),
@@ -1264,8 +1328,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("Registration Date --")),
-                                      Expanded(child: Text("18/09/2021",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("Registration Date:-")),
+                                      Expanded(child: Text(regdate,textAlign: TextAlign.end,)),
                                     ],
                                   ),
 
@@ -1276,8 +1340,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("Registration Amount --")),
-                                      Expanded(child: Text("2000",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("Registration Amount:-")),
+                                      Expanded(child: Text(regamnt,textAlign: TextAlign.end,)),
                                     ],
                                   ),
                                   SizedBox(height: 8,),
@@ -1286,8 +1350,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("User ID--")),
-                                      Expanded(child: Text("Ramniwas08",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("User Name:-")),
+                                      Expanded(child: Text(regname,textAlign: TextAlign.end,)),
                                     ],
                                   ),
                                   SizedBox(height: 8,),
@@ -1296,8 +1360,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("Next Renewal Date --")),
-                                      Expanded(child: Text("21/09/2021",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("Next Renewal Date:-")),
+                                      Expanded(child: Text(expdate,textAlign: TextAlign.end,)),
                                     ],
                                   ),
                                   SizedBox(height: 8,),
@@ -1306,8 +1370,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("Registred Mobile Number --")),
-                                      Expanded(child: Text("742489....",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("Registred Mobile Number:-")),
+                                      Expanded(child: Text(regmobi,textAlign: TextAlign.end,)),
                                     ],
                                   ),
                                   SizedBox(height: 8,),
@@ -1316,8 +1380,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Text("Reg Email Id --")),
-                                      Expanded(child: Text("ramniwassharan902@gmail.com",textAlign: TextAlign.end,)),
+                                      Expanded(child: Text("Reg Email Id:-")),
+                                      Expanded(child: Text(regemail,textAlign: TextAlign.end,)),
                                     ],
                                   ),
                                 ],
@@ -1328,115 +1392,113 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                         )
                     ),
                     replacement: Center(
-                        child: Column(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color:PrimaryColor.withOpacity(0.9),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-
-                          Container(
+                        child: Center(
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                SizedBox(
+                                Container(
+
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+
+                                      Container(
+                                        child: Column(
+                                          children: [
+                                            SizedBox(
+                                              height: 1,
+                                            ),
+                                            Icon(Icons.check_circle_outline,color: Colors.green,size: 100,),
+                                            SizedBox(
+                                              height: 10,
+                                            ),
+                                            Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18,color: Colors.green),),
+                                            SizedBox(height: 10,),
+                                          ],
+                                        ),
+                                      ),
+
+
+                                    ],
+                                  ),
+                                ),
+                                Container(
                                   height: 1,
+                                  color: Colors.black,
                                 ),
-                                Icon(Icons.check_circle_outline,color: Colors.white,size: 100,),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                Text(status,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18,color: Colors.white),),
-                                MainButton(
-                                  style: TextStyle(color: Colors.white),
-                                  color: SecondaryColor,
-                                  onPressed: (){},
-                                  btnText: "Check Status",
-                                ),
-                                SizedBox(height: 10,),
+                                Container(
+                                  margin: EdgeInsets.only(left: 20,right: 20),
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("Registration Date:-")),
+                                          Expanded(child: Text(regdate,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+
+
+                                      SizedBox(height: 8,),
+                                      Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                      SizedBox(height: 8,),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("Registration Amount:-")),
+                                          Expanded(child: Text(regamnt,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8,),
+                                      Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                      SizedBox(height: 8,),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("User Name:-")),
+                                          Expanded(child: Text(regname,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8,),
+                                      Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                      SizedBox(height: 8,),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("Next Renewal Date:-")),
+                                          Expanded(child: Text(expdate,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8,),
+                                      Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                      SizedBox(height: 8,),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("Registred Mobile Number:-")),
+                                          Expanded(child: Text(regmobi,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8,),
+                                      Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
+                                      SizedBox(height: 8,),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(child: Text("Reg Email Id:-")),
+                                          Expanded(child: Text(regemail,textAlign: TextAlign.end,)),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                )
+
                               ],
-                            ),
-                          ),
-
-
-                        ],
-                      ),
-                    ),
-                    Container(
-                      margin: EdgeInsets.only(left: 20,right: 20),
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: 40,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("Registration Date --")),
-                              Expanded(child: Text("18/09/2021",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-
-
-                          SizedBox(height: 8,),
-                          Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
-                          SizedBox(height: 8,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("Registration Amount --")),
-                              Expanded(child: Text("2000",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-                          SizedBox(height: 8,),
-                          Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
-                          SizedBox(height: 8,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("User ID--")),
-                              Expanded(child: Text("Ramniwas08",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-                          SizedBox(height: 8,),
-                          Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
-                          SizedBox(height: 8,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("Next Renewal Date --")),
-                              Expanded(child: Text("21/09/2021",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-                          SizedBox(height: 8,),
-                          Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
-                          SizedBox(height: 8,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("Registred Mobile Number --")),
-                              Expanded(child: Text("742489....",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-                          SizedBox(height: 8,),
-                          Container(height: 1,decoration: BoxDecoration(color: PrimaryColor.withOpacity(0.3)),),
-                          SizedBox(height: 8,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(child: Text("Reg Email Id --")),
-                              Expanded(child: Text("ramniwassharan902@gmail.com",textAlign: TextAlign.end,)),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-
-                  ],
-                )
+                            )
+                        )
           )),
                 ),
               ],

@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -16,6 +18,7 @@ import 'package:myapp/ui/pages/dashboard/delerpages/DealerDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerdrawer.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
 
@@ -131,7 +134,37 @@ class _DashboardState extends State<DealermaninDashboard> {
     });
   }
 
+  Future<String> SessionOut() async{
 
+    final storage = new FlutterSecureStorage();
+    var tokendate = await storage.read(key: "tokendate");
+    String token1 = tokendate;
+
+    DateTime parsedDate = HttpDate.parse(token1);
+    String datetoken = DateFormat.yMd().format(parsedDate);
+
+    /* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*/
+
+    DateTime selectedDate = DateTime.now();
+    /* var aadad = selectedDate.add(Duration(days: 6));*/
+    String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
+    DateTime dateJoin = DateTime.parse(frmDate);
+    String dateNow = DateFormat.yMd().format(dateJoin);
+
+    debugPrint(datetoken);
+    debugPrint(dateNow);
+
+    if(datetoken == dateNow){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginPage()),
+      );
+
+    }
+  }
 
   int selectedPage = 0;
   final _pageOptions = [DealerDashboard(),  DealerAccount(),ECommerce(),OtherServices(),DealerHistory(), ];
@@ -142,6 +175,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    SessionOut();
     dealeruserdetails();
   }
 

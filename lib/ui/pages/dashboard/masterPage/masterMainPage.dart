@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import 'dart:convert';
@@ -6,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -16,6 +19,7 @@ import 'package:myapp/ui/pages/dashboard/masterPage/masterAccount.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterDashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterHistory.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterdrawer.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MasterManinDashboard extends StatefulWidget {
@@ -117,11 +121,42 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
     });
   }
 
+  Future<String> SessionOut() async{
+
+    final storage = new FlutterSecureStorage();
+    var tokendate = await storage.read(key: "tokendate");
+    String token1 = tokendate;
+
+    DateTime parsedDate = HttpDate.parse(token1);
+    String datetoken = DateFormat.yMd().format(parsedDate);
+
+    /* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*/
+
+    DateTime selectedDate = DateTime.now();
+    /* var aadad = selectedDate.add(Duration(days: 6));*/
+    String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
+    DateTime dateJoin = DateTime.parse(frmDate);
+    String dateNow = DateFormat.yMd().format(dateJoin);
+
+    debugPrint(datetoken);
+    debugPrint(dateNow);
+
+    if(datetoken == dateNow){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginPage()),
+      );
+
+    }
+  }
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    SessionOut();
     masteruserdetails();
 
   }

@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../../dashboard.dart';
 
@@ -352,6 +353,15 @@ class _IrctcRailwayState extends State<IrctcRailway> {
     });
 
 
+  }
+
+  _launchURL() async {
+    const url = 'https://www.irctc.co.in/nget/train-search';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 
   @override
@@ -1494,7 +1504,19 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                       ),
                                     ],
                                   ),
-                                )
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                MainButton(
+                                  style: TextStyle(color: Colors.white),
+                                  color: SecondaryColor,
+                                  onPressed: (){
+
+                                    _launchURL();
+                                  },
+                                  btnText: "Book Tickets",
+                                ),
 
                               ],
                             )

@@ -322,8 +322,7 @@ class _QRCodePageState extends State<QRCodePage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        BackButtons(
-                        ),
+                        BackButtons(),
                         TextButtons(
                           onPressed: ()async{
 
@@ -333,10 +332,7 @@ class _QRCodePageState extends State<QRCodePage> {
                             print("local file full path ${fullPath}");
                             File file = File(fullPath);
                             await file.writeAsBytes(bytes);
-
                             final result = await ImageGallerySaver.saveImage(bytes);
-
-
                             SnackBar;
                             ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
@@ -348,6 +344,7 @@ class _QRCodePageState extends State<QRCodePage> {
                       ],
                     ),
                   )
+
                 ],
               ),
             ),

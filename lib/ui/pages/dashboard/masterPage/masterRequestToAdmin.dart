@@ -74,7 +74,7 @@ class _MasterRequestAdminState extends State<MasterRequestAdmin> {
   bool btnclick = true;
 
   String roll = "Admin";
-  String roll1 = "Dealer";
+  String roll1 = "master";
 
 
   Future<void> adminMasterBankList() async {

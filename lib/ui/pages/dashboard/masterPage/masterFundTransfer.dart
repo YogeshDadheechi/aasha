@@ -1682,7 +1682,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                         SizedBox(
                           height: 5,
                         ),
-                        Container(
+                       /* Container(
                           height: 50,
                           child:InputTextField(
                             keyBordType: TextInputType.number,
@@ -1701,7 +1701,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                         ),
                         SizedBox(
                           height: 5,
-                        ),
+                        ),*/
 
                         MainButtonSecodn(
                             onPressed: () {
@@ -1715,33 +1715,33 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
                               if(paymentMode1 == "Cash"){
 
                                 fundTransferEncription(paymentMode1, collectionController.text,
-                                    commentController.text,retailerId,pinController.text,trasactionId);
+                                    commentController.text,retailerId,"1234",trasactionId);
 
                               }else if (paymentMode1 == "Credit"){
 
                                 fundTransferEncription(paymentMode1, collectionController.text,
-                                    commentController.text, retailerId,pinController.text,trasactionId);
+                                    commentController.text, retailerId,"1234",trasactionId);
 
                               }
                               else if(paymentMode1 == "Charge Back") {
 
                                 fundTransferBackEncription(paymentMode1, subjectController.text,
-                                    commentController.text,retailerId,pinController.text,trasactionId);
+                                    commentController.text,retailerId,"1234",trasactionId);
 
 
                               }
                               else if (paymentMode1 == "Branch/Cms Deposit") {
 
                                 fundTransferBranchEncription(paymentMode1,dealerbank1,dealerbankacc,depositslipcontroller.text,
-                                    commentController.text, retailerId, pinController.text,trasactionId);
+                                    commentController.text, retailerId, "1234",trasactionId);
 
                               } else if(paymentMode1 == "Online Transfer") {
 
-                                fundTransferOnlineEncription(paymentMode1,dealerbank1,paymentType1,utrController.text,dealerbankacc, retailerId, pinController.text,trasactionId);
+                                fundTransferOnlineEncription(paymentMode1,dealerbank1,paymentType1,utrController.text,dealerbankacc, retailerId, "1234",trasactionId);
 
                               }else if (paymentMode1 == "Wallet") {
 
-                                fundTransferWalletEncription(paymentMode1,dealerwallet1,dealerwalletno,transactioncontroller.text,commentController.text,retailerId, pinController.text,trasactionId);
+                                fundTransferWalletEncription(paymentMode1,dealerwallet1,dealerwalletno,transactioncontroller.text,commentController.text,retailerId, "1234",trasactionId);
 
                               }
                             },

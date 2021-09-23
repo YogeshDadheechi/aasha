@@ -1257,17 +1257,13 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                       ),
                       MainButtonSecodn(
                           onPressed: btnclick == false ? null : ()async{
-
                             FocusScopeNode currentFocus = FocusScope.of(context);
                             currentFocus.unfocus();
-
                             setState(() {
                               _isloading = true;
                               btnclick = false;
                             });
-
                             submitinfo(_secondarynum.text, _secondaryemail.text, panbase64, regibase64);
-
                           },
                           color: SecondaryColor,
                           btnText:Row(
@@ -1517,11 +1513,8 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                   },
                                   btnText: "Book Tickets",
                                 ),
-
                               ],
-                            )
-                        )
-          )),
+                            )))),
                 ),
               ],
             ),

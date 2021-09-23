@@ -1,4 +1,4 @@
-import 'dart:convert';
+ import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
@@ -1156,7 +1156,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     ),),
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: elecconsumernumber,
                         maxLength: maxlength,
                         checkenable: numberenable,

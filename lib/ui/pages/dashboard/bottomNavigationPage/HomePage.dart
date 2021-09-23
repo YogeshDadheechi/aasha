@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:any_widget_marquee/any_widget_marquee.dart';
+import 'package:carousel_pro/carousel_pro.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -27,6 +29,12 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   TabController _tabController;
   String Message = "";
   var msz;
+
+
+  var data;
+  List imagelist = [];
+  Uint8List imag1,imag2,imag3,imag4;
+  String imgee;
 
   String firmname = "";
   String balance = "";
@@ -106,10 +114,63 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     });
   }
 
+
+  Future<void> imageslider() async {
+
+
+    String token = "";
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      data   = dataa['data'];
+
+      if(data.length == 0){
+
+        setState(() {
+          imgee = "null";
+        });
+
+      }else{
+
+        var img1 = data[0]["Imagesss"];
+        var img2 = data[1]["Imagesss"];
+        var img3 = data[2]["Imagesss"];
+        var img4 = data[3]["Imagesss"];
+
+        imag1 = base64.decode(img1);
+        imag2 = base64.decode(img2);
+        imag3 = base64.decode(img3);
+        imag4 = base64.decode(img4);
+
+
+        setState(() {
+          image1;
+        });
+
+      }
+
+    } else {
+      throw Exception('Failed');
+    }
+
+
+  }
+
   @override
   void initState() {
     super.initState();
     userdetails();
+    imageslider();
     _tabController = new TabController(length: 5, vsync: this);
   }
 
@@ -299,6 +360,58 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Container(
+                    margin: EdgeInsets.only(left: 10,right: 10,top: 15,bottom: 15,),
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children:[
+                          SizedBox(
+                            height: 200,
+                            width: double.infinity,
+                            child: Carousel(
+                              dotSize: 6.0,
+                              dotSpacing: 15.0,
+                              dotColor: SecondaryColor,
+                              indicatorBgPadding: 5.0,
+                              dotBgColor: Colors.transparent,
+                              dotPosition: DotPosition.bottomCenter,
+                              autoplay: true,
+                              showIndicator: false,
+                              images: [
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    imag1 != null ? Image.memory(imag1,height: 200,) : Image.asset('assets/Sl10.png',height: 200,),
+                                  ],
+                                ),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    imag2 != null ? Image.memory(imag2,height: 200,) :Image.asset('assets/Sl4.png',height: 200,),
+                                  ],
+                                ),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    imag3 != null ? Image.memory(imag3,height: 200,) : Image.asset('assets/SL02.png',height: 200,), //Image.asset('assets/SL02.png'),
+
+                                  ],
+                                ),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    imag4 != null ? Image.memory(imag4,height: 200,) :Image.asset('assets/SL3.png',height: 200,),
+                                  ],
+                                ),
+
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   Container(
                     padding: EdgeInsets.only(bottom: 10),
                     child: Column(

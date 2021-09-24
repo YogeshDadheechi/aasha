@@ -1058,7 +1058,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                               ],
                                             ),
                                             Visibility(
-                                              visible: items[index]["operator_type"] == "DTH" && items[index]["Status"] == "SUCCESS"?true:false,
+                                              visible: items[index]["Operator_name"] == "Sun Direct" && items[index]["Status"] == "SUCCESS"?true:false,
                                               child: Row(
                                                 crossAxisAlignment:CrossAxisAlignment.start,
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

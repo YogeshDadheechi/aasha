@@ -133,10 +133,8 @@ class _SlidePageState extends State<SlidePage> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-
                         image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
                         //Image.asset('assets/Sl10.png'),
-
                         SizedBox(height: 10,),
                         Text(header1,
                           style: TextStyle(

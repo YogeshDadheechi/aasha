@@ -997,7 +997,6 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                     style: TextStyle(color: Colors.black),
                                   ),
                                   SizedBox(height: 15,),
-
                                 ],
                               ),
                             ),

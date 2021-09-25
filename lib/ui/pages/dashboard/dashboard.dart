@@ -47,8 +47,6 @@ class _DashboardState extends State<Dashboard> {
   String posBalance  = "";
   String userId="";
 
-
-
   Future<void> userIdenty() async {
 
     final storage = new FlutterSecureStorage();
@@ -59,7 +57,6 @@ class _DashboardState extends State<Dashboard> {
       autoFillWallet(a);
     });
   }
-
 
   Future<void> autoFillWallet(String retailerId) async {
 
@@ -93,8 +90,6 @@ class _DashboardState extends State<Dashboard> {
 
   }
 
-
-
   Future<String> SessionOut() async{
 
     final storage = new FlutterSecureStorage();
@@ -103,10 +98,8 @@ class _DashboardState extends State<Dashboard> {
 
     DateTime parsedDate = HttpDate.parse(token1);
     String datetoken = DateFormat.yMd().format(parsedDate);
-
     /* DateTime date1 = DateTime.parse(token1);
     String datetoken = DateFormat.yMd().format(date1);*/
-
     DateTime selectedDate = DateTime.now();
     /* var aadad = selectedDate.add(Duration(days: 6));*/
     String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
@@ -115,6 +108,7 @@ class _DashboardState extends State<Dashboard> {
 
     debugPrint(datetoken);
     debugPrint(dateNow);
+
 
     if(datetoken == dateNow){
       final storage = new FlutterSecureStorage();
@@ -299,7 +293,7 @@ class _DashboardState extends State<Dashboard> {
     userIdenty();
     SessionOut();
     userdetails();
-    timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
+    //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
   }
 
@@ -308,7 +302,6 @@ class _DashboardState extends State<Dashboard> {
     timer.cancel();
     super.dispose();
   }
-
 
   bool blTest = false;
   bool blTest1 = false;
@@ -472,8 +465,7 @@ class _DashboardState extends State<Dashboard> {
     ),
         onWillPop: _onbackpress);
   }
-
-
+  
 }
 
 class AppBarWidget extends StatefulWidget {

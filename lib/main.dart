@@ -1,7 +1,9 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:carousel_pro/carousel_pro.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -128,29 +130,6 @@ class _MyAppState extends State<MyApp> {
 
       }
     });
-
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('A new onMessageOpenedApp event was published!');
-      RemoteNotification notification = message.notification;
-      AndroidNotification android = message.notification?.android;
-      if (notification != null && android != null) {
-        showDialog(
-            context: context,
-            builder: (_) {
-              return AlertDialog(
-                title: Text(notification.title),
-                content: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(notification.body)],
-                  ),
-                ),
-              );
-            });
-      }
-    });
-
     _locale;
     print(_locale);
 
@@ -191,6 +170,7 @@ class _MyAppState extends State<MyApp> {
       },
 
       home: permissions(),
+
     );
   }
 }
@@ -409,9 +389,6 @@ class _permissionsState extends State<permissions> {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-    print(token);
-
-
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
         {
           "vs_no":"1.0.0"

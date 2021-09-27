@@ -279,6 +279,7 @@ class _UpimainpageState extends State<Upimainpage> {
                         Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
                       ],
                     ),
+
                   ),
                 ],
               ),
@@ -298,7 +299,6 @@ class _UpimainpageState extends State<Upimainpage> {
                   color: PrimaryColor,
                 ),
                 onChange: (String val){
-
                 },
               ),
             ),
@@ -412,7 +412,6 @@ class _UpimainpageState extends State<Upimainpage> {
   }
 
   void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address) async{
-
 
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0,16);

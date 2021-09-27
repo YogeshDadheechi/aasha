@@ -182,7 +182,6 @@ class _State extends State<LoginPage> {
     var token = await storage.read(key: "accessToken");
     role = await storage.read(key: "role");
 
-
     try{
 
       var uri =
@@ -1212,6 +1211,5 @@ class _State extends State<LoginPage> {
       print(e);
     }
   }
-
 
 }

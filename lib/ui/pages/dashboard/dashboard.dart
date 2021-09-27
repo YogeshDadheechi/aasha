@@ -13,11 +13,13 @@ import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
+import 'package:myapp/CommanWidget/passcodePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/login.dart';
+import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
@@ -286,10 +288,86 @@ class _DashboardState extends State<Dashboard> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
+  Future<void> authtask() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+        "Devicetoken": "fcmtoken",
+        "ImeiNo": "androidid",
+        "Latitude": "lat",
+        "Longitude": "long",
+        "ModelNo": "modelname",
+        "IPAddress": "ipadd",
+        "Address": "address",
+        "City": "city",
+        "PostalCode": "postcode",
+        "InternetTYPE":"netname"
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 15), onTimeout: (){
+      });
+
+      if (response.statusCode == 200) {
+
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+        if (status == "SUCCESS") {
+
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+          var passType = data["message"]["BOXTYPE"];
+
+          if(loginsts == "Y"){
+
+            if(message == "BOXOPEN"){
+
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+
+            }
+            if (message == "BOXNOTOPEN") {
+
+              var kycvideostatus = data["message"]["VIDEOKYC"];
+
+              if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+              }
+
+            }
+          }
+
+        }
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    authtask();
     userIdenty();
     SessionOut();
     userdetails();

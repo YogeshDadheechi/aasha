@@ -12,6 +12,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/recentHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/toSelf.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Fullnews.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/RechargeAndBill.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/financialServices.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/travelsHotel.dart';
@@ -363,32 +364,37 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                 autoplay: true,
                                 showIndicator: false,
                                 images:users.map((i) =>
-                                    Container(
-                                        width: MediaQuery.of(context).size.width,
-                                        margin: new EdgeInsets.symmetric(horizontal: 5.0),
-                                        decoration: new BoxDecoration(
-                                            color: SecondaryColor.withOpacity(0.5),
-                                            borderRadius: BorderRadius.circular(3)
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: Container(
-                                                margin: EdgeInsets.only(left: 8,right: 3),
-                                                child:Text(i["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,),
-                                              ),),
-                                            Container(
-                                              margin: EdgeInsets.all(5),
-                                              padding: EdgeInsets.all(5),
-                                              decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius: BorderRadius.circular(3)
-                                              ),
-                                              child:Image.network(i["images"],height: 64,width: 64,),
-                                            )
-                                          ],
-                                        )
+                                    GestureDetector(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => fullfromnews()));
+                                      },
+                                      child: Container(
+                                          width: MediaQuery.of(context).size.width,
+                                          margin: new EdgeInsets.symmetric(horizontal: 5.0),
+                                          decoration: new BoxDecoration(
+                                              color: SecondaryColor.withOpacity(0.5),
+                                              borderRadius: BorderRadius.circular(3)
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  margin: EdgeInsets.only(left: 8,right: 3),
+                                                  child:Text(i["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,),
+                                                ),),
+                                              Container(
+                                                margin: EdgeInsets.all(5),
+                                                padding: EdgeInsets.all(5),
+                                                decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    borderRadius: BorderRadius.circular(3)
+                                                ),
+                                                child:Image.network(i["images"],height: 64,width: 64,),
+                                              )
+                                            ],
+                                          )
+                                      ),
                                     )
                                 ).toList(),
                               ),

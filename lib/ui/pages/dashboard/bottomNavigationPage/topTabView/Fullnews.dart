@@ -1,0 +1,149 @@
+import 'dart:convert';
+import 'dart:ui';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
+
+import '../../dashboard.dart';
+
+
+class fullfromnews extends StatefulWidget {
+  const fullfromnews({Key key}) : super(key: key);
+
+  @override
+  _fullfromnewsState createState() => _fullfromnewsState();
+}
+
+class _fullfromnewsState extends State<fullfromnews> {
+
+  List newss = [];
+  ScrollController _scrollController = new ScrollController();
+
+  Future<void> userdetails() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+      setState(() {
+        newss = dataa["newservices"];
+      });
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    userdetails();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      child: AppBarWidget(
+        title: Row(
+          children: [
+            Expanded(child: Text("News".toUpperCase(),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)),
+          ],
+        ),
+        body: Container(
+          child: Column(
+            children: [
+              Container(
+                width: MediaQuery.of(context).size.width,
+                height: 150,
+                color: PrimaryColor.withOpacity(0.7),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      child:Icon(Icons.notification_important,size: 80,),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(50)
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Text("Alerts & Notifications",style: TextStyle(fontWeight: FontWeight.bold),)
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Expanded(
+                child: ListView.builder(
+                    controller: _scrollController,
+                    itemCount: newss.length,
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (BuildContext context, int index){
+                      return Container(
+                          child: Column(
+                            children: [
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                margin: new EdgeInsets.symmetric(horizontal: 5.0),
+                                decoration: new BoxDecoration(
+                                    color: SecondaryColor.withOpacity(0.5),
+                                    borderRadius: BorderRadius.circular(3)
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+
+                                      margin: EdgeInsets.all(5),
+                                      padding: EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(3)
+                                      ),
+                                      child:Image.network(newss[index]["images"],height: 64,width: 64,),
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 8,right: 3),
+                                        child:Text(newss[index]["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,),
+                                      ),),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                height: 5,
+                              )
+                            ],
+                          )
+                      );
+                    }),
+              )
+            ],
+          )
+        ),
+      ),
+    );
+  }
+}

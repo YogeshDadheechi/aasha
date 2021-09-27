@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/app_logo.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -31,7 +32,6 @@ class _OTPTESTState extends State<OTPTEST> {
   TextEditingController emailotp4 = TextEditingController();
 
   Future<void> verifyotp(String mobileotp, String emailotp) async {
-
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -102,6 +102,7 @@ class _OTPTESTState extends State<OTPTEST> {
 
 
   }
+
   Future<void> verifyusers() async {
 
 
@@ -140,9 +141,45 @@ class _OTPTESTState extends State<OTPTEST> {
     super.initState();
     _listenotp();
   }
+
+  DateTime backbuttonpressedTime;
+  final snackBar2 = SnackBar(
+    content: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Double Click to exit app',textAlign: TextAlign.center,style: TextStyle(color: Colors.yellowAccent),),
+      ],
+    ),
+  );
+  Future<bool> _onbackpress() async {
+
+    DateTime currentTime = DateTime.now();
+
+    //Statement 1 Or statement2
+    bool backButton = backbuttonpressedTime == null ||
+        currentTime.difference(backbuttonpressedTime) > Duration(seconds: 3);
+
+    if (backButton) {
+      backbuttonpressedTime = currentTime;
+      // ignore: unnecessary_statements
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
+    }
+    SystemNavigator.pop();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    final storage = new FlutterSecureStorage();
+    storage.deleteAll();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WillPopScope(
+        child: Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: Colors.black),
@@ -153,11 +190,11 @@ class _OTPTESTState extends State<OTPTEST> {
         child: SafeArea(
           child: Column(
               mainAxisAlignment: MainAxisAlignment.start, children: [
-                /*APP LOGO==========*/
+            /*APP LOGO==========*/
             Container(
-              margin: EdgeInsets.only(top: 20),
-              height: 90,
-              child: Image.asset('assets/aashalogo.png')
+                margin: EdgeInsets.only(top: 20),
+                height: 90,
+                child: Image.asset('assets/aashalogo.png')
             ),
             SizedBox(
               height: 20,
@@ -301,7 +338,7 @@ class _OTPTESTState extends State<OTPTEST> {
                               height: 10,
                             ),
                             Container(
-                              child:Container(
+                                child:Container(
                                   height: 60,
                                   child: Row(
                                     children: [
@@ -442,7 +479,7 @@ class _OTPTESTState extends State<OTPTEST> {
                                       ),
                                     ],
                                   ),
-                              )
+                                )
                             ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -487,7 +524,8 @@ class _OTPTESTState extends State<OTPTEST> {
         ),
       ),
 
-    );
+    ),
+        onWillPop: _onbackpress);
   }
 
 

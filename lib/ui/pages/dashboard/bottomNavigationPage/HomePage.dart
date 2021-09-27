@@ -79,6 +79,19 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       users = dataa["newservices"];
 
 
+      if(users.length == 0){
+
+        setState(() {
+          shownew = false;
+        });
+      }else{
+
+        setState(() {
+          users;
+          shownew = true;
+        });
+      }
+
 
 
       var keee = base64.decode(keyy);
@@ -114,7 +127,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     setState(() {
       users;
       firmname;
-      shownew = true;
     });
   }
 

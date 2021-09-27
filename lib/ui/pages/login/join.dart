@@ -211,8 +211,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                 title: status,
                 icon: Icons.check_circle,
                 onpress: () {
-                  _executeLogin(
-                      emailController.text, passwordController.text, context);
+                  _executeLogin(emailController.text, passwordController.text, context);
                   Navigator.of(context).pop();
                 },
               );

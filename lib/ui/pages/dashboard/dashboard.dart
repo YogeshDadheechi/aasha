@@ -18,6 +18,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/OtpTest.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:progress_indicators/progress_indicators.dart';
@@ -363,11 +364,59 @@ class _DashboardState extends State<Dashboard> {
 
   }
 
+  Future<void> verifyusers() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+      var status = dataa["status"];
+
+      if(status == "NOTOTP"){
+
+        authtask();
+      }else{
+
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => OTPTEST()));
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    authtask();
+    verifyusers();
     userIdenty();
     SessionOut();
     userdetails();

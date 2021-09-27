@@ -75,13 +75,11 @@ class _ElectricityPageState extends State<ElectricityPage> {
   final TextEditingController agencycode2= TextEditingController();
 
   var _searchEdit = new TextEditingController();
-
   var status;
   int  stateid;
 
   List elecoperatorlist =[];
   List  statesList = [];
-
 
   Future<void> statelist() async {
 
@@ -1050,11 +1048,10 @@ class _ElectricityPageState extends State<ElectricityPage> {
                       hoverColor: Colors.transparent,
                       clipBehavior: Clip.none,
                       autofocus: false,
-                      color:Colors.transparent ,
+                      color:Colors.transparent,
                       highlightColor:Colors.transparent ,
                       highlightedBorderColor: PrimaryColor,
                       focusColor:PrimaryColor ,
-
                       padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
                       borderSide: BorderSide(width: 1,color: PrimaryColor),
                       child: Container(
@@ -1067,7 +1064,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                       ),
                     ),
                   ),
-
                   SizedBox(
                     height: 10,
                   ),
@@ -1088,8 +1084,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         color:Colors.transparent ,
                         highlightColor:Colors.transparent ,
                         highlightedBorderColor: PrimaryColor,
-                        focusColor:PrimaryColor ,
-
+                        focusColor:PrimaryColor,
                         padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
                         borderSide: BorderSide(width: 1,color: PrimaryColor),
                         child: Container(
@@ -1230,8 +1225,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
                               if (value.length == maxlength) {
 
-                                FocusScopeNode currentFocus = FocusScope.of(
-                                    context);
+                                FocusScopeNode currentFocus = FocusScope.of(context);
                                 currentFocus.unfocus();
                                 setState(() {
                                   textButton = false;
@@ -1241,7 +1235,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                   eleccustominfolay1 = false;
                                   elecnodatalay = false;
                                 });
-
                                 viewbill(elecconsumernumber.text, eleccode, agencycode.text);
                               } else {
                                 setState(() {

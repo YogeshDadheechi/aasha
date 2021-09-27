@@ -3,4 +3,5 @@
     <color name="background">#ffff</color>
     <color name="gradientStart">#2f2f2b</color>
     <color name="gradientEnd">#FD2D2D29</color>
+    <color name="yellow">#FFFF00</color>
 </resources>

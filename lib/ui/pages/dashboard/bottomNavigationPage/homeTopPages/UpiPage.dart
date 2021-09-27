@@ -207,7 +207,7 @@ class _UpimainpageState extends State<Upimainpage> {
 
     String statuss = response.status.toString();
     String txnidd = response.txnId.toString();
-
+    String apprno = response.approvalRefNo.toString();
 
     if(statuss == "UpiTransactionStatus.success"){
 
@@ -224,7 +224,15 @@ class _UpimainpageState extends State<Upimainpage> {
     }
 
 
-    updateresponse(uniqid,statuss,txnidd);
+    if(apprno == "null"){
+
+      updateresponse(uniqid,statuss,txnidd);
+
+    }else{
+
+      updateresponse(uniqid,statuss,apprno);
+
+    }
 
   }
 

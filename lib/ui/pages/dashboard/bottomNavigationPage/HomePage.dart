@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:any_widget_marquee/any_widget_marquee.dart';
 import 'package:carousel_pro/carousel_pro.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -29,8 +30,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   TabController _tabController;
   String Message = "";
   var msz;
-
-
   var data;
   List imagelist = [];
   Uint8List imag1,imag2,imag3,imag4;
@@ -79,6 +78,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       var photoo = data["photoss"];
       users = dataa["newservices"];
 
+
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
 
@@ -110,10 +110,11 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     }
 
     setState(() {
+      users;
       firmname;
+      shownew = true;
     });
   }
-
 
   Future<void> imageslider() async {
 
@@ -179,6 +180,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     super.dispose();
     _tabController.dispose();
   }
+
+
   int selectedIndex = 0;
   static List<StatefulWidget> _widgetOptions = [
     RechargeAndBill(),
@@ -189,6 +192,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   bool firstTap = false;
   bool secondTap = false;
   bool lastTap = false;
+
+  bool shownew = false;
 
   void changelay(int number) {
     if (number == 1) {
@@ -317,97 +322,63 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                               ]),
                         ),
                       )),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                            alignment: Alignment.center,
-                            height: 35,
-                            color: TextColor,
-                            child:Marquee(
-                              child:Row(
-                                children: users.map((item) =>
-                                new  Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    item == "null" ? Image.asset('assets/pngImages/live.png',height: 22,):Image.network(item["images"],height: 22,)== null ? Image.asset('assets/pngImages/live.png',height:22,):Image.network(item["images"],height: 22,),
-                                    /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      item == "null" ? "Congratulations on being part of the team, The whole company welcomes you, and we look forward to a successful journey with you." :item["messahes"] ,
-                                      style: TextStyle(color: Colors.black, fontSize: 18),
-                                    ),
-                                    SizedBox(
-                                      width: 20,
-                                    ),
-                                  ],
-                                ), ).toList(),
-                              ),
-                              textDirection : TextDirection.ltr,
-                              directionMarguee: DirectionMarguee.TwoDirection,
-                              autoRepeat: true,
-                              direction: Axis.horizontal,
 
-                            )
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
-                    margin: EdgeInsets.only(left: 10,right: 10,top: 15,bottom: 15,),
+                    margin: EdgeInsets.only(left: 0,right: 0,top: 5,bottom: 5,),
                     child: Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children:[
-                          SizedBox(
-                            height: 200,
-                            width: double.infinity,
-                            child: Carousel(
-                              dotSize: 6.0,
-                              dotSpacing: 15.0,
-                              dotColor: SecondaryColor,
-                              indicatorBgPadding: 5.0,
-                              dotBgColor: Colors.transparent,
-                              dotPosition: DotPosition.bottomCenter,
-                              autoplay: true,
-                              showIndicator: false,
-                              images: [
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    imag1 != null ? Image.memory(imag1,height: 200,) : Image.asset('assets/Sl10.png',height: 200,),
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    imag2 != null ? Image.memory(imag2,height: 200,) :Image.asset('assets/Sl4.png',height: 200,),
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    imag3 != null ? Image.memory(imag3,height: 200,) : Image.asset('assets/SL02.png',height: 200,), //Image.asset('assets/SL02.png'),
-
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    imag4 != null ? Image.memory(imag4,height: 200,) :Image.asset('assets/SL3.png',height: 200,),
-                                  ],
-                                ),
-
-                              ],
-                            ),
-                          ),
+                          Visibility(
+                            visible: shownew,
+                            child: SizedBox(
+                              height: 80,
+                              width: MediaQuery.of(context).size.width,
+                              child:Carousel(
+                                dotSize: 6.0,
+                                dotSpacing: 15.0,
+                                dotColor: SecondaryColor,
+                                indicatorBgPadding: 5.0,
+                                dotBgColor: Colors.transparent,
+                                dotPosition: DotPosition.bottomCenter,
+                                autoplay: true,
+                                showIndicator: false,
+                                images:users.map((i) =>
+                                    Container(
+                                        width: MediaQuery.of(context).size.width,
+                                        margin: new EdgeInsets.symmetric(horizontal: 5.0),
+                                        decoration: new BoxDecoration(
+                                            color: SecondaryColor.withOpacity(0.5),
+                                            borderRadius: BorderRadius.circular(3)
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Expanded(
+                                              child: Container(
+                                                margin: EdgeInsets.only(left: 8,right: 3),
+                                                child:Text(i["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,),
+                                              ),),
+                                            Container(
+                                              margin: EdgeInsets.all(5),
+                                              padding: EdgeInsets.all(5),
+                                              decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius: BorderRadius.circular(3)
+                                              ),
+                                              child:Image.network(i["images"],height: 64,width: 64,),
+                                            )
+                                          ],
+                                        )
+                                    )
+                                ).toList(),
+                              ),
+                            ),)
                         ],
                       ),
                     ),
@@ -419,7 +390,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                         Container(
                           color: TextColor,
                           child: Container(
-                            padding: EdgeInsets.only(top: 18,left: 0,right: 0),
+                            padding: EdgeInsets.only(top: 6,left: 0,right: 0),
                             color: PrimaryColor.withOpacity(0.9),
                             child: Row(
                               children: [
@@ -559,7 +530,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     );
   }
 }
-
 
 
 class IconButtonInk extends StatelessWidget {

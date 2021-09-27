@@ -50,13 +50,6 @@ class _QRCodePageState extends State<QRCodePage> {
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
 
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
@@ -301,9 +294,7 @@ class _QRCodePageState extends State<QRCodePage> {
                       onPressed: () async{
 
                         setState(() {
-
                           generateqrcode();
-
                         });
                       },
                       color: SecondaryColor,

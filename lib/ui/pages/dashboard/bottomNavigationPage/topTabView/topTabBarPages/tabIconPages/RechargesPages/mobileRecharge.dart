@@ -70,8 +70,8 @@ class _MobileRechargeState extends State<MobileRecharge>
 
   List statesList;
   List offerlist = [];
-  List offerlist1 = [];
-  List planlist = [];
+  List offerlist1 =[];
+  List planlist =  [];
   List planlist2 = [];
   List planlist3 = [];
   List planlist4 = [];
@@ -1331,9 +1331,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                 SizedBox(
                   height: 20,
                 ),
-
                 /*Recharge Tab Bar============*/
-
                 Container(
                   margin: EdgeInsets.only(left: 10, right: 10),
                   child: Row(
@@ -1359,21 +1357,12 @@ class _MobileRechargeState extends State<MobileRecharge>
                             left: viewVisible1 ? 20 : 8,
                           ),
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              border: Border.all(
-                                color: SecondaryColor,
-                              ),
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(50))),
+                          decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                              borderRadius: BorderRadius.all(Radius.circular(50))),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                viewVisible
-                                    ? Icons.check_circle
-                                    : Icons.check_circle,color:SecondaryColor,
-                                size: viewVisible ? 19 : 0,
-                              ),
+                              Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
                               SizedBox(
                                 width: viewVisible ? 5 : 0,
                               ),
@@ -1448,7 +1437,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                     ],
                   ),
                 ),
-
                 Container(
                   child: Column(
                     children: [
@@ -1485,7 +1473,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               controller: controller,
                                               keyboardType: TextInputType.number,
                                               onChanged: (String value) async {
-
                                                 if (value.length == 10) {
 
                                                   setState(() {
@@ -1639,19 +1626,14 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     shape:RoundedRectangleBorder(
                                                       borderRadius:BorderRadius.circular(4),
                                                     ),
-                                                    splashColor:
-                                                    Colors.transparent,
-                                                    hoverColor:
-                                                    Colors.transparent,
+                                                    splashColor: Colors.transparent,
+                                                    hoverColor: Colors.transparent,
                                                     clipBehavior: Clip.none,
                                                     autofocus: false,
-                                                    disabledBorderColor:
-                                                    PrimaryColor,
+                                                    disabledBorderColor: PrimaryColor,
                                                     color: Colors.transparent,
-                                                    highlightColor:
-                                                    Colors.transparent,
-                                                    highlightedBorderColor:
-                                                    PrimaryColor,
+                                                    highlightColor: Colors.transparent,
+                                                    highlightedBorderColor: PrimaryColor,
                                                     focusColor: PrimaryColor,
                                                     padding: EdgeInsets.only(top: 16, bottom: 16, left: 10, right: 10),
                                                     borderSide: BorderSide(width: 1, color: PrimaryColor),

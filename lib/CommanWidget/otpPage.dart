@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -303,10 +304,36 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     content: Text('Connection Problem!! Please try Again',style: TextStyle(color: Colors.yellowAccent),),
   );
 
+  DateTime backbuttonpressedTime;
+  final snackBar2 = SnackBar(
+    content: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Double Click to exit app',textAlign: TextAlign.center,style: TextStyle(color: Colors.yellowAccent),),
+      ],
+    ),
+  );
+  Future<bool> _onbackpress() async {
+
+    DateTime currentTime = DateTime.now();
+
+    //Statement 1 Or statement2
+    bool backButton = backbuttonpressedTime == null || currentTime.difference(backbuttonpressedTime) > Duration(seconds: 3);
+
+    if (backButton) {
+      backbuttonpressedTime = currentTime;
+      // ignore: unnecessary_statements
+      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      return Future.value(false);
+    }
+    SystemNavigator.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
 
-    return Scaffold(
+    return WillPopScope(
+        child: Scaffold(
       appBar: AppBar(
         leading: GestureDetector(
           onTap: () {
@@ -479,7 +506,8 @@ class _VerifyPhoneState extends State<VerifyPhone> {
             ],
           )
       ),
-    );
+    ),
+        onWillPop: _onbackpress);
   }
 
   Widget buildCodeNumberBox(String codeNumber) {

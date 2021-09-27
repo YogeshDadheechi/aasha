@@ -180,10 +180,14 @@ class _OTPTESTState extends State<OTPTEST> {
   Widget build(BuildContext context) {
     return WillPopScope(
         child: Scaffold(
-      appBar: AppBar(
+        appBar: AppBar(
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+          },
         ),
       ),
       body: SingleChildScrollView(

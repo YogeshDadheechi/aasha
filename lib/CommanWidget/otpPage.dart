@@ -334,7 +334,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
     return WillPopScope(
         child: Scaffold(
-      appBar: AppBar(
+        appBar: AppBar(
         leading: GestureDetector(
           onTap: () {
             Navigator.pop(context);
@@ -346,20 +346,12 @@ class _VerifyPhoneState extends State<VerifyPhone> {
             },
           ),
         ),
-        title: Text(
-          "Verify OTP",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
-        ),
+        title: Text("Verify OTP", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black,),),
         backgroundColor: TextColor,
         elevation: 0,
         centerTitle: true,
-        textTheme: Theme.of(context).textTheme,
-      ),
-      body: SafeArea(
+        textTheme: Theme.of(context).textTheme,),
+        body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -370,7 +362,6 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         child: Text(

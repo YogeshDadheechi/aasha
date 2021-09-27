@@ -6,8 +6,6 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 
-import '../../dashboard.dart';
-
 
 class fullfromnews extends StatefulWidget {
   const fullfromnews({Key key}) : super(key: key);
@@ -60,34 +58,72 @@ class _fullfromnewsState extends State<fullfromnews> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      child: AppBarWidget(
-        title: Row(
-          children: [
-            Expanded(child: Text("News".toUpperCase(),textAlign: TextAlign.center,style: TextStyle(color: Colors.white),)),
-          ],
-        ),
-        body: Container(
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
           child: Column(
             children: [
               Container(
-                width: MediaQuery.of(context).size.width,
-                height: 150,
-                color: PrimaryColor.withOpacity(0.7),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                padding: EdgeInsets.only(top: 15,bottom: 15,),
+                decoration: BoxDecoration(
+                  color:PrimaryColor.withOpacity(0.9),),
+                child:Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Container(
-                      child:Icon(Icons.notification_important,size: 80,),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(50)
+                    Expanded(
+                      child: Container(
+                        child: Container(
+                          child: Container(
+                            child: Stack(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      alignment: Alignment.center,
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            height: 120,
+                                            width: 120,
+                                            padding: const EdgeInsets.all(20),
+                                            decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  width: 1,
+                                                  color: TextColor,
+                                                ),
+                                                borderRadius: const BorderRadius.all(
+                                                  const Radius.circular(100),
+                                                ),
+                                                color: TextColor
+                                            ),
+                                            child:Icon(Icons.notification_important,size: 80,)
+                                          ),
+                                          SizedBox(height: 5,),
+                                          Text("Alerts & Notifiactions",style: TextStyle(color: TextColor,fontSize: 18,),)
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Positioned(
+                                  top: 0,
+                                  left: 0,
+                                  child:IconButton(
+                                    onPressed:(){
+                                     Navigator.of(context).pop();
+                                    },
+                                    icon: Icon(Icons.arrow_back,color: SecondaryColor,),
+
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Text("Alerts & Notifications",style: TextStyle(fontWeight: FontWeight.bold),)
                   ],
                 ),
               ),
@@ -142,6 +178,7 @@ class _fullfromnewsState extends State<fullfromnews> {
               )
             ],
           )
+
         ),
       ),
     );

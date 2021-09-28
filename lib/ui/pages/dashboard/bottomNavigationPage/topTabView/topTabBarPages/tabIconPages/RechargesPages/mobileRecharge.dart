@@ -144,7 +144,7 @@ class _MobileRechargeState extends State<MobileRecharge>
     });
   }
 
-  Future<void> Checkcircle2(String number) async {
+  /*Future<void> Checkcircle2(String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -201,7 +201,7 @@ class _MobileRechargeState extends State<MobileRecharge>
       operator;
       circle;
     });
-  }
+  }*/
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
@@ -1210,6 +1210,7 @@ class _MobileRechargeState extends State<MobileRecharge>
         TabController(length: 9, vsync: this, initialIndex: 0);
     _tabController.addListener(_handleTabIndex);
     super.initState();
+    statelist();
     getCurrentLocation();
     operatorlist("Prepaid");
 
@@ -1794,6 +1795,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                       );
                                                                     });
                                                               },
+
                                                               child: _isloading4 ? Center(
                                                                 child: SizedBox(height: 20,
                                                                   child:
@@ -2455,7 +2457,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               onChanged: (String value) async {
                                                 if (value.length == 10) {
                                                   setState(() {
-                                                    _isloading = true;
                                                     amntedit2 = true;
                                                     test1 = true;
                                                     isbuttondis2 = true;
@@ -2463,7 +2464,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   FocusScopeNode currentFocus =
                                                   FocusScope.of(context);
                                                   currentFocus.unfocus();
-                                                  Checkcircle2(postnumber.text);
+                                                /*  Checkcircle2(postnumber.text);*/
                                                 } else if (value.length == 0) {
                                                   setState(() {
                                                     postamntcontroller.clear();
@@ -2524,7 +2525,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                       FocusScopeNode currentFocus =
                                                       FocusScope.of(context);
                                                       currentFocus.unfocus();
-                                                      Checkcircle2(controller.text);
+                                                      /*Checkcircle2(controller.text);*/
                                                     }
                                                   },
                                                 ),

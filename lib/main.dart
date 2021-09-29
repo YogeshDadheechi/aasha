@@ -399,7 +399,7 @@ class _permissionsState extends State<permissions> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 15), onTimeout: () {});
+    ).timeout(const Duration(seconds: 30), onTimeout: () {});
 
     print(response);
 

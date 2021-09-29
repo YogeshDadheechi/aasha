@@ -1243,7 +1243,6 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                                       hintStyle: TextStyle(color: PrimaryColor),
                                     ),
                                     cursorColor: Colors.black,
-                                    maxLength: 10,
                                     style: TextStyle(color: Colors.black),
                                   ),
                                   SizedBox(height: 15,),

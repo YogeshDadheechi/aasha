@@ -399,7 +399,7 @@ class _permissionsState extends State<permissions> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+    ).timeout(const Duration(seconds: 15), onTimeout: () {});
 
     print(response);
 
@@ -424,8 +424,8 @@ class _permissionsState extends State<permissions> {
                 description: "Sorry for the inconvenience, Updated application is available with some improvements, you can update it by clicking the button below, if any inconvenience please uninstall the application and reinstall it",
                 title: " Update Notification",
                 icon: Icons.notification_important,
-                newversion: "NEW APP VERSION IS : 1.0.4",
-                oldversion: "CURRENT APP VERSION IS : 1.0.3",
+                newversion: "NEW APP VERSION IS : 1.0.1",
+                oldversion: "CURRENT APP VERSION IS : 1.0.0",
                 /*onpress: () => Navigator.of(context).pop(),*/
                 onpress: () {
                   _launchURL();

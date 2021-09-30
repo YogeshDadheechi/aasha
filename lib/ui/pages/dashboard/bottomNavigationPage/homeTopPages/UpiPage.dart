@@ -168,6 +168,9 @@ class _UpimainpageState extends State<Upimainpage> {
         var data = json.decode(response.body);
         var msz = data["Message"];
 
+        setState(() {
+          Navigator.pop(context);
+        });
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.greenAccent,
@@ -193,6 +196,8 @@ class _UpimainpageState extends State<Upimainpage> {
   Future<void> _onTap(ApplicationMeta app) async {
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
+
+    showLoaderDialog(context);
 
     final response = await UpiPay.initiateTransaction(
       amount:_amountController.text,
@@ -234,6 +239,24 @@ class _UpimainpageState extends State<Upimainpage> {
 
     }
 
+  }
+
+  showLoaderDialog(BuildContext context) {
+    AlertDialog alert = AlertDialog(
+      content: new Row(
+        children: [
+          CircularProgressIndicator(color: SecondaryColor,),
+          Container(
+              margin: EdgeInsets.only(left: 10), child: Text("Please Wait...")),
+        ],),
+    );
+
+    showDialog(barrierDismissible: false,
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
 
   @override

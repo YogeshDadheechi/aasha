@@ -65,7 +65,6 @@ class _DashboardState extends State<Dashboard> {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
-
     String token = a;
 
     var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rem_CallAutofundtransfer",{
@@ -422,6 +421,7 @@ class _DashboardState extends State<Dashboard> {
     userdetails();
     //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
+    timer1 = Timer.periodic(Duration(seconds: 60), (Timer t) => SessionOut());
   }
 
   @override
@@ -432,7 +432,7 @@ class _DashboardState extends State<Dashboard> {
 
   bool blTest = false;
   bool blTest1 = false;
-  Timer timer;
+  Timer timer,timer1;
 
   @override
   Widget build(BuildContext context) {
@@ -676,11 +676,11 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     super.dispose();
   }
 
-
   bool blTest = false;
 
   @override
   Widget build(BuildContext context) {
+
     setState(() {
       if(balance.length <1){
         blTest = true;

@@ -109,7 +109,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
         rechargeamnt = data["monthlyRecharge"].toString();
         customername = data["customerName"].toString();
         customerstatus = data["customerStatus"].toString();
-        balance = data["balance"];
+        balance = data["balance"].toString();
 
         setState(() {
           duedate;

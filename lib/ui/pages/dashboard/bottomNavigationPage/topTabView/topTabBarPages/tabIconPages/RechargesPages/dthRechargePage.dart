@@ -59,7 +59,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+    ).timeout(const Duration(seconds: 15), onTimeout: () {});
 
     print(response);
 

@@ -49,6 +49,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
   String regemail= "";
   String regname= "";
 
+
   var idnoo;
   var panbase64,regibase64;
 

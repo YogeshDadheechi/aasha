@@ -1783,7 +1783,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                          rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {
@@ -2752,7 +2752,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   onpress2:
                                                                       () {
                                                                     Navigator.of(context).pop();
-                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                   },
                                                                   onpress: () {
                                                                     setState(() {

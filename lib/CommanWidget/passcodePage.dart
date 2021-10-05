@@ -125,9 +125,12 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
         }else if(roll1 == "Dealer"){
 
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+        }else{
+
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
         }
 
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
 
       } else {
         showDialog(

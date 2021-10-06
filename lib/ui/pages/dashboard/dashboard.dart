@@ -331,9 +331,6 @@ class _DashboardState extends State<Dashboard> {
 
             if(message == "BOXOPEN"){
 
-              Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
-
             }
             if (message == "BOXNOTOPEN") {
 

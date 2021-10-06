@@ -109,7 +109,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
         rechargeamnt = data["monthlyRecharge"].toString();
         customername = data["customerName"].toString();
         customerstatus = data["customerStatus"].toString();
-        balance = data["balance"];
+        balance = data["balance"].toString();
 
         setState(() {
           duedate;
@@ -663,7 +663,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,"lat","long","city","address","postcode",netname,ipadd,androidid);
                                           },
                                           onpress: (){
 

@@ -87,7 +87,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
               color: Colors.red,
               description: "Invalid OTP",
               title: getTranslated(context, 'Warning'),
-              icon: Icons.dangerous,
+              icon: Icons.cancel,
               onpress: (){ Navigator.of(context).pop();},
             );
 
@@ -209,7 +209,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                     color: Colors.red,
                     description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
                     title: getTranslated(context, 'Warning'),
-                    icon: Icons.dangerous,
+                    icon: Icons.cancel,
                     onpress: (){
                       Navigator.of(context).pop();},
                   );
@@ -237,7 +237,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: getTranslated(context, 'Warning'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){ Navigator.of(context).pop();},
                 );
 

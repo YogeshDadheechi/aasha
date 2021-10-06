@@ -136,7 +136,7 @@ class _MasterTokenState extends State<MasterToken> {
                 color: Colors.red,
                 description: status,
                 title: getTranslated(context, 'Failed'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                   });

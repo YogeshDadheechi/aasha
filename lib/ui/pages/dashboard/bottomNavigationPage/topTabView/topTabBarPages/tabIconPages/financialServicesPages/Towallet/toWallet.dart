@@ -236,7 +236,7 @@ class _walletPayState extends State<walletPay> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

@@ -99,7 +99,7 @@ class _PasswordChangeState extends State<PasswordChange> {
               color: Colors.red,
               description: getTranslated(context, 'Something Went Wrong'),
               title: getTranslated(context, 'Failed'),
-              icon: Icons.dangerous,
+              icon: Icons.cancel,
               onpress: () {
                 setState(() {
 

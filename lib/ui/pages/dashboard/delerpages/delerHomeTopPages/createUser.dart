@@ -327,7 +327,7 @@ class _CreateUserState extends State<CreateUser> {
                 color: Colors.red,
                 description: msz,
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){
 
                   setState(() {

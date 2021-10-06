@@ -126,8 +126,7 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com",
-        "/WalletUnload/api/data/ShowbankdetailsforWalletToBank");
+    var url = new Uri.http("api.vastwebindia.com", "/WalletUnload/api/data/ShowbankdetailsforWalletToBank");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -152,11 +151,9 @@ class _ToSelfState extends State<ToSelf> {
 
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter11 = encrypt.Encrypter(
-          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
-      final decrypted12 =
-      encrypter11.decrypt(encrypt.Encrypted.fromBase64(data1), iv: iv);
+      final encrypter11 = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+      final decrypted12 = encrypter11.decrypt(encrypt.Encrypted.fromBase64(data1), iv: iv);
 
       var dataa2 = json.decode(decrypted12);
 
@@ -171,6 +168,8 @@ class _ToSelfState extends State<ToSelf> {
         bankacc == null ? "" : bankacc;
         bankifse == null ? "" : bankifse;
       });
+
+
     } else {
       throw Exception('Failed to load themes');
     }
@@ -928,14 +927,11 @@ class _ToSelfState extends State<ToSelf> {
     );
   }
 
-  Future<void> walletUnload(
-      String amount, String type, String id, String pin) async {
-    final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
+  Future<void> walletUnload(String amount, String type, String id, String pin) async {
+      final storage = new FlutterSecureStorage();
+      var token = await storage.read(key: "accessToken");
 
-    String token = a;
-
-    var uri = new Uri.http("api.vastwebindia.com",
+      var uri = new Uri.http("api.vastwebindia.com",
         "/WalletUnload/api/data/AddWalletToBankRequest", {
           "Amount": amount,
           "Type": type,
@@ -988,7 +984,7 @@ class _ToSelfState extends State<ToSelf> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;
@@ -1061,7 +1057,7 @@ class _ToSelfState extends State<ToSelf> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

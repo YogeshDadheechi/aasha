@@ -189,7 +189,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
 

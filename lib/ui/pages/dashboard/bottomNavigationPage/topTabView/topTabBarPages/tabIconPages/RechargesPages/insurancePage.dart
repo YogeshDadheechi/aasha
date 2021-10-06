@@ -187,7 +187,7 @@ class insurancestate extends State<insurancePage> {
                   color: Colors.red,
                   description: msz,
                   title: status,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){
                     Navigator.of(context).pop();},
                 );

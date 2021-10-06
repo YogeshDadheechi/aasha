@@ -49,17 +49,18 @@ class _CustomDialogState extends State<CustomDialog> {
     return Stack(
       children: [
         Container(
+          width: 300,
           padding: EdgeInsets.only(
             top: 120,
             bottom: 16,
             left: 16,
             right: 16,
           ),
-          margin: EdgeInsets.only(top: 0),
+          margin: EdgeInsets.only(top: 10),
           decoration: new BoxDecoration(
             color: TextColor,
             shape: BoxShape.rectangle,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
                 color: TextColor,
@@ -88,34 +89,34 @@ class _CustomDialogState extends State<CustomDialog> {
                 ),
               ),
               SizedBox(height: 10.0),
-              Align(
-                alignment: Alignment.center,
-                // ignore: deprecated_member_use
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    // ignore: deprecated_member_use
-                    FlatButton(
-                      color: widget.color,
-                      onPressed: widget.onpress,
-                      child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
-                    ),
-                  ],
-                ),
-              ),
+              ElevatedButton(
+                   style: ElevatedButton.styleFrom(
+                     primary: widget.color,
+                     shape: RoundedRectangleBorder(
+                       borderRadius: BorderRadius.circular(40)
+                     )
+                   ),
+                  onPressed: widget.onpress,
+                  child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),)
+
             ],
           ),
         ),
-        Positioned(
-          left: 16,
-          right: 16,
-          top: 30,
-          child: CircleAvatar(
-              backgroundColor: Colors.black12,
-              radius: 40,
-              child: Icon(widget.icon,size: 50,color: widget.color,)
+        Container(
+          color: widget.color,
+          alignment: Alignment.center,
+          height: 120,
+          child: Positioned(
+            left: 16,
+            right: 16,
+            top: 30,
+            child: CircleAvatar(
+                backgroundColor: Colors.white,
+                radius: 40,
+                child: Icon(widget.icon,size: 50,color: widget.color,)
+            ),
           ),
-        ),
+        )
       ],
     );
   }

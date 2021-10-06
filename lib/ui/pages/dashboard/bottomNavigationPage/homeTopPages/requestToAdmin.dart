@@ -261,7 +261,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

@@ -93,8 +93,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
         });
       }
 
-
-
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
 
@@ -131,62 +129,71 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     });
   }
 
-  Future<void> imageslider() async {
+  Future<void> servicestacheck() async {
 
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
 
-    String token = "";
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
-    final http.Response response = await http.get(
-      url,
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/GetServicesStatus");
+    final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    );
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
 
     print(response);
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      data   = dataa['data'];
-
-      if(data.length == 0){
-
-        setState(() {
-          imgee = "null";
-        });
-
-      }else{
-
-        var img1 = data[0]["Imagesss"];
-        var img2 = data[1]["Imagesss"];
-        var img3 = data[2]["Imagesss"];
-        var img4 = data[3]["Imagesss"];
-
-        imag1 = base64.decode(img1);
-        imag2 = base64.decode(img2);
-        imag3 = base64.decode(img3);
-        imag4 = base64.decode(img4);
 
 
-        setState(() {
-          image1;
-        });
+     for(int i =0;i<dataa.length;i++){
 
-      }
+       var optname = dataa[i]["servicename"];
 
-    } else {
-      throw Exception('Failed');
+        if(optname == "Financial"){
+
+         var status = dataa[i]["status"];
+
+         setState(() {
+           financilaser = status;
+         });
+
+       }else if(optname == "TRAVEL"){
+
+         var status = dataa[i]["status"];
+
+         setState(() {
+           travelserser = status;
+         });
+
+       }
+
+
+
     }
 
 
+
+      print(dataa);
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+    setState(() {
+      users;
+      firmname;
+    });
   }
 
   @override
   void initState() {
     super.initState();
     userdetails();
-    imageslider();
     _tabController = new TabController(length: 5, vsync: this);
   }
 
@@ -209,6 +216,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   bool lastTap = false;
 
   bool shownew = false;
+
+  bool financilaser = true;
+  bool travelserser = true;
 
   void changelay(int number) {
     if (number == 1) {
@@ -238,6 +248,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   bool blTest = false;
   @override
   Widget build(BuildContext context) {
+
+
     setState(() {
       if(balance == null){
         blTest = true;
@@ -245,6 +257,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       else{
         blTest = false;
       }
+      servicestacheck();
     });
     return Material(
       color: Colors.white,
@@ -457,7 +470,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     ),
                                   ),
                                 ),
-                                Expanded(
+                                Visibility(
+                                  visible: financilaser,
+                                  child: Expanded(
                                   child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.only(
@@ -495,8 +510,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                       ),
                                     ),
                                   ),
-                                ),
-                                Expanded(
+                                ),),
+                                Visibility(
+                                  visible: travelserser,
+                                    child: Expanded(
                                   child: Container(
                                     decoration: BoxDecoration(borderRadius: BorderRadius.only(
                                       topRight: Radius.circular(8.0),
@@ -532,7 +549,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                       ),
                                     ),
                                   ),
-                                ),
+                                ))
                               ],
                             ),
                           ),

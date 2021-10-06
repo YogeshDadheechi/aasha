@@ -186,7 +186,7 @@ class HospitalPagestate extends State<HospitalPage> {
                   color: Colors.red,
                   description: msz,
                   title: status,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HospitalPage()));},
                 );

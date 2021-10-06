@@ -175,7 +175,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   color: Colors.red,
                   description: msz,
                   title: status,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){
                     Navigator.of(context).pop();},
                 );

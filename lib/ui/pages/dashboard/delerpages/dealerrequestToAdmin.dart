@@ -239,7 +239,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

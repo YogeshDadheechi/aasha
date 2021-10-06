@@ -146,7 +146,7 @@ class _DealerTokenState extends State<DealerToken> {
                 color: Colors.red,
                 description: status,
                 title: getTranslated(context, 'Failed'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                   });

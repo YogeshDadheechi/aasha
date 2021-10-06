@@ -139,7 +139,7 @@ class _ChangePinState extends State<ChangePin> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;
@@ -224,7 +224,7 @@ class _ChangePinState extends State<ChangePin> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

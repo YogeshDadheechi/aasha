@@ -94,7 +94,7 @@ class _State extends State<LoginPage> {
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: getTranslated(context, 'Warning'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){ Navigator.of(context).pop();},
                 );
 
@@ -124,7 +124,7 @@ class _State extends State<LoginPage> {
                 color: Colors.red,
                 description: message.toUpperCase(),
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 
@@ -167,7 +167,7 @@ class _State extends State<LoginPage> {
               color: Colors.red,
               description: "Service Error",
               title: getTranslated(context, 'Warning'),
-              icon: Icons.dangerous,
+              icon: Icons.cancel,
               onpress: (){ Navigator.of(context).pop();},
             );
 
@@ -217,8 +217,8 @@ class _State extends State<LoginPage> {
         setState(() {
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -302,7 +302,7 @@ class _State extends State<LoginPage> {
                     color: Colors.red,
                     description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
                     title: getTranslated(context, 'Warning'),
-                    icon: Icons.dangerous,
+                    icon: Icons.cancel,
                     onpress: (){
                       Navigator.of(context).pop();},
                   );
@@ -332,7 +332,7 @@ class _State extends State<LoginPage> {
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: getTranslated(context, 'Warning'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){ Navigator.of(context).pop();},
                 );
 
@@ -395,8 +395,8 @@ class _State extends State<LoginPage> {
         setState(() {
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -480,7 +480,7 @@ class _State extends State<LoginPage> {
                     color: Colors.red,
                     description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
                     title: getTranslated(context, 'Warning'),
-                    icon: Icons.dangerous,
+                    icon: Icons.cancel,
                     onpress: (){
                       Navigator.of(context).pop();},
                   );
@@ -508,7 +508,7 @@ class _State extends State<LoginPage> {
                   color: Colors.red,
                   description: message.toUpperCase(),
                   title: getTranslated(context, 'Warning'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){ Navigator.of(context).pop();},
                 );
 
@@ -802,7 +802,7 @@ class _State extends State<LoginPage> {
                 color: Colors.red,
                 description: getTranslated(context, 'Something Went Wrong'),
                 title: getTranslated(context, 'Failed'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
 

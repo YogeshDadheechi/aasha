@@ -90,7 +90,7 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 

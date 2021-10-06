@@ -146,7 +146,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                   color: Colors.red,
                   description: msz,
                   title: status,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){
 
                     Navigator.of(context).pop();

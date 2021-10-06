@@ -116,7 +116,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
                   color: Colors.red,
                   description: msz,
                   title: result,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: () {
                     Navigator.of(context).pop();
                   }
@@ -252,7 +252,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
                   color: Colors.red,
                   description: msz,
                   title: getTranslated(context, 'Failed'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: () {
                     Navigator.of(context).pop();
                   }

@@ -92,7 +92,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                 color: Colors.red,
                 description: msz.toUpperCase(),
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 
@@ -186,7 +186,7 @@ class _UpinumberregisterState extends State<Upinumberregister> {
                 color: Colors.red,
                 description: msz.toUpperCase(),
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 

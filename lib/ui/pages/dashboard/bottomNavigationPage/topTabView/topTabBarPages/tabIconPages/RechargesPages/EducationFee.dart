@@ -271,7 +271,7 @@ class EducationState extends State<EducationPage> {
                   color: Colors.red,
                   description: msz,
                   title: status,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: (){
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EducationPage()));},
                 );

@@ -92,7 +92,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                 color: Colors.red,
                 description: msz.toUpperCase(),
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 
@@ -180,7 +180,7 @@ class _NumberRegisterState extends State<NumberRegister> {
                 color: Colors.red,
                 description: msz.toUpperCase(),
                 title: getTranslated(context, 'Warning'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){ Navigator.of(context).pop();},
               );
 

@@ -428,7 +428,7 @@ class _CashDepositState extends State<CashDeposit> {
                 color: Colors.red,
                 description: msz1,
                 title: status1,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
 
@@ -537,7 +537,7 @@ class _CashDepositState extends State<CashDeposit> {
                 color: Colors.red,
                 description: msz3,
                 title: status3,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

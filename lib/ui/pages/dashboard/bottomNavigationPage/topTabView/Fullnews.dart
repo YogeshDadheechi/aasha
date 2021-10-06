@@ -6,7 +6,6 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 
-
 class fullfromnews extends StatefulWidget {
   const fullfromnews({Key key}) : super(key: key);
 
@@ -25,6 +24,35 @@ class _fullfromnewsState extends State<fullfromnews> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+      setState(() {
+        newss = dataa["newservices"];
+      });
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  Future<void> checkapi() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("apdclrms.com", "/cbs/RestAPI/EasyPay/authenticateUser");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -151,7 +179,6 @@ class _fullfromnewsState extends State<fullfromnews> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Container(
-
                                       margin: EdgeInsets.all(5),
                                       padding: EdgeInsets.all(5),
                                       decoration: BoxDecoration(

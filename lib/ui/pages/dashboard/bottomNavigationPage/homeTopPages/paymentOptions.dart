@@ -170,8 +170,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         setState(() {
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
@@ -287,8 +287,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         setState(() {
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);

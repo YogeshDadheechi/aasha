@@ -342,7 +342,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                 color: Colors.red,
                 description: "Heavy Request Failed!!",
                 title: "NOT OK",
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
 
                   Navigator.of(context).pop();

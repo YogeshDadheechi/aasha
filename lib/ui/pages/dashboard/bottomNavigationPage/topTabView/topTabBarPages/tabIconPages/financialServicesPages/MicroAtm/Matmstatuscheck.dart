@@ -69,7 +69,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                 color: Colors.red,
                 description: msz,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){
 
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
@@ -172,7 +172,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
                 color: Colors.red,
                 description: msg,
                 title: status,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: (){
 
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));

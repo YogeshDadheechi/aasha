@@ -138,7 +138,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
                 color: Colors.red,
                 description: getTranslated(context, 'Something Went Wrong'),
                 title: getTranslated(context, 'Failed'),
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   setState(() {
                     _isloading = false;

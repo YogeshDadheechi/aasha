@@ -237,6 +237,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
   bool buttonFirst = true;
   bool buttonSecond = false;
 
+
   @override
   Widget build(BuildContext context) {
     Color colorWhite = Colors.white;
@@ -1043,10 +1044,8 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                               );
                             })
 
-                    ),)
-
-
-
+                    ),
+                  )
                 ],
               ),
             ),

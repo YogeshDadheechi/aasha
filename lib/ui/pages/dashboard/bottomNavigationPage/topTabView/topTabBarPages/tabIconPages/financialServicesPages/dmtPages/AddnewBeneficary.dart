@@ -160,7 +160,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 color: Colors.red,
                 description: msz,
                 title: result,
-                icon: Icons.dangerous,
+                icon: Icons.cancel,
                 onpress: () {
                   Navigator.of(context).pop();
                 }
@@ -225,7 +225,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   color: Colors.red,
                   description: addinfo,
                   title: result,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: () {
                     Navigator.of(context).pop();
                   }
@@ -363,7 +363,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   color: Colors.red,
                   description: msz,
                   title: getTranslated(context, 'Failed'),
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: () {
                     Navigator.of(context).pop();
                   }
@@ -472,7 +472,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                   color: Colors.red,
                   description: msz,
                   title: result,
-                  icon: Icons.dangerous,
+                  icon: Icons.cancel,
                   onpress: () {
                     Navigator.of(context).pop();
                   }

@@ -1304,7 +1304,7 @@ class EducationState extends State<EducationPage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -1345,7 +1345,7 @@ class EducationState extends State<EducationPage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,

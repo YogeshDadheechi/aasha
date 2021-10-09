@@ -1107,8 +1107,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                        checkenable: false,
+                        checkenable: true,
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -1130,8 +1129,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
-                        checkenable: false,
+
+                        checkenable: true,
                         controller: agencycode2,
                         keyBordType: keytyp3,
                         label: accnumhint2,
@@ -1265,7 +1264,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         }),
                   ),
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: elecamount,
                     label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,

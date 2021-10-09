@@ -813,7 +813,6 @@ class Loanpagestate extends State<Loanpage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -835,7 +834,6 @@ class Loanpagestate extends State<Loanpage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: agencycode2,
                         keyBordType: keytyp3,
                         label: accnumhint2,
@@ -934,7 +932,6 @@ class Loanpagestate extends State<Loanpage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

@@ -12,12 +12,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/IntroSliderPages/IntroSlider.dart';
 import 'package:myapp/ui/pages/Languages/localization/demo_localization.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -464,12 +466,52 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+  var  aadad;
+  String frmDate;
+
+  Future<String> SessionOut() async{
+
+    final storage = new FlutterSecureStorage();
+    var tokendate = await storage.read(key: "tokendate");
+    String token1 = tokendate;
+
+    DateTime parsedDate = HttpDate.parse(token1);
+    String datetoken = DateFormat.yMd().format(parsedDate);
+    /* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*/
+    DateTime selectedDate = DateTime.now();
+    aadad = selectedDate.add(Duration(days: 30));
+    String frmDate = aadad.toString();
+    /*"${selectedDate.toLocal()}".split(' ')[0];*/
+    DateTime dateJoin = DateTime.parse(frmDate);
+    String dateNow = DateFormat.yMd().format(dateJoin);
+
+    debugPrint(datetoken);
+    debugPrint(dateNow);
+
+
+    if(datetoken == dateNow){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginPage()),
+      );
+
+    }else{
+
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    SessionOut();
     dataconnection();
     checkversion();
+
+
   }
   @override
 

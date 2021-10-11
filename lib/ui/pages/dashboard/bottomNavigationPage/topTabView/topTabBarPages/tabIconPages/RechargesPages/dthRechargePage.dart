@@ -663,7 +663,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,"lat","long","city","address","postcode",netname,ipadd,androidid);
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
                                           },
                                           onpress: (){
 
@@ -818,57 +818,15 @@ class _DthRechargePageState extends State<DthRechargePage> {
   }
 
   getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best)
-        .then((Position position) {
-
-      setState(() {
-        _currentPosition = position;
-      });
-
-      if(_currentPosition != null){
-
-        _getAddressFromLatLng();
-
-      }else{
-
-        getCurrentLocation2();
-
-      }
-
-    }).catchError((e) {
-      print(e);
-    });
-  }
-
-  getCurrentLocation2() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
-        .then((Position position) {
-      setState(() {
-        _currentPosition = position;
-
-      });
-      if(_currentPosition != null){
-
-        _getAddressFromLatLng();
-
-      }else{
-
-        getCurrentLocation3();
-
-      }
-    }).catchError((e) {
-      print(e);
-    });
-  }
-
-  getCurrentLocation3() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
         .then((Position position) {
+
       setState(() {
         _currentPosition = position;
-        print(_currentPosition);
       });
+
       _getAddressFromLatLng();
+
     }).catchError((e) {
       print(e);
     });

@@ -804,24 +804,34 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                           color:
                                           PrimaryColor.withOpacity(0.1),
                                         ),
-                                        SizedBox(
-                                          height: 40,
-                                          child: Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceBetween,
-                                            children: [
-                                              Text(getTranslated(context, 'Bank'),
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                      FontWeight.bold)),
-                                              Expanded(
-                                                  child: Text(
-                                                    benificiarylist[index]
-                                                    ["bank"],
-                                                    textAlign: TextAlign.right,
-                                                  )),
-                                            ],
+                                        Container(
+                                          margin: EdgeInsets.only(top: 5),
+                                          child: Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                                  children: [
+                                                    Text(getTranslated(context, 'Bank'),
+                                                        style: TextStyle(
+                                                            fontWeight:
+                                                            FontWeight.bold)),
+                                                    Expanded(
+                                                        child: Text(
+                                                          benificiarylist[index]
+                                                          ["bank"],
+                                                          textAlign: TextAlign.right,
+                                                        )),
+                                                  ],
+                                                ),
+                                                Visibility(
+                                                    visible:false ,
+                                                    child: Container(
+                                                      margin: EdgeInsets.only(top: 5,left: 0),
+                                                      child: Text("Note :- Currently the beneficiary bank's server is down or busy, please try after sometime.",style: TextStyle(color: Colors.red,fontSize: 12),),
+                                                    ))
+                                              ],
                                           ),
                                         ),
                                         Container(

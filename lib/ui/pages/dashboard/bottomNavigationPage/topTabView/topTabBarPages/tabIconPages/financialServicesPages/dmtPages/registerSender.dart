@@ -801,8 +801,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                         ),
                                         Container(
                                           height: 1,
-                                          color:
-                                          PrimaryColor.withOpacity(0.1),
+                                          color: PrimaryColor.withOpacity(0.1),
                                         ),
                                         Container(
                                           margin: EdgeInsets.only(top: 5),

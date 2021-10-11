@@ -113,7 +113,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
         setState(() {
           duedate;
-          amount.text = rechargeamnt;
           nodatalay = false;
           custominfolay1 = true;
         });
@@ -127,10 +126,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
         });
 
       }
-
-
-
-
 
 
     } else {

@@ -826,7 +826,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   ],
                                                 ),
                                                 Visibility(
-                                                    visible:false ,
+                                                    visible:benificiarylist[index]["isbankdown"] == false ? false :true,
                                                     child: Container(
                                                       margin: EdgeInsets.only(top: 5,left: 0),
                                                       child: Text("Note :- Currently the beneficiary bank's server is down or busy, please try after sometime.",style: TextStyle(color: Colors.red,fontSize: 12),),

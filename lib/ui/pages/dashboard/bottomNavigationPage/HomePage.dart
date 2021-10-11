@@ -194,6 +194,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     userdetails();
+    servicestacheck();
     _tabController = new TabController(length: 5, vsync: this);
   }
 
@@ -257,8 +258,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       else{
         blTest = false;
       }
-      servicestacheck();
     });
+
     return Material(
       color: Colors.white,
       child: Scaffold(

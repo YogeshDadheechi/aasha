@@ -204,19 +204,24 @@ class _ElectricityPageState extends State<ElectricityPage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
-        setState(() {
+      ).timeout(Duration(seconds: 30), onTimeout: (){
 
-          _isloading = false;
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description: msz,
+                title: status,
+                icon: Icons.check_circle,
+                onpress: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
+              );
 
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
-          );
+            });
 
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-        });
       });
 
       print(response);

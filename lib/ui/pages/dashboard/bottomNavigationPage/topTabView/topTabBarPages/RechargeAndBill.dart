@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/otpPage.dart';
+import 'package:myapp/test.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/Club&AssPage.dart';
@@ -302,6 +303,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -318,7 +320,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => EducationPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => MyApp3()));
                           },
                           icon:image10,
                           colors: Colors.white,

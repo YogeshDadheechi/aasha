@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
 import io.flutter.embedding.android.FlutterActivity;
+import io.flutter.embedding.android.FlutterFragmentActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugins.GeneratedPluginRegistrant;
 import io.flutter.plugin.common.MethodChannel;
@@ -53,7 +54,8 @@ import in.credopay.payment.sdk.CredopayPaymentConstants;
 import in.credopay.payment.sdk.LoginActivity;
 import in.credopay.payment.sdk.PaymentActivity;
 
-public class MainActivity extends FlutterActivity {
+public class MainActivity extends FlutterFragmentActivity {
+
     private static final String CHANNEL = "com.aasha/credoPay";
     private int paymentStatusCode;
     String uid,name,gender,yearOfBirth,careOf,villageTehsil,postOffice,district,state,postCode,number;

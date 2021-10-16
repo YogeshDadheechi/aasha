@@ -135,7 +135,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
     }
   }
 
-
   final TextEditingController consumernumber = TextEditingController();
 
   final TextEditingController amount = TextEditingController();
@@ -428,8 +427,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
         });
 
   }
-
-
 
   @override
   void initState() {
@@ -760,7 +757,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
 
-
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
 
@@ -826,7 +822,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

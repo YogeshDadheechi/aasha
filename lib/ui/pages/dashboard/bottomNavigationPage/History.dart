@@ -14,9 +14,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/MircroATMhistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/MposHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Possreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/microatmrentalreport.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/walletUnloadHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
 
 import 'homeTopPages/paymentOptions.dart';
@@ -26,23 +25,20 @@ class History extends StatefulWidget {
   _HistoryState createState() => _HistoryState();
 }
 
-
+bool check = true;
+bool check1 = false;
+bool check2 = false;
+bool check3 = false;
+bool check4 = false;
+bool check5 = false;
+bool check6 = false;
+bool check7 = false;
+bool check8 = false;
+bool check9 = false;
+bool check10 = false;
+bool check11 = false;
 
 class _HistoryState extends State<History> {
-
-  bool check = true;
-  bool check1 = false;
-  bool check2 = false;
-  bool check3 = false;
-  bool check4 = false;
-  bool check5 = false;
-  bool check6 = false;
-  bool check7 = false;
-  bool check8 = false;
-  bool check9 = false;
-  bool check10 = false;
-  bool check11 = false;
-  bool check12 = false;
   @override
   Widget build(BuildContext context) {
     void onTap() {
@@ -59,7 +55,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -77,7 +72,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -95,7 +89,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -113,7 +106,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -131,7 +123,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -149,7 +140,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -167,7 +157,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -185,7 +174,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -203,7 +191,6 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
-        check12 = false;
       });
     }
 
@@ -221,7 +208,6 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
-        check12 = false;
       });
     }
 
@@ -239,7 +225,6 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
-        check12 = false;
       });
     }
 
@@ -257,26 +242,6 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
-        check12 = false;
-      });
-    }
-
-
-    void onTap12() async {
-      setState(() {
-        check9 = false;
-        check10 = false;
-        check11 = false;
-        check8 = false;
-        check = false;
-        check2 = false;
-        check3 = false;
-        check4 = false;
-        check5 = false;
-        check6 = false;
-        check7 = false;
-        check1 = false;
-        check12 = true;
       });
     }
 
@@ -322,7 +287,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                             getTranslated(context, 'Recharge & Utilities'),
+                              getTranslated(context, 'Utility'),
                               style: style,
                             ),
                           ],
@@ -605,17 +570,17 @@ class _HistoryState extends State<History> {
                                       : Colors.transparent,
                                   widget: Stack(
                                     clipBehavior: Clip.none, children: [
-                                      Positioned(
-                                          left: -3,
-                                          right: 0,
-                                          top: -2,
-                                          bottom: 0,
-                                          child: Icon(
-                                            Icons.add_task ,
-                                            color: Colors.red,
-                                            size: 32,
-                                          ))
-                                    ],
+                                    Positioned(
+                                        left: -3,
+                                        right: 0,
+                                        top: -2,
+                                        bottom: 0,
+                                        child: Icon(
+                                          Icons.add_task ,
+                                          color: Colors.red,
+                                          size: 32,
+                                        ))
+                                  ],
                                   )),
                             ),
                             SizedBox(
@@ -718,10 +683,9 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(getTranslated(context, 'MicroATM Rental Report'),
+                            Text(
+                              getTranslated(context, 'Hotel Booking'),
                               style: style,
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
@@ -750,7 +714,7 @@ class _HistoryState extends State<History> {
                                       top: -0,
                                       bottom: 0,
                                       child: Icon(
-                                        Icons.add_shopping_cart_sharp,
+                                        Icons.post_add_sharp,
                                         color: Colors.teal,
                                         size: 32,
                                       ))
@@ -761,7 +725,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              getTranslated(context, 'E-commerce') +"\n",
+                              "Poss Report",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -802,7 +766,8 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text("Wallet Unload \n History",
+                            Text(
+                              getTranslated(context, 'Digital Gift Card'),
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -811,52 +776,6 @@ class _HistoryState extends State<History> {
                       ),
                     ],
                   ),
-                 /* SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 15,right: 10),
-                    child: Row(
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 60,
-                              width: 60,
-                              child: PaymentsButtons(
-                                  onPressed: () {
-                                    onTap12();
-                                  },
-                                  color1: check12 ? TextColor : Colors.transparent,
-                                  color2:
-                                  check12 ? Colors.green : Colors.black38,
-                                  color3: check12 ? Colors.green : Colors.transparent,
-                                  widget: IconTheme(
-                                    data: IconThemeData(
-                                        color: Theme.of(context).accentColor),
-                                    child: Stack(children: [
-                                      Positioned(left: -2, right: 0, top: -0, bottom: 0,
-                                          child: Icon(
-                                            Icons.supervised_user_circle_outlined,
-                                            color: Colors.orange,
-                                            size: 32,
-                                          )),
-                                    ]),
-                                  )),
-                            ),
-                            SizedBox(
-                              height: 5,
-                            ),
-                            Text("IRCTC TOKEN \n HISTORY",
-                              style: style,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),*/
                 ],
               ),
             ),
@@ -875,14 +794,16 @@ class _HistoryState extends State<History> {
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => PancardHistory())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => BusbookingHistoryPage())):
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => CashDepositeHistoryPage())):
-                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MicroAtmRentalReport())):
-                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => ecommhistorypage())):
-                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())
+                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => HotelbookHistoryPage())):
+                  check10? Navigator.push(context, MaterialPageRoute(builder: (_) => Possreport())):
+                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => giftcardhistory())):
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => ManageAccounts())
                   );
 
                 },
-                btnText: check11 ? "Wallet Unload Report" : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge & Utilities')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'MicroATM Rental Report') : check10 ? getTranslated(context, 'Add Product') : check ? getTranslated(context, 'AEPS') : check12 ? "IRCTC TOKEN HISTORY": getTranslated(context, 'Day Book') ,
+                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? "Poss Report" : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

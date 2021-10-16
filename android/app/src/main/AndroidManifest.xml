@@ -27,8 +27,6 @@
 
 
 
-
-
     <application
         android:icon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="true"
@@ -42,7 +40,6 @@
             android:launchMode="singleTop"
             android:theme="@style/LaunchTheme"
             android:windowSoftInputMode="adjustResize">
-
 
 
             <intent-filter>

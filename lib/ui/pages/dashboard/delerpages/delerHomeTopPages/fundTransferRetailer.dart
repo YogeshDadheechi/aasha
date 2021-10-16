@@ -41,11 +41,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   String paymentMode1 = "Select Payment Mode";
   String paymentType1 = "Payment Type";
   bool _validate = false;
-
-
   ScrollController listSlide = ScrollController();
   TextEditingController _textController = TextEditingController();
-
 
   TextEditingController amountController = TextEditingController();
   TextEditingController pinController = TextEditingController();
@@ -59,6 +56,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   TextEditingController transactioncontroller = TextEditingController();
   TextEditingController walletbankController = TextEditingController();
   TextEditingController subjectController = TextEditingController();
+
+  TextEditingController otpcontroller = TextEditingController();
 
   int _ratingController;
 
@@ -74,6 +73,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   bool paymenttrasaction = false;
   bool paymentwalletbank = false;
   bool paymentSubject = false;
+
+  bool chargebackbtn = false;
 
   bool _isloading = false;
   bool btnclick = true;
@@ -451,7 +452,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         });
   }
 
-
   Future<void> adminDealerBankList() async {
 
     final storage = new FlutterSecureStorage();
@@ -495,6 +495,141 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
       });
 
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+
+  }
+
+  Future<void> chargebacksendotp(String retailerid) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/ChargebackSendOTP",{
+      "retailermobile": retailerid
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+
+
+      if(dataa == "Otp Sent Successfully"){
+
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text("Send OTP Successfully to Retailer Number..",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        setState(() {
+          chargebackbtn = true;
+        });
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(dataa,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+
+  }
+
+  Future<void> chargebackverifyotp(String otp) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/CheckOTPChargeback",{
+      "otps": otp
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+
+
+      if(dataa == "Success"){
+
+        setState(() {
+          inputVisible = false;
+          textVisible = true;
+          chargebackbtn = false;
+        });
+        generateUniqueId();
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(dataa,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+      }
 
 
     } else {
@@ -633,6 +768,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   String retailerAmount = "";
   String trasactionId = "";
   String retailerCredit = "";
+  String mobilenum;
   String newAmount = "";
   bool inputVisible = true;
   bool textVisible = false;
@@ -744,7 +880,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                           retailerFirm = retailer[index]["firmName"];
                                           retailerAmount = retailer[index]["RemainAmt"].toString();
                                           retailerCredit = retailer[index]["currentcr"].toString();
-
+                                          mobilenum = retailer[index]["Mobile"].toString();
                                         });
                                         Navigator.of(context).pop();
                                       },
@@ -787,7 +923,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                               retailerFirm = retailer[index]["firmName"];
                                               retailerAmount = retailer[index]["RemainAmt"].toString();
                                               retailerCredit = retailer[index]["currentcr"].toString();
-
+                                              mobilenum = retailer[index]["Mobile"].toString();
                                             });
                                             _textController.clear();
                                             Navigator.of(context).pop();
@@ -832,6 +968,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                               retailerFirm = retailer[index]["firmName"];
                                               retailerAmount = retailer[index]["RemainAmt"].toString();
                                               retailerCredit = retailer[index]["currentcr"].toString();
+                                              mobilenum = retailer[index]["Mobile"].toString();
 
                                             });
                                             _textController.clear();
@@ -972,7 +1109,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     super.initState();
     retailerList();
     adminDealerBankList();
-
   }
 
   @override
@@ -1342,203 +1478,258 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         ),
                       ),
 
-                      MainButtonSecodn(
-                          onPressed:  () {
-
-                            if(paymentMode1 == "Cash"){
-
-                              if (collectionController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else if(commentController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else{
-
-                                setState(() {
-                                  inputVisible = false;
-                                  textVisible = true;
-                                });
-
-                                generateUniqueId();
-
-                              }
-
-                            }
-
-                            if(paymentMode1 == "Credit"){
-
-                              if(commentController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else{
-
-                                setState(() {
-                                  inputVisible = false;
-                                  textVisible = true;
-                                });
-
-                                generateUniqueId();
-
-                              }
-
-                            }
-
-                            if(paymentMode1 == "Charge Back"){
-
-                              if (subjectController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Subject') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else if(commentController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else{
-
-                                setState(() {
-                                  inputVisible = false;
-                                  textVisible = true;
-                                });
-
-                                generateUniqueId();
-
-                              }
-
-                            }
-
-                            if(paymentMode1 == "Branch/Cms Deposit"){
-
-                              if (depositslipcontroller.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Deposit No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else if(commentController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else{
-
-                                setState(() {
-                                  inputVisible = false;
-                                  textVisible = true;
-                                });
-
-                                generateUniqueId();
-
-                              }
-
-                            }
-
-                            if(paymentMode1 == "Wallet"){
-
-                              if (transactioncontroller.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Trasaction No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else if(commentController.text == ""){
-
-                                final snackBar2 = SnackBar(
-                                  backgroundColor: Colors.red[900],
-                                  content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                );
-
-                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                              }else{
-
-                                setState(() {
-                                  inputVisible = false;
-                                  textVisible = true;
-                                });
-
-                                generateUniqueId();
-
-                              }
-
-                            }
-
-                            if(paymentMode1 == "Online Transfer"){
-
-                              setState(() {
-                                inputVisible = false;
-                                textVisible = true;
-                              });
-
-                              generateUniqueId();
-
-
-                            }
-
-
-
-                          },
-                          color: SecondaryColor,
-                          btnText:Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                  child:_isloading ? Center(child: SizedBox(
-                                    height: 20,
-                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                  ),) :
-                                  Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
-                              ),
-                            ],
-                          )
+                      Visibility(
+                        visible: chargebackbtn,
+                        child: Container(
+                          margin: EdgeInsets.only(top: 10),
+                          child: InputTextField(
+                            controller: otpcontroller,
+                            label: "Enter OTP",
+                            errorText:  _validate ? '' : null,
+                            obscureText: false,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            keyBordType: TextInputType.number,
+                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                            onChange: (String value) {
+
+                            },
+
+                          ),
+                        ),
                       ),
+
+                      Visibility(
+                        visible: chargebackbtn,
+                        child: MainButtonSecodn(
+
+                            onPressed:  () {
+
+                              if(otpcontroller.text == ""){
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Valid Otp!!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                              }else{
+
+                                chargebackverifyotp(otpcontroller.text);
+
+                              }
+                            },
+                            color: SecondaryColor,
+                            btnText:Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                    child:_isloading ? Center(child: SizedBox(
+                                      height: 20,
+                                      child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                    ),) :
+                                    Text("Submit OTP",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                                ),
+                              ],
+                            )
+                        ),
+                        replacement: MainButtonSecodn(
+
+                            onPressed:  () {
+                              if(paymentMode1 == "Cash"){
+
+                                if (collectionController.text == ""){
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Collection') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else if(commentController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else{
+
+                                  setState(() {
+                                    inputVisible = false;
+                                    textVisible = true;
+                                  });
+
+                                  generateUniqueId();
+
+                                }
+
+                              }
+
+                              if(paymentMode1 == "Credit"){
+
+                                if(commentController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else{
+
+                                  setState(() {
+                                    inputVisible = false;
+                                    textVisible = true;
+                                  });
+
+                                  generateUniqueId();
+
+                                }
+
+                              }
+
+                              if(paymentMode1 == "Charge Back"){
+
+                                if (subjectController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Subject') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else if(commentController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else{
+
+
+                                  chargebacksendotp(retailerId);
+
+
+                                }
+
+                              }
+
+                              if(paymentMode1 == "Branch/Cms Deposit"){
+
+                                if (depositslipcontroller.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Deposit No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else if(commentController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else{
+
+                                  setState(() {
+                                    inputVisible = false;
+                                    textVisible = true;
+                                  });
+
+                                  generateUniqueId();
+
+                                }
+
+                              }
+
+                              if(paymentMode1 == "Wallet"){
+
+                                if (transactioncontroller.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Trasaction No') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else if(commentController.text == ""){
+
+                                  final snackBar2 = SnackBar(
+                                    backgroundColor: Colors.red[900],
+                                    content: Text(getTranslated(context, 'Please Enter Comment') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                                }else{
+
+                                  setState(() {
+                                    inputVisible = false;
+                                    textVisible = true;
+                                  });
+
+                                  generateUniqueId();
+
+                                }
+
+                              }
+
+                              if(paymentMode1 == "Online Transfer"){
+
+                                setState(() {
+                                  inputVisible = false;
+                                  textVisible = true;
+                                });
+
+                                generateUniqueId();
+
+
+                              }
+
+
+
+                            },
+                            color: SecondaryColor,
+                            btnText:Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                    child:_isloading ? Center(child: SizedBox(
+                                      height: 20,
+                                      child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                    ),) :
+                                    Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                                ),
+                              ],
+                            )
+                        ),
+                      )
+
 
                     ],
                   ),

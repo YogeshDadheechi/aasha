@@ -132,22 +132,14 @@ class _DashboardState extends State<Dashboard> {
     String token = a;
 
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
 
-      /*  final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
-
-      });
     });
 
     print(response);
@@ -451,7 +443,6 @@ class _DashboardState extends State<Dashboard> {
     });
 
     return WillPopScope(
-
         child: Container(
         color: PrimaryColor,
         child: Container(

@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -818,6 +819,59 @@ class _MobileRechargeState extends State<MobileRecharge>
     } catch (e) {}
   }
 
+
+  final LocalAuthentication auth = LocalAuthentication();
+
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(e.message,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+     setState(() {
+       _isloading4 = true;
+     });
+      rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+    }
+    setState(() {
+      _authorized = message;
+    });
+  }
+
   final TextEditingController controller = TextEditingController();
   final TextEditingController amntcontroller = TextEditingController();
 
@@ -1369,8 +1423,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                 width: viewVisible ? 5 : 0,
                               ),
                               Container(
-                                child: Text(
-                                  getTranslated(context, 'Prepaid').toUpperCase(),
+                                child: Text(getTranslated(context, 'Prepaid').toUpperCase(),
                                   style: TextStyle(
                                       fontWeight: viewVisible
                                           ? FontWeight.bold
@@ -1456,8 +1509,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                     visible: viewVisible,
                                     child: Container(
                                       child: Column(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.start,
                                         children: [
                                           SizedBox(
                                             height: 10,
@@ -1583,8 +1635,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                 child: Container(
                                                   margin: EdgeInsets.all(10),
                                                   child: OutlineButton(
-                                                    onPressed:
-                                                    isbuttondis == false ? null : operatordialog,
+                                                    onPressed: isbuttondis == false ? null : operatordialog,
                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                                                     splashColor: Colors.transparent,
                                                     hoverColor: Colors.transparent,
@@ -1652,8 +1703,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           ),
                                                           SizedBox(
                                                             width: 20,
-                                                            child: Icon(Icons.arrow_drop_down, color: PrimaryColor,
-                                                            ),
+                                                            child: Icon(Icons.arrow_drop_down, color: PrimaryColor),
                                                           )
                                                         ],
                                                       ),
@@ -1689,9 +1739,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           color: PrimaryColor,fontSize: 14),
                                                       border:
                                                       OutlineInputBorder(
-                                                        borderSide: BorderSide(
-                                                          width: 0,
-                                                          color: PrimaryColor,
+                                                        borderSide: BorderSide(width: 0,color: PrimaryColor,
                                                         ),
                                                       ),
                                                       labelText:getTranslated(context, 'Enter Amount'),
@@ -1708,8 +1756,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         });
                                                       }
                                                     },
-                                                    buildCounter: (BuildContext
-                                                    context, {int currentLength, int maxLength, bool isFocused}) => null,
+                                                    buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
                                                     validator: (value) {
                                                       if (value == null || value.isEmpty) {
                                                         return "null";
@@ -1736,9 +1783,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                 shadowColor: Colors.transparent,
                                                               ),
                                                               onPressed: _isButtonDisabled == false ? null : () async {
-                                                                setState(() {
-                                                                      _isloading4 = true;
-                                                                    });
+
                                                                 final prefs = await SharedPreferences.getInstance();
                                                                 var dd = IpHelper().getCurrentLocation();
                                                                 var hu = IpHelper().getconnectivity();
@@ -1784,7 +1829,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                          _authenticateWithBiometrics();
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {
@@ -2448,8 +2493,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 20,
                                           ),
                                           Container(
-                                            margin: EdgeInsets.only(
-                                                left: 10, right: 10),
+                                            margin: EdgeInsets.only(left: 10, right: 10),
                                             child: TextFormField(
                                               inputFormatters: [new FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                                               controller: postnumber,
@@ -2462,8 +2506,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                     test1 = true;
                                                     isbuttondis2 = true;
                                                   });
-                                                  FocusScopeNode currentFocus =
-                                                  FocusScope.of(context);
+                                                  FocusScopeNode currentFocus = FocusScope.of(context);
                                                   currentFocus.unfocus();
                                                 /*  Checkcircle2(postnumber.text);*/
                                                 } else if (value.length == 0) {
@@ -2477,23 +2520,13 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                 }
                                               },
                                               maxLength: 10,
-                                              buildCounter:
-                                                  (BuildContext context,
-                                                  {int currentLength,
-                                                    int maxLength,
-                                                    bool isFocused}) =>
-                                              null,
+                                              buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
                                               decoration: InputDecoration(
                                                 contentPadding: EdgeInsets.only(top: 18,bottom: 18,left: 10),
                                                 disabledBorder:
                                                 OutlineInputBorder(),
-                                                labelStyle: TextStyle(
-                                                    color: PrimaryColor,fontSize: 14),
-                                                border: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    width: 0,
-                                                    color: PrimaryColor,
-                                                  ),
+                                                labelStyle: TextStyle(color: PrimaryColor,fontSize: 14),
+                                                border: OutlineInputBorder(borderSide: BorderSide(width: 0, color: PrimaryColor,),
                                                 ),
                                                 prefixText: "+91 ",
                                                 labelText:getTranslated(context, 'Mobile Number'),
@@ -2857,8 +2890,7 @@ class _MobileRechargeState extends State<MobileRecharge>
     String ipd1 = encrypted11.base64;
     String andiddd = encrypted12.base64;
 
-    rechtask(useridd, numberr, opert, amnt, lat1, long1, city1, addre1,
-        pascode1, cont1, ipd1, andiddd, keyencoded, viencoded);
+    rechtask(useridd, numberr, opert, amnt, lat1, long1, city1, addre1, pascode1, cont1, ipd1, andiddd, keyencoded, viencoded);
   }
 
   getCurrentLocation() {

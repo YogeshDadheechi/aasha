@@ -140,6 +140,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
 
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),

@@ -180,6 +180,7 @@ class _UpimainpageState extends State<Upimainpage> {
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
 
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
 
       } else {
         throw Exception('Failed');

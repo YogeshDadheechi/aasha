@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -186,6 +187,60 @@ class _CashatposPageState extends State<CashatposPage> {
 
   }
 
+
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+        _isloading = true;
+        btnclick = false;
+      });
+
+      Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
+
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+      setState(() {
+        _isloading = true;
+        btnclick = false;
+      });
+
+      Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
+    }
+    setState(() {
+      _authorized = message;
+    });
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -344,11 +399,6 @@ class _CashatposPageState extends State<CashatposPage> {
 
                             }else {
 
-                              setState(() {
-                                _isloading = true;
-                                btnclick = false;
-                              });
-
                               var uuid = Uuid();
                               trnsidd = uuid.v1().substring(0, 16);
 
@@ -377,8 +427,7 @@ class _CashatposPageState extends State<CashatposPage> {
 
                               }
 
-
-                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
+                              _authenticateWithBiometrics();
                             }
                           },
                           child: Row(

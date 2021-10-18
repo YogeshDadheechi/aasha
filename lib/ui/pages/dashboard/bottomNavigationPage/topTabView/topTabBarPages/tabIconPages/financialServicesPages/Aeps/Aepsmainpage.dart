@@ -403,7 +403,6 @@ class _AepsmainState extends State<Aepsmain> {
       mobilenum.text = widget.number;
     });
   }
-
   String rdServices,MyDevice;
 
   Future<void> aepsbank() async {
@@ -439,9 +438,6 @@ class _AepsmainState extends State<Aepsmain> {
       setState(() {
         banklist = bnklist;
       });
-
-
-
 
     } else {
       throw Exception('Failed to load themes');
@@ -633,11 +629,13 @@ class _AepsmainState extends State<Aepsmain> {
                                     ),
                                     child: Row(
                                       children: [
+
                                         Icon(Icons.clear,color: TextColor,size: 16,),
                                         SizedBox(
                                           width: 4,
                                         ),
                                         Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
+
                                       ],
                                     )
                                 ),
@@ -1051,7 +1049,6 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
-
                   child: InputTextField(
                     label:getTranslated(context, 'Enter Mobile Number'),
                     errorText:  _validate2 ? '' : null,
@@ -1081,7 +1078,6 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
-
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Consumer Name'),
                     controller: consumername,
@@ -1097,7 +1093,6 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
-
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Amount'),
                     controller: amountcont,
@@ -1118,7 +1113,6 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 Container(
-
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Service Fee'),
                     obscureText: false,
@@ -1172,7 +1166,6 @@ class _AepsmainState extends State<Aepsmain> {
                       int mobile = mobilenum.text.length;
 
                       if(aadhrnum < 12) {
-
                         setState(() {
                           _validate = true;
                         });

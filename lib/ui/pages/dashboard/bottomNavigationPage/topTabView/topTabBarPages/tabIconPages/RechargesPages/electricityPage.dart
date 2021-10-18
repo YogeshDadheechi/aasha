@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -19,7 +20,6 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../../dashboard.dart';
 import 'dthRechargePage.dart';
-
 
 class ElectricityPage extends StatefulWidget {
   const ElectricityPage({Key key}) : super(key: key);
@@ -44,10 +44,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
   bool accntvisivility = false;
   bool accntvisivility2 = false;
   bool connectionerror = false;
-
-
   bool numberenable = false;
-
   int maxlength;
   int minlength;
   int accmaxlength;
@@ -408,6 +405,58 @@ class _ElectricityPageState extends State<ElectricityPage> {
     } else {
       throw Exception('Failed');
     }
+  }
+
+
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+        setState(() {
+          _isloading = true;
+        });
+        elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+      setState(() {
+        _isloading = true;
+      });
+
+      elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+
+    }
+    setState(() {
+      _authorized = message;
+    });
   }
 
   String key1,key2,key3;
@@ -1303,11 +1352,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   MainButtonSecodn(
                       onPressed: btndisable == false ? null :() async{
 
-                        setState(() {
-
-                          _isloading = true;
-                        });
-
 
                         final prefs = await SharedPreferences.getInstance();
                         var dd= IpHelper().getCurrentLocation();
@@ -1357,7 +1401,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 onpress2: (){
 
                                   Navigator.of(context).pop();
-                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                  _authenticateWithBiometrics();
                                 },
                                 onpress: (){
 

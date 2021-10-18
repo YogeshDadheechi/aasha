@@ -8,6 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -402,6 +403,59 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
 
 
+  }
+
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+        _isloading = true;
+        _validate = false;
+        btnclick = false;
+      });
+
+      sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+      setState(() {
+        _isloading = true;
+        _validate = false;
+        btnclick = false;
+      });
+      sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
+    }
+    setState(() {
+      _authorized = message;
+    });
   }
 
   @override
@@ -936,11 +990,6 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                             }
                           } else{
 
-                            setState(() {
-                              _isloading = true;
-                              _validate = false;
-                              btnclick = false;
-                            });
 
                             if(_currentPosition == null){
 
@@ -955,7 +1004,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                             }
 
 
-                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
+                            _authenticateWithBiometrics();
                           }
 
                         }

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -428,6 +429,55 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+        setState(() {
+          _isloading = true;
+        });
+        dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+      setState(() {
+        _isloading = true;
+      });
+      dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+    }
+    setState(() {
+      _authorized = message;
+    });
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -602,11 +652,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                             child: MainButtonTh(
                                 onPressed: () async{
 
-                                  setState(() {
-
-                                    _isloading = true;
-                                  });
-
 
                                   final prefs = await SharedPreferences.getInstance();
                                   var dd= IpHelper().getCurrentLocation();
@@ -655,7 +700,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                            _authenticateWithBiometrics();
                                           },
                                           onpress: (){
 

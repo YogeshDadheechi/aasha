@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -49,6 +51,67 @@ class _RToRFundState extends State<RToRFund> {
   String retailerMobile = "";
   String retailerName = "";
 
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+
+        setState(() {
+          _validate = false;
+          _isloading = true;
+          btnclick = false;
+        });
+
+        retailerFundEncription(mobileController.text,commentController.text,
+            ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+
+
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+
+      setState(() {
+        _validate = false;
+        _isloading = true;
+        btnclick = false;
+      });
+
+      retailerFundEncription(mobileController.text,commentController.text,
+          ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+
+    }
+    setState(() {
+      _authorized = message;
+    });
+  }
 
   Future<void> rtorFundTransfer(String retailer2, String amount1,String comment2,String ip2,
       String device2,String latitude2,String longitude2,String model2,String city2,String postal2,
@@ -492,11 +555,7 @@ class _RToRFundState extends State<RToRFund> {
                   String reenteramntt = reAmountController.text;
 
                   if (enteramnt == reenteramntt) {
-                    setState(() {
-                      _validate = false;
-                      _isloading = true;
-                      btnclick = false;
-                    });
+
 
                     final prefs = await SharedPreferences.getInstance();
                     var dd = IpHelper().getCurrentLocation();
@@ -522,9 +581,7 @@ class _RToRFundState extends State<RToRFund> {
 
                     }
 
-
-                    retailerFundEncription(mobileController.text,commentController.text,
-                    ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+                    _authenticateWithBiometrics();
 
                   } else {
                     setState(() {

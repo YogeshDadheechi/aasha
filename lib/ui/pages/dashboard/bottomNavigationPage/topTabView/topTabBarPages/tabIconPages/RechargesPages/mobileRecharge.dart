@@ -848,12 +848,10 @@ class _MobileRechargeState extends State<MobileRecharge>
       setState(() {
         _isAuthenticating = false;
         _authorized = "Error - ${e.message}";
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(e.message,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+        setState(() {
+          _isloading4 = true;
+        });
+        rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
       });
       return;
     }

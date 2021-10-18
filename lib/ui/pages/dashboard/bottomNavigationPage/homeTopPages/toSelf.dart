@@ -159,9 +159,9 @@ class _ToSelfState extends State<ToSelf> {
 
       var dataa4 = dataa2["data"];
 
-      bankname = dataa4["bankname"] == null ? "" :bankname;
-      bankacc = dataa4["accno"] == null ? "" : bankacc;
-      bankifse = dataa4["bankifsccode"] == null ? "" : bankifse;
+      bankname = dataa4["bankname"].toString();
+      bankacc = dataa4["accno"].toString();
+      bankifse = dataa4["bankifsccode"].toString();
 
       setState(() {
         bankname == null ? "" :bankname;

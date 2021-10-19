@@ -601,7 +601,7 @@ class _LandLinePageState extends State<LandLinePage> {
                   ),
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: landconsumernumber,
                         maxLength:maxlength,
                         checkenable: numberenable,
@@ -661,7 +661,7 @@ class _LandLinePageState extends State<LandLinePage> {
                     visible: accntvisivility,
                     child: Container(
                     child: InputTextField(
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       controller: accno,
                         maxLength: accmaxlength,
                         keyBordType: TextInputType.number,
@@ -674,7 +674,7 @@ class _LandLinePageState extends State<LandLinePage> {
                        ),
                   ),),
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: landamount,
                     label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,

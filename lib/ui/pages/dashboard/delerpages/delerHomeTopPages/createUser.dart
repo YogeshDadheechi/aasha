@@ -411,7 +411,7 @@ class _CreateUserState extends State<CreateUser> {
                                 label: getTranslated(context, 'Enter Aadhar Number'),
                                 obscureText: false,
                                 maxLength: 12,
-                                inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                                 controller: aadharController,
                                 keyBordType: TextInputType.number,
                                 labelStyle: TextStyle(

@@ -756,7 +756,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 ),
                 Container(
                   child: InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     label: getTranslated(context, 'Account Number'),
                     checkenable: accnovis,
                     controller: accnocont,
@@ -792,7 +792,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                 ),
                 Container(
                   child: InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     label: getTranslated(context, 'Re-Enter Account Number'),
                     checkenable: accnovis,
                     errorText:  _validate ? '' : null,

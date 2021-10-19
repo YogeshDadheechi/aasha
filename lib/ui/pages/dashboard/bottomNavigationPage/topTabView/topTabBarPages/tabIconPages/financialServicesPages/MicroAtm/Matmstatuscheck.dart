@@ -274,7 +274,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
               Container(
                 child: InputTextField(
                   label: getTranslated(context, 'PAN Number'),
-                  inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                   maxLength: 10,
                   controller: pananum,
                   obscureText: false,

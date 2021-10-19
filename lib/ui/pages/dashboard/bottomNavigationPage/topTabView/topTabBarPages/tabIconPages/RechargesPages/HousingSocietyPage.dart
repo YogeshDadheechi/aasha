@@ -846,7 +846,7 @@ class HousingState extends State<HousingPage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -867,7 +867,7 @@ class HousingState extends State<HousingPage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode2,
                         keyBordType: keytyp3,
                         label: accnumhint2,
@@ -887,7 +887,7 @@ class HousingState extends State<HousingPage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,
@@ -965,7 +965,7 @@ class HousingState extends State<HousingPage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

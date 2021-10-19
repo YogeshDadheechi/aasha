@@ -541,7 +541,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                     ),
                     Container(
                       child: InputTextField(
-                          inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                           controller: consumernumber,
                           keyBordType: TextInputType.number,
                           maxLength: maxlen,
@@ -627,7 +627,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                           }),
                     ),
                     InputTextField(
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       controller: amount,
                       label:getTranslated(context, 'Amount'),
                       keyBordType: TextInputType.number,

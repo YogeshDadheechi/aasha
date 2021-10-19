@@ -815,7 +815,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -857,7 +857,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,
@@ -935,7 +935,7 @@ class Waterbillpagestate extends State<Waterbillpage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

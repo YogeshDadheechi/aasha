@@ -685,7 +685,6 @@ class insurancestate extends State<insurancePage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: agencycode2,
                         keyBordType: TextInputType.number,
                         label: accnumhint2,
@@ -706,7 +705,7 @@ class insurancestate extends State<insurancePage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: TextInputType.number,
@@ -784,7 +783,7 @@ class insurancestate extends State<insurancePage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

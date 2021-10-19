@@ -836,7 +836,7 @@ class HospitalPagestate extends State<HospitalPage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode2,
                         keyBordType: keytyp3,
                         label: accnumhint2,
@@ -857,7 +857,7 @@ class HospitalPagestate extends State<HospitalPage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,
@@ -935,7 +935,7 @@ class HospitalPagestate extends State<HospitalPage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

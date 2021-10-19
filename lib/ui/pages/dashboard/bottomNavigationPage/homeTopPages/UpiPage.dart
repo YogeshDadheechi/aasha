@@ -315,7 +315,7 @@ class _UpimainpageState extends State<Upimainpage> {
               child: InputTextField(
                 label:getTranslated(context, 'Enter Amount'),
                 errorText:  _validate ? '' : null,
-                inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                 controller: _amountController,
                 obscureText: false,
                 keyBordType: TextInputType.number,

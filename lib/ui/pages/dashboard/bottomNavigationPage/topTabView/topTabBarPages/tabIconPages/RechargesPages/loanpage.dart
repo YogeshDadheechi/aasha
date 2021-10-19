@@ -851,10 +851,8 @@ class Loanpagestate extends State<Loanpage> {
                     child: SizedBox(
                       height: 10,
                     ),),
-
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,
@@ -930,7 +928,6 @@ class Loanpagestate extends State<Loanpage> {
 
                         }),
                   ),
-
                   InputTextField(
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
@@ -961,9 +958,6 @@ class Loanpagestate extends State<Loanpage> {
                       return null;
                     },
                   ),
-
-
-
                   MainButtonSecodn(
                       onPressed: btnvisible == false ? null :() async{
 

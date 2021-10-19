@@ -856,7 +856,7 @@ class Broadbandstate extends State<Broadbandpage> {
                     visible: accntvisivility,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode,
                         keyBordType: keytyp2,
                         label: accnumhint,
@@ -878,7 +878,7 @@ class Broadbandstate extends State<Broadbandpage> {
                     visible: accntvisivility2,
                     child:  Container(
                       child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: agencycode2,
                         keyBordType: keytyp3,
                         label: accnumhint2,
@@ -899,7 +899,7 @@ class Broadbandstate extends State<Broadbandpage> {
 
                   Container(
                     child: InputTextField(
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: keytyp,
@@ -977,7 +977,7 @@ class Broadbandstate extends State<Broadbandpage> {
                   ),
 
                   InputTextField(
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,

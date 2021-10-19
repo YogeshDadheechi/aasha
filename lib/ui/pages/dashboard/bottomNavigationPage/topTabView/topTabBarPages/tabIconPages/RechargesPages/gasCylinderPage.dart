@@ -1381,7 +1381,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                        child:  Container(
                          margin: EdgeInsets.only(top: 10),
                        child: InputTextField(
-                         inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                          checkenable: false,
                          controller: agencycode,
                          keyBordType: keytyp2,
@@ -1397,7 +1397,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                      ),),
                       Container(
                         child: InputTextField(
-                          inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                           controller: gasconsumernumber,
                           maxLength: maxlength,
                           checkenable: numberenable,
@@ -1467,7 +1467,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                       ),
                       Container(
                         child: InputTextField(
-                          inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                           controller: gasamount ,
                             keyBordType: TextInputType.number,
                             label: getTranslated(context, 'Enter Amount'),

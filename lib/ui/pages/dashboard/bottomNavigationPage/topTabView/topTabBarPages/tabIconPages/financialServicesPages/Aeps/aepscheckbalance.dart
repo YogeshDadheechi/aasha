@@ -996,7 +996,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     label: getTranslated(context, 'Enter Aadhar Number'),
                     errorText:  _validate ? '' : null,
                     controller: aadharnum,
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     maxLength: 12,
                     obscureText: false,
                     iButton: IconButton(
@@ -1023,7 +1023,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                     label:getTranslated(context, 'Enter Mobile Number'),
                     errorText:  _validate2 ? '' : null,
                     controller: mobilenum,
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     maxLength: 10,
                     obscureText: false,
                     keyBordType: TextInputType.number,

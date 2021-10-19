@@ -724,7 +724,7 @@ class _DmtPayState extends State<DmtPay> {
                     child: InputTextField(
                       label: getTranslated(context, 'Enter Amount'),
                       obscureText: true,
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       maxLength: 5,
                       controller: amount,
                       keyBordType: TextInputType.number,
@@ -760,7 +760,7 @@ class _DmtPayState extends State<DmtPay> {
                       label: getTranslated(context, 'Re-Enter Amount'),
                       controller:reamount,
                       errorText:  _validate ? '' : null,
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       maxLength: 5,
                       obscureText: false,
                       keyBordType: TextInputType.number,
@@ -799,7 +799,7 @@ class _DmtPayState extends State<DmtPay> {
                       label: getTranslated(context, 'Enter Service Fee'),
                       obscureText: false,
                       maxLength: 3,
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       controller: servicefee,
                       keyBordType: TextInputType.number,
                       labelStyle: TextStyle(
@@ -837,7 +837,7 @@ class _DmtPayState extends State<DmtPay> {
                     child: Container(
                       child: InputTextField(
                         label:getTranslated(context, 'Enter Aadhaar Number'),
-                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                         controller: aadharcard,
                         maxLength: 12,
                         checkenable: aadhr,
@@ -911,7 +911,7 @@ class _DmtPayState extends State<DmtPay> {
                     child: InputTextField(
                       label: getTranslated(context, 'Enter Transaction PIN'),
                       checkenable: trnoin,
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       obscureText: true,
                       maxLength: 4,
                       controller: transpin,

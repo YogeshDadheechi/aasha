@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/waterbillpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/IRCTC/irctcrailway.dart';
 import '../../../../../../ThemeColor/Color.dart';
+import '../../../../../../test.dart';
 import '../../HomePage.dart';
 import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
@@ -360,7 +361,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => CableTVvpage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => MyApp3()));
                           },
                           icon:image13,
                           colors: Colors.white,

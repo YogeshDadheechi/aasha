@@ -282,7 +282,7 @@ class _AepsekycState extends State<Aepsekyc> {
                       label: "Enter OTP Number",
                       errorText:  _validate ? '' : null,
                       controller: otpcontroller,
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       maxLength: 7,
                       obscureText: false,
                       keyBordType: TextInputType.number,

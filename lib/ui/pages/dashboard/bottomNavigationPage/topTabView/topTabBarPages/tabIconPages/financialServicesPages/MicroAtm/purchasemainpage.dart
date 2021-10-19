@@ -342,7 +342,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
-                    inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                     maxLength: 12,
                     controller: amount,
                     obscureText: false,

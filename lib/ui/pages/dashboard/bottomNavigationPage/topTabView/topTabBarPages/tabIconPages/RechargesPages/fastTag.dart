@@ -798,7 +798,7 @@ class _FASTagState extends State<FASTag> {
                   Visibility(
                     visible: amntvisivle,
                     child:  InputTextField(
-                      inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
+
                       controller: fastamount,
                     label: getTranslated(context, 'Enter Amount'),
                     keyBordType: TextInputType.number,

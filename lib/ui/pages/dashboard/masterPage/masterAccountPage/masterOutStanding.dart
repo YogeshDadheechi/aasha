@@ -41,7 +41,7 @@ class _MasterOutStandingState extends State<MasterOutStanding> {
   String toDate = "";
 
   DateTime selectedDate = DateTime.now();
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
+ DateTime selectedDate2 = DateTime.now();
 
 
   Future<void> masterOutstandingReport() async {

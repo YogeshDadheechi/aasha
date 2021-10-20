@@ -395,7 +395,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                               Expanded(
                                                 child: Container(
                                                   margin: EdgeInsets.only(left: 8,right: 3),
-                                                  child:Text(i["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,),
+                                                  child:Text(i["messahes"],overflow: TextOverflow.clip,textAlign: TextAlign.justify,style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
                                                 ),),
                                               Container(
                                                 margin: EdgeInsets.all(5),

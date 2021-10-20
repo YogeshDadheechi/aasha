@@ -264,7 +264,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                           ),
                         ),
                         Divider(height: 1,),
-
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => BankHolidays()));
@@ -285,7 +284,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -309,7 +307,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -332,7 +329,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
@@ -355,7 +351,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
@@ -377,7 +372,6 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed: (){
@@ -400,12 +394,10 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => LoginInformation()));
-
                           },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
@@ -424,17 +416,12 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                             ),
                           ),
                         ),
-
                         Divider(height: 1,),
                         TextButton(
                           onPressed:()async {
-                            final prefs = await SharedPreferences.getInstance();
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
-                            prefs.clear();
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(builder: (context) => LoginPage()),
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()),
                             );
                           },
                           child: Container(

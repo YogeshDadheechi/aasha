@@ -31,7 +31,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
 
 
 
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
+ DateTime selectedDate2 = DateTime.now();
   DateTime selectedDate = DateTime.now();
 
   Future<void> _selectDate(BuildContext context) async {

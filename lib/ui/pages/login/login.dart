@@ -966,14 +966,8 @@ class _State extends State<LoginPage> {
                                       value: this.showvalue,
                                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                       onChanged: (bool value) async {
-
-                                        final prefs = await SharedPreferences.getInstance();
                                         setState(() {
                                           this.showvalue = value;
-                                          String remmmva = showvalue.toString();
-                                          prefs.setString('emailidd', nameController.text);
-                                          prefs.setString('passwordd', passwordController.text);
-                                          prefs.setString('remem', remmmva);
                                         });
                                       },
                                     ),
@@ -1069,13 +1063,23 @@ class _State extends State<LoginPage> {
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
 
-                                          setState(() {
-                                            String remmmva = showvalue.toString();
-                                            prefs.setString('emailidd', nameController.text);
-                                            prefs.setString('passwordd', passwordController.text);
-                                            prefs.setString('remem', remmmva);
-                                          });
+                                          String remmmva = showvalue.toString();
 
+                                          setState(() {
+
+                                            if(remmmva == "true"){
+
+                                              prefs.setString('emailidd', nameController.text);
+                                              prefs.setString('passwordd', passwordController.text);
+                                              prefs.setString('remem', remmmva);
+                                            }else{
+
+                                              setState(() {
+                                                prefs.setString('remem', remmmva);
+                                              });
+                                            }
+
+                                          });
 
                                           OTPCheck(
                                               nameController.text, passwordController.text);

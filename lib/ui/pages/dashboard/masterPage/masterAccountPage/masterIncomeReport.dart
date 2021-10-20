@@ -27,7 +27,7 @@ class _MasterIncomeReportState extends State<MasterIncomeReport> {
 
 
 
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
+ DateTime selectedDate2 = DateTime.now();
   DateTime selectedDate = DateTime.now();
 
   Future<void> _selectDate(BuildContext context) async {

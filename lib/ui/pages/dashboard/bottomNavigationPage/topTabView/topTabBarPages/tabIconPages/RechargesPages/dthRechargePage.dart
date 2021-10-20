@@ -700,7 +700,10 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                           onpress2: (){
 
                                             Navigator.of(context).pop();
-                                            _authenticateWithBiometrics();
+                                            setState(() {
+                                              _isloading = true;
+                                            });
+                                            dthrechdetails(consumernumber.text,dthoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
                                           },
                                           onpress: (){
 

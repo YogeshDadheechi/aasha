@@ -655,7 +655,6 @@ class insurancestate extends State<insurancePage> {
                       ),
                     ),
                   ),
-
                   SizedBox(
                     height: 10,
                   ),
@@ -705,7 +704,6 @@ class insurancestate extends State<insurancePage> {
 
                   Container(
                     child: InputTextField(
-
                         controller: consumernumber,
                         checkenable: numberenable,
                         keyBordType: TextInputType.number,
@@ -781,9 +779,7 @@ class insurancestate extends State<insurancePage> {
 
                         }),
                   ),
-
                   InputTextField(
-
                     controller: amount,
                     label: getTranslated(context, 'Enter Amount'),
                     checkenable: amontvisi,
@@ -813,7 +809,6 @@ class insurancestate extends State<insurancePage> {
                       return null;
                     },
                   ),
-
                   MainButtonSecodn(
                       onPressed: btnvisible == false ? null :() async{
 
@@ -890,6 +885,7 @@ class insurancestate extends State<insurancePage> {
                         ],
                       )
                   ),
+
                   Visibility(
                     visible: custominfolay1,
                     child: Container(
@@ -960,6 +956,7 @@ class insurancestate extends State<insurancePage> {
                       ),
                     ),
                   )
+
                 ],
               ),
             ),

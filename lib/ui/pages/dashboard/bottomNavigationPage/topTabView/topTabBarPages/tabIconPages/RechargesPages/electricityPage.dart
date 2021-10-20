@@ -1401,7 +1401,12 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 onpress2: (){
 
                                   Navigator.of(context).pop();
-                                  _authenticateWithBiometrics();
+                                  setState(() {
+                                    _isloading = true;
+                                  });
+
+                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+
                                 },
                                 onpress: (){
 

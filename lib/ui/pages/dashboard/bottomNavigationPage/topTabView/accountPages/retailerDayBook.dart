@@ -38,8 +38,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
   List<String> imagePaths = [];
 
   DateTime selectedDate = DateTime.now();
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
-
+  DateTime selectedDate2 = DateTime.now();
 
   Future<void> _selectDate(BuildContext context) async {
 
@@ -152,7 +151,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
       });
   }
 
-
   Future<void> retailerDayBook( String frmDate, String toDate) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -240,7 +238,6 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
     image7 = Image.asset('assets/pngImages/cancel.png', width: 15,);
     image8 = Image.asset('assets/pngImages/close-balance.png', width: 15,);
     image9 = Image.asset('assets/pngImages/compare.png', width: 15,);
-
 
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
     toDate = "${selectedDate.toLocal()}".split(' ')[0];

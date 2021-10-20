@@ -45,7 +45,7 @@ class _HotelbookHistoryPageState extends State<HotelbookHistoryPage> {
   var userid;
 
   DateTime selectedDate = DateTime.now();
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
+ DateTime selectedDate2 = DateTime.now();
 
   TextEditingController _rechanumber = TextEditingController();
 

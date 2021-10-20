@@ -33,7 +33,7 @@ class _DealerLedgerState extends State<DealerLedger> {
   String Balance = "";
 
 
- DateTime selectedDate2 = DateTime.now().subtract(Duration(days: 10));
+ DateTime selectedDate2 = DateTime.now();
 
   Future<void> _selectDate2(BuildContext context) async {
 

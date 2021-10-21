@@ -427,7 +427,13 @@ class _CashatposPageState extends State<CashatposPage> {
 
                               }
 
-                              _authenticateWithBiometrics();
+                              setState(() {
+                                _isloading = true;
+                                btnclick = false;
+                              });
+
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
+
                             }
                           },
                           child: Row(

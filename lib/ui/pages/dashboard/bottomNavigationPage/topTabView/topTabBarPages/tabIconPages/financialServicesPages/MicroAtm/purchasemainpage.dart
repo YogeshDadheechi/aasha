@@ -416,7 +416,12 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
                               }
 
-                              _authenticateWithBiometrics();
+                              setState(() {
+                                _isloading = true;
+                                btnclick = false;
+                              });
+
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "purchase", lat, long, modelname, city, postcode, netname, address);
 
                             },
                           child: Row(

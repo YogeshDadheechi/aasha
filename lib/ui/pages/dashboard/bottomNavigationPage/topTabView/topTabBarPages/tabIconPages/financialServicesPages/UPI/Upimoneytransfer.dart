@@ -1010,7 +1010,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
                             }
 
-                            _authenticateWithBiometrics();
+                            setState(() {
+                              _isloading = true;
+                              _validate = false;
+                              btnclick = false;
+                            });
+                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
 
                           }
 

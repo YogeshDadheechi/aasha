@@ -116,6 +116,11 @@ class _MobileRechargeState extends State<MobileRecharge>
 
       _isvisible3 = true;
 
+      if (operator == "" || operator == "BSNL") {
+        operator = "Operator";
+        circle = "circle";
+      }
+
       bestplan(operator, number);
 
       for (var i = 0; i < operatorlisr.length; i++) {
@@ -127,10 +132,6 @@ class _MobileRechargeState extends State<MobileRecharge>
         }
       }
 
-      if (operator == "") {
-        operator = "Operator";
-        circle = "circle";
-      }
 
       statelist();
     } else {
@@ -1831,7 +1832,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                         buttonColor: SecondaryColor,
                                                                         onpress2: () {
                                                                           Navigator.of(context).pop();
-                                                                          rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
+                                                                          rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
                                                                           setState(() {

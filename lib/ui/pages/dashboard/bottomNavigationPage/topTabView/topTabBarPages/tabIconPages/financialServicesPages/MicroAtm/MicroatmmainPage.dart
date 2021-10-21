@@ -433,7 +433,12 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
                               }
 
-                              _authenticateWithBiometrics();
+                              setState(() {
+                                _isloading = true;
+                                btnclick = false;
+                              });
+
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
                             }
                           },
                           child: Row(

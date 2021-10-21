@@ -1080,7 +1080,13 @@ class _DmtPayState extends State<DmtPay> {
 
                             }
 
-                            _authenticateWithBiometrics();
+                            setState(() {
+                              _isloading = true;
+                              _validate = false;
+                              btnclick = false;
+                            });
+
+                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
                           }
 

@@ -1004,7 +1004,12 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                             }
 
 
-                            _authenticateWithBiometrics();
+                            setState(() {
+                              _isloading = true;
+                              _validate = false;
+                              btnclick = false;
+                            });
+                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
                         }

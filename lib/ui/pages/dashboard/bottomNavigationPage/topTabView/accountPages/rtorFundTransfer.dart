@@ -581,7 +581,15 @@ class _RToRFundState extends State<RToRFund> {
 
                     }
 
-                    _authenticateWithBiometrics();
+                    setState(() {
+                      _validate = false;
+                      _isloading = true;
+                      btnclick = false;
+                    });
+
+                    retailerFundEncription(mobileController.text,commentController.text,
+                        ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+
 
                   } else {
                     setState(() {

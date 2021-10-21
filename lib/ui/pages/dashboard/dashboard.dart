@@ -432,7 +432,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-  Future<void> _authenticateWithBiometrics() async {
+  /*Future<void> _authenticateWithBiometrics() async {
     bool authenticated = false;
     try {
       setState(() {
@@ -467,9 +467,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     setState(() {
       _authorized = message;
     });
-  }
+  }*/
 
-  @override
+  /*@override
   void didChangeAppLifecycleState(AppLifecycleState state) {
 
     setState(() {
@@ -481,7 +481,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       _authenticateWithBiometrics();
     }
 
-  }
+  }*/
 
   bool blTest = false;
   bool blTest1 = false;

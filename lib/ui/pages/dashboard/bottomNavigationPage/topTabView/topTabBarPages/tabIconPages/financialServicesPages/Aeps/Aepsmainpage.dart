@@ -341,16 +341,13 @@ class _AepsmainState extends State<Aepsmain> {
 
     if (response.statusCode == 200) {
 
-      setState(() {
-        _isloading = false;
-      });
-
       var data = json.decode(response.body);
       var status = data["status"];
 
       if(status == true){
 
         responseFromNativeCode2();
+
       }else{
 
         setState(() {

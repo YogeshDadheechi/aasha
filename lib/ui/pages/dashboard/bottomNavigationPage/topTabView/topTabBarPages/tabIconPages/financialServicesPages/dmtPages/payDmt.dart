@@ -719,6 +719,7 @@ class _DmtPayState extends State<DmtPay> {
               ),
               Column(
                 children: [
+                  
                   SizedBox(height: 10,),
                   Container(
                     child: InputTextField(
@@ -953,7 +954,6 @@ class _DmtPayState extends State<DmtPay> {
                         });
 
                         int amnt = int.parse(amount.text);
-
                         String enteramnt = amount.text;
                         String reenteramntt = reamount.text;
 
@@ -968,6 +968,7 @@ class _DmtPayState extends State<DmtPay> {
                           );
 
                           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
                         }else if(pancc == "true" && pannummm < 10){
 
                           final snackBar2 = SnackBar(
@@ -1009,7 +1010,6 @@ class _DmtPayState extends State<DmtPay> {
                                 backgroundColor: Colors.red[900],
                                 content: Text(getTranslated(context, 'Please Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                               );
-
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
                             }else if(pancc == "true" && pannummm < 10){
@@ -1018,7 +1018,6 @@ class _DmtPayState extends State<DmtPay> {
                                 backgroundColor: Colors.red[900],
                                 content: Text(getTranslated(context, 'Please Enter Valid Pan Card Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                               );
-
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
                             }else if(adhrrr == "true"  && aadharnaun == 12){
@@ -1052,11 +1051,9 @@ class _DmtPayState extends State<DmtPay> {
                                 backgroundColor: Colors.red[900],
                                 content: Text(
                                     getTranslated(context, 'aadhaarpanrequired'),
-                                    style: TextStyle(
-                                        color: Colors.yellowAccent),
+                                    style: TextStyle(color: Colors.yellowAccent),
                                     textAlign: TextAlign.center),
                               );
-
                               ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
                             }
@@ -1077,7 +1074,6 @@ class _DmtPayState extends State<DmtPay> {
                                 address = "null";
                                 postcode = "null";
                               });
-
                             }
 
                             setState(() {
@@ -1106,6 +1102,7 @@ class _DmtPayState extends State<DmtPay> {
                         ],
                       )
                   )
+
                 ],
               ),
             ],
@@ -1115,7 +1112,6 @@ class _DmtPayState extends State<DmtPay> {
   }
 
   void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
-
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
@@ -1129,7 +1125,6 @@ class _DmtPayState extends State<DmtPay> {
 
     String keyencoded = base64.encode(utf8.encode(keySTR));
     String viencoded = base64.encode(utf8.encode(ivSTR));
-
 
     final key = encrypt.Key.fromUtf8(keySTR);
     final iv = encrypt.IV.fromUtf8(ivSTR);
@@ -1180,7 +1175,6 @@ class _DmtPayState extends State<DmtPay> {
   }
 
   void sendmoneydetails2(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
-
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");

@@ -844,10 +844,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
     if (response.statusCode == 200) {
 
-      setState(() {
-        _isloading = false;
-      });
-
       var data = json.decode(response.body);
       debugPrint("dateee:$data");
       var status = data["status"];

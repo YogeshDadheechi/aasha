@@ -279,7 +279,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Ledger'),style: style,),
+                                              Text("Credit Report",style: style,),
                                             ],
                                           ),
                                         ),
@@ -480,7 +480,7 @@ class _MasterAccountState extends State<MasterAccount> {
 
                               },
                               btnText: check ? getTranslated(context, 'Day & Month Book'):
-                              check1 ? getTranslated(context, 'Ledger'):
+                              check1 ? "Credit Report":
                               check2 ? getTranslated(context, 'Day Earn'):
                               check3 ? getTranslated(context, 'Add Money History'):
                               check4 ? getTranslated(context, 'Fund Transfer History'):

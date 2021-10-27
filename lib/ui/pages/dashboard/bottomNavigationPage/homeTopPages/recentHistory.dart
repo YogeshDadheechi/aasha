@@ -491,7 +491,7 @@ bool tttF = false;
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text(getTranslated(context, 'Commission'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                    Text(recentTenList[index]["Operator_type"] == "Money" ? "Charge" :getTranslated(context, 'Commission'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Comm"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],

@@ -134,8 +134,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/GetServicesStatus");
-    final http.Response response = await http.get(url,
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rempermissionshow");
+    final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
@@ -149,12 +149,14 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
 
+      print(dataa);
+
 
      for(int i =0;i<dataa.length;i++){
 
        var optname = dataa[i]["servicename"];
 
-        if(optname == "Financial"){
+        if(optname == "Finiance"){
 
          var status = dataa[i]["status"];
 
@@ -162,7 +164,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
            financilaser = status;
          });
 
-       }else if(optname == "TRAVEL"){
+       }else if(optname == "Travel"){
 
          var status = dataa[i]["status"];
 
@@ -172,13 +174,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
        }
 
-
-
     }
 
-
-
-      print(dataa);
 
     } else {
       throw Exception('Failed to load themes');
@@ -515,7 +512,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                 Visibility(
                                   visible: travelserser,
                                     child: Expanded(
-                                  child: Container(
+                                    child: Container(
                                     decoration: BoxDecoration(borderRadius: BorderRadius.only(
                                       topRight: Radius.circular(8.0),
                                       topLeft: Radius.circular(8.0),

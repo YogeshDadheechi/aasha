@@ -416,7 +416,6 @@ class _permissionsState extends State<permissions> {
 
       }else{
 
-
         showDialog(
             context: context,
             builder: (BuildContext context) {

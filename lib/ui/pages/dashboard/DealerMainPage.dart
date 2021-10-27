@@ -166,6 +166,49 @@ class _DashboardState extends State<DealermaninDashboard> {
     }
   }
 
+  Future<void> userIdenty() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "userId");
+
+    setState(() {
+
+      autoFillWallet(a);
+    });
+  }
+
+  Future<void> autoFillWallet(String retailerId) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_CallAutofundtransfer",{
+      "userid":retailerId,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+
   int selectedPage = 0;
   final _pageOptions = [DealerDashboard(),  DealerAccount(),ECommerce(),OtherServices(),DealerHistory(), ];
 
@@ -176,6 +219,7 @@ class _DashboardState extends State<DealermaninDashboard> {
     // TODO: implement initState
     super.initState();
     SessionOut();
+    userIdenty();
     dealeruserdetails();
   }
 

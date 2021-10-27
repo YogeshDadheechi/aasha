@@ -88,7 +88,6 @@ public class MainActivity extends FlutterFragmentActivity {
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         GeneratedPluginRegistrant.registerWith(flutterEngine);
-
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler((call, result) -> {
                     MainActivity.result = result;
@@ -108,13 +107,11 @@ public class MainActivity extends FlutterFragmentActivity {
 
                             checkbalance();
 
-
                         }else{
 
                             payAmount(ChangePassword);
 
                         }
-
 
                     }else if (call.method.equals("aadhar")){
 
@@ -139,6 +136,7 @@ public class MainActivity extends FlutterFragmentActivity {
                         imeii = call.argument("imei").toString();
                         otp = call.argument("otp").toString();
                         date1 = call.argument("date").toString();
+
                         scaninger();
 
                     }else if (call.method.equals("ekycscandevice")){

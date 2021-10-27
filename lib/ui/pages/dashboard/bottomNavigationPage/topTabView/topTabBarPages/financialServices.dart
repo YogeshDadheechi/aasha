@@ -458,8 +458,8 @@ class _FinancialServicesState extends State<FinancialServices> {
 
   @override
   void didChangeDependencies() {
-    super.didChangeDependencies();
 
+    super.didChangeDependencies();
     precacheImage(image1.image, context);
     precacheImage(image2.image, context);
     precacheImage(image3.image, context);

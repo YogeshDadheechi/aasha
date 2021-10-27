@@ -20,6 +20,7 @@ import 'package:uuid/uuid.dart';
 import '../../dashboard.dart';
 import 'CreditcardPage.dart';
 import 'WalletPage.dart';
+import 'enteramntqrcode.dart';
 import 'requestToDistributor.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -66,21 +67,23 @@ bool check6 = false;
 bool check7 = false;
 bool check8 = false;
  String text = "";
+
+
 class _PaymentOptionsState extends State<PaymentOptions> {
 
   String upiid = "";
   String minamnt = "1";
   String maxamnt = "10";
-
   String  name1 = "";
   String mobile1 = "";
   String email1  = "";
   String uniqid;
-
   String typee;
+
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl;
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+  var statuss;
 
   Future<void> remProfile() async {
 
@@ -154,10 +157,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     var token = await storage.read(key: "accessToken");
 
     try{
-
       var uri = new Uri.http("api.vastwebindia.com", "/PaymentGateway/api/data/GatewayAuth", {
         "type": type,
-
       });
       final http.Response response = await http.post(
         uri,
@@ -168,14 +169,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         // ignore: missing_return
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
-
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
             content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
-
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -465,13 +463,12 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
   }
 
-  Future<void> Qrcodestatus() async {
+  Future<void> upitrncheck() async {
 
-    final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer");
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPITRANSFERChekStatuss");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -495,17 +492,70 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      statuss = data["ShowQR"];
+      var msz = data["msg"];
+
+      if(statuss == "PRICEBASE"){
+
+        var min = msz["minmium"].toString();
+        var max = msz["maximium"].toString();
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Qrwithamnt(minamnt: min,maxamnt: max,status: statuss,) ));
+
+      }else{
+
+        Qrcodestatus("1");
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> Qrcodestatus(String amntaq) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer",{
+      "amountqr":amntaq
+    });
+
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+      setState(() {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      });
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
       var status = data["Status"];
       var msz = data["Message"];
 
       if(status == "Success"){
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,)));
-
+        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,status: statuss,)));
 
       }else if(msz =="Create") {
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,status: statuss,)));
 
       } else {
 
@@ -516,8 +566,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
-
-
 
     } else {
       throw Exception('Failed');
@@ -556,10 +604,9 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   @override
   Widget build(BuildContext context) {
+
     void onTap(){
-
         setState(() {
-
           check = true;
           check1 = false;
           check2 = false;
@@ -702,7 +749,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                             children: [
                               Container(
                                 child: Center(
-                                    child: Text(getTranslated(context, 'Add Amount'),
+                                    child: Text(
+                                        getTranslated(context, 'Add Amount'),
                                         style: TextStyle(
                                             fontSize: 18,
                                             color: TextColor
@@ -722,7 +770,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                           ),
                         ),
                       ),
-
                       Container(
                         color: PrimaryColor.withOpacity(0.8),
                         child: Row(
@@ -784,8 +831,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                           ],
                         ),
                       ),
-
-
                       Container(
                         margin: EdgeInsets.only(top: 30,left: 10,right: 10),
                         child: Column(
@@ -1023,7 +1068,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                     child: MainButton(
                       onPressed: (){
                         check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
-                        check1? Qrcodestatus():
+                        check1? upitrncheck():
                         check2? gatewaytype("CC"):
                         check3? gatewaytype("DC"):
                         check5? gatewaytype("WA"):
@@ -1066,7 +1111,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   }
 
   void Apitransitionsencrypt(String amount, String type, String devtoke, String lat, String long,String model, String city, String post, String InternetTYPE, String ip, String addesss) async{
-
 
     final storage = new FlutterSecureStorage();
     var uuid = Uuid();

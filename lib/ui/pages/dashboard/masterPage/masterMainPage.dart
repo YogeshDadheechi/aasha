@@ -38,8 +38,6 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
   List users = [];
   var News = "";
 
-
-
   String mainBalance = "";
 
   Future<void> masteruserdetails() async {
@@ -152,21 +150,63 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
     }
   }
+
+  Future<void> userIdenty() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "userId");
+
+    setState(() {
+
+      autoFillWallet(a);
+    });
+  }
+
+  Future<void> autoFillWallet(String retailerId) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/master_distributor_CallAutofundtransfer",{
+      "userid":retailerId,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    userIdenty();
     SessionOut();
     masteruserdetails();
-
   }
 
   int selectedPage = 0;
   final _pageOptions = [MasterDashboard(),  MasterAccount(),ECommerce(),OtherServices(),MasterHistory(), ];
 
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
-
-
 
   @override
   Widget build(BuildContext context) {

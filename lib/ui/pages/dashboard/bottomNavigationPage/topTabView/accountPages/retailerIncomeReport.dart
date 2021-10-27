@@ -31,7 +31,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
 
 
 
- DateTime selectedDate2 = DateTime.now();
+  DateTime selectedDate2 = DateTime.now();
   DateTime selectedDate = DateTime.now();
 
   Future<void> _selectDate(BuildContext context) async {
@@ -143,10 +143,6 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
 
       });
   }
-
-
-
-
   Future<void> retailerIncomeReport( String frmDate) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -191,9 +187,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-
     retailerIncomeReport(frmDate);
   }
 
@@ -309,7 +303,6 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                         ],
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -337,15 +330,13 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                     color: PrimaryColor.withOpacity(0.08),
                                     blurRadius: .5,
                                     spreadRadius: 1,
-                                    offset:
-                                    Offset(.0, .0), // shadow direction: bottom right
+                                    offset: Offset(.0, .0), // shadow direction: bottom right
                                   )
                                 ],
                               ),
                               margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
                               child: Container(
-                                margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                    top: 0.5,bottom: 0.5),
+                                margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                                 child: Container(
                                   color:Colors.white.withOpacity(0.5),
                                   padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
@@ -369,8 +360,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                       height: 23,width:23,
                                                       child: CircleAvatar(
                                                           backgroundColor: Colors.transparent,
-                                                          child
-                                                              :inforeport[index]["Type"] == "Aeps" ?
+                                                          child: inforeport[index]["Type"] == "Aeps" ?
                                                           Image.asset("assets/pngImages/Aeps.png",width: 25,height: 25,)
                                                               :inforeport[index]["Type"] == "Recharge" ?
                                                           Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
@@ -409,7 +399,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                         ),
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(top: 3, bottom: 3,),
+                                        margin:EdgeInsets.only(top: 3, bottom: 3,),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
@@ -421,7 +411,7 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Text(
-                                                     getTranslated(context, 'Total Success'),
+                                                      getTranslated(context, 'Total Success'),
                                                       softWrap: true,
                                                       style: TextStyle(fontSize: 12),
                                                       textAlign: TextAlign.left,
@@ -467,7 +457,6 @@ class _RetailerIncomeReportState extends State<RetailerIncomeReport> {
                                                 ),
                                               ),
                                             ),
-
                                           ],
                                         ),
                                       ),

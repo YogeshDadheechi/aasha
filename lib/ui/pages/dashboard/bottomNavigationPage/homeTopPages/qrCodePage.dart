@@ -5,8 +5,10 @@ import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
@@ -15,14 +17,16 @@ import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:ui' as ui;
 
 
 
 
 class QRCodePage extends StatefulWidget {
-  final String qramount;
-  const QRCodePage({Key key, this.qramount}) : super(key: key);
+  final String qramount,status;
+  const QRCodePage({Key key, this.qramount, this.status}) : super(key: key);
 
   @override
   _QRCodePageState createState() => _QRCodePageState();
@@ -40,7 +44,10 @@ class _QRCodePageState extends State<QRCodePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer");
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer",{
+      "amountqr":widget.qramount
+    });
+
     final http.Response response = await http.get(
       url,
       headers: {
@@ -85,7 +92,9 @@ class _QRCodePageState extends State<QRCodePage> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer");
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer",{
+      "amountqr":widget.qramount
+    });
     final http.Response response = await http.get(
       url,
       headers: {
@@ -203,21 +212,43 @@ class _QRCodePageState extends State<QRCodePage> {
 
   }
 
+
+  List<String> imagePaths = [];
+  var scr= new GlobalKey();
+  static GlobalKey previewContainer = new GlobalKey();
+  final _boundaryKey = GlobalKey();
+
+  _onShareData(BuildContext context) async {
+
+    final RenderBox box = context.findRenderObject();
+
+    if (imagePaths.isNotEmpty) {
+      await Share.shareFiles(imagePaths,
+          text: "",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    } else {
+      await Share.share("",
+          subject: "",
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size);
+    }
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     Qrcodestatus();
-
   }
-
 
   @override
   Widget build(BuildContext context) {
     final snackBar = SnackBar(
       content: Text(getTranslated(context, 'QR Code Downloaded'),style: TextStyle(color: Colors.yellowAccent),),
     );
-
+    String pickedFile = imagePaths ==null?"":imagePaths.toString();
+    String trimmedFileName = pickedFile.split("/").last;
     return Material(
       child: Scaffold(
         backgroundColor: TextColor,
@@ -270,20 +301,28 @@ class _QRCodePageState extends State<QRCodePage> {
                   SizedBox(
                     height: 8,
                   ),
-                  Container(
-                    child:  Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(getTranslated(context, 'BY QR CODE')),
-                        Text("\u{20B9}" + widget.qramount,style: TextStyle(fontWeight: FontWeight.bold),),
-                      ],
-                    ),
-                  ),
+                  Visibility(
+                    visible: widget.status == "PRICEBASE" ? false : true,
+                      child: Container(
+                        child:  Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(getTranslated(context, 'BY QR CODE')),
+                            Text("\u{20B9}" + widget.qramount,style: TextStyle(fontWeight: FontWeight.bold),),
+                          ],
+                        ),
+                      ),
+                      replacement: Container(
+                        child: Text("QR CODE",style: TextStyle(fontWeight: FontWeight.bold),),
+                      ),),
                   SizedBox(
                     height: 30,
                   ),
                   Container(
-                    child: mszz == "Create" ? Image.asset('assets/pngImages/qr-code.png',height: 35) :Image.memory(showqr) ,
+                    child: mszz == "Create" ? Image.asset('assets/pngImages/qr-code.png',height: 35) :RepaintBoundary(
+                      key: previewContainer,
+                      child: Image.memory(showqr),
+                    ) ,
                   ),
                   SizedBox(
                     height: 30,
@@ -291,50 +330,95 @@ class _QRCodePageState extends State<QRCodePage> {
                   Visibility(
                     visible: mszz == "Create" ? true : false,
                     child: MainButtonSecodn(
-                      onPressed: () async{
+                        onPressed: () async{
 
-                        setState(() {
-                          generateqrcode();
-                        });
+                          setState(() {
+                            generateqrcode();
+                          });
+                        },
+                        color: SecondaryColor,
+
+                        btnText:Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                                child:Text("Generate QR Code",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                            ),
+                          ],
+                        )
+                    ),),
+                  Visibility(
+                    visible:widget.status == "PRICEBASE" ? false : true ,
+                    child: Container(
+                      margin: EdgeInsets.only(right: 15,left: 5),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          BackButtons(),
+                          TextButtons(
+                            onPressed: ()async{
+
+                              Uint8List bytes = base64.decode(qrcode1);
+                              String dir = (await getApplicationDocumentsDirectory()).path;
+                              String fullPath = '$dir/abc.png';
+                              print("local file full path ${fullPath}");
+                              File file = File(fullPath);
+                              await file.writeAsBytes(bytes);
+                              final result = await ImageGallerySaver.saveImage(bytes);
+                              SnackBar;
+                              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                            },
+                            textButtonStyle: TextStyle(color: SecondaryColor,fontSize: 14),
+                            buttonText: getTranslated(context, 'Download QR Code'),
+                            textButtonText:"" ,
+                          )
+                        ],
+                      ),
+                    ),
+                    replacement:Container(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.all(15),
+                        backgroundColor:SecondaryColor ,
+                        shadowColor:Colors.transparent,),
+                      onPressed:()async{
+
+                        RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
+                        ui.Image image = await boundary.toImage();
+                        final directory = (await getApplicationDocumentsDirectory()).path;
+                        ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+                        Uint8List pngBytes = byteData.buffer.asUint8List();
+                        print(pngBytes);
+                        File imgFile =new File('$directory/ddd.png');
+                        imgFile.writeAsBytes(pngBytes);
+
+                        final result = await ImageGallerySaver.saveImage(pngBytes);
+
+                        final imagePicker = ImagePicker();
+                        final pickedFile = await imagePicker.getImage(
+                          source: ImageSource.gallery,
+                        );
+                        if (pickedFile != null) {
+                          setState(() {
+                            imagePaths.add(pickedFile.path);
+                          });
+                        }
+
+                        _onShareData(context);
+
                       },
-                      color: SecondaryColor,
-
-                      btnText:Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Expanded(
-                              child:Text("Generate QR Code",style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
+                              child: Text("Share QR Code",textAlign: TextAlign.center,style: TextStyle(color: TextColor,fontSize: 18),)
                           ),
                         ],
-                      )
-                  ),),
-                  Container(
-                    margin: EdgeInsets.only(right: 15,left: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        BackButtons(),
-                        TextButtons(
-                          onPressed: ()async{
-
-                            Uint8List bytes = base64.decode(qrcode1);
-                            String dir = (await getApplicationDocumentsDirectory()).path;
-                            String fullPath = '$dir/abc.png';
-                            print("local file full path ${fullPath}");
-                            File file = File(fullPath);
-                            await file.writeAsBytes(bytes);
-                            final result = await ImageGallerySaver.saveImage(bytes);
-                            SnackBar;
-                            ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-                          },
-                          textButtonStyle: TextStyle(color: SecondaryColor,fontSize: 14),
-                          buttonText: getTranslated(context, 'Download QR Code'),
-                          textButtonText:"" ,
-                        )
-                      ],
+                      ),
                     ),
-                  )
+                  ),),
+
 
                 ],
               ),

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -6,7 +9,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/IRCTC/irctcrailway.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/antiVirusSecurity/antiVirusPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookingpage.dart';
-
+import 'package:http/http.dart' as http;
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
 
@@ -34,6 +37,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    servicestacheck();
+
     image1 = Image.asset('assets/pngImages/bus.png', width: 10,);
     image2 = Image.asset('assets/pngImages/Flight.png', width: 32,);
     image3 = Image.asset('assets/pngImages/train.png', width: 64,);
@@ -47,9 +52,9 @@ class _TravelsHotelState extends State<TravelsHotel> {
     image11 = Image.asset('assets/pngImages/sports.png', width: 32,);
     image12 = Image.asset('assets/pngImages/security.png', width: 32,);
     image13 = Image.asset('assets/pngImages/package.png', width: 32,);
-
-
   }
+
+  bool othervisis = true;
 
   @override
   void didChangeDependencies() {
@@ -68,6 +73,48 @@ class _TravelsHotelState extends State<TravelsHotel> {
     precacheImage(image11.image, context);
     precacheImage(image12.image, context);
     precacheImage(image13.image, context);
+
+  }
+
+  Future<void> servicestacheck() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rempermissionshow");
+    final http.Response response = await http.post(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+
+      for(int i =0;i<dataa.length;i++){
+
+        var optname = dataa[i]["servicename"];
+        if(optname == "Other"){
+
+          var status = dataa[i]["status"];
+
+          setState(() {
+            othervisis = status;
+          });
+
+        }
+
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
 
   }
 
@@ -160,13 +207,12 @@ class _TravelsHotelState extends State<TravelsHotel> {
               ),
             ),
           ),
-
           /*Pos & Aadhaar Services================*/
-          Container(
+          Visibility(
+            visible: othervisis,
+            child: Container(
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              color: TextColor,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: TextColor,
             ),
             child: Container(
               padding: EdgeInsets.only(left: 5,right: 5,top: 5,bottom: 10),
@@ -338,9 +384,11 @@ class _TravelsHotelState extends State<TravelsHotel> {
                 ],
               ),
             ),
-          ),
+          ),),
 
-          Container(
+          Visibility(
+            visible: othervisis,
+            child: Container(
             margin: EdgeInsets.only(left: 8, right: 8, top: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
@@ -367,8 +415,8 @@ class _TravelsHotelState extends State<TravelsHotel> {
                       IconButtonInk1(
                         onPressed: (){
                           Navigator.push(
-                              context, MaterialPageRoute(
-                                  builder: (_) => AntiVirusSecurity(),),);
+                            context, MaterialPageRoute(
+                            builder: (_) => AntiVirusSecurity(),),);
 
                         },
                         icon:image12,
@@ -384,7 +432,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
                 ],
               ),
             ),
-          ),
+          ),)
         ],
       ),
     );

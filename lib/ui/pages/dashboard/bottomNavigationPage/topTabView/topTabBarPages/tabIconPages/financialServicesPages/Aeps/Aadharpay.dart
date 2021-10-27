@@ -119,7 +119,6 @@ class _AadharpayState extends State<Aadharpay> {
     });
     return true;
   }
-
   void _getPorts() async {
     _ports = [];
     List<UsbDevice> devices = await UsbSerial.listDevices();
@@ -129,7 +128,6 @@ class _AadharpayState extends State<Aadharpay> {
 
     scnatime();
   }
-
   void scnatime(){
 
 
@@ -140,10 +138,8 @@ class _AadharpayState extends State<Aadharpay> {
       });
     });
   }
-
   static const platform = const MethodChannel('com.aasha/credoPay');
   String _responseFromNativeCode = 'Waiting for Response...';
-
   Future<void> responseFromNativeCode() async  {
     String response = "";
     try {
@@ -183,7 +179,6 @@ class _AadharpayState extends State<Aadharpay> {
 
     });
   }
-
   Future<void> aadhapaycash(var captures, var cardnum, String otp) async {
 
     final storage = new FlutterSecureStorage();
@@ -303,14 +298,11 @@ class _AadharpayState extends State<Aadharpay> {
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
     });
-
     _getPorts();
-
   }
 
 
   void funt(){
-
     setState(() {
       consumername.text = widget.aadhrnum;
       aadharnum.text = widget.aadhrnum;
@@ -1029,8 +1021,7 @@ class _AadharpayState extends State<Aadharpay> {
                               color: PrimaryColor.withOpacity(0.08),
                               blurRadius: .5,
                               spreadRadius: 1,
-                              offset:
-                              Offset(.0, .0), // shadow direction: bottom right
+                              offset: Offset(.0,.0), // shadow direction: bottom right
                             )
                           ],
                         ),
@@ -1039,7 +1030,6 @@ class _AadharpayState extends State<Aadharpay> {
                           child: Column(
                             children: [
                               Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
-
                             ],
                           ),
                         ),
@@ -1051,7 +1041,6 @@ class _AadharpayState extends State<Aadharpay> {
                           child: LinearProgressIndicator(
                             color: SecondaryColor,
                             backgroundColor: PrimaryColor.withOpacity(0.4),
-
                           ),
                         ),
                       ),
@@ -1084,8 +1073,6 @@ class _AadharpayState extends State<Aadharpay> {
                             ],
                           ),
                           Icon(Icons.check_circle,color: Colors.green,),
-
-
                         ],
                       ),
                     ),

@@ -218,7 +218,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
             });
 
-
       });
 
       print(response);
@@ -406,7 +405,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
       throw Exception('Failed');
     }
   }
-
 
   final LocalAuthentication auth = LocalAuthentication();
   bool _canCheckBiometrics;

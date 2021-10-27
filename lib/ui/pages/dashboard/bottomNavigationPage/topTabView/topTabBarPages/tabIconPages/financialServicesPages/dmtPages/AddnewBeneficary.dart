@@ -734,17 +734,9 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String val){
 
-                      if(val.length > 3){
-
-                        setState(() {
-                          accnovis = true;
-                        });
-                      }else{
-
-                        setState(() {
-                          accnovis = false;
-                        });
-                      }
+                      setState(() {
+                        accnovis = true;
+                      });
                     },
                     validator: (value) {
                       if (value == null || value.isEmpty) {

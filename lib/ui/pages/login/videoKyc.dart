@@ -226,7 +226,7 @@ class _VideoKycState extends State<VideoKyc> {
             "Content-Type": "application/json",
             "Accept": "application/json",
           },
-          body: body).timeout(Duration(seconds: 10), onTimeout: () {
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
 
         setState(() {
           _isloading3 = false;
@@ -314,7 +314,7 @@ class _VideoKycState extends State<VideoKyc> {
             "Content-Type": "application/json",
             "Accept": "application/json",
           },
-          body: body).timeout(Duration(seconds: 10), onTimeout: () {
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
 
         setState(() {
           _isloading3 = false;

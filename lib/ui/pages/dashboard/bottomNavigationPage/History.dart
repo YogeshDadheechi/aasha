@@ -16,6 +16,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Possreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/walletUnloadHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
 
 import 'homeTopPages/paymentOptions.dart';
@@ -756,7 +757,7 @@ class _HistoryState extends State<History> {
                                       top: -2,
                                       bottom: 0,
                                       child: Icon(
-                                        Icons.verified_rounded,
+                                        Icons.account_balance_wallet,
                                         color: Colors.orange,
                                         size: 32,
                                       ))
@@ -767,7 +768,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              getTranslated(context, 'Digital Gift Card'),
+                              "Wallet Unload \n Report",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -796,14 +797,14 @@ class _HistoryState extends State<History> {
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => CashDepositeHistoryPage())):
                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => HotelbookHistoryPage())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => Possreport())):
-                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => giftcardhistory())):
+                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
                   Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => ManageAccounts())
                   );
 
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? "Poss Report" : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? "Wallet Unload \n Report" : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? "Poss Report" : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

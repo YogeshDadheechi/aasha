@@ -346,12 +346,12 @@ bool tttF = false;
       ],
     )
           :ListView.builder(
-        controller: _controllerList,
-        shrinkWrap: true,
-        scrollDirection: Axis.vertical,
-        itemCount:recentTenList.length == null ? 1 : recentTenList.length,
-        itemBuilder: (BuildContext context, int index) {
-          return Column(
+           controller: _controllerList,
+           shrinkWrap: true,
+           scrollDirection: Axis.vertical,
+           itemCount:recentTenList.length == null ? 1 : recentTenList.length,
+           itemBuilder: (BuildContext context, int index) {
+           return Column(
             children: [
               Container(
                 decoration: BoxDecoration(
@@ -469,8 +469,7 @@ bool tttF = false;
                                 alignment: Alignment.center,
                                 child: Column(
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                    Text(getTranslated(context, 'Amount'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     Text(recentTenList[index]["Amount"].toString(),style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],

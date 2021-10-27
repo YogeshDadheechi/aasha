@@ -199,24 +199,30 @@ class _DealerDayBookState extends State<DealerDayBook> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var report1 = data["Report"];
-      var dayOld = report1["DayBook_Old"];
 
-      if(dayOld == null){
+      for(var i=0;i<report1.length; i++){
+
+        var dayOld = report1["DayBook_Old"];
+        var dayLive = report1["DayBookLive"];
+
+        if(dayLive == null){
+
+          setState(() {
+            inforeport = dayOld;
+          });
+
+        }else{
+
+          setState(() {
+
+            inforeport = dayLive;
 
 
-      }else{
+          });
 
-        setState(() {
-
-          inforeport = dayOld;
-
-
-
-        });
+        }
 
       }
-
-
 
     } else {
       throw Exception('Failed to load themes');

@@ -762,7 +762,7 @@ class _MobileRechargeState extends State<MobileRecharge>
 
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+            content: Text("Recharge Submit Successfully. Please Check Your History.",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);

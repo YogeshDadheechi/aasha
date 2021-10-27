@@ -93,7 +93,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
       var regimg = data["Registractioncertificatepath"];
 
 
-      var bytes = utf8.encode("http://test.vastwebindia.com/" + panimg);
+      var bytes = utf8.encode("https://test.vastwebindia.com/" + panimg);
       var base64Str = base64.encode(bytes);
       print("reee : $base64Str");
 
@@ -432,7 +432,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("http://test.vastwebindia.com/" + checkPanPath1),)
+                        image: NetworkImage("https://test.vastwebindia.com/" + checkPanPath1),)
 
                     ),
 
@@ -505,7 +505,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                           width: 290,
                           height: 200,
                           fit: BoxFit.fill,
-                          image: NetworkImage("http://test.vastwebindia.com/" + checkregicer),)
+                          image: NetworkImage("https://test.vastwebindia.com/" + checkregicer),)
 
                     ),
 

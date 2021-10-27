@@ -182,7 +182,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image: NetworkImage(
-                                            "http://test.vastwebindia.com/" + dpPicture,scale: 1),
+                                            "https://test.vastwebindia.com/" + dpPicture,scale: 1),
                                       ),
                                     ),
 

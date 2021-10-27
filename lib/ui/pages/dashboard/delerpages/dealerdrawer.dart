@@ -170,7 +170,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image: NetworkImage(
-                                            "http://test.vastwebindia.com/" + dealerDpPicture,scale: 1),
+                                            "https://test.vastwebindia.com/" + dealerDpPicture,scale: 1),
                                       ),
                                     ),
 

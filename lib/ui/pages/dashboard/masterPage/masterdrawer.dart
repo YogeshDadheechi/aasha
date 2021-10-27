@@ -156,7 +156,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image:masterDpPicture== "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",): NetworkImage(
-                                            "http://test.vastwebindia.com/" + masterDpPicture,scale: 1),
+                                            "https://test.vastwebindia.com/" + masterDpPicture,scale: 1),
                                       ),
                                     ),
 

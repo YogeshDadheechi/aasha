@@ -1227,7 +1227,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 height: 170,
                                 fit: BoxFit.fill,
                                 image: NetworkImage(
-                                    "http://test.vastwebindia.com/" +
+                                    "https://test.vastwebindia.com/" +
                                         checkAadharFrontPath1),
                               ),
                             ),
@@ -1266,7 +1266,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 height: 170,
                                 fit: BoxFit.fill,
                                 image: NetworkImage(
-                                    "http://test.vastwebindia.com/" +
+                                    "https://test.vastwebindia.com/" +
                                         checkAadharbackpath1),
                               ),
                             ),
@@ -1556,7 +1556,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "http://test.vastwebindia.com/" +
+                            "https://test.vastwebindia.com/" +
                                 checkPanPath1),
                       )
                           : viewType == getTranslated(context, 'Selfie View')
@@ -1565,7 +1565,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "http://test.vastwebindia.com/" +
+                            "https://test.vastwebindia.com/" +
                                 checkSelfieShop1),
                       )
                           : viewType == getTranslated(context, 'View Gst pic')
@@ -1574,7 +1574,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "http://test.vastwebindia.com/" +
+                            "https://test.vastwebindia.com/" +
                                 checkRegisterPath1),
                       )
                           : viewType == getTranslated(context, 'View Service Agreement')
@@ -1583,7 +1583,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "http://test.vastwebindia.com/" +
+                            "https://test.vastwebindia.com/" +
                                 checkServiceAgrementPath1),
                       )
                           : Image(
@@ -2246,7 +2246,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               height: 80,
                                               width: 80,
                                               fit: BoxFit.cover,
-                                              image: NetworkImage("http://test.vastwebindia.com/" + retailerPhoto1),
+                                              image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
                                             ),
                                           ),
                                           Positioned(

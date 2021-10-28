@@ -429,7 +429,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                                   )),
                               Container(
                                   alignment: Alignment.centerRight,
-                                  child: gst.length <1 ? DoteLoader(): Text(gst,
+                                  child: Text(gst== null ?"No Data Found": gst,
                                     style: TextStyle(fontSize: 17),
                                     textAlign: TextAlign.right,
                                   ))

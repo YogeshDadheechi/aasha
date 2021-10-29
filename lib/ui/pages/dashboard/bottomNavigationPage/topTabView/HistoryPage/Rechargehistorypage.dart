@@ -47,7 +47,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
   DateTime selectedDate = DateTime.now();
   DateTime selectedDate2 = DateTime.now();
 
-
   TextEditingController _rechanumber = TextEditingController();
   TextEditingController disposecomm = TextEditingController();
 
@@ -296,7 +295,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
     }
   }
 
-
   Future<void> heavyRequest(String optName,String optNumber) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -361,7 +359,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
       throw Exception('Failed');
     }
   }
-
 
   bool _validate = false;
 
@@ -501,9 +498,9 @@ class _RechargehistoryState extends State<Rechargehistory> {
           ),
           body: Column(
             children: [
-            Container(
-            color: TextColor,
-            child: Column(
+              Container(
+              color: TextColor,
+              child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
@@ -600,7 +597,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                   },
                                 ),
                               ),
-
                             ],
                           ),
                           )),
@@ -616,20 +612,15 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               child: Container(
                                   width: 40,
                                   height: 40,
-                                  decoration: BoxDecoration(
-                                      border: Border.all(width: 2,color: SecondaryColor),
-                                      borderRadius: BorderRadius.circular(3)
-                                  ),
+                                  decoration: BoxDecoration(border: Border.all(width: 2,color: SecondaryColor), borderRadius: BorderRadius.circular(3)),
                                   margin: EdgeInsets.only(left: 6),
                                   child: TextButton(
-
                                     onPressed: (){
                                       setState(() {
                                         filtervisi = true;
                                         upiconvis = true;
                                         downiconvis = false;
                                       });
-
                                     },
                                     child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
                                   )
@@ -655,8 +646,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                               downiconvis = true;
                                             });
 
-
-
                                           },
                                           child:Transform.rotate(
                                             angle:3.15,
@@ -668,6 +657,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                       )
                                   )),
                             ),
+
                             Container(
                               decoration: BoxDecoration(
 
@@ -835,8 +825,8 @@ class _RechargehistoryState extends State<Rechargehistory> {
                           scrollDirection: Axis.vertical,
                           itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                           itemBuilder: (BuildContext context, int index) {
-                            return (index == items.length ) ?
-                            originalItems.length > 20 ? Container(
+                            if ((index == items.length )) {
+                              return originalItems.length > 20 ? Container(
                               margin: EdgeInsets.only(left: 0,right: 0,top: 20),
                               color: SecondaryColor,
                               child: FlatButton(
@@ -855,8 +845,9 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               ),
                             ) :Container(
                               child: Text(""),
-                            ):
-                            Container(
+                            );
+                            } else {
+                              return Container(
                               margin: EdgeInsets.only(top: 10),
                               padding: EdgeInsets.all(3),
                               decoration: BoxDecoration(
@@ -1057,7 +1048,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
                                               ],
                                             ),
-                                            Visibility(
+                                            /*Visibility(
                                               visible: items[index]["Operator_name"] == "Sun Direct" && items[index]["Status"] == "SUCCESS"?true:false,
                                               child: Row(
                                                 crossAxisAlignment:CrossAxisAlignment.start,
@@ -1094,7 +1085,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
                                                 ],
                                               ),
-                                            ),
+                                            ),*/
                                           ],
                                         ),
                                       ),
@@ -1157,7 +1148,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                 ),
                                                               ),
                                                             ),
-
                                                           ],
                                                         ),
                                                         Container(
@@ -1261,6 +1251,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                 ),
                               ),
                             );
+                            }
                           },
                         ),
                       ),

@@ -1016,8 +1016,7 @@ class _State extends State<LoginPage> {
                               Expanded(
                                 child: Container(
                                     height: 50,
-                                    margin: EdgeInsets.only(left: 10,
-                                        right: 10),
+                                    margin: EdgeInsets.only(left: 10, right: 10),
                                     child: OutlinedButton(
                                       style: OutlinedButton.styleFrom(
                                         padding: EdgeInsets.all(0),
@@ -1025,6 +1024,7 @@ class _State extends State<LoginPage> {
                                         shadowColor: Colors.transparent,
                                       ),
                                       onPressed:nameController.text == null ? (){}: () async {
+
                                         if(nameController.text == "" || nameController.text == "0") {
                                           setState(() {
                                             _validate = true;
@@ -1066,31 +1066,27 @@ class _State extends State<LoginPage> {
                                           String remmmva = showvalue.toString();
 
                                           setState(() {
-
                                             if(remmmva == "true"){
 
                                               prefs.setString('emailidd', nameController.text);
                                               prefs.setString('passwordd', passwordController.text);
                                               prefs.setString('remem', remmmva);
-                                            }else{
 
+                                            }else{
                                               setState(() {
                                                 prefs.setString('remem', remmmva);
                                               });
                                             }
-
                                           });
 
-                                          OTPCheck(
-                                              nameController.text, passwordController.text);
+                                          OTPCheck(nameController.text, passwordController.text);
                                         }
+
                                       },
-                                      child: _isloading
-                                          ? Center(child: SizedBox(
-                                        height: 20,
-                                        child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                      ),)
-                                          :Text(getTranslated(context, 'Login'),
+                                      child: _isloading ? Center(child: SizedBox(
+                                           height: 20,
+                                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                      ),) :Text(getTranslated(context, 'Login'),
                                           style: TextStyle(
                                             color: TextColor,
                                             fontWeight: FontWeight.bold,

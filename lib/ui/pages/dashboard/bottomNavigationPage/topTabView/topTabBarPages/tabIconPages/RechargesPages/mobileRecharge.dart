@@ -988,13 +988,12 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               optcode = operatorlisr[index]["OPtCode"];
                                               optcode2 = operatorlisr[index]["OPtCode"];
 
-                                              if (operator == "Idea" ||
-                                                  operator == "Airtel" ||
-                                                  operator == "Vodafone") {
+                                              if (operator == "Idea" || operator == "Airtel" || operator == "Vodafone") {
                                                 setState(() {
                                                   _isloading2 = true;
                                                 });
                                                 bestplan(operator, controller.text);
+
                                               } else {
                                                 setState(() {
                                                   _isloading2 = true;
@@ -1038,9 +1037,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                               optcode = operatorlisr[index]["OPtCode"];
                                               optcode2 = operatorlisr[index]["OPtCode"];
 
-                                              if (operator == "Idea" ||
-                                                  operator == "Airtel" ||
-                                                  operator == "Vodafone") {
+                                              if (operator == "Idea" || operator == "Airtel" || operator == "Vodafone") {
                                                 setState(() {
                                                   _isloading2 = true;
                                                 });
@@ -1187,13 +1184,10 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
-
                                             setState(() {
                                               circle = statesList[index]["State Name"];
-                                              circle2 = statesList[index]["State Name"];
                                               Navigator.of(context).pop();
                                             });
-
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
@@ -1221,10 +1215,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
-
                                             setState(() {
                                               circle = statesList[index]["State Name"];
-                                              circle2 = statesList[index]["State Name"];
                                               _textController.clear();
                                               Navigator.of(context).pop();
                                             });
@@ -2593,10 +2585,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                   child: Container(
                                                     margin: EdgeInsets.all(10),
                                                     child: OutlineButton(
-                                                      onPressed:
-                                                      isbuttondis2 == false
-                                                          ? null
-                                                          : operatordialog,
+                                                      onPressed: isbuttondis2 == false ? null : operatordialog,
                                                       shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4)),
                                                       splashColor:
                                                       Colors.transparent,
@@ -2677,14 +2666,12 @@ class _MobileRechargeState extends State<MobileRecharge>
                                             height: 10,
                                           ),
                                           Container(
-                                            margin: EdgeInsets.only(
-                                                left: 10, right: 10),
+                                            margin: EdgeInsets.only(left: 10, right: 10),
                                             child: TextFormField(
                                               inputFormatters: [FilteringTextInputFormatter.allow(RegExp("[0-9]")),],
                                               enabled: amntedit2,
                                               controller: postamntcontroller,
-                                              keyboardType:
-                                              TextInputType.number,
+                                              keyboardType: TextInputType.number,
                                               decoration: InputDecoration(
                                                 contentPadding: EdgeInsets.only(top: 18,bottom: 18,left: 10),
                                                 disabledBorder:
@@ -2742,6 +2729,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                           shadowColor: Colors.transparent,
                                                         ),
                                                         onPressed: _isButtonDisabled2 == false ? null : () async {
+
                                                           setState(() {
                                                                 _isloading4 = true;
                                                               });
@@ -2773,7 +2761,6 @@ class _MobileRechargeState extends State<MobileRecharge>
 
                                                           }
 
-
                                                           showDialog(context: context, builder: (BuildContextcontext) {
                                                                 return CustomDialogWidget(
                                                                   buttonText: getTranslated(context, 'Pay Now'),
@@ -2789,8 +2776,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                   buttonText1:getTranslated(context, 'Cancel'),
                                                                   buttonColor1: PrimaryColor,
                                                                   buttonColor: SecondaryColor,
-                                                                  onpress2:
-                                                                      () {
+                                                                  onpress2: () {
                                                                     Navigator.of(context).pop();
                                                                     rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                   },
@@ -2798,7 +2784,6 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                                     setState(() {
                                                                       _isloading4 = false;
                                                                     });
-
                                                                     Navigator.of(context).pop();
                                                                   },
                                                                 );
@@ -2806,7 +2791,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                         },
                                                         child: _isloading4
                                                             ? Center(
-                                                          child: SizedBox(
+                                                            child: SizedBox(
                                                             height: 20,
                                                             child: LinearProgressIndicator(
                                                               backgroundColor: PrimaryColor,
@@ -2814,10 +2799,8 @@ class _MobileRechargeState extends State<MobileRecharge>
                                                             ),
                                                           ),
                                                         )
-                                                            : Text(
-                                                          getTranslated(context, 'Pay'),
-                                                          style:
-                                                          TextStyle(color: Colors.white,
+                                                            : Text(getTranslated(context, 'Pay'),
+                                                          style: TextStyle(color: Colors.white,
                                                             fontWeight: FontWeight.bold,
                                                             fontSize: 18,
                                                           ),
@@ -2833,6 +2816,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                                       ),
                                     ),
                                   ),
+
                                 ],
                               ),
                             ),
@@ -2842,6 +2826,7 @@ class _MobileRechargeState extends State<MobileRecharge>
                     ],
                   ),
                 ),
+
               ],
             ),
           ),

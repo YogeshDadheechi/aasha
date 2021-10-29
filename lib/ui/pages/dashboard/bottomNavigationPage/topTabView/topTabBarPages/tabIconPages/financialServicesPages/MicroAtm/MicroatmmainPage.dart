@@ -277,7 +277,12 @@ class _MatmMainPageState extends State<MatmMainPage> {
                 Container(
                   padding: EdgeInsets.only(top: 15,bottom: 15,),
                   decoration: BoxDecoration(
-                    color:PrimaryColor.withOpacity(0.9),),
+                    gradient: LinearGradient(
+                      colors: [const Color(0xFFda0828),const Color(0xff141414),],
+                      begin: FractionalOffset.centerLeft,
+                      end: FractionalOffset.bottomRight,
+                      tileMode: TileMode.clamp
+                    )),
                   child:Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -379,7 +384,8 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: Text(getTranslated(context, '2matm'),textAlign: TextAlign.justify,),
                 ),
-                SizedBox(height: 20,),
+                SizedBox(
+                  height: 20,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
                   child: Row(
@@ -394,7 +400,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             onPressed:btnclick == false ? null :()async{
 
                             int amnt = int.parse(amount.text);
-
                             if(amount.text == "" || amnt <= 200 || amnt >10001){
 
                               setState(() {
@@ -407,9 +412,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
                               var uuid = Uuid();
                               trnsidd = uuid.v1().substring(0, 16);
-
                               final prefs = await SharedPreferences.getInstance();
-
                               var hu = IpHelper().getconnectivity();
                               var hdddu = IpHelper().getLocalIpAddress();
 
@@ -430,14 +433,11 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                   address = "null";
                                   postcode = "null";
                                 });
-
                               }
-
                               setState(() {
                                 _isloading = true;
                                 btnclick = false;
                               });
-
                               Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
                             }
                           },
@@ -498,7 +498,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
                     )
                   ],
                 )
-
               ],
             ),
           ),

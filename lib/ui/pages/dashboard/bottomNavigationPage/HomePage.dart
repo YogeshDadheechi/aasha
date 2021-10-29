@@ -383,7 +383,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           width: MediaQuery.of(context).size.width,
                                           margin: new EdgeInsets.symmetric(horizontal: 5.0),
                                           decoration: new BoxDecoration(
-                                              color: SecondaryColor.withOpacity(0.5),
+                                              color: SecondaryColor,
                                               borderRadius: BorderRadius.circular(3)
                                           ),
                                           child: Row(
@@ -434,11 +434,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                           topRight: Radius.circular(8.0),
                                           topLeft: Radius.circular(8.0),
                                         ),
-                                        color: secondTap
-                                            ? Colors.transparent
-                                            : lastTap
-                                            ? Colors.transparent
-                                            : PrimaryColor,
+                                        color: secondTap ? Colors.transparent : lastTap ? Colors.transparent : PrimaryColor,
                                       ),
                                       child: FlatButton(
                                         onPressed: () {
@@ -509,6 +505,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     ),
                                   ),
                                 ),),
+
                                 Visibility(
                                   visible: travelserser,
                                     child: Expanded(
@@ -517,9 +514,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                       topRight: Radius.circular(8.0),
                                       topLeft: Radius.circular(8.0),
                                     ),
-                                      color: lastTap
-                                          ? PrimaryColor
-                                          : Colors.transparent,
+                                      color: lastTap ? PrimaryColor : Colors.transparent,
                                     ),
                                     child: FlatButton(
                                       onPressed: () {

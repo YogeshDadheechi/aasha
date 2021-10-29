@@ -21,8 +21,6 @@ class RecentHistory extends StatefulWidget {
 
 class _RecentHistoryState extends State<RecentHistory> {
 
-
-
   int selectedIndex = 0;
   static List _widgetOptions = [
     Top10WidgetShow(),
@@ -120,6 +118,7 @@ class _RecentHistoryState extends State<RecentHistory> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
@@ -263,17 +262,11 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
 
   Future<void> recentTen(String amount) async {
 
-
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
-
     String token = a;
-
     var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
-
-
-
     });
     final http.Response response = await http.get(
       uri,
@@ -285,24 +278,12 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
     print(response);
 
     if (response.statusCode == 200) {
-
-
-
       var data1 = json.decode(response.body);
-
       setState(() {
         recentTenList = data1;
-
       });
-
-
     }
-
-
     else {
-
-
-
       throw Exception('Failed to load data from internet');
     }
   }
@@ -311,14 +292,12 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
     String alfa = "10";
     recentTen(alfa);
-
   }
 
 
-bool tttF = false;
+   bool tttF = false;
 
   @override
   Widget build(BuildContext context) {
@@ -327,13 +306,11 @@ bool tttF = false;
           if(recentTenList.length == 0){
             tttF = true;
           }
-
           else{
             setState(() {
               tttF = false;
             });
           }
-
         });
 
 
@@ -360,15 +337,13 @@ bool tttF = false;
                       color: PrimaryColor.withOpacity(0.08),
                       blurRadius: .5,
                       spreadRadius: 1,
-                      offset:
-                      Offset(.0, .0), // shadow direction: bottom right
+                      offset: Offset(.0, .0), // shadow direction: bottom right
                     )
                   ],
                 ),
                 margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
                 child: Container(
-                  margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                      top: 0.5,bottom: 0.5),
+                  margin: EdgeInsets.only(left: 0.5,right: 0.5, top: 0.5,bottom: 0.5),
                   child: Container(
                     color:Colors.white.withOpacity(0.5),
                     padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
@@ -379,6 +354,7 @@ bool tttF = false;
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
+
                             Expanded(
                               child: Container(
                                 margin: EdgeInsets.only(bottom: 5),
@@ -497,11 +473,13 @@ bool tttF = false;
                                 ),
                               ),
                             )
+
                           ],
                         ),
                         Container(
                           child:Column(
                             children: [
+
                               CustomerInfo1(
                                 firstText:getTranslated(context, 'Description'),
                                 secondText: recentTenList[index]["Description"],
@@ -517,12 +495,11 @@ bool tttF = false;
                               Container(
                                 height: 1,
                                 color: PrimaryColor.withOpacity(0.1),
-                              ),
+                              )
 
                             ],
                           ),
                         ),
-
                         Container(
                           height: 1,
                           color: PrimaryColor.withOpacity(0.1),
@@ -530,6 +507,7 @@ bool tttF = false;
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
+
                             Expanded(
                               child: Container(
                                 margin: EdgeInsets.only(bottom: 5),
@@ -544,7 +522,7 @@ bool tttF = false;
                                         children: [
                                           Text(
                                             getTranslated(context, 'Pre')+
-                                            " \u{20B9}",
+                                            "\u{20B9}",
                                             softWrap: true,
                                             style: TextStyle(fontSize: 12),
                                             textAlign: TextAlign.left,
@@ -593,9 +571,11 @@ bool tttF = false;
                                 color: Colors.black12,
                               ),
                             ),
+
                             recentTenList[index]["Cr"] == 0.00 && recentTenList[index]["Dr"] == 0.00 ?
-                               Text("") : Expanded(
-                              child: Container(
+
+                             Text("") : Expanded(
+                                child: Container(
                                 alignment: Alignment.center,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -603,7 +583,6 @@ bool tttF = false;
                                     recentTenList[index]["Dr"] == 0.00 ? Text(
                                       getTranslated(context, 'Credit')+
                                       " \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit') + " \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                    /* Text("DR \u{20B9}",style: TextStyle(fontSize: 12),),*/
                                     SizedBox(height: 1,),
                                     recentTenList[index]["Dr"] ==  0.00 ?Text("\u{20B9} " + recentTenList[index]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + recentTenList[index]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
                                   ],

@@ -764,8 +764,12 @@ class _MobileRechargeState extends State<MobileRecharge>
             backgroundColor: Colors.greenAccent,
             content: Text("Recharge Submit Successfully. Please Check Your History.",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
-
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => Dashboard()));
         });
       });
 

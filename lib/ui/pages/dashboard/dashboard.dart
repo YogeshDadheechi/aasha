@@ -357,11 +357,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
-      headers: {
+      headers:{
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
@@ -388,10 +387,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       if(status == "NOTOTP"){
 
         authtask();
+
       }else{
 
         Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => OTPTEST()));
+            context,
+            MaterialPageRoute(builder: (context) => OTPTEST()));
 
       }
 
@@ -496,7 +497,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       }
       else{
         blTest=false;
-
       }
       if(posBalance.length  < 1){
         blTest1 = true;

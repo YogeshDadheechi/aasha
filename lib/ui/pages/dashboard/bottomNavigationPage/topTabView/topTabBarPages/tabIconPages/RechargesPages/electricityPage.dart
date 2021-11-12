@@ -259,7 +259,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   onpress: (){
                     Navigator.of(context).pop();},
                 );
-
               });
         }
 
@@ -925,7 +924,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                         child: TextField(
                           onChanged: (value) {
                             setStatee(() {
-
                             });
                           },
                           controller: _textController,
@@ -1564,7 +1562,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
   }
 
   getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 
       setState(() {

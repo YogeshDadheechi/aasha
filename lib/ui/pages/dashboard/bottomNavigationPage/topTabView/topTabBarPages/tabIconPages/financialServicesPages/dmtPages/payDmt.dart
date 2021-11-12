@@ -1283,7 +1283,7 @@ class _DmtPayState extends State<DmtPay> {
   }
 
   getCurrentLocation3() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

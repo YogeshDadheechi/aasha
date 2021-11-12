@@ -738,9 +738,7 @@ class _State extends State<LoginPage> {
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/ForgotPassword");
     Map map = {
       "Email":email,
-
     };
-
     String body = json.encode(map);
 
     final http.Response response = await http.post(
@@ -748,7 +746,6 @@ class _State extends State<LoginPage> {
       headers: {
         "Content-type": "application/json",
         "Accept": "application/json",
-
       },
       body: body,
     ).timeout(Duration(seconds: 15), onTimeout: (){
@@ -1179,7 +1176,7 @@ class _State extends State<LoginPage> {
   }
 
   getCurrentLocation3() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
         _currentPosition = position;

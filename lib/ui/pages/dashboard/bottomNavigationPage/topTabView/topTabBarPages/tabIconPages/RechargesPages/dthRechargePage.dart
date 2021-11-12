@@ -857,7 +857,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
   }
 
   getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 
       setState(() {

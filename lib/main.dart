@@ -326,8 +326,8 @@ class _permissionsState extends State<permissions> {
 
         if(role == "Retailer") {
 
-          Navigator.push(
-              context, MaterialPageRoute(builder: (context) => Dashboard()));
+          Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
         }else if (role == "Dealer"){
 
           Navigator.push(context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
@@ -335,6 +335,7 @@ class _permissionsState extends State<permissions> {
         else if (role == "master"){
 
           Navigator.push(context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
         }
       }
 
@@ -458,12 +459,13 @@ class _permissionsState extends State<permissions> {
       }
     } on SocketException catch (_) {
 
-      Navigator.pushReplacement(context,
-          MaterialPageRoute(builder: (context) => DataConnectionLost()));
-
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DataConnectionLost()));
 
     }
   }
+
+
+
 
   var  aadad;
   String frmDate;
@@ -488,7 +490,6 @@ class _permissionsState extends State<permissions> {
     debugPrint(datetoken);
     debugPrint(dateNow);
 
-
     if(datetoken == dateNow){
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
@@ -502,7 +503,6 @@ class _permissionsState extends State<permissions> {
     }
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -510,8 +510,6 @@ class _permissionsState extends State<permissions> {
     SessionOut();
     dataconnection();
     checkversion();
-
-
   }
   @override
 
@@ -651,10 +649,11 @@ class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTic
       final result = await InternetAddress.lookup('example.com');
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
 
-        /* Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) => Dashboard()));*/
+        /* Navigator.pushReplacement(context,MaterialPageRoute(builder: (context) => Dashboard()));*/
+
         Navigator.pushReplacement(context,
             MaterialPageRoute(builder: (context) => permissions()));
+
       }
     } on SocketException catch (_) {
 

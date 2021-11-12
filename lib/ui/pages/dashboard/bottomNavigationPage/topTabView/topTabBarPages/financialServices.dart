@@ -354,6 +354,64 @@ class _FinancialServicesState extends State<FinancialServices> {
 
   }
 
+  Future<void> impsstatuscheck() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/DMTStatusCheck");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var status = dataa["Response"];
+      var msz = dataa["Message"];
+
+      if(status == "Success"){
+
+        Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => MoneyTransferPage()));
+
+      }else if(status == "BOTHNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "DMT",)));
+
+      } else if(status == "NOTOK"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "DMT",)));
+
+
+      }else if (status == "ALLNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "DMT",)));
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
   Future<void> aepsactiviation() async {
 
     final storage = new FlutterSecureStorage();
@@ -515,9 +573,11 @@ class _FinancialServicesState extends State<FinancialServices> {
                         Expanded(
                           child: IconButtonInk1(
                             onPressed: () {
-                              Navigator.push(
+
+                              impsstatuscheck();
+                              /*Navigator.push(
                                   context,
-                                  MaterialPageRoute(builder: (_) => MoneyTransferPage()));
+                                  MaterialPageRoute(builder: (_) => MoneyTransferPage()));*/
                             },
                             icon:image1,
                             colors: Colors.white,

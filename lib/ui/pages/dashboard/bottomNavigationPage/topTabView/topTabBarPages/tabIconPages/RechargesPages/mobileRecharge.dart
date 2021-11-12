@@ -94,7 +94,7 @@ class _MobileRechargeState extends State<MobileRecharge>
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 7), onTimeout: () {
+    ).timeout(const Duration(seconds: 15), onTimeout: () {
       setState(() {
         _isloading = false;
       });
@@ -145,7 +145,6 @@ class _MobileRechargeState extends State<MobileRecharge>
       circle;
     });
   }
-
   /*Future<void> Checkcircle2(String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -204,7 +203,6 @@ class _MobileRechargeState extends State<MobileRecharge>
       circle;
     });
   }*/
-
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -824,7 +822,6 @@ class _MobileRechargeState extends State<MobileRecharge>
     } catch (e) {}
   }
 
-
   final LocalAuthentication auth = LocalAuthentication();
 
   bool _canCheckBiometrics;
@@ -1190,8 +1187,9 @@ class _MobileRechargeState extends State<MobileRecharge>
                                           onPressed: (){
                                             setState(() {
                                               circle = statesList[index]["State Name"];
-                                              Navigator.of(context).pop();
+                                              circle2 = statesList[index]["State Name"];
                                             });
+                                            Navigator.of(context).pop();
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
@@ -1221,9 +1219,10 @@ class _MobileRechargeState extends State<MobileRecharge>
                                           onPressed: (){
                                             setState(() {
                                               circle = statesList[index]["State Name"];
+                                              circle2 = statesList[index]["State Name"];
                                               _textController.clear();
-                                              Navigator.of(context).pop();
                                             });
+                                            Navigator.of(context).pop();
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
@@ -2889,7 +2888,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   }
 
   getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.lowest)
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 
       setState(() {

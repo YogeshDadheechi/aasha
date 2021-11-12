@@ -279,9 +279,7 @@ class _CreateUserState extends State<CreateUser> {
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
@@ -306,9 +304,8 @@ class _CreateUserState extends State<CreateUser> {
                 icon: Icons.check_circle,
                 onpress: (){
 
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
+                   Navigator.pushReplacement(
+                      context, MaterialPageRoute(
                           builder: (context) => DealermaninDashboard()));
 
                 },
@@ -333,12 +330,9 @@ class _CreateUserState extends State<CreateUser> {
                   setState(() {
                     _isloading = false;
                   });
-
                   Navigator.of(context).pop();},
               );
-
             });
-
       }
 
     } else {

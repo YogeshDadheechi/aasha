@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
@@ -49,9 +50,7 @@ class _DealerListState extends State<DealerList> {
   String newAmount = "";
   String retailerMobile = "";
 
-
-
-
+  String dealerUser = "";
 
 
 
@@ -142,11 +141,6 @@ class _DealerListState extends State<DealerList> {
       throw Exception('Failed to load themes');
     }
   }
-
-
-
-
-
 
   Future<void> _launched;
   bool notLaunchUrl = false;
@@ -565,8 +559,7 @@ class _DealerListState extends State<DealerList> {
                         child: Column(
                           children: [
                             Container(
-                              height: 40,
-                              margin: EdgeInsets.only(bottom: 10,top: 5),
+                              margin: EdgeInsets.only(top: 5),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(50),
                                   border: Border.all(width: 1, color: Colors.green)),
@@ -642,6 +635,8 @@ class _DealerListState extends State<DealerList> {
                                               ),
                                             ],
                                           ),
+
+
                                         ],
                                       ),
                                       dealerlist[index]["Status"] == "Y" ?
@@ -667,9 +662,60 @@ class _DealerListState extends State<DealerList> {
                                         child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                         ),
                                       ),
+
+                                      Container(
+                                        width: 10,
+                                        height: 10,
+                                        child : MainButtonSecodn(
+                                            onPressed: () {
+
+                                              setState(() {
+
+                                                dealerUser = dealerlist[index]["UserID"].toString();
+
+                                                dealeInRetailerList(dealerUser);
+                                              });
+
+
+                                            },
+                                            color: SecondaryColor,
+                                            btnText:Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Expanded(
+                                                    child:
+                                                    Text("Show Retailers",textAlign: TextAlign.center,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: TextColor),)
+                                                ),
+                                              ],
+                                            )
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
+                              ),
+                            ),
+                            Container(
+                              child : MainButtonSecodn(
+                                  onPressed: () {
+
+                                    setState(() {
+
+                                      dealerUser = dealerlist[index]["UserID"].toString();
+
+                                      dealeInRetailerList(dealerUser);
+                                    });
+
+                                  },
+                                  btnText:Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                          child:
+                                          Text("Show Retailers",textAlign: TextAlign.center,style: TextStyle(fontSize: 12,color: Colors.black),)
+                                      ),
+                                    ],
+                                  )
                               ),
                             ),
                             Container(

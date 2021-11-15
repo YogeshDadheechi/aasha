@@ -470,7 +470,7 @@ class _permissionsState extends State<permissions> {
   var  aadad;
   String frmDate;
 
-  Future<String> SessionOut() async{
+  /*Future<String> SessionOut() async{
 
     final storage = new FlutterSecureStorage();
     var tokendate = await storage.read(key: "tokendate");
@@ -478,11 +478,11 @@ class _permissionsState extends State<permissions> {
 
     DateTime parsedDate = HttpDate.parse(token1);
     String datetoken = DateFormat.yMd().format(parsedDate);
-    /* DateTime date1 = DateTime.parse(token1);
-    String datetoken = DateFormat.yMd().format(date1);*/
+    *//* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*//*
     DateTime selectedDate = DateTime.now();
-    /*aadad = selectedDate.add(Duration(days: 30));*/
-    /*String frmDate = aadad.toString();*/
+    *//*aadad = selectedDate.add(Duration(days: 30));*//*
+    *//*String frmDate = aadad.toString();*//*
     String frmDate ="${selectedDate.toLocal()}".split(' ')[0];
     DateTime dateJoin = DateTime.parse(frmDate);
     String dateNow = DateFormat.yMd().format(dateJoin);
@@ -501,13 +501,12 @@ class _permissionsState extends State<permissions> {
     }else{
 
     }
-  }
+  }*/
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    SessionOut();
     dataconnection();
     checkversion();
   }

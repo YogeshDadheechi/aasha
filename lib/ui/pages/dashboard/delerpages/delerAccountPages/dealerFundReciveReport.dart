@@ -710,6 +710,17 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.end,
                                                       children: [
+                                                        Text("Transfer",style: TextStyle(fontSize: 10),),
+                                                        Text("\u{20B9}" + masterInfoReport[index]["Newbalance"].toString() == null ? "": "\u{20B9} " + masterInfoReport[index]["Newbalance"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                                Expanded(
+                                                  child: Container(
+                                                    child: Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                                      children: [
                                                         Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
                                                         Text(masterInfoReport[index]["bal_type"].toString() == null ? "":  masterInfoReport[index]["bal_type"].toString(),
                                                         style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)

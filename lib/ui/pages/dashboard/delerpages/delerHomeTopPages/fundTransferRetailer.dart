@@ -1407,7 +1407,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           label: getTranslated(context, 'Enter Amount'),
                           obscureText: false,
                           labelStyle: TextStyle(
-                            color: PrimaryColor,
+                            color: PrimaryColor
+                            ,
                           ),
                           borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                           onChange: (String value) {

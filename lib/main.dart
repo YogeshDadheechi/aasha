@@ -60,6 +60,7 @@ Future<void> main() async {
   );
   runApp(MyApp());
 }
+
 class MyApp extends StatefulWidget {
   const MyApp({Key key}) : super(key: key);
 
@@ -98,7 +99,6 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       RemoteNotification notification = message.notification;
       AndroidNotification android = message.notification?.android;

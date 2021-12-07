@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -193,13 +194,13 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
   }
 
-
+  Timer timer;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userIdenty();
-    SessionOut();
+    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => SessionOut());
     masteruserdetails();
   }
 

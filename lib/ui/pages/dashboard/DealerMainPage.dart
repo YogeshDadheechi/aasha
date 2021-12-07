@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
@@ -208,7 +209,7 @@ class _DashboardState extends State<DealermaninDashboard> {
 
   }
 
-
+  Timer timer;
   int selectedPage = 0;
   final _pageOptions = [DealerDashboard(),  DealerAccount(),ECommerce(),OtherServices(),DealerHistory(), ];
 
@@ -218,7 +219,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    SessionOut();
+    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => SessionOut());
     userIdenty();
     dealeruserdetails();
   }

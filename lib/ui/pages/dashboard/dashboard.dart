@@ -408,11 +408,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     super.initState();
     verifyusers();
     userIdenty();
-    SessionOut();
     userdetails();
     //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
-    timer1 = Timer.periodic(Duration(seconds: 60), (Timer t) => SessionOut());
+    timer1 = Timer.periodic(Duration(seconds: 5), (Timer t) => SessionOut());
 
     WidgetsBinding.instance.addObserver(this);
   }

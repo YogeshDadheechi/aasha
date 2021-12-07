@@ -151,15 +151,13 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
       print(dataa);
 
-
-     for(int i =0;i<dataa.length;i++){
+      for(int i =0;i<dataa.length;i++){
 
        var optname = dataa[i]["servicename"];
 
         if(optname == "Finiance"){
 
          var status = dataa[i]["status"];
-
          setState(() {
            financilaser = status;
          });
@@ -167,7 +165,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
        }else if(optname == "Travel"){
 
          var status = dataa[i]["status"];
-
          setState(() {
            travelserser = status;
          });

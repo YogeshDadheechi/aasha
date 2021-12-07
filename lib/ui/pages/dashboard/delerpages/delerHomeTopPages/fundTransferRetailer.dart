@@ -540,7 +540,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       print(dataa);
 
 
-      if(dataa == "Otp Sent Successfully"){
+      if(dataa == "Success"){
 
 
         final snackBar2 = SnackBar(
@@ -644,8 +644,9 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       String comment2, String deposit2, String utrno2, String account2, String walletno2,
       String bank2,String transaction2, String subject1,String mdWallet2,String mdSettelment2,
       String mdCreditDetails2,String userId2,String pinNo2,String transId2, String key, String vi) async {
-    final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
+
+     final storage = new FlutterSecureStorage();
+     var a = await storage.read(key: "accessToken");
 
     String token = a;
     var url = new Uri.http("api.vastwebindia.com", "/api/data/jlklkj");
@@ -1406,7 +1407,8 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                           label: getTranslated(context, 'Enter Amount'),
                           obscureText: false,
                           labelStyle: TextStyle(
-                            color: PrimaryColor,
+                            color: PrimaryColor
+                            ,
                           ),
                           borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                           onChange: (String value) {

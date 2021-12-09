@@ -252,7 +252,7 @@ class _MasterIncomeReportState extends State<MasterIncomeReport> {
                                         ),
                                         GestureDetector(
                                           onTap: (){
-                                            _selectDate(context);
+                                            _selectDate2(context);
                                           },
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,7 +263,7 @@ class _MasterIncomeReportState extends State<MasterIncomeReport> {
                                                     fontSize: 10, color: TextColor),
                                               ),
                                               Text(
-                                                "${selectedDate.toLocal()}".split(' ')[0],
+                                                "${selectedDate2.toLocal()}".split(' ')[0],
                                                 style: TextStyle(
                                                     fontSize: 14, color: TextColor),
 

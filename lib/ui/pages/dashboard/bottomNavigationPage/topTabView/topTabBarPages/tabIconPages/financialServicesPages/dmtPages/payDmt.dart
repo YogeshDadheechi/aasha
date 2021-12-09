@@ -73,51 +73,7 @@ class _DmtPayState extends State<DmtPay> {
   bool _isAuthenticating = false;
 
 
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-        _isloading = true;
-        _validate = false;
-        btnclick = false;
-      });
-      sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
-      return;
-    }
-    if (!mounted) return;
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Authorized"){
-      setState(() {
-        _isloading = true;
-        _validate = false;
-        btnclick = false;
-      });
-      sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
-    }
-    setState(() {
-      _authorized = message;
-    });
-  }
 
   Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
@@ -467,11 +423,6 @@ class _DmtPayState extends State<DmtPay> {
   }
   @override
   Widget build(BuildContext context) {
-
-    setState(() {
-      getCurrentLocation();
-    });
-
     return AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/money-transfer.png',

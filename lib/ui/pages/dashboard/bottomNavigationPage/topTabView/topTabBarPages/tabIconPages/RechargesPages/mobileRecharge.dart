@@ -38,8 +38,7 @@ class MobileRecharge extends StatefulWidget {
   _MobileRechargeState createState() => _MobileRechargeState();
 }
 
-class _MobileRechargeState extends State<MobileRecharge>
-    with SingleTickerProviderStateMixin {
+class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProviderStateMixin {
   var opt, cir;
   String operator = "Operator";
   String operator2 = "Operator";
@@ -81,6 +80,8 @@ class _MobileRechargeState extends State<MobileRecharge>
   List planlist7 = [];
   List planlist8 = [];
 
+
+
   Future<void> Checkcircle(String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -94,7 +95,7 @@ class _MobileRechargeState extends State<MobileRecharge>
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 15), onTimeout: () {
+    ).timeout(const Duration(seconds: 0), onTimeout: () {
       setState(() {
         _isloading = false;
       });
@@ -829,48 +830,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-        setState(() {
-          _isloading4 = true;
-        });
-        rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
-      });
-      return;
-    }
-    if (!mounted) return;
 
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Authorized"){
-     setState(() {
-       _isloading4 = true;
-     });
-      rechdetails(controller.text, optcode, amntcontroller.text, lat, long, city, address, postcode, netname, ipadd, androidid);
-    }
-    setState(() {
-      _authorized = message;
-    });
-  }
 
   final TextEditingController controller = TextEditingController();
   final TextEditingController amntcontroller = TextEditingController();
@@ -1255,8 +1215,7 @@ class _MobileRechargeState extends State<MobileRecharge>
   void initState() {
     // TODO: implement initState
     dataconnection();
-    _tabController =
-        TabController(length: 9, vsync: this, initialIndex: 0);
+    _tabController = TabController(length: 9, vsync: this, initialIndex: 0);
     _tabController.addListener(_handleTabIndex);
     super.initState();
     statelist();

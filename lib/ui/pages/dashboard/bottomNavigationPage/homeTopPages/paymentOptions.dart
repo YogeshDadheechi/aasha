@@ -745,7 +745,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                         child: Container(
                           margin: EdgeInsets.only(left: 10, right: 10, top: 15,bottom: 5),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                            mainAxisAlignment:MainAxisAlignment.start,
                             children: [
                               Container(
                                 child: Center(

@@ -186,7 +186,6 @@ class _ProfileState extends State<Profile> {
       dobDate1 = data2["dob"];
 
 
-
       checkRegisterPath1 = data2["chkRegistractioncertificatepath"].toString();
       checkServiceAgrementPath1 = data2["chkserviceagreementpath"].toString();
       checkPanPath1 = data2["chkpanpath"].toString();

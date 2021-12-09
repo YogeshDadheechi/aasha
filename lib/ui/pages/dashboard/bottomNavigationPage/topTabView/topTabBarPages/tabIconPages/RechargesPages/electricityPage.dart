@@ -411,51 +411,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-        setState(() {
-          _isloading = true;
-        });
-        elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
-      });
-      return;
-    }
-    if (!mounted) return;
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Authorized"){
-      setState(() {
-        _isloading = true;
-      });
-
-      elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
-
-    }
-    setState(() {
-      _authorized = message;
-    });
-  }
-
   String key1,key2,key3;
   var keytyp,keytyp2,keytyp3;
 
@@ -1401,7 +1356,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                   setState(() {
                                     _isloading = true;
                                   });
-                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                  elecrechdetails(elecconsumernumber.text,eleccode,elecamount.text,"lat","long","city","address","postcode",netname,ipadd,androidid);
                                 },
                                 onpress: (){
 

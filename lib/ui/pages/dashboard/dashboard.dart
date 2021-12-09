@@ -93,9 +93,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   }
 
-  String datetoken;
-  String dateNow;
-
   Future<String> SessionOut() async{
 
     final storage = new FlutterSecureStorage();
@@ -103,14 +100,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     String token1 = tokendate;
 
     DateTime parsedDate = HttpDate.parse(token1);
-    datetoken = DateFormat.yMd().format(parsedDate);
+    String datetoken = DateFormat.yMd().format(parsedDate);
     /* DateTime date1 = DateTime.parse(token1);
     String datetoken = DateFormat.yMd().format(date1);*/
     DateTime selectedDate = DateTime.now();
     /* var aadad = selectedDate.add(Duration(days: 6));*/
     String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
     DateTime dateJoin = DateTime.parse(frmDate);
-    dateNow = DateFormat.yMd().format(dateJoin);
+    String dateNow = DateFormat.yMd().format(dateJoin);
 
     debugPrint(datetoken);
     debugPrint(dateNow);

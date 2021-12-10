@@ -95,7 +95,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 0), onTimeout: () {
+    ).timeout(const Duration(seconds: 15), onTimeout: () {
       setState(() {
         _isloading = false;
       });

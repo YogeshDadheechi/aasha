@@ -948,7 +948,54 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                                   Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                 ],
                               );
-                            } else if (retailer[index]["Mobile"].contains(_textController.text) || retailer[index]["Mobile"].contains(_textController.text)) {
+                            }
+                            else if (retailer[index]["firmName"].toLowerCase().contains(_textController.text) || retailer[index]["firmName"].toUpperCase().contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              retailerName = retailer[index]["Name"];
+                                              retailerId  =  retailer[index]["UserID"];
+                                              retailerFirm = retailer[index]["firmName"];
+                                              retailerAmount = retailer[index]["RemainAmt"].toString();
+                                              retailerCredit = retailer[index]["currentcr"].toString();
+                                              mobilenum = retailer[index]["Mobile"].toString();
+                                            });
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text( getTranslated(context, 'Name')  +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text( getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'Current Amount')+retailer[index]["RemainAmt"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text("Mobile" +" : " +retailer[index]["Mobile"].toString(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            }
+                            else if (retailer[index]["Mobile"].contains(_textController.text) || retailer[index]["Mobile"].contains(_textController.text)) {
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

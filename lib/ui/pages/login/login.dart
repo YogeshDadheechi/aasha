@@ -442,7 +442,32 @@ class _State extends State<LoginPage> {
 
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
 
-                } else {
+                } else if(kycvideostatus == "VideoKYCPENDING"){
+
+                  showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (BuildContext context) {
+                        return CustomDialog(
+                          buttonText:getTranslated(context, 'ok'),
+                          color: Colors.yellow[700],
+                          description: "Your Video Kyc is Pending. Contact to Admin.",
+                          title: "Pending",
+                          icon: Icons.watch_later_outlined,
+                          onpress: () {
+                            setState(() {
+                              _isloading = false;
+                            });
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+                            Navigator.of(context).pop();
+
+                          },
+                        );
+                      });
+
+
+                }else {
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => Dashboard()));

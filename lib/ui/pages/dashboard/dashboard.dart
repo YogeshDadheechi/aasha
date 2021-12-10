@@ -13,6 +13,7 @@ import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/CommanWidget/passcodePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -182,7 +183,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       }
 
       if(photoo == null){
-         photoo = "";
+        photoo = "";
       }else{
         final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
         photo = decrypted3.toString();
@@ -332,6 +333,36 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
               if(kycvideostatus =="VideoKYCNOTDONE"){
 
                 Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+              }else if(kycvideostatus == "VideoKYCPENDING"){
+
+                showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (BuildContext context) {
+                      return WillPopScope(
+                        onWillPop: () async => false,
+                        child: CustomDialog(
+                          buttonText:"Log out",
+                          color: Colors.yellow[700],
+                          description: "Your Video Kyc is Pending. Contact to Admin.",
+                          title: "Pending",
+                          icon: Icons.watch_later_outlined,
+                          onpress: () {
+
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(builder: (context) => LoginPage()));
+                          },
+                        ),
+                      );
+                    });
+
+
+              }else{
 
               }
 
@@ -507,143 +538,143 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     return WillPopScope(
         child: Container(
-        color: PrimaryColor,
-        child: Container(
-        color: TextColor.withOpacity(0.5),
-        child: SafeArea(
-          child: Scaffold(
-            backgroundColor: TextColor,
-            key: _scaffoldKey,
-            drawer: new MyDrawer(firmname: this.firmname),
-            appBar: AppBar(
-              backgroundColor:PrimaryColor,
-              toolbarHeight: 39,
-              shadowColor: Colors.transparent,
-              leading: IconButton(
-                alignment: Alignment.centerLeft,
-                padding: EdgeInsets.only(
-                    left: 2,top: 0,bottom: 0,right: 0),
-                icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
-                onPressed: () => _scaffoldKey.currentState.openDrawer(),
-              ),
-              /*title: Text("Aasha Digital India",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
-              title: Transform.translate(
-                  offset: Offset(-30.0, 0.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(firmname, style: TextStyle(fontSize: 8,color: TextColor),),
-                      SizedBox(height: 3,),
-                      Text(adminfirmname, style: TextStyle(fontSize: 12,color: TextColor),
-                      ),
-                    ],
-                  )
-              ),
-              actions: <Widget>[
-                Transform.translate(
-                  offset: Offset(5.0, 0.0),
-                  child: Container(
-                    margin: EdgeInsets.only(top: 2),
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.all(5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          getTranslated(context, 'Main Wallet'),
-                          style: TextStyle(
-                              color: TextColor,
-                              fontSize: 8
-                          ),),
-                        SizedBox(height:blTest ? 8: 2,),
-                        blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12),),
-                      ],
-                    ),
+          color: PrimaryColor,
+          child: Container(
+            color: TextColor.withOpacity(0.5),
+            child: SafeArea(
+              child: Scaffold(
+                backgroundColor: TextColor,
+                key: _scaffoldKey,
+                drawer: new MyDrawer(firmname: this.firmname),
+                appBar: AppBar(
+                  backgroundColor:PrimaryColor,
+                  toolbarHeight: 39,
+                  shadowColor: Colors.transparent,
+                  leading: IconButton(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.only(
+                        left: 2,top: 0,bottom: 0,right: 0),
+                    icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
+                    onPressed: () => _scaffoldKey.currentState.openDrawer(),
                   ),
-                ),
-                Container(
-                  width: 1,
-                  color: TextColor,
-                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),),
-                Container(
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.all(5),
-                  margin: EdgeInsets.only(top: 2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(getTranslated(context, 'Pos Wallet'),
-                        style: TextStyle(
-                            color: TextColor,
-                            fontSize: 8
-                        ),),
-                      SizedBox(height:blTest1 ? 6: 2,),
-                      blTest1 ? DoteLoaderWhiteColor():Text(posBalance,
-                        style: TextStyle(
-                            color: TextColor,fontSize: 12
+                  /*title: Text("Aasha Digital India",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
+                  title: Transform.translate(
+                      offset: Offset(-30.0, 0.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(firmname, style: TextStyle(fontSize: 8,color: TextColor),),
+                          SizedBox(height: 3,),
+                          Text(adminfirmname, style: TextStyle(fontSize: 12,color: TextColor),
+                          ),
+                        ],
+                      )
+                  ),
+                  actions: <Widget>[
+                    Transform.translate(
+                      offset: Offset(5.0, 0.0),
+                      child: Container(
+                        margin: EdgeInsets.only(top: 2),
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.all(5),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              getTranslated(context, 'Main Wallet'),
+                              style: TextStyle(
+                                  color: TextColor,
+                                  fontSize: 8
+                              ),),
+                            SizedBox(height:blTest ? 8: 2,),
+                            blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12),),
+                          ],
                         ),
-                        textAlign: TextAlign.center,),
-                    ],
-                  ),
+                      ),
+                    ),
+                    Container(
+                      width: 1,
+                      color: TextColor,
+                      margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),),
+                    Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.all(5),
+                      margin: EdgeInsets.only(top: 2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(getTranslated(context, 'Pos Wallet'),
+                            style: TextStyle(
+                                color: TextColor,
+                                fontSize: 8
+                            ),),
+                          SizedBox(height:blTest1 ? 6: 2,),
+                          blTest1 ? DoteLoaderWhiteColor():Text(posBalance,
+                            style: TextStyle(
+                                color: TextColor,fontSize: 12
+                            ),
+                            textAlign: TextAlign.center,),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            body: Container(child: _pageOptions[selectedPage]),
-            bottomNavigationBar: BottomNavyBar(
-              backgroundColor: SecondaryColor,
-              selectedIndex: selectedPage,
-              showElevation: false,
-              itemCornerRadius: 24,
-              curve: Curves.fastOutSlowIn,
-              onItemSelected: (index) => setState(() => selectedPage = index),
-              items: <BottomNavyBarItem>[
-                BottomNavyBarItem(
-                  icon: Icon(Icons.home),
-                  title: Text(getTranslated(context,  'Home',)),
-                  inactiveColor: TextColor,
-                  activeColor: TextColor,
-                  textAlign: TextAlign.center,
+                body: Container(child: _pageOptions[selectedPage]),
+                bottomNavigationBar: BottomNavyBar(
+                  backgroundColor: SecondaryColor,
+                  selectedIndex: selectedPage,
+                  showElevation: false,
+                  itemCornerRadius: 24,
+                  curve: Curves.fastOutSlowIn,
+                  onItemSelected: (index) => setState(() => selectedPage = index),
+                  items: <BottomNavyBarItem>[
+                    BottomNavyBarItem(
+                      icon: Icon(Icons.home),
+                      title: Text(getTranslated(context,  'Home',)),
+                      inactiveColor: TextColor,
+                      activeColor: TextColor,
+                      textAlign: TextAlign.center,
 
-                ),
-                BottomNavyBarItem(
-                  icon: Icon(Icons.person),
-                  title:Text(getTranslated(context, 'Account'),),
-                  inactiveColor: TextColor,
-                  activeColor: TextColor,
-                  textAlign: TextAlign.center,
-                ),
-                BottomNavyBarItem(
-                  icon: Icon(Icons.shopping_cart),
-                  title: Text(getTranslated(context, 'E-commerce'),),
-                  inactiveColor: TextColor,
-                  activeColor: TextColor,
-                  textAlign: TextAlign.center,
-                ),
-                BottomNavyBarItem(
-                  icon: Icon(Icons.wallet_giftcard),
-                  title:Text(getTranslated(context, 'Services'),),
-                  inactiveColor: TextColor,
-                  activeColor: TextColor,
-                  textAlign: TextAlign.center,
-                ),
-                BottomNavyBarItem(
-                  icon: Icon(Icons.history),
-                  title:Text(getTranslated(context, 'History'),),
-                  inactiveColor: TextColor,
-                  activeColor: TextColor,
-                  textAlign: TextAlign.center,
+                    ),
+                    BottomNavyBarItem(
+                      icon: Icon(Icons.person),
+                      title:Text(getTranslated(context, 'Account'),),
+                      inactiveColor: TextColor,
+                      activeColor: TextColor,
+                      textAlign: TextAlign.center,
+                    ),
+                    BottomNavyBarItem(
+                      icon: Icon(Icons.shopping_cart),
+                      title: Text(getTranslated(context, 'E-commerce'),),
+                      inactiveColor: TextColor,
+                      activeColor: TextColor,
+                      textAlign: TextAlign.center,
+                    ),
+                    BottomNavyBarItem(
+                      icon: Icon(Icons.wallet_giftcard),
+                      title:Text(getTranslated(context, 'Services'),),
+                      inactiveColor: TextColor,
+                      activeColor: TextColor,
+                      textAlign: TextAlign.center,
+                    ),
+                    BottomNavyBarItem(
+                      icon: Icon(Icons.history),
+                      title:Text(getTranslated(context, 'History'),),
+                      inactiveColor: TextColor,
+                      activeColor: TextColor,
+                      textAlign: TextAlign.center,
 
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
-    ),
         onWillPop: _onbackpress);
   }
-  
+
 }
 
 class AppBarWidget extends StatefulWidget {

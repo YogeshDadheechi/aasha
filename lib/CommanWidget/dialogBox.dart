@@ -92,7 +92,7 @@ class _CustomDialogState extends State<CustomDialog> {
                 alignment: Alignment.center,
                 // ignore: deprecated_member_use
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // ignore: deprecated_member_use
                     FlatButton(

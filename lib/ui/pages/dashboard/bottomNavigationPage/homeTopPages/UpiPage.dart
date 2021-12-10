@@ -40,6 +40,7 @@ class _UpimainpageState extends State<Upimainpage> {
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
+  var name = "Shareupi";
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -200,10 +201,13 @@ class _UpimainpageState extends State<Upimainpage> {
 
     showLoaderDialog(context);
 
+    final prefs = await SharedPreferences.getInstance();
+    name = prefs.getString("name");
+
     final response = await UpiPay.initiateTransaction(
       amount:_amountController.text,
       app: app.upiApplication,
-      receiverName: 'Sharad',
+      receiverName: name,
       receiverUpiAddress: widget.upiid,
       transactionRef: uniqid,
       transactionNote: 'UPI Payment',
@@ -228,7 +232,6 @@ class _UpimainpageState extends State<Upimainpage> {
       });
 
     }
-
 
     if(apprno == "null"){
 
@@ -315,7 +318,6 @@ class _UpimainpageState extends State<Upimainpage> {
               child: InputTextField(
                 label:getTranslated(context, 'Enter Amount'),
                 errorText:  _validate ? '' : null,
-
                 controller: _amountController,
                 obscureText: false,
                 keyBordType: TextInputType.number,
@@ -387,7 +389,6 @@ class _UpimainpageState extends State<Upimainpage> {
                 child: _androidApps(),
               ),
             )
-
           ],
         ),
       ),
@@ -499,9 +500,7 @@ class _UpimainpageState extends State<Upimainpage> {
   }
 
   getCurrentLocation() {
-    Geolocator
-        .getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
-        .then((Position position) {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium).then((Position position) {
       setState(() {
         _currentPosition = position;
       });
@@ -514,8 +513,7 @@ class _UpimainpageState extends State<Upimainpage> {
 
   _getAddressFromLatLng() async {
     try {
-      List<Placemark> p = await placemarkFromCoordinates(
-          _currentPosition.latitude, _currentPosition.longitude);
+      List<Placemark> p = await placemarkFromCoordinates(_currentPosition.latitude, _currentPosition.longitude);
 
       Placemark place = p[0];
 
@@ -526,7 +524,6 @@ class _UpimainpageState extends State<Upimainpage> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
 
     } catch (e) {
       print(e);

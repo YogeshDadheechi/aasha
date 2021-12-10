@@ -72,9 +72,6 @@ class _DmtPayState extends State<DmtPay> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-
-
-
   Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -1266,5 +1263,7 @@ class _DmtPayState extends State<DmtPay> {
       print(e);
     }
   }
+
+
 
 }

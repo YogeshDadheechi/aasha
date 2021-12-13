@@ -12,6 +12,7 @@ import 'package:myapp/CommanWidget/app_name.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -135,34 +136,43 @@ class _DashboardState extends State<DealermaninDashboard> {
     });
   }
 
+  DateTime parsedDate;
+  DateTime selectedDate;
+
   Future<String> SessionOut() async{
 
     final storage = new FlutterSecureStorage();
     var tokendate = await storage.read(key: "tokendate");
     String token1 = tokendate;
 
-    DateTime parsedDate = HttpDate.parse(token1);
-    String datetoken = DateFormat.yMd().format(parsedDate);
+    parsedDate = HttpDate.parse(token1);
 
-    /* DateTime date1 = DateTime.parse(token1);
-    String datetoken = DateFormat.yMd().format(date1);*/
+    selectedDate = DateTime.now();
 
-    DateTime selectedDate = DateTime.now();
-    /* var aadad = selectedDate.add(Duration(days: 6));*/
-    String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
-    DateTime dateJoin = DateTime.parse(frmDate);
-    String dateNow = DateFormat.yMd().format(dateJoin);
+    if(selectedDate.isAfter(parsedDate) || selectedDate == parsedDate){
 
-    debugPrint(datetoken);
-    debugPrint(dateNow);
-
-    if(datetoken == dateNow){
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => LoginPage()),
-      );
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return WillPopScope(
+              onWillPop: () async => false,
+              child: CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Your Session Time Is Expire So Login Again",
+                title: getTranslated(context, 'Warning'),
+                icon: Icons.cancel,
+                onpress: (){
+                  /*Navigator.of(context).pop();*/
+                  SystemNavigator.pop();
+                },
+              ),
+            );
+          });
+    }else{
 
     }
   }
@@ -219,7 +229,7 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => SessionOut());
+    timer = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
     userIdenty();
     dealeruserdetails();
   }

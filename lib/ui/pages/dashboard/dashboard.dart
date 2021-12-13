@@ -94,7 +94,53 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   }
 
+  DateTime parsedDate;
+  DateTime selectedDate;
+
   Future<String> SessionOut() async{
+
+    final storage = new FlutterSecureStorage();
+    var tokendate = await storage.read(key: "tokendate");
+    String token1 = tokendate;
+
+    parsedDate = HttpDate.parse(token1);
+
+    selectedDate = DateTime.now();
+
+    if(selectedDate.isAfter(parsedDate) || selectedDate == parsedDate){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return WillPopScope(
+              onWillPop: () async => false,
+              child: CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Your Session Time Is Expire So Login Again",
+                title: getTranslated(context, 'Warning'),
+                icon: Icons.cancel,
+                onpress: (){
+                  /*Navigator.of(context).pop();*/
+                  SystemNavigator.pop();
+                },
+              ),
+            );
+          });
+    }else{
+
+    }
+  }
+
+
+
+
+
+
+  /*Future<String> SessionOut() async{
 
     final storage = new FlutterSecureStorage();
     var tokendate = await storage.read(key: "tokendate");
@@ -102,10 +148,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     DateTime parsedDate = HttpDate.parse(token1);
     String datetoken = DateFormat.yMd().format(parsedDate);
-    /* DateTime date1 = DateTime.parse(token1);
-    String datetoken = DateFormat.yMd().format(date1);*/
+    *//* DateTime date1 = DateTime.parse(token1);
+    String datetoken = DateFormat.yMd().format(date1);*//*
     DateTime selectedDate = DateTime.now();
-    /* var aadad = selectedDate.add(Duration(days: 6));*/
+    *//* var aadad = selectedDate.add(Duration(days: 6));*//*
     String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
     DateTime dateJoin = DateTime.parse(frmDate);
     String dateNow = DateFormat.yMd().format(dateJoin);
@@ -123,7 +169,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       );
 
     }
-  }
+  }*/
+
+
+
 
   Future<void> userdetails() async {
 
@@ -442,7 +491,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     userdetails();
     //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
-    timer1 = Timer.periodic(Duration(seconds: 5), (Timer t) => SessionOut());
+    timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
 
     WidgetsBinding.instance.addObserver(this);
   }

@@ -14,6 +14,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -201,23 +202,38 @@ class _ElectricityPageState extends State<ElectricityPage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 30), onTimeout: (){
+      ).timeout(Duration(seconds: 12), onTimeout: (){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
-              );
+        setState(() {
+          _isloading = false;
+        });
 
-            });
+        final snackBar2 = SnackBar(
+          backgroundColor: PrimaryColor,
+          content: Container(
+            height: 100,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text("Request Submit Successfully. Please Check Your History.",style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 18),textAlign: TextAlign.start)),
+                Container(
+                    width: MediaQuery.of(context).size.width,
+                    color: SecondaryColor,
+                    child: FlatButton(
+                        onPressed: (){
 
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Rechargehistory()));
+
+                        }, child: Text("History",style: TextStyle(color: TextColor),)))
+              ],
+            ),
+          ),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       });
 
       print(response);

@@ -18,6 +18,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,7 +82,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
   List planlist8 = [];
 
 
-
   Future<void> Checkcircle(String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -89,6 +89,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Checkcircle", {
       "mobileno": number,
     });
+
     final http.Response response = await http.post(
       url1,
       headers: {
@@ -146,64 +147,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       circle;
     });
   }
-  /*Future<void> Checkcircle2(String number) async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Checkcircle", {
-      "mobileno": number,
-    });
-    final http.Response response = await http.post(
-      url1,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    ).timeout(const Duration(seconds: 6), onTimeout: () {
-      setState(() {
-        _isloading = false;
-      });
-      operatordialog();
-      statelist();
-    });
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      _isloading = false;
-      _isloading2 = true;
-      var data = json.decode(response.body);
-      opt = data["Response"]["Operator"];
-      cir = data["Response"]["Circle"];
-
-      operator2 = opt.toString();
-      circle2 = cir.toString();
-
-      for (var i = 0; i < operatorlisr.length; i++) {
-        String op = operatorlisr[i]["Operatorname"];
-
-        if (op.contains(operator)) {
-          optcode2 = operatorlisr[i]["OPtCode"];
-        }
-      }
-
-      if (operator == "") {
-        operator2 = "Operator";
-        circle2 = "circle";
-      }
-
-      statelist();
-    } else {
-      _isloading = false;
-
-      throw Exception('Failed');
-    }
-
-    setState(() {
-      operator;
-      circle;
-    });
-  }*/
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -754,21 +698,45 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
+      ).timeout(Duration(seconds: 12), onTimeout: (){
         setState(() {
 
-          _isloading4 = false;
+          setState(() {
+            _isloading4 = false;
+          });
 
           final snackBar2 = SnackBar(
-            backgroundColor: Colors.greenAccent,
-            content: Text("Recharge Submit Successfully. Please Check Your History.",style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+            backgroundColor: PrimaryColor,
+            content: Container(
+              height: 100,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: Text("Request Submit Successfully. Please Check Your History.",style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 18),textAlign: TextAlign.start)),
+                  Container(
+                      width: MediaQuery.of(context).size.width,
+                      color: SecondaryColor,
+                      child: FlatButton(
+                          onPressed: (){
+
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Rechargehistory()));
+
+                          }, child: Text("History",style: TextStyle(color: TextColor),)))
+                ],
+              ),
+            ),
           );
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-          Navigator.pushReplacement(
+
+         /* Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                  builder: (context) => Dashboard()));
+                  builder: (context) => Dashboard()));*/
         });
       });
 
@@ -829,8 +797,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
-
-
 
   final TextEditingController controller = TextEditingController();
   final TextEditingController amntcontroller = TextEditingController();
@@ -1221,7 +1187,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     statelist();
     getCurrentLocation();
     operatorlist("Prepaid");
-
   }
 
   @override
@@ -1419,10 +1384,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                viewVisible1
-                                    ? Icons.check_circle
-                                    : Icons.check_circle,color:SecondaryColor,
-                                size: viewVisible1 ? 19 : 0,
+                                viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,
                               ),
                               SizedBox(
                                 width: viewVisible1 ? 5 : 0,
@@ -1431,11 +1393,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                 child: Text(
                                   getTranslated(context, 'Postpaid'),
                                   style: TextStyle(
-                                      fontWeight: viewVisible1
-                                          ? FontWeight.bold
-                                          : viewVisible
-                                          ? FontWeight.normal
-                                          : FontWeight.normal),
+                                  fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
                                 ),
                               )
                             ],
@@ -1789,6 +1747,10 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                           setState(() {
                                                                             _isloading4 = true;
                                                                           });
+
+                                                                          FocusScopeNode currentFocus = FocusScope.of(context);
+                                                                          currentFocus.unfocus();
+
                                                                           rechdetails(controller.text, optcode, amntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
                                                                         },
                                                                         onpress: () {
@@ -1813,7 +1775,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                   ),
                                                                 ),
                                                               )
-                                                                  : Text(getTranslated(context, 'Pay'), style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18,
+                                                                  : Text("Next", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18,
                                                                   )),
                                                             ),
                                                           ),

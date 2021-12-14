@@ -14,6 +14,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -86,16 +87,34 @@ class Broadbandstate extends State<Broadbandpage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 12), onTimeout: (){
       setState(() {
-
         final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          backgroundColor: PrimaryColor,
+          content: Container(
+            height: 100,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text("Request Submit Successfully. Please Check Your History.",style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 18),textAlign: TextAlign.start)),
+                Container(
+                    width: MediaQuery.of(context).size.width,
+                    color: SecondaryColor,
+                    child: FlatButton(
+                        onPressed: (){
+
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Rechargehistory()));
+
+                        }, child: Text("History",style: TextStyle(color: TextColor),)))
+              ],
+            ),
+          ),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 

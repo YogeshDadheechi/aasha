@@ -349,10 +349,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                           title: "Pending",
                           icon: Icons.watch_later_outlined,
                           onpress: () {
-
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
-
                             Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(builder: (context) => LoginPage()));
@@ -463,56 +461,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-  /*Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-      });
-      return;
-    }
-    if (!mounted) return;
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Not Authorized"){
-
-      SystemNavigator.pop();
-    }
-    setState(() {
-      _authorized = message;
-    });
-  }*/
-
-  /*@override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-
-    setState(() {
-      _notification = state;
-    });
-
-    if(_notification == AppLifecycleState.resumed){
-
-      _authenticateWithBiometrics();
-    }
-
-  }*/
 
   bool blTest = false;
   bool blTest1 = false;
@@ -954,7 +902,8 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
                 ),
                 Container(
                   width: 1,
-                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 5),),
+                  margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 5),
+                ),
               ],
             ),
             body: widget.body,
@@ -1125,7 +1074,6 @@ class _SimpleAppBarWidgetState extends State<SimpleAppBarWidget> {
               elevation: 0,
               leading: BackButtonsApBar(),
               leadingWidth: 60,
-
             ),
             body: widget.body,
           ),
@@ -1136,7 +1084,6 @@ class _SimpleAppBarWidgetState extends State<SimpleAppBarWidget> {
 }
 
 class DoteLoader extends StatefulWidget {
-
   @override
   _DoteLoaderState createState() => _DoteLoaderState();
 }

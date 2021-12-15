@@ -169,14 +169,30 @@ class _FinancialServicesState extends State<FinancialServices> {
 
         regvmsts();
 
-      }else {
+      }else if(status == "BOTHNOTDONE") {
 
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "VM30",)));
 
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }else if(status == "NOTOK"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "VM30",)));
+
+      }else if(status == "ALLNOTDONE"){
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "VM30",)));
+
+      }else{
+
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
 
       }
 
@@ -186,6 +202,7 @@ class _FinancialServicesState extends State<FinancialServices> {
       throw Exception('Failed');
     }
   }
+
 
   Future<void> vm30activiation() async {
 

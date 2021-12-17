@@ -1840,7 +1840,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                               ]),
                                             ),
                                             content:Container(
-                                              height:offerlist1.length > 10 ? tabHeight:offerlist1 != null ? tabHeight:100,
+                                              height:250,
                                               constraints:BoxConstraints(maxHeight:MediaQuery.of(context).size.height / 1) ,
                                               child: TabBarView(
                                                 controller: _tabController,

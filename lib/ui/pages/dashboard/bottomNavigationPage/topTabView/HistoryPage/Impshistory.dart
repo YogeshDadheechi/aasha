@@ -87,13 +87,13 @@ class _ImpshistorypageState extends State<Impshistorypage> {
               ),
               // This will change to dark theme.
               child:Container(
-                    child: Padding(
-                         padding: const EdgeInsets.only(top: 50.0),
-                               child: Container(
-                                         child: child,
-                                          ),
-                                   ),
-                            )
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
+                  ),
+                ),
+              )
           );
         },
         firstDate: DateTime(1980),
@@ -141,13 +141,13 @@ class _ImpshistorypageState extends State<Impshistorypage> {
               ),
               // This will change to dark theme.
               child:Container(
-                    child: Padding(
-                         padding: const EdgeInsets.only(top: 50.0),
-                               child: Container(
-                                         child: child,
-                                          ),
-                                   ),
-                            )
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
+                  ),
+                ),
+              )
           );
         },
         firstDate: DateTime(1980),
@@ -631,40 +631,40 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                   ),
                                   alignment: Alignment.center,
                                   child:Visibility(
-                                    visible: loadersho,
-                                    child: SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        valueColor:
-                                        AlwaysStoppedAnimation<Color>(
-                                            Colors.white),
-                                        strokeWidth: 2,
+                                      visible: loadersho,
+                                      child: SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                          AlwaysStoppedAnimation<Color>(
+                                              Colors.white),
+                                          strokeWidth: 2,
+                                        ),
                                       ),
-                                    ),
-                                    replacement: IconButton(
-                                      icon: Icon(
-                                        Icons.search,
-                                      ),
-                                      iconSize: 25,
-                                      color: TextColor,
-                                      splashColor: Colors.purple,
-                                      onPressed: () async{
+                                      replacement: IconButton(
+                                        icon: Icon(
+                                          Icons.search,
+                                        ),
+                                        iconSize: 25,
+                                        color: TextColor,
+                                        splashColor: Colors.purple,
+                                        onPressed: () async{
 
 
-                                        setState(() {
-                                          loadersho =true;
-                                        });
-                                        frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                        toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                          setState(() {
+                                            loadersho =true;
+                                          });
+                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
-                                        originalItems.clear();
-                                        items.clear();
-                                        Impshistory(pageIndex.toString(),userid, frmDate, toDate, "Retailer", statuss,paymode,_rechanumber.text);
+                                          originalItems.clear();
+                                          items.clear();
+                                          Impshistory(pageIndex.toString(),userid, frmDate, toDate, "Retailer", statuss,paymode,_rechanumber.text);
 
 
-                                      },
-                                    )
+                                        },
+                                      )
                                   ),
 
                                 ),

@@ -225,10 +225,35 @@ class _DmtPayState extends State<DmtPay> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 30), onTimeout: () {
+    ).timeout(Duration(seconds: 15), onTimeout: () {
 
       setState(() {
         _isloading = false;
+
+        final snackBar2 = SnackBar(
+          backgroundColor: PrimaryColor,
+          content: Container(
+            height: 100,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text("Request Submit Successfully. Please Check Your History.",style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 18),textAlign: TextAlign.start)),
+                Container(
+                    width: MediaQuery.of(context).size.width,
+                    color: SecondaryColor,
+                    child: FlatButton(
+                        onPressed: (){
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Impshistorypage()));
+                        }, child: Text("History",style: TextStyle(color: TextColor),)))
+              ],
+            ),
+          ),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       });
     });
 

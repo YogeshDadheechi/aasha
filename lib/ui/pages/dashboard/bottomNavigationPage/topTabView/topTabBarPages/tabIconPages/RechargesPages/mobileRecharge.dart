@@ -791,13 +791,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     } catch (e) {}
   }
 
-  final LocalAuthentication auth = LocalAuthentication();
-
-  bool _canCheckBiometrics;
-  List<BiometricType> _availableBiometrics;
-  String _authorized = 'Not Authorized';
-  bool _isAuthenticating = false;
-
   final TextEditingController controller = TextEditingController();
   final TextEditingController amntcontroller = TextEditingController();
 
@@ -1855,7 +1848,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                       ],
                                                     ),
                                                   ) : offerlist.length == 0 ?
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading2 ? Container(
                                                       alignment: Alignment.topCenter,
@@ -1872,9 +1865,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                     ),
                                                   )
                                                       : Visibility(
-                                                    visible: _isvisible,
-                                                    maintainSize: false,
-                                                    child: _isloading2 ? Center(child: CollectionScaleTransition(
+                                                      visible: _isvisible,
+                                                      maintainSize: false,
+                                                      child: _isloading2 ? Center(child: CollectionScaleTransition(
                                                         children: <
                                                             Widget>[
                                                           Icon(Icons.circle, size: 10,color: SecondaryColor,),
@@ -1883,13 +1876,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                         ],
                                                       ),) :
-                                                    ListView.builder(
+                                                        ListView.builder(
                                                         itemCount: offerlist.length,
                                                         itemBuilder: (context, index) {
-                                                          if (offerlist.contains(null) ||
-                                                              offerlist.length < 0)
+                                                          if (offerlist.contains(null) || offerlist.length < 0)
                                                             return Center(child: CircularProgressIndicator());
-                                                          return Column(
+                                                            return Column(
                                                             children: [
                                                               Container(
                                                                 decoration: BoxDecoration(
@@ -1927,10 +1919,10 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
-                                                    visible: _isvisible2,
-                                                    child: _isloading3 ? Center(
-                                                      child: CollectionScaleTransition(
+                                                        Visibility(
+                                                       visible: _isvisible2,
+                                                       child: _isloading3 ? Center(
+                                                       child: CollectionScaleTransition(
                                                         children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color:SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color:SecondaryColor),
@@ -1987,11 +1979,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
-                                                    visible: _isvisible2,
-                                                    child: _isloading3 ? Center(
-                                                      child: CollectionScaleTransition(
-                                                        children: <Widget>[
+                                                        Visibility(
+                                                        visible: _isvisible2,
+                                                        child: _isloading3 ? Center(
+                                                          child: CollectionScaleTransition(
+                                                          children: <Widget>[
                                                           Icon(Icons.circle,size: 10,color:SecondaryColor,),
                                                           Icon(Icons.circle,size: 10,color: SecondaryColor),
                                                           Icon(Icons.circle,size: 10,color: SecondaryColor),
@@ -2041,7 +2033,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading3 ? Center(
                                                       child: CollectionScaleTransition(
@@ -2097,7 +2089,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading3
                                                         ? Center(
@@ -2154,7 +2146,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading3
                                                         ? Center(
@@ -2213,7 +2205,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading3
                                                         ? Center(
@@ -2272,7 +2264,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
+                                                        Visibility(
                                                     visible: _isvisible2,
                                                     child: _isloading3
                                                         ? Center(
@@ -2331,13 +2323,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           );
                                                         }),
                                                   ),
-                                                  Visibility(
-                                                    visible: _isvisible2,
-                                                    child: _isloading3
-                                                        ? Center(
-                                                      child:
-                                                      CollectionScaleTransition(
-                                                        children: <Widget>[
+                                                        Visibility(
+                                                          visible: _isvisible2,
+                                                          child: _isloading3
+                                                           ? Center(
+                                                         child:
+                                                         CollectionScaleTransition(
+                                                         children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),

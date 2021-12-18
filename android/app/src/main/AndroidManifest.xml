@@ -48,6 +48,9 @@
 
             <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/device_filter" />
+
+            <meta-data android:name="com.google.android.geo.API_KEY"
+                android:value="AIzaSyDr4u_BwIvP2BJmO9ErSEEHMLTV4cAON_Q"/>
             <!--
                  Specifies an Android theme to apply to this Activity as soon as
                  the Android process has started. This theme is visible to the user

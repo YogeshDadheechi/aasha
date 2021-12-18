@@ -258,7 +258,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   onpress: (){
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
                 );
-
               });
 
         }else{

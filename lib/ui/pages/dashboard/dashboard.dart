@@ -135,45 +135,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     }
   }
 
-
-
-
-
-
-  /*Future<String> SessionOut() async{
-
-    final storage = new FlutterSecureStorage();
-    var tokendate = await storage.read(key: "tokendate");
-    String token1 = tokendate;
-
-    DateTime parsedDate = HttpDate.parse(token1);
-    String datetoken = DateFormat.yMd().format(parsedDate);
-    *//* DateTime date1 = DateTime.parse(token1);
-    String datetoken = DateFormat.yMd().format(date1);*//*
-    DateTime selectedDate = DateTime.now();
-    *//* var aadad = selectedDate.add(Duration(days: 6));*//*
-    String frmDate = "${selectedDate.toLocal()}".split(' ')[0];
-    DateTime dateJoin = DateTime.parse(frmDate);
-    String dateNow = DateFormat.yMd().format(dateJoin);
-
-    debugPrint(datetoken);
-    debugPrint(dateNow);
-
-
-    if(datetoken == dateNow){
-      final storage = new FlutterSecureStorage();
-      storage.deleteAll();
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => LoginPage()),
-      );
-
-    }
-  }*/
-
-
-
-
   Future<void> userdetails() async {
 
     final prefs = await SharedPreferences.getInstance();
@@ -327,7 +288,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   int selectedPage = 0;
-  final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History(),];
+  final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History()];
+
 
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
@@ -624,7 +586,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   showElevation: false,
                   itemCornerRadius: 24,
                   curve: Curves.fastOutSlowIn,
-                  onItemSelected: (index) => setState(() => selectedPage = index),
+                  onItemSelected: (index) => setState(() =>   selectedPage = index),
                   items: <BottomNavyBarItem>[
                     BottomNavyBarItem(
                       icon: Icon(Icons.home),

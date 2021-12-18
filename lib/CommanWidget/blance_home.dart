@@ -48,7 +48,6 @@ class BlanceHome extends StatelessWidget {
                   ),
 
                   Expanded(
-
                     child: Center(
                       child: (
                           Text('0.0', style: TextStyle(fontSize: 12,color: TextColor),)
@@ -72,7 +71,6 @@ class BlanceHome extends StatelessWidget {
                   ),
 
                   Expanded(
-
                     child: Center(
                       child: (
                           Text('Credit', style: TextStyle(fontSize: 10,color: TextColor),)

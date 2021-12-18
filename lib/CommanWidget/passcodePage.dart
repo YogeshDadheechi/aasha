@@ -213,7 +213,6 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
                   child: Container(
                     color: TextColor,
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
 
                         Padding(

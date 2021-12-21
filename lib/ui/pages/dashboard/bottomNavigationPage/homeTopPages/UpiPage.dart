@@ -40,7 +40,7 @@ class _UpimainpageState extends State<Upimainpage> {
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
-  var name = "Shareupi";
+  var name = "testingupii";
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -196,6 +196,8 @@ class _UpimainpageState extends State<Upimainpage> {
   }
 
   Future<void> _onTap(ApplicationMeta app) async {
+
+
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
 
@@ -210,10 +212,9 @@ class _UpimainpageState extends State<Upimainpage> {
       receiverName: name,
       receiverUpiAddress: widget.upiid,
       transactionRef: uniqid,
-      transactionNote: 'UPI Payment',
+      transactionNote: 'UPI Payment trns',
       // merchantCode: '7372',
     );
-
 
     String statuss = response.status.toString();
     String txnidd = response.txnId.toString();
@@ -369,7 +370,7 @@ class _UpimainpageState extends State<Upimainpage> {
                     netname = prefs.getString('conntype');
                     ipadd = prefs.getString('ipaddress');
 
-                    upitransaction(uniqid, _amountController.text, ipadd, lat, long, modelname, city, postcode, netname, address);
+                    upitransaction(uniqid, _amountController.text, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
 
                   }else{
 

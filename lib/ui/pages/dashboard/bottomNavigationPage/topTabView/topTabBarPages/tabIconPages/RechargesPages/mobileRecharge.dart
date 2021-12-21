@@ -700,11 +700,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         // ignore: missing_return
       ).timeout(Duration(seconds: 12), onTimeout: (){
         setState(() {
-
           setState(() {
             _isloading4 = false;
           });
-
           final snackBar2 = SnackBar(
             backgroundColor: PrimaryColor,
             content: Container(
@@ -732,11 +730,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           );
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-
-         /* Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => Dashboard()));*/
         });
       });
 

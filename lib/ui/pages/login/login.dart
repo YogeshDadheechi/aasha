@@ -733,8 +733,9 @@ class _State extends State<LoginPage> {
                                   onPressed:() async{
                                     setState(() {
                                       _isloading = true;
-                                      forgotPassword(inputController.text);
                                     });
+                                    forgotPassword(inputController.text);
+                                    Navigator.of(context).pop();
                                   },
                                   color: SecondaryColor,
                                   btnText:Row(

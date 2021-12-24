@@ -414,14 +414,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
@@ -450,13 +447,9 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               child: Text(msz+" !!",style: TextStyle(color: Colors.yellow,),textAlign:TextAlign.center ,),
             )
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-
       }
-
-
 
     } else {
       throw Exception('Failed');

@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
@@ -33,6 +35,8 @@ class _RetailerListState extends State<RetailerList> {
   String currentcr = "";
   String Photo = "";
   String Status = "ALL";
+  String Retailerid = "";
+  String Retailerstatus = "";
 
   Future<void> retailerList() async {
     final storage = new FlutterSecureStorage();
@@ -68,6 +72,93 @@ class _RetailerListState extends State<RetailerList> {
       setState(() {
         retailerlist = data;
       });
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+  Future<void> retailerActiveDeactive(String userid , String userStatus) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/SetRetailerStatus", {
+      "RetailerID" : userid,
+      "Status" : userStatus,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var message = data["Message"].toString();
+      if(message == "Success"){
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description: message,
+                title: "Change Status",
+                icon: Icons.check_circle,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DealermaninDashboard()));
+                },
+              );
+            });
+
+
+      }else{
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description: message,
+                title: "Change Status",
+                icon: Icons.cancel,
+                onpress: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DealermaninDashboard()));
+                },
+              );
+            });
+
+
+
+
+
+      }
+
+
     } else {
       throw Exception('Failed to load themes');
     }
@@ -205,17 +296,42 @@ class _RetailerListState extends State<RetailerList> {
                                                       Positioned(
                                                         top: 1,
                                                         right: 0,
-                                                        child: Container(
-                                                            decoration:BoxDecoration(
-                                                              borderRadius: BorderRadius.all(Radius.circular(100),),
-                                                              color: TextColor,
-                                                            ),
-                                                            child: retailerlist[index]["Status"] == "Y" ? Icon(
-                                                              Icons.check_circle,
-                                                              color: Colors.green,
-                                                              size: 10,
-                                                            )
-                                                                : Icon(Icons.cancel, color: Colors.red, size: 10,)
+                                                        child: GestureDetector(
+                                                          onTap: (){
+                                                            showDialog(
+                                                                context: context,
+                                                                builder: (BuildContext context) {
+                                                                  return CustomDialog(
+                                                                    buttonText:getTranslated(context, 'ok'),
+                                                                    color: Colors.green,
+                                                                    description: "Retailer Status : " + retailerlist[index]["Status"],
+                                                                    title: "Change Retailer Status",
+                                                                    icon: Icons.change_circle,
+                                                                    onpress: () {
+                                                                      Retailerstatus = retailerlist[index]["Status"];
+                                                                      Retailerid = retailerlist[index]["UserID"].toString();
+
+                                                                      retailerActiveDeactive(Retailerid, Retailerstatus);
+
+                                                                      Navigator.of(context).pop();
+
+
+                                                                    },
+                                                                  );
+                                                                });
+                                                          },
+                                                          child: Container(
+                                                              decoration:BoxDecoration(
+                                                                borderRadius: BorderRadius.all(Radius.circular(100),),
+                                                                color: TextColor,
+                                                              ),
+                                                              child: retailerlist[index]["Status"] == "Y" ? Icon(
+                                                                Icons.check_circle,
+                                                                color: Colors.green,
+                                                                size: 10,
+                                                              )
+                                                                  : Icon(Icons.cancel, color: Colors.red, size: 10,)
+                                                          ),
                                                         ),
                                                       ),
                                                     ],

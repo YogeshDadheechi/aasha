@@ -665,8 +665,6 @@ class _State extends State<LoginPage> {
     prefs.setString('emailidd', "");
     prefs.setString('passwordd', "");
 
-
-
   }
 
   void forgotPassworddialoge(){

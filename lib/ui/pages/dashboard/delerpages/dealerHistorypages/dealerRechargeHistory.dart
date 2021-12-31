@@ -809,6 +809,28 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                               ),
 
 
+
+                                            ],
+                                          ),
+                                          Row(
+                                            crossAxisAlignment:CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  child: Row(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text("Retailer Firm Name     :  " +items[index]["frm_name"].toString(),textAlign: TextAlign.right,),
+
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+
+
+
+
                                             ],
                                           ),
 

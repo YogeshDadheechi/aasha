@@ -198,6 +198,8 @@ class _UpimainpageState extends State<Upimainpage> {
   Future<void> _onTap(ApplicationMeta app) async {
 
 
+    /*print(app.upiApplication.appName);*/
+
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
 
@@ -408,13 +410,14 @@ class _UpimainpageState extends State<Upimainpage> {
       crossAxisSpacing: 4,
       // childAspectRatio: 1.6,
       physics: NeverScrollableScrollPhysics(),
-      children: apps
-          .map(
-            (it) => Material(
+      children: apps.map((it) => Material(
           key: ObjectKey(it.upiApplication),
-          // color: Colors.grey[200],
           child: InkWell(
-            onTap:() async => await _onTap(it),
+            onTap:() async {
+
+              await _onTap(it);
+
+            },
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -530,4 +533,5 @@ class _UpimainpageState extends State<Upimainpage> {
       print(e);
     }
   }
+
 }

@@ -327,7 +327,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     Expanded(
                                       child: IconButtonInk(
                                         onPressed: () {
-                                          Navigator.push(
+                                           Navigator.push(
                                               context,
                                               MaterialPageRoute(
                                                   builder: (_) => RecentHistory()));

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/otpPage.dart';
+import 'package:myapp/test.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/Club&AssPage.dart';
@@ -63,15 +64,15 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    image1 = Image.asset('assets/pngImages/mobile-phone.png', width: 10,);
-    image2 = Image.asset('assets/pngImages/DTH.png', width: 32,);
-    image3 = Image.asset('assets/pngImages/Landline.png', width: 32,);
-    image4 = Image.asset('assets/pngImages/gas-tank.png', width: 32,);
-    image5 = Image.asset('assets/pngImages/Electricity.png', width: 32,);
-    image6 = Image.asset('assets/pngImages/toll-road.png', width: 32,);
-    image7 = Image.asset('assets/pngImages/water.png', width: 32,);
-    image8 = Image.asset('assets/pngImages/Loan.png', width: 32,);
-    image9 = Image.asset('assets/pngImages/Piped-gas.png', width: 32,);
+    image1 =  Image.asset('assets/pngImages/mobile-phone.png', width: 10,);
+    image2 =  Image.asset('assets/pngImages/DTH.png', width: 32,);
+    image3 =  Image.asset('assets/pngImages/Landline.png', width: 32,);
+    image4 =  Image.asset('assets/pngImages/gas-tank.png', width: 32,);
+    image5 =  Image.asset('assets/pngImages/Electricity.png', width: 32,);
+    image6 =  Image.asset('assets/pngImages/toll-road.png', width: 32,);
+    image7 =  Image.asset('assets/pngImages/water.png', width: 32,);
+    image8 =  Image.asset('assets/pngImages/Loan.png', width: 32,);
+    image9 =  Image.asset('assets/pngImages/Piped-gas.png', width: 32,);
     image10 = Image.asset('assets/pngImages/book.png', width: 32,);
     image11 = Image.asset('assets/pngImages/hospital.png', width: 32,);
     image12 = Image.asset('assets/pngImages/google-play.png', width: 32,);
@@ -83,9 +84,6 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
     image18 = Image.asset('assets/pngImages/creditCard.png', width: 32,);
     image19 = Image.asset('assets/pngImages/subscribe.png', width: 32,);
     image20 = Image.asset('assets/pngImages/clubsCocieties.png', width: 32,);
-
-
-
   }
 
   @override
@@ -338,9 +336,9 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           onPressed: () {
                             //Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
                           },
-                          icon:image12,
+                          icon:image10,
                           colors: Colors.white,
-                          text:getTranslated(context, 'Google Play'),
+                          text:getTranslated(context, 'Education Fee'),
                           textStyle:
                           TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
@@ -410,13 +408,12 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => HousingPage()));
+                            Navigator.push(context,MaterialPageRoute(builder: (context) => HousingPage()));
                           },
                           icon:image17,
                           colors: Colors.white,
                           text:getTranslated(context, 'Housing So'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -427,8 +424,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           icon:image18,
                           colors: Colors.white,
                           text:getTranslated(context, 'Credit Card'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -439,8 +435,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           icon:image19,
                           colors: Colors.white,
                           text:getTranslated(context, 'Subscription'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -451,8 +446,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           icon:image20,
                           colors: Colors.white,
                           text:getTranslated(context, 'Clubs & Ass'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],

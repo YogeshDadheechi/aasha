@@ -68,11 +68,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
       var data = dataa["data"];
       var keyy = data["kkkk"];
       var vii = data["vvvv"];
-      var firmnamee = data["frmanems"];
       var remainbal = data["remainbal"];
-      var photoo = data["photoss"];
-      var adminfirmnam = data["adminfarmname"];
-      var passcode = data["passcodests"]["Status"];
+
 
       var keee = base64.decode(keyy);
       var viii = base64.decode(vii);
@@ -82,18 +79,11 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter = encrypt.Encrypter(
-          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
-      final decrypted1 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
-      final decrypted2 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
 
-      final decrypted4 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
+      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
+
 
 
       balance = decrypted2.toString();

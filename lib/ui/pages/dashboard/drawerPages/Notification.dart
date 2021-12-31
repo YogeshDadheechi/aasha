@@ -65,7 +65,6 @@ class _NotificationPageState extends State<NotificationPage> {
                         itemCount: notificationlist.length ,
                         shrinkWrap: true,
                         itemBuilder:  (BuildContext context, int index){
-
                           return Container(
                             color: PrimaryColor.withOpacity(0.9),
                             child: Column(

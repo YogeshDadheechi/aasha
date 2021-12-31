@@ -517,7 +517,7 @@ class _State extends State<LoginPage> {
                   return CustomDialog(
                     buttonText:getTranslated(context, 'ok'),
                     color: Colors.red,
-                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
+                    description: "Contact to Admin. Please Check login status.",
                     title: getTranslated(context, 'Warning'),
                     icon: Icons.cancel,
                     onpress: (){
@@ -734,6 +734,7 @@ class _State extends State<LoginPage> {
                                     setState(() {
                                       _isloading = true;
                                       forgotPassword(inputController.text);
+                                      Navigator.of(context).pop();
                                     });
                                   },
                                   color: SecondaryColor,
@@ -1175,9 +1176,7 @@ class _State extends State<LoginPage> {
 
   }
 
-
-
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -1189,7 +1188,6 @@ class _State extends State<LoginPage> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

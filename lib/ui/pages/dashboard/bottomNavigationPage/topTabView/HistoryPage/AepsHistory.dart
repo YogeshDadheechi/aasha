@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Shareaepshistory.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -188,12 +189,10 @@ class _AepshistorypageState extends State<Aepshistorypage> {
         setState(() {
 
           _isloading = false;
-
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
             content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
-
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });
@@ -204,7 +203,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
       if (response.statusCode == 200) {
         _isloading = false;
         var data = json.decode(response.body);
-
         if(data.length < 20){
 
           setState(() {
@@ -229,8 +227,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
         }
 
-        print(perPage);
-
         setState(() {
           originalItems = data;
           items.addAll(originalItems.getRange(present, present + perPage));
@@ -245,7 +241,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
 
     }catch(e){
-
       print(e);
     }
 
@@ -261,7 +256,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
     retid();
   }
-
   void retid() async{
 
     final storage = new FlutterSecureStorage();
@@ -269,10 +263,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
     Aepshistory(pageIndex.toString(),userid, frmDate, toDate, "ALL","ALL","ALL");
   }
 
-
   bool notLaunchUrl = false;
-
-
   ScrollController _controllerList = new ScrollController();
 
   @override
@@ -713,8 +704,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                             ),
                           ) : Container(
                             child: Text(""),
-                          )
-                              :
+                          ) :
                           ExpansionTile(
                             tilePadding: EdgeInsets.zero,
                             childrenPadding: EdgeInsets.zero,
@@ -937,14 +927,35 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                               getTranslated(context, 'Transaction Type'),
                                               style: TextStyle(fontSize: 16),
                                             ),
-
-
                                             Text(
                                               items[index]["TYPE"],
                                               style: TextStyle(fontSize: 16),
                                               textAlign: TextAlign.end,
                                             ),
+                                            Container(
+                                              child: IconButton(
+                                                onPressed: (){
 
+
+                                                  String date =  items[index]["Reqesttime"].toString();
+                                                  String status =  items[index]["Status"];
+                                                  String amount = items[index]["Amount"].toString();
+                                                  String number = items[index]["Mobile"].toString();
+                                                  String trnsid = items[index]["MerchantTxnId"].toString();
+                                                  String txntype = items[index]["TYPE"];
+                                                  String aadhar = items[index]["AccountHolderAadhar"].toString();
+                                                  String bnkname = items[index]["BankName"];
+                                                  String accnum = items[index]["BankId"].toString();
+
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => Printaepsdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,aadharnum: aadhar,bnkname: bnkname,)));
+
+                                                },
+                                                icon: Icon(Icons.share),
+                                              ),
+                                            )
                                           ],
                                         ),
                                       ),

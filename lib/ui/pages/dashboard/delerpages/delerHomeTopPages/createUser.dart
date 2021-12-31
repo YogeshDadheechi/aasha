@@ -159,7 +159,7 @@ class _CreateUserState extends State<CreateUser> {
 
         Registeruser(nameController.text,firmController.text,mobileController.text,emailController.text,
             panController.text,aadharController.text,gstController.text,_myState,_mydis,pincodeController.text,
-            passwordController.text,addressController.text);
+            "123456",addressController.text);
 
       }else{
 
@@ -304,9 +304,9 @@ class _CreateUserState extends State<CreateUser> {
                 icon: Icons.check_circle,
                 onpress: (){
 
-                   Navigator.pushReplacement(
+                  Navigator.pushReplacement(
                       context, MaterialPageRoute(
-                          builder: (context) => DealermaninDashboard()));
+                      builder: (context) => DealermaninDashboard()));
 
                 },
               );
@@ -477,26 +477,6 @@ class _CreateUserState extends State<CreateUser> {
                               controller: pincodeController,
                               labelName:getTranslated(context, 'Pin Code'),
                             ),
-                            InputTextField(
-                              controller: passwordController,
-                              label:getTranslated(context, 'Password'),
-                              labelStyle: TextStyle(
-                                color: PrimaryColor,
-                              ),
-                              borderSide: BorderSide(width: 5, color: PrimaryColor),
-
-
-                              iButton: IconButton(
-                                  onPressed: () {
-                                    _toggle();
-                                  },
-                                  icon: Icon(_obscureText
-                                      ? Icons.visibility_off
-                                      : Icons.visibility)),
-                              suffixStyle: const TextStyle(color: Colors.blue),
-                              onSaved: (val) => _password = val,
-                              obscureText: _obscureText,
-                            ),
 
                             SignInInput(
                               controller: addressController,
@@ -594,15 +574,6 @@ class _CreateUserState extends State<CreateUser> {
                                   final snackBar2 = SnackBar(
                                     backgroundColor: Colors.red[900],
                                     content: Text("Enter Valid Pincode Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
-
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-                                }else if(passwordController.text == ""){
-
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Your Password with Special Character" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                   );
 
                                   ScaffoldMessenger.of(context).showSnackBar(snackBar2);

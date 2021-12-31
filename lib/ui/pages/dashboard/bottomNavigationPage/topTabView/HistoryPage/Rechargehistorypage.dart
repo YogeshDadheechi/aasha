@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -7,8 +8,12 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/test.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Sharehistory.dart';
+
+
 
 class Rechargehistory extends StatefulWidget {
   const Rechargehistory({Key key}) : super(key: key);
@@ -1044,6 +1049,27 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                     ],
                                                   ),
                                                 ),
+                                                Container(
+                                                  child: IconButton(
+                                                    onPressed: (){
+
+                                                      String optar = items[index]["Operator_name"].toString();
+                                                      String date = items[index]["Reqesttime"].toString();
+                                                      String status = items[index]["Status"].toString();
+                                                      String amount = items[index]["Recharge_amount"].toString();
+                                                      String number = items[index]["Recharge_number"].toString();
+                                                      String trnsid = items[index]["Request_ID"].toString();
+                                                      String optid = items[index]["Operatorid"].toString();
+
+                                                      Navigator.push(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                              builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
+
+                                                    },
+                                                    icon: Icon(Icons.share),
+                                                  ),
+                                                )
 
 
                                               ],
@@ -1259,6 +1285,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                   ),
                 ),
               ),
+
             ],
           ),
         ),
@@ -1266,6 +1293,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
     );
 
   }
+
 
 
 }

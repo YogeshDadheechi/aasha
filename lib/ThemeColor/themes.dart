@@ -4,7 +4,6 @@ import 'package:myapp/ThemeColor/Color.dart';
 
 class ThemeProvider extends ChangeNotifier {
   ThemeMode themeMode = ThemeMode.system;
-
   bool get isDarkMode {
     if (themeMode == ThemeMode.system) {
       final brightness = SchedulerBinding.instance.window.platformBrightness;
@@ -13,7 +12,6 @@ class ThemeProvider extends ChangeNotifier {
       return themeMode == ThemeMode.dark;
     }
   }
-
   void toggleTheme(bool isOn) {
     themeMode = isOn ? ThemeMode.dark : ThemeMode.light;
     notifyListeners();
@@ -22,15 +20,12 @@ class ThemeProvider extends ChangeNotifier {
 
 class MyThemes {
   static final darkTheme = ThemeData(
-
-
     scaffoldBackgroundColor: SecondaryColor,
     backgroundColor: PrimaryColor,
     primaryColor: Colors.black,
     colorScheme: ColorScheme.dark(),
     iconTheme: IconThemeData(color: SecondaryColor, opacity: 0.8),
   );
-
   static final lightTheme = ThemeData(
     scaffoldBackgroundColor: PrimaryColor,
     inputDecorationTheme: InputDecorationTheme(

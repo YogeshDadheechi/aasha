@@ -28,7 +28,6 @@ import 'mobileRecharge.dart';
 
 class DthRechargePage extends StatefulWidget {
   const DthRechargePage({Key key}) : super(key: key);
-
   @override
   _DthRechargePageState createState() => _DthRechargePageState();
 }
@@ -273,7 +272,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
 
-  void dthoperatordialog(){
+   void dthoperatordialog(){
     showDialog(
         barrierDismissible: false,
         context: context,
@@ -450,22 +449,16 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
-  final LocalAuthentication auth = LocalAuthentication();
-  bool _canCheckBiometrics;
-  List<BiometricType> _availableBiometrics;
-  String _authorized = 'Not Authorized';
-  bool _isAuthenticating = false;
-
-  @override
-  void initState() {
+   @override
+   void initState() {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
     operatorlist("DTH");
   }
 
-  @override
-  Widget build(BuildContext context) {
+   @override
+   Widget build(BuildContext context) {
     return AppBarWidget(
         title: CenterAppbarTitleImage(
           svgImage: 'assets/pngImages/DTH.png',
@@ -513,13 +506,11 @@ class _DthRechargePageState extends State<DthRechargePage> {
                         ),
                       ),
                     ),
-
                     SizedBox(
                       height: 10,
                     ),
                     Container(
                       child: InputTextField(
-
                           controller: consumernumber,
                           keyBordType: TextInputType.number,
                           maxLength: maxlen,
@@ -586,7 +577,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                               });
                             }else if(dthoperator == "Videocon D2H"){
                               setState(() {
-                                maxlen = 9;
+                                maxlen = 11;
                               });
 
                             }else if(dthoperator == "Airtel Digital TV"){
@@ -605,7 +596,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                           }),
                     ),
                     InputTextField(
-
                       controller: amount,
                       label:getTranslated(context, 'Amount'),
                       keyBordType: TextInputType.number,
@@ -696,6 +686,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
                                         );
                                       });
+
                                 },
                                 color: SecondaryColor,
                                 btnText:Row(
@@ -772,6 +763,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                         ),
                       ),
                     )
+
                   ],
                 ),
               ),
@@ -781,7 +773,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
     );
   }
 
-  void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
+   void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
@@ -834,7 +826,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 

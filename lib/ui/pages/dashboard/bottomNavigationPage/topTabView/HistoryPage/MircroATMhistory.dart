@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Sharematmhistory.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -904,6 +905,30 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                               style: TextStyle(fontSize: 16),
                                               textAlign: TextAlign.end,
                                             ),
+
+                                            Container(
+                                              child: IconButton(
+                                                onPressed: (){
+
+
+                                                  String date =  items[index]["transtime"].toString();
+                                                  String status =  items[index]["status"];
+                                                  String amount = items[index]["amount"].toString();
+                                                  String trnsid = items[index]["transaction_id"].toString();
+                                                  String txntype = items[index]["transaction_type"];
+                                                  String crdnum = items[index]["masked_pan"].toString();
+                                                  String paymth = items[index]["payment_method"];
+                                                  String accnum = items[index]["rrn"].toString();
+
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => Printmatmdata(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
+
+                                                },
+                                                icon: Icon(Icons.share),
+                                              ),
+                                            )
 
                                           ],
                                         ),

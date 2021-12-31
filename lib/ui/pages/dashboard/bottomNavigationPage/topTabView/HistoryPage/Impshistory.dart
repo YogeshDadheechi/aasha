@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Shareimpshistory.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -994,13 +995,10 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                 child: Row(
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
-
                                                     Text(
                                                       getTranslated(context, 'Transaction Type'),
                                                       style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                     ),
-
-
                                                     Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
@@ -1023,7 +1021,30 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                         )
                                                       ],
                                                     ),
+                                                    Container(
+                                                      child: IconButton(
+                                                        onPressed: (){
 
+
+                                                          String date =  items[index]["M_Date"].toString();
+                                                          String status = items[index]["Status"];
+                                                          String amount = items[index]["Amount"].toString();
+                                                          String number = items[index]["Sender"].toString();
+                                                          String trnsid = items[index]["TransactionId"].toString();
+                                                          String txntype = items[index]["TransactionType"];
+                                                          String ifscc = items[index]["IFSC"].toString();
+                                                          String bnkname = items[index]["BankName"];
+                                                          String accnum = items[index]["AccountNo"].toString();
+
+                                                          Navigator.push(
+                                                              context,
+                                                              MaterialPageRoute(
+                                                                  builder: (context) => PrintImpsdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,ifsc: ifscc,bnkname: bnkname,)));
+
+                                                        },
+                                                        icon: Icon(Icons.share),
+                                                      ),
+                                                    )
                                                   ],
                                                 ),
                                               ),

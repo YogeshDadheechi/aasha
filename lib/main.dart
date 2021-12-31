@@ -76,6 +76,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
 
   Locale _locale;
+
   setLocale(Locale locale) {
     setState(() {
       _locale = locale;
@@ -402,7 +403,9 @@ class _permissionsState extends State<permissions> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(const Duration(seconds: 30), onTimeout: () {});
+    ).timeout(const Duration(seconds: 30), onTimeout: () {
+
+    });
 
     print(response);
 
@@ -463,9 +466,6 @@ class _permissionsState extends State<permissions> {
 
     }
   }
-
-
-
 
   var  aadad;
   String frmDate;

@@ -189,7 +189,7 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.all(Radius.circular(15.0)),
                           borderSide: BorderSide(color: Colors.transparent),
-                        ),
+                        ), floatingLabelBehavior: FloatingLabelBehavior.never,
                       ),
                       textCapitalization: TextCapitalization.words,
                     ),

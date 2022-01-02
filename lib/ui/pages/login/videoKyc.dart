@@ -209,7 +209,7 @@ class _VideoKycState extends State<VideoKyc> {
   Future<void> uploadVideo(String user, String roll, String video) async {
 
 
-    var url = new Uri.https("test.vastwebindia.com", "/api/user/UploadKYCVIDEO");
+    var url = new Uri.http("test.vastwebindia.com", "/api/user/UploadKYCVIDEO");
 
     Map map = {
       "userids": user,

@@ -199,6 +199,8 @@ class _permissionsState extends State<permissions> {
   Position _currentPosition;
   String _currentAddress = "";
 
+  String currentVersion = "";
+
   Future getstorage() async {
 
     if (await Permission.storage.request().isGranted) {
@@ -389,6 +391,8 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+
+
   Future<void> checkversion() async {
 
     final storage = new FlutterSecureStorage();
@@ -413,6 +417,7 @@ class _permissionsState extends State<permissions> {
       var data = json.decode(response.body);
       var status = data["status"];
       var msz = data["msg"];
+      currentVersion = data["currentversion"].toString();
 
       if(status == "Success"){
 
@@ -420,23 +425,36 @@ class _permissionsState extends State<permissions> {
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return updatedialog(
-                buttonText: "Update",
-                color: Colors.yellow[800],
-                description: "Sorry for the inconvenience, Updated application is available with some improvements, you can update it by clicking the button below, if any inconvenience please uninstall the application and reinstall it",
-                title: " Update Notification",
-                icon: Icons.notification_important,
-                newversion: "NEW APP VERSION IS : 1.0.1",
-                oldversion: "CURRENT APP VERSION IS : 1.0.0",
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-                  _launchURL();
-                },
-              );
-            });
+        if(currentVersion == "1.0.0"){
+
+          getlocation();
+
+        }else{
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return updatedialog(
+                  buttonText: "Update",
+                  color: Colors.yellow[800],
+                  description: "Sorry for the inconvenience, Updated application is available with some improvements, you can update it by clicking the button below, if any inconvenience please uninstall the application and reinstall it",
+                  title: " Update Notification",
+                  icon: Icons.notification_important,
+                  newversion: "NEW APP VERSION IS : 1.0.1",
+                  oldversion: "CURRENT APP VERSION IS : 1.0.0",
+                  /*onpress: () => Navigator.of(context).pop(),*/
+                  onpress: () {
+                    _launchURL();
+                  },
+                );
+              });
+
+
+        }
+
+
+
+
 
         /* final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],

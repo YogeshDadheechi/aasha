@@ -533,22 +533,28 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   actions: <Widget>[
                     Transform.translate(
                       offset: Offset(5.0, 0.0),
-                      child: Container(
-                        margin: EdgeInsets.only(top: 2),
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.all(5),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              getTranslated(context, 'Main Wallet'),
-                              style: TextStyle(
-                                  color: TextColor,
-                                  fontSize: 8
-                              ),),
-                            SizedBox(height:blTest ? 8: 2,),
-                            blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12),),
-                          ],
+                      child: GestureDetector(
+                        onTap: (){
+                          userdetails();
+                          allBalanceShow();
+                        },
+                        child: Container(
+                          margin: EdgeInsets.only(top: 2),
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.all(5),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                getTranslated(context, 'Main Wallet'),
+                                style: TextStyle(
+                                    color: TextColor,
+                                    fontSize: 8
+                                ),),
+                              SizedBox(height:blTest ? 8: 2,),
+                              blTest ? DoteLoaderWhiteColor():Text(balance,style: TextStyle(color: TextColor,fontSize: 12),),
+                            ],
+                          ),
                         ),
                       ),
                     ),

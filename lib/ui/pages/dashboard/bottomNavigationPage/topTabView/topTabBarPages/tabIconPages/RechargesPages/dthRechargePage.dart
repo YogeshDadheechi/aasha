@@ -592,6 +592,11 @@ class _DthRechargePageState extends State<DthRechargePage> {
                               setState(() {
                                 maxlen = 12;
                               });
+                            }else{
+                              setState(() {
+                                maxlen = 12;
+                              });
+
                             }
                           }),
                     ),

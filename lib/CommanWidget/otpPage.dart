@@ -110,13 +110,13 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "testing",
         "ImeiNo": androidid,
-        "Latitude": lat,
-        "Longitude": long,
+        "Latitude": "1234",
+        "Longitude": "1234",
         "ModelNo": modelname,
         "IPAddress": ipadd,
-        "Address": address,
-        "City": city,
-        "PostalCode": postcode,
+        "Address": "null",
+        "City": "null",
+        "PostalCode": "123456",
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(

@@ -2,14 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
-import 'package:contact_picker/contact_picker.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:fluttercontactpicker/fluttercontactpicker.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:local_auth/local_auth.dart';
@@ -1265,8 +1264,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     });
   }
 
-  final ContactPicker _contactPicker = new ContactPicker();
-
   TabController _tabController ;
   bool test = false;
   bool test1 = false;
@@ -1488,7 +1485,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   ),
                                                   onPressed: ()async{
 
-                                                    Contact contact = await _contactPicker.selectContact();
+                                                    final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
                                                     String number = num.replaceAll("+91 ", "");
                                                     setState(() {
@@ -2455,7 +2452,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   ),
                                                   onPressed: () async {
 
-                                                    Contact contact = await _contactPicker.selectContact();
+                                                    final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
                                                     String number = num.replaceAll("+91 ", "");
                                                     setState(() {

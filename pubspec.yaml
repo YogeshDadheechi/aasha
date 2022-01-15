@@ -49,7 +49,7 @@ dependencies:
   carousel_slider: ^0.0.7
   sticky_headers: ^0.2.0
   progress_indicators: ^1.0.0
-  contact_picker: ^0.0.2
+  fluttercontactpicker: ^4.5.1
   search_choices: ^2.0.3
   permission_handler: ^8.0.1
   flutter_chat_bubble: ^1.0.2

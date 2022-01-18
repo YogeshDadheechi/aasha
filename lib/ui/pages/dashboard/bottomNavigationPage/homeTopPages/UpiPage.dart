@@ -32,7 +32,6 @@ class Upimainpage extends StatefulWidget {
 
 class _UpimainpageState extends State<Upimainpage> {
 
-  final _amountController = TextEditingController();
   bool visible = false;
   double amount;
   var uniqid;
@@ -54,8 +53,6 @@ class _UpimainpageState extends State<Upimainpage> {
   );
 
   List<ApplicationMeta> _apps;
-
-
 
   Future<void> upiuserdetails() async {
 
@@ -120,9 +117,30 @@ class _UpimainpageState extends State<Upimainpage> {
     }
   }
 
+  void upiservice() async{
+
+    var uuid = Uuid();
+    uniqid = uuid.v1().substring(0,16);
+
+    final prefs = await SharedPreferences.getInstance();
+
+    var hu = IpHelper().getconnectivity();
+    var hdddu = IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    modelname = androidDeviceInfo.model;
+    androidid = androidDeviceInfo.androidId;
+    netname = prefs.getString('conntype');
+    ipadd = prefs.getString('ipaddress');
+
+    upitransaction(uniqid, widget.amount, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
+  }
+
   @override
   void initState() {
-
+    upiservice();
     upiuserdetails();
     Future.delayed(Duration(milliseconds: 0), () async {
       _apps = await UpiPay.getInstalledUpiApplications(
@@ -314,10 +332,8 @@ class _UpimainpageState extends State<Upimainpage> {
 
     }
 
-
-
     final response = await UpiPay.initiateTransaction(
-      amount:_amountController.text,
+      amount:widget.amount,
       app: app.upiApplication,
       receiverName: name,
       receiverUpiAddress: userupiid == null ? widget.upiid : userupiid,
@@ -425,74 +441,6 @@ class _UpimainpageState extends State<Upimainpage> {
               ),
               SizedBox(
                 height: 20,
-              ),
-              Container(
-                child: InputTextField(
-                  label:getTranslated(context, 'Enter Amount'),
-                  errorText:  _validate ? '' : null,
-                  controller: _amountController,
-                  obscureText: false,
-                  keyBordType: TextInputType.number,
-                  labelStyle: TextStyle(
-                    color: PrimaryColor,
-                  ),
-                  onChange: (String val){
-                  },
-                ),
-              ),
-              Container(
-                margin: EdgeInsets.only(left: 10,right: 10),
-                child: Text("Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}",style: TextStyle(color: PrimaryColor),),
-              ),
-              MainButtonSecodn(
-                color: SecondaryColor,
-                onPressed: ()async{
-
-                  if(_amountController.text == "" || _amountController.text == "0"){
-
-                    setState(() {
-                      _validate = true;
-                    });
-
-                  }else{
-
-                    setState(() {
-                      _validate = false;
-                    });
-                    amount = double.parse(_amountController.text);
-                    double min = double.parse(widget.minamnt);
-                    double maxx = double.parse(widget.maxamnt);
-
-                    if(amount >= min && amount <= maxx){
-
-                      var uuid = Uuid();
-                      uniqid = uuid.v1().substring(0,16);
-
-                      final prefs = await SharedPreferences.getInstance();
-
-                      var hu = IpHelper().getconnectivity();
-                      var hdddu = IpHelper().getLocalIpAddress();
-
-                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                      modelname = androidDeviceInfo.model;
-                      androidid = androidDeviceInfo.androidId;
-                      netname = prefs.getString('conntype');
-                      ipadd = prefs.getString('ipaddress');
-
-                      upitransaction(uniqid, _amountController.text, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
-
-                    }else{
-
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-                    }
-
-                  }
-
-                },
-                btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: TextColor),),
               ),
               Visibility(
                 visible: visible,

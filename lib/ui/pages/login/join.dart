@@ -162,7 +162,6 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
       throw Exception('Failed');
     }
   }
-
   // ignore: non_constant_identifier_names
   Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String key, String vi, String usercmp) async {
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/Register");
@@ -344,6 +343,61 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
   }
 
+  /*Future<void> checkpannumr(String pannum) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+      "pannumber": pannum,
+    });
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["status"];
+
+      if(status == true){
+
+
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+        });
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Pan Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+*/
   void showToast() {
     setState(() {
       _isVisible = !_isVisible;

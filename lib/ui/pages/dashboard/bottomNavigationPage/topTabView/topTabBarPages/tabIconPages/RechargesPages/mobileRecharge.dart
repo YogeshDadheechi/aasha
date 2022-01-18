@@ -40,6 +40,7 @@ class MobileRecharge extends StatefulWidget {
 }
 
 class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProviderStateMixin {
+
   var opt, cir;
   String operator = "Operator";
   String operator2 = "Operator";
@@ -729,7 +730,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
             ),
           );
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -742,6 +742,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         msz = data["Message"];
 
         if (status == "Success") {
+
           showDialog(
               context: context,
               builder: (BuildContext context) {
@@ -771,7 +772,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                   title: status,
                   icon: Icons.cancel,
                   onpress: () {
-
                     Navigator.of(context).pop();
                   },
                 );

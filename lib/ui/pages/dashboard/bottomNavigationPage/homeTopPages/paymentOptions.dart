@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -401,7 +402,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   Future<void> upiuserdetails() async {
 
-    final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -436,7 +436,25 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         maxamnt = data["Maxamount"].toString();
 
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => Upimainpage(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,)));
+        double amount = double.parse(widget.amount);
+        double min = double.parse(minamnt);
+        double maxx = double.parse(maxamnt);
+
+        if(amount >= min && amount <= maxx){
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => Upimainpage(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,)));
+
+
+        }else{
+
+          final snackBar = SnackBar(
+            content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+        }
+
+
 
 
       }else {
@@ -586,6 +604,19 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     ipadd = prefs.getString('ipaddress');
   }
 
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<Null> gatwaypay(String type) async {
+
+    try {
+      final String result = await platform.invokeMethod('paygatway', {'type' : type});
+      print(result);
+    } on PlatformException catch (e) {
+      String _message = "Can't do native stuff ${e.message}.";
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -720,7 +751,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
 
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
-
     return Material(
       child: Scaffold(
         backgroundColor: TextColor,
@@ -1062,10 +1092,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                       onPressed: (){
                         check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
                         check1? upitrncheck():
-                        check2? gatewaytype("CC"):
-                        check3? gatewaytype("DC"):
-                        check5? gatewaytype("WA"):
-                        check4? gatewaytype("NB"):
+                        check2? gatwaypay("CC"):
+                        check3? gatwaypay("DC"):
+                        check5? gatwaypay("WA"):
+                        check4? gatwaypay("NB"):
                         check? Upistatus():
                         Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                           distributeramount: widget.amount,

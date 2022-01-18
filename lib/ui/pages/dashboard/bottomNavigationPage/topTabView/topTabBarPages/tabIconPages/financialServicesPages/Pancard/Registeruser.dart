@@ -28,7 +28,6 @@ class _RegisterpancardState extends State<Registerpancard> {
       throw 'Could not launch $url';
     }
   }
-
   Future<void> checkpanlivestatus() async {
 
     final storage = new FlutterSecureStorage();

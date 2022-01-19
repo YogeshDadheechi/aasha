@@ -1487,7 +1487,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
                                                     final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
-                                                    String number = num.replaceAll("+91 ", "");
+                                                    String number = num.replaceAll("+91", "");
                                                     setState(() {
                                                       controller.text = number.replaceAll(" ", "");
                                                     });
@@ -2454,7 +2454,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
                                                     final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
-                                                    String number = num.replaceAll("+91 ", "");
+                                                    String number = num.replaceAll("+91", "");
                                                     setState(() {
                                                       postnumber.text = number.replaceAll(" ", "");
                                                     });

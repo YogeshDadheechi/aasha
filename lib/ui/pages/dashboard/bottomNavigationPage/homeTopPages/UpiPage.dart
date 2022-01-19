@@ -32,7 +32,6 @@ class Upimainpage extends StatefulWidget {
 
 class _UpimainpageState extends State<Upimainpage> {
 
-  final _amountController = TextEditingController();
   bool visible = false;
   double amount;
   var uniqid;
@@ -41,6 +40,7 @@ class _UpimainpageState extends State<Upimainpage> {
   Position _currentPosition;
   String _currentAddress = "";
   var name = "testingupii";
+  String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -54,9 +54,94 @@ class _UpimainpageState extends State<Upimainpage> {
 
   List<ApplicationMeta> _apps;
 
+  Future<void> upiuserdetails() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var upilist = data["Upi_List"];
+
+      for(int i=0; i < upilist.length;i++){
+
+        String upiids = upilist[i]["VPATYPE"];
+
+        if(upiids == "1"){
+
+          setState(() {
+            paytmid  = upilist[i]["VPAID"];
+          });
+
+        }else if(upiids == "2"){
+
+          setState(() {
+            phonepeid  = upilist[i]["VPAID"];
+          });
+
+        }else if(upiids == "3"){
+
+          setState(() {
+            gpid  = upilist[i]["VPAID"];
+          });
+
+        }else if(upiids == "4"){
+
+          setState(() {
+            amazonid  = upilist[i]["VPAID"];
+          });
+
+        }else if(upiids == "5"){
+
+         setState(() {
+           whstid  = upilist[i]["VPAID"];
+         });
+
+        }
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  void upiservice() async{
+
+    var uuid = Uuid();
+    uniqid = uuid.v1().substring(0,16);
+
+    final prefs = await SharedPreferences.getInstance();
+
+    var hu = IpHelper().getconnectivity();
+    var hdddu = IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    modelname = androidDeviceInfo.model;
+    androidid = androidDeviceInfo.androidId;
+    netname = prefs.getString('conntype');
+    ipadd = prefs.getString('ipaddress');
+
+    upitransaction(uniqid, widget.amount, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
+  }
+
   @override
   void initState() {
-
+    upiservice();
+    upiuserdetails();
     Future.delayed(Duration(milliseconds: 0), () async {
       _apps = await UpiPay.getInstalledUpiApplications(
           statusType: UpiApplicationDiscoveryAppStatusType.all);
@@ -198,7 +283,7 @@ class _UpimainpageState extends State<Upimainpage> {
   Future<void> _onTap(ApplicationMeta app) async {
 
 
-    /*print(app.upiApplication.appName);*/
+    print(app.upiApplication.appName);
 
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
@@ -208,11 +293,50 @@ class _UpimainpageState extends State<Upimainpage> {
     final prefs = await SharedPreferences.getInstance();
     name = prefs.getString("name");
 
+
+    if(app.upiApplication.appName == "Paytm"){
+
+      setState(() {
+        userupiid = paytmid;
+      });
+
+    }else if(app.upiApplication.appName == "PhonePe"){
+
+      setState(() {
+        userupiid = phonepeid;
+      });
+
+    }else if(app.upiApplication.appName == "Amazon Pay"){
+
+      setState(() {
+        userupiid = amazonid;
+      });
+
+    }else if(app.upiApplication.appName == "Google Pay"){
+
+      setState(() {
+        userupiid = gpid;
+      });
+
+    }else if(app.upiApplication.appName == "WhatsApp"){
+
+      setState(() {
+        userupiid = whstid;
+      });
+
+    }else{
+
+      setState(() {
+        userupiid = widget.upiid;
+      });
+
+    }
+
     final response = await UpiPay.initiateTransaction(
-      amount:_amountController.text,
+      amount:widget.amount,
       app: app.upiApplication,
       receiverName: name,
-      receiverUpiAddress: widget.upiid,
+      receiverUpiAddress: userupiid == null ? widget.upiid : userupiid,
       transactionRef: uniqid,
       transactionNote: 'UPI Payment trns',
       // merchantCode: '7372',
@@ -278,121 +402,55 @@ class _UpimainpageState extends State<Upimainpage> {
           topText:getTranslated(context, 'Selected Info'),
           selectedItemName:getTranslated(context, 'UPI'),
         ),
-        body: Column(
-          children: <Widget>[
-            Container(
-              padding: EdgeInsets.only(top: 15,bottom: 15,),
-              decoration: BoxDecoration(
-                color:PrimaryColor.withOpacity(0.9),),
-              child:Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    alignment: Alignment.center,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                              border: Border.all(
-                                width: 0,
-                                color: TextColor,
-                              ),
-                              shape: BoxShape.circle,
-                              color: TextColor
+        body: SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.only(top: 15,bottom: 15,),
+                decoration: BoxDecoration(
+                  color:PrimaryColor.withOpacity(0.9),),
+                child:Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      alignment: Alignment.center,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 0,
+                                  color: TextColor,
+                                ),
+                                shape: BoxShape.circle,
+                                color: TextColor
+                            ),
+                            child: Image.asset('assets/pngImages/UPI.png',width: 60,),
                           ),
-                          child: Image.asset('assets/pngImages/UPI.png',width: 60,),
-                        ),
-                        SizedBox(height: 8,),
-                        Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
-                      ],
+                          SizedBox(height: 8,),
+                          Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
+                        ],
+                      ),
+
                     ),
-
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Container(
-              child: InputTextField(
-                label:getTranslated(context, 'Enter Amount'),
-                errorText:  _validate ? '' : null,
-                controller: _amountController,
-                obscureText: false,
-                keyBordType: TextInputType.number,
-                labelStyle: TextStyle(
-                  color: PrimaryColor,
+                  ],
                 ),
-                onChange: (String val){
-                },
               ),
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 10,right: 10),
-              child: Text("Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}",style: TextStyle(color: PrimaryColor),),
-            ),
-            MainButtonSecodn(
-              color: SecondaryColor,
-              onPressed: ()async{
-
-                if(_amountController.text == "" || _amountController.text == "0"){
-
-                  setState(() {
-                    _validate = true;
-                  });
-
-                }else{
-
-                  setState(() {
-                    _validate = false;
-                  });
-                  amount = double.parse(_amountController.text);
-                  double min = double.parse(widget.minamnt);
-                  double maxx = double.parse(widget.maxamnt);
-
-                  if(amount >= min && amount <= maxx){
-
-                    var uuid = Uuid();
-                    uniqid = uuid.v1().substring(0,16);
-
-                    final prefs = await SharedPreferences.getInstance();
-
-                    var hu = IpHelper().getconnectivity();
-                    var hdddu = IpHelper().getLocalIpAddress();
-
-                    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                    modelname = androidDeviceInfo.model;
-                    androidid = androidDeviceInfo.androidId;
-                    netname = prefs.getString('conntype');
-                    ipadd = prefs.getString('ipaddress');
-
-                    upitransaction(uniqid, _amountController.text, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
-
-                  }else{
-
-                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-                  }
-
-                }
-
-              },
-              btnText: Text(getTranslated(context, 'Pay'),style: TextStyle(color: TextColor),),
-            ),
-            Visibility(
-              visible: visible,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: _androidApps(),
+              SizedBox(
+                height: 20,
               ),
-            )
-          ],
+              Visibility(
+                visible: visible,
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: _androidApps(),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -39,7 +39,6 @@ class _PancardpageState extends State<Pancardpage> {
     fontSize: 14,
   );
   Color color = PrimaryColor;
-
   _launchURL() async {
     const url = 'https://www.psaonline.utiitsl.com/psaonline/';
     if (await canLaunch(url)) {

@@ -21,6 +21,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/purchasemainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/PancardPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/Registeruser.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/WalletSender.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/Upisender.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
@@ -82,6 +83,7 @@ class _FinancialServicesState extends State<FinancialServices> {
       var status = data["Response"];
       var msz = data["Message"];
 
+      print(status);
       print(msz);
 
       if(status == "BOTHNOTDONE"){
@@ -101,16 +103,24 @@ class _FinancialServicesState extends State<FinancialServices> {
       }else if(status == "Registered"){
 
         Navigator.push(context, MaterialPageRoute(builder: (_) => Pancardpage(psaid: msz,)));
-      }else {
 
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
+      }else if(status == "NOTRegistered") {
 
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-      }
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Registerpancard(status: status,)));
 
+      }else if(status == "PENDING") {
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Registerpancard(status: status,)));
+
+      }else{
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+        }
 
 
     } else {
@@ -202,7 +212,6 @@ class _FinancialServicesState extends State<FinancialServices> {
       throw Exception('Failed');
     }
   }
-
 
   Future<void> vm30activiation() async {
 

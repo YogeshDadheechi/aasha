@@ -96,4 +96,10 @@ dependencies {
     implementation files('lib\\java-json.jar')
     implementation platform('com.google.firebase:firebase-bom:28.4.0')
 
+    implementation ('in.payu:payu-checkout-pro:1.7.6')
+            {
+                exclude module: 'payu'
+                exclude group: 'org.json'
+            }
+
 }

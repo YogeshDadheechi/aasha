@@ -4,6 +4,8 @@ import in.credopay.payment.sdk.Utils;
 import io.flutter.embedding.android.FlutterActivity;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
 import io.flutter.embedding.android.FlutterActivity;
@@ -15,6 +17,7 @@ import io.flutter.plugin.common.MethodChannel;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -23,8 +26,12 @@ import android.os.PowerManager;
 import android.os.Build.VERSION;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
+import android.view.View;
+import android.webkit.WebView;
 import android.widget.Toast;
 
 import com.google.gson.Gson;
@@ -32,8 +39,20 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.zxing.integration.android.IntentIntegrator;
 import com.google.zxing.integration.android.IntentResult;
+import com.payu.base.models.CardType;
+import com.payu.base.models.ErrorResponse;
+import com.payu.base.models.PayUOfferDetails;
+import com.payu.base.models.PayUPaymentParams;
+import com.payu.base.models.PayUSIParams;
+import com.payu.base.models.PaymentType;
+import com.payu.checkoutpro.PayUCheckoutPro;
+import com.payu.checkoutpro.models.PayUCheckoutProConfig;
+import com.payu.checkoutpro.utils.PayUCheckoutProConstants;
+import com.payu.ui.model.listeners.PayUCheckoutProListener;
+import com.payu.ui.model.listeners.PayUHashGenerationListener;
 
 import org.bouncycastle.crypto.InvalidCipherTextException;
+import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -44,11 +63,18 @@ import org.xmlpull.v1.XmlPullParserFactory;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.security.Key;
+import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 
 import in.credopay.payment.sdk.CredopayPaymentConstants;
 import in.credopay.payment.sdk.LoginActivity;
@@ -82,6 +108,13 @@ public class MainActivity extends FlutterFragmentActivity {
     String Messge,MyDevice,Devicesrno,name1,mobileNo;
     String aadhanum,consuname,bnkname,bnkidd,lat,longg,address,imeii,otp;
 
+
+    private final String surl = "https://payuresponse.firebaseapp.com/success";
+    private final String furl = "https://payuresponse.firebaseapp.com/failure";
+    private long mLastClickTime;
+    private final String testMerchantSecretKey = "<Please_add_your_merchant_secret_key>";
+    View view;
+    String paytype;
 
     private static MethodChannel.Result result;
 
@@ -156,7 +189,14 @@ public class MainActivity extends FlutterFragmentActivity {
 
                         ekycscaninger();
 
-                    };
+                    }else if (call.method.equals("paygatway")){
+
+                        paytype = call.argument("type").toString();
+
+                        startPayment(view);
+                        //pay(upiamnt,upiid);
+
+                    }
 
                 });
 
@@ -922,6 +962,274 @@ public class MainActivity extends FlutterFragmentActivity {
 
     }
 
+
+    /***********************************Payment Gatway*****************************************/
+
+
+    private PayUPaymentParams preparePayUBizParams() {
+
+        HashMap<String, Object> additionalParams = new HashMap<>();
+        additionalParams.put(PayUCheckoutProConstants.CP_UDF1, "udf1");
+        additionalParams.put(PayUCheckoutProConstants.CP_UDF2, "udf2");
+        additionalParams.put(PayUCheckoutProConstants.CP_UDF3, "udf3");
+        additionalParams.put(PayUCheckoutProConstants.CP_UDF4, "udf4");
+        additionalParams.put(PayUCheckoutProConstants.CP_UDF5, "udf5");
+
+        //Below params should be passed only when integrating Multi-currency support
+        //TODO Please pass your own Merchant Access Key below as provided by your Key Account Manager at PayU.
+//        additionalParams.put(PayUCheckoutProConstants.CP_MERCHANT_ACCESS_KEY, testMerchantAccessKey);
+        PayUSIParams siDetails = null;
+         /*if(binding.switchSiOnOff.isChecked()) {
+            siDetails  = new PayUSIParams.Builder().setIsFreeTrial(binding.layoutSiDetails.spFreeTrial.isChecked())
+                    .setBillingAmount(binding.layoutSiDetails.etBillingAmountValue.getText().toString())
+                    .setBillingCycle(PayUBillingCycle.valueOf(binding.layoutSiDetails.etBillingCycleValue.getSelectedItem().toString()))
+                    .setBillingInterval(Integer.parseInt(binding.layoutSiDetails.etBillingIntervalValue.getText().toString()))
+                    .setPaymentStartDate(binding.layoutSiDetails.etPaymentStartDateValue.getText().toString())
+                    .setPaymentEndDate(binding.layoutSiDetails.etPaymentEndDateValue.getText().toString())
+                    .setRemarks(binding.layoutSiDetails.etRemarksValue.getText().toString())
+                    .setBillingLimit(PayuBillingLimit.valueOf(binding.layoutSiDetails.etBillingLimitValue.getSelectedItem().toString()))
+                    .setBillingRule(PayuBillingRule.valueOf(binding.layoutSiDetails.etBillingRuleValue.getSelectedItem().toString()))
+                    .build();
+
+        }*/
+
+        PayUPaymentParams.Builder builder = new PayUPaymentParams.Builder();
+        builder.setAmount("1")
+                .setIsProduction(false)
+                .setProductInfo("Macbook Pro")
+                .setKey("D4KbtY")
+                .setPhone("7414088555")
+                .setTransactionId(String.valueOf(System.currentTimeMillis()))
+                .setFirstName("John")
+                .setEmail("abc@gmail.com")
+                .setSurl(surl)
+                .setFurl(furl)
+                .setUserCredential("D4KbtY" + ":john@yopmail.com")
+                .setAdditionalParams(additionalParams)
+                .setPayUSIParams(siDetails);
+        PayUPaymentParams payUPaymentParams = builder.build();
+        return payUPaymentParams;
+    }
+
+    public void startPayment(View view) {
+        // Preventing multiple clicks, using threshold of 1 second
+        if (SystemClock.elapsedRealtime() - mLastClickTime < 1000)
+            return;
+        mLastClickTime = SystemClock.elapsedRealtime();
+        initUiSdk(preparePayUBizParams());
+
+    }
+
+    private void initUiSdk(PayUPaymentParams payUPaymentParams) {
+        PayUCheckoutPro.open(
+                this,
+                payUPaymentParams,
+                getCheckoutProConfig(),
+                new PayUCheckoutProListener() {
+
+                    @Override
+                    public void onPaymentSuccess(Object response) {
+                        showAlertDialog(response);
+                        System.out.println(response);
+                    }
+
+                    @Override
+                    public void onPaymentFailure(Object response) {
+                        showAlertDialog(response);
+                    }
+
+                    @Override
+                    public void onPaymentCancel(boolean isTxnInitiated) {
+
+                        Toast.makeText(MainActivity.this, "Transaction Cancelled By User", Toast.LENGTH_LONG).show();
+                        //showSnackBar(getResources().getString(R.string.transaction_cancelled_by_user));
+                    }
+
+                    @Override
+                    public void onError(ErrorResponse errorResponse) {
+                        String errorMessage = errorResponse.getErrorMessage();
+                        if (TextUtils.isEmpty(errorMessage))
+                            System.out.println(errorMessage);
+                        //errorMessage = getResources().getString(R.string.some_error_occurred);
+                        Toast.makeText(MainActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+
+                    }
+
+                    @Override
+                    public void setWebViewProperties(@Nullable WebView webView, @Nullable Object o) {
+                        //For setting webview properties, if any. Check Customized Integration section for more details on this
+                    }
+
+                    @Override
+                    public void generateHash(HashMap<String, String> valueMap, PayUHashGenerationListener hashGenerationListener) {
+                        String hashName = valueMap.get(PayUCheckoutProConstants.CP_HASH_NAME);
+                        String hashData = valueMap.get(PayUCheckoutProConstants.CP_HASH_STRING);
+                        if (!TextUtils.isEmpty(hashName) && !TextUtils.isEmpty(hashData)) {
+                            //Generate Hash from your backend here
+                            String hash = null;
+                            if (hashName.equalsIgnoreCase(PayUCheckoutProConstants.CP_LOOKUP_API_HASH)){
+                                //Calculate HmacSHA1 HASH for calculating Lookup API Hash
+                                ///Do not generate hash from local, it needs to be calculated from server side only. Here, hashString contains hash created from your server side.
+
+                                hash = calculateHmacSHA1Hash(hashData, testMerchantSecretKey);
+                            } else {
+
+                                //Calculate SHA-512 Hash here
+                                hash = calculateHash(hashData + "x7ruea7d");
+                            }
+
+                            HashMap<String, String> dataMap = new HashMap<>();
+                            dataMap.put(hashName, hash);
+                            hashGenerationListener.onHashGenerated(dataMap);
+                        }
+                    }
+                }
+        );
+    }
+
+    private void showAlertDialog(Object response){
+        HashMap<String,Object> result = (HashMap<String, Object>) response;
+        new AlertDialog.Builder(this)
+                .setCancelable(false)
+                .setMessage(
+                        "Payu's Data : " + result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE) + "\n\n\n Merchant's Data: " + result.get(
+                                PayUCheckoutProConstants.CP_MERCHANT_RESPONSE
+                        )
+                )
+                .setPositiveButton("Ok", new DialogInterface.OnClickListener(){
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        dialogInterface.dismiss();
+                    }
+                }).show();
+    }
+
+    private String calculateHmacSHA1Hash(String data, String key) {
+        String HMAC_SHA1_ALGORITHM = "HmacSHA1";
+        String result = null;
+
+        try {
+            Key signingKey = new SecretKeySpec(key.getBytes(), HMAC_SHA1_ALGORITHM);
+            Mac mac = Mac.getInstance(HMAC_SHA1_ALGORITHM);
+            mac.init(signingKey);
+            byte[] rawHmac = mac.doFinal(data.getBytes());
+            result = getHexString(rawHmac);
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return result;
+    }
+
+    private String calculateHash(String hashString) {
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
+            messageDigest.update(hashString.getBytes());
+            byte[] mdbytes = messageDigest.digest();
+            return getHexString(mdbytes);
+        }catch (Exception e){
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+    private PayUCheckoutProConfig getCheckoutProConfig() {
+        PayUCheckoutProConfig checkoutProConfig = new PayUCheckoutProConfig();
+        //checkoutProConfig.setPaymentModesOrder(getCheckoutOrderList());
+        checkoutProConfig.setOfferDetails(getOfferDetailsList());
+        checkoutProConfig.setEnforcePaymentList(getEnforcePaymentList());
+        //checkoutProConfig.setShowCbToolbar(!binding.switchHideCbToolBar.isChecked());
+        //checkoutProConfig.setAutoSelectOtp(binding.switchAutoSelectOtp.isChecked());
+        //checkoutProConfig.setAutoApprove(binding.switchAutoApprove.isChecked());
+        //checkoutProConfig.setSurePayCount(Integer.parseInt(binding.etSurePayCount.getText().toString()));
+        //checkoutProConfig.setShowExitConfirmationOnPaymentScreen(!binding.switchDiableCBDialog.isChecked());
+        //checkoutProConfig.setShowExitConfirmationOnCheckoutScreen(!binding.switchDiableUiDialog.isChecked());
+        checkoutProConfig.setMerchantName("Merchant Name");
+        checkoutProConfig.setMerchantLogo(R.drawable.aashalogo);
+        checkoutProConfig.setWaitingTime(30000);
+        checkoutProConfig.setMerchantResponseTimeout(30000);
+        //checkoutProConfig.setCustomNoteDetails(getCustomeNoteList());
+        /*if (reviewOrderAdapter != null)
+            checkoutProConfig.setCartDetails(reviewOrderAdapter.getOrderDetailsList());*/
+        return checkoutProConfig;
+    }
+
+    private String getHexString(byte[] array){
+        StringBuilder hash = new StringBuilder();
+        for (byte hashByte : array) {
+            hash.append(Integer.toString((hashByte & 0xff) + 0x100, 16).substring(1));
+        }
+        return hash.toString();
+    }
+
+    private ArrayList<PayUOfferDetails> getOfferDetailsList() {
+        ArrayList<PayUOfferDetails> offerDetails = new ArrayList<>();
+        PayUOfferDetails payUOfferDetails1 = new PayUOfferDetails();
+        payUOfferDetails1.setOfferTitle("Instant discount of Rs.2");
+        payUOfferDetails1.setOfferDescription("Get Instant dicount of Rs.2 on all Credit and Debit card transactions");
+        payUOfferDetails1.setOfferKey("OfferKey@9227");
+
+        ArrayList<PaymentType> offerPaymentTypes1 = new ArrayList<>();
+        offerPaymentTypes1.add(PaymentType.CARD);
+        payUOfferDetails1.setOfferPaymentTypes(offerPaymentTypes1);
+
+        PayUOfferDetails payUOfferDetails2 = new PayUOfferDetails();
+        payUOfferDetails2.setOfferTitle("Instant discount of Rs.2");
+        payUOfferDetails2.setOfferDescription("Get Instant dicount of Rs.2 on all NetBanking transactions");
+        payUOfferDetails2.setOfferKey("TestOffer100@9229");
+
+        ArrayList<PaymentType> offerPaymentTypes2 = new ArrayList<>();
+        offerPaymentTypes2.add(PaymentType.NB);
+        payUOfferDetails2.setOfferPaymentTypes(offerPaymentTypes2);
+
+        offerDetails.add(payUOfferDetails1);
+        offerDetails.add(payUOfferDetails2);
+        return offerDetails;
+    }
+
+    private ArrayList<HashMap<String, String>> getEnforcePaymentList() {
+        ArrayList<HashMap<String, String>> enforceList = new ArrayList();
+        HashMap<String, String> map1 = new HashMap<>();
+        //For Card
+
+        if (paytype.equalsIgnoreCase("CC")){
+
+            map1.put(PayUCheckoutProConstants.CP_PAYMENT_TYPE, PaymentType.CARD.name());
+            map1.put(PayUCheckoutProConstants.CP_CARD_TYPE, CardType.CC.name());
+            enforceList.add(map1);
+
+        }else if (paytype.equalsIgnoreCase("DC")){
+
+            map1.put(PayUCheckoutProConstants.CP_PAYMENT_TYPE, PaymentType.CARD.name());
+            map1.put(PayUCheckoutProConstants.CP_CARD_TYPE, CardType.DC.name());
+            enforceList.add(map1);
+
+        }else if (paytype.equalsIgnoreCase("WA")){
+
+            //For Wallet
+            HashMap<String, String> map3 = new HashMap<>();
+            map3.put(PayUCheckoutProConstants.CP_PAYMENT_TYPE, PaymentType.WALLET.name());
+            enforceList.add(map3);
+
+        }else if (paytype.equalsIgnoreCase("NB")) {
+            //FOr NetBanking
+            HashMap<String, String> map2 = new HashMap<>();
+            map2.put(PayUCheckoutProConstants.CP_PAYMENT_TYPE, PaymentType.NB.name());
+            enforceList.add(map2);
+
+        }else if (paytype.equalsIgnoreCase("UPI")){
+
+            //For UPI
+            HashMap<String, String> map4 = new HashMap<>();
+            map4.put(PayUCheckoutProConstants.CP_PAYMENT_TYPE, PaymentType.UPI.name());
+            enforceList.add(map4);
+
+        }
+
+
+        return enforceList;
+    }
 
 
 }

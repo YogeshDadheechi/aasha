@@ -744,12 +744,14 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                         SizedBox(
                           height: holdBalance == null ? 6:1,
                         ),
-                        holdBalance == null ? DoteLoaderWhiteColor():Text(
-                          holdBalance.toString(),
-                          style: TextStyle(
-                              color: TextColor,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold),
+                        holdBalance == null ? DoteLoaderWhiteColor():Expanded(
+                          child: Text(
+                            holdBalance.toString(),
+                            style: TextStyle(
+                                color: TextColor,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ],
                     ),
@@ -777,13 +779,13 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       SizedBox(
                         height:creditBalance == null ? 6: 1,
                       ),
-                      creditBalance == null ? DoteLoaderWhiteColor(): Text(
+                      creditBalance == null ? DoteLoaderWhiteColor(): Expanded(child: Text(
                         creditBalance.toString(),
                         style: TextStyle(
                             color: TextColor,
                             fontSize: 13,
                             fontWeight: FontWeight.bold),
-                      ),
+                      )),
                     ],
                   ),
                 ),
@@ -809,13 +811,13 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                       SizedBox(
                         height:posBalance == null ? 6: 1,
                       ),
-                      posBalance == null ? DoteLoaderWhiteColor():Text(
+                      posBalance == null ? DoteLoaderWhiteColor():Expanded(child: Text(
                         posBalance.toString(),
                         style: TextStyle(
                             color: TextColor,
                             fontSize: 13,
                             fontWeight: FontWeight.bold),
-                      ),
+                      )),
                     ],
                   ),
                 ),

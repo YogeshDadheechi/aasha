@@ -1048,29 +1048,39 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                     ],
                                                   ),
                                                 ),
-                                                Container(
-                                                  child: IconButton(
-                                                    onPressed: (){
+                                                Column(
+                                                  children: [
+                                                    Container(
+                                                      child: IconButton(
+                                                        onPressed: (){
 
-                                                      String optar = items[index]["Operator_name"].toString();
-                                                      String date = items[index]["Reqesttime"].toString();
-                                                      String status = items[index]["Status"].toString();
-                                                      String amount = items[index]["Recharge_amount"].toString();
-                                                      String number = items[index]["Recharge_number"].toString();
-                                                      String trnsid = items[index]["Request_ID"].toString();
-                                                      String optid = items[index]["Operatorid"].toString();
+                                                          String optar = items[index]["Operator_name"].toString();
+                                                          String date = items[index]["Reqesttime"].toString();
+                                                          String status = items[index]["Status"].toString();
+                                                          String amount = items[index]["Recharge_amount"].toString();
+                                                          String number = items[index]["Recharge_number"].toString();
+                                                          String trnsid = items[index]["Request_ID"].toString();
+                                                          String optid = items[index]["Operatorid"].toString();
 
-                                                      Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
+                                                          Navigator.push(
+                                                              context,
+                                                              MaterialPageRoute(
+                                                                  builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
 
-                                                    },
-                                                    icon: Icon(Icons.share),
-                                                  ),
+                                                        },
+                                                        icon: Icon(Icons.share),
+                                                      ),
+                                                    ),
+                                                    Container(
+                                                      padding: EdgeInsets.only(left: 5,right: 5),
+                                                      decoration: BoxDecoration(
+                                                        color: SecondaryColor,
+                                                        borderRadius: BorderRadius.circular(40)
+                                                      ),
+                                                      child: Text("Share",style: TextStyle(color: Colors.white,fontSize: 12),),
+                                                    )
+                                                  ],
                                                 )
-
-
                                               ],
                                             ),
                                             /*Visibility(

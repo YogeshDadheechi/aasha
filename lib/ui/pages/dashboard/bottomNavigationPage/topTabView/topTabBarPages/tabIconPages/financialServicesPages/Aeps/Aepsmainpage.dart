@@ -16,6 +16,7 @@ import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -31,6 +32,10 @@ import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 import 'dart:ui' as ui;
+import 'dart:io' as Io;
+
+import 'package:video_compress/video_compress.dart';
+import 'package:video_player/video_player.dart';
 
 class Aepsmain extends StatefulWidget {
   final String name,number,aadhrnum;
@@ -270,14 +275,18 @@ class _AepsmainState extends State<Aepsmain> {
       var result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
 
+
       if(result == "0"){
+
+        var agentid = dataa["agentid"].toString();
 
         setState(() {
           trnstatus = addinfo["TransactionStatus"].toString();
           trnbnkrrn = addinfo["BankRrn"].toString();
           trnsamount = addinfo["TransactionAmount"].toString();
           remamount = addinfo["BalanceAmount"].toString();
-          aepsresponsedialog();
+          checkvideo(amountcont.text,agentid);
+          //aepsresponsedialog();
         });
 
       }else{
@@ -327,12 +336,8 @@ class _AepsmainState extends State<Aepsmain> {
   }
 
   Future<void> checkaadhar(String aadharnum) async {
-
-
     final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-
-    String token = a;
+    var token = await storage.read(key: "accessToken");
 
     var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
@@ -390,6 +395,211 @@ class _AepsmainState extends State<Aepsmain> {
     }
   }
 
+  Future<void> checkvideo(String trnamnt, String agentid) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/CheckAepsvideo", {
+      "transamount": trnamnt,
+      "agentid": agentid,
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    debugPrint('responscode:${response.statusCode}');
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["RESULT"];
+      var msz = data["ADDINFO"];
+
+      if(status == "0"){
+
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.green,
+                description: "For this transaction Video Verification is Required.",
+                title: "Required",
+                icon: Icons.check_circle,
+                onpress: () {
+                  _pickVideoFromCamera(agentid);
+                  Navigator.of(context).pop();
+                },
+              );
+            });
+
+
+
+      }else{
+
+        aepsresponsedialog();
+
+
+      }
+
+
+    } else {
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+  ImagePicker picker = ImagePicker();
+  File _cameraVideo;
+  String video641;
+  VideoPlayerController _cameraVideoPlayerController;
+
+  _pickVideoFromCamera(String agentid) async {
+
+    PickedFile pickedFile = await picker.getVideo(source: ImageSource.camera, maxDuration: Duration(seconds: 38));
+
+    try{
+      _cameraVideo = File(pickedFile.path);
+    }catch(e){
+
+    }
+
+        setState(() {
+          _isloading = true;
+        });
+
+    MediaInfo mediaInfo = await VideoCompress.compressVideo(
+      pickedFile.path,
+      quality: VideoQuality.LowQuality,
+      includeAudio: true,
+      deleteOrigin: false,
+    );
+
+    MediaInfo mediaInfo1 = await VideoCompress.compressVideo(
+      mediaInfo.path,
+      quality: VideoQuality.LowQuality,
+      includeAudio: true,
+      deleteOrigin: false,
+    );
+
+    MediaInfo mediaInfo2 = await VideoCompress.compressVideo(
+      mediaInfo1.path,
+      quality: VideoQuality.LowQuality,
+      includeAudio: true,
+      deleteOrigin: false,
+    );
+
+    final bytes = Io.File(mediaInfo2.path).readAsBytesSync();
+
+    video641 = base64Encode(bytes);
+
+    uploadVideo(agentid,video641);
+
+  }
+
+  Future<void> uploadVideo(String agentid, String video) async {
+
+
+    var url = new Uri.https("test.vastwebindia.com", "/api/user/Videolink");
+
+    Map map = {
+      "Videolink": video,
+      "Agentid": agentid,
+    };
+
+    String body = json.encode(map);
+
+    debugPrint('responsbody:$body');
+
+    try{
+
+      http.Response response = await http.post(url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+          },
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+
+      });;
+
+      debugPrint('responscode2:${response.statusCode}');
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        var sts = dataa["status"].toString();
+        var msz = dataa["msg"];
+
+        setState(() {
+          _isloading = false;
+        });
+
+        if (sts == "true") {
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText: "ok",
+                  color: Colors.green,
+                  description: "Video uploaded Successfully.",
+                  title: sts,
+                  icon: Icons.check_circle,
+                  /*onpress: () => Navigator.of(context).pop(),*/
+                  onpress: () {
+                    aepsresponsedialog();
+                  },
+                );
+              });
+        }else{
+
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return CustomDialog(
+                  buttonText: "ok",
+                  color: Colors.red,
+                  description: msz,
+                  title: sts,
+                  icon: Icons.warning,
+                  onpress: () {
+                    Navigator.of(context).pop();
+                    aepsresponsedialog();
+                  },
+                );
+              });
+
+        }
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      //uploadVideo2(userId,Role,video641);
+
+    }
+  }
+
+
   @override
   void initState() {
     super.initState();
@@ -418,6 +628,7 @@ class _AepsmainState extends State<Aepsmain> {
       aadharnum.text = widget.aadhrnum;
       mobilenum.text = widget.number;
     });
+
   }
   String rdServices,MyDevice;
 
@@ -1383,9 +1594,8 @@ class _AepsmainState extends State<Aepsmain> {
         ),
       ),
     );
+
   }
-
-
 
   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)

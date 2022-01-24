@@ -164,28 +164,27 @@ class _AppSettingsState extends State<AppSettings> {
 
       if(typee == "ALLOFF"){
 
-        printType = getTranslated(context, 'LoginSecurity OFF');
+        printType = "LoginSecurity OFF";
       }else if(typee == "OTP"){
 
-        printType = getTranslated(context, 'OneTime Password');
+        printType = "OneTime Password";
 
       }else if(typee == "PERDAY"){
 
-        printType = getTranslated(context, 'Day PassCode');
+        printType = getTranslated(context, 'Daily Passcode');
 
       }else if(typee == "WEAKS"){
 
-        printType = getTranslated(context, 'Week PassCode');
+        printType = getTranslated(context, 'Weekly Passcode');
+
       }else if(typee == "MONTHS"){
 
-        printType = getTranslated(context, 'Month PassCode');
+        printType = getTranslated(context, 'Monthly Passcode');
+
       }
-
-
 
       setState(() {
         printType;
-
 
       });
 

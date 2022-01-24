@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:marquee_widget/marquee_widget.dart';
+import 'package:myapp/IntroSliderPages/SlidePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/recentHistory.dart';
@@ -262,6 +263,14 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              Column(
+                children: [
+                  Container(
+                    height: 125,
+                    child: SlidePage(),
+                  )
+                ],
+              ),
               Column(
                 children: [
                   Container(

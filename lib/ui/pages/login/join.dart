@@ -1,3 +1,4 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -210,8 +211,9 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                 title: status,
                 icon: Icons.check_circle,
                 onpress: () {
-                  _executeLogin(emailController.text, passwordController.text, context);
-                  Navigator.of(context).pop();
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+                 /* _executeLogin(emailController.text, passwordController.text, context);
+                  Navigator.of(context).pop();*/
                 },
               );
             });
@@ -240,79 +242,79 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     }
   }
 
-  Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
-    Map body = {
-      'UserName': username,
-      'Password': password,
-      'grant_type': 'password'
-    };
-    try {
-      final Map response = await ApiBaseHelper().post('/token', {}, body);
-      var flutterStorage = FlutterStorageHelper();
-      flutterStorage.addNewItem('accessToken', response['access_token']);
-      flutterStorage.addNewItem('userId', response['userId']);
-      flutterStorage.addNewItem('role', response['role']);
-
-      verifyusers();
-    } catch (e) {
-      print(e);
-      _isloading = false;
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return CustomDialog(
-              buttonText:getTranslated(context, 'ok'),
-              color: Colors.red,
-              description: "Service Error",
-              title: getTranslated(context, 'Warning'),
-              icon: Icons.cancel,
-              onpress: () {
-                Navigator.of(context).pop();
-              },
-            );
-          });
-    }
-  }
-
-  Future<void> verifyusers() async {
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
-    final http.Response response = await http.get(
-      url,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
-      setState(() {
-
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-      });
-    });
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      var dataa = json.decode(response.body);
-      var status = dataa["status"];
-
-      setState(() {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => OTPTEST()));
-      });
-    } else {
-      throw Exception('Failed');
-    }
-  }
+  // Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
+  //   Map body = {
+  //     'UserName': username,
+  //     'Password': password,
+  //     'grant_type': 'password'
+  //   };
+  //   try {
+  //     final Map response = await ApiBaseHelper().post('/token', {}, body);
+  //     var flutterStorage = FlutterStorageHelper();
+  //     flutterStorage.addNewItem('accessToken', response['access_token']);
+  //     flutterStorage.addNewItem('userId', response['userId']);
+  //     flutterStorage.addNewItem('role', response['role']);
+  //
+  //     verifyusers();
+  //   } catch (e) {
+  //     print(e);
+  //     _isloading = false;
+  //     showDialog(
+  //         context: context,
+  //         builder: (BuildContext context) {
+  //           return CustomDialog(
+  //             buttonText:getTranslated(context, 'ok'),
+  //             color: Colors.red,
+  //             description: "Service Error",
+  //             title: getTranslated(context, 'Warning'),
+  //             icon: Icons.cancel,
+  //             onpress: () {
+  //               Navigator.of(context).pop();
+  //             },
+  //           );
+  //         });
+  //   }
+  // }
+  //
+  // Future<void> verifyusers() async {
+  //   final storage = new FlutterSecureStorage();
+  //   var token = await storage.read(key: "accessToken");
+  //
+  //   var url = new Uri.http(
+  //       "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+  //   final http.Response response = await http.get(
+  //     url,
+  //     headers: {
+  //       'Accept': 'application/json',
+  //       'Authorization': 'Bearer $token',
+  //     },
+  //   ).timeout(Duration(seconds: 15), onTimeout: (){
+  //     setState(() {
+  //
+  //       final snackBar2 = SnackBar(
+  //         backgroundColor: Colors.red[900],
+  //         content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+  //       );
+  //
+  //       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+  //
+  //     });
+  //   });
+  //
+  //   print(response);
+  //
+  //   if (response.statusCode == 200) {
+  //     var dataa = json.decode(response.body);
+  //     var status = dataa["status"];
+  //
+  //     setState(() {
+  //       Navigator.pushReplacement(
+  //           context, MaterialPageRoute(builder: (context) => OTPTEST()));
+  //     });
+  //   } else {
+  //     throw Exception('Failed');
+  //   }
+  // }
 
   Future<void> responsefromaaadharscan() async {
     String response = "";
@@ -844,6 +846,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   void initState() {
     // TODO: implement initState
     super.initState();
+    checkSignUpToken();
     statelist();
     _timer = Timer.periodic(_animationDuration, (timer) => _changeColor());
     _color = Colors.white;
@@ -874,6 +877,308 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   String district = "Select District";
   var distid;
   var stateid;
+
+  bool mobileNumberVisible = true;
+  bool mobileOtpVisible = false;
+  bool emailVisible = true;
+  bool emailOtpVisible = false;
+
+  TextEditingController mobileOtpController = TextEditingController();
+  TextEditingController emailOtpController = TextEditingController();
+
+  bool _verifyMobile = false;
+  bool _verifyEmail = false;
+
+  bool aadharScan = false;
+
+  bool checkUnable = false;
+  bool mobileNumberEnable = false;
+  bool emailIdEnable = false;
+  bool colorChanging = false;
+  bool iconVisible = false;
+  bool iconMobileVisible = true;
+
+  bool _isloading1 = false;
+  bool _isloading2 = false;
+
+  Future<void> checkSignUpToken() async {
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/dealertokenavailability",);
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var tokenValue = dataa["tokenvalue"].toString();
+      var tokenStatus = dataa["tokenstatus"];
+
+      if(tokenStatus == "Success"){
+
+        setState(() {
+          mobileNumberEnable = true;
+        });
+      }else{
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Not Having Retailer Create Token Contact to Your Dealer ",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> MobileNumberCheck(String emailId ,String mobileNumber) async {
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/VeryFY_mailandphone",{
+      "email" :  emailId,
+      "mobile" : mobileNumber,
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var mobileStatus = dataa["mobilestatus"];
+
+      if(mobileStatus == "Success"){
+
+        setState(() {
+          mobileNumberVisible = false;
+          _isloading2 =false;
+        });
+
+      }else{
+        setState(() {
+          _isloading2 =false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Your Mobile Number Already Exist With Us Please Try another Number",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> MobileNumberOtpVerify(String mobileotp, String emailotp,String mobileNumber,String email) async {
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+      "hdmobileotp": mobileotp,
+      "hdemailotp": emailotp,
+      "mobile": mobileNumber,
+      "email":email,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var mobileStatusOtp = dataa["mobilestatus"];
+
+      if(mobileStatusOtp == "Success") {
+
+        setState(() {
+          mobileNumberVisible = true;
+          mobileNumberEnable = false;
+          emailIdEnable = true;
+          iconMobileVisible = false;
+          _isloading2 =false;
+        });
+
+      }else{
+
+        setState(() {
+          _isloading2 =false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid OTP",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+
+
+  }
+
+  Future<void> EmailIdCheck(String emailId , String mobileNumber) async {
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/VeryFY_mailandphone",{
+      "email" :  emailId,
+      "mobile" : mobileNumber,
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var emailStatus1 = dataa["emailstatus"];
+
+      if(emailStatus1 == "Success"){
+
+        setState(() {
+          emailVisible = false;
+          _isloading1 =false;
+        });
+
+      }else{
+        setState(() {
+          _isloading1 =false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Your Email Id Already Exist With Us Please Try another Email Id",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> EmailIdOtpVerify(String mobileotp, String emailotp,String mobileNumber,String email) async {
+
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+      "hdmobileotp": mobileotp,
+      "hdemailotp": emailotp,
+      "mobile": mobileNumber,
+      "email":email,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var mobileStatusOtp1= dataa["mobilestatus"];
+      var emailStatusOtp1= dataa["emailstatus"];
+
+      if(emailStatusOtp1 == "Success") {
+
+        setState(() {
+          emailIdEnable = false;
+          emailVisible = true;
+          _isloading1 =false;
+          iconVisible = true;
+          checkUnable = true;
+          aadharScan = false;
+        });
+
+      }else{
+
+        setState(() {
+          _isloading1 =false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid OTP",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+
+
+  }
+
+  String emailPattern = "[a-zA-Z0-9._-]+@[a-z]+\\.+[a-z]+";
+
   @override
   void dispose() {
     super.dispose();
@@ -938,275 +1243,432 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                       ],
                     ),
                   ),
-                  Container(
-                    color: PrimaryColor,
-                    child: Row(
-                      children: [
-                        Expanded(
-                            child: TextButton(
-                              style: ButtonStyle(
-                                shape: MaterialStateProperty.all<OutlinedBorder>(
-                                    RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.zero,
-                                        side: BorderSide(color: TextColor)
-                                    )
+                  Visibility(
+                    visible: aadharScan,
+                    child: Container(
+                      color: PrimaryColor,
+                      child: Row(
+                        children: [
+                          Expanded(
+                              child: TextButton(
+                                style: ButtonStyle(
+                                  shape: MaterialStateProperty.all<OutlinedBorder>(
+                                      RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.zero,
+                                          side: BorderSide(color: TextColor)
+                                      )
+                                  ),
+                                  backgroundColor: MaterialStateProperty.all(SecondaryColor),
+                                  padding: MaterialStateProperty.all(EdgeInsets.only(top: 12,bottom: 13,left: 10,right: 10))
                                 ),
-                                backgroundColor: MaterialStateProperty.all(SecondaryColor),
-                                padding: MaterialStateProperty.all(EdgeInsets.only(top: 12,bottom: 13,left: 10,right: 10))
-                              ),
-                              onPressed: (){
-                                responsefromaaadharscan();
-                              },
-                              child: Container(
-                                child: Stack(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Icon(Icons.qr_code_sharp,color: TextColor,size: 28,),
-                                        SizedBox(width: 5,),
-                                        Row(
-                                          children: [
-                                            AnimatedContainer(
-                                                duration: _animationDuration,
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
-                                                      decoration: BoxDecoration(
-                                                          color: TextColor,
-                                                          shape: BoxShape.rectangle,
-                                                          borderRadius: BorderRadius.circular(5)
+                                onPressed: (){
+                                  responsefromaaadharscan();
+                                },
+                                child: Container(
+                                  child: Stack(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Icon(Icons.qr_code_sharp,color: TextColor,size: 28,),
+                                          SizedBox(width: 5,),
+                                          Row(
+                                            children: [
+                                              AnimatedContainer(
+                                                  duration: _animationDuration,
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
+                                                        decoration: BoxDecoration(
+                                                            color: TextColor,
+                                                            shape: BoxShape.rectangle,
+                                                            borderRadius: BorderRadius.circular(5)
+                                                        ),
+                                                        child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
                                                       ),
-                                                      child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
-                                                    ),
-                                                    Container(
-                                                      width: MediaQuery.of(context).size.width/1.2,
-                                                        margin: EdgeInsets.only(top: 3),
-                                                        child: Text(getTranslated(context, 'aadhaarscan'),style: TextStyle(color: _color),overflow: TextOverflow.ellipsis,)),
-                                                  ],
-                                                )),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                    Positioned(
-                                      top: 0,
-                                      left: 30,
-                                        child: Container(
-                                          padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
-                                      decoration: BoxDecoration(
-                                        color: TextColor,
-                                        shape: BoxShape.rectangle,
-                                        borderRadius: BorderRadius.circular(5)
+                                                      Container(
+                                                        width: MediaQuery.of(context).size.width/1.2,
+                                                          margin: EdgeInsets.only(top: 3),
+                                                          child: Text(getTranslated(context, 'aadhaarscan'),style: TextStyle(color: _color),overflow: TextOverflow.ellipsis,)),
+                                                    ],
+                                                  )),
+                                            ],
+                                          ),
+                                        ],
                                       ),
-                                      child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
-                                    ))
-                                  ],
+                                      Positioned(
+                                        top: 0,
+                                        left: 30,
+                                          child: Container(
+                                            padding: EdgeInsets.only(left: 5,right: 5,top: 1,bottom: 1),
+                                        decoration: BoxDecoration(
+                                          color: TextColor,
+                                          shape: BoxShape.rectangle,
+                                          borderRadius: BorderRadius.circular(5)
+                                        ),
+                                        child: Text(getTranslated(context, 'Click Here'),style: TextStyle(fontSize: 8,color: SecondaryColor),),
+                                      ))
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            )
-                        )
-                      ],
-                    )
+                              )
+                          )
+                        ],
+                      )
+                    ),
                   ),
                   Container(
-                    child: Form(
-                      autovalidateMode: AutovalidateMode.always,
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          SignInInput(
-                            keyBordType: TextInputType.text,
-                            controller: nameController,
-                            sideicon: Visibility(
-                              visible: righttikvisi,
-                              child: Icon(Icons.check_circle,color: Colors.green,),
-                            ),
-                            labelName:getTranslated(context, 'User Name'),
-                            errorText: _validate ? '' : null,
-                          ),
-                          SignInInput(
+                    child: Column(
+                      children: [
+
+                        Visibility(
+                          visible: mobileNumberVisible,
+                          replacement: InputTextField(
+                            controller: mobileOtpController,
                             keyBordType: TextInputType.number,
-                            controller: numberController,
-                            labelName:getTranslated(context, 'Mobile No'),
-                            errorText: _validate1 ? '' : null,
-                          ),
-                          SignInInput(
-                            keyBordType: TextInputType.emailAddress,
-                            controller: emailController,
-                            labelName:getTranslated(context, 'Email'),
-                            errorText: _validate2 ? '' : null,
-                          ),
-                          Container(
-                            padding:
-                                EdgeInsets.only(top: 10, left: 10, right: 10),
-                            child: OutlineButton(
-                              onPressed: statedialog,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
+                            label: "Enter Mobile OTP",
+                            maxLength: 4,
+                            obscureText: false,
+                            iButton: _isloading2 ? Container(
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
                               ),
-                              splashColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              clipBehavior: Clip.none,
-                              autofocus: false,
-                              disabledBorderColor: PrimaryColor,
+                            )  : Icon(
+                              Icons.check_circle,
                               color: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              highlightedBorderColor: PrimaryColor,
-                              focusColor: PrimaryColor,
-                              padding: EdgeInsets.only(
-                                  top: 16, bottom: 16, left: 10, right: 10),
-                              borderSide:
-                                  BorderSide(width: 1, color: PrimaryColor),
-                              child: Container(
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        state,
-                                        overflow: TextOverflow.ellipsis,
-                                        maxLines: 1,
-                                        softWrap: true,
-                                        style: TextStyle(
-                                          color: PrimaryColor,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: 18,
-                                        ),
+                            ),
+                            onChange: (val){
+                              if(val.length >3){
+                                _isloading2 = true;
+
+                               MobileNumberOtpVerify(mobileOtpController.text, emailOtpController.text,numberController.text,emailController.text);
+
+
+                              }
+                            },
+                          ),
+                          child: InputTextField(
+                            checkenable: mobileNumberEnable,
+                            controller: numberController,
+                            keyBordType: TextInputType.number,
+                            label: "Mobile Number",
+                            maxLength: 10,
+                            obscureText: false,
+                            iButton: _isloading2 ? Container(
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
+                              ),
+                            )  : Visibility(
+                              visible: iconMobileVisible,
+                               replacement: Icon(
+                               Icons.check_circle,
+                               color: Colors.green,
+                             ),
+                              child: Icon(
+                                Icons.check_circle,
+                                color: Colors.transparent,
+                              ),
+                            ),
+                            onChange: (val){
+                              if(val.length > 9){
+                                _isloading2 = true;
+
+                                MobileNumberCheck("",numberController.text);
+
+                              }else{
+
+                              }
+                             },
+
+                          ),
+                        ),
+                        Visibility(
+                          visible: emailVisible,
+                          replacement: InputTextField(
+                            controller: emailOtpController,
+                            keyBordType: TextInputType.number,
+                            label: "Enter Mail OTP",
+                            obscureText: false,
+                            labelStyle: TextStyle(
+                              letterSpacing: 2.0,
+                            ),
+                            iButton: _isloading1 ? Container(
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
+                              ),
+                            )  : Icon(
+                              Icons.check_circle,
+                              color: Colors.transparent,
+                            ),
+                            onChange:(val){
+                              if(val.length >3){
+                                _isloading1 = true;
+
+                                EmailIdOtpVerify("", emailOtpController.text, numberController.text, emailController.text);
+
+
+                              }
+                            },
+                          ),
+                          child: InputTextField(
+                            checkenable: emailIdEnable,
+                            controller: emailController,
+                            keyBordType: TextInputType.text,
+                            label: "Email Id",
+                            obscureText: false,
+                            errorText: _validate2 ? '' : null,
+                            iButton: _isloading1 ? Container(
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
+                              ),
+                            ) : Visibility(
+                              visible: iconVisible,
+                              replacement: IconButton(
+                                icon: Icon(Icons.arrow_forward,color: Colors.black,),
+                                onPressed: (){
+                                  _isloading1 = true;
+
+                                  bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z]+\.[a-zA-Z]+").hasMatch(emailController.text);
+
+
+                                  if(emailValid == true){
+
+                                    _isloading1 = true;
+                                    EmailIdCheck(emailController.text, "");
+                                  }else{
+
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text("Please Enter Valid Email Id",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
+
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                  }
+
+                                },
+                              ),
+                              child: Icon(
+                                Icons.check_circle,
+                                color: Colors.green,
+                              ),
+                            ),
+                            onChange: (val){
+                              _isloading1 = false;
+                              if(val.length >8){
+                                iconVisible == true;
+
+                              }
+                            },
+                          ),
+                        ),
+                        InputTextField(
+                          checkenable: checkUnable,
+                          keyBordType: TextInputType.text,
+                          controller: nameController,
+                          obscureText: false,
+                          label:getTranslated(context, 'User Name'),
+                          errorText: _validate ? '' : null,
+                          iButton: TextButton.icon(onPressed: (){
+
+                            responsefromaaadharscan();
+
+                          }, icon: Icon(Icons.qr_code),
+                              label: Text("AutoFill By \nAadharScan",style: TextStyle(fontSize: 9),)),
+
+                        ),
+                       InputTextField(
+                         checkenable: checkUnable,
+                         obscureText: false,
+                         keyBordType: TextInputType.text,
+                         controller: compnameController,
+                         errorText: _validate8 ? '' : null,
+                         label:getTranslated(context, 'Company Name'),
+                       ),
+
+                        Container(
+                          padding:
+                              EdgeInsets.only(top: 10, left: 10, right: 10),
+                          child: OutlineButton(
+                            onPressed: statedialog,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            splashColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            clipBehavior: Clip.none,
+                            autofocus: false,
+                            disabledBorderColor: PrimaryColor,
+                            color: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            highlightedBorderColor: PrimaryColor,
+                            focusColor: PrimaryColor,
+                            padding: EdgeInsets.only(
+                                top: 16, bottom: 16, left: 10, right: 10),
+                            borderSide:
+                                BorderSide(width: 1, color: PrimaryColor),
+                            child: Container(
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      state,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      softWrap: true,
+                                      style: TextStyle(
+                                        color: PrimaryColor,
+                                        fontWeight: FontWeight.normal,
+                                        fontSize: 18,
                                       ),
                                     ),
-                                    SizedBox(
-                                      width: 20,
-                                      child: Visibility(
-                                        visible: righttikvisi,
-                                        child: Icon(Icons.check_circle,color: Colors.green,),
-                                        replacement: Icon(
-                                          Icons.arrow_drop_down,
-                                          color: PrimaryColor,
-                                        ),
+                                  ),
+                                  SizedBox(
+                                    width: 20,
+                                    child: Visibility(
+                                      visible: righttikvisi,
+                                      child: Icon(Icons.check_circle,color: Colors.green,),
+                                      replacement: Icon(
+                                        Icons.arrow_drop_down,
+                                        color: PrimaryColor,
                                       ),
+                                    ),
 
-                                    )
-                                  ],
-                                ),
+                                  )
+                                ],
                               ),
                             ),
                           ),
-                          Container(
-                            padding:
-                                EdgeInsets.only(top: 18, left: 10, right: 10,bottom: 8),
-                            child: Column(
-                              children: [
-                                OutlineButton(
-                                  onPressed: districtdialog,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  splashColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  clipBehavior: Clip.none,
-                                  autofocus: false,
-                                  disabledBorderColor: PrimaryColor,
-                                  color: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  highlightedBorderColor: PrimaryColor,
-                                  focusColor: PrimaryColor,
-                                  padding: EdgeInsets.only(
-                                      top: 16, bottom: 16, left: 10, right: 10),
-                                  borderSide:
-                                      BorderSide(width: 1, color: PrimaryColor),
-                                  child: Container(
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            district,
-                                            overflow: TextOverflow.ellipsis,
-                                            maxLines: 1,
-                                            softWrap: true,
-                                            style: TextStyle(
-                                              color: PrimaryColor,
-                                              fontWeight: FontWeight.normal,
-                                              fontSize: 18,
-                                            ),
+                        ),
+                        Container(
+                          padding:
+                              EdgeInsets.only(top: 18, left: 10, right: 10,bottom: 8),
+                          child: Column(
+                            children: [
+                              OutlineButton(
+                                onPressed: districtdialog,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                splashColor: Colors.transparent,
+                                hoverColor: Colors.transparent,
+                                clipBehavior: Clip.none,
+                                autofocus: false,
+                                disabledBorderColor: PrimaryColor,
+                                color: Colors.transparent,
+                                highlightColor: Colors.transparent,
+                                highlightedBorderColor: PrimaryColor,
+                                focusColor: PrimaryColor,
+                                padding: EdgeInsets.only(
+                                    top: 16, bottom: 16, left: 10, right: 10),
+                                borderSide:
+                                    BorderSide(width: 1, color: PrimaryColor),
+                                child: Container(
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          district,
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                          softWrap: true,
+                                          style: TextStyle(
+                                            color: PrimaryColor,
+                                            fontWeight: FontWeight.normal,
+                                            fontSize: 18,
                                           ),
                                         ),
-                                        SizedBox(
-                                          width: 20,
-                                          child: Visibility(
-                                            visible: righttikvisi,
-                                            child: Icon(Icons.check_circle,color: Colors.green,),
-                                            replacement: Icon(
-                                              Icons.arrow_drop_down,
-                                              color: PrimaryColor,
-                                            ),
+                                      ),
+                                      SizedBox(
+                                        width: 20,
+                                        child: Visibility(
+                                          visible: righttikvisi,
+                                          child: Icon(Icons.check_circle,color: Colors.green,),
+                                          replacement: Icon(
+                                            Icons.arrow_drop_down,
+                                            color: PrimaryColor,
                                           ),
+                                        ),
 
-                                        )
-                                      ],
-                                    ),
+                                      )
+                                    ],
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                          SignInInput(
-                            keyBordType: TextInputType.number,
-                            controller: pincodeController,
-                            labelName:getTranslated(context, 'Pin Code'),
-                            sideicon: Visibility(
-                              visible: righttikvisi,
-                              child: Icon(Icons.check_circle,color: Colors.green,),
-                            ),
-                            errorText: _validate5 ? '' : null,
+                        ),
+                        InputTextField(
+                          checkenable: checkUnable,
+                          obscureText: false,
+                          keyBordType: TextInputType.number,
+                          controller: pincodeController,
+                          label:getTranslated(context, 'Pin Code'),
+                          errorText: _validate5 ? '' : null,
+                        ),
+                        InputTextField(
+                          checkenable: checkUnable,
+                          keyBordType: TextInputType.text,
+                          controller: passwordController,
+                          label:"Create password",
+                          errorText: _validate6 ? '' : null,
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
                           ),
-                          InputTextField(
-                            keyBordType: TextInputType.text,
-                            controller: passwordController,
-                            label:getTranslated(context, 'Password'),
-                            errorText: _validate6 ? '' : null,
-                            labelStyle: TextStyle(
-                              color: PrimaryColor,
-                            ),
-                            borderSide: BorderSide(width: 5, color: PrimaryColor),
-                            suffixStyle: const TextStyle(color: PrimaryColor),
-                            onSaved: (val) => _password = val,
-                            obscureText: _obscureText,
+                          borderSide: BorderSide(width: 5, color: PrimaryColor),
+                          suffixStyle: const TextStyle(color: PrimaryColor),
+                          onSaved: (val) => _password = val,
+                          obscureText: _obscureText,
+                        ),
+                        InputTextField(
+                          checkenable: checkUnable,
+                          keyBordType: TextInputType.text,
+                          controller: repasswordController,
+                          label:getTranslated(context, 'Re-enter password'),
+                          errorText: _validate6 ? '' : null,
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
                           ),
-                          InputTextField(
-                            keyBordType: TextInputType.text,
-                            controller: repasswordController,
-                            label:getTranslated(context, 'Re-enter password'),
-                            errorText: _validate6 ? '' : null,
-                            labelStyle: TextStyle(
-                              color: PrimaryColor,
-                            ),
-                            borderSide: BorderSide(width: 5, color: PrimaryColor),
-                            iButton: IconButton(
-                                onPressed: () {
-                                  _toggle1();
-                                },
-                                icon: Icon(_obscureText1
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,color: PrimaryColor,)),
-                            suffixStyle: const TextStyle(color: PrimaryColor),
-                            onSaved: (val) => _password = val,
-                            obscureText: _obscureText1,
-                          ),
-                          SignInInput(
-                            keyBordType: TextInputType.number,
-                            controller: refcodeController,
-                            labelName:getTranslated(context, 'Referal Code'),
-                            errorText: _validate7 ? '' : null,
-                          ),
-                          SignInInput(
-                            keyBordType: TextInputType.text,
-                            controller: compnameController,
-                            errorText: _validate8 ? '' : null,
-                            labelName:getTranslated(context, 'Company Name'),
-                          ),
-                        ],
-                      ),
+                          borderSide: BorderSide(width: 5, color: PrimaryColor),
+                          iButton: IconButton(
+                              onPressed: () {
+                                _toggle1();
+                              },
+                              icon: Icon(_obscureText1
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,color: PrimaryColor,)),
+                          suffixStyle: const TextStyle(color: PrimaryColor),
+                          onSaved: (val) => _password = val,
+                          obscureText: _obscureText1,
+                        ),
+                        InputTextField(
+                          checkenable: checkUnable,
+                          obscureText: false,
+                          keyBordType: TextInputType.number,
+                          controller: refcodeController,
+                          label:getTranslated(context, 'Referal Code'),
+                          errorText: _validate7 ? '' : null,
+                        )
+
+
+                      ],
                     ),
                   ),
                   Container(
@@ -1224,15 +1686,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 setState(() {
                                   _validate = true;
                                 });
-                              } else if (numberController.text == "" || numberController.text == "0") {
-                                setState(() {
-                                  _validate1 = true;
-                                });
-                              } else if (emailController.text == "" || emailController.text == "0") {
-                                setState(() {
-                                  _validate2 = true;
-                                });
-                              } else if (pincodeController.text == "" || pincodeController.text == "0") {
+                              }   else if (pincodeController.text == "" || pincodeController.text == "0") {
                                 setState(() {
                                   _validate5 = true;
                                 });

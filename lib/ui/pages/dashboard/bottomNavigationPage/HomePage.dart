@@ -80,6 +80,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       var photoo = data["photoss"];
       users = dataa["newservices"];
 
+      print(users);
+
 
       if(users.length == 0){
 
@@ -263,14 +265,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                children: [
-                  Container(
-                    height: 125,
-                    child: SlidePage(),
-                  )
-                ],
-              ),
               Column(
                 children: [
                   Container(

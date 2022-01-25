@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -48,43 +49,89 @@ class _fullfromnewsState extends State<fullfromnews> {
 
   }
 
-  Future<void> checkapi() async {
+  List imagelist = [];
+  Uint8List image1;
 
-    final storage = new FlutterSecureStorage();
-    var token = await storage.read(key: "accessToken");
+  Future<void> imageslider() async {
 
-    var url = new Uri.http("apdclrms.com", "/cbs/RestAPI/EasyPay/authenticateUser");
-    final http.Response response = await http.get(url,
+
+    String token = "";
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
+    final http.Response response = await http.get(
+      url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
-
-    });
+    );
 
     print(response);
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
+       var data   = dataa['data'];
 
-      setState(() {
-        newss = dataa["newservices"];
-      });
+
+       for(int i =0; i<data.length; i++){
+
+          var images = data[i]["Imagesss"];
+          image1 = base64.decode(images);
+          imagelist.add(image1);
+       }
+
+       print(imagelist);
+
+       setState(() {
+         imagelist;
+       });
+
+
+
+     /* if(data.length == 0){
+
+        setState(() {
+          //imgee = "null";
+        });
+
+      }else{
+
+        var img1 = data[0]["Imagesss"];
+        var img2 = data[1]["Imagesss"];
+        var img3 = data[2]["Imagesss"];
+        var img4 = data[3]["Imagesss"];
+
+        var  image1 = base64.decode(img1);
+        image2 = base64.decode(img2);
+        image3 = base64.decode(img3);
+        image4 = base64.decode(img4);
+
+      }*/
+
+
+
     } else {
-      throw Exception('Failed to load themes');
+      throw Exception('Failed');
     }
+
 
   }
 
   bool viewVisible = true;
   bool viewVisible1 = false;
+
+  List imglit = [
+    'assets/Sl10.png',
+    'assets/Sl4.png',
+    'assets/SL02.png',
+    'assets/SL3.png'
+  ];
   
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userdetails();
+    imageslider();
   }
 
   @override
@@ -304,13 +351,42 @@ class _fullfromnewsState extends State<fullfromnews> {
                           )
                       );
                     }),
-              ) : Column(
-                children: [
-                  Container(
-                    height: 200,
-                    child: SlidePage(),
-                  )
-                ],
+              ) : Expanded(
+                child: ListView.builder(
+                    controller: _scrollController,
+                    itemCount: imagelist == null ? imglit.length :imagelist.length,
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (BuildContext context, int index){
+                      return Container(
+
+                          child: Column(
+                            children: [
+                              Container(
+                                height: 150,
+                                width: MediaQuery.of(context).size.width,
+                                margin: new EdgeInsets.symmetric(horizontal: 5.0),
+                                decoration: new BoxDecoration(
+                                    color: SecondaryColor.withOpacity(0.5),
+                                    borderRadius: BorderRadius.circular(3)
+                                ),
+                                child: Container(
+                                  margin: EdgeInsets.all(5),
+                                  padding: EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(3)
+                                  ),
+                                  child:imagelist == null ? Image.asset(imglit[index],fit: BoxFit.fill,) :Image.memory(imagelist[index],fit: BoxFit.fill,),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 10,
+                              )
+                            ],
+                          )
+                      );
+                    }),
               )
 
             ],

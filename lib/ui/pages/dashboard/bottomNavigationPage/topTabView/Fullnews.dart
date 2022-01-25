@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
+import 'package:myapp/IntroSliderPages/SlidePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 
 class fullfromnews extends StatefulWidget {
@@ -76,6 +77,9 @@ class _fullfromnewsState extends State<fullfromnews> {
 
   }
 
+  bool viewVisible = true;
+  bool viewVisible1 = false;
+  
   @override
   void initState() {
     // TODO: implement initState
@@ -95,7 +99,7 @@ class _fullfromnewsState extends State<fullfromnews> {
                 padding: EdgeInsets.only(top: 15,bottom: 15,),
                 decoration: BoxDecoration(
                   color:PrimaryColor.withOpacity(0.9),),
-                child:Row(
+                  child:Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -158,7 +162,105 @@ class _fullfromnewsState extends State<fullfromnews> {
               SizedBox(
                 height: 10,
               ),
-              Expanded(
+              Container(
+                margin: EdgeInsets.only(left: 10, right: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+
+                          setState(() {
+                            viewVisible = true;
+                            viewVisible1 = false;
+                          });
+                          
+                        },
+                        child: Container(
+                          padding: EdgeInsets.only(
+                            top: viewVisible ? 7 : 6,
+                            bottom: viewVisible ? 7 : 6,
+                            right: viewVisible ? 18 : 5,
+                            left: viewVisible ? 18 : 5,
+                          ),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(border: Border.all(color: SecondaryColor,), borderRadius: BorderRadius.all(Radius.circular(50))),
+                            child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
+                              SizedBox(
+                                width: viewVisible ? 5 : 0,
+                              ),
+                              Container(
+                                child: Text("News",
+                                  style: TextStyle(
+                                      fontWeight: viewVisible
+                                          ? FontWeight.bold
+                                          : viewVisible1
+                                          ? FontWeight.normal
+                                          : FontWeight.normal),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                      onTap: () {
+
+                        setState(() {
+                          viewVisible = false;
+                          viewVisible1 = true;
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: viewVisible ? 7 : 6,
+                          bottom: viewVisible ? 7 : 6,
+                          right: viewVisible ? 18 : 5,
+                          left: viewVisible ? 18 : 5,
+                        ),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            border: Border.all(
+                              color: SecondaryColor,
+                            ),
+                            borderRadius:
+                            BorderRadius.all(Radius.circular(50))),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,
+                            ),
+                            SizedBox(
+                              width: viewVisible1 ? 5 : 0,
+                            ),
+                            Container(
+                              child: Text(
+                                "Image Slider",
+                                style: TextStyle(
+                                    fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),)
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              viewVisible ? Expanded(
                 child: ListView.builder(
                     controller: _scrollController,
                     itemCount: newss.length,
@@ -202,7 +304,15 @@ class _fullfromnewsState extends State<fullfromnews> {
                           )
                       );
                     }),
+              ) : Column(
+                children: [
+                  Container(
+                    height: 200,
+                    child: SlidePage(),
+                  )
+                ],
               )
+
             ],
           )
 

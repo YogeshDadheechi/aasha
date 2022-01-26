@@ -290,7 +290,8 @@ class _AepsmainState extends State<Aepsmain> {
         });
 
       }else{
-
+        var agentid = dataa["agentid"].toString();
+        checkvideo(amountcont.text,agentid);
         setState(() {
           _isloading = false;
         });
@@ -465,6 +466,8 @@ class _AepsmainState extends State<Aepsmain> {
     }
   }
 
+  bool pendingvideosts = false;
+
   ImagePicker picker = ImagePicker();
   File _cameraVideo;
   String video641;
@@ -480,9 +483,14 @@ class _AepsmainState extends State<Aepsmain> {
 
     }
 
-        setState(() {
-          _isloading = true;
-        });
+       if(pendingvideosts == false){
+
+         setState(() {
+           _isloading = true;
+         });
+
+       }
+
 
     MediaInfo mediaInfo = await VideoCompress.compressVideo(
       pickedFile.path,
@@ -563,7 +571,24 @@ class _AepsmainState extends State<Aepsmain> {
                   icon: Icons.check_circle,
                   /*onpress: () => Navigator.of(context).pop(),*/
                   onpress: () {
-                    aepsresponsedialog();
+
+                    if(pendingvideosts == true){
+
+                      setState(() {
+                        pendingvideosts = false;
+                      });
+
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
+
+
+                    }else{
+
+                      aepsresponsedialog();
+
+                    }
+
+
+
                   },
                 );
               });
@@ -599,10 +624,142 @@ class _AepsmainState extends State<Aepsmain> {
     }
   }
 
+  Future<void> checkaepstrnstatus() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatus");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["Response"];
+      var msz = data["Message"];
+
+      if(status == true){
+
+
+        checkaepsvideostatus();
+
+
+      }else{
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: msz,
+                title: status.toString(),
+                icon: Icons.cancel,
+                onpress: () {
+
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => Dashboard()));
+
+
+                },
+              );
+            });
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+  Future<void> checkaepsvideostatus() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/VideoStatus");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var status = data["Status"];
+
+      debugPrint('respns: $status');
+
+
+
+      if(status == true){
+
+
+
+      }else{
+
+
+        var aadharnum = data["Aadhar"];
+        var agentid = data["txnid"];
+        var bnkrrn = data["bankrrn"].toString();
+        var amont = data["amount"].toString();
+        var datee = data["txndate"];
+
+
+        aepsvideopresponsedialog(status.toString(),amont,datee,bnkrrn,aadharnum,agentid);
+
+
+      }
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    checkaepstrnstatus();
     funt();
     aepsbank();
     getCurrentLocation();
@@ -876,6 +1033,216 @@ class _AepsmainState extends State<Aepsmain> {
                 ),
               ),
             )
+          );
+        });
+  }
+
+  void progressdialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return WillPopScope(
+              child: StatefulBuilder(builder: (context, setStatee){
+                return Container(
+                  color: Colors.black.withOpacity(0.8),
+                  child: AlertDialog(
+                    buttonPadding: EdgeInsets.all(0),
+                    titlePadding: EdgeInsets.all(0),
+                    contentPadding: EdgeInsets.only(left: 10,right: 10),
+                    content: Container(// Change as per your requirement
+                        width:  50,
+                        height: 75,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Please Wait...",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),),
+                            CircularProgressIndicator(color: SecondaryColor,)
+                          ],
+                        )
+                    ),
+                  ),
+                );
+              }),
+              onWillPop: () async=> false);
+        });
+
+  }
+
+  void aepsvideopresponsedialog(String status, String amiunt, String date, String bnkrrn, String aadharnum, String agentid) {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return WillPopScope(
+            onWillPop: () async => false,
+            child: RepaintBoundary(
+                key: previewContainer,
+                child: Container(
+                  color: Colors.black.withOpacity(0.8),
+                  alignment: Alignment.topLeft,
+                  child: AlertDialog(
+                    insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
+                    /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+                    buttonPadding: EdgeInsets.all(0),
+                    titlePadding: EdgeInsets.all(0),
+                    contentPadding: EdgeInsets.only(left: 10, right: 10),
+                    title: Column(
+                      children: [
+                        Container(
+                          height: 150,
+                          color: PrimaryColor,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Container(
+
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Container(
+                                          margin: EdgeInsets.only(top: 10,bottom: 10),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(40)
+                                          ),
+                                          child: Icon(Icons.notification_important,size: 50,)),
+                                      Expanded(
+                                          child: Text("Dear User Your Video Verification is due For this transaction. So firstly upload video for more thransaction.",overflow: TextOverflow.clip,style: TextStyle(color: Colors.red,fontSize: 16),textAlign: TextAlign.justify,)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    content: Container(
+                      height: 250,
+                      margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0XFFe8e8e8),
+                              blurRadius: .5,
+                              spreadRadius: 1,
+                              offset:
+                              Offset(.0, .0), // shadow direction: bottom right
+                            )
+                          ],
+                        ),
+                        child: Container(
+                          color: TextColor,
+                          padding: EdgeInsets.only(
+                              top: 10, bottom: 0, left: 5, right: 5),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                  child: Text("Transaction Details",overflow: TextOverflow.clip,style: TextStyle(color: Colors.black,fontWeight: FontWeight.bold,fontSize: 18),)),
+                              CustomerInfo(
+                                firstText:getTranslated(context, 'Transaction Status'),
+                                secondText: status,
+                              ),
+                              CustomerInfo(
+                                firstText: getTranslated(context, 'Bank RRN'),
+                                secondText: bnkrrn,
+                              ),
+                              CustomerInfo(
+                                firstText:getTranslated(context, 'Date & Time'),
+                                secondText: date,
+                              ),
+                              CustomerInfo(
+                                  firstText:getTranslated(context, 'Amount'),
+                                  secondText: "\u{20B9} $amiunt"
+                              ),
+                              CustomerInfo(
+                                firstText:"Aadhar Number",
+                                secondText: aadharnum,
+                              ),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  GestureDetector(
+                                    onTap: ()async{
+
+                                      setState(() {
+                                        pendingvideosts = true;
+                                      });
+
+                                      Navigator.of(context).pop();
+                                       progressdialog();
+                                      _pickVideoFromCamera(agentid);
+                                      //Navigator.of(context).pop();
+
+                                    },
+                                    child: Container(
+                                        margin: EdgeInsets.only(right: 1),
+                                        padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(3),
+                                            border: Border.all(
+                                                color: PrimaryColor
+                                            ),
+                                            color: PrimaryColor
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Icon(Icons.video_call,color: Colors.yellow,),
+                                            SizedBox(
+                                              width: 5,
+                                            ),
+                                            Text("Now Video Upload",style: TextStyle(color: Colors.yellow,fontSize: 12,),),
+                                          ],
+                                        ),
+                                    ),
+                                  ),
+
+                                  GestureDetector(
+                                    onTap: (){
+
+
+                                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                    },
+                                    child: Container(
+                                        margin: EdgeInsets.only(right: 0),
+                                        padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(3),
+                                            border: Border.all(
+                                                color: PrimaryColor
+                                            ),
+                                            color: PrimaryColor
+                                        ),
+                                        child: Row(
+                                          children: [
+
+                                            Icon(Icons.clear,color: TextColor,size: 16,),
+                                            SizedBox(
+                                              width: 4,
+                                            ),
+                                            Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                          ],
+                                        )
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+            ),
           );
         });
   }
@@ -1161,7 +1528,6 @@ class _AepsmainState extends State<Aepsmain> {
 
   @override
   Widget build(BuildContext context) {
-
     return AppBarWidget3(
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Aeps.png',
@@ -1197,7 +1563,6 @@ class _AepsmainState extends State<Aepsmain> {
                           child: Column(
                             children: [
                               Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
-
                             ],
                           ),
                         ),
@@ -1209,7 +1574,6 @@ class _AepsmainState extends State<Aepsmain> {
                           child: LinearProgressIndicator(
                             color: SecondaryColor,
                             backgroundColor: PrimaryColor.withOpacity(0.4),
-
                           ),
                         ),
                       ),
@@ -1493,7 +1857,6 @@ class _AepsmainState extends State<Aepsmain> {
                   height: 1,
                   color: PrimaryColor,
                 ),
-
                 Container(
                   margin: EdgeInsets.only(left: 10),
                   child: Row(
@@ -1594,7 +1957,6 @@ class _AepsmainState extends State<Aepsmain> {
         ),
       ),
     );
-
   }
 
   getCurrentLocation() {
@@ -1609,7 +1971,6 @@ class _AepsmainState extends State<Aepsmain> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

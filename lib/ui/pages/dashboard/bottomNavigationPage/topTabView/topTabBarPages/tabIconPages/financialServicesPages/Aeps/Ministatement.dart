@@ -463,9 +463,9 @@ class _MinistatementState extends State<Ministatement> {
         'namee': consumername.text,
         'banknam' : bankname,
         'bankid':bankid,
-        'lat' : lat,
-        'long' : long,
-        'address' : address,
+        'lat' : "lat",
+        'long' : "long",
+        'address' : "address",
         'imei' : imei,
         'otp' : otp,
         'date': datee

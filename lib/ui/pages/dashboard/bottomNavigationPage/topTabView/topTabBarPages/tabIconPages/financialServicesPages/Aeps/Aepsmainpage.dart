@@ -290,8 +290,7 @@ class _AepsmainState extends State<Aepsmain> {
         });
 
       }else{
-        var agentid = dataa["agentid"].toString();
-        checkvideo(amountcont.text,agentid);
+
         setState(() {
           _isloading = false;
         });

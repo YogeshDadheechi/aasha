@@ -143,8 +143,10 @@ class _AadharpayState extends State<Aadharpay> {
       });
     });
   }
+
   static const platform = const MethodChannel('com.aasha/credoPay');
   String _responseFromNativeCode = 'Waiting for Response...';
+
   Future<void> responseFromNativeCode() async  {
     String response = "";
     try {
@@ -697,7 +699,11 @@ class _AadharpayState extends State<Aadharpay> {
                   ),
                 );
               }),
-              onWillPop: () async=> false);
+              onWillPop: () {
+
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+              });
         });
 
   }
@@ -1012,6 +1018,7 @@ class _AadharpayState extends State<Aadharpay> {
         var dsdsd = json.decode(cardnumberORUID);
 
         aadhapaycash(dddfe,dsdsd,otpcontroller.text);
+
       });
 
       response = result.toString();

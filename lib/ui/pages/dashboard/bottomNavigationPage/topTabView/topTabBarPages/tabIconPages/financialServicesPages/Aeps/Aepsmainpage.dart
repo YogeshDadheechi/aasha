@@ -760,8 +760,9 @@ class _AepsmainState extends State<Aepsmain> {
     super.initState();
     checkaepstrnstatus();
     funt();
+    getlocationcall();
     aepsbank();
-    getCurrentLocation();
+    //getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
@@ -775,6 +776,11 @@ class _AepsmainState extends State<Aepsmain> {
   void dispose() {
     super.dispose();
     _connectTo(null);
+  }
+
+ Future<void> getlocationcall ()async{
+
+   await getCurrentLocation();
   }
 
   void funt(){
@@ -1063,7 +1069,11 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 );
               }),
-              onWillPop: () async=> false);
+              onWillPop: () {
+
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+              });
         });
 
   }
@@ -1958,7 +1968,7 @@ class _AepsmainState extends State<Aepsmain> {
     );
   }
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -1990,7 +2000,6 @@ class _AepsmainState extends State<Aepsmain> {
   }
 
 }
-
 
 class CustomerInfo extends StatelessWidget {
   final String firstText, secondText;

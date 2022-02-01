@@ -231,8 +231,14 @@ class _MatmMainPageState extends State<MatmMainPage> {
     // TODO: implement initState
     super.initState();
     vm30activiation();
+    getlocationcall();
     getCurrentLocation();
 
+  }
+
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
   }
 
   Future<bool> hh(){

@@ -461,11 +461,16 @@ class _DmtPayState extends State<DmtPay> {
 
   }
 
+  Future<void> getlocationcall()async{
+
+    await getCurrentLocation();
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    getCurrentLocation();
+    getlocationcall();
     getdata();
   }
   @override

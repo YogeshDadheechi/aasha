@@ -218,57 +218,16 @@ class _CashatposPageState extends State<CashatposPage> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
+  Future<void> getlocationcall ()async{
 
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-        _isloading = true;
-        btnclick = false;
-      });
-
-      Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
-
-      return;
-    }
-    if (!mounted) return;
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Authorized"){
-      setState(() {
-        _isloading = true;
-        btnclick = false;
-      });
-
-      Apitransitionsencrypt(trnsidd, amount.text, ipadd, "cash", lat, long, modelname, city, postcode, netname, address);
-    }
-    setState(() {
-      _authorized = message;
-    });
+    await getCurrentLocation();
   }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    getlocationcall();
     vm30activiation();
     getCurrentLocation();
   }

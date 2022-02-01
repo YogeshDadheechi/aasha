@@ -889,10 +889,10 @@ class _AadharpayState extends State<Aadharpay> {
   @override
   void initState() {
     super.initState();
+    getlocationcall();
     checkaepstrnstatus();
     funt();
     aepsbank();
-    getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
@@ -906,6 +906,11 @@ class _AadharpayState extends State<Aadharpay> {
       aadharnum.text = widget.aadhrnum;
       mobilenum.text = widget.number;
     });
+  }
+
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
   }
 
   @override

@@ -440,21 +440,22 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
   }
 
-
   final LocalAuthentication auth = LocalAuthentication();
-  bool _canCheckBiometrics;
-  List<BiometricType> _availableBiometrics;
-  String _authorized = 'Not Authorized';
-  bool _isAuthenticating = false;
-
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
+    getlocationcall();
     getdata();
   }
+
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(

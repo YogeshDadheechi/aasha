@@ -225,7 +225,13 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
     // TODO: implement initState
     super.initState();
     vm30activiation();
+    getlocationcall();
     getCurrentLocation();
+  }
+
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
   }
 
   @override

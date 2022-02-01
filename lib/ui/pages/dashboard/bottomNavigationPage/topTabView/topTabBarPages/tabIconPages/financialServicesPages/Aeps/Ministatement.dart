@@ -351,9 +351,15 @@ class _MinistatementState extends State<Ministatement> {
     }
   }
 
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
+  }
+
   @override
   void initState() {
     super.initState();
+    getlocationcall();
     funt();
     aepsbank();
     getCurrentLocation();

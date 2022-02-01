@@ -277,9 +277,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   @override
   void initState() {
     super.initState();
+    getlocationcall();
     funt();
     aepsbank();
-    getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
@@ -893,6 +893,12 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     }
   }
 
+
+  Future<void> getlocationcall ()async{
+
+    await getCurrentLocation();
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -1314,11 +1320,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       Placemark place = p[0];
 
       setState(() {
-
         lat = _currentPosition.latitude.toString();
         long = _currentPosition.longitude.toString();
         address = place.street;
-
         debugPrint('latiii:$lat');
 
       });

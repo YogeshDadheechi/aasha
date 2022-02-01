@@ -54,7 +54,6 @@ class _fullfromnewsState extends State<fullfromnews> {
 
   Future<void> imageslider() async {
 
-
     String token = "";
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
     final http.Response response = await http.get(
@@ -261,7 +260,6 @@ class _fullfromnewsState extends State<fullfromnews> {
                     Expanded(
                       child: GestureDetector(
                       onTap: () {
-
                         setState(() {
                           viewVisible = false;
                           viewVisible1 = true;
@@ -293,8 +291,7 @@ class _fullfromnewsState extends State<fullfromnews> {
                             Container(
                               child: Text(
                                 "Image Slider",
-                                style: TextStyle(
-                                    fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
+                                style: TextStyle(fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
                               ),
                             )
                           ],
@@ -308,7 +305,7 @@ class _fullfromnewsState extends State<fullfromnews> {
                 height: 10,
               ),
               viewVisible ? Expanded(
-                child: ListView.builder(
+                  child: ListView.builder(
                     controller: _scrollController,
                     itemCount: newss.length,
                     shrinkWrap: true,
@@ -359,7 +356,6 @@ class _fullfromnewsState extends State<fullfromnews> {
                     scrollDirection: Axis.vertical,
                     itemBuilder: (BuildContext context, int index){
                       return Container(
-
                           child: Column(
                             children: [
                               Container(

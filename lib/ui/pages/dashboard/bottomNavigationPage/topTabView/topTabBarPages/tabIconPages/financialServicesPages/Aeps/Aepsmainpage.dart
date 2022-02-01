@@ -778,7 +778,7 @@ class _AepsmainState extends State<Aepsmain> {
     _connectTo(null);
   }
 
- Future<void> getlocationcall ()async{
+  Future<void> getlocationcall ()async{
 
    await getCurrentLocation();
   }

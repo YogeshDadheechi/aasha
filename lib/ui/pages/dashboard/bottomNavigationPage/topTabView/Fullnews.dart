@@ -17,6 +17,8 @@ class fullfromnews extends StatefulWidget {
 
 class _fullfromnewsState extends State<fullfromnews> {
 
+
+
   List newss = [];
   ScrollController _scrollController = new ScrollController();
 
@@ -384,7 +386,6 @@ class _fullfromnewsState extends State<fullfromnews> {
                       );
                     }),
               )
-
             ],
           )
 

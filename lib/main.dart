@@ -391,8 +391,6 @@ class _permissionsState extends State<permissions> {
     }
   }
 
-
-
   Future<void> checkversion() async {
 
     final storage = new FlutterSecureStorage();
@@ -465,7 +463,9 @@ class _permissionsState extends State<permissions> {
 
 
     } else {
-      throw Exception('Failed');
+
+      getlocation();
+
     }
   }
 
@@ -486,38 +486,6 @@ class _permissionsState extends State<permissions> {
   var  aadad;
   String frmDate;
 
-  /*Future<String> SessionOut() async{
-
-    final storage = new FlutterSecureStorage();
-    var tokendate = await storage.read(key: "tokendate");
-    String token1 = tokendate;
-
-    DateTime parsedDate = HttpDate.parse(token1);
-    String datetoken = DateFormat.yMd().format(parsedDate);
-    *//* DateTime date1 = DateTime.parse(token1);
-    String datetoken = DateFormat.yMd().format(date1);*//*
-    DateTime selectedDate = DateTime.now();
-    *//*aadad = selectedDate.add(Duration(days: 30));*//*
-    *//*String frmDate = aadad.toString();*//*
-    String frmDate ="${selectedDate.toLocal()}".split(' ')[0];
-    DateTime dateJoin = DateTime.parse(frmDate);
-    String dateNow = DateFormat.yMd().format(dateJoin);
-
-    debugPrint(datetoken);
-    debugPrint(dateNow);
-
-    if(datetoken == dateNow){
-      final storage = new FlutterSecureStorage();
-      storage.deleteAll();
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => LoginPage()),
-      );
-
-    }else{
-
-    }
-  }*/
 
   @override
   void initState() {

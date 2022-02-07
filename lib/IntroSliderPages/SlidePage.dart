@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:carousel_pro/carousel_pro.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ThemeColor/themes.dart';
@@ -70,13 +69,21 @@ class _SlidePageState extends State<SlidePage> {
         image4 = base64.decode(img4);
 
 
+        header1 = data[0]["Header"].toString();
+        header2 = data[1]["Header"].toString();
+        header3 = data[2]["Header"].toString();
+        header4 = data[3]["Header"].toString();
+
+        desc1 = data[0]["Discription"].toString();
+        desc2 = data[1]["Discription"].toString();
+        desc3 = data[2]["Discription"].toString();
+        desc4 = data[3]["Discription"].toString();
+
+        setState(() {
+          image1;
+        });
 
       }
-
-
-      setState(() {
-        image1;
-      });
 
     } else {
       throw Exception('Failed');
@@ -84,8 +91,6 @@ class _SlidePageState extends State<SlidePage> {
 
 
   }
-
-  List desa = [];
 
   @override
   void initState() {
@@ -102,26 +107,155 @@ class _SlidePageState extends State<SlidePage> {
       body: Container(
         decoration: BoxDecoration(
           border: Border.all(
-              width: 2,
-              color: Colors.greenAccent
+              width: 0,
+              color: Colors.transparent
           ),
 
         ),
-        child: Carousel(
-          dotSize: 6.0,
-          dotSpacing: 15.0,
-          dotColor: SecondaryColor,
-          indicatorBgPadding: 5.0,
-          dotBgColor: Colors.transparent,
-          dotPosition: DotPosition.bottomCenter,
-          autoplay: true,
-          showIndicator: false,
-          images: [
-            Container(child: image1 != null ? Image.memory(image1,fit: BoxFit.fill,) : Image.asset('assets/Sl10.png',fit: BoxFit.fill,)),
-            Container(child: image2 != null ? Image.memory(image2,fit: BoxFit.fill) :Image.asset('assets/Sl4.png',fit: BoxFit.fill,)),
-            Container(child: image3 != null ? Image.memory(image3,fit: BoxFit.fill) : Image.asset('assets/SL02.png',fit: BoxFit.fill)),
-            Container(child: image4 != null ? Image.memory(image4,fit: BoxFit.fill) :Image.asset('assets/SL3.png',fit: BoxFit.fill,)),
-          ],
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children:[
+              SizedBox(
+                height: 330,
+                width: double.infinity,
+                child: Carousel(
+                  dotSize: 6.0,
+                  dotSpacing: 15.0,
+                  dotColor: SecondaryColor,
+                  indicatorBgPadding: 5.0,
+                  dotBgColor: Colors.transparent,
+                  dotPosition: DotPosition.bottomCenter,
+                  autoplay: true,
+                  showIndicator: true,
+                  images: [
+
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        image1 != null ? Image.memory(image1) : Image.asset('assets/Sl10.png'),
+                        //Image.asset('assets/Sl10.png'),
+                        SizedBox(height: 10,),
+                        Text(header1,
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: TextColor
+                          ),
+                          textAlign: TextAlign.center
+                          ,),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(left: 10,right: 10),
+                          child: Text(desc1,
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: TextColor
+                            ),
+                            textAlign: TextAlign.justify
+                            ,),
+                        )
+
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        image2 != null ? Image.memory(image2) :Image.asset('assets/Sl4.png'),
+                        //Image.asset('assets/Sl4.png'),
+                        SizedBox(height: 10,),
+                        Text(header2,
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: TextColor
+                          ),
+                          textAlign: TextAlign.center
+                          ,),
+                        SizedBox(
+                          height: 3,
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(left: 10,right: 10),
+                          child: Text(desc2,
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: TextColor
+                            ),
+                            textAlign: TextAlign.justify
+                            ,),
+                        )
+
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+
+                        image3 != null ? Image.memory(image3,) : Image.asset('assets/SL02.png'),
+                        //Image.asset('assets/SL02.png'),
+                        SizedBox(height: 10,),
+                        Text(header3,
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: TextColor
+                          ),
+                          textAlign: TextAlign.center
+                          ,),
+                        SizedBox(
+                          height: 3,
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(left: 10,right: 10),
+                          child: Text(desc3,
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: TextColor
+                            ),
+                            textAlign: TextAlign.justify
+                            ,),
+                        )
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
+                        //Image.asset('assets/SL3.png'),
+
+                        SizedBox(height: 10,),
+                        Text(header4,
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: TextColor
+                          ),
+                          textAlign: TextAlign.center
+                          ,),
+                        SizedBox(
+                          height: 3,
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(left: 10,right: 10),
+                          child: Text(desc4,
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: TextColor
+                            ),
+                            textAlign: TextAlign.justify
+                            ,),
+                        )
+                      ],
+                    ),
+
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

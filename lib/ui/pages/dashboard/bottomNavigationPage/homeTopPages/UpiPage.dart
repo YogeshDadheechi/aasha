@@ -551,13 +551,13 @@ class _UpimainpageState extends State<Upimainpage> {
           Container(
             margin: EdgeInsets.only(bottom: 12),
             child: Text(
-              'Pay Using',
+              'UPI Apps',
               style: Theme.of(context).textTheme.bodyText1,
             ),
           ),
           if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
         ],
-      ),
+      )
     );
   }
 

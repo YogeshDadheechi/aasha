@@ -101,10 +101,6 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
           ),);
       }
 
-
-
-
-
     } else {
       throw Exception('Failed to load themes');
     }

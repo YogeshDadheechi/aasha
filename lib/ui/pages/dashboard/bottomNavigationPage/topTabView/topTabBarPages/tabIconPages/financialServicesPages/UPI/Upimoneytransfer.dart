@@ -33,8 +33,8 @@ import '../../../../../../dashboard.dart';
 
 
 class Upimoneytransfer extends StatefulWidget {
-  final String accnum, name;
-  const Upimoneytransfer({Key key, this.accnum, this.name}) : super(key: key);
+  final String accnum, name,uniqidd;
+  const Upimoneytransfer({Key key, this.accnum, this.name, this.uniqidd}) : super(key: key);
 
   @override
   _UpimoneytransferState createState() => _UpimoneytransferState();
@@ -98,7 +98,8 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       "PostalCode": postcode,
       "InternetTYPE":intype,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqidd
     };
 
     String body = json.encode(map);
@@ -212,7 +213,8 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       "InternetTYPE":intype,
       "impsphotocaptures":imagepath,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqidd
     };
 
     String body = json.encode(map);

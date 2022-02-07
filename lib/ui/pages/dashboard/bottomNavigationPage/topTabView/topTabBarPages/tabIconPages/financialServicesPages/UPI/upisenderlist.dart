@@ -263,6 +263,48 @@ class _UpisenderlistState extends State<Upisenderlist> {
     }
   }
 
+  Future<void> genuniqeid(String name, String accnum) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var unqid = data["Message"];
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) =>
+          Upimoneytransfer(
+            name: name,
+            accnum:accnum,
+            uniqidd: unqid,
+          ),
+      ),
+      );
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -857,13 +899,11 @@ class _UpisenderlistState extends State<Upisenderlist> {
                                                ),
                                                onPressed: () {
 
-                                                 Navigator.push(context, MaterialPageRoute(builder: (context) =>
-                                                     Upimoneytransfer(
-                                                           name: benificiarylist[index]["BenName"],
-                                                           accnum: benificiarylist[index]["UPIID"],
-                                                         ),
-                                                   ),
-                                                 );
+                                                 String name = benificiarylist[index]["BenName"];
+                                                 String upiid = benificiarylist[index]["UPIID"];
+
+                                                 genuniqeid(name,upiid);
+
 
                                                },
                                                child: Column(

@@ -246,6 +246,50 @@ class _walletsenderlistState extends State<walletsenderlist> {
     }
   }
 
+
+  Future<void> genuniqeid(String name, String accnum) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var unqid = data["Message"];
+
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) =>
+          Walletmoneytransfer(
+            name: name,
+            accnum: accnum,
+            uniqid: unqid,
+          ),
+      ),
+      );
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -841,13 +885,13 @@ class _walletsenderlistState extends State<walletsenderlist> {
                                                 ),
                                                 onPressed: () {
 
-                                                  Navigator.push(context, MaterialPageRoute(builder: (context) =>
-                                                      Walletmoneytransfer(
-                                                        name: benificiarylist[index]["name"],
-                                                        accnum: benificiarylist[index]["walletid"],
-                                                      ),
-                                                  ),
-                                                  );
+                                                  String name = benificiarylist[index]["name"];
+                                                  String accnum = benificiarylist[index]["walletid"];
+
+
+                                                  genuniqeid(name,accnum);
+
+
 
                                                 },
                                                 child: Column(

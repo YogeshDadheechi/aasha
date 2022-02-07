@@ -237,6 +237,52 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
   bool buttonFirst = true;
   bool buttonSecond = false;
 
+  Future<void> genuniqeid(String mode, String name, String bankname, String acc, String ifsc, String remid) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var unqid = data["Message"];
+
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) =>
+          DmtPay(
+            name: name,
+            bankname: bankname,
+            accnum: acc,
+            ifscc: ifsc,
+            remid: remid,
+            mode: mode,
+            uniqueid: unqid,
+          ),
+      ),);
+
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -423,18 +469,13 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                               cursorColor: TextColor,
                                               keyboardType:
                                               TextInputType.number,
-                                              buildCounter: (BuildContext
-                                              context,
-                                                  {int currentLength,
+                                              buildCounter: (BuildContextcontext, {
+                                                    int currentLength,
                                                     int maxLength,
-                                                    bool isFocused}) =>
-                                              null,
-                                              textCapitalization:
-                                              TextCapitalization
-                                                  .words,
+                                                    bool isFocused}) => null,
+                                              textCapitalization: TextCapitalization.words,
                                               decoration: InputDecoration(
-                                                focusedBorder:
-                                                OutlineInputBorder(
+                                                focusedBorder: OutlineInputBorder(
                                                   borderSide: BorderSide(
                                                       width: 1,
                                                       color: color),
@@ -442,8 +483,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   BorderRadius
                                                       .circular(2),
                                                 ),
-                                                border:
-                                                OutlineInputBorder(
+                                                border: OutlineInputBorder(
                                                   borderSide: BorderSide(
                                                       width: 1,
                                                       color: color),
@@ -451,8 +491,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   BorderRadius
                                                       .circular(2),
                                                 ),
-                                                enabledBorder:
-                                                OutlineInputBorder(
+                                                enabledBorder: OutlineInputBorder(
                                                   borderSide: BorderSide(
                                                       width: 1,
                                                       color: color),
@@ -460,8 +499,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   BorderRadius
                                                       .circular(2),
                                                 ),
-                                                disabledBorder:
-                                                OutlineInputBorder(
+                                                disabledBorder: OutlineInputBorder(
                                                   borderSide: BorderSide(
                                                       width: 1,
                                                       color: color),
@@ -469,8 +507,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   BorderRadius
                                                       .circular(2),
                                                 ),
-                                                contentPadding:
-                                                EdgeInsets.only(
+                                                contentPadding: EdgeInsets.only(
                                                     left: 10,
                                                     right: 16,
                                                     top: 15,
@@ -543,8 +580,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                   setState(() {
                                                     loader = true;
                                                   });
-                                                  checksendernumber(
-                                                      editsennumber.text);
+                                                  checksendernumber(editsennumber.text);
                                                 } else {
                                                   setState(() {
                                                     loader = false;
@@ -558,17 +594,15 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             ),
                                           )
                                               : Container(
-                                            padding: EdgeInsets.only(
+                                               padding: EdgeInsets.only(
                                                 left: 10,
                                                 right: 0,
                                                 top: 1,
                                                 bottom: 1),
-                                            color: PrimaryColor,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .spaceBetween,
-                                              children: [
+                                               color: PrimaryColor,
+                                               child: Row(
+                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                               children: [
                                                 Expanded(
                                                     child: Text(
                                                       sendnum,
@@ -631,31 +665,22 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                             color: SecondaryColor,
                                             child: TextButton(
                                               style: ButtonStyle(
-                                                shape:
-                                                MaterialStateProperty.all<
-                                                    RoundedRectangleBorder>(
+                                                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                                                   RoundedRectangleBorder(
-                                                      borderRadius:
-                                                      BorderRadius.zero,
+                                                      borderRadius: BorderRadius.zero,
                                                       side: BorderSide(
                                                           width: 0,
-                                                          color: Colors
-                                                              .transparent)),
+                                                          color: Colors.transparent)),
                                                 ),
-                                                padding:
-                                                MaterialStateProperty.all(
-                                                    EdgeInsets.zero),
+                                                padding: MaterialStateProperty.all(EdgeInsets.zero),
                                               ),
                                               child: Visibility(
                                                 maintainSize: false,
                                                 child: Column(
-                                                  mainAxisAlignment:
-                                                  MainAxisAlignment.center,
+                                                  mainAxisAlignment: MainAxisAlignment.center,
                                                   children: [
                                                     Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                       children: [
                                                         Icon(
                                                           Icons.add_box_sharp,
@@ -668,11 +693,8 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                         Text(getTranslated(context, 'Add'),
                                                           style: TextStyle(
                                                               fontSize: 14,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .bold,
-                                                              color:
-                                                              Colors.white),
+                                                              fontWeight: FontWeight.bold,
+                                                              color: Colors.white),
                                                         ),
                                                       ],
                                                     ),
@@ -687,9 +709,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                               onPressed: () {
                                                 Navigator.push(
                                                   context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          Addnewbeneficiary()),
+                                                  MaterialPageRoute(builder: (context) => Addnewbeneficiary()),
                                                 );
                                               },
                                             )),
@@ -873,20 +893,9 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 String ifccode = benificiarylist[index]["ifsc"];
                                                 String remid = benificiarylist[index]["id"];
 
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        DmtPay(
-                                                          name: name,
-                                                          bankname: bnkname,
-                                                          accnum: acn,
-                                                          ifscc: ifccode,
-                                                          remid: remid,
-                                                          mode: mode,
-                                                        ),
-                                                  ),
-                                                );
+                                                genuniqeid(mode,name,bnkname,acn,ifccode,remid);
+
+
                                               },
                                               child: Column(
                                                 children: [
@@ -924,19 +933,8 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 String ifccode = benificiarylist[index]["ifsc"];
                                                 String remid = benificiarylist[index]["id"];
 
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          DmtPay(
-                                                            name: name,
-                                                            bankname: bnkname,
-                                                            accnum: acn,
-                                                            ifscc: ifccode,
-                                                            remid: remid,
-                                                            mode: mode,
-                                                          )),
-                                                );
+                                                genuniqeid(mode,name,bnkname,acn,ifccode,remid);
+
 
                                               },
                                               child: Column(

@@ -31,8 +31,8 @@ import '../../../../../../dashboard.dart';
 
 
 class DmtPay extends StatefulWidget {
-  final String bankname,accnum,ifscc,remid,mode , name;
-  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name}) : super(key: key);
+  final String bankname,accnum,ifscc,remid,mode,name,uniqueid;
+  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name, this.uniqueid}) : super(key: key);
 
   @override
   _DmtPayState createState() => _DmtPayState();
@@ -73,6 +73,7 @@ class _DmtPayState extends State<DmtPay> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
+
   Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -102,7 +103,8 @@ class _DmtPayState extends State<DmtPay> {
       "PostalCode": postcode,
       "InternetTYPE":intype,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqueid
     };
 
     String body = json.encode(map);
@@ -212,7 +214,8 @@ class _DmtPayState extends State<DmtPay> {
       "InternetTYPE":intype,
       "impsphotocaptures":imagepath,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqueid
     };
 
     String body = json.encode(map);
@@ -466,6 +469,7 @@ class _DmtPayState extends State<DmtPay> {
     await getCurrentLocation();
   }
 
+
   @override
   void initState() {
     // TODO: implement initState
@@ -473,6 +477,7 @@ class _DmtPayState extends State<DmtPay> {
     getlocationcall();
     getdata();
   }
+
   @override
   Widget build(BuildContext context) {
     return AppBarWidget(
@@ -1242,7 +1247,7 @@ class _DmtPayState extends State<DmtPay> {
   }
 
 
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -1254,7 +1259,6 @@ class _DmtPayState extends State<DmtPay> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(
@@ -1275,7 +1279,5 @@ class _DmtPayState extends State<DmtPay> {
       print(e);
     }
   }
-
-
 
 }

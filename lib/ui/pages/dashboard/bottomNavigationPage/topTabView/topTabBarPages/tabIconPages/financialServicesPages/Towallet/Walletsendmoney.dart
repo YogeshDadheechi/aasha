@@ -31,8 +31,8 @@ import '../../../../../../dashboard.dart';
 
 
 class Walletmoneytransfer extends StatefulWidget {
-  final String accnum, name;
-  const Walletmoneytransfer({Key key, this.accnum, this.name}) : super(key: key);
+  final String accnum, name,uniqid;
+  const Walletmoneytransfer({Key key, this.accnum, this.name, this.uniqid}) : super(key: key);
 
   @override
   _WalletmoneytransferState createState() => _WalletmoneytransferState();
@@ -95,7 +95,8 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       "PostalCode": postcode,
       "InternetTYPE":intype,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqid
     };
 
     String body = json.encode(map);
@@ -182,7 +183,8 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       "InternetTYPE":intype,
       "impsphotocaptures":imagepath,
       "value1":key,
-      "value2":iv
+      "value2":iv,
+      "uniqueid":widget.uniqid
     };
 
     String body = json.encode(map);
@@ -410,53 +412,6 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
-
-
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      }
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = "Error - ${e.message}";
-        _isloading = true;
-        _validate = false;
-        btnclick = false;
-      });
-
-      sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
-      return;
-    }
-    if (!mounted) return;
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-
-    if(message == "Authorized"){
-      setState(() {
-        _isloading = true;
-        _validate = false;
-        btnclick = false;
-      });
-      sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
-    }
-    setState(() {
-      _authorized = message;
-    });
-  }
 
   @override
   void initState() {

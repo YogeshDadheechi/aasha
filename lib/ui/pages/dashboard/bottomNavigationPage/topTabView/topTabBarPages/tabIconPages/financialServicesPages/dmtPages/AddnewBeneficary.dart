@@ -257,6 +257,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
       "kk": "RJUPM12131",
       "bankName": bankname,
       "kyc": "",
+      "uniqueid":uniqid
     });
     final http.Response response = await http.post(
       url,
@@ -393,6 +394,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
       "kk": "RJUPM12131",
       "bankName": bankname,
       "kyc": "",
+      "uniqueid":uniqid
     });
     final http.Response response = await http.post(
       url,
@@ -673,12 +675,51 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
   }
 
+  String uniqid;
+
+  Future<void> genuniqeid() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var uqid = data["Message"];
+
+      setState(() {
+        uniqid = uqid;
+      });
+
+    } else {
+
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     banklist("1");
+    genuniqeid();
   }
   @override
   Widget build(BuildContext context) {

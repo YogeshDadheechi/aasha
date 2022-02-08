@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -149,43 +150,23 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       if (response.statusCode == 200) {
 
         setState(() {
-         /* loadersho = false;*/
+          /* loadersho = false;*/
           _isloading = false;
         });
 
         var data = json.decode(response.body);
 
-        if(data.length < 20){
+        for(int i=0;i<data.length; i++){
 
-          setState(() {
-            present = 0;
-            perPage = data.length;
-          });
-        }else{
-
-          if(status == "FAILED" || status == "SUCCESS" || status == "Pending" || status == "ALL"){
-
-            setState(() {
-              present = 0;
-              perPage = 20;
-            });
-
+          if(i > 4){
+            break;
           }else{
 
-            setState(() {
-              perPage = 20;
-            });
+            items.add(data[i]);
+
           }
+
         }
-
-        print(perPage);
-
-        setState(() {
-          originalItems = data;
-          items.addAll(originalItems.getRange(present, present + perPage));
-          present = present + perPage;
-        });
-
 
       } else {
         _isloading = false;
@@ -867,39 +848,32 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
         if (status == "Success") {
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.green,
-                  description: msz,
-                  title: status,
-                  icon: Icons.check_circle,
-                  onpress: () {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => Dashboard()));
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: msz,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Dashboard()));},
+
+          );
         } else {
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: status,
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
         }
       } else {
         _isloading4 = false;
@@ -1503,7 +1477,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                 child: Text(
                                   getTranslated(context, 'Postpaid'),
                                   style: TextStyle(
-                                  fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
+                                      fontWeight: viewVisible1 ? FontWeight.bold : viewVisible ? FontWeight.normal : FontWeight.normal),
                                 ),
                               )
                             ],
@@ -1832,9 +1806,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
                                                                     }
 
-                                                                        setState(() {
-                                                                          _isloading4 = true;
-                                                                         });
+                                                                    setState(() {
+                                                                      _isloading4 = true;
+                                                                    });
 
                                                                     showDialog(
                                                                         barrierDismissible: false,
@@ -1888,90 +1862,96 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     ),
                                                                   )
                                                                       : Text("Next", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18,
-                                                                      )),
+                                                                  )),
                                                                 ),
 
                                                               ),
                                                               SizedBox(
-                                                                  height: 10,
+                                                                height: 10,
                                                               ),
                                                               Container(
                                                                 child: Row(
                                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                                    children: [
-                                                                      Column(
-                                                                        children: [
-                                                                          GestureDetector(
-                                                                          onTap: (){
-                                                                            setState(() {
+                                                                  children: [
+                                                                    Column(
+                                                                      children: [
+                                                                        GestureDetector(
+                                                                            onTap: (){
+                                                                              setState(() {
 
-                                                                              if(_isvisible3 == true){
-                                                                                _isvisible3 = false;
-                                                                                recentHistoryVisible = true;
-                                                                                recentPlanVisible = false;
-                                                                              }else{
+                                                                                if(_isvisible3 == true){
+                                                                                  _isvisible3 = false;
+                                                                                  recentHistoryVisible = true;
+                                                                                  recentPlanVisible = false;
+                                                                                  offerlist.clear();
+                                                                                  planlist.clear();
+                                                                                  planlist2.clear();
+                                                                                  planlist3.clear();
+                                                                                  planlist4.clear();
+                                                                                  planlist5.clear();
+                                                                                  planlist6.clear();
+                                                                                  planlist7.clear();
+                                                                                  planlist8.clear();
+                                                                                }
+                                                                              });
 
-                                                                              }
-
-
-                                                                            });
-
-                                                                          },
-                                                                              child: Container(
+                                                                            },
+                                                                            child: Container(
                                                                                 padding: EdgeInsets.only(left: 10),
-                                                                                  child: Text(" 5 Recent Trasaction.", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
-                                                                          SizedBox(
-                                                                            height: 5,
+                                                                                child: Text(" 5 Recent Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+                                                                        SizedBox(
+                                                                          height: 5,
+                                                                        ),
+                                                                        Visibility(
+                                                                          visible: recentHistoryVisible,
+                                                                          child: Container(
+                                                                            margin: EdgeInsets.only(left:12,),
+                                                                            height:1,
+                                                                            width: 135,
+                                                                            color: Colors.black,
                                                                           ),
-                                                                          Visibility(
-                                                                            visible: recentHistoryVisible,
+                                                                        )
+                                                                      ],
+                                                                    ),
+                                                                    Column(
+                                                                      children: [
+                                                                        GestureDetector(
+                                                                            onTap: (){
+                                                                              setState(() {
+
+                                                                                if(_isvisible3 == false){
+                                                                                  _isvisible3 = true;
+                                                                                  recentHistoryVisible = false;
+                                                                                  recentPlanVisible = true;
+
+                                                                                }else{
+
+                                                                                }
+
+
+                                                                              });
+
+                                                                            },
                                                                             child: Container(
-                                                                              margin: EdgeInsets.only(left:10,),
-                                                                              height:1,
-                                                                              width: 125,
-                                                                              color: Colors.black,
-                                                                            ),
-                                                                          )
-                                                                        ],
-                                                                      ),
-                                                                      Column(
-                                                                        children: [
-                                                                          GestureDetector(
-                                                                              onTap: (){
-                                                                                setState(() {
-
-                                                                                  if(_isvisible3 == false){
-                                                                                    _isvisible3 = true;
-                                                                                    recentHistoryVisible = false;
-                                                                                    recentPlanVisible = true;
-                                                                                  }else{
-
-                                                                                  }
-
-
-                                                                                });
-
-                                                                              },
-                                                                              child: Container(
                                                                                 padding: EdgeInsets.only(right: 10),
-                                                                                  child: Text("Best Plans/Offers", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
-                                                                          SizedBox(
-                                                                              height:5,
+                                                                                child: Text("Best Plans/Offers", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+                                                                        SizedBox(
+                                                                          height:5,
+                                                                        ),
+                                                                        Visibility(
+                                                                          visible: recentPlanVisible,
+                                                                          child: Container(
+                                                                            margin: EdgeInsets.only(right:10,),
+                                                                            height:1,
+                                                                            width: 120,
+                                                                            color: Colors.black,
                                                                           ),
-                                                                          Visibility(
-                                                                            visible: recentPlanVisible,
-                                                                            child: Container(
-                                                                              margin: EdgeInsets.only(right:10,),
-                                                                              height:1,
-                                                                              width: 110,
-                                                                              color: Colors.black,
-                                                                            ),
-                                                                          ),
+                                                                        ),
 
-                                                                        ],
-                                                                      ),
+                                                                      ],
+                                                                    ),
 
-                                                                    ],
+                                                                  ],
                                                                 ),
                                                               ),
 
@@ -1988,16 +1968,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   replacement: SingleChildScrollView(
                                                     child: Container(
                                                       color: TextColor,
-                                                      child:/*originalItems.length == 0 ? Container(
-                                                        margin: EdgeInsets.only(top: 20,left: 10,right: 10),
-                                                        child: Center(
-                                                          child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
-                                                              fontSize: 20,
-                                                              fontWeight: FontWeight.bold
-                                                          ),),
-                                                        ),
-                                                      ):*/
-                                                      Container(
+                                                      child: Container(
                                                         margin: EdgeInsets.only(left: 8,right: 8),
                                                         child: ListView.builder(
                                                           controller: _controllerList,
@@ -2016,7 +1987,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                             } else {
                                                               return Container(
                                                                 margin: EdgeInsets.only(top: 10),
-                                                                padding: EdgeInsets.all(3),
+                                                                padding: EdgeInsets.all(1),
                                                                 decoration: BoxDecoration(
                                                                   border: Border.all(width: .8,color: PrimaryColor.withOpacity(0.1),),
                                                                   boxShadow: [
@@ -2030,76 +2001,61 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                 ),
                                                                 child: Container(
                                                                   color:Colors.white.withOpacity(0.4),
-                                                                  child: ExpansionTile(
-                                                                    childrenPadding: EdgeInsets.zero,
-                                                                    tilePadding: EdgeInsets.zero,
-                                                                    onExpansionChanged: (value){
-                                                                      setState(() {
-                                                                        isExpand=value;
-                                                                      });
-
-                                                                    },
-                                                                    textColor: Colors.black,
-                                                                    title: Container(
-                                                                      child: Container(
+                                                                  child:Container(
                                                                         child: Container(
                                                                           child: Column(
                                                                             mainAxisAlignment: MainAxisAlignment.center,
                                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                                             children: [
                                                                               Row(
-                                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                                 children: [
-                                                                                  Expanded(
-                                                                                    child: Container(
-                                                                                      margin: EdgeInsets.only(bottom: 5),
-                                                                                      child: Row(
-                                                                                        mainAxisAlignment: MainAxisAlignment.start,
-                                                                                        children: [
-                                                                                          Container(
-                                                                                            alignment: Alignment.centerRight,
-                                                                                            child: Column(
-                                                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                                                              children: [
-                                                                                                Row(
-                                                                                                  mainAxisAlignment: MainAxisAlignment.start,
-                                                                                                  children: [
-                                                                                                    items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 35,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 35,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.red,size: 35,) : Container(child: Icon(Icons.replay_circle_filled,color: Colors.deepPurple,size: 40,)),
-
-                                                                                                  ],
-                                                                                                ),
-
-                                                                                              ],
-                                                                                            ),
-                                                                                          ),
-                                                                                          SizedBox(
-                                                                                            width: 5,
-                                                                                          ),
-                                                                                          Flexible(
-                                                                                            flex: 1,
-                                                                                            child: Container(
-                                                                                              margin: EdgeInsets.only(top: 4),
-                                                                                              child: Column(
-                                                                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                                                  Container(
+                                                                                    child: Row(
+                                                                                      mainAxisAlignment: MainAxisAlignment.start,
+                                                                                      children: [
+                                                                                        Container(
+                                                                                          alignment: Alignment.centerRight,
+                                                                                          color: items[index]["Status"] == "SUCCESS" ? Colors.green
+                                                                                              : items[index]["Status"] == "Pending" ? Colors.yellow[800]
+                                                                                              : items[index]["Status"] == "FAILED" ? Colors.red
+                                                                                              : Colors.deepPurple,
+                                                                                          child: Column(
+                                                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                                                            children: [
+                                                                                              Row(
+                                                                                                mainAxisAlignment: MainAxisAlignment.start,
                                                                                                 children: [
-                                                                                                  Text(items[index]["Reqesttime"].toString(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),),
-                                                                                                  SizedBox(height: 3,),
-
-                                                                                                  Row(
-                                                                                                    children: [
-                                                                                                      Text(items[index]["Recharge_number"].toString(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),)
-                                                                                                    ],
-                                                                                                  )
+                                                                                                  items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.white,size: 32,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.white,size: 32,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.white,size: 32,) : Container(child: Icon(Icons.replay_circle_filled,color: Colors.white,size: 32,)),
 
                                                                                                 ],
                                                                                               ),
-                                                                                            ),
+
+                                                                                            ],
                                                                                           ),
+                                                                                        ),
+                                                                                        SizedBox(
+                                                                                          width: 5,
+                                                                                        ),
+                                                                                        Container(
+                                                                                          child: Column(
+                                                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                                            children: [
+                                                                                              Text(items[index]["Reqesttime"].toString(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                                              SizedBox(height: 4,),
+
+                                                                                              Row(
+                                                                                                children: [
+                                                                                                  Text(items[index]["Recharge_number"].toString(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),)
+                                                                                                ],
+                                                                                              )
+
+                                                                                            ],
+                                                                                          ),
+                                                                                        ),
 
 
-                                                                                        ],
-                                                                                      ),
+                                                                                      ],
                                                                                     ),
                                                                                   ),
                                                                                   Expanded(
@@ -2108,15 +2064,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                                       child: Column(
                                                                                         crossAxisAlignment: CrossAxisAlignment.end,
                                                                                         children: [
-                                                                                          Text("Amount",style: TextStyle(fontSize: 8,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                                                          SizedBox(height: 3,),
-                                                                                          Text(" \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold)),
+                                                                                          Text(" \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),
                                                                                           SizedBox(height: 3,),
                                                                                           Row(
                                                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                                                             mainAxisAlignment: MainAxisAlignment.end,
                                                                                             children: [
-                                                                                              Text(items[index]["Operator_name"].toString().toLowerCase(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 10 ,fontWeight: FontWeight.bold),),
+                                                                                              Text(items[index]["Operator_name"].toString().toLowerCase(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 12 ,fontWeight: FontWeight.bold),),
                                                                                             ],
                                                                                           )
                                                                                         ],
@@ -2169,7 +2123,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                           ),
                                                                         ),
                                                                       ),
-                                                                    ),
+
                                                                     /*children: [
                                                                       Column(
                                                                         children: [
@@ -2327,7 +2281,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                         ],
                                                                       ),
                                                                     ],*/
-                                                                  ),
+
                                                                 ),
                                                               );
                                                             }
@@ -2390,7 +2344,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                               ]),
                                             ),
                                             content:Container(
-                                              height:300,
+                                              height:250,
                                               constraints:BoxConstraints(maxHeight:MediaQuery.of(context).size.height / 1) ,
                                               child: TabBarView(
                                                 controller: _tabController,
@@ -2406,11 +2360,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                     ),
                                                   ) : offerlist.length == 0 ?
                                                         Visibility(
-                                                         visible: _isvisible2,
-                                                         child: _isloading2 ? Container(
-                                                         alignment: Alignment.topCenter,
-                                                         child: CollectionScaleTransition(
-                                                         children: <Widget>[
+                                                    visible: _isvisible2,
+                                                    child: _isloading2 ? Container(
+                                                      alignment: Alignment.topCenter,
+                                                      child: CollectionScaleTransition(
+                                                        children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
@@ -2422,23 +2376,23 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                     ),
                                                   )
                                                       : Visibility(
-                                                        visible: _isvisible,
-                                                        maintainSize: false,
-                                                        child: _isloading2 ? Center(child: CollectionScaleTransition(
-                                                        children: <
-                                                            Widget>[
-                                                          Icon(Icons.circle, size: 10,color: SecondaryColor,),
-                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
-                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
-                                                          Icon(Icons.circle, size: 10, color: SecondaryColor),
-                                                        ],
-                                                      ),) :
-                                                        ListView.builder(
+                                                    visible: _isvisible,
+                                                    maintainSize: false,
+                                                    child: _isloading2 ? Center(child: CollectionScaleTransition(
+                                                      children: <
+                                                          Widget>[
+                                                        Icon(Icons.circle, size: 10,color: SecondaryColor,),
+                                                        Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                        Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                        Icon(Icons.circle, size: 10, color: SecondaryColor),
+                                                      ],
+                                                    ),) :
+                                                    ListView.builder(
                                                         itemCount: offerlist.length,
                                                         itemBuilder: (context, index) {
                                                           if (offerlist.contains(null) || offerlist.length < 0)
                                                             return Center(child: CircularProgressIndicator());
-                                                            return Column(
+                                                          return Column(
                                                             children: [
                                                               Container(
                                                                 decoration: BoxDecoration(
@@ -2477,9 +2431,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                        visible: _isvisible2,
-                                                        child: _isloading3 ? Center(
-                                                        child: CollectionScaleTransition(
+                                                    visible: _isvisible2,
+                                                    child: _isloading3 ? Center(
+                                                      child: CollectionScaleTransition(
                                                         children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color:SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color:SecondaryColor),
@@ -2537,10 +2491,10 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                        visible: _isvisible2,
-                                                        child: _isloading3 ? Center(
-                                                          child: CollectionScaleTransition(
-                                                          children: <Widget>[
+                                                    visible: _isvisible2,
+                                                    child: _isloading3 ? Center(
+                                                      child: CollectionScaleTransition(
+                                                        children: <Widget>[
                                                           Icon(Icons.circle,size: 10,color: SecondaryColor,),
                                                           Icon(Icons.circle,size: 10,color: SecondaryColor),
                                                           Icon(Icons.circle,size: 10,color: SecondaryColor),
@@ -2591,10 +2545,10 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                          visible: _isvisible2,
-                                                          child: _isloading3 ? Center(
-                                                          child: CollectionScaleTransition(
-                                                          children: <Widget>[
+                                                    visible: _isvisible2,
+                                                    child: _isloading3 ? Center(
+                                                      child: CollectionScaleTransition(
+                                                        children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
@@ -2628,8 +2582,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
-                                                                              _isButtonDisabled = true;
-                                                                            });
+                                                                          _isButtonDisabled = true;
+                                                                        });
                                                                         amntcontroller.text = planlist3[index]["price"];
                                                                       },
                                                                       textAmount: planlist3[index]["price"],
@@ -2647,12 +2601,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                         visible: _isvisible2,
-                                                         child: _isloading3
+                                                    visible: _isvisible2,
+                                                    child: _isloading3
                                                         ? Center(
-                                                         child:
-                                                         CollectionScaleTransition(
-                                                         children: <Widget>[
+                                                      child:
+                                                      CollectionScaleTransition(
+                                                        children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
@@ -2665,7 +2619,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         itemBuilder: (context, index) {
                                                           if (planlist4.contains(null) || planlist4.length < 0)
                                                             return Center(
-                                                               child: CircularProgressIndicator());
+                                                                child: CircularProgressIndicator());
                                                           return Column(
                                                             children: [
                                                               Container(
@@ -2686,7 +2640,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {_isButtonDisabled = true;
-                                                                            });
+                                                                        });
                                                                         amntcontroller.text = planlist4[index]["price"];
                                                                       },
                                                                       textAmount: planlist4[index]["price"],
@@ -2704,11 +2658,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                         visible: _isvisible2,
-                                                         child: _isloading3
+                                                    visible: _isvisible2,
+                                                    child: _isloading3
                                                         ? Center(
-                                                        child:
-                                                        CollectionScaleTransition(
+                                                      child:
+                                                      CollectionScaleTransition(
                                                         children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
@@ -2744,8 +2698,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
-                                                                              _isButtonDisabled = true;
-                                                                            });
+                                                                          _isButtonDisabled = true;
+                                                                        });
                                                                         amntcontroller.text = planlist5[index]["price"];
                                                                       },
                                                                       textAmount: planlist5[index]["price"],
@@ -2803,8 +2757,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
-                                                                              _isButtonDisabled = true;
-                                                                            });
+                                                                          _isButtonDisabled = true;
+                                                                        });
                                                                         amntcontroller.text = planlist6[index]["price"];
                                                                       },
                                                                       textAmount: planlist6[index]["price"],
@@ -2862,8 +2816,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
-                                                                              _isButtonDisabled = true;
-                                                                            });
+                                                                          _isButtonDisabled = true;
+                                                                        });
                                                                         amntcontroller.text = planlist7[index]["price"];
                                                                       },
                                                                       textAmount: planlist7[index]["price"],
@@ -2881,12 +2835,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         }),
                                                   ),
                                                         Visibility(
-                                                          visible: _isvisible2,
-                                                          child: _isloading3
-                                                           ? Center(
-                                                         child:
-                                                         CollectionScaleTransition(
-                                                         children: <Widget>[
+                                                    visible: _isvisible2,
+                                                    child: _isloading3
+                                                        ? Center(
+                                                      child:
+                                                      CollectionScaleTransition(
+                                                        children: <Widget>[
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor,),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
                                                           Icon(Icons.circle, size: 10, color: SecondaryColor),
@@ -2921,8 +2875,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                     child: PlansWidget(
                                                                       onTap: () {
                                                                         setState(() {
-                                                                              _isButtonDisabled = true;
-                                                                            });
+                                                                          _isButtonDisabled = true;
+                                                                        });
                                                                         amntcontroller.text = planlist8[index]["price"];
                                                                       },
                                                                       textAmount: planlist8[index]["price"],
@@ -2979,7 +2933,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   });
                                                   FocusScopeNode currentFocus = FocusScope.of(context);
                                                   currentFocus.unfocus();
-                                                /*  Checkcircle2(postnumber.text);*/
+                                                  /*  Checkcircle2(postnumber.text);*/
                                                 } else if (value.length == 0) {
                                                   setState(() {
                                                     postamntcontroller.clear();
@@ -3204,8 +3158,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                         onPressed: _isButtonDisabled2 == false ? null : () async {
 
                                                           setState(() {
-                                                                _isloading4 = true;
-                                                              });
+                                                            _isloading4 = true;
+                                                          });
 
                                                           final prefs = await SharedPreferences.getInstance();
                                                           var dd = IpHelper().getCurrentLocation();
@@ -3235,36 +3189,36 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                           }
 
                                                           showDialog(context: context, builder: (BuildContextcontext) {
-                                                                return CustomDialogWidget(
-                                                                  buttonText: getTranslated(context, 'Pay Now'),
-                                                                  description:getTranslated(context, 'Mobile Number'),
-                                                                  description0:postnumber.text,
-                                                                  description1:getTranslated(context, 'Operator Name'),
-                                                                  description01:operator,
-                                                                  textStyle:TextStyle(fontSize: 32.0, fontWeight: FontWeight.w800),
-                                                                  description2:getTranslated(context, 'Recharge Amount'),
-                                                                  description02:postamntcontroller.text,
-                                                                  title:getTranslated(context, 'Please Verify Below Details'),
-                                                                  icon:Icons.help,
-                                                                  buttonText1:getTranslated(context, 'Cancel'),
-                                                                  buttonColor1: PrimaryColor,
-                                                                  buttonColor: SecondaryColor,
-                                                                  onpress2: () {
-                                                                    Navigator.of(context).pop();
-                                                                    rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
-                                                                  },
-                                                                  onpress: () {
-                                                                    setState(() {
-                                                                      _isloading4 = false;
-                                                                    });
-                                                                    Navigator.of(context).pop();
-                                                                  },
-                                                                );
-                                                              });
+                                                            return CustomDialogWidget(
+                                                              buttonText: getTranslated(context, 'Pay Now'),
+                                                              description:getTranslated(context, 'Mobile Number'),
+                                                              description0:postnumber.text,
+                                                              description1:getTranslated(context, 'Operator Name'),
+                                                              description01:operator,
+                                                              textStyle:TextStyle(fontSize: 32.0, fontWeight: FontWeight.w800),
+                                                              description2:getTranslated(context, 'Recharge Amount'),
+                                                              description02:postamntcontroller.text,
+                                                              title:getTranslated(context, 'Please Verify Below Details'),
+                                                              icon:Icons.help,
+                                                              buttonText1:getTranslated(context, 'Cancel'),
+                                                              buttonColor1: PrimaryColor,
+                                                              buttonColor: SecondaryColor,
+                                                              onpress2: () {
+                                                                Navigator.of(context).pop();
+                                                                rechdetails(postnumber.text, optcode, postamntcontroller.text, "lat", "long", "city", "address", "postcode", netname, ipadd, androidid);
+                                                              },
+                                                              onpress: () {
+                                                                setState(() {
+                                                                  _isloading4 = false;
+                                                                });
+                                                                Navigator.of(context).pop();
+                                                              },
+                                                            );
+                                                          });
                                                         },
                                                         child: _isloading4
                                                             ? Center(
-                                                            child: SizedBox(
+                                                          child: SizedBox(
                                                             height: 20,
                                                             child: LinearProgressIndicator(
                                                               backgroundColor: PrimaryColor,
@@ -3357,7 +3311,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     rechtask(useridd, numberr, opert, amnt, lat1, long1, city1, addre1, pascode1, cont1, ipd1, andiddd, keyencoded, viencoded);
   }
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 

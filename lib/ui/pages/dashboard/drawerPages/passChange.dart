@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -71,45 +72,38 @@ class _PasswordChangeState extends State<PasswordChange> {
 
       _isloading = false;
 
-      showDialog(
+      CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
           context: context,
-          builder: (BuildContext context) {
-            return CustomDialog(
-              buttonText:getTranslated(context, 'ok'),
-              color: Colors.green,
-              description: getTranslated(context, 'Change Password SuccessFully'),
-              title: getTranslated(context, 'Success'),
-              icon: Icons.check_circle,
-              /*onpress: () => Navigator.of(context).pop(),*/
-              onpress: (){
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
-              },
-            );
-          });
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Change Password SuccessFully'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+          }
+      );
 
 
     } else {
       _isloading = false;
 
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return CustomDialog(
-              buttonText:getTranslated(context, 'ok'),
-              color: Colors.red,
-              description: getTranslated(context, 'Something Went Wrong'),
-              title: getTranslated(context, 'Failed'),
-              icon: Icons.cancel,
-              onpress: () {
-                setState(() {
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        type: CoolAlertType.error,
+        text: getTranslated(context, 'Something Went Wrong'),
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
+        onConfirmBtnTap: (){
+          setState(() {
 
-                  _isloading = false;
+            _isloading = false;
 
-                });
-                Navigator.of(context).pop();
-              },
-            );
           });
+          Navigator.of(context).pop();
+        },
+      );
 
       throw Exception('Failed to load themes');
     }

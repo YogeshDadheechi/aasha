@@ -1,3 +1,4 @@
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -85,44 +86,36 @@ class _AddnewwalletState extends State<Addnewwallet> {
 
       if(result == "0"){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: "Wallet ID Add Successfully",
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation1, animation2) => walletsenderlist(),
-                      transitionDuration: Duration(seconds: 0),
-                    ),);
-                  },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Wallet ID Add Successfully",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation1, animation2) => walletsenderlist(),
+                transitionDuration: Duration(seconds: 0),
+              ),);},
 
-            });
+        );
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: result,
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
       }
 
     } else {
@@ -244,21 +237,17 @@ class _AddnewwalletState extends State<Addnewwallet> {
         });
 
         var msz = addinfo["status"];
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: getTranslated(context, 'Failed'),
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
 
-            });
       }
 
     } else {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:ui';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -120,6 +121,91 @@ class _CustomDialogState extends State<CustomDialog> {
     );
   }
 }
+
+/* =========== ========= CoolAlertDialog  ===========     ===========                */
+
+class CoolAlertSuccessDialog extends StatefulWidget {
+
+  final String title, description, buttonText;
+  final IconData icon;
+  final Function onpress;
+  final Color color;
+
+  CoolAlertSuccessDialog({
+    this.title,
+    this.description,
+    this.buttonText,
+    this.icon,
+    this.onpress,
+    this.color,
+
+  });
+
+
+  @override
+
+  _CoolAlertSuccessDialogState createState() => _CoolAlertSuccessDialogState();
+}
+
+class _CoolAlertSuccessDialogState extends State<CoolAlertSuccessDialog> {
+
+  @override
+
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+    ),
+    elevation: 0.0,
+    backgroundColor: Colors.transparent,
+    child: dialogContent(context),
+    );
+  }
+  dialogContent(BuildContext context) {
+    return CoolAlert.show(
+      title: "status",
+    );
+  }
+}
+
+class CoolAlertFailedDialog extends StatefulWidget {
+
+  final String title, description;
+  final Function onpress;
+
+
+  CoolAlertFailedDialog({
+    this.title,
+    this.description,
+    this.onpress,
+
+  });
+
+
+  @override
+
+  _CoolAlertFailedDialogState createState() => _CoolAlertFailedDialogState();
+}
+
+class _CoolAlertFailedDialogState extends State<CoolAlertFailedDialog> {
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      elevation: 0.0,
+      backgroundColor: Colors.transparent,
+      child: dialogContent(context),
+    );
+  }
+  dialogContent(BuildContext context) {
+    return CoolAlert.show(
+      title: "status",
+    );
+  }
+}
+
 /*==================SECOND D==========================================================*/
 
 

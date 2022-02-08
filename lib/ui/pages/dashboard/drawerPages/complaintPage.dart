@@ -452,17 +452,14 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                                                       ["RequestDate"],
                                                       style: TextStyle(
                                                           fontSize: 10,
-                                                          color: Colors
-                                                              .white),
-                                                      textAlign:
-                                                      TextAlign.right,
+                                                          color: Colors.white),
+                                                      textAlign:TextAlign.right,
                                                     ),
                                                   )
                                                 ],
                                               ),
                                             ),
                                           )
-
                                         ],
                                       ),
 

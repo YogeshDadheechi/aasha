@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:simple_wave/simple_wave.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -1908,7 +1909,14 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                             margin: EdgeInsets.only(left:12,),
                                                                             height:1,
                                                                             width: 135,
-                                                                            color: Colors.black,
+                                                                              child:SimpleWaveWidget(
+                                                                                amplitude: 1.5,
+                                                                                waveColor: SecondaryColor,
+                                                                                waveHeight: 1,
+                                                                                numberOfWave: 10,
+                                                                                waveMilliseconds: 1000,
+                                                                                waveWidth: 135,
+                                                                              ),
                                                                           ),
                                                                         )
                                                                       ],
@@ -1935,6 +1943,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                             child: Container(
                                                                                 padding: EdgeInsets.only(right: 10),
                                                                                 child: Text("Best Plans/Offers", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+                                                                        
                                                                         SizedBox(
                                                                           height:5,
                                                                         ),
@@ -1944,7 +1953,14 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                             margin: EdgeInsets.only(right:10,),
                                                                             height:1,
                                                                             width: 120,
-                                                                            color: Colors.black,
+                                                                            child:SimpleWaveWidget(
+                                                                              amplitude: 1.5,
+                                                                              waveColor: SecondaryColor,
+                                                                              waveHeight: 1,
+                                                                              numberOfWave: 10,
+                                                                              waveMilliseconds: 1000,
+                                                                              waveWidth: 120,
+                                                                            ),
                                                                           ),
                                                                         ),
 
@@ -1989,18 +2005,18 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                 margin: EdgeInsets.only(top: 10),
                                                                 padding: EdgeInsets.all(1),
                                                                 decoration: BoxDecoration(
-                                                                  border: Border.all(width: .8,color: PrimaryColor.withOpacity(0.1),),
+                                                                  border: Border.all(width: 1,color: PrimaryColor.withOpacity(0.4),),
                                                                   boxShadow: [
                                                                     BoxShadow(
                                                                       color: PrimaryColor.withOpacity(0.08),
-                                                                      blurRadius: .5,
-                                                                      spreadRadius: 1,
+                                                                      blurRadius: 0.5,
+                                                                      spreadRadius: 0,
                                                                       offset: Offset(0.0, .0), // shadow direction: bottom right
                                                                     )
                                                                   ],
                                                                 ),
                                                                 child: Container(
-                                                                  color:Colors.white.withOpacity(0.4),
+                                                                  color:Colors.white,
                                                                   child:Container(
                                                                         child: Container(
                                                                           child: Column(
@@ -2033,10 +2049,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                                             ],
                                                                                           ),
                                                                                         ),
-                                                                                        SizedBox(
-                                                                                          width: 5,
-                                                                                        ),
+                                                                                        
                                                                                         Container(
+                                                                                          padding: EdgeInsets.only(left: 5,),
                                                                                           child: Column(
                                                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                                                             mainAxisAlignment: MainAxisAlignment.center,
@@ -2070,7 +2085,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                                             crossAxisAlignment: CrossAxisAlignment.end,
                                                                                             mainAxisAlignment: MainAxisAlignment.end,
                                                                                             children: [
-                                                                                              Text(items[index]["Operator_name"].toString().toLowerCase(),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,style: TextStyle(fontSize: 12 ,fontWeight: FontWeight.bold),),
+                                                                                              Flexible(child: Text(items[index]["Operator_name"].toString().toLowerCase(),overflow: TextOverflow.clip,textAlign: TextAlign.right,style: TextStyle(fontSize: 12 ,fontWeight: FontWeight.bold),)),
                                                                                             ],
                                                                                           )
                                                                                         ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -420,23 +421,20 @@ class _CashDepositState extends State<CashDeposit> {
         });
 
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz1,
-                title: status1,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz1,
+          title: status1,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
             });
+            Navigator.of(context).pop();
+          },
+        );
 
         setState(() {
           submitOtpButton =false;
@@ -512,40 +510,36 @@ class _CashDepositState extends State<CashDeposit> {
 
         _isloading= false;
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz3,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz3,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
 
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz3,
-                title: status3,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-                    _isloading = false;
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz3,
+          title: status3,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
             });
+            Navigator.of(context).pop();
+          },
+        );
       }
 
 

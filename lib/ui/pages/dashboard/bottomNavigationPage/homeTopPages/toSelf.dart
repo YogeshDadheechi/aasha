@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -960,39 +961,37 @@ class _ToSelfState extends State<ToSelf> {
       var msz = data1["Message"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
-                },
-              );
-            });
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => Dashboard()));},
+
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-                    _isloading = false;
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
             });
+            Navigator.of(context).pop();
+          },
+        );
       }
     } else {
       _isloading = false;
@@ -1033,40 +1032,39 @@ class _ToSelfState extends State<ToSelf> {
       var msz = data2["msg"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
-                },
-              );
-            });
-      } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-                    _isloading = false;
-                  });
 
-                  Navigator.of(context).pop();
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+
+        );
+      } else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
             });
+
+            Navigator.of(context).pop();
+          },
+        );
       }
     } else {
       _isloading = false;

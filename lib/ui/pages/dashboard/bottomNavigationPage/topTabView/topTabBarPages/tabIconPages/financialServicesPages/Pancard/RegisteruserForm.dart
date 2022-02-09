@@ -110,29 +110,12 @@ class _RegisterformState extends State<Registerform> {
       });
 
       if (status == "Success") {
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => Dashboard()));
-                },
-              );
-            });
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.7),
           context: context,
           type: CoolAlertType.success,
           text: msz,
+          title: status,
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.green,
           onConfirmBtnTap: (){
@@ -150,6 +133,7 @@ class _RegisterformState extends State<Registerform> {
           context: context,
           type: CoolAlertType.error,
           text: msz,
+          title: status,
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
           onConfirmBtnTap: (){

@@ -1,3 +1,4 @@
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -83,38 +84,33 @@ class _AddnewupidState extends State<Addnewupid> {
 
       if(result == "0"){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'UPI ID Add Successfully'),
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Upisenderlist()));},
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'UPI ID Add Successfully'),
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Upisenderlist()));
+          },
+        );
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: result,
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: result,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
       }
 
     } else {
@@ -236,21 +232,19 @@ class _AddnewupidState extends State<Addnewupid> {
         });
 
         var msz = addinfo["status"];
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: getTranslated(context, 'Failed'),
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
       }
 
     } else {

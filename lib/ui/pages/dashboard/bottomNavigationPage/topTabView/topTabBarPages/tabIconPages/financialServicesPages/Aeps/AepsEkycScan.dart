@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -288,22 +289,19 @@ class _AepsekycscanState extends State<Aepsekycscan> {
 
       if(status == true){
 
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: addinfo,
-                title: status.toString(),
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: addinfo,
+          title: status.toString(),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
 
 
 

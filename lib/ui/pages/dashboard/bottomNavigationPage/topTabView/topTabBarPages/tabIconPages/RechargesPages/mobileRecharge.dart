@@ -842,7 +842,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       print(response);
 
       if (response.statusCode == 200) {
-        _isloading4 = false;
+        setState(() {
+          _isloading4 = false;
+        });
         var data = json.decode(response.body);
         status = data["Response"];
         msz = data["Message"];
@@ -854,14 +856,15 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
             context: context,
             type: CoolAlertType.success,
             text: msz,
+            title: status,
             confirmBtnText: 'OK',
             confirmBtnColor: Colors.green,
             onConfirmBtnTap: (){
               Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => Dashboard()));},
-
+                      builder: (context) => Dashboard()));
+              },
           );
         } else {
 
@@ -870,10 +873,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
             context: context,
             type: CoolAlertType.error,
             text: msz,
+            title: status,
             confirmBtnText: 'OK',
             confirmBtnColor: Colors.red,
             onConfirmBtnTap: (){
-              Navigator.of(context).pop();},
+              Navigator.of(context).pop();
+              },
           );
         }
       } else {

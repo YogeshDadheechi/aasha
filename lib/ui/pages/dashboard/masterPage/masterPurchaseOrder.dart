@@ -72,15 +72,9 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
       final encrypter = encrypt.Encrypter(
           encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
-      final decrypted1 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
+
       final decrypted2 =
       encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-      final decrypted3 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
-
-      final decrypted4 =
-      encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
 
 
       balance = decrypted2.toString();
@@ -436,13 +430,13 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          getTranslated(context, 'Hold Amount'),
-                          style: TextStyle(
-                              color: TextColor,
-                              fontSize: 8,
-                              fontWeight: FontWeight.bold),
-                        ),
+                       Expanded(child:  Text(
+                         getTranslated(context, 'Hold Amount'),
+                         style: TextStyle(
+                             color: TextColor,
+                             fontSize: 8,
+                             fontWeight: FontWeight.bold),
+                       ),),
                         SizedBox(
                           height: 1,
                         ),
@@ -469,12 +463,14 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        "Credit Amount",
-                        style: TextStyle(
-                            color: TextColor,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Text(
+                          "Credit Amount",
+                          style: TextStyle(
+                              color: TextColor,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                       SizedBox(
                         height: 1,
@@ -501,12 +497,14 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        getTranslated(context, 'Pos Wallet'),
-                        style: TextStyle(
-                            color: TextColor,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Text(
+                          getTranslated(context, 'Pos Wallet'),
+                          style: TextStyle(
+                              color: TextColor,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                       SizedBox(
                         height: 1,

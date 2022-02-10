@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 
 import 'dart:convert';
@@ -140,24 +141,19 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
 
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return WillPopScope(
-              onWillPop: () async => false,
-              child: CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: "Your Session Time Is Expire So Login Again",
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){
-                  /*Navigator.of(context).pop();*/
-                  SystemNavigator.pop();
-                },
-              ),
-            );
-          });
+
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        type: CoolAlertType.error,
+        text: "Your Session Time Is Expire So Login Again",
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
+        onConfirmBtnTap: (){
+          /*Navigator.of(context).pop();*/
+          SystemNavigator.pop();
+        },
+      );
     }else{
 
     }

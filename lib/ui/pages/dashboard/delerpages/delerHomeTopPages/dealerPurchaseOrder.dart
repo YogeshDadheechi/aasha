@@ -728,23 +728,25 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          getTranslated(context, 'Hold Amount'),
-                          style: TextStyle(
-                              color: TextColor,
-                              fontSize: 8,
-                              fontWeight: FontWeight.bold),
+                        Expanded(
+                          child: Text(
+                            getTranslated(context, 'Hold Amount'),
+                            style: TextStyle(
+                                color: TextColor,
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold),
+                          ),
                         ),
                         SizedBox(
                           height: 1,
                         ),
-                        Text(
-                          holdBalance.toString(),
-                          style: TextStyle(
-                              color: TextColor,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold),
-                        ),
+                       Text(
+                         holdBalance.toString(),
+                         style: TextStyle(
+                             color: TextColor,
+                             fontSize: 13,
+                             fontWeight: FontWeight.bold),
+                       )
                       ],
                     ),
                   ),
@@ -761,12 +763,14 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        "Credit Amount",
-                        style: TextStyle(
-                            color: TextColor,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Text(
+                          "Credit Amount",
+                          style: TextStyle(
+                              color: TextColor,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                       SizedBox(
                         height: 1,
@@ -793,13 +797,14 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        getTranslated(context, 'Pos Wallet'),
-                        style: TextStyle(
-                            color: TextColor,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold),
-                      ),
+                      Expanded(
+                          child: Text(
+                            getTranslated(context, 'Pos Wallet'),
+                            style: TextStyle(
+                                     color: TextColor,
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold),
+                          ),),
                       SizedBox(
                         height: 1,
                       ),

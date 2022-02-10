@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -161,23 +162,18 @@ class _CashatposPageState extends State<CashatposPage> {
             _isloading = false;
           });
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: status,
-                  icon: Icons.cancel,
-                  onpress: (){
-
-                    Navigator.of(context).pop();
-
-                  },
-                );
-
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            title: status,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();
+            },
+          );
         }
 
 

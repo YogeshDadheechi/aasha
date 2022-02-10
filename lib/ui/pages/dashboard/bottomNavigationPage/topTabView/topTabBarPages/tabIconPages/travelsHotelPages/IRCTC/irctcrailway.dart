@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
@@ -282,38 +283,33 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
 
       if (data == "Token Purchase Successfully") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: data,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
-                },
-              );
-            });
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: data,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: data,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: data,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            getTranslated(context, 'Failed')
+          },
+        );
       }
 
 

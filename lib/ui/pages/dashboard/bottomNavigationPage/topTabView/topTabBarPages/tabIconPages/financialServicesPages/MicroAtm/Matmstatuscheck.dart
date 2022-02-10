@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -61,23 +62,18 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
       } else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.cancel,
-                onpress: (){
-
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
-
-                  },
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
 
       }
 
@@ -147,40 +143,32 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
       if(status == "Success"){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msg,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msg,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
 
       }else{
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msg,
-                title: status,
-                icon: Icons.cancel,
-                onpress: (){
-
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
-
-                },
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msg,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+        );
 
       }
 

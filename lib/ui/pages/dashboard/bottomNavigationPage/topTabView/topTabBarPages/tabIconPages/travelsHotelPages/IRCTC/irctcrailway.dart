@@ -307,7 +307,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
           onConfirmBtnTap: (){
-            getTranslated(context, 'Failed')
+            getTranslated(context, 'Failed');
           },
         );
       }

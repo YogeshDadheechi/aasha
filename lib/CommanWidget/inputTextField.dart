@@ -96,7 +96,7 @@ class _InputTextFieldState extends State<InputTextField> {
           prefixText: widget.preText,
           hintText: widget.hint,
           disabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(width: 1, color: PrimaryColor),
+            borderSide: BorderSide(width: 1, color: Colors.grey.withOpacity(1)),
           ),
           hintStyle: TextStyle(color: PrimaryColor),
         ),

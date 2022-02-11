@@ -61,7 +61,6 @@ class _State extends State<LoginPage> {
         _isloading = false;
 
       });
-
       // ignore: unnecessary_statements
       SnackBar;
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -207,23 +206,10 @@ class _State extends State<LoginPage> {
       ).timeout(Duration(seconds: 30), onTimeout: (){
         setState(() {
           _isloading = false;
-
         });
-        // ignore: unnecessary_statements
         SnackBar;
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
-      }).timeout(Duration(seconds: 15), onTimeout: (){
-        setState(() {
-
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
-          );
-
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-        });
       });
 
       print(response);
@@ -320,31 +306,8 @@ class _State extends State<LoginPage> {
 
         } else {
 
-
           authtask2();
-         /* String message = data["message"];
-          final storage = new FlutterSecureStorage();
-          storage.deleteAll();
 
-          setState(() {
-            _isloading = false;
-
-          });
-
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: message.toUpperCase(),
-                  title: getTranslated(context, 'Warning'),
-                  icon: Icons.cancel,
-                  onpress: (){ Navigator.of(context).pop();},
-                );
-
-
-              });*/
         }
       } else {
         _isloading = false;
@@ -766,11 +729,15 @@ class _State extends State<LoginPage> {
 
   Timer timer;
 
+  Future<void> getlocationcall ()async{
+    await getCurrentLocation();
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    getCurrentLocation();
+    getlocationcall();
    /* _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) => Text("value"));
@@ -1087,6 +1054,7 @@ class _State extends State<LoginPage> {
                                           });
                                         }
                                         if (_formKey.currentState.validate()) {
+
                                           setState(() {
                                             _isloading = true;
                                           });
@@ -1130,7 +1098,7 @@ class _State extends State<LoginPage> {
                                            height: 20,
                                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                                       ),) :Text(getTranslated(context, 'Login'),
-                                          style: TextStyle(
+                                           style: TextStyle(
                                             color: TextColor,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 18,
@@ -1152,7 +1120,7 @@ class _State extends State<LoginPage> {
                                     color: SecondaryColor,
                                   ),
                                   TextButtons(
-                                    onPressed:  () {
+                                    onPressed:(){
                                       Navigator.pushReplacement(
                                           context,
                                           MaterialPageRoute(builder: (context) => JoinPage()));
@@ -1168,6 +1136,7 @@ class _State extends State<LoginPage> {
                         ],
                       )),
                 ),
+
               ],
             ),
           ),
@@ -1188,6 +1157,7 @@ class _State extends State<LoginPage> {
       print(e);
     });
   }
+
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

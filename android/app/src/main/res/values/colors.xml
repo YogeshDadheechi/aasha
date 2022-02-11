@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#ffff</color>
-    <color name="gradientStart">#2f2f2b</color>
-    <color name="gradientEnd">#FD2D2D29</color>
-    <color name="yellow">#FFFF00</color>
+
+    <color name="one_payu_colorPrimary">#141414</color>
+    <color name="one_payu_colorPrimaryDark">#308a96</color>
+    <color name="one_payu_colorAccent">#da0828</color>
+    <color name="one_payu_baseTextColor">#ffffff</color>
+
+
 </resources>

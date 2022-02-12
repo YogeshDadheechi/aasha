@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -49,12 +50,23 @@ bool check7 = false;
 bool check8 = false;
 String text = "";
 class _DealerPaymentOptionState extends State<DealerPaymentOption> {
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<Null> gatwaypay(String type) async {
+    try {
+      final String result = await platform.invokeMethod('paygatway', {'type' : type});
+      print(result);
+    } on PlatformException catch (e) {
+      String _message = "Can't do native stuff ${e.message}.";
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     void onTap(){
 
       setState(() {
-
         check = true;
         check1 = false;
         check2 = false;
@@ -173,7 +185,9 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
         check1 = false;
       });
     }
+
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
+
     return Material(
       child: SingleChildScrollView(
         child: SafeArea(
@@ -213,7 +227,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                         ),
                       ),
                     ),
-
                     Container(
                       color: PrimaryColor.withOpacity(0.8),
                       child: Row(
@@ -275,8 +288,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                         ],
                       ),
                     ),
-
-
                     Container(
                       margin: EdgeInsets.only(top: 30,left: 10,right: 10),
                       child: Column(
@@ -403,7 +414,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                   ],
                                 ),
                               ),
-
                               Expanded(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -432,7 +442,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                           SizedBox(height: 20,),
                           Row(
                             children: [
-
                               Expanded(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -456,7 +465,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                                   ],
                                 ),
                               ),
-
                               Expanded(
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -516,6 +524,10 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                     onPressed: (){
                       check7? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRequestToMaster(masterAmount: widget.amount,))):
                       check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRequestToAdmin(masterAmount: widget.amount,))):
+                      check2? gatwaypay("CC"):
+                      check3? gatwaypay("DC"):
+                      check5? gatwaypay("WA"):
+                      check4? gatwaypay("NB"):
                       Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                         distributeramount: widget.amount,
                       )));

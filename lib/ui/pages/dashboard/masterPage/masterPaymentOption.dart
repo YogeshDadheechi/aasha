@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -25,7 +26,24 @@ bool check6 = false;
 bool check7 = false;
 bool check8 = false;
 String text = "";
+
+
 class _MasterPaymentOptionState extends State<MasterPaymentOption> {
+
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<Null> gatwaypay(String type) async {
+
+    try {
+      final String result = await platform.invokeMethod('paygatway', {'type' : type});
+      print(result);
+    } on PlatformException catch (e) {
+      String _message = "Can't do native stuff ${e.message}.";
+    }
+
+  }
+
   @override
   Widget build(BuildContext context) {
     void onTap(){
@@ -176,7 +194,6 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                           color: TextColor
                                       ))),
                             ),
-
                             Container(
                               margin: EdgeInsets.only(top: 5,),
                               child: Text("\u{20B9} " + widget.amount,
@@ -191,8 +208,6 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                         ),
                       ),
                     ),
-
-
                     Container(
                       margin: EdgeInsets.only(top: 30,left: 10,right: 10),
                       child: Column(
@@ -408,16 +423,19 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                     ),
                   ],
                 ),
-
                 Container(
                   margin: EdgeInsets.only(top: 15),
                   child: MainButton(
                     onPressed: (){
                       check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterRequestAdmin(adminamount: widget.amount,))):
+                      check2? gatwaypay("CC"):
+                      check3? gatwaypay("DC"):
+                      check5? gatwaypay("WA"):
+                      check4? gatwaypay("NB"):
                       Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon()));
-
                     },
-                    btnText: check ? getTranslated(context, 'Pay By UPI'):
+                    btnText:
+                    check  ? getTranslated(context, 'Pay By UPI'):
                     check1 ? getTranslated(context, 'Pay By QR'):
                     check2 ? getTranslated(context, 'Pay By Credit Card'):
                     check3 ? getTranslated(context, 'Pay By Debit Card'):
@@ -429,7 +447,6 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                     color: SecondaryColor,
                   ),
                 ),
-
                 Container(
                   child: Row(
                     children: [

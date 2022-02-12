@@ -52,6 +52,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   List districtlist;
   String aadharstate,aadhardis;
 
+  bool btndis = false;
+
   var status, msz;
 
   bool righttikvisi = false;
@@ -237,79 +239,6 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     }
   }
 
-  // Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
-  //   Map body = {
-  //     'UserName': username,
-  //     'Password': password,
-  //     'grant_type': 'password'
-  //   };
-  //   try {
-  //     final Map response = await ApiBaseHelper().post('/token', {}, body);
-  //     var flutterStorage = FlutterStorageHelper();
-  //     flutterStorage.addNewItem('accessToken', response['access_token']);
-  //     flutterStorage.addNewItem('userId', response['userId']);
-  //     flutterStorage.addNewItem('role', response['role']);
-  //
-  //     verifyusers();
-  //   } catch (e) {
-  //     print(e);
-  //     _isloading = false;
-  //     showDialog(
-  //         context: context,
-  //         builder: (BuildContext context) {
-  //           return CustomDialog(
-  //             buttonText:getTranslated(context, 'ok'),
-  //             color: Colors.red,
-  //             description: "Service Error",
-  //             title: getTranslated(context, 'Warning'),
-  //             icon: Icons.cancel,
-  //             onpress: () {
-  //               Navigator.of(context).pop();
-  //             },
-  //           );
-  //         });
-  //   }
-  // }
-  //
-  // Future<void> verifyusers() async {
-  //   final storage = new FlutterSecureStorage();
-  //   var token = await storage.read(key: "accessToken");
-  //
-  //   var url = new Uri.http(
-  //       "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
-  //   final http.Response response = await http.get(
-  //     url,
-  //     headers: {
-  //       'Accept': 'application/json',
-  //       'Authorization': 'Bearer $token',
-  //     },
-  //   ).timeout(Duration(seconds: 15), onTimeout: (){
-  //     setState(() {
-  //
-  //       final snackBar2 = SnackBar(
-  //         backgroundColor: Colors.red[900],
-  //         content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-  //       );
-  //
-  //       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-  //
-  //     });
-  //   });
-  //
-  //   print(response);
-  //
-  //   if (response.statusCode == 200) {
-  //     var dataa = json.decode(response.body);
-  //     var status = dataa["status"];
-  //
-  //     setState(() {
-  //       Navigator.pushReplacement(
-  //           context, MaterialPageRoute(builder: (context) => OTPTEST()));
-  //     });
-  //   } else {
-  //     throw Exception('Failed');
-  //   }
-  // }
 
   Future<void> responsefromaaadharscan() async {
     String response = "";
@@ -1027,6 +956,13 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
       var dataa = json.decode(response.body);
       var mobileStatusOtp = dataa["mobilestatus"];
 
+      setState(() {
+        mobileotp1.clear();
+        mobileotp2.clear();
+        mobileotp3.clear();
+        mobileotp4.clear();
+      });
+
       if(mobileStatusOtp == "Success") {
 
         setState(() {
@@ -1140,6 +1076,13 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
       var mobileStatusOtp1= dataa["mobilestatus"];
       var emailStatusOtp1= dataa["emailstatus"];
 
+      setState(() {
+        emailotp1.clear();
+        emailotp2.clear();
+        emailotp3.clear();
+        emailotp4.clear();
+      });
+
       if(emailStatusOtp1 == "Success") {
 
         setState(() {
@@ -1173,6 +1116,54 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   }
 
   String emailPattern = "[a-zA-Z0-9._-]+@[a-z]+\\.+[a-z]+";
+
+
+  TextEditingController mobileotp1 = TextEditingController();
+  TextEditingController mobileotp2 = TextEditingController();
+  TextEditingController mobileotp3 = TextEditingController();
+  TextEditingController mobileotp4 = TextEditingController();
+
+  TextEditingController emailotp1 = TextEditingController();
+  TextEditingController emailotp2 = TextEditingController();
+  TextEditingController emailotp3 = TextEditingController();
+  TextEditingController emailotp4 = TextEditingController();
+
+  String code = "";
+  Widget buildCodeNumberBox(String codeNumber) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 5),
+      child: SizedBox(
+        width: 40,
+        height: 40,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Color(0xFFF6F5FA),
+            borderRadius: BorderRadius.all(
+              Radius.circular(15),
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 25.0,
+                  spreadRadius: 1,
+                  offset: Offset(0.0, 0.75)
+              )
+            ],
+          ),
+          child: Center(
+            child: Text(
+              codeNumber,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1F1F1F),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -1316,42 +1307,190 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                   Container(
                     child: Column(
                       children: [
-
                         Visibility(
                           visible: mobileNumberVisible,
-                          replacement: InputTextField(
-                            controller: mobileOtpController,
-                            keyBordType: TextInputType.number,
-                            label: "Enter Mobile OTP",
-                            maxLength: 4,
-                            obscureText: false,
-                            iButton: _isloading2 ? Container(
-                              padding: EdgeInsets.all(12),
-                              child: SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
+                          replacement: Container(
+                            padding: EdgeInsets.all(10),
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                  left: 5, right: 6, top: 8, bottom: 8),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: Colors.black
+                                )
                               ),
-                            )  : Icon(
-                              Icons.check_circle,
-                              color: Colors.transparent,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    "OTP received on your Registered Email ID.",
+                                    style: TextStyle(
+                                        fontSize: 11,color:Colors.red,
+                                        fontWeight: FontWeight.bold),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(
+                                    height: 5,
+                                  ),
+                                  Container(
+                                      child:Container(
+                                        height: 60,
+                                        child: Row(
+                                          children: [
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(child: TextField(
+                                              controller: mobileotp1,
+                                              textAlign: TextAlign.center,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: mobileotp2,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(width: 10),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: mobileotp3,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(width: 10),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: mobileotp4,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+
+                                                  String otpp = mobileotp1.text+mobileotp2.text+mobileotp3.text+mobileotp4.text;
+
+                                                  MobileNumberOtpVerify(otpp,"",numberController.text,"");
+
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                          ],
+                                        ),
+                                      )
+                                  ),
+                                ],
+                              ),
                             ),
-                            onChange: (val){
-                              if(val.length >3){
-                                _isloading2 = true;
-
-                               MobileNumberOtpVerify(mobileOtpController.text, emailOtpController.text,numberController.text,emailController.text);
-
-
-                              }
-                            },
                           ),
                           child: InputTextField(
                             checkenable: mobileNumberEnable,
                             controller: numberController,
                             keyBordType: TextInputType.number,
                             label: "Mobile Number",
+                            labelStyle: TextStyle(color: Colors.black),
                             maxLength: 10,
                             obscureText: false,
                             iButton: _isloading2 ? Container(
@@ -1388,41 +1527,195 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                         ),
                         Visibility(
                           visible: emailVisible,
-                          replacement: InputTextField(
-                            controller: emailOtpController,
-                            keyBordType: TextInputType.number,
-                            label: "Enter Mail OTP",
-                            obscureText: false,
-                            labelStyle: TextStyle(
-                              letterSpacing: 2.0,
-                            ),
-                            iButton: _isloading1 ? Container(
-                              padding: EdgeInsets.all(12),
-                              child: SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(SecondaryColor)),
+                          replacement: Container(
+                            padding: EdgeInsets.all(10),
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                  left: 5, right: 6, top: 8, bottom: 8),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                      color: Colors.black
+                                  )
                               ),
-                            )  : Icon(
-                              Icons.check_circle,
-                              color: Colors.transparent,
+                              child: Column(
+                                children: [
+                                  Container(
+                                    child: Center(
+                                      child: Text(
+                                        "OTP received on your Registered Email ID.",
+                                        style: TextStyle(
+                                            fontSize: 11,color:Colors.red,
+                                            fontWeight: FontWeight.bold),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Container(
+                                      child:Container(
+                                        height: 60,
+                                        child: Row(
+                                          children: [
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(child: TextField(
+                                              controller: emailotp1,
+                                              textAlign: TextAlign.center,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: emailotp2,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(width: 10),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: emailotp3,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(width: 10),
+                                            Expanded(child: TextField(
+                                              textAlign: TextAlign.center,
+                                              controller: emailotp4,
+                                              keyboardType: TextInputType.number,
+                                              maxLength: 1,
+                                              cursorColor: PrimaryColor,
+                                              cursorHeight: 20,
+                                              decoration: InputDecoration(
+                                                hintText: "-",
+                                                counterText: '',
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                                    borderRadius: BorderRadius.circular(2)
+                                                ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                                  borderRadius: BorderRadius.circular(3),
+
+                                                ),
+
+                                              ),
+                                              onChanged: (value){
+                                                if(value.length == 1){
+                                                  FocusScope.of(context).nextFocus();
+
+                                                  String emailotpp = emailotp1.text+emailotp2.text+emailotp3.text+emailotp4.text;
+
+                                                  EmailIdOtpVerify("",emailotpp,"",emailController.text);
+
+                                                }
+                                                else if(value.length == 0){
+                                                  FocusScope.of(context).previousFocus();
+                                                }
+                                              },
+                                            )),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                          ],
+                                        ),
+                                      )
+                                  ),
+                                ],
+                              ),
                             ),
-                            onChange:(val){
-                              if(val.length >3){
-                                _isloading1 = true;
-
-                                EmailIdOtpVerify("", emailOtpController.text, numberController.text, emailController.text);
-
-
-                              }
-                            },
                           ),
                           child: InputTextField(
                             checkenable: emailIdEnable,
                             controller: emailController,
                             keyBordType: TextInputType.text,
                             label: "Email Id",
+                            labelStyle: TextStyle(color: emailVisible ? Colors.black : Colors.grey),
                             obscureText: false,
                             errorText: _validate2 ? '' : null,
                             iButton: _isloading1 ? Container(
@@ -1436,7 +1729,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             ) : Visibility(
                               visible: iconVisible,
                               replacement: IconButton(
-                                icon: Icon(Icons.arrow_forward,color: Colors.black,),
+                                icon: Icon(Icons.arrow_forward,color: Colors.grey,),
                                 onPressed: (){
                                   _isloading1 = true;
 
@@ -1480,29 +1773,41 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           controller: nameController,
                           obscureText: false,
                           label:getTranslated(context, 'User Name'),
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           errorText: _validate ? '' : null,
                           iButton: TextButton.icon(onPressed: (){
 
                             responsefromaaadharscan();
 
-                          }, icon: Icon(Icons.qr_code),
-                              label: Text("AutoFill By \nAadharScan",style: TextStyle(fontSize: 9),)),
+                          }, icon: Icon(Icons.qr_code,color: SecondaryColor,),
+                              label: Text("AutoFill By \nAadharScan",style: TextStyle(fontSize: 9,color: SecondaryColor),)),
 
                         ),
-                       InputTextField(
+                        InputTextField(
                          checkenable: checkUnable,
                          obscureText: false,
                          keyBordType: TextInputType.text,
                          controller: compnameController,
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                          errorText: _validate8 ? '' : null,
+                         onChange: (value){
+
+                           if(value.length > 1){
+
+                             setState(() {
+                               btndis = true;
+                             });
+
+                           }
+
+                         },
                          label:getTranslated(context, 'Company Name'),
                        ),
-
                         Container(
                           padding:
                               EdgeInsets.only(top: 10, left: 10, right: 10),
                           child: OutlineButton(
-                            onPressed: statedialog,
+                            onPressed: btndis == true ? statedialog : null,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(4),
                             ),
@@ -1510,7 +1815,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                             hoverColor: Colors.transparent,
                             clipBehavior: Clip.none,
                             autofocus: false,
-                            disabledBorderColor: PrimaryColor,
+                            disabledBorderColor: Colors.grey,
                             color: Colors.transparent,
                             highlightColor: Colors.transparent,
                             highlightedBorderColor: PrimaryColor,
@@ -1529,7 +1834,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                       maxLines: 1,
                                       softWrap: true,
                                       style: TextStyle(
-                                        color: PrimaryColor,
+                                        color: btndis == true ? PrimaryColor : Colors.grey,
                                         fontWeight: FontWeight.normal,
                                         fontSize: 18,
                                       ),
@@ -1558,7 +1863,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           child: Column(
                             children: [
                               OutlineButton(
-                                onPressed: districtdialog,
+                                onPressed: btndis == true ? districtdialog : null,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(4),
                                 ),
@@ -1566,7 +1871,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 hoverColor: Colors.transparent,
                                 clipBehavior: Clip.none,
                                 autofocus: false,
-                                disabledBorderColor: PrimaryColor,
+                                disabledBorderColor: Colors.grey,
                                 color: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 highlightedBorderColor: PrimaryColor,
@@ -1585,7 +1890,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                           maxLines: 1,
                                           softWrap: true,
                                           style: TextStyle(
-                                            color: PrimaryColor,
+                                            color: btndis == true ? PrimaryColor : Colors.grey,
                                             fontWeight: FontWeight.normal,
                                             fontSize: 18,
                                           ),
@@ -1614,6 +1919,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           checkenable: checkUnable,
                           obscureText: false,
                           keyBordType: TextInputType.number,
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           controller: pincodeController,
                           label:getTranslated(context, 'Pin Code'),
                           errorText: _validate5 ? '' : null,
@@ -1623,10 +1929,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           keyBordType: TextInputType.text,
                           controller: passwordController,
                           label:"Create password",
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           errorText: _validate6 ? '' : null,
-                          labelStyle: TextStyle(
-                            color: PrimaryColor,
-                          ),
                           borderSide: BorderSide(width: 5, color: PrimaryColor),
                           suffixStyle: const TextStyle(color: PrimaryColor),
                           onSaved: (val) => _password = val,
@@ -1638,9 +1942,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           controller: repasswordController,
                           label:getTranslated(context, 'Re-enter password'),
                           errorText: _validate6 ? '' : null,
-                          labelStyle: TextStyle(
-                            color: PrimaryColor,
-                          ),
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           borderSide: BorderSide(width: 5, color: PrimaryColor),
                           iButton: IconButton(
                               onPressed: () {
@@ -1658,11 +1960,10 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           obscureText: false,
                           keyBordType: TextInputType.number,
                           controller: refcodeController,
+                          labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           label:getTranslated(context, 'Referal Code'),
                           errorText: _validate7 ? '' : null,
                         )
-
-
                       ],
                     ),
                   ),
@@ -1847,6 +2148,43 @@ class _SignInInputState extends State<SignInInput> {
 
 
       },
+    );
+  }
+
+
+  Widget buildCodeNumberBox(String codeNumber) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 5),
+      child: SizedBox(
+        width: 40,
+        height: 40,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Color(0xFFF6F5FA),
+            borderRadius: BorderRadius.all(
+              Radius.circular(15),
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 25.0,
+                  spreadRadius: 1,
+                  offset: Offset(0.0, 0.75)
+              )
+            ],
+          ),
+          child: Center(
+            child: Text(
+              codeNumber,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1F1F1F),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

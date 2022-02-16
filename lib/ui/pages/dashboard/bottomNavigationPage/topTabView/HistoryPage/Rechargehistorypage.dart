@@ -52,6 +52,8 @@ class _RechargehistoryState extends State<Rechargehistory> {
   var userid;
   String idno;
 
+  String disputemsz = "";
+
   DateTime selectedDate = DateTime.now();
   DateTime selectedDate2 = DateTime.now();
 
@@ -289,14 +291,11 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      var msg = data["Message"];
+      disputemsz = data["Message"];
 
-      final snackBar2 = SnackBar(
-        backgroundColor: Colors.greenAccent,
-        content: Text(msg,style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
-      );
-
-      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      setState(() {
+        disputeresiondialog2();
+      });
 
     } else {
       throw Exception('Failed to load themes');
@@ -391,7 +390,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Dispute Reason'),
+                                  child: Text("Dispute Request",
                                     style: TextStyle(color: TextColor,fontSize: 20),
                                     textAlign: TextAlign.left,
                                   ),
@@ -422,11 +421,14 @@ class _RechargehistoryState extends State<Rechargehistory> {
                             obscureText: false,
                           ),
                           Text(getTranslated(context, 'Dispute Reason is Required'),style: TextStyle(color: Colors.red),),
+                          SizedBox(
+                            height: 10,
+                          ),
                           Align(
                             alignment: Alignment.centerRight,
                             child: Container(
                               alignment: Alignment.centerRight,
-                              width: 120,
+                              width: MediaQuery.of(context).size.width,
                               child: MainButton(
                                 color: SecondaryColor,
                                 btnText:getTranslated(context, 'Submit'),
@@ -440,9 +442,95 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                     });
                                   }else{
 
+                                    disposecomm.clear();
+
                                     disputeservice(idno,disposecomm.text);
                                     Navigator.of(context).pop();
                                   }
+
+                                },
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  )
+              ),
+            );
+          });
+        });
+
+  }
+
+  void disputeresiondialog2(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        useSafeArea: true,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 5,right: 5),
+                  title: Container(
+                    child: Column(
+                      children:  [
+                        Container(
+                          color:PrimaryColor,
+                          padding: EdgeInsets.only(top: 8,),
+                          child: Container(
+                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                            color: PrimaryColor,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Text("Dispute Alert",
+                                    style: TextStyle(color: TextColor,fontSize: 20),
+                                    textAlign: TextAlign.left,
+                                  ),
+                                ),
+                                CloseButton(
+                                  color: TextColor,
+                                ),
+                              ],
+                            ),
+
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  content: Container(
+                    margin: EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: 10,),
+                          Icon(Icons.warning_rounded,color: Colors.red,size: 80,),
+                          Container(
+                             margin: EdgeInsets.only(left: 5,right: 5),
+                              child: Text("Your Dispute Request Already in Queue",style: TextStyle(color: Colors.red),)),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              alignment: Alignment.centerRight,
+                              width: MediaQuery.of(context).size.width,
+                              child: MainButton(
+                                color: SecondaryColor,
+                                btnText:"Close",
+                                style: TextStyle(color: TextColor),
+                                onPressed: (){
+
+                                  Navigator.of(context).pop();
 
                                 },
                               ),
@@ -501,6 +589,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
           var datalist = data[i]["Idno"].toString();
           var statuss = data[i]["Status"].toString();
+          print(idno);
 
           if(datalist == idno || statuss == "Rf-"+idno){
 
@@ -1509,84 +1598,121 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                   width: 7,
                                                 ),
                                                 Visibility(
-                                                  visible: items[index]["Status"] == "PENDING" ? true : items[index]["Status"] == "SUCCESS" ? true : items[index]["Status"] == "FAILED" ? true :false,
-                                                  child: Visibility(
-                                                    visible: items[index]["Status"] == "FAILED" ? true : items[index]["Status"] == "PENDING" ? false : items[index]["Status"] == "SUCCESS" ? false : true,
-                                                    child: GestureDetector(
-                                                      onTap: (){
+                                                  visible: items[index]["Status"] == "FAILED" ? true : items[index]["Status"] == "PENDING" ? false : items[index]["Status"] == "SUCCESS" ? false : true,
+                                                  child: items[index]["Status"] == "FAILED" ? GestureDetector(
+                                                    onTap: (){
 
 
-                                                        setState(() {
-                                                          items2.clear();
-                                                        });
+                                                      setState(() {
+                                                        items2.clear();
+                                                      });
 
-                                                        DateTime selectedDate2 = DateTime.now().subtract(const Duration(days: 30));
+                                                      DateTime selectedDate2 = DateTime.now().subtract(const Duration(days: 30));
 
-                                                        frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                                        toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                                      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                                      toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
-                                                        String numberr = items[index]["Recharge_number"].toString();
-                                                        String idno = items[index]["Idno"].toString();
-
-
-                                                        trackrefrechargehistory(frmDate,toDate,numberr,idno);
-
-                                                        //Navigator.push(context, MaterialPageRoute(builder: (context) => Trackpaymentrefund(frmdt: frmDate,todate: toDate,number: numberr,idno: idno,)));
+                                                      String numberr = items[index]["Recharge_number"].toString();
+                                                      String idno = items[index]["Idno"].toString();
 
 
-                                                      },
-                                                      child: Column(
-                                                        children: [
-                                                          Container(
+                                                      trackrefrechargehistory(frmDate,toDate,numberr,idno);
+
+                                                      //Navigator.push(context, MaterialPageRoute(builder: (context) => Trackpaymentrefund(frmdt: frmDate,todate: toDate,number: numberr,idno: idno,)));
+
+
+                                                    },
+                                                    child: Column(
+                                                      children: [
+                                                        Container(
+                                                          height: 34,
+                                                          width: 32,
+                                                          padding: EdgeInsets.only(left: 0.5,right: 0.5,top: 2,bottom: 2),
+                                                          decoration: BoxDecoration(
+                                                              color: SecondaryColor,
+                                                              border: Border.all(
+                                                                width: 0.5,
+                                                                color: Colors.red
+                                                              )
+                                                          ),
+                                                          child: Text("TRACK Refund Details",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ) : GestureDetector(
+                                                    onTap: (){
+
+
+                                                      setState(() {
+                                                        items2.clear();
+                                                      });
+
+                                                      DateTime selectedDate2 = DateTime.now().subtract(const Duration(days: 30));
+
+                                                      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                                      toDate = "${selectedDate.toLocal()}".split(' ')[0];
+
+                                                      String numberr = items[index]["Recharge_number"].toString();
+                                                      String idno = items[index]["Status"].toString();
+
+
+                                                      trackrefrechargehistory(frmDate,toDate,numberr,idno.replaceFirst("Rf-", ""));
+
+                                                      //Navigator.push(context, MaterialPageRoute(builder: (context) => Trackpaymentrefund(frmdt: frmDate,todate: toDate,number: numberr,idno: idno,)));
+
+
+                                                    },
+                                                    child: Column(
+                                                      children: [
+                                                        Container(
                                                             height: 34,
                                                             width: 32,
                                                             padding: EdgeInsets.only(left: 0.5,right: 0.5,top: 2,bottom: 2),
                                                             decoration: BoxDecoration(
                                                                 color: SecondaryColor,
                                                                 border: Border.all(
-                                                                  width: 0.5,
-                                                                  color: items[index]["Status"] == "FAILED" ? Colors.red : Colors.deepPurple
+                                                                    width: 0.5,
+                                                                    color: Colors.deepPurple
                                                                 )
                                                             ),
-                                                            child: items[index]["Status"] == "FAILED" ? Text("TRACK Refund Details",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,) : Text("TRACK FAILED ENTRY",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
-                                                          )
-                                                        ],
-                                                      ),
+                                                            child: Text("TRACK FAILED ENTRY",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
+                                                        )
+                                                      ],
                                                     ),
-                                                    replacement: GestureDetector(
-                                                      onTap: (){
+                                                  ),
+                                                  replacement: GestureDetector(
+                                                    onTap: (){
 
-                                                        String optar = items[index]["Operator_name"].toString();
-                                                        String date = items[index]["Reqesttime"].toString();
-                                                        String status = items[index]["Status"].toString();
-                                                        String amount = items[index]["Recharge_amount"].toString();
-                                                        String number = items[index]["Recharge_number"].toString();
-                                                        String trnsid = items[index]["Idno"].toString();
-                                                        String optid = items[index]["Operatorid"].toString();
+                                                      String optar = items[index]["Operator_name"].toString();
+                                                      String date = items[index]["Reqesttime"].toString();
+                                                      String status = items[index]["Status"].toString();
+                                                      String amount = items[index]["Recharge_amount"].toString();
+                                                      String number = items[index]["Recharge_number"].toString();
+                                                      String trnsid = items[index]["Idno"].toString();
+                                                      String optid = items[index]["Operatorid"].toString();
 
-                                                        Navigator.push(
-                                                            context,
-                                                            MaterialPageRoute(
-                                                                builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
-                                                      },
-                                                      child: Column(
-                                                        children: [
-                                                          Container(
-                                                              child: Icon(Icons.share,size: 20,)
+                                                      Navigator.push(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                              builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
+                                                    },
+                                                    child: Column(
+                                                      children: [
+                                                        Container(
+                                                            child: Icon(Icons.share,size: 20,)
+                                                        ),
+                                                        SizedBox(
+                                                          height: 3,
+                                                        ),
+                                                        Container(
+                                                          padding: EdgeInsets.only(left: 5,right: 5),
+                                                          decoration: BoxDecoration(
+                                                              color: SecondaryColor,
+                                                              borderRadius: BorderRadius.circular(40)
                                                           ),
-                                                          SizedBox(
-                                                            height: 3,
-                                                          ),
-                                                          Container(
-                                                            padding: EdgeInsets.only(left: 5,right: 5),
-                                                            decoration: BoxDecoration(
-                                                                color: SecondaryColor,
-                                                                borderRadius: BorderRadius.circular(40)
-                                                            ),
-                                                            child: Text("Share",style: TextStyle(color: Colors.white,fontSize: 8),),
-                                                          )
-                                                        ],
-                                                      ),
+                                                          child: Text("Share",style: TextStyle(color: Colors.white,fontSize: 8),),
+                                                        )
+                                                      ],
                                                     ),
                                                   ),
                                                 ),
@@ -1723,16 +1849,30 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                 child: Column(
                                                                   children: [
                                                                     Container(
+                                                                      height: 35,
+                                                                      width: 68,
+                                                                      padding: EdgeInsets.all(2),
+                                                                      decoration: BoxDecoration(
+                                                                        color: Colors.orange,
+                                                                        border: Border.all(
+                                                                          width: 0.5,
+                                                                          color: Colors.yellow
+                                                                        )
+                                                                      ),
+                                                                      child: GestureDetector(
+                                                                        onTap: (){
 
-                                                                      height: 32,
-                                                                      child: TextButton(
-                                                                          onPressed: (){
-
-                                                                            idno = items[index]["Idno"].toString();
-                                                                            disputeresiondialog();
-                                                                          },
-                                                                          style: ButtonStyle(backgroundColor: MaterialStateProperty.all(SecondaryColor)),
-                                                                          child: Text("Complain", style: TextStyle(fontSize: 12,color: TextColor),)),
+                                                                          idno = items[index]["Idno"].toString();
+                                                                          disputeresiondialog();
+                                                                        },
+                                                                        child: Row(
+                                                                          children: [
+                                                                            Icon(Icons.gavel_rounded,color: Colors.white,),
+                                                                            Expanded(
+                                                                                child: Text("DISPUTE Complain", style: TextStyle(fontSize: 8,color: TextColor),textAlign: TextAlign.center,)),
+                                                                          ],
+                                                                        ),
+                                                                      )
                                                                     )
                                                                   ],
                                                                 ),

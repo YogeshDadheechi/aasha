@@ -1471,7 +1471,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       ),
                                                       SizedBox(
                                                         width: 8,
-
                                                       ),
                                                       Flexible(
                                                         flex: 1,

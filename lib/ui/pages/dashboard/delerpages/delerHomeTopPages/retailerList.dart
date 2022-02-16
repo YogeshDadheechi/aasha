@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:custom_switch/custom_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
@@ -180,6 +181,7 @@ class _RetailerListState extends State<RetailerList> {
   TextEditingController _textController1 = TextEditingController();
 
   String retailerName = "";
+  bool status = false;
 
   @override
   void initState() {
@@ -267,7 +269,8 @@ class _RetailerListState extends State<RetailerList> {
                                 children: [
                                   Row(
                                     children: [
-                                      Expanded(child: Stack(
+                                      Expanded(
+                                        child: Stack(
                                         fit: StackFit.loose,
                                         alignment: Alignment.center,
                                         children: [
@@ -304,7 +307,7 @@ class _RetailerListState extends State<RetailerList> {
                                                                   return CustomDialog(
                                                                     buttonText:getTranslated(context, 'ok'),
                                                                     color: Colors.green,
-                                                                    description: "Retailer Status : " + retailerlist[index]["Status"],
+                                                                    description: "Retailer Current Status : " + retailerlist[index]["Status"],
                                                                     title: "Change Retailer Status",
                                                                     icon: Icons.change_circle,
                                                                     onpress: () {
@@ -374,8 +377,7 @@ class _RetailerListState extends State<RetailerList> {
                                                 color: Colors.green),
                                             child: Text(getTranslated(context, 'Firm Name'), style: TextStyle(fontSize: 8, color: TextColor),
                                             ),
-                                          )
-                                              : Container(
+                                          ) : Container(
                                             transform: Matrix4.translationValues(0.0, -18, 0.0),
                                             alignment: Alignment.center,
                                             width: 80,
@@ -387,7 +389,7 @@ class _RetailerListState extends State<RetailerList> {
                                             ),
                                           ),
                                         ],
-                                      ),)
+                                      ),),
                                     ],
                                   )
 
@@ -397,8 +399,7 @@ class _RetailerListState extends State<RetailerList> {
                             Container(
                               transform: Matrix4.translationValues(
                                   0.0, -2.0, 0.0),
-                              padding:
-                              EdgeInsets.fromLTRB(0, 0, 0, 0),
+                              padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                               decoration: BoxDecoration(
                                   border: Border.all(
                                     color:
@@ -585,6 +586,55 @@ class _RetailerListState extends State<RetailerList> {
                                 ],
                               ),
                             ),
+                            Container(
+                              margin: EdgeInsets.only(top: 4),
+                              height: 1,
+                              color: PrimaryColor.withOpacity(0.1),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  child: Text("Retailer Status"),
+                                ),
+                                Container(
+                                  height: 25,
+                                  child:  CustomSwitch(
+                                    activeColor: Colors.green,
+                                    value: retailerlist[index]["Status"] == "Y" ? true : false,
+                                    onChanged: (value) {
+                                      print("VALUE : $value");
+                                      setState(() {
+                                        showDialog(
+                                            context: context,
+                                            builder: (BuildContext context) {
+                                              return CustomDialog(
+                                                buttonText:getTranslated(context, 'ok'),
+                                                color: Colors.green,
+                                                description: "Retailer Current Status : " + retailerlist[index]["Status"],
+                                                title: "Change Retailer Status",
+                                                icon: Icons.change_circle,
+                                                onpress: () {
+                                                  Retailerstatus = retailerlist[index]["Status"];
+                                                  Retailerid = retailerlist[index]["UserID"].toString();
+
+                                                  retailerActiveDeactive(Retailerid, Retailerstatus);
+
+                                                  Navigator.of(context).pop();
+
+
+                                                },
+                                              );
+                                            });
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            )
                           ],
                         ),
                       ),

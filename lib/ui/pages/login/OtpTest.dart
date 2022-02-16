@@ -73,7 +73,6 @@ class _OTPTESTState extends State<OTPTEST> {
                 },
               );
 
-
             });
 
 
@@ -311,6 +310,7 @@ class _OTPTESTState extends State<OTPTEST> {
                   ),
 
                   /*Email Otp card==========*/
+
                   Container(
                     padding: EdgeInsets.all(10),
                     child: Card(
@@ -506,7 +506,6 @@ class _OTPTESTState extends State<OTPTEST> {
                       ),
                     ),
                   ),
-
                   Container(
                     child: MainButton(
                         color: SecondaryColor,

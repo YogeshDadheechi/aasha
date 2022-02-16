@@ -3,6 +3,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:myapp/ThemeColor/Color.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -37,8 +38,17 @@ class _PrintdataState extends State<Printdata> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: Text("Transaction Detail")),
+        appBar: AppBar(title: Text("Transaction Receipt")),
         body: PdfPreview(
+          pdfPreviewPageDecoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(
+              color: PrimaryColor,
+              width: 5,
+            ),
+            borderRadius: BorderRadius.circular(10)
+            
+          ),
           build: (format) => _generatePdf(format),
         ),
       ),
@@ -79,19 +89,14 @@ class _PrintdataState extends State<Printdata> {
 
                         pw.Center(
                             child: pw.Container(
-                                child: pw.Text("Recharge History",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 30))
+                                child: pw.Text("Transaction Receipt",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 30))
                             )
                         ),
+
                         pw.SizedBox(
                             height: 20
                         ),
                         pw.Container(
-                          padding: pw.EdgeInsets.all(5),
-                          decoration: pw.BoxDecoration(
-                              border: pw.Border.all(
-                                  width: 2
-                              )
-                          ),
                           child: pw.Row(
                               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                               children: [

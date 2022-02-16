@@ -19,6 +19,7 @@ import 'package:myapp/CommanWidget/passcodePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
+import 'package:myapp/ui/pages/dashboard/pancardcheckver.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/OtpTest.dart';
 import 'package:myapp/ui/pages/login/login.dart';
@@ -28,6 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert' as convert;
 
 import '../../../ThemeColor/Color.dart';
+import 'Aadharorpanverfication.dart';
 import 'bottomNavigationPage/Account.dart';
 import 'bottomNavigationPage/History.dart';
 import 'bottomNavigationPage/HomePage.dart';
@@ -40,6 +42,7 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
+
   String Message = "";
   var msz;
   String firmname = "";
@@ -61,6 +64,57 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       autoFillWallet(a);
     });
+  }
+
+  Future<void> checkadharpanver() async {
+
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var userid = await storage.read(key: "userId");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/Account/AAdharPan_Status",{
+      "userid":userid
+    });
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var aadhar = dataa["aadhar"].toString();
+      var pancrd = dataa["pan"].toString();
+
+      if(aadhar == "false"){
+
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
+
+      }else if(pancrd == "false"){
+
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => pancardverf(aadharcard: aadhar,pancard: pancrd,)));
+
+      }else if(aadhar == "false" && pancrd == "false"){
+
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
   }
 
   Future<void> autoFillWallet(String retailerId) async {
@@ -246,6 +300,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       var dataa = json.decode(response.body);
       var dataa1 = dataa["data"];
       posBalance =  dataa1[0]["posremain"].toString();
+
+      print(posBalance.length);
 
 
       setState(() {
@@ -446,6 +502,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     // TODO: implement initState
     super.initState();
+    checkadharpanver();
     verifyusers();
     userIdenty();
     userdetails();
@@ -539,7 +596,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                           allBalanceShow();
                         },
                         child: Container(
-                          margin: EdgeInsets.only(top: 2),
+                          margin: EdgeInsets.only(top: 2,right: 3),
                           alignment: Alignment.center,
                           padding: EdgeInsets.all(5),
                           child: Column(
@@ -558,29 +615,34 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                         ),
                       ),
                     ),
-                    Container(
-                      width: 1,
-                      color: TextColor,
-                      margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),),
-                    Container(
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.all(5),
-                      margin: EdgeInsets.only(top: 2),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(getTranslated(context, 'Pos Wallet'),
-                            style: TextStyle(
-                                color: TextColor,
-                                fontSize: 8
-                            ),),
-                          SizedBox(height:blTest1 ? 6: 2,),
-                          blTest1 ? DoteLoaderWhiteColor():Text(posBalance,
-                            style: TextStyle(
-                                color: TextColor,fontSize: 12
-                            ),
-                            textAlign: TextAlign.center,),
-                        ],
+                    Visibility(
+                        visible: posBalance == "0.0" ? false : true,
+                        child: Container(
+                          width: 1,
+                          color: TextColor,
+                          margin: EdgeInsets.only(top: 8,bottom: 8,left: 4,right: 0),)),
+                    Visibility(
+                      visible: posBalance == "0.0" ? false : true,
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.all(5),
+                        margin: EdgeInsets.only(top: 2),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(getTranslated(context, 'Pos Wallet'),
+                              style: TextStyle(
+                                  color: TextColor,
+                                  fontSize: 8
+                              ),),
+                            SizedBox(height:blTest1 ? 6: 2,),
+                            blTest1 ? DoteLoaderWhiteColor():Text(posBalance,
+                              style: TextStyle(
+                                  color: TextColor,fontSize: 12
+                              ),
+                              textAlign: TextAlign.center,),
+                          ],
+                        ),
                       ),
                     ),
                   ],

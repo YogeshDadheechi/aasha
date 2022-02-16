@@ -62,10 +62,10 @@ class _DealerAccountState extends State<DealerAccount> {
 
   @override
   Widget build(BuildContext context) {
+
     void onTap(){
 
       setState(() {
-
         check = true;
         check1 = false;
         check2 = false;
@@ -211,8 +211,6 @@ class _DealerAccountState extends State<DealerAccount> {
         check11 = false;
       });
     }
-
-
     void onTap9() async {
       setState(() {
         check9 = true;
@@ -229,7 +227,6 @@ class _DealerAccountState extends State<DealerAccount> {
         check1 = false;
       });
     }
-
     void onTap10() async {
       setState(() {
         check9 = false;
@@ -246,7 +243,6 @@ class _DealerAccountState extends State<DealerAccount> {
         check1 = false;
       });
     }
-
     void onTap11() async {
       setState(() {
         check9 = false;
@@ -265,15 +261,8 @@ class _DealerAccountState extends State<DealerAccount> {
     }
 
 
-
-
-
-
-
-
-
-
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
+
     return Material(
       color: TextColor,
       child: SafeArea(
@@ -296,32 +285,27 @@ class _DealerAccountState extends State<DealerAccount> {
                               Container(
                                 color: TextColor.withOpacity(0.1),
                                 padding: EdgeInsets.only(top: 5),
-
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-
                                     Container(
                                       height: 45,
                                       alignment: Alignment.center,
-                                      margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
+                                      margin:  EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
                                       padding: EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(5),
                                         color: PrimaryColor,
                                       ),
-
                                       child: Text(getTranslated(context, 'accMsg'),
                                       style: TextStyle(color: TextColor,),),
                                     ),
-
                                   ],
                                 ),
                               ),
                             ],
                           ),
                         ),
-
                       ],
                     ),
                   ),
@@ -334,7 +318,6 @@ class _DealerAccountState extends State<DealerAccount> {
                             Column(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-
                                 Container(
                                   margin: EdgeInsets.only(top: 20,left: 10,right: 10),
                                   child: Column(
@@ -661,10 +644,8 @@ class _DealerAccountState extends State<DealerAccount> {
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                                   check7? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
-                                  check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerDayBook())):
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory(
-
-                                  )));
+                                  check? Navigator.push(context,  MaterialPageRoute(builder: (_) => DealerDayBook())):
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory()));
 
                                 },
                                 btnText: check ? getTranslated(context, 'Day & Month Book'):

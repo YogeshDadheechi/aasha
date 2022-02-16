@@ -244,7 +244,6 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     }
   }
 
-
   Future<void> responsefromaaadharscan() async {
     String response = "";
     try {
@@ -576,14 +575,14 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                 ),
                                 textAlign: TextAlign.center,
                               ),
-                              CloseButton(color: SecondaryColor,)
+                              CloseButton(
+                                color: SecondaryColor,)
                             ],
                           ),
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.only(
-                            top: 8, bottom: 8, left: 10, right: 10),
+                        padding: EdgeInsets.only(top: 8, bottom: 8, left: 10, right: 10),
                         color: PrimaryColor.withOpacity(0.9),
                         child: TextField(
                           onChanged: (value) {

@@ -409,7 +409,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     )
                                 ).toList(),
                               ),
-                            ),)
+                            ),),
                         ],
                       ),
                     ),
@@ -505,7 +505,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                                     ),
                                   ),
                                 ),),
-
                                 Visibility(
                                   visible: travelserser,
                                     child: Expanded(

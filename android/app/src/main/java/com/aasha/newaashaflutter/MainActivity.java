@@ -1231,5 +1231,4 @@ public class MainActivity extends FlutterFragmentActivity {
         return enforceList;
     }
 
-
 }

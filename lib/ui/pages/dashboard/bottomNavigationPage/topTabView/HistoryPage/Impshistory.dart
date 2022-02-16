@@ -535,8 +535,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                       )),
                                 ),
                                 Container(
-                                  decoration: BoxDecoration(
-
+                                  decoration: BoxDecoration (
                                       borderRadius: BorderRadius.circular(3),
                                       border: Border.all(
                                         color: TextColor,
@@ -729,6 +728,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                 Container(
                                   child: Text(""),
                                 ) :
+
                                 Container(
                                   margin: EdgeInsets.only(top: 10),
                                   padding: EdgeInsets.all(3),
@@ -806,7 +806,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                             width: 170,
                                                                             child: Text(
                                                                               items[index]["BankName"],
-                                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),
                                                                               textAlign: TextAlign.left,
                                                                             ),
                                                                           ),
@@ -831,7 +831,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                             width: 185,
                                                                             child: Text(
                                                                               items[index]["BankName"],
-                                                                              style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                                              style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),
                                                                               textAlign: TextAlign.left,
                                                                             ),
                                                                           ),
@@ -1002,7 +1002,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                     Row(
                                                       mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
-                                                        Text(
+                                                        items[index]["TransactionType"] == "IMPS_VERIFY" ? Text(
+                                                          "A/C VERIFY",
+                                                          style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
+                                                          textAlign: TextAlign.end,
+                                                        ) :Text(
                                                           items[index]["TransactionType"],
                                                           style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
                                                           textAlign: TextAlign.end,

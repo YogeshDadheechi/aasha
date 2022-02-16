@@ -22,7 +22,6 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 
 class walletPay extends StatefulWidget {
   const walletPay({Key key}) : super(key: key);
-
   @override
   _walletPayState createState() => _walletPayState();
 }
@@ -71,8 +70,6 @@ class _walletPayState extends State<walletPay> {
       userId = userid;
     });
   }
-
-
 
   void walletdialog() {
     showDialog(
@@ -180,8 +177,6 @@ class _walletPayState extends State<walletPay> {
       "InternetTYPE": abi3,
       "value1": key1,
       "value2": iv1,
-
-
     });
     final http.Response response = await http.post(
       uri,
@@ -390,7 +385,6 @@ class _walletPayState extends State<walletPay> {
               ),
 
             ),
-
             MainButtonSecodn(
                 onPressed: btnclick == false ? null : () async{
 

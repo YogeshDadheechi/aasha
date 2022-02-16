@@ -42,6 +42,8 @@ class _NumberRegisterState extends State<NumberRegister> {
 
   }
 
+
+
   Future<void> sendotp(String num, String name) async {
 
 
@@ -199,8 +201,6 @@ class _NumberRegisterState extends State<NumberRegister> {
     }
   }
 
-
-
   TextEditingController remname = TextEditingController();
 
   TextEditingController ot1 = TextEditingController();
@@ -217,7 +217,6 @@ class _NumberRegisterState extends State<NumberRegister> {
 
   @override
   Widget build(BuildContext context) {
-
     TextStyle style = TextStyle(color: TextColor, fontSize: 16);
     TextStyle labelStyle = TextStyle(
       color: PrimaryColor,

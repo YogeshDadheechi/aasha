@@ -97,7 +97,6 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
     });
   }
 
-
   TextEditingController amountController = TextEditingController();
 
   var upistatus;
@@ -491,11 +490,6 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                       ChargeInfoText(
                         text: getTranslated(context, 'Debit Card Above'),
                         text3:debitabove == null ? DoteLoader():Text("% "+debitabove.toString()),
-                      ),
-                      SizedBox(height: 5,),
-                      ChargeInfoText(
-                        text:getTranslated(context, 'Prepaid Card'),
-                        text3:prepaidupto == null ? DoteLoader():Text("% "+prepaidupto.toString()),
                       ),
                       SizedBox(height: 5,),
                       ChargeInfoText(

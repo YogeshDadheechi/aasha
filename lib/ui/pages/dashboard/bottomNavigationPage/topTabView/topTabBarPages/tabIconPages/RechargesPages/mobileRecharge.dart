@@ -1090,6 +1090,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         });
 
   }
+
   void statedialog(){
     showDialog(
         barrierDismissible: false,
@@ -1521,6 +1522,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                               controller: controller,
                                               keyboardType: TextInputType.number,
                                               onChanged: (String value) async {
+
                                                 if (value.length == 10) {
 
                                                   setState(() {
@@ -1530,12 +1532,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                     isbuttondis = true;
                                                     tabHeight = MediaQuery.of(context).size.height / 1;
                                                   });
-                                                  FocusScopeNode currentFocus =
-                                                  FocusScope.of(context);
+
+                                                  FocusScopeNode currentFocus = FocusScope.of(context);
                                                   currentFocus.unfocus();
                                                   Checkcircle(controller.text);
 
                                                 } else if (value.length == 0) {
+
                                                   setState(() {
                                                     amntcontroller.clear();
                                                     _isvisible = false;

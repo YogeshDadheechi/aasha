@@ -332,6 +332,10 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
             children: [
               Container(
                 decoration: BoxDecoration(
+                  border: Border.all(
+                    width: .5,
+                    color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red.withOpacity(0.5)
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: PrimaryColor.withOpacity(0.08),
@@ -433,7 +437,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -453,7 +457,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
@@ -485,29 +489,27 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                                 secondText: recentTenList[index]["Description"],
                               ),
                               Container(
-                                height: 1,
+                                height: 0.5,
                                 color: PrimaryColor.withOpacity(0.1),
-                              ),
-                              CustomerInfo1(
-                                firstText:getTranslated(context, 'Date'),
-                                secondText: recentTenList[index]["Date"],
                               ),
                               Container(
-                                height: 1,
-                                color: PrimaryColor.withOpacity(0.1),
-                              )
+                                child: CustomerInfo1(
+                                  firstText:getTranslated(context, 'Date'),
+                                  secondText: recentTenList[index]["Date"],
+                                ),
+                              ),
+
 
                             ],
                           ),
                         ),
                         Container(
-                          height: 1,
-                          color: PrimaryColor.withOpacity(0.1),
+                          height: 3,
+                          color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-
                             Expanded(
                               child: Container(
                                 margin: EdgeInsets.only(bottom: 5),
@@ -543,7 +545,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -564,24 +566,21 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
                                 color: Colors.black12,
                               ),
                             ),
-
                             recentTenList[index]["Cr"] == 0.00 && recentTenList[index]["Dr"] == 0.00 ?
-
                              Text("") : Expanded(
                                 child: Container(
                                 alignment: Alignment.center,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    recentTenList[index]["Dr"] == 0.00 ? Text(
-                                      getTranslated(context, 'Credit')+
+                                    recentTenList[index]["Dr"] == 0.00 ? Text(getTranslated(context, 'Credit')+
                                       " \u{20B9}".toUpperCase(), style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,) : Text(getTranslated(context, 'Debit') + " \u{20B9}".toUpperCase(),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
                                     SizedBox(height: 1,),
                                     recentTenList[index]["Dr"] ==  0.00 ?Text("\u{20B9} " + recentTenList[index]["Cr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,) : Text("\u{20B9} " + recentTenList[index]["Dr"].toString() , style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
@@ -600,7 +599,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
                 ),
               ),
               SizedBox(
-                height: 10,
+                height: 1,
               )
             ],
           );
@@ -712,6 +711,10 @@ bool tttF = false;
             children: [
               Container(
                 decoration: BoxDecoration(
+                  border: Border.all(
+                      width: .5,
+                      color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red.withOpacity(0.5)
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: PrimaryColor.withOpacity(0.08),
@@ -814,7 +817,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -835,7 +838,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
@@ -873,18 +876,15 @@ bool tttF = false;
                                 firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
-                              Container(
-                                height: 1,
-                                color: PrimaryColor.withOpacity(0.1),
-                              ),
+
 
                             ],
                           ),
                         ),
 
                         Container(
-                          height: 1,
-                          color: PrimaryColor.withOpacity(0.1),
+                          height: 3,
+                          color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -924,7 +924,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -946,7 +946,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
@@ -982,7 +982,7 @@ bool tttF = false;
                 ),
               ),
               SizedBox(
-                height: 10,
+                height: 1,
               )
             ],
           );
@@ -1090,6 +1090,10 @@ bool tttF = false;
             children: [
               Container(
                 decoration: BoxDecoration(
+                  border: Border.all(
+                      width: .5,
+                      color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red.withOpacity(0.5)
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: PrimaryColor.withOpacity(0.08),
@@ -1192,7 +1196,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -1213,7 +1217,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
@@ -1251,18 +1255,14 @@ bool tttF = false;
                                 firstText: getTranslated(context, 'Date'),
                                 secondText: recentTenList[index]["Date"],
                               ),
-                              Container(
-                                height: 1,
-                                color: PrimaryColor.withOpacity(0.1),
-                              ),
 
                             ],
                           ),
                         ),
 
                         Container(
-                          height: 1,
-                          color: PrimaryColor.withOpacity(0.1),
+                          height: 3,
+                          color: recentTenList[index]["Dr"] == 0.00 ? Colors.green : Colors.red,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1302,7 +1302,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 28,
                               child: Container(
                                 width: 2,
@@ -1324,7 +1324,7 @@ bool tttF = false;
                               ),
                             ),
                             SizedBox(
-                              width: 2,
+                              width: 1,
                               height: 25,
                               child: Container(
                                 width: 2,
@@ -1359,7 +1359,7 @@ bool tttF = false;
                 ),
               ),
               SizedBox(
-                height: 10,
+                height: 1,
               )
             ],
           );

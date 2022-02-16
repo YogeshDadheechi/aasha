@@ -483,7 +483,6 @@ class _permissionsState extends State<permissions> {
   var  aadad;
   String frmDate;
 
-
   @override
   void initState() {
     // TODO: implement initState

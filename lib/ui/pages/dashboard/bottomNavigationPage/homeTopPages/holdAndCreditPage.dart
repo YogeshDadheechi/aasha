@@ -801,7 +801,7 @@ class CustomerInfo1 extends StatelessWidget {
               Text(firstText),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16,),
+                      style: TextStyle(fontSize: 14,),
                       textAlign: TextAlign.right))
             ],
           ),

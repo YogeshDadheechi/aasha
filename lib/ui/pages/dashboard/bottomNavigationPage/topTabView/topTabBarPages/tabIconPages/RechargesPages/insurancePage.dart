@@ -30,10 +30,6 @@ class insurancePage extends StatefulWidget {
   insurancestate createState() => insurancestate();
 }
 
-
-
-
-
 class insurancestate extends State<insurancePage> {
 
   bool textButton1 = false;
@@ -602,8 +598,6 @@ class insurancestate extends State<insurancePage> {
 
   }
 
-
-
   @override
   void initState() {
     // TODO: implement initState
@@ -658,7 +652,6 @@ class insurancestate extends State<insurancePage> {
                   SizedBox(
                     height: 10,
                   ),
-
                   Visibility(
                     visible: accntvisivility,
                     child:  Container(
@@ -701,7 +694,6 @@ class insurancestate extends State<insurancePage> {
                     visible:accntvisivility2 ,
                     child: SizedBox(
                     ),),
-
                   Container(
                     child: InputTextField(
                         controller: consumernumber,
@@ -792,14 +784,17 @@ class insurancestate extends State<insurancePage> {
                     onChange:(String val) {
 
                       if(val.length > 0){
+
                         setState(() {
                           btnvisible = true;
                         });
+
                       }else{
 
                         setState(() {
                           btnvisible = false;
                         });
+
                       }
                     },
                     validator: (value) {
@@ -813,10 +808,8 @@ class insurancestate extends State<insurancePage> {
                       onPressed: btnvisible == false ? null :() async{
 
                         setState(() {
-
                           _isloading = true;
                         });
-
 
                         final prefs = await SharedPreferences.getInstance();
                         var dd= IpHelper().getCurrentLocation();
@@ -837,7 +830,6 @@ class insurancestate extends State<insurancePage> {
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');
 
-
                         showDialog(
                             barrierDismissible: false,
                             context: context,
@@ -857,7 +849,6 @@ class insurancestate extends State<insurancePage> {
                                 buttonColor1: PrimaryColor,
                                 buttonColor: SecondaryColor,
                                 onpress2: (){
-
                                   Navigator.of(context).pop();
                                   insurancerechdetails(consumernumber.text,insuranceoptcode,amount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
                                 },
@@ -867,7 +858,6 @@ class insurancestate extends State<insurancePage> {
                                   });
                                   Navigator.of(context).pop();
                                 },
-
 
                               );
                             });
@@ -885,7 +875,6 @@ class insurancestate extends State<insurancePage> {
                         ],
                       )
                   ),
-
                   Visibility(
                     visible: custominfolay1,
                     child: Container(
@@ -956,7 +945,6 @@ class insurancestate extends State<insurancePage> {
                       ),
                     ),
                   )
-
                 ],
               ),
             ),

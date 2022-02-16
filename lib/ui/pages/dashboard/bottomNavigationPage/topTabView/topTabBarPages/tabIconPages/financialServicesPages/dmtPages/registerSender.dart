@@ -262,7 +262,6 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       var data = json.decode(response.body);
       var unqid = data["Message"];
 
-
       Navigator.push(context, MaterialPageRoute(builder: (context) =>
           DmtPay(
             name: name,
@@ -275,14 +274,10 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
           ),
       ),);
 
-
     } else {
-
-
       throw Exception('Failed to load data from internet');
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -441,14 +436,6 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                 ],
                               ),
                             ),
-                            /*Container(
-                            alignment: Alignment.centerLeft,
-                            margin: EdgeInsets.only(top: 10,left: 10, right: 10),
-                            child: Text(
-                              "Hi " + "Ramniwas",
-                              style: TextStyle(color: TextColor, fontSize: 16),
-                            ),
-                          ),*/
                             Container(
                               child: Column(
                                 children: [

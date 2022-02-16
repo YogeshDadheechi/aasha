@@ -780,8 +780,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ))),
                               ),
                               Container(
-                                margin: EdgeInsets.only(top: 5,),
-                                child: Text("\u{20B9} " + widget.amount,
+                                  margin: EdgeInsets.only(top: 5,),
+                                  child: Text("\u{20B9} " + widget.amount,
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 50,
@@ -976,10 +976,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                         ),
                                       ),
                                       SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Prepaid Card01'),textAlign: TextAlign.center,style: style,),
+                                      Text("International Card",textAlign: TextAlign.center,style: style,),
                                     ],
                                   ),
                                 ),
+
 
                                 Expanded(
                                   child: Column(
@@ -1100,7 +1101,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                         Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                           distributeramount: widget.amount,
                         )));
-
                       },
                       btnText: check ?getTranslated(context, 'Pay By UPI'):
                       check1 ?getTranslated(context, 'Pay By QR'):
@@ -1199,7 +1199,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     try {
       List<Placemark> p = await placemarkFromCoordinates(
           _currentPosition.latitude, _currentPosition.longitude);
-
       Placemark place = p[0];
 
       setState(() {
@@ -1209,9 +1208,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
-
-
 
     } catch (e) {
       print(e);

@@ -77,7 +77,7 @@ dependencies:
   printing: ^5.6.5
   cool_alert: ^1.1.0
   simple_wave: ^0.0.3
-
+  custom_switch: ^0.0.1
 
 
 

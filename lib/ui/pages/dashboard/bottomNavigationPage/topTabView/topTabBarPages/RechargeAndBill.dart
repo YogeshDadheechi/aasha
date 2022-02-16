@@ -22,6 +22,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/waterbillpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/IRCTC/irctcrailway.dart';
 import '../../../../../../ThemeColor/Color.dart';
+import '../../../Aadharorpanverfication.dart';
 import '../../HomePage.dart';
 import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
@@ -333,7 +334,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => IrctcRailway()));
+                            //Navigator.push(context, MaterialPageRoute(builder: (context) => aadhrpanverify()));
                           },
                           icon:image10,
                           colors: Colors.white,
@@ -480,9 +481,7 @@ class SvgIconWithCard extends StatelessWidget {
       elevation: 0,
       color: TextColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          5,
-        ),
+        borderRadius: BorderRadius.circular(5),
       ),
       child: FlatButton(
         splashColor: PrimaryColor,

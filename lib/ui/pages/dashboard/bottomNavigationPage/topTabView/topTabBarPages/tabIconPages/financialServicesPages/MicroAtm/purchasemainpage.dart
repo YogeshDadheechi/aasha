@@ -314,7 +314,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                           ),
                         ),
                       ),
-
                     ],
                   ),
                 ),
@@ -325,7 +324,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
-
                     maxLength: 12,
                     controller: amount,
                     obscureText: false,
@@ -368,8 +366,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                             backgroundColor:SecondaryColor ,
                             shadowColor:Colors.transparent,),
                             onPressed:btnclick == false ? null :()async{
-
-
 
                               var uuid = Uuid();
                               trnsidd = uuid.v1().substring(0, 16);
@@ -420,7 +416,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                       ),
                         ),
                       ),
-
                     ],
                   ),
                 ),
@@ -440,7 +435,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                       children: [
                         GestureDetector(
                           onTap: (){
-
                             Navigator.pushReplacement(
                                 context,
                               PageRouteBuilder(
@@ -448,7 +442,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                                 transitionDuration: Duration(seconds: 0),
                               ),
                             );
-
                           },
                           child: Container(
                             width: 100,
@@ -469,14 +462,10 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                         ),
                         GestureDetector(
                           onTap: (){
-
-                            Navigator.pushReplacement(
-                                context,
-                                PageRouteBuilder(
+                            Navigator.pushReplacement(context, PageRouteBuilder(
                                   pageBuilder: (context, animation1, animation2) => MatmMainPage(),
                                   transitionDuration: Duration(seconds: 0),
-                                ),
-                                );
+                                ),);
                           },
                           child: Container(
                             width: 70,
@@ -566,7 +555,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

@@ -12,7 +12,6 @@ import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
-
 class FundTransferRetailer extends StatefulWidget {
   const FundTransferRetailer({Key key}) : super(key: key);
 
@@ -2405,7 +2404,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         mdCreditDetails,userId1,pinNo1,transId1,keyencoded,viencoded);
 
   }
-
 
 }
 

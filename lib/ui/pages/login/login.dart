@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -114,21 +115,17 @@ class _State extends State<LoginPage> {
 
         });
 
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: message.toUpperCase(),
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){ Navigator.of(context).pop();},
-              );
-
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: message.toUpperCase(),
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
       }
 
 
@@ -158,20 +155,18 @@ class _State extends State<LoginPage> {
     } catch (e) {
       print(e);
       _isloading = false;
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return CustomDialog(
-              buttonText:getTranslated(context, 'ok'),
-              color: Colors.red,
-              description: "Service Error",
-              title: getTranslated(context, 'Warning'),
-              icon: Icons.cancel,
-              onpress: (){ Navigator.of(context).pop();},
-            );
 
-
-          });
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        type: CoolAlertType.error,
+        text: "Service Error",
+        title: getTranslated(context, 'Warning'),
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
+        onConfirmBtnTap: (){
+          Navigator.of(context).pop();},
+      );
     }
   }
 
@@ -287,20 +282,18 @@ class _State extends State<LoginPage> {
 
             });
 
-            showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return CustomDialog(
-                    buttonText:getTranslated(context, 'ok'),
-                    color: Colors.red,
-                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
-                    title: getTranslated(context, 'Warning'),
-                    icon: Icons.cancel,
-                    onpress: (){
-                      Navigator.of(context).pop();},
-                  );
 
-                });
+            CoolAlert.show(
+              backgroundColor: PrimaryColor.withOpacity(0.6),
+              context: context,
+              type: CoolAlertType.error,
+              text: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
+              title: getTranslated(context, 'Warning'),
+              confirmBtnText: 'OK',
+              confirmBtnColor: Colors.red,
+              onConfirmBtnTap: (){
+                Navigator.of(context).pop();},
+            );
           }
 
 
@@ -416,27 +409,24 @@ class _State extends State<LoginPage> {
 
                 } else if(kycvideostatus == "VideoKYCPENDING"){
 
-                  showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (BuildContext context) {
-                        return CustomDialog(
-                          buttonText:getTranslated(context, 'ok'),
-                          color: Colors.yellow[700],
-                          description: "Your Video Kyc is Pending. Contact to Admin.",
-                          title: "Pending",
-                          icon: Icons.watch_later_outlined,
-                          onpress: () {
-                            setState(() {
-                              _isloading = false;
-                            });
-                            final storage = new FlutterSecureStorage();
-                            storage.deleteAll();
-                            Navigator.of(context).pop();
-
-                          },
-                        );
+                  CoolAlert.show(
+                    backgroundColor: PrimaryColor.withOpacity(0.6),
+                    context: context,
+                    type: CoolAlertType.warning,
+                    text: "Your Video Kyc is Pending. Contact to Admin.",
+                    title: "Pending",
+                    confirmBtnText: 'OK',
+                    confirmBtnColor: Colors.yellow[700],
+                    onConfirmBtnTap: (){
+                      setState(() {
+                        _isloading = false;
                       });
+                      final storage = new FlutterSecureStorage();
+                      storage.deleteAll();
+                      Navigator.of(context).pop();
+
+                    },
+                  );
 
 
                 }else {
@@ -474,20 +464,18 @@ class _State extends State<LoginPage> {
 
             });
 
-            showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return CustomDialog(
-                    buttonText:getTranslated(context, 'ok'),
-                    color: Colors.red,
-                    description: "Contact to Admin. Please Check login status.",
-                    title: getTranslated(context, 'Warning'),
-                    icon: Icons.cancel,
-                    onpress: (){
-                      Navigator.of(context).pop();},
-                  );
 
-                });
+            CoolAlert.show(
+              backgroundColor: PrimaryColor.withOpacity(0.6),
+              context: context,
+              type: CoolAlertType.error,
+              text: "Contact to Admin. Please Check login status.",
+              title: getTranslated(context, 'Warning'),
+              confirmBtnText: 'OK',
+              confirmBtnColor: Colors.red,
+              onConfirmBtnTap: (){
+                Navigator.of(context).pop();},
+            );
           }
 
 
@@ -502,20 +490,18 @@ class _State extends State<LoginPage> {
 
           });
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: message.toUpperCase(),
-                  title: getTranslated(context, 'Warning'),
-                  icon: Icons.cancel,
-                  onpress: (){ Navigator.of(context).pop();},
-                );
 
-
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: message.toUpperCase(),
+            title: getTranslated(context, 'Warning'),
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
         }
       } else {
         _isloading = false;
@@ -787,40 +773,33 @@ class _State extends State<LoginPage> {
 
       if (status3 == "Success") {
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Forgot SuccessFully'),
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
-                },
-              );
-            });
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Forgot SuccessFully'),
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));},
+
+        );
 
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Something Went Wrong'),
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
 
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Something Went Wrong'),
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
       }
 
     } else {

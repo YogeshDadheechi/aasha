@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -161,37 +162,33 @@ class HospitalPagestate extends State<HospitalPage> {
 
         if(status == "Success"){
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.green,
-                  description: msz,
-                  title: status,
-                  icon: Icons.check_circle,
-                  onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HospitalPage()));},
-                );
-
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: msz,
+            title: status,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HospitalPage()));
+            },
+          );
 
         }else{
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: status,
-                  icon: Icons.cancel,
-                  onpress: (){
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HospitalPage()));},
-                );
-
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            title: status,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => HospitalPage()));
+            },
+          );
         }
 
 

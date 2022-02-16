@@ -1,4 +1,5 @@
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -203,41 +204,35 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
       if (status == "Success") {
         _isloading = false;
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
-                 /* _executeLogin(emailController.text, passwordController.text, context);
-                  Navigator.of(context).pop();*/
-                },
-              );
-            });
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));},
+
+        );
       } else {
         setState(() {
           _isloading = false;
         });
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: () {
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
       }
     } else {
       throw Exception('Failed');

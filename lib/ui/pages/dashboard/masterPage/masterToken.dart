@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -110,43 +111,37 @@ class _MasterTokenState extends State<MasterToken> {
 
 
       if (status == "Token Debited Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: status,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => MasterManinDashboard()));
-                },
-              );
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: status,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => MasterManinDashboard()));
+          },
+        );      } else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: status,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
             });
-      } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: status,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-                  });
-
-                  Navigator.of(context).pop();
-
-
-                },
-              );
-            });
+            Navigator.of(context).pop();
+          },
+        );
       }
     } else {
 

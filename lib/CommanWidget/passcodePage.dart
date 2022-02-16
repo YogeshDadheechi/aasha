@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart'as http;
@@ -133,23 +134,21 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
 
 
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Something Went Wrong'),
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-                    _isloading = false;
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Something Went Wrong'),
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
             });
+            Navigator.of(context).pop();},
+        );
       }
 
 

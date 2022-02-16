@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -433,22 +434,19 @@ class _AepsmainState extends State<Aepsmain> {
 
       if(status == "0"){
 
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: "For this transaction Video Verification is Required.",
-                title: "Required",
-                icon: Icons.check_circle,
-                onpress: () {
-                  _pickVideoFromCamera(agentid);
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "For this transaction Video Verification is Required.",
+          title: "Required",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            _pickVideoFromCamera(agentid);
+            Navigator.of(context).pop();
+          },
+        );
 
 
 
@@ -559,55 +557,39 @@ class _AepsmainState extends State<Aepsmain> {
 
         if (sts == "true") {
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.green,
-                  description: "Video uploaded Successfully.",
-                  title: sts,
-                  icon: Icons.check_circle,
-                  /*onpress: () => Navigator.of(context).pop(),*/
-                  onpress: () {
-
-                    if(pendingvideosts == true){
-
-                      setState(() {
-                        pendingvideosts = false;
-                      });
-
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
-
-
-                    }else{
-
-                      aepsresponsedialog();
-
-                    }
-
-
-
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: "Video uploaded Successfully.",
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              if(pendingvideosts == true){
+                setState(() {
+                  pendingvideosts = false;
+                });
+                Navigator.push(context, MaterialPageRoute(builder: (_) => Aepsmain()));
+              }else{
+                aepsresponsedialog();
+              }
+            },
+          );
         }else{
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.red,
-                  description: msz,
-                  title: sts,
-                  icon: Icons.warning,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                    aepsresponsedialog();
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();
+            },
+          );
 
         }
       } else {
@@ -663,26 +645,21 @@ class _AepsmainState extends State<Aepsmain> {
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status.toString(),
-                icon: Icons.cancel,
-                onpress: () {
-
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => Dashboard()));
-
-
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status.toString(),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => Dashboard()));
+          },
+        );
       }
 
 

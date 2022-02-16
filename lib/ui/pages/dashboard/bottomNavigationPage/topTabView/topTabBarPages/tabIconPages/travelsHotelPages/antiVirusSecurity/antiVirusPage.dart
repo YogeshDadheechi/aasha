@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -165,39 +166,35 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
       var msz = data1["Message"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description:msz,
-                title: status,
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AntiVirusSecurity()));
-                },
-              );
-            });
-      } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
 
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AntiVirusSecurity()));
+          },
+        );
+      } else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
             });
+            Navigator.of(context).pop();
+          },
+        );
       }
     }
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -325,35 +326,30 @@ class _RechargehistoryState extends State<Rechargehistory> {
       String alfa = data.replaceAll('"', '');
 
       if (alfa == "OK") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description:"Heavy Request Success!!",
-                title: "OK",
-                icon: Icons.check_circle,
-                onpress: () => Navigator.of(context).pop(),
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Heavy Request Success!!",
+          title: "OK",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: () => Navigator.of(context).pop(),
 
-              );
-            });
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: "Heavy Request Failed!!",
-                title: "NOT OK",
-                icon: Icons.cancel,
-                onpress: () {
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: "Heavy Request Failed!!",
+          title: "NOT OK",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
       }
 
 

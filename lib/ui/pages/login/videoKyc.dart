@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:io' as Io;
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -244,41 +245,34 @@ class _VideoKycState extends State<VideoKyc> {
         var msz = dataa["msg"];
 
         if (sts == "Success") {
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.green,
-                  description: "video upload SuccessFully",
-                  title: sts,
-                  icon: Icons.check_circle,
-                  /*onpress: () => Navigator.of(context).pop(),*/
-                  onpress: () {
 
-                    Navigator.pushReplacement(context,
-                        MaterialPageRoute(builder: (context) => Dashboard()));
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: "video upload SuccessFully",
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => Dashboard()));},
+
+          );
         }else{
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.red,
-                  description: msz,
-                  title: sts,
-                  icon: Icons.warning,
-                  /*onpress: () => Navigator.of(context).pop(),*/
-                  onpress: () {
 
-                    Navigator.of(context).pop();
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
 
         }
       } else {
@@ -332,41 +326,34 @@ class _VideoKycState extends State<VideoKyc> {
         var msz = dataa["msg"];
 
         if (sts == "Success") {
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.green,
-                  description: "video upload SuccessFully",
-                  title: sts,
-                  icon: Icons.check_circle,
-                  /*onpress: () => Navigator.of(context).pop(),*/
-                  onpress: () {
 
-                    Navigator.pushReplacement(context,
-                        MaterialPageRoute(builder: (context) => Dashboard()));
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: "video upload SuccessFully",
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => Dashboard()));},
+
+          );
         }else{
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText: "ok",
-                  color: Colors.red,
-                  description: msz,
-                  title: sts,
-                  icon: Icons.warning,
-                  /*onpress: () => Navigator.of(context).pop(),*/
-                  onpress: () {
 
-                    Navigator.of(context).pop();
-                  },
-                );
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: msz,
+            title: sts,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
 
         }
       } else {

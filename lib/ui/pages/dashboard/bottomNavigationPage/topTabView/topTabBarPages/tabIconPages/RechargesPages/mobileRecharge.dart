@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
@@ -22,10 +21,10 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:simple_wave/simple_wave.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:wave_slider/wave_slider.dart';
 
 import '../../../../../dashboard.dart';
 import 'package:http/http.dart' as http;
@@ -840,7 +839,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       print(response);
 
       if (response.statusCode == 200) {
-        _isloading4 = false;
+        setState(() {
+          _isloading4 = false;
+        });
         var data = json.decode(response.body);
         status = data["Response"];
         msz = data["Message"];
@@ -852,14 +853,15 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
             context: context,
             type: CoolAlertType.success,
             text: msz,
+            title: status,
             confirmBtnText: 'OK',
             confirmBtnColor: Colors.green,
             onConfirmBtnTap: (){
               Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => Dashboard()));},
-
+                      builder: (context) => Dashboard()));
+              },
           );
         } else {
 
@@ -868,10 +870,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
             context: context,
             type: CoolAlertType.error,
             text: msz,
+            title: status,
             confirmBtnText: 'OK',
             confirmBtnColor: Colors.red,
             onConfirmBtnTap: (){
-              Navigator.of(context).pop();},
+              Navigator.of(context).pop();
+
+              },
           );
         }
       } else {
@@ -1259,7 +1264,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         });
 
   }
-
+  double _dragPercentage = 0;
   @override
   void initState() {
     // TODO: implement initState
@@ -1281,8 +1286,16 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     _tabController.dispose();
     super.dispose();
   }
+  final List<Color> colors = [
+    Colors.red[900],
+    Colors.green[900],
+    Colors.blue[900],
+    Colors.brown[900]
+  ];
 
+  final List<int> duration = [900, 700, 600, 800, 500];
   @override
+
   void _handleTabIndex() {
     if (_tabController.index == 1) {
       if (planlist.length == 0) {
@@ -1899,27 +1912,32 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
                                                                             },
                                                                             child: Container(
-                                                                                padding: EdgeInsets.only(left: 10),
+                                                                                padding: EdgeInsets.only(left: 5),
                                                                                 child: Text(" 5 Recent Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
-                                                                        SizedBox(
-                                                                          height: 5,
-                                                                        ),
                                                                         Visibility(
                                                                           visible: recentHistoryVisible,
                                                                           child: Container(
                                                                             margin: EdgeInsets.only(left:12,),
-                                                                            height:1,
-                                                                            width: 135,
-                                                                              child:SimpleWaveWidget(
-                                                                                amplitude: 1.5,
-                                                                                waveColor: SecondaryColor,
-                                                                                waveHeight: 1,
-                                                                                numberOfWave: 10,
-                                                                                waveMilliseconds: 1000,
-                                                                                waveWidth: 135,
-                                                                              ),
+                                                                            child:  Column(
+                                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                                              children: <Widget>[
+                                                                                WaveSlider(
+                                                                                  displayTrackball: false,
+                                                                                  onChanged: (double dragUpdate) {
+                                                                                    setState(() {
+                                                                                      _dragPercentage = dragUpdate *
+                                                                                          100; // dragUpdate is a fractional value between 0 and 1
+                                                                                    });
+                                                                                  },
+                                                                                ),
+                                                                              ],
+                                                                            ),
                                                                           ),
-                                                                        )
+                                                                        ),
+                                                                        SizedBox(
+                                                                          height: 10,
+                                                                        ),
+                                                                        
                                                                       ],
                                                                     ),
                                                                     Column(
@@ -1952,16 +1970,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                           visible: recentPlanVisible,
                                                                           child: Container(
                                                                             margin: EdgeInsets.only(right:10,),
-                                                                            height:1,
-                                                                            width: 120,
-                                                                            child:SimpleWaveWidget(
-                                                                              amplitude: 1.5,
-                                                                              waveColor: SecondaryColor,
-                                                                              waveHeight: 1,
-                                                                              numberOfWave: 10,
-                                                                              waveMilliseconds: 1000,
-                                                                              waveWidth: 120,
-                                                                            ),
+                                                                            height:5,
+                                                                            width: 120,/*MusicVisualizer(
+                                                                              barCount: 30,
+                                                                              colors: colors,
+                                                                              duration: duration,
+                                                                            )*/
                                                                           ),
                                                                         ),
 
@@ -2002,14 +2016,16 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                 child: Text(""),
                                                               );
                                                             } else {
-                                                              return Container(
-                                                                margin: EdgeInsets.only(top: 10),
+                                                              return
+                                                                Container(
+                                                                margin: EdgeInsets.only(top: 5),
                                                                 padding: EdgeInsets.all(1),
                                                                 decoration: BoxDecoration(
-                                                                  border: Border.all(width: 1,color: PrimaryColor.withOpacity(0.4),),
+                                                                  color: SecondaryColor.withOpacity(0.04),
+                                                                  border: Border.all(width: 1,color: SecondaryColor.withOpacity(0.09),),
                                                                   boxShadow: [
                                                                     BoxShadow(
-                                                                      color: PrimaryColor.withOpacity(0.08),
+                                                                      color: Colors.white38,
                                                                       blurRadius: 0.5,
                                                                       spreadRadius: 0,
                                                                       offset: Offset(0.0, .0), // shadow direction: bottom right
@@ -2017,7 +2033,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                   ],
                                                                 ),
                                                                 child: Container(
-                                                                  color:Colors.white,
                                                                   child:Container(
                                                                         child: Container(
                                                                           child: Column(
@@ -2042,7 +2057,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                                               Row(
                                                                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                                                                 children: [
-                                                                                                  items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.white,size: 32,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.white,size: 32,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.white,size: 32,) : Container(child: Icon(Icons.replay_circle_filled,color: Colors.white,size: 32,)),
+                                                                                                  items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.white,size: 32,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.white,size: 32,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.white,size: 32,) : Container(child: Icon(Icons.replay_circle_filled,color: Colors.white,size: 40,)),
 
                                                                                                 ],
                                                                                               ),

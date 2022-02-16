@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -154,24 +155,17 @@ class _DashboardState extends State<DealermaninDashboard> {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
 
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return WillPopScope(
-              onWillPop: () async => false,
-              child: CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: "Your Session Time Is Expire So Login Again",
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){
-                  /*Navigator.of(context).pop();*/
-                  SystemNavigator.pop();
-                },
-              ),
-            );
-          });
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        type: CoolAlertType.error,
+        text: "Your Session Time Is Expire So Login Again",
+        title: getTranslated(context, 'Warning'),
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
+        onConfirmBtnTap: (){
+          SystemNavigator.pop();},
+      );
     }else{
 
     }

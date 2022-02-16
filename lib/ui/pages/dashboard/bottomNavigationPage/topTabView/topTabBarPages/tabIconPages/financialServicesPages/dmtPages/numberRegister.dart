@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -86,20 +87,18 @@ class _NumberRegisterState extends State<NumberRegister> {
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz.toUpperCase(),
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){ Navigator.of(context).pop();},
-              );
-
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz.toUpperCase(),
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
 
       }
 
@@ -153,41 +152,35 @@ class _NumberRegisterState extends State<NumberRegister> {
 
       if(result == "0"){
 
-
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: "Register Successfully!!",
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));
-
-                  },
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Register Successfully!!",
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MoneyTransferPage()));
+          },
+        );
 
       }else{
 
         var msz = data["ADDINFO"];
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz.toUpperCase(),
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){ Navigator.of(context).pop();},
-              );
 
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz.toUpperCase(),
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
 
       }
 

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -79,20 +80,17 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
       });
 
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return CustomDialog(
-              buttonText:getTranslated(context, 'ok'),
-              color: Colors.red,
-              description: "Invalid OTP",
-              title: getTranslated(context, 'Warning'),
-              icon: Icons.cancel,
-              onpress: (){ Navigator.of(context).pop();},
-            );
-
-
-          });
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        type: CoolAlertType.error,
+        text: "Invalid OTP",
+        title: getTranslated(context, 'Warning'),
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
+        onConfirmBtnTap: (){
+          Navigator.of(context).pop();},
+      );
     }
   }
 
@@ -201,20 +199,17 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
             });
 
-            showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return CustomDialog(
-                    buttonText:getTranslated(context, 'ok'),
-                    color: Colors.red,
-                    description: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
-                    title: getTranslated(context, 'Warning'),
-                    icon: Icons.cancel,
-                    onpress: (){
-                      Navigator.of(context).pop();},
-                  );
-
-                });
+            CoolAlert.show(
+              backgroundColor: PrimaryColor.withOpacity(0.6),
+              context: context,
+              type: CoolAlertType.error,
+              text: loginsts==null ?getTranslated(context, 'Something Went Wrong'):loginsts,
+              title: getTranslated(context, 'Warning'),
+              confirmBtnText: 'OK',
+              confirmBtnColor: Colors.red,
+              onConfirmBtnTap: (){
+                Navigator.of(context).pop();},
+            );
           }
 
 
@@ -229,20 +224,17 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
           });
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: message.toUpperCase(),
-                  title: getTranslated(context, 'Warning'),
-                  icon: Icons.cancel,
-                  onpress: (){ Navigator.of(context).pop();},
-                );
-
-
-              });
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: message.toUpperCase(),
+            title: getTranslated(context, 'Warning'),
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
 
         }
       } else {

@@ -1,3 +1,4 @@
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -130,43 +131,40 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
       if(result == "0"){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Beneficiary Add Successfully'),
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                onpress: (){
-                  Navigator.pushReplacement(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
-                      transitionDuration: Duration(seconds: 0),
-                    ),);
-              });
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Beneficiary Add Successfully'),
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+                transitionDuration: Duration(seconds: 0),
+              ),);
+          },
+        );
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: result,
-                icon: Icons.cancel,
-                onpress: () {
-                  Navigator.of(context).pop();
-                }
-              );
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: result,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
       }
 
     } else {
@@ -217,21 +215,18 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: addinfo,
-                  title: result,
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
-
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: addinfo,
+          title: result,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
 
       }
 
@@ -356,21 +351,19 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
         });
 
         var msz = addinfo["status"];
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: getTranslated(context, 'Failed'),
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
       }
 
     } else {
@@ -437,27 +430,25 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
             namecontroller.text = bename;
           });
 
-          showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.green,
-                  description: "Account Verify Successfully",
-                  title: getTranslated(context, 'Success'),
-                  icon: Icons.check_circle,
-                  onpress: (){
-                    setState(() {
-                      _isloading = false;
-                      verifybtn = false;
-                      addaccbtn = true;
-                      verfybtnnn = false;
-                      reverifybtn = false;
-                    });
-                    Navigator.of(context).pop();},
-                );
-
-              });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Account Verify Successfully",
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
+              verifybtn = false;
+              addaccbtn = true;
+              verfybtnnn = false;
+              reverifybtn = false;
+            });
+            Navigator.of(context).pop();
+          },
+        );
 
 
 
@@ -466,21 +457,19 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
       }else{
 
         var msz = addinfo["status"];
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                  buttonText:getTranslated(context, 'ok'),
-                  color: Colors.red,
-                  description: msz,
-                  title: result,
-                  icon: Icons.cancel,
-                  onpress: () {
-                    Navigator.of(context).pop();
-                  }
-              );
 
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: result,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
       }
 
     } else {

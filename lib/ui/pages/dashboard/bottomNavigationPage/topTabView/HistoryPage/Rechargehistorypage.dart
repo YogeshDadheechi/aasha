@@ -1417,6 +1417,9 @@ class _RechargehistoryState extends State<Rechargehistory> {
                               DateTime tempDate1 = DateTime.parse(items[index]["Reqesttime"].toString());
                               String dattee = DateFormat.yMMMd().add_jm().format(tempDate1);
 
+                              String dattee2 = DateFormat.yMd().format(tempDate1);
+
+
                               return Container(
                               margin: EdgeInsets.only(top: 10),
                               padding: EdgeInsets.all(3),
@@ -1611,11 +1614,11 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
                                                       toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
+
                                                       String numberr = items[index]["Recharge_number"].toString();
                                                       String idno = items[index]["Idno"].toString();
 
-
-                                                      trackrefrechargehistory(frmDate,toDate,numberr,idno);
+                                                      trackrefrechargehistory(dattee2,toDate,numberr,idno);
 
                                                       //Navigator.push(context, MaterialPageRoute(builder: (context) => Trackpaymentrefund(frmdt: frmDate,todate: toDate,number: numberr,idno: idno,)));
 
@@ -1655,7 +1658,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       String idno = items[index]["Status"].toString();
 
 
-                                                      trackrefrechargehistory(frmDate,toDate,numberr,idno.replaceFirst("Rf-", ""));
+                                                      trackrefrechargehistory(dattee2,toDate,numberr,idno.replaceFirst("Rf-", ""));
 
                                                       //Navigator.push(context, MaterialPageRoute(builder: (context) => Trackpaymentrefund(frmdt: frmDate,todate: toDate,number: numberr,idno: idno,)));
 

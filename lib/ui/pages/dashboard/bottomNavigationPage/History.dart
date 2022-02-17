@@ -275,13 +275,10 @@ class _HistoryState extends State<History> {
                                   color2: check2 ? Colors.green : Colors.black38,
                                   color3:
                                   check2 ? Colors.green : Colors.transparent,
-                                  widget:Container(
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Colors.orange,
-                                      ),
-
-                                      child: Center(child: Text("\u{20B9}",style: TextStyle(fontSize: 28,color: TextColor ),)))
+                                  widget:Image.asset(
+                                    'assets/pngImages/mobile-phone.png',
+                                    height: 35,
+                                  ),
                               ),
                             ),
                             SizedBox(
@@ -320,10 +317,9 @@ class _HistoryState extends State<History> {
                                       right: 0,
                                       top: -2,
                                       bottom: 0,
-                                      child: Icon(
-                                        Icons.flaky,
-                                        color: Colors.blueAccent,
-                                        size: 32,
+                                      child: Image.asset(
+                                        'assets/pngImages/money-transfer.png',
+                                        height: 35,
                                       ),
                                     )],
                                   )),
@@ -332,7 +328,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              getTranslated(context, 'IMPS') ,
+                              "IMPS/NEFT" ,
                               style: style,
                             ),
                           ],
@@ -356,7 +352,7 @@ class _HistoryState extends State<History> {
                                 color3:
                                 check ? Colors.green : Colors.transparent,
                                 widget: Image.asset(
-                                  'assets/pngImages/book.png',
+                                  'assets/pngImages/Aeps.png',
                                   height: 35,
                                 ),
                               ),
@@ -364,7 +360,7 @@ class _HistoryState extends State<History> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(getTranslated(context, 'AEPS'),
+                            Text("AEPS/AadharPay",
                               style: style,
                             ),
                           ],
@@ -395,7 +391,7 @@ class _HistoryState extends State<History> {
                                 color3:
                                 check3 ? Colors.green : Colors.transparent,
                                 widget: Image.asset(
-                                  'assets/pngImages/wallets.png',
+                                  'assets/pngImages/Pos.png',
                                   height: 35,
                                 ),
                               ),
@@ -435,7 +431,10 @@ class _HistoryState extends State<History> {
                                       right: 0,
                                       top: -2,
                                       bottom: 0,
-                                      child: Icon(Icons.downloading_sharp,size: 32,color: Colors.green,),
+                                      child: Image.asset(
+                                        'assets/pngImages/atm-machine.png',
+                                        height: 35,
+                                      ),
                                     ),
                                   ]),
                                 ),
@@ -478,11 +477,10 @@ class _HistoryState extends State<History> {
                                         right: 0,
                                         top: -2,
                                         bottom: 0,
-                                        child: Icon(
-                                          Icons.description,
-                                          color: Colors.orangeAccent,
-                                          size: 32,
-                                        )),
+                                        child: Image.asset(
+                                          'assets/pngImages/pancard.png',
+                                          height: 35,
+                                        ),),
                                   ])),
                             ),
                             SizedBox(
@@ -531,11 +529,10 @@ class _HistoryState extends State<History> {
                                           right: 0,
                                           top: -0,
                                           bottom: 0,
-                                          child: Icon(
-                                            Icons.supervised_user_circle_outlined,
-                                            color: Colors.orange,
-                                            size: 32,
-                                          )),
+                                          child: Image.asset(
+                                            'assets/pngImages/cashDeposit.png',
+                                            height: 35,
+                                          ),),
                                     ]),
                                   )),
                             ),
@@ -576,10 +573,9 @@ class _HistoryState extends State<History> {
                                         right: 0,
                                         top: -2,
                                         bottom: 0,
-                                        child: Icon(
-                                          Icons.add_task ,
-                                          color: Colors.red,
-                                          size: 32,
+                                        child:  Image.asset(
+                                          'assets/pngImages/Flight.png',
+                                          height: 35,
                                         ))
                                   ],
                                   )),
@@ -619,10 +615,9 @@ class _HistoryState extends State<History> {
                                         right: 0,
                                         top: -2,
                                         bottom: 0,
-                                        child: Icon(
-                                          Icons.account_balance_sharp,
-                                          color: Colors.brown,
-                                          size: 32,
+                                        child:  Image.asset(
+                                          'assets/pngImages/bus.png',
+                                          height: 35,
                                         ))
                                   ],
                                 ),
@@ -673,10 +668,9 @@ class _HistoryState extends State<History> {
                                           right: 0,
                                           top: -2,
                                           bottom: 0,
-                                          child: Icon(
-                                            Icons.data_saver_on,
-                                            size: 32,
-                                            color: Colors.green,
+                                          child:  Image.asset(
+                                            'assets/pngImages/hotel.png',
+                                            height: 35,
                                           ))
                                     ],
                                   )),
@@ -726,7 +720,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              "Poss Report",
+                              "Pos Wallet",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -804,7 +798,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? "Wallet Unload \n Report" : check1 ? getTranslated(context, 'IMPS')  : check2 ? getTranslated(context, 'Recharge')  : check3 ? getTranslated(context, 'M-Pos') : check4 ? getTranslated(context, 'Cash Deposit') : check5 ? getTranslated(context, 'Pan Card') : check6 ? getTranslated(context, 'mATM') : check7 ? getTranslated(context, 'Flight Booking') : check8 ? getTranslated(context, 'Bus') : check9 ? getTranslated(context, 'Hotel Booking') : check10 ? "Poss Report" : check ? getTranslated(context, 'AEPS') : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? "Wallet Unload \n Report" : check1 ? "IMPS/NEFT Report"  : check2 ? "Recharge History"  : check3 ? "M-Pos Report" : check4 ? "Cash Deposite Report" : check5 ? "Pancard Report" : check6 ? "mATM Report" : check7 ? "Flight Booking Report" : check8 ? "Bus Booking Report" : check9 ? "Hotel Booking Report" : check10 ? "Poss Report" : check ? "AEPS Report" : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

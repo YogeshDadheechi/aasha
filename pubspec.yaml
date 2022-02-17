@@ -78,7 +78,7 @@ dependencies:
   cool_alert: ^1.1.0
   simple_wave: ^0.0.3
   custom_switch: ^0.0.1
-
+  animated_text_kit: ^4.2.1
 
 dev_dependencies:
   flutter_test:

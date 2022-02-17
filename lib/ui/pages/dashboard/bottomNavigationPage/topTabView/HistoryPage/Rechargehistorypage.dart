@@ -1151,7 +1151,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                     }else if(val == "Pending"){
 
                                       setState(() {
-                                        statuss = "Pending";
+                                        statuss = "PENDING";
                                       });
                                     }else if(val == "Failed"){
 
@@ -1510,7 +1510,6 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                           children: [
 
                                                             Container(
-                                                              margin: EdgeInsets.only(right: 5),
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [

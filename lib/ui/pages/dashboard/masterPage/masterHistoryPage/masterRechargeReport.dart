@@ -217,7 +217,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
           });
         }else{
 
-          if(status == "FAILED" || status == "SUCCESS" || status == "Pending" || status == "ALL"){
+          if(status == "FAILED" || status == "SUCCESS" || status == "PENDING" || status == "ALL"){
 
             setState(() {
               present = 0;
@@ -391,7 +391,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                             }else if(val == "Pending"){
 
                                               setState(() {
-                                                statuss = "Pending";
+                                                statuss = "PENDING";
                                               });
                                             }else if(val == "Failed"){
 
@@ -761,7 +761,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
                                                       Row(
                                                         mainAxisAlignment: MainAxisAlignment.end,
                                                         children: [
-                                                          items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/Check-Bal.png', height:16,width: 16,),
+                                                          items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["Status"] == "PENDING" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Image.asset('assets/pngImages/Check-Bal.png', height:16,width: 16,),
 
                                                           Padding(
                                                             padding: const EdgeInsets.only(left: 3),

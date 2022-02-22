@@ -20,35 +20,6 @@ class AppLoginButton extends StatefulWidget {
 
 class _AppLoginButtonState extends State<AppLoginButton> {
 
-  Future<void> generatesig(String signature) async {
-
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/App_Signiture_WebsiteUpdate", {
-      "appSignitureencript": signature,
-    });
-    final http.Response response = await http.post(
-      uri,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer',
-      },
-    );
-    print(response);
-
-    if (response.statusCode == 200) {
-      var data = json.decode(response.body);
-
-      setState(() {
-        Navigator.push(context, MaterialPageRoute(builder: (context) => LoginPage()));
-      });
-
-
-    } else {
-
-      throw Exception('Failed');
-    }
-
-
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +31,7 @@ class _AppLoginButtonState extends State<AppLoginButton> {
             // ignore: deprecated_member_use
             child: MainButton(btnText: getTranslated(context, 'Login'),color: SecondaryColor,
               onPressed: () async {
-              /*Navigator.push(context, MaterialPageRoute(builder: (_) => LoginPage()));*/
-
-              final signature = await SmsAutoFill().getAppSignature;
-              generatesig(signature);
+                Navigator.push(context, MaterialPageRoute(builder: (context) => LoginPage()));
 
             },),
           ),

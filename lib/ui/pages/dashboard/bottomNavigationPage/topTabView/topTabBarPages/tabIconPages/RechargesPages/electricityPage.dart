@@ -18,7 +18,6 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:simple_wave/simple_wave.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../../dashboard.dart';
@@ -1536,14 +1535,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 margin: EdgeInsets.only(left:12,),
                                 height:1,
                                 width: 135,
-                                child:SimpleWaveWidget(
-                                  amplitude: 1.5,
-                                  waveColor: SecondaryColor,
-                                  waveHeight: 1,
-                                  numberOfWave: 10,
-                                  waveMilliseconds: 1000,
-                                  waveWidth: 135,
-                                ),
                               )
                             ],
                           ),

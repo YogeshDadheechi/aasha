@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -313,43 +314,36 @@ class _ProfileState extends State<Profile> {
       var  msz = data["Message"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: msz,
-                title: status,
-                icon: Icons.check_circle,
-                /* onpress: () => Navigator.of(context).pop(),*/
-                onpress: (){
-                  Navigator.maybePop(context);
-                  setState(() {
-                    remProfile();
-                  });
 
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: msz,
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  });
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
       }
     } else {
 
@@ -670,44 +664,36 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
 
       }
     } else {
@@ -759,44 +745,36 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
 
       }
     } else {
@@ -849,44 +827,36 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
 
       }
     } else {
@@ -938,44 +908,36 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
 
       }
     } else {
@@ -1027,44 +989,37 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+
+          },
+        );
 
       }
     } else {
@@ -1117,44 +1072,36 @@ class _ProfileState extends State<Profile> {
 
 
       if (sts == "Image Updated Successfully.") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: sts,
-                title: getTranslated(context, 'Success'),
-                icon: Icons.check_circle,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
-
-                  Navigator.maybePop(context);
-
-                  setState(() {
-                    remProfile();
-                  });
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              remProfile();
             });
+          },
+        );
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: sts,
-                title: getTranslated(context, 'Failed'),
-                icon: Icons.cancel,
-                /*onpress: () => Navigator.of(context).pop(),*/
-                onpress: () {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
 
       }
     } else {

@@ -166,7 +166,24 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
 
-
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return WillPopScope(
+              onWillPop: () async => false,
+              child: CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Your Session Time Is Expire So Login Again",
+                title: getTranslated(context, 'Warning'),
+                icon: Icons.cancel,
+                onpress: (){
+                  /*Navigator.of(context).pop();*/
+                  SystemNavigator.pop();
+                },
+              ),
+            );
+          });
     }else{
 
     }
@@ -386,6 +403,28 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
               }else if(kycvideostatus == "VideoKYCPENDING"){
 
+                showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (BuildContext context) {
+                      return WillPopScope(
+                        onWillPop: () async => false,
+                        child: CustomDialog(
+                          buttonText:"Log out",
+                          color: Colors.yellow[700],
+                          description: "Your Video Kyc is Pending. Contact to Admin.",
+                          title: "Pending",
+                          icon: Icons.watch_later_outlined,
+                          onpress: () {
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(builder: (context) => LoginPage()));
+                          },
+                        ),
+                      );
+                    });
 
 
               }else{

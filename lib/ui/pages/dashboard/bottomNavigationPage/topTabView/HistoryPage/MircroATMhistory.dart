@@ -1,6 +1,8 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'dart:convert';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -472,10 +474,10 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                           width: 40,
                                           height: 40,
                                           decoration: BoxDecoration(
-                                              border: Border.all(width: 2,color: SecondaryColor),
+                                              border: Border.all(width: 1,color: Colors.white),
                                               borderRadius: BorderRadius.circular(3)
                                           ),
-                                          margin: EdgeInsets.only(left: 5),
+                                          margin: EdgeInsets.only(left: 10),
                                           child: TextButton(
 
                                             onPressed: (){
@@ -495,10 +497,10 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                               width: 40,
                                               height: 40,
                                               decoration: BoxDecoration(
-                                                  border: Border.all(width: 2,color: SecondaryColor),
+                                                  border: Border.all(width: 1,color: Colors.white),
                                                   borderRadius: BorderRadius.circular(3)
                                               ),
-                                              margin: EdgeInsets.only(left: 5),
+                                              margin: EdgeInsets.only(left: 10),
                                               child: TextButton(
                                                   onPressed: (){
 
@@ -611,7 +613,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                     Container(
                                       margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
-                                      width: 50,
+                                      width: 60,
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
@@ -654,13 +656,37 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                   ),
                   content: originalItems.length == 0 ? Container(
                     margin: EdgeInsets.only(top: 20,left: 10,right: 10),
-                    child: Center(
-                      child: Text(getTranslated(context, 'No Data') ,style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold
-                      ),),
+                    child: Container(
+                        margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                        child: Center(
+                          child: AnimatedTextKit(
+                            isRepeatingAnimation: false,
+                            animatedTexts: [
+
+                              TypewriterAnimatedText(
+                                '------',
+                                textStyle: const TextStyle(
+                                  fontSize: 52.0,
+                                  color: SecondaryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                cursor: "",
+                                speed: const Duration(milliseconds: 1000),
+                              ),
+                              TypewriterAnimatedText(
+                                'No Data Found!',
+                                textStyle: const TextStyle(
+                                  fontSize: 32.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                speed: const Duration(milliseconds: 1),
+                              ),
+
+                            ],
+                          ),
+                        )
                     ),
-                  ):Column(
+                  ): Column(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -671,59 +697,55 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                         scrollDirection: Axis.vertical,
                         itemCount: (present <= originalItems.length) ? items.length + 1 : items.length,
                         itemBuilder: (BuildContext context, int index) {
-                          return (index == items.length ) ?
-                          originalItems.length > 20 ? Container(
-                            child: MainButton(
-                             btnText: getTranslated(context, 'Load More'),
-                              color: SecondaryColor,
-                              onPressed: () {
-                                setState(() {
-                                  if((present + perPage )> originalItems.length) {
-                                    items.addAll(originalItems.getRange(present, originalItems.length));
-                                  } else {
-                                    items.addAll(
-                                        originalItems.getRange(present, present + perPage));
-                                  }
-                                  present = present + perPage;
-                                });
-                              },
-                            ),
-                          ) : Container(
-                            child: Text(""),
-                          )
-                              :
-                          ExpansionTile(
-                            tilePadding: EdgeInsets.zero,
-                            childrenPadding: EdgeInsets.zero,
-                            textColor: Colors.black,
-                            title: Container(
+                          if(index == items.length){
+                            return  originalItems.length > 20 ? Container(
+                              margin: EdgeInsets.only(top: 20),
+                              color:SecondaryColor,
+                              child: FlatButton(
+                                child: Text(getTranslated(context, 'Load More'),style: TextStyle(color: TextColor),),
+                                onPressed: () {
+                                  setState(() {
+                                    if((present + perPage )> originalItems.length) {
+                                      items.addAll(originalItems.getRange(present, originalItems.length));
+                                    } else {
+                                      items.addAll(originalItems.getRange(present, present + perPage));
+                                    }
+                                    present = present + perPage;
+                                  });
+                                },
+                              ),
+                            ) : Container(
+                              child: Text(""),
+                            );
+                          }else{
+
+                            DateTime tempDate1 = DateTime.parse(items[index]["transtime"].toString());
+                            String dattee = DateFormat.yMMMd().add_jm().format(tempDate1);
+                            return Container(
+                              margin: EdgeInsets.only(top: 5,left: 5,right: 5,bottom: 5),
+                              padding: EdgeInsets.all(3),
                               decoration: BoxDecoration(
+                                border: Border.all(width: .5, color:items[index]["status"] == "success" ? Colors.green : items[index]["status"] == "failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange : Colors.deepPurple),
                                 boxShadow: [
                                   BoxShadow(
                                     color: PrimaryColor.withOpacity(0.08),
                                     blurRadius: .5,
                                     spreadRadius: 1,
-                                    offset:
-                                    Offset(.0, .0), // shadow direction: bottom right
+                                    offset: Offset(0.0, .0), // shadow direction: bottom right
                                   )
                                 ],
                               ),
-                              margin: EdgeInsets.only(left: 0, right: 0, top: 6, bottom: 0),
-                              padding: EdgeInsets.all(1.0),
-
-                              child: Container(
-                                color:Colors.white.withOpacity(0.5),
-                                padding: EdgeInsets.all(4),
-
-                                child: Column(
+                              child: ExpansionTile(
+                                tilePadding: EdgeInsets.zero,
+                                childrenPadding: EdgeInsets.zero,
+                                textColor: Colors.black,
+                                title: Column(
                                   children: [
-
                                     Container(
                                       transform: Matrix4.translationValues(0.0, -2.0, 0.0),
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 0.0),
-
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
@@ -733,25 +755,25 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                 children: [
                                                   /*Container(
-                                                    height: 30,
-                                                    width: 30,
-                                                    alignment: Alignment.center,
+                                                  height: 30,
+                                                  width: 30,
+                                                  alignment: Alignment.center,
 
-                                                    child: CircleAvatar(
-                                                        backgroundColor: Colors.transparent,
-                                                        child:items[index]["TransactionType"] == "IMPS_VERIFY" ?
-                                                        Icon(Icons.check_circle,color: Colors.green,size: 18,)
-                                                            :items[index]["TransactionType"] == "IMPS" ?
-                                                        Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
-                                                            :items[index]["TransactionType"] == "Wallet" ?
-                                                        Image.asset("assets/pngImages/wallet2.png",width: 25,height: 25,)
-                                                            :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
-                                                    ),
+                                                  child: CircleAvatar(
+                                                      backgroundColor: Colors.transparent,
+                                                      child:items[index]["TransactionType"] == "IMPS_VERIFY" ?
+                                                      Icon(Icons.check_circle,color: Colors.green,size: 18,)
+                                                          :items[index]["TransactionType"] == "IMPS" ?
+                                                      Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
+                                                          :items[index]["TransactionType"] == "Wallet" ?
+                                                      Image.asset("assets/pngImages/wallet2.png",width: 25,height: 25,)
+                                                          :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
+                                                  ),
 
-                                                  ),*/
+                                                ),*/
                                                   /* SizedBox(
-                                                    width: 8,
-                                                  ),*/
+                                                  width: 8,
+                                                ),*/
                                                   Container(
                                                     margin: EdgeInsets.only(top: 4),
                                                     child: Column(
@@ -759,7 +781,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
                                                         Text(
-                                                           getTranslated(context, 'Firm Name') + " : " + items[index]["Frm_Name"],
+                                                          getTranslated(context, 'Firm Name') + " : " + items[index]["Frm_Name"],
                                                           style: TextStyle(fontSize: 12),
                                                           textAlign: TextAlign.left,
                                                         ),
@@ -800,7 +822,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   Row(
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      items[index]["status"] == "Success" || items[index]["status"] == "success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
+                                                      items[index]["status"] == "success" || items[index]["status"] == "success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
                                                       Padding(
                                                         padding: const EdgeInsets.only(left: 3),
                                                         child: Text(items[index]["status"],style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
@@ -816,12 +838,14 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                         ),
                                       ),
                                     ),
-
+                                    Container(
+                                      margin: EdgeInsets.only(top: 0,bottom: 3),
+                                      height: 1,
+                                      color: PrimaryColor.withOpacity(0.1),
+                                    ),
                                     Container(
                                       transform: Matrix4.translationValues(0.0, -2.0, 0.0),
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-
-
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 0.0),
 
@@ -884,278 +908,290 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                         ),
                                       ),
                                     ),
-
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 0.0),
-                                      child: Container(
-                                        margin: EdgeInsets.only(top: 5),
-                                        color:Colors.white.withOpacity(0.5),
-                                        padding: EdgeInsets.only(bottom: 4,top: 4,left: 2,right: 2),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                          children: [
-
-                                            Text(
-                                              getTranslated(context, 'Date') ,
-                                              style: TextStyle(fontSize: 16),
-                                            ),
-
-                                            Text(
-                                              items[index]["transtime"],
-                                              style: TextStyle(fontSize: 16),
-                                              textAlign: TextAlign.end,
-                                            ),
-
-                                            Container(
-                                              child: IconButton(
-                                                onPressed: (){
-
-
-                                                  String date =  items[index]["transtime"].toString();
-                                                  String status =  items[index]["status"];
-                                                  String amount = items[index]["amount"].toString();
-                                                  String trnsid = items[index]["transaction_id"].toString();
-                                                  String txntype = items[index]["transaction_type"];
-                                                  String crdnum = items[index]["masked_pan"].toString();
-                                                  String paymth = items[index]["payment_method"];
-                                                  String accnum = items[index]["rrn"].toString();
-
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) => Printmatmdata(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
-
-                                                },
-                                                icon: Icon(Icons.share),
-                                              ),
-                                            )
-
-                                          ],
+                                    Container(
+                                        padding: EdgeInsets.only(left: 2,right: 2,top: 2,bottom: 1),
+                                        decoration: BoxDecoration(
+                                          color: items[index]["status"] == "success" ? Colors.green : items[index]["status"] == "failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange :Colors.deepPurple,
                                         ),
+                                        child: Center(
+                                            child: items[index]["status"] == "success" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items[index]["status"] == "Pending" ? Text("Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g ",style: TextStyle(fontSize: 8,color: Colors.white)): items[index]["status"] == "failed" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text(""))),
+                                    Container(
+                                      margin: EdgeInsets.only(bottom: 1,top: 5),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Column(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                "Request Time",
+                                                style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),
+                                              ),
+                                              SizedBox(
+                                                height: 2,
+                                              ),
+                                              Text(
+                                                dattee,
+                                                style: TextStyle(fontSize: 14),
+                                                textAlign: TextAlign.end,
+                                              ),
+                                            ],
+                                          ),
+                                          Container(
+                                            margin: EdgeInsets.only(left: 20),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  "Transaction Mode",
+                                                  style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold,),textAlign: TextAlign.right,
+                                                ),
+                                                Text(
+                                                  items[index]["transaction_type"].toString().toUpperCase(),
+                                                  style:TextStyle(fontSize: 14),
+                                                  textAlign: TextAlign.start,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          GestureDetector(
+                                            onTap: (){
+
+                                              String date =  items[index]["transtime"].toString();
+                                              String status =  items[index]["status"];
+                                              String amount = items[index]["amount"].toString();
+                                              String trnsid = items[index]["transaction_id"].toString();
+                                              String txntype = items[index]["transaction_type"];
+                                              String crdnum = items[index]["masked_pan"].toString();
+                                              String paymth = items[index]["payment_method"];
+                                              String accnum = items[index]["rrn"].toString();
+
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) => Printmatmdata(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
+
+                                            },
+                                            child: Column(
+                                              children: [
+                                                Container(
+                                                    child: Icon(Icons.share,size: 19,)
+                                                ),
+                                                SizedBox(
+                                                  height: 1,
+                                                ),
+                                                Container(
+                                                  padding: EdgeInsets.only(left: 5,right: 5),
+                                                  decoration: BoxDecoration(
+                                                      color: SecondaryColor,
+                                                      borderRadius: BorderRadius.circular(40)
+                                                  ),
+                                                  child: Text("Share",style: TextStyle(color: Colors.white,fontSize: 8),),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-
                                   ],
                                 ),
-                              ),
-
-
-                            ),
-                            children: [
-                              Column(
                                 children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: PrimaryColor.withOpacity(0.08),
-                                          blurRadius: .5,
-                                          spreadRadius: 1,
-                                          offset:
-                                          Offset(.0, .0), // shadow direction: bottom right
-                                        )
-                                      ],
-                                    ),
-                                    margin: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
-                                    child: Container(
-                                      margin: EdgeInsets.only(left: 0.5,right: 0.5,
-                                          top: 0.5,bottom: 0.5),
-                                      child: Container(
-                                        color:Colors.white.withOpacity(0.5),
-                                        padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              child:Column(
-                                                children: [
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerLeft,
-                                                          child: Column(
-                                                            children: [
-                                                              Text(
-                                                                getTranslated(context, 'Transaction ID'),
-                                                                style: TextStyle(fontSize: 12),
-                                                                overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
-                                                              SizedBox(height: 1,),
-                                                              Text(items[index]["transaction_id"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerRight,
-                                                          child: Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.end,
-                                                            children: [
-                                                              Text(
-                                                                getTranslated(context, 'Payment Mode'),
-                                                                style: TextStyle(fontSize: 12),
-                                                                overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
-                                                              SizedBox(height: 1,),
-                                                              Text(items[index]["payment_method"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-
-                                                    ],
-                                                  ),
-                                                  Container(
-                                                    margin: EdgeInsets.only(top: 0,bottom: 8),
-                                                    height: 1,
-                                                    color: PrimaryColor.withOpacity(0.1),
-                                                  ),
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerLeft,
-                                                          child: Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            children: [
-                                                              Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text("\u{20B9} " + items[index]["retailer_remain_pre"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2,
-                                                        height: 28,
-                                                        child: Container(
-                                                          width: 2,
-                                                          color: Colors.black12,
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.center,
-                                                          child: Column(
-                                                            children: [
-                                                              Text(getTranslated(context, 'Network'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text(items[index]["network"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2,
-                                                        height: 28,
-                                                        child: Container(
-                                                          width: 2,
-                                                          color: Colors.black12,
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerRight,
-                                                          child: Column(
-                                                            children: [
-                                                              Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text("\u{20B9} " + items[index]["retailer_remain_post"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-
-                                                    ],
-                                                  ),
-                                                  Container(
-                                                    margin: EdgeInsets.only(top: 0,bottom: 8),
-                                                    height: 1,
-                                                    color: PrimaryColor.withOpacity(0.1),
-                                                  ),
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerLeft,
-                                                          child: Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            children: [
-                                                              Text(getTranslated(context, 'GST') + "\u{20B9}",textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text("\u{20B9} " + items[index]["Retailer_gst"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2,
-                                                        height: 28,
-                                                        child: Container(
-                                                          width: 2,
-                                                          color: Colors.black12,
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.center,
-                                                          child: Column(
-                                                            children: [
-                                                              Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text("\u{20B9} " + items[index]["Retailer_tds"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2,
-                                                        height: 28,
-                                                        child: Container(
-                                                          width: 2,
-                                                          color: Colors.black12,
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        child: Container(
-                                                          alignment: Alignment.centerRight,
-                                                          child: Column(
-                                                            children: [
-                                                              Text(getTranslated(context, 'My Earn'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
-                                                              SizedBox(height: 1,),
-                                                              Text(items[index]["Retailer_comm"].toString(),textAlign: TextAlign.right,)
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-
-                                            SizedBox(
-                                              height: 5,
-                                            ),
-                                          ],
-                                        ),
+                                  Column(
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(top: 0,bottom: 3),
+                                        height: 1,
+                                        color: PrimaryColor.withOpacity(0.1),
                                       ),
-                                    ),
+                                      Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            child:Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Column(
+                                                          children: [
+                                                            Text(
+                                                              getTranslated(context, 'Transaction ID'),
+                                                              style: TextStyle(fontSize: 12),
+                                                              overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
+                                                            SizedBox(height: 1,),
+                                                            Text(items[index]["transaction_id"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.end,
+                                                          children: [
+                                                            Text(
+                                                              getTranslated(context, 'Payment Mode'),
+                                                              style: TextStyle(fontSize: 12),
+                                                              overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.right,),
+                                                            SizedBox(height: 1,),
+                                                            Text(items[index]["payment_method"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+
+                                                  ],
+                                                ),
+                                                Container(
+                                                  margin: EdgeInsets.only(top: 0,bottom: 8),
+                                                  height: 1,
+                                                  color: PrimaryColor.withOpacity(0.1),
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            Text(getTranslated(context, 'Pre Balance'),textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["retailer_remain_pre"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.center,
+                                                        child: Column(
+                                                          children: [
+                                                            Text(getTranslated(context, 'Network'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text(items[index]["network"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Column(
+                                                          children: [
+                                                            Text(getTranslated(context, 'Post Balance') ,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["retailer_remain_post"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                Container(
+                                                  margin: EdgeInsets.only(top: 0,bottom: 8),
+                                                  height: 1,
+                                                  color: PrimaryColor.withOpacity(0.1),
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            Text(getTranslated(context, 'GST') + "\u{20B9}",textAlign: TextAlign.left,style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["Retailer_gst"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.center,
+                                                        child: Column(
+                                                          children: [
+                                                            Text(getTranslated(context, 'TDS'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text("\u{20B9} " + items[index]["Retailer_tds"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: 2,
+                                                      height: 28,
+                                                      child: Container(
+                                                        width: 2,
+                                                        color: Colors.black12,
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerRight,
+                                                        child: Column(
+                                                          children: [
+                                                            Text(getTranslated(context, 'My Earn'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,softWrap: true,),
+                                                            SizedBox(height: 1,),
+                                                            Text(items[index]["Retailer_comm"].toString(),textAlign: TextAlign.right,)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+
+                                          SizedBox(
+                                            height: 5,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        height: 5,
+                                      )
+                                    ],
                                   ),
-                                  SizedBox(
-                                    height: 5,
-                                  )
                                 ],
                               ),
-                            ],
-
-
-                          );
+                            );
+                          }
                         },
                       ),
                     ],

@@ -109,8 +109,13 @@ public class MainActivity extends FlutterFragmentActivity {
     String aadhanum,consuname,bnkname,bnkidd,lat,longg,address,imeii,otp;
 
 
-    private final String surl = "https://payuresponse.firebaseapp.com/success";
-    private final String furl = "https://payuresponse.firebaseapp.com/failure";
+    String surl;
+    String furl;
+    String merchkey,merchsalt;
+    String payamount,paymobile,payname,payemail;
+
+
+
     private long mLastClickTime;
     private final String testMerchantSecretKey = "<Please_add_your_merchant_secret_key>";
     View view;
@@ -192,6 +197,16 @@ public class MainActivity extends FlutterFragmentActivity {
                     }else if (call.method.equals("paygatway")){
 
                         paytype = call.argument("type").toString();
+
+                        merchkey = call.argument("pykey").toString();
+                        merchsalt = call.argument("pysalt").toString();
+                        surl = call.argument("pysurl").toString();
+                        furl = call.argument("pyfurl").toString();
+                        payamount = call.argument("pyamount").toString();
+
+                        payname = call.argument("pyname").toString();
+                        paymobile = call.argument("pymobile").toString();
+                        payemail = call.argument("pyemail").toString();
 
                         startPayment(view);
                         //pay(upiamnt,upiid);
@@ -994,17 +1009,17 @@ public class MainActivity extends FlutterFragmentActivity {
         }*/
 
         PayUPaymentParams.Builder builder = new PayUPaymentParams.Builder();
-        builder.setAmount("1")
-                .setIsProduction(false)
+        builder.setAmount(payamount)
+                .setIsProduction(true)
                 .setProductInfo("Macbook Pro")
-                .setKey("D4KbtY")
-                .setPhone("7414088555")
+                .setKey(merchkey)
+                .setPhone(paymobile)
                 .setTransactionId(String.valueOf(System.currentTimeMillis()))
-                .setFirstName("John")
-                .setEmail("abc@gmail.com")
+                .setFirstName(payname)
+                .setEmail(payemail)
                 .setSurl(surl)
                 .setFurl(furl)
-                .setUserCredential("D4KbtY" + ":john@yopmail.com")
+                .setUserCredential(merchkey + ":john@yopmail.com")
                 .setAdditionalParams(additionalParams)
                 .setPayUSIParams(siDetails);
         PayUPaymentParams payUPaymentParams = builder.build();
@@ -1075,7 +1090,7 @@ public class MainActivity extends FlutterFragmentActivity {
                             } else {
 
                                 //Calculate SHA-512 Hash here
-                                hash = calculateHash(hashData + "x7ruea7d");
+                                hash = calculateHash(hashData + merchsalt);
                             }
 
                             HashMap<String, String> dataMap = new HashMap<>();

@@ -22,7 +22,6 @@ import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:simple_wave/simple_wave.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -840,14 +839,6 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   margin: EdgeInsets.only(left:12,),
                                   height:1,
                                   width: 135,
-                                  child:SimpleWaveWidget(
-                                    amplitude: 1.5,
-                                    waveColor: SecondaryColor,
-                                    waveHeight: 1,
-                                    numberOfWave: 10,
-                                    waveMilliseconds: 1000,
-                                    waveWidth: 135,
-                                  ),
                                 )
                               ],
                             ),

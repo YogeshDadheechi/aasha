@@ -663,7 +663,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                             ],
                           ),
                         ),
-
                       ],
                     ),
                   ),
@@ -673,7 +672,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                         child: AnimatedTextKit(
                           isRepeatingAnimation: false,
                           animatedTexts: [
-
                             TypewriterAnimatedText(
                               '------',
                               textStyle: const TextStyle(
@@ -692,7 +690,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                               ),
                               speed: const Duration(milliseconds: 1),
                             ),
-
                           ],
                         ),
                       )
@@ -733,7 +730,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
 
                             DateTime tempDate1 = DateTime.parse(items[index]["Reqesttime"].toString());
                             String dattee = DateFormat.yMMMd().add_jm().format(tempDate1);
-
 
                             return  Container(
                               margin: EdgeInsets.only(top: 5,left: 5,right: 5,bottom: 5),
@@ -1158,8 +1154,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                     ],
                                   ),
                                 ],
-
-
                               ),
                             );
                           }

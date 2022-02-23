@@ -59,6 +59,7 @@ class _PrintdataState extends State<Printdata> {
     final pdf = pw.Document(version: PdfVersion.pdf_1_5, compress: true);
     final font = await PdfGoogleFonts.nunitoExtraLight();
 
+    Color spri = Colors.red;
 
     var img = await imageFromAssetBundle('assets/aashalogo.png');
 
@@ -93,6 +94,8 @@ class _PrintdataState extends State<Printdata> {
                             )
                         ),
 
+
+
                         pw.SizedBox(
                             height: 20
                         ),
@@ -109,6 +112,7 @@ class _PrintdataState extends State<Printdata> {
                         pw.SizedBox(
                             height: 10
                         ),
+
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(

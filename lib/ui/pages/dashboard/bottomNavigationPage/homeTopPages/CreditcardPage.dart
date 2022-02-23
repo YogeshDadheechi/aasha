@@ -291,7 +291,6 @@ class _UserInputPageState extends State<UserInputPage>
                   ),
 
                 ),
-
                 Row(
                   children: [
                     Expanded(
@@ -305,7 +304,6 @@ class _UserInputPageState extends State<UserInputPage>
                     )
                   ],
                 )
-
               ],
             ),
           )

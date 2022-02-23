@@ -549,6 +549,7 @@ class _ToSelfState extends State<ToSelf> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
+
                             SizedBox(
                               height: 8,
                             ),
@@ -742,8 +743,7 @@ class _ToSelfState extends State<ToSelf> {
                                   Expanded(
                                     child: Visibility(
                                       child: Container(
-                                        margin: EdgeInsets.only(
-                                            left: 10, right: 10, top: 10),
+                                        margin: EdgeInsets.only(left: 10, right: 10, top: 10),
                                         child: OutlinedButton(
                                           style: OutlinedButton.styleFrom(
                                             padding: EdgeInsets.all(15),
@@ -761,7 +761,7 @@ class _ToSelfState extends State<ToSelf> {
                                           },
                                           child: _isloading
                                               ? Center(
-                                            child: SizedBox(
+                                              child: SizedBox(
                                               height: 20,
                                               child:
                                               LinearProgressIndicator(
@@ -945,7 +945,7 @@ class _ToSelfState extends State<ToSelf> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 12), onTimeout: () {
+    ).timeout(Duration(seconds: 30), onTimeout: () {
       setState(() {
         _isloading = false;
       });
@@ -1016,7 +1016,7 @@ class _ToSelfState extends State<ToSelf> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 12), onTimeout: () {
+    ).timeout(Duration(seconds: 30), onTimeout: () {
       setState(() {
         _isloading = false;
       });

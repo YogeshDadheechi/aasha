@@ -8,7 +8,10 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/Doatedborder.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterPaymentOption.dart';
+
+import '../dashboard.dart';
 
 class MasterPurchaseOrder extends StatefulWidget {
   const MasterPurchaseOrder({Key key}) : super(key: key);
@@ -92,12 +95,143 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
   TextEditingController amountController = TextEditingController();
 
 
+  double debitupto;
+  double debitabove;
+  double prepaidupto;
+  double prepaidabove;
+  double rupaydebit;
+  double creditcard;
+  double netbanking;
+  double amex;
+  double internationalcard;
+  double wallet;
+  var upi;
+  double upi2;
+  double getwayupi;
+
+  double debitcharge1 ,debitnet1;
+  double prepaidcharge1 ,prepaidnet1;
+  double rupaycharge1 , rupaynet1;
+  double creditcharge1 ,creditnet1;
+  double netbankingcharge1 ,netbankingnet1;
+  double amexcharge1, amexnet1;
+  double internationalcharge1 , internationalnet1;
+  double walletcharge1 ,walletnet1;
+  double gatewaycharge1 ,gatewaynet1;
+  var upislabstatus1;
+  double upicharge1, upinet1;
+  var upi1;
+  double upinet2;
+
+
+  bool ccsts = true;
+  bool dcsts = true;
+  bool netsts = true;
+  bool wlttsts = true;
+  bool upistatus = true;
+
+  double netbanksxis,netbankingother;
+
+
+  Future<void> showcharges() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+    String token = a;
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Wallet_ALL_Charges_Show");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data = dataa["WalletCharges"];
+      var keyy = dataa["kkkk"];
+      var vii = dataa["vvvv"];
+
+      var keee = base64.decode(keyy);
+      var viii = base64.decode(vii);
+
+      String keySTR = utf8.decode(keee);
+      String ivSTR = utf8.decode(viii);
+
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+      final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(data), iv: iv);
+
+
+      var dataa1 = json.decode(decrypted1);
+
+      var data1 = dataa1["data"];
+
+      setState(() {
+        debitupto = data1["debitupto2000"];
+        debitabove = data1["debitabove2000"];
+
+        prepaidupto = data1["prepaidcard"];
+        rupaydebit = data1["rupaydebit"];
+        creditcard = data1["creditcard"];
+        netbanking = data1["netbanking"];
+        netbanksxis = data1["axis"];
+
+        netbankingother = data1["others"];
+        amex = data1["amex"];
+        internationalcard = data1["internationalcard"];
+        wallet = data1["wallet"];
+        getwayupi = data1["UPI"];
+
+        ccsts = data1["CreditCardsts"];
+        dcsts = data1["DebitCardsts"];
+        netsts = data1["netbankingsts"];
+        wlttsts = data1["walletsts"];
+        upistatus = data1["upists"];
+      });
+
+      /*getwayupi = data1["GetwayUPI"];
+      upi2 = data1["Slabupi"];
+      upistatus = data1["Slabupi"]["upislabstatus"];
+
+
+      if(upistatus == "Y"){
+
+        upi = upi2;
+
+      }else{
+
+        upi = getwayupi;
+
+      }
+*/
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    showcharges();
     masteruserdetails();
-
   }
 
   @override
@@ -222,7 +356,216 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
                       style: TextStyle(color: TextColor),
                     )
                 ),
-
+                Container(
+                    margin: EdgeInsets.only(top: 15),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 1,
+                            color: PrimaryColor,
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 2,right: 2),
+                          child: Text(getTranslated(context, 'Charges Information')),),
+                        Expanded(
+                          child: Container(
+                            height: 1,
+                            color: PrimaryColor,
+                          ),
+                        ),
+                      ],
+                    )
+                ),
+                Container(
+                  margin: EdgeInsets.only(top: 10,left: 5,right: 5),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 5,),
+                      ChargeInfoText(
+                        text:upistatus == true ? "UPI (VPA)" : "UPI (Self)",
+                        text3:getwayupi == null ? DoteLoader():Text("% "+getwayupi.toString()),
+                      ),
+                      SizedBox(
+                        height: 3,),
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        height: 1,
+                        child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                      ),
+                      /* SizedBox(
+                        height: 3,),
+                      ChargeInfoText(
+                        text:"UPI (QR Code)",
+                        text3:upi == null ? DoteLoader():Text("% "+upi.toString()),
+                      ),
+                      SizedBox(
+                        height: 3,),
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        height: 1,
+                        child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                      ),*/
+                      Visibility(
+                          visible: ccsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text:getTranslated(context, 'Credit Card'),
+                                text3:creditcard == null ? DoteLoader():Text("% "+creditcard.toString()) ,
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: dcsts,
+                          child:Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text:"Debit Card upto 2000",
+                                text3:debitupto == null ? DoteLoader():Text("% "+debitupto.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: dcsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text: "Debit Card above 2000",
+                                text3:debitabove == null ? DoteLoader():Text("% "+debitabove.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text:"Rupay Debit Card",
+                                text3: Text(getTranslated(context, 'Free'),overflow: TextOverflow.ellipsis,),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: amex == null ? false :true,
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: 3,),
+                              ChargeInfoText(
+                                text:getTranslated(context, 'Amax Card'),
+                                text3: amex == null ? DoteLoader(): Text("% "+amex.toString()),
+                              ),
+                              SizedBox(
+                                height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: netsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text: "Net Banking (HDFC/ICICI)",
+                                text3: netbanking == null ? DoteLoader():Text("% "+netbanking.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: netsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text: "Net Banking (AXIS/SBI/KOTAK)",
+                                text3: netbanksxis == null ? DoteLoader():Text("% "+netbanksxis.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: netsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text: "Net Banking (Others Bank)",
+                                text3: netbankingother == null ? DoteLoader():Text("% "+netbankingother.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                            ],
+                          )),
+                      Visibility(
+                          visible: wlttsts,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 3,),
+                              ChargeInfoText(
+                                text:getTranslated(context, 'Wallets'),
+                                text3: wallet == null ? DoteLoader(): Text("% "+wallet.toString()),
+                              ),
+                              SizedBox(height: 3,),
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                              ),
+                              SizedBox(height: 3,),
+                            ],
+                          ))
+                    ],
+                  ),
+                )
               ],
             ),
           ),

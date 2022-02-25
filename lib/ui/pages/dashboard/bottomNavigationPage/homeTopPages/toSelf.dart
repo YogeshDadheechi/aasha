@@ -751,35 +751,27 @@ class _ToSelfState extends State<ToSelf> {
                                             shadowColor: Colors.transparent,
                                           ),
                                           onPressed: () {
+
                                             setState(() {
                                               _isloading = true;
                                             });
-
-                                            walletTransitionId(
-                                                amountController.text,
-                                                btnTextChange);
+                                            walletTransitionId(amountController.text, btnTextChange);
                                           },
-                                          child: _isloading
-                                              ? Center(
-                                              child: SizedBox(
+                                          child:_isloading ? Center(
+                                            child: SizedBox(
                                               height: 20,
-                                              child:
-                                              LinearProgressIndicator(
-                                                backgroundColor:
-                                                PrimaryColor,
-                                                valueColor:
+                                              child: LinearProgressIndicator(
+                                                backgroundColor: PrimaryColor, valueColor:
                                                 AlwaysStoppedAnimation<
                                                     Color>(
                                                     Colors.white),
                                               ),
                                             ),
-                                          )
-                                              : Text(
+                                          ) : Text(
                                             getTranslated(context, 'Submit'),
                                             style: TextStyle(
                                               color: TextColor,
-                                              fontWeight:
-                                              FontWeight.bold,
+                                              fontWeight: FontWeight.bold,
                                               fontSize: 18,
                                             ),
                                           ),
@@ -1006,9 +998,7 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
 
-    var uri = new Uri.http(
-        "api.vastwebindia.com", "/MPOS/api/mPos/pos_to_Wallet_TransferAmount", {
-      "amount": amount1,
+    var uri = new Uri.http("api.vastwebindia.com", "/MPOS/api/mPos/pos_to_Wallet_TransferAmount", {"amount": amount1,
     });
     final http.Response response = await http.post(
       uri,
@@ -1061,7 +1051,6 @@ class _ToSelfState extends State<ToSelf> {
             setState(() {
               _isloading = false;
             });
-
             Navigator.of(context).pop();
           },
         );
@@ -1072,4 +1061,5 @@ class _ToSelfState extends State<ToSelf> {
       throw Exception('Failed to load data from internet');
     }
   }
+
 }

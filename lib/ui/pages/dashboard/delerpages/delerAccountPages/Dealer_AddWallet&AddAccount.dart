@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -141,41 +142,33 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Added success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pop(context);
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Added success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Add'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Add'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {});
+            Navigator.of(context).pop();
 
-                  });
-
-                  Navigator.of(context).pop();
-
-
-                },
-              );
-            });
+          },
+        );
       }
 
 
@@ -226,41 +219,33 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Added success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pop(context);
-                },
-              );
-            });
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Added success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Add'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-
-                  });
-
-                  Navigator.of(context).pop();
-
-
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Add'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {});
+            Navigator.of(context).pop();
+          },
+        );
       }
 
 
@@ -307,47 +292,35 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
 
       if (status == "success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'DELETE success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                 Navigator.pop(context);
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'DELETE success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Delete'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {
-
-                  });
-
-                  Navigator.of(context).pop();
-
-
-                },
-              );
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Delete'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
             });
+            Navigator.of(context).pop();
+
+          },
+        );
       }
-
-
-
-
-
     } else {
       throw Exception('Failed to load themes');
     }

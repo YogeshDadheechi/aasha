@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:custom_switch/custom_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -114,44 +115,40 @@ class _RetailerListState extends State<RetailerList> {
       var message = data["Message"].toString();
       if(message == "Success"){
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: message,
-                title: "Change Status",
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => DealermaninDashboard()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: message,
+          title: "Change Status",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => DealermaninDashboard()));
+          },
+        );
 
 
       }else{
 
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: message,
-                title: "Change Status",
-                icon: Icons.cancel,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => DealermaninDashboard()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: message,
+          title: "Change Status",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => DealermaninDashboard()));
+          },
+        );
 
 
 
@@ -301,27 +298,21 @@ class _RetailerListState extends State<RetailerList> {
                                                         right: 0,
                                                         child: GestureDetector(
                                                           onTap: (){
-                                                            showDialog(
-                                                                context: context,
-                                                                builder: (BuildContext context) {
-                                                                  return CustomDialog(
-                                                                    buttonText:getTranslated(context, 'ok'),
-                                                                    color: Colors.green,
-                                                                    description: "Retailer Current Status : " + retailerlist[index]["Status"],
-                                                                    title: "Change Retailer Status",
-                                                                    icon: Icons.change_circle,
-                                                                    onpress: () {
-                                                                      Retailerstatus = retailerlist[index]["Status"];
-                                                                      Retailerid = retailerlist[index]["UserID"].toString();
-
-                                                                      retailerActiveDeactive(Retailerid, Retailerstatus);
-
-                                                                      Navigator.of(context).pop();
-
-
-                                                                    },
-                                                                  );
-                                                                });
+                                                            CoolAlert.show(
+                                                              backgroundColor: PrimaryColor.withOpacity(0.7),
+                                                              context: context,
+                                                              type: CoolAlertType.success,
+                                                              text: "Retailer Current Status : " + retailerlist[index]["Status"],
+                                                              title: "Change Retailer Status",
+                                                              confirmBtnText: 'OK',
+                                                              confirmBtnColor: Colors.green,
+                                                              onConfirmBtnTap: (){
+                                                                Navigator.pushReplacement(
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                        builder: (context) => Dashboard()));
+                                                              },
+                                                            );
                                                           },
                                                           child: Container(
                                                               decoration:BoxDecoration(
@@ -608,27 +599,21 @@ class _RetailerListState extends State<RetailerList> {
                                     onChanged: (value) {
                                       print("VALUE : $value");
                                       setState(() {
-                                        showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return CustomDialog(
-                                                buttonText:getTranslated(context, 'ok'),
-                                                color: Colors.green,
-                                                description: "Retailer Current Status : " + retailerlist[index]["Status"],
-                                                title: "Change Retailer Status",
-                                                icon: Icons.change_circle,
-                                                onpress: () {
-                                                  Retailerstatus = retailerlist[index]["Status"];
-                                                  Retailerid = retailerlist[index]["UserID"].toString();
-
-                                                  retailerActiveDeactive(Retailerid, Retailerstatus);
-
-                                                  Navigator.of(context).pop();
-
-
-                                                },
-                                              );
-                                            });
+                                        CoolAlert.show(
+                                          backgroundColor: PrimaryColor.withOpacity(0.7),
+                                          context: context,
+                                          type: CoolAlertType.success,
+                                          text: "Retailer Current Status : " + retailerlist[index]["Status"],
+                                          title: "Change Retailer Status",
+                                          confirmBtnText: 'OK',
+                                          confirmBtnColor: Colors.green,
+                                          onConfirmBtnTap: (){
+                                            Retailerstatus = retailerlist[index]["Status"];
+                                            Retailerid = retailerlist[index]["UserID"].toString();
+                                            retailerActiveDeactive(Retailerid, Retailerstatus);
+                                            Navigator.of(context).pop();
+                                          },
+                                        );
                                       });
                                     },
                                   ),

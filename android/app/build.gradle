@@ -31,7 +31,7 @@ if (keystorePropertiesFile.exists()) {
 }*/
 
 
- android {
+android {
     compileSdkVersion 30
     ndkVersion '22.1.7171670'
     defaultConfig {
@@ -53,12 +53,12 @@ if (keystorePropertiesFile.exists()) {
          }
      }*/
 
-     compileOptions {
-         sourceCompatibility 1.8
-         targetCompatibility 1.8
-     }
+    compileOptions {
+        sourceCompatibility 1.8
+        targetCompatibility 1.8
+    }
 
-     buildTypes {
+    buildTypes {
         release {
             minifyEnabled false
             useProguard false

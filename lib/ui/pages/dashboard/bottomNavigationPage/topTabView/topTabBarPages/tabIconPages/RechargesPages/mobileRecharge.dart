@@ -1909,9 +1909,21 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                             },
                                                                             child: Container(
                                                                                 padding: EdgeInsets.only(left: 5),
-                                                                                child: Text(" 5 Recent Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+                                                                                child: Text("Recent 5 Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+
                                                                         SizedBox(
-                                                                          height: 10,
+                                                                          height: 5,
+                                                                        ),
+
+                                                                        Visibility(
+                                                                          visible: recentHistoryVisible,
+                                                                          child: Container(
+                                                                            height: 2,
+                                                                            width: 135,
+                                                                            color: Colors.black,
+                                                                            margin: EdgeInsets.only(left:8,),
+
+                                                                          ),
                                                                         ),
 
                                                                       ],
@@ -1946,12 +1958,9 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                           visible: recentPlanVisible,
                                                                           child: Container(
                                                                             margin: EdgeInsets.only(right:10,),
-                                                                            height:5,
-                                                                            width: 120,/*MusicVisualizer(
-                                                                              barCount: 30,
-                                                                              colors: colors,
-                                                                              duration: duration,
-                                                                            )*/
+                                                                            width: 120,
+                                                                            height:2,
+                                                                            color: Colors.black,
                                                                           ),
                                                                         ),
 

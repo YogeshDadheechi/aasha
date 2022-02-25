@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
@@ -139,37 +140,32 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
       var status = data["status"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Added success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pop(context);
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Added success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Add'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {});
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Add'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
       }
     } else {
       throw Exception('Failed to load themes');
@@ -218,40 +214,35 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
       var bankWallet = data["Walletlis"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'Added success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => MasterAddWalletAddBank()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Added success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => MasterAddWalletAddBank()));
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Add'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {});
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Add'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
       }
     } else {
       throw Exception('Failed to load themes');
@@ -293,40 +284,35 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
       var status = data["status"];
 
       if (status == "Success") {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.green,
-                description: getTranslated(context, 'DELETE success'),
-                title: status,
-                icon: Icons.check_circle,
-                onpress: () {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => MasterAddWalletAddBank()));
-                },
-              );
-            });
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'DELETE success'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => MasterAddWalletAddBank()));
+          },
+        );
       } else {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return CustomDialog(
-                buttonText: getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: getTranslated(context, 'Not Delete'),
-                title: status,
-                icon: Icons.cancel,
-                onpress: () {
-                  setState(() {});
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: getTranslated(context, 'Not Add'),
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
 
-                  Navigator.of(context).pop();
-                },
-              );
-            });
+          },
+        );
       }
     } else {
       throw Exception('Failed to load themes');

@@ -89,22 +89,24 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
+      var aadhrstatus = dataa["aadhar_status"].toString();
+      var panstatus = dataa["pan_status"].toString();
       var aadhar = dataa["aadhar"].toString();
       var pancrd = dataa["pan"].toString();
 
-      if(aadhar == "false"){
+      if(aadhrstatus == "false"){
 
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
 
-      }else if(pancrd == "false"){
+      }else if(panstatus == "false"){
 
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => pancardverf(aadharcard: aadhar,pancard: pancrd,)));
 
-      }else if(aadhar == "false" && pancrd == "false"){
+      }else if(aadhrstatus == "false" && panstatus == "false"){
 
         Navigator.pushReplacement(
             context,
@@ -166,7 +168,24 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
 
-
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return WillPopScope(
+              onWillPop: () async => false,
+              child: CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Your Session Time Is Expire So Login Again",
+                title: getTranslated(context, 'Warning'),
+                icon: Icons.cancel,
+                onpress: (){
+                  /*Navigator.of(context).pop();*/
+                  SystemNavigator.pop();
+                },
+              ),
+            );
+          });
     }else{
 
     }
@@ -386,6 +405,28 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
               }else if(kycvideostatus == "VideoKYCPENDING"){
 
+                showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (BuildContext context) {
+                      return WillPopScope(
+                        onWillPop: () async => false,
+                        child: CustomDialog(
+                          buttonText:"Log out",
+                          color: Colors.yellow[700],
+                          description: "Your Video Kyc is Pending. Contact to Admin.",
+                          title: "Pending",
+                          icon: Icons.watch_later_outlined,
+                          onpress: () {
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(builder: (context) => LoginPage()));
+                          },
+                        ),
+                      );
+                    });
 
 
               }else{
@@ -439,6 +480,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
 
+      print(dataa);
+
       var status = dataa["status"];
 
       if(status == "NOTOTP"){
@@ -470,7 +513,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
     timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
-
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -482,14 +524,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   AppLifecycleState _notification;
-
-
   final LocalAuthentication auth = LocalAuthentication();
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
-
 
   bool blTest = false;
   bool blTest1 = false;

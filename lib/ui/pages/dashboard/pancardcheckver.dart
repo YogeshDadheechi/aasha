@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -21,19 +22,90 @@ class pancardverf extends StatefulWidget {
 class _pancardverfState extends State<pancardverf> {
 
 
-  TextEditingController mobileotp1 = TextEditingController();
-  TextEditingController mobileotp2 = TextEditingController();
-  TextEditingController mobileotp3 = TextEditingController();
-  TextEditingController mobileotp4 = TextEditingController();
+
   TextEditingController aadharnumer = TextEditingController();
 
 
   bool _isloading = false;
 
+  Future<void> verifypancard() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/PanVerification",{
+      "pancard":aadharnumer.text
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
+      var dataa = json.decode(response.body);
+      var dataa1 = dataa["data"];
+      var status = dataa["Status"];
+
+
+      if(status == true){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Pan Verification Done",
+          title: "Success",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => Dashboard()));
+          },
+        );
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  void adddata(){
+    setState(() {
+      aadharnumer.text = widget.pancard;
+    });
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    adddata();
   }
 
   bool otpvisioff = true;
@@ -89,7 +161,7 @@ class _pancardverfState extends State<pancardverf> {
                                             child: Icon(Icons.warning,color: Colors.orange,size: 75,),
                                           ),
                                           SizedBox(height: 5,),
-                                          Text("Alert",style: TextStyle(color: TextColor,fontSize: 18,),)
+                                          Text("Pancard Verification",style: TextStyle(color: TextColor,fontSize: 18,),)
                                         ],
                                       ),
                                     ),
@@ -112,10 +184,9 @@ class _pancardverfState extends State<pancardverf> {
                 margin: EdgeInsets.only(left: 10,right: 10,bottom: 10),
                 child: Text("Dear User Your Pancard Verification is Not Done. So Firtly Enter Your Aadhar Number.",style: TextStyle(fontSize: 15),textAlign: TextAlign.justify,),
               ),
-              Visibility(
-                visible: otpvisioff,
+              Container(
                 child: InputTextField(
-                  checkenable: true,
+                  checkenable: aadharnumer.text == ""? true:false,
                   controller: aadharnumer,
                   keyBordType: TextInputType.text,
                   label: "Enter Your Pan Number",
@@ -124,251 +195,53 @@ class _pancardverfState extends State<pancardverf> {
                   obscureText: false,
 
                 ),
-                replacement: Container(
-                  padding: EdgeInsets.all(10),
-                  child: Container(
-                    padding: EdgeInsets.only(
-                        left: 5, right: 6, top: 8, bottom: 8),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                            color: Colors.black
-                        )
+              ),
+              MainButtonSecodn(
+                color: SecondaryColor,
+                onPressed: () {
+
+                  int aadharnum = aadharnumer.text.length;
+
+                  if(aadharnum < 10){
+
+                    final snackBar2 = SnackBar(
+                      backgroundColor: Colors.red[900],
+                      content: Text("Enter Valid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                    );
+
+                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+                  }else{
+
+                    setState(() {
+                      _isloading = true;
+                    });
+
+                    verifypancard();
+
+                  }
+
+                },
+                btnText:_isloading
+                    ? Center(
+                  child: SizedBox(
+                    height: 20,
+                    child: LinearProgressIndicator(
+                      backgroundColor: PrimaryColor,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.white),
                     ),
-                    child: Column(
-                      children: [
-                        Text(
-                          "OTP received on your Registered Mobile Number.",
-                          style: TextStyle(
-                              fontSize: 11,color:Colors.red,
-                              fontWeight: FontWeight.bold),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Container(
-                            child:Container(
-                              height: 60,
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  Expanded(child: TextField(
-                                    controller: mobileotp1,
-                                    textAlign: TextAlign.center,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    cursorColor: PrimaryColor,
-                                    cursorHeight: 20,
-                                    decoration: InputDecoration(
-                                      hintText: "-",
-                                      counterText: '',
-                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
-                                      border: OutlineInputBorder(
-                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
-                                          borderRadius: BorderRadius.circular(2)
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
-                                        borderRadius: BorderRadius.circular(3),
-
-                                      ),
-
-                                    ),
-                                    onChanged: (value){
-                                      if(value.length == 1){
-                                        FocusScope.of(context).nextFocus();
-                                      }
-                                      else if(value.length == 0){
-                                        FocusScope.of(context).previousFocus();
-                                      }
-                                    },
-                                  )),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  Expanded(child: TextField(
-                                    textAlign: TextAlign.center,
-                                    controller: mobileotp2,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    cursorColor: PrimaryColor,
-                                    cursorHeight: 20,
-                                    decoration: InputDecoration(
-                                      hintText: "-",
-                                      counterText: '',
-                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
-                                      border: OutlineInputBorder(
-                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
-                                          borderRadius: BorderRadius.circular(2)
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
-                                        borderRadius: BorderRadius.circular(3),
-
-                                      ),
-
-                                    ),
-                                    onChanged: (value){
-                                      if(value.length == 1){
-                                        FocusScope.of(context).nextFocus();
-                                      }
-                                      else if(value.length == 0){
-                                        FocusScope.of(context).previousFocus();
-                                      }
-                                    },
-                                  )),
-                                  SizedBox(width: 10),
-                                  Expanded(child: TextField(
-                                    textAlign: TextAlign.center,
-                                    controller: mobileotp3,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    cursorColor: PrimaryColor,
-                                    cursorHeight: 20,
-                                    decoration: InputDecoration(
-                                      hintText: "-",
-                                      counterText: '',
-                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
-                                      border: OutlineInputBorder(
-                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
-                                          borderRadius: BorderRadius.circular(2)
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
-                                        borderRadius: BorderRadius.circular(3),
-
-                                      ),
-
-                                    ),
-                                    onChanged: (value){
-                                      if(value.length == 1){
-                                        FocusScope.of(context).nextFocus();
-                                      }
-                                      else if(value.length == 0){
-                                        FocusScope.of(context).previousFocus();
-                                      }
-                                    },
-                                  )),
-                                  SizedBox(width: 10),
-                                  Expanded(child: TextField(
-                                    textAlign: TextAlign.center,
-                                    controller: mobileotp4,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    cursorColor: PrimaryColor,
-                                    cursorHeight: 20,
-                                    decoration: InputDecoration(
-                                      hintText: "-",
-                                      counterText: '',
-                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
-                                      border: OutlineInputBorder(
-                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
-                                          borderRadius: BorderRadius.circular(2)
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
-                                        borderRadius: BorderRadius.circular(3),
-
-                                      ),
-
-                                    ),
-                                  )),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                ],
-                              ),
-                            )
-                        ),
-                      ],
-                    ),
+                  ),
+                )
+                    :Text("Submit",
+                  style: TextStyle(
+                    color: TextColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
                   ),
                 ),
               ),
-              Visibility(
-                visible: otpvisioff,
-                child: MainButtonSecodn(
-                  color: SecondaryColor,
-                  onPressed: () {
-
-                    int aadharnum = aadharnumer.text.length;
-
-                    if(aadharnum < 10){
-
-                      final snackBar2 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
-
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                    }else{
-
-                      setState(() {
-                        otpvisioff = false;
-                      });
-
-                    }
-
-                  },
-                  btnText:Text("Submit",
-                    style: TextStyle(
-                      color: TextColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                ),
-                replacement: MainButtonSecodn(
-                  color: SecondaryColor,
-                  onPressed: () {
-
-
-                    if(mobileotp4.text == ""){
-
-                      final snackBar2 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid OTP.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
-
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-                    }else{
-
-                      String otpp = mobileotp1.text+mobileotp2.text+mobileotp3.text+mobileotp4.text;
-
-                      setState(() {
-                        _isloading = true;
-                      });
-
-                    }
-
-
-
-                  },
-                  btnText:  _isloading
-                      ? Center(
-                    child: SizedBox(
-                      height: 20,
-                      child: LinearProgressIndicator(
-                        backgroundColor: PrimaryColor,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            Colors.white),
-                      ),
-                    ),
-                  )
-                      : Text("Submit OTP",
-                    style: TextStyle(
-                      color: TextColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                ),)
             ],
           ),
         ),

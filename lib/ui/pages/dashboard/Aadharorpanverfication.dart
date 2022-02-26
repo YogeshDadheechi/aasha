@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -25,16 +26,150 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
   TextEditingController mobileotp2 = TextEditingController();
   TextEditingController mobileotp3 = TextEditingController();
   TextEditingController mobileotp4 = TextEditingController();
-
+  TextEditingController mobileotp5 = TextEditingController();
+  TextEditingController mobileotp6 = TextEditingController();
   TextEditingController aadharnumer = TextEditingController();
 
 
   bool _isloading = false;
+  String txnid,clientid;
+
+  Future<void> sendotpaadhar() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AadharVerificationOtpSent",{
+      "aadhar":aadharnumer.text
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+      });
+      var dataa = json.decode(response.body);
+      var dataa1 = dataa["data"];
+      var status = dataa["Status"];
+
+
+      if(status == true){
+
+
+        setState(() {
+          clientid = dataa["clientId"];
+          txnid = dataa["txnid"];
+          otpvisioff = false;
+        });
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid Aadhar Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> verifyotpaadhar(String otp) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AadharVerificationOtpVerify",{
+      "client_id":clientid,
+      "otp":otp,
+      "txnid":txnid,
+      "aadhar":aadharnumer.text
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading=false;
+      });
+      var dataa = json.decode(response.body);
+      var dataa1 = dataa["data"];
+      var status = dataa["Status"];
+
+      if(status == true){
+
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Aadhar Verification Done",
+          title: "Success",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => Dashboard()));
+          },
+        );
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text("Invalid OTP.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  void adddata(){
+    setState(() {
+      aadharnumer.text = widget.aadharcard;
+    });
+  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    adddata();
   }
 
   bool otpvisioff = true;
@@ -90,7 +225,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                                             child: Icon(Icons.warning,color: Colors.orange,size: 75,),
                                           ),
                                           SizedBox(height: 5,),
-                                          Text("Alert",style: TextStyle(color: TextColor,fontSize: 18,),)
+                                          Text("Aadhar Verification",style: TextStyle(color: TextColor,fontSize: 18,),)
                                         ],
                                       ),
                                     ),
@@ -116,7 +251,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
               Visibility(
                 visible: otpvisioff,
                 child: InputTextField(
-                  checkenable: true,
+                  checkenable: aadharnumer.text == ""? true:false,
                   controller: aadharnumer,
                   keyBordType: TextInputType.number,
                   label: "Enter Your Aadhar Number",
@@ -276,10 +411,73 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                                       ),
 
                                     ),
+                                    onChanged: (value){
+                                      if(value.length == 1){
+                                        FocusScope.of(context).nextFocus();
+                                      }
+                                      else if(value.length == 0){
+                                        FocusScope.of(context).previousFocus();
+                                      }
+                                    },
                                   )),
                                   SizedBox(
                                     width: 10,
                                   ),
+                                  Expanded(child: TextField(
+                                    controller: mobileotp5,
+                                    textAlign: TextAlign.center,
+                                    keyboardType: TextInputType.number,
+                                    maxLength: 1,
+                                    cursorColor: PrimaryColor,
+                                    cursorHeight: 20,
+                                    decoration: InputDecoration(
+                                      hintText: "-",
+                                      counterText: '',
+                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                      border: OutlineInputBorder(
+                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                          borderRadius: BorderRadius.circular(2)
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                        borderRadius: BorderRadius.circular(3),
+
+                                      ),
+
+                                    ),
+                                    onChanged: (value){
+                                      if(value.length == 1){
+                                        FocusScope.of(context).nextFocus();
+                                      }
+                                      else if(value.length == 0){
+                                        FocusScope.of(context).previousFocus();
+                                      }
+                                    },
+                                  )),
+                                  SizedBox(width: 10),
+                                  Expanded(child: TextField(
+                                    textAlign: TextAlign.center,
+                                    controller: mobileotp6,
+                                    keyboardType: TextInputType.number,
+                                    maxLength: 1,
+                                    cursorColor: PrimaryColor,
+                                    cursorHeight: 20,
+                                    decoration: InputDecoration(
+                                      hintText: "-",
+                                      counterText: '',
+                                      hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                      border: OutlineInputBorder(
+                                          borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                          borderRadius: BorderRadius.circular(2)
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                        borderRadius: BorderRadius.circular(3),
+
+                                      ),
+
+                                    ),
+                                  )),
                                 ],
                               ),
                             )
@@ -306,13 +504,27 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
                       }else{
-                        setState(() {
-                          otpvisioff = false;
-                        });
+
+                          setState(() {
+                            _isloading = true;
+                          });
+
+                        sendotpaadhar();
                       }
 
                     },
-                    btnText:Text("Submit",
+                    btnText:_isloading
+                        ? Center(
+                      child: SizedBox(
+                        height: 20,
+                        child: LinearProgressIndicator(
+                          backgroundColor: PrimaryColor,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                              Colors.white),
+                        ),
+                      ),
+                    )
+                        :Text("Submit",
                       style: TextStyle(
                         color: TextColor,
                         fontWeight: FontWeight.bold,
@@ -320,48 +532,78 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                       ),
                     ),
                   ),
-                  replacement: MainButtonSecodn(
-                  color: SecondaryColor,
-                  onPressed: () {
+                  replacement: Column(
+                    children: [
+                      MainButtonSecodn(
+                        color: SecondaryColor,
+                        onPressed: () {
 
-                    if(mobileotp4.text == ""){
+                          if(mobileotp4.text == ""){
 
-                      final snackBar2 = SnackBar(
-                        backgroundColor: Colors.red[900],
-                        content: Text("Enter Valid OTP.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                            final snackBar2 = SnackBar(
+                              backgroundColor: Colors.red[900],
+                              content: Text("Enter Valid OTP.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                            );
+                            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                    }else{
+                          }else{
 
-                      String otpp = mobileotp1.text+mobileotp2.text+mobileotp3.text+mobileotp4.text;
-                      setState(() {
-                        _isloading = true;
-                      });
-                    }
+                            String otpp = mobileotp1.text+mobileotp2.text+mobileotp3.text+mobileotp4.text+mobileotp5.text+mobileotp6.text;
+                            setState(() {
+                              _isloading = true;
+                            });
+
+                            verifyotpaadhar(otpp);
+                          }
 
 
 
-                  },
-                  btnText:  _isloading
-                      ? Center(
-                    child: SizedBox(
-                      height: 20,
-                      child: LinearProgressIndicator(
-                        backgroundColor: PrimaryColor,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            Colors.white),
+
+                        },
+                        btnText:  _isloading
+                            ? Center(
+                          child: SizedBox(
+                            height: 20,
+                            child: LinearProgressIndicator(
+                              backgroundColor: PrimaryColor,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white),
+                            ),
+                          ),
+                        )
+                            : Text("Submit OTP",
+                          style: TextStyle(
+                            color: TextColor,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                        ),
                       ),
-                    ),
-                  )
-                      : Text("Submit OTP",
-                    style: TextStyle(
-                      color: TextColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                ),)
+                      Container(
+                        margin: EdgeInsets.only(top: 10,left: 5),
+                        child:GestureDetector(
+                          onTap: (){
+                            setState(() {
+                              otpvisioff = true;
+                              _isloading = false;
+                              mobileotp1.clear();
+                              mobileotp2.clear();
+                              mobileotp3.clear();
+                              mobileotp4.clear();
+                              mobileotp5.clear();
+                              mobileotp6.clear();
+                            });
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.arrow_back,color: Colors.black,),
+                              Text("Back",style: TextStyle(fontSize: 16),)
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),)
             ],
           ),
         ),

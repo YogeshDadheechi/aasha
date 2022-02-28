@@ -25,7 +25,6 @@ class _pancardverfState extends State<pancardverf> {
 
   TextEditingController aadharnumer = TextEditingController();
 
-
   bool _isloading = false;
 
   Future<void> verifypancard() async {
@@ -101,6 +100,7 @@ class _pancardverfState extends State<pancardverf> {
     });
   }
 
+
   @override
   void initState() {
     // TODO: implement initState
@@ -116,133 +116,150 @@ class _pancardverfState extends State<pancardverf> {
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.white,
-          body: Column(
-            children: [
-              Container(
-                padding: EdgeInsets.only(top: 15,bottom: 15,),
-                decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [const Color(0xFFda0828),const Color(0xff141414),],
-                        begin: FractionalOffset.centerLeft,
-                        end: FractionalOffset.bottomRight,
-                        tileMode: TileMode.clamp
-                    )),
-                child:Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Container(
-                        child: Container(
-                          child: Container(
-                            child: Stack(
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        children: [
-                                          Container(
-                                            height: 120,
-                                            width: 120,
-                                            padding: const EdgeInsets.all(20),
-                                            decoration: BoxDecoration(
-                                                border: Border.all(
-                                                  width: 1,
-                                                  color: TextColor,
-                                                ),
-                                                borderRadius: const BorderRadius.all(
-                                                  const Radius.circular(100),
-                                                ),
-                                                color: TextColor
-                                            ),
-                                            child: Icon(Icons.warning,color: Colors.orange,size: 75,),
-                                          ),
-                                          SizedBox(height: 5,),
-                                          Text("Pancard Verification",style: TextStyle(color: TextColor,fontSize: 18,),)
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-
-                              ],
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(left: 10, right: 10,top: 15,bottom: 15),
+                  decoration: BoxDecoration(
+                    color: PrimaryColor.withOpacity(0.9),
+                  ),
+                  child:Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        height: 100,
+                        width: 100,
+                        padding: const EdgeInsets.all(0),
+                        decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 1,
+                              color: TextColor,
                             ),
+                            borderRadius: const BorderRadius.all(
+                              const Radius.circular(100),
+                            ),
+                            color: TextColor
+                        ),
+                        child: Icon(Icons.report_gmailerrorred_outlined,color: Colors.orange,size: 90,),
+                      ),
+                      SizedBox(height: 10,),
+                      Text("PanCard Verification Due !",style: TextStyle(color: TextColor,fontSize: 22,fontWeight: FontWeight.bold),),
+                      SizedBox(height: 10,),
+                      Container(
+                        child: Text("Note:- Dear User Your PanCard Verification is Not Done. So Firtly Enter Your PanCard Number.",
+                          overflow: TextOverflow.clip,
+                          textAlign: TextAlign.justify,
+                          style: TextStyle(
+                              color: Colors.orange,
+                              fontSize: 12
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 30,
+                ),
+                Column(
+                  children: [
+                    Visibility(
+                      visible: widget.aadharcard == null || widget.aadharcard == "" ? false: true,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Your Register Pancard Number",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic),textAlign: TextAlign.left,),
+                          Container(
+                              margin: EdgeInsets.only(top: 5),
+                              padding: EdgeInsets.only(top: 5,bottom: 5,left: 45,right: 45),
+                              decoration: BoxDecoration(
+                                  border: Border.all(
+                                    width: 1,color: PrimaryColor,
+                                  ),
+                                  borderRadius: BorderRadius.circular(5)
+                              ),
+                              child: Text(
+                                widget.pancard,
+                                style: TextStyle(
+                                    fontSize: 40,
+                                    fontWeight: FontWeight.bold
+                                ),)),
+                        ],
+                      ),
+                      replacement: InputTextField(
+                        checkenable: aadharnumer.text == ""? true:false,
+                        controller: aadharnumer,
+                        keyBordType: TextInputType.text,
+                        label: "Enter Your Pan Number",
+                        labelStyle: TextStyle(color: Colors.black),
+                        maxLength: 10,
+                        obscureText: false,
+
                       ),
                     ),
                   ],
                 ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Container(
-                margin: EdgeInsets.only(left: 10,right: 10,bottom: 10),
-                child: Text("Dear User Your Pancard Verification is Not Done. So Firtly Enter Your Aadhar Number.",style: TextStyle(fontSize: 15),textAlign: TextAlign.justify,),
-              ),
-              Container(
-                child: InputTextField(
-                  checkenable: aadharnumer.text == ""? true:false,
-                  controller: aadharnumer,
-                  keyBordType: TextInputType.text,
-                  label: "Enter Your Pan Number",
-                  labelStyle: TextStyle(color: Colors.black),
-                  maxLength: 10,
-                  obscureText: false,
-
+                SizedBox(
+                  height: 20,
                 ),
-              ),
-              MainButtonSecodn(
-                color: SecondaryColor,
-                onPressed: () {
+                MainButtonSecodn(
+                  color: SecondaryColor,
+                  onPressed: () {
 
-                  int aadharnum = aadharnumer.text.length;
+                    int aadharnum = aadharnumer.text.length;
 
-                  if(aadharnum < 10){
+                    if(aadharnum < 10){
 
-                    final snackBar2 = SnackBar(
-                      backgroundColor: Colors.red[900],
-                      content: Text("Enter Valid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                    );
+                      final snackBar2 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text("Enter Valid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
 
-                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
 
-                  }else{
+                    }else{
 
-                    setState(() {
-                      _isloading = true;
-                    });
+                      setState(() {
+                        _isloading = true;
+                      });
 
-                    verifypancard();
+                      verifypancard();
 
-                  }
+                    }
 
-                },
-                btnText:_isloading
-                    ? Center(
-                  child: SizedBox(
-                    height: 20,
-                    child: LinearProgressIndicator(
-                      backgroundColor: PrimaryColor,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                          Colors.white),
+                  },
+                  btnText:_isloading
+                      ? Center(
+                    child: SizedBox(
+                      height: 20,
+                      child: LinearProgressIndicator(
+                        backgroundColor: PrimaryColor,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white),
+                      ),
+                    ),
+                  )
+                      :Text("Submit",
+                    style: TextStyle(
+                      color: TextColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
                     ),
                   ),
-                )
-                    :Text("Submit",
-                  style: TextStyle(
-                    color: TextColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
+                ),
+                Container(
+                  padding: EdgeInsets.only(top: 20,left: 5),
+                  child: Row(
+                    children: [
+                      Icon(Icons.arrow_back,color: Colors.black,),
+                      Text("Back",style: TextStyle(fontSize: 16),)
+                    ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

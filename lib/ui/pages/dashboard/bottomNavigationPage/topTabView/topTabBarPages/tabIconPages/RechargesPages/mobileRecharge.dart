@@ -848,7 +848,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
-            type: CoolAlertType.success,
+            type: CoolAlertType.confirm,
             text: msz,
             title: status,
             confirmBtnText: 'OK',
@@ -865,15 +865,30 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.6),
             context: context,
-            type: CoolAlertType.error,
+            type: CoolAlertType.confirm,
             text: msz,
             title: status,
-            confirmBtnText: 'OK',
-            confirmBtnColor: Colors.red,
+            confirmBtnText: 'Stay Page',
+            confirmBtnColor: Colors.orange,
             onConfirmBtnTap: (){
               Navigator.of(context).pop();
-
             },
+            cancelBtnText: 'Back To Home',
+            cancelBtnTextStyle: TextStyle(
+              decoration: TextDecoration.underline,
+              decorationStyle: TextDecorationStyle.solid,
+              color: Colors.red,
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+            ),
+
+            onCancelBtnTap: (){
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Dashboard()));
+            },
+
           );
         }
       } else {

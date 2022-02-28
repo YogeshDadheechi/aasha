@@ -18,6 +18,7 @@ class InputTextField extends StatefulWidget {
   final String preText;
   final onSaved;
    final TextStyle labelStyle;
+   final TextStyle hintStyle;
   final ValueChanged<String> onChange;
   final int maxLength;
   final bool checkenable;
@@ -40,6 +41,7 @@ class InputTextField extends StatefulWidget {
     TextStyle suffixStyle,
     this.onSaved,
     this.labelStyle,
+    this.hintStyle,
     this.preText,
     this.onChange,
     this.checkenable,

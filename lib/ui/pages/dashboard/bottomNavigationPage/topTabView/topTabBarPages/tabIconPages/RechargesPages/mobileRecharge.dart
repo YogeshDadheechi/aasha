@@ -848,7 +848,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
-            type: CoolAlertType.confirm,
+            type: CoolAlertType.success,
             text: msz,
             title: status,
             confirmBtnText: 'OK',

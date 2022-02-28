@@ -502,18 +502,78 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     }
   }
 
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+
+
+    }else{
+      SystemNavigator.pop();
+    }
+
+    setState(() {
+      _authorized = message;
+    });
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    checkadharpanver();
+    //checkadharpanver();
     verifyusers();
     userIdenty();
     userdetails();
-    //timer = Timer.periodic(Duration(seconds: 15), (Timer t) => userdetails());
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
     timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // TODO: implement didChangeAppLifecycleState
+    super.didChangeAppLifecycleState(state);
+    switch(state){
+      case AppLifecycleState.paused:
+          print("pause");
+          break;
+      case AppLifecycleState.resumed:
+        _authenticateWithBiometrics();
+         break;
+    }
+
   }
 
   @override
@@ -521,14 +581,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     timer.cancel();
     super.dispose();
+    _authenticateWithBiometrics();
   }
+
 
   AppLifecycleState _notification;
   final LocalAuthentication auth = LocalAuthentication();
-  bool _canCheckBiometrics;
-  List<BiometricType> _availableBiometrics;
-  String _authorized = 'Not Authorized';
-  bool _isAuthenticating = false;
 
   bool blTest = false;
   bool blTest1 = false;
@@ -551,7 +609,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         blTest1 = false;
       }
     });
-
     return WillPopScope(
         child: Container(
           color: PrimaryColor,
@@ -568,8 +625,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                   shadowColor: Colors.transparent,
                   leading: IconButton(
                     alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.only(
-                        left: 2,top: 0,bottom: 0,right: 0),
+                    padding: EdgeInsets.only(left: 2,top: 0,bottom: 0,right: 0),
                     icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
                     onPressed: () => _scaffoldKey.currentState.openDrawer(),
                   ),
@@ -662,7 +718,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                       inactiveColor: TextColor,
                       activeColor: TextColor,
                       textAlign: TextAlign.center,
-
                     ),
                     BottomNavyBarItem(
                       icon: Icon(Icons.person),

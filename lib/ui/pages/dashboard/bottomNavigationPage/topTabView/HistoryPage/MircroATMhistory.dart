@@ -488,7 +488,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                               });
 
                                             },
-                                            child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
+                                            child: Image.asset('assets/pngImages/downicon2.png',color: Colors.white,width: 30,),
                                           )
                                       ),
                                       replacement:Visibility(
@@ -517,7 +517,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   },
                                                   child:Transform.rotate(
                                                     angle:3.15,
-                                                    child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
+                                                    child: Image.asset('assets/pngImages/downicon2.png',color: Colors.white,width: 30,),
                                                   )
                                                 /*Image.asset(
                                                 'assets/pngImages/upicon2.png',
@@ -644,6 +644,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
 
                                     ),
                                     SizedBox(height: 5,)
+
                                   ],
                                 ),
                               ),
@@ -725,7 +726,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                               margin: EdgeInsets.only(top: 5,left: 5,right: 5,bottom: 5),
                               padding: EdgeInsets.all(3),
                               decoration: BoxDecoration(
-                                border: Border.all(width: .5, color:items[index]["status"] == "success" ? Colors.green : items[index]["status"] == "failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange : Colors.deepPurple),
+                                border: Border.all(width: .5, color:items[index]["status"] == "success" || items[index]["status"] == "Success" ? Colors.green : items[index]["status"] == "failed" || items[index]["status"] == "Failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange : Colors.deepPurple),
                                 boxShadow: [
                                   BoxShadow(
                                     color: PrimaryColor.withOpacity(0.08),
@@ -754,26 +755,6 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                               child: Row(
                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                 children: [
-                                                  /*Container(
-                                                  height: 30,
-                                                  width: 30,
-                                                  alignment: Alignment.center,
-
-                                                  child: CircleAvatar(
-                                                      backgroundColor: Colors.transparent,
-                                                      child:items[index]["TransactionType"] == "IMPS_VERIFY" ?
-                                                      Icon(Icons.check_circle,color: Colors.green,size: 18,)
-                                                          :items[index]["TransactionType"] == "IMPS" ?
-                                                      Image.asset("assets/pngImages/money-transfer.png",width: 25,height: 25,)
-                                                          :items[index]["TransactionType"] == "Wallet" ?
-                                                      Image.asset("assets/pngImages/wallet2.png",width: 25,height: 25,)
-                                                          :Image.asset("assets/pngImages/UPI.png",width: 25,height: 25,)
-                                                  ),
-
-                                                ),*/
-                                                  /* SizedBox(
-                                                  width: 8,
-                                                ),*/
                                                   Container(
                                                     margin: EdgeInsets.only(top: 4),
                                                     child: Column(
@@ -813,7 +794,6 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                 ],
                                               ),
                                             ),
-
                                             Container(
                                               alignment: Alignment.centerRight,
                                               child: Column(
@@ -822,7 +802,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                                   Row(
                                                     mainAxisAlignment: MainAxisAlignment.end,
                                                     children: [
-                                                      items[index]["status"] == "success" || items[index]["status"] == "success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
+                                                      items[index]["status"] == "success" || items[index]["status"] == "Success"? Icon(Icons.check_circle,color: Colors.green,size: 14,) : items[index]["status"] == "M_Pending" || items[index]["status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow[800],size: 16,) :items[index]["status"] == "Failed" || items[index]["status"] == "failed" ?Icon(Icons.cancel,color: Colors.red,size: 16,) : Icon(Icons.money,color: Colors.deepOrangeAccent,size: 16,),
                                                       Padding(
                                                         padding: const EdgeInsets.only(left: 3),
                                                         child: Text(items[index]["status"],style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
@@ -848,59 +828,62 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                       padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                                       child: Padding(
                                         padding: const EdgeInsets.only(top: 0.0),
-
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Expanded(
-                                              child: Container(
-                                                margin: EdgeInsets.only(bottom: 5),
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.start,
-                                                  children: [
+                                            Visibility(
+                                              visible: items[index]["rrn"] == null || items[index]["rrn"] == "" ? false :true,
+                                              child: Expanded(
+                                                child: Container(
+                                                  margin: EdgeInsets.only(bottom: 5),
+                                                  child: Row(
+                                                    mainAxisAlignment: MainAxisAlignment.start,
+                                                    children: [
 
-                                                    Flexible(
-                                                      flex: 1,
-                                                      child: Container(
-                                                        margin: EdgeInsets.only(top: 4),
-                                                        child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          mainAxisAlignment: MainAxisAlignment.center,
-                                                          children: [
-                                                            Text(
-                                                              getTranslated(context, 'Bank RRN'),
-                                                              softWrap: true,
-                                                              style: TextStyle(fontSize: 12),
-                                                              textAlign: TextAlign.left,
-                                                            ),
-                                                            SizedBox(height: 1,),
-                                                            Text(
-                                                              items[index]["rrn"] == "" || items[index]["rrn"] == null? bankrrn: items[index]["rrn"],
-                                                              overflow: TextOverflow.ellipsis,
-                                                              maxLines: 1,
-                                                              style: TextStyle(fontWeight: FontWeight.bold),
-                                                              textAlign: TextAlign.left,
-                                                            ),
-                                                          ],
+                                                      Flexible(
+                                                        flex: 1,
+                                                        child: Container(
+                                                          margin: EdgeInsets.only(top: 4),
+                                                          child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                            children: [
+                                                              Text(
+                                                                getTranslated(context, 'Bank RRN'),
+                                                                softWrap: true,
+                                                                style: TextStyle(fontSize: 12),
+                                                                textAlign: TextAlign.left,
+                                                              ),
+                                                              SizedBox(height: 1,),
+                                                              Text(
+                                                                items[index]["rrn"] == "" || items[index]["rrn"] == null? bankrrn: items[index]["rrn"],
+                                                                overflow: TextOverflow.ellipsis,
+                                                                maxLines: 1,
+                                                                style: TextStyle(fontWeight: FontWeight.bold),
+                                                                textAlign: TextAlign.left,
+                                                              ),
+                                                            ],
+                                                          ),
                                                         ),
-                                                      ),
-                                                    )
-                                                  ],
+                                                      )
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             ),
-
-
-                                            Expanded(
-                                              child: Container(
-                                                alignment: Alignment.centerRight,
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    Text(getTranslated(context, 'Card Number'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
-                                                    SizedBox(height: 1,),
-                                                    items[index]["masked_pan"] == null || items[index]["masked_pan"] == "" ? Text("") :Text(items[index]["masked_pan"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
-                                                  ],
+                                            Visibility(
+                                              visible: items[index]["masked_pan"] == null || items[index]["masked_pan"] == "" ? false :true,
+                                              child: Expanded(
+                                                child: Container(
+                                                  alignment: Alignment.centerRight,
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                                    children: [
+                                                      Text(getTranslated(context, 'Card Number'),style: TextStyle(fontSize: 12),overflow: TextOverflow.ellipsis,),
+                                                      SizedBox(height: 1,),
+                                                      items[index]["masked_pan"] == null || items[index]["masked_pan"] == "" ? Text("") :Text(items[index]["masked_pan"],style: TextStyle(fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             )
@@ -911,11 +894,11 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                     Container(
                                         padding: EdgeInsets.only(left: 2,right: 2,top: 2,bottom: 1),
                                         decoration: BoxDecoration(
-                                          color: items[index]["status"] == "success" ? Colors.green : items[index]["status"] == "failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange :Colors.deepPurple,
+                                          color: items[index]["status"] == "success" || items[index]["status"] == "Success"? Colors.green : items[index]["status"] == "failed" || items[index]["status"] == "Failed" ? Colors.red : items[index]["status"] == "Pending" ? Colors.orange :Colors.deepPurple,
                                         ),
                                         child: Center(
-                                            child: items[index]["status"] == "success" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items[index]["status"] == "Pending" ? Text("Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g ",style: TextStyle(fontSize: 8,color: Colors.white)): items[index]["status"] == "failed" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text(""))),
-                                    Container(
+                                            child: items[index]["status"] == "success" || items[index]["status"] == "Success" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items[index]["status"] == "Pending" ? Text("Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g ",style: TextStyle(fontSize: 8,color: Colors.white)): items[index]["status"] == "failed" || items[index]["status"] == "Failed" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text(""))),
+                                   Container(
                                       margin: EdgeInsets.only(bottom: 1,top: 5),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -938,20 +921,23 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                               ),
                                             ],
                                           ),
-                                          Container(
-                                            margin: EdgeInsets.only(left: 20),
-                                            child: Column(
-                                              children: [
-                                                Text(
-                                                  "Transaction Mode",
-                                                  style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold,),textAlign: TextAlign.right,
-                                                ),
-                                                Text(
-                                                  items[index]["transaction_type"].toString().toUpperCase(),
-                                                  style:TextStyle(fontSize: 14),
-                                                  textAlign: TextAlign.start,
-                                                ),
-                                              ],
+                                          Visibility(
+                                            visible: items[index]["transaction_type"] == "" || items[index]["transaction_type"] == null ? false : true,
+                                            child: Container(
+                                              margin: EdgeInsets.only(left: 20),
+                                              child: Column(
+                                                children: [
+                                                  Text(
+                                                    "Transaction Mode",
+                                                    style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold,),textAlign: TextAlign.right,
+                                                  ),
+                                                  Text(
+                                                    items[index]["transaction_type"].toString().toUpperCase(),
+                                                    style:TextStyle(fontSize: 14),
+                                                    textAlign: TextAlign.start,
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                           GestureDetector(

@@ -446,16 +446,6 @@ class _permissionsState extends State<permissions> {
         }
 
 
-
-
-
-        /* final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
-
       }
 
 

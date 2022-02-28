@@ -1322,7 +1322,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               child: Column(
                                 children: [
                                   Text(
-                                    "OTP received on your Registered Email ID.",
+                                    "OTP received on your Registered Mobile No.",
                                     style: TextStyle(
                                         fontSize: 11,color:Colors.red,
                                         fontWeight: FontWeight.bold),

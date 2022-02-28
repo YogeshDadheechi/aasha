@@ -392,7 +392,55 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                   Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                 ],
                               );
-                            } else {
+                            } else if (retailer[index]["firmName"]
+                                .toLowerCase()
+                                .contains(_textController.text) || retailer[index]["firmName"]
+                                .toUpperCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              retailerName = retailer[index]["Name"];
+                                              retailerId  =  retailer[index]["UserID"];
+                                              retailerFirm = retailer[index]["firmName"];
+
+
+                                            });
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(getTranslated(context, 'Name')  +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            }
+                            else {
                               return Container(
                               );
                             }

@@ -339,34 +339,52 @@ class _MyDrawerState extends State<MyDrawer> {
                                 children: [
                                   Icon(Icons.fingerprint,color: Colors.white,),
                                   SizedBox(width: 14,),
-                                  Expanded(
-                                    child: Text("Fingerprint", overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 16),
-                                    ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text("FINGERPRINT", overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 12),
+                                      ),
+                                      Text("Additional Security", overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 8),
+                                      ),
+                                    ],
                                   ),
-                                  Container(
-                                    padding: EdgeInsets.all(5),
-                                    decoration: BoxDecoration(
-                                      color: fingeronoff == false ? Colors.red : Colors.grey,
-                                      border: Border.all(
-                                        color: Colors.black,
-                                        width: 1
-                                      )
+                                  Visibility(
+                                    visible: fingeronoff == true ? true : false,
+                                    child: Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 20),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            color: Colors.red,
+                                            borderRadius: BorderRadius.circular(30),
+                                            border: Border.all(
+                                                color: Colors.white,
+                                                width: .5
+                                            )
+
+                                        ),
+                                        child: Text("OFF",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,),
+                                      ),
                                     ),
-                                    child: Text("OFF",style: TextStyle(color: Colors.white),),
-                                  ),
-                                  Container(
-                                    width: 40,
-                                    padding: EdgeInsets.all(5),
-                                    decoration: BoxDecoration(
-                                        color: fingeronoff == true ? Colors.green : Colors.grey,
-                                        border: Border.all(
-                                            color: Colors.black,
-                                            width: 1
-                                        )
+                                    replacement: Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 20),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            color: Colors.green,
+                                            borderRadius: BorderRadius.circular(30),
+                                            border: Border.all(
+                                              color: Colors.white,
+                                              width: .5
+                                            )
+                                        ),
+                                        child: Text("ON",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,),
+                                      ),
                                     ),
-                                    child: Text("ON",style: TextStyle(color: Colors.white),),
                                   )
+
 
                                 ],
                               ),

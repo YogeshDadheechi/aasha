@@ -151,7 +151,7 @@ class _FinancialServicesState extends State<FinancialServices> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var status = data["status"];
-      var msz = data["msg "];
+      var msz = data["msg"];
 
 
       if(status == "Success"){
@@ -161,11 +161,9 @@ class _FinancialServicesState extends State<FinancialServices> {
 
       }else if(status == "StatusCheck"){
         Navigator.push( context, MaterialPageRoute( builder: (context) => mAtmstatuscheck()), ).then((value) => setState(() {}));
-/*
+       /*
         Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
 */
-
-
       }else if (status == "Device"){
 
         devicesrn = data["devicesr"];

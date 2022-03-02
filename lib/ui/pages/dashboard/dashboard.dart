@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
+import 'package:device_info/device_info.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -503,7 +504,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     var token = await storage.read(key: "accessToken");
     var fingerauthenticate = await storage.read(key: "authenticate");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/CheckLogin");
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+    String androidid = androidDeviceInfo.androidId;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/Account/CheckLogin",{
+      "imeino":androidid
+    });
     final http.Response response = await http.post(
       url,
       headers:{

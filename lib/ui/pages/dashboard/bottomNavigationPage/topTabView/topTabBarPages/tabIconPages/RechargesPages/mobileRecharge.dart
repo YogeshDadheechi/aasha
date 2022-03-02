@@ -1278,6 +1278,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
   double _dragPercentage = 0;
 
+
   @override
   void initState() {
     // TODO: implement initState

@@ -78,9 +78,12 @@ class _pancardverfState extends State<pancardverf> {
 
       }else{
 
+        var msz = dataa["Message"];
+
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Invalid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(msz,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
@@ -95,9 +98,12 @@ class _pancardverfState extends State<pancardverf> {
   }
 
   void adddata(){
-    setState(() {
-      aadharnumer.text = widget.pancard;
-    });
+    if(widget.pancard != "null"){
+      setState(() {
+        aadharnumer.text = widget.pancard;
+      });
+    }
+
   }
 
 
@@ -165,7 +171,7 @@ class _pancardverfState extends State<pancardverf> {
                 Column(
                   children: [
                     Visibility(
-                      visible: widget.aadharcard == null || widget.aadharcard == "" ? false: true,
+                      visible: widget.aadharcard == "null" || widget.aadharcard == "" ? false: true,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -215,9 +221,7 @@ class _pancardverfState extends State<pancardverf> {
                         backgroundColor: Colors.red[900],
                         content: Text("Enter Valid Pancard Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                       );
-
                       ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
 
                     }else{
 
@@ -228,7 +232,6 @@ class _pancardverfState extends State<pancardverf> {
                       verifypancard();
 
                     }
-
                   },
                   btnText:_isloading
                       ? Center(

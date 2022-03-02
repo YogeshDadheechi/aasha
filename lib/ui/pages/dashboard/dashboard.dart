@@ -68,10 +68,16 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   Future<void> checkadharpanver() async {
 
-
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
+    var fingerauthenticate = await storage.read(key: "authenticate");
+
+    if(fingerauthenticate == "true"){
+      _authenticateWithBiometrics();
+    }else{
+      print("pause");
+    }
 
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/AAdharPan_Status",{
       "userid":userid
@@ -479,9 +485,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-
-      print(dataa);
-
       var status = dataa["status"];
 
       if(status == "NOTOTP"){
@@ -547,12 +550,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     });
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    //checkadharpanver();
+    checkadharpanver();
     verifyusers();
     userIdenty();
     userdetails();
@@ -562,15 +564,24 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
+  void didChangeAppLifecycleState(AppLifecycleState state) async{
     // TODO: implement didChangeAppLifecycleState
     super.didChangeAppLifecycleState(state);
+
+    final storage = new FlutterSecureStorage();
+    var fingerauthenticate = await storage.read(key: "authenticate");
+
     switch(state){
       case AppLifecycleState.paused:
           print("pause");
           break;
       case AppLifecycleState.resumed:
-        _authenticateWithBiometrics();
+        if(fingerauthenticate == "true"){
+          _authenticateWithBiometrics();
+        }else{
+          print("pause");
+        }
+
          break;
     }
 
@@ -581,7 +592,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     timer.cancel();
     super.dispose();
-    _authenticateWithBiometrics();
   }
 
 
@@ -609,6 +619,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         blTest1 = false;
       }
     });
+
     return WillPopScope(
         child: Container(
           color: PrimaryColor,
@@ -629,7 +640,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                     icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
                     onPressed: () => _scaffoldKey.currentState.openDrawer(),
                   ),
-                  /*title: Text("Aasha Digital India",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
                   title: Transform.translate(
                       offset: Offset(-30.0, 0.0),
                       child: Column(
@@ -841,7 +851,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   }
 
   bool blTest = false;
-
   @override
   Widget build(BuildContext context) {
 
@@ -968,7 +977,6 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
 
   }
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -983,9 +991,7 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
     super.dispose();
   }
 
-
   bool blTest = false;
-
 
   @override
   Widget build(BuildContext context) {
@@ -1046,6 +1052,7 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
       ),
     );
   }
+
 }
 
 class AppBarWidget3 extends StatefulWidget {

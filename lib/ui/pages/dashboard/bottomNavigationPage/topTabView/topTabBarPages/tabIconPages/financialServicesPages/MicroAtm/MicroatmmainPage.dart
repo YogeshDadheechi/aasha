@@ -228,8 +228,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
     super.initState();
     vm30activiation();
     getlocationcall();
-    getCurrentLocation();
-
   }
 
   Future<void> getlocationcall ()async{
@@ -334,7 +332,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Amount'),
                     errorText:  _validate ? '' : null,
-
                     maxLength: 12,
                     controller: amount,
                     obscureText: false,
@@ -373,11 +370,11 @@ class _MatmMainPageState extends State<MatmMainPage> {
                         child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
                             padding: EdgeInsets.all(15),
-                            backgroundColor:SecondaryColor ,
+                            backgroundColor:SecondaryColor,
                             shadowColor:Colors.transparent,),
                             onPressed:btnclick == false ? null :()async{
-
                             int amnt = int.parse(amount.text);
+
                             if(amount.text == "" || amnt <= 200 || amnt >10001){
 
                               setState(() {
@@ -402,21 +399,13 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(_currentPosition == null){
-
-                                setState(() {
-                                  lat = "null";
-                                  long = "null";
-                                  city = "null";
-                                  address = "null";
-                                  postcode = "null";
-                                });
-                              }
                               setState(() {
                                 _isloading = true;
                                 btnclick = false;
                               });
+
                               Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
+
                             }
                           },
                           child: Row(
@@ -485,7 +474,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
   }
 
-  void Apitransitionsencrypt(String trnsid, String amnt, String ipadd, String type, String lat,String long, String model, String city, String pin,String intype,String address) async{
+   void Apitransitionsencrypt(String trnsid, String amnt, String ipadd, String type, String lat,String long, String model, String city, String pin,String intype,String address) async{
 
     final storage = new FlutterSecureStorage();
     var uuid = Uuid();
@@ -533,8 +522,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
    Apitransitions(trnstpee, amnt, ipadde, typee, latt, longg, modell, city1, pinn, inttypee, addrsss, keyencoded, viencoded);
   }
 
-
-  getCurrentLocation() {
+   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -546,7 +534,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

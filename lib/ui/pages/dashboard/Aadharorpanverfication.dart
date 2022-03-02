@@ -76,9 +76,12 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
 
       }else{
 
+        var msz = dataa["Message"];
+
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Invalid Aadhar Number.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(msz,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
@@ -144,9 +147,11 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
 
       }else{
 
+        var msz = dataa["Message"];
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text("Invalid OTP.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(msz.toString(),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
@@ -162,6 +167,15 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
   var aadhardivide;
 
   void adddata(){
+
+    if(widget.aadharcard != "null"){
+
+      setState(() {
+        aadharnumer.text = widget.aadharcard;
+      });
+
+    }
+
 
     var buffer = new StringBuffer();
     for (int i = 0; i < widget.aadharcard.length; i++) {
@@ -251,7 +265,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Visibility(
-                              visible: widget.aadharcard == null || widget.aadharcard == "" ? false: true,
+                              visible: widget.aadharcard == "null" || widget.aadharcard == "" ? false: true,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

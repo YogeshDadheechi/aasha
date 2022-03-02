@@ -1,8 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -37,6 +40,76 @@ class _MyDrawerState extends State<MyDrawer> {
   String dpPicture = "";
 
 
+  bool _canCheckBiometrics;
+  List<BiometricType> _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
+  final LocalAuthentication auth = LocalAuthentication();
+
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
+          useErrorDialogs: true,
+          stickyAuth: true,
+          biometricOnly: true);
+      setState((){
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      }
+      );
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = "Error - ${e.message}";
+      });
+      return;
+    }
+    if (!mounted) return;
+
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+
+    if(message == "Authorized"){
+
+      final storage = new FlutterSecureStorage();
+      var fingerauthenticate = await storage.read(key: "authenticate");
+
+      if(fingerauthenticate == "true"){
+
+
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('authenticate', "false");
+
+        setState(() {
+          fingeronoff = false;
+        });
+
+      }else{
+
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('authenticate', "true");
+
+        setState(() {
+          fingeronoff = true;
+        });
+
+      }
+
+    }else{
+
+     Navigator.of(context).pop();
+    }
+
+    setState(() {
+      _authorized = message;
+    });
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -50,11 +123,35 @@ class _MyDrawerState extends State<MyDrawer> {
     final prefs = await SharedPreferences.getInstance();
     referlcode  = prefs.getString("referlcode");
 
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+    var fingerauthenticate = await storage.read(key: "authenticate");
+
+    if(fingerauthenticate == "true"){
+
+      setState(() {
+        fingeronoff = true;
+      });
+
+    }else if(fingerauthenticate == null){
+
+      setState(() {
+        fingeronoff = false;
+      });
+
+    }else{
+      setState(() {
+        fingeronoff = false;
+      });
+    }
+
     setState(() {
       referlcode;
     });
 
   }
+
+  bool fingeronoff = false;
 
   void dpPhoto()async{
     setState(() {
@@ -229,6 +326,54 @@ class _MyDrawerState extends State<MyDrawer> {
                   content:Container(
                     child: Column(
                       children: [
+                        Divider(height: 1,),
+                        Container(
+                          color: PrimaryColor.withOpacity(0.8),
+                          child: TextButton(
+                            onPressed:()async{
+                              _authenticateWithBiometrics();
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 8),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.fingerprint,color: Colors.white,),
+                                  SizedBox(width: 14,),
+                                  Expanded(
+                                    child: Text("Fingerprint", overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 16),
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      color: fingeronoff == false ? Colors.red : Colors.grey,
+                                      border: Border.all(
+                                        color: Colors.black,
+                                        width: 1
+                                      )
+                                    ),
+                                    child: Text("OFF",style: TextStyle(color: Colors.white),),
+                                  ),
+                                  Container(
+                                    width: 40,
+                                    padding: EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                        color: fingeronoff == true ? Colors.green : Colors.grey,
+                                        border: Border.all(
+                                            color: Colors.black,
+                                            width: 1
+                                        )
+                                    ),
+                                    child: Text("ON",style: TextStyle(color: Colors.white),),
+                                  )
+
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => CareAndSupport()));

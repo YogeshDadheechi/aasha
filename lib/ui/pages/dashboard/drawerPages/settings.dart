@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/data/localSecureStorage/flutterStorageHelper.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/passChange.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/pinChange.dart';
@@ -370,6 +371,8 @@ class _AppSettingsState extends State<AppSettings> {
   }
 
   bool loading = false;
+  
+
 
   ScrollController headerScroll=ScrollController();
 
@@ -479,6 +482,9 @@ class _AppSettingsState extends State<AppSettings> {
                                           )
                                       ),
                                     ),
+                                  ),
+                                  SizedBox(
+                                    height: 10,
                                   ),
                                   Visibility(
                                     visible: visible2,

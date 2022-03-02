@@ -71,13 +71,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
-    var fingerauthenticate = await storage.read(key: "authenticate");
-
-    if(fingerauthenticate == "true"){
-      _authenticateWithBiometrics();
-    }else{
-      print("pause");
-    }
 
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/AAdharPan_Status",{
       "userid":userid
@@ -505,6 +498,52 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> checklogin() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var fingerauthenticate = await storage.read(key: "authenticate");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/Account/CheckLogin");
+    final http.Response response = await http.post(
+      url,
+      headers:{
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var loginsts = dataa["loginstatus"];
+      var changepassword = dataa["changepassword"];
+
+      if(loginsts == true || changepassword == true){
+
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => LoginPage()),
+        );
+
+      }else{
+
+        if(fingerauthenticate == "true"){
+          _authenticateWithBiometrics();
+        }else{
+          print("pause");
+        }
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
@@ -554,6 +593,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     // TODO: implement initState
     super.initState();
+    checklogin();
     checkadharpanver();
     verifyusers();
     userIdenty();
@@ -576,12 +616,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           print("pause");
           break;
       case AppLifecycleState.resumed:
-        if(fingerauthenticate == "true"){
-          _authenticateWithBiometrics();
-        }else{
-          print("pause");
-        }
-
+         checklogin();
          break;
     }
 

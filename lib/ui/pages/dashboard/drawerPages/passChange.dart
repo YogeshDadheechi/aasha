@@ -120,13 +120,11 @@ class _PasswordChangeState extends State<PasswordChange> {
 
 
     return Container(
-
       padding: EdgeInsets.all(1),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4),
         color: PrimaryColor.withOpacity(0.2),
       ),
-
       child: Container(
         child: Column(
           children: [
@@ -142,7 +140,6 @@ class _PasswordChangeState extends State<PasswordChange> {
                     ),
                     borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                     onChange: (String value) {
-
                     },
                   ),
                   InputTextField(
@@ -206,7 +203,6 @@ class _PasswordChangeState extends State<PasswordChange> {
 
 
                   ),
-
                 ],
               ),
             ),

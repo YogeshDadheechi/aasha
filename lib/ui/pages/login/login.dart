@@ -248,6 +248,7 @@ class _State extends State<LoginPage> {
                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
 
                 } else {
+
                   Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => Dashboard()));
@@ -256,9 +257,9 @@ class _State extends State<LoginPage> {
               }else if (role == "Dealer"){
 
                 /*_firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
-
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+
               }else{
 
                 /*_firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
@@ -863,7 +864,7 @@ class _State extends State<LoginPage> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            SizedBox(height: 3,),
+                            SizedBox(height: 3),
                             Container(
                               width: 250,
                               child: Text(
@@ -1136,7 +1137,6 @@ class _State extends State<LoginPage> {
       print(e);
     });
   }
-
   _getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(

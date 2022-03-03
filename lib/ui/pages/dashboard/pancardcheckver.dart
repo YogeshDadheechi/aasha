@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/login/login.dart';
 import 'dashboard.dart';
 
 
@@ -254,11 +255,22 @@ class _pancardverfState extends State<pancardverf> {
                 ),
                 Container(
                   padding: EdgeInsets.only(top: 20,left: 5),
-                  child: Row(
-                    children: [
-                      Icon(Icons.arrow_back,color: Colors.black,),
-                      Text("Back",style: TextStyle(fontSize: 16),)
-                    ],
+                  child: GestureDetector(
+                    onTap: (){
+
+                      final storage = new FlutterSecureStorage();
+                      storage.deleteAll();
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => LoginPage()),
+                      );
+                    },
+                    child: Row(
+                      children: [
+                        Icon(Icons.arrow_back,color: Colors.black,),
+                        Text("Logout",style: TextStyle(fontSize: 16),)
+                      ],
+                    ),
                   ),
                 ),
               ],

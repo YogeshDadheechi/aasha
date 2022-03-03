@@ -165,13 +165,11 @@ class _FinancialServicesState extends State<FinancialServices> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
 */
       }else if (status == "Device"){
-
         devicesrn = data["devicesr"];
         Navigator.push( context, MaterialPageRoute( builder: (context) => registervm30()), ).then((value) => setState(() {}));
-/*
+       /*
         Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
 */
-
 
       }else if(status == "REGISTER"){
 
@@ -192,12 +190,10 @@ class _FinancialServicesState extends State<FinancialServices> {
       }else{
 
         setState(() {
-
           final snackBar2 = SnackBar(
             backgroundColor: Colors.red[900],
             content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
           );
-
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         });

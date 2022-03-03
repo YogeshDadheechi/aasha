@@ -180,7 +180,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 title: getTranslated(context, 'Warning'),
                 icon: Icons.cancel,
                 onpress: (){
-                  /*Navigator.of(context).pop();*/
+                  Navigator.of(context).pop();
                   SystemNavigator.pop();
                 },
               ),

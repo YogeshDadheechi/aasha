@@ -1,3 +1,4 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -20,9 +21,24 @@ class _OtherServicesState extends State<OtherServices> {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-                alignment: Alignment.center,
-                child: Text(getTranslated(context, 'Coming Soon'),style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16),))
+            Icon(Icons.upcoming_rounded,size: 150,),
+            SizedBox(
+              height: 10,
+            ),
+            AnimatedTextKit(
+              isRepeatingAnimation: true,
+              repeatForever: true,
+              animatedTexts: [
+                TypewriterAnimatedText(
+                  'COMING SOON',
+                  textStyle: const TextStyle(
+                    fontSize: 32.0,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  speed: const Duration(milliseconds: 500),
+                ),
+              ],
+            ),
           ],
         ),
       ),

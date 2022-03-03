@@ -57,14 +57,11 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
@@ -79,8 +76,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       var remainbal = data["remainbal"];
       var photoo = data["photoss"];
       users = dataa["newservices"];
-
-      print(users);
 
 
       if(users.length == 0){
@@ -151,8 +146,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-
-      print(dataa);
 
       for(int i =0;i<dataa.length;i++){
 
@@ -348,7 +341,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                               ]),
                         ),
                       )),
-
                 ],
               ),
               Column(

@@ -370,37 +370,30 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-
                             buildCodeNumberBox(code.length > 0 ? code.substring(0, 1) : ""),
                             buildCodeNumberBox(code.length > 1 ? code.substring(1, 2) : ""),
                             buildCodeNumberBox(code.length > 2 ? code.substring(2, 3) : ""),
                             buildCodeNumberBox(code.length > 3 ? code.substring(3, 4) : ""),
                             buildCodeNumberBox(code.length > 4 ? code.substring(4, 5) : ""),
                             buildCodeNumberBox(code.length > 5 ? code.substring(5, 6) : ""),
-
-
                           ],
                         ),
                       ),
-
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-
                             Text(
-                              "Didn't recieve code? ",
+                              "Didn't recieve code?",
                               style: TextStyle(
                                 fontSize: 18,
                                 color: Color(0xFF818181),
                               ),
                             ),
-
                             SizedBox(
                               width: 8,
                             ),
-
                             GestureDetector(
                               onTap: () {
                                 OTPCheck();
@@ -412,14 +405,11 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                                 ),
                               ),
                             ),
-
                           ],
                         ),
                       ),
-
                       Container(
-                          margin: EdgeInsets.only(left: 5,
-                              right: 5),
+                          margin: EdgeInsets.only(left: 5, right: 5),
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.all(15),
@@ -430,7 +420,6 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
                               setState(() {
                                 _isloading = true;
-
                               });
 
                               final prefs = await SharedPreferences.getInstance();
@@ -450,8 +439,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
                             },
                             child: _isloading
-                                ? Center(child: SizedBox(
-                              height: 20,
+                                ? Center(child: SizedBox(height: 20,
                               child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
                             ),)
                                 :Text("Verify OTP",
@@ -474,8 +462,6 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                     if(value != -1){
                       if(code.length < 6){
                         code = code + value.toString();
-
-
                       }
                     }
                     else{

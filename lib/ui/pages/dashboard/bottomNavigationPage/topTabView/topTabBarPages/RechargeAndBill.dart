@@ -140,7 +140,8 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                                 getTranslated(context, 'Recharges & Bills'),
                                 style:
                                 TextStyle(fontSize: 12, color: DashboardCardTextColor),
-                              )))
+                              ))
+                      )
                     ],
                   ),
                   Row(
@@ -169,10 +170,9 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                                     builder: (_) => DthRechargePage()));
                           },
                           icon:image2,
-                          colors: Colors.white,
-                          text: getTranslated(context, 'DTH'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          colors:Colors.white,
+                          text:getTranslated(context, 'DTH'),
+                          textStyle:TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                       Expanded(
@@ -334,13 +334,14 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => aadhrpanverify()));
+
+                            //Navigator.push(context, MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: "ggg",pancard: "fff",)));
+
                           },
                           icon:image10,
                           colors: Colors.white,
                           text:getTranslated(context, 'Education Fee'),
-                          textStyle:
-                          TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
                       ),
                     ],

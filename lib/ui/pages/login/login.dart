@@ -24,6 +24,7 @@ import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/OtpTest.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -219,6 +220,7 @@ class _State extends State<LoginPage> {
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
 
           if(loginsts == "Y"){
@@ -238,19 +240,26 @@ class _State extends State<LoginPage> {
 
                 /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
 
-                var kycvideostatus = data["message"]["VIDEOKYC"];
-                var referalcode = data["message"]["SELFREFFERALCODE"];
-                prefs.setString('referlcode', referalcode);
-                prefs.setString('kyvvideostatus', kycvideostatus);
+                if(verifymailmob == "true"){
 
-                if(kycvideostatus =="VideoKYCNOTDONE"){
+                  verifyusers();
 
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+                }else{
 
-                } else {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
+                  var kycvideostatus = data["message"]["VIDEOKYC"];
+                  var referalcode = data["message"]["SELFREFFERALCODE"];
+                  prefs.setString('referlcode', referalcode);
+                  prefs.setString('kyvvideostatus', kycvideostatus);
+
+                  if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                  } else {
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => Dashboard()));
+                  }
                 }
 
               }else if (role == "Dealer"){
@@ -333,8 +342,8 @@ class _State extends State<LoginPage> {
         "Longitude": "1234",
         "ModelNo": modelname,
         "IPAddress": ipadd,
-        "Address": "null",
-        "City": "null",
+        "Address": "Address",
+        "City": "City",
         "PostalCode": "123456",
         "InternetTYPE":netname
       });
@@ -374,11 +383,14 @@ class _State extends State<LoginPage> {
         var data = json.decode(response.body);
         String status = data["status"].toString();
 
+
         if (status == "SUCCESS") {
+
 
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
 
           if(loginsts == "Y"){
@@ -398,42 +410,53 @@ class _State extends State<LoginPage> {
 
                 /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
 
-                var kycvideostatus = data["message"]["VIDEOKYC"];
-                var referalcode = data["message"]["SELFREFFERALCODE"];
-                prefs.setString('referlcode', referalcode);
-                prefs.setString('kyvvideostatus', kycvideostatus);
+                if(verifymailmob == "true"){
 
-                if(kycvideostatus =="VideoKYCNOTDONE"){
+                  verifyusers();
 
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+                }else{
 
-                } else if(kycvideostatus == "VideoKYCPENDING"){
+                  var kycvideostatus = data["message"]["VIDEOKYC"];
+                  var referalcode = data["message"]["SELFREFFERALCODE"];
+                  prefs.setString('referlcode', referalcode);
+                  prefs.setString('kyvvideostatus', kycvideostatus);
 
-                  CoolAlert.show(
-                    backgroundColor: PrimaryColor.withOpacity(0.6),
-                    context: context,
-                    type: CoolAlertType.warning,
-                    text: "Your Video Kyc is Pending. Contact to Admin.",
-                    title: "Pending",
-                    confirmBtnText: 'OK',
-                    confirmBtnColor: Colors.yellow[700],
-                    onConfirmBtnTap: (){
-                      setState(() {
-                        _isloading = false;
-                      });
-                      final storage = new FlutterSecureStorage();
-                      storage.deleteAll();
-                      Navigator.of(context).pop();
+                  if(kycvideostatus =="VideoKYCNOTDONE"){
 
-                    },
-                  );
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                  } else if(kycvideostatus == "VideoKYCPENDING"){
+
+                    CoolAlert.show(
+                      backgroundColor: PrimaryColor.withOpacity(0.6),
+                      context: context,
+                      type: CoolAlertType.warning,
+                      text: "Your Video Kyc is Pending. Contact to Admin.",
+                      title: "Pending",
+                      confirmBtnText: 'OK',
+                      confirmBtnColor: Colors.yellow[700],
+                      onConfirmBtnTap: (){
+                        setState(() {
+                          _isloading = false;
+                        });
+                        final storage = new FlutterSecureStorage();
+                        storage.deleteAll();
+                        Navigator.of(context).pop();
+
+                      },
+                    );
 
 
-                }else {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => Dashboard()));
+                  }else {
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => Dashboard()));
+                  }
+
+
                 }
+
+
 
               }else if (role == "Dealer"){
 
@@ -515,6 +538,47 @@ class _State extends State<LoginPage> {
       storage.deleteAll();
     }
 
+  }
+
+
+  Future<void> verifyusers() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var status = dataa["status"];
+
+      setState(() {
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => OTPTEST()));
+      });
+    } else {
+      throw Exception('Failed');
+    }
   }
 
   bool showvalue = false;

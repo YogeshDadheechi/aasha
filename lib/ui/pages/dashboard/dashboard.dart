@@ -360,13 +360,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": "androidid",
-        "Latitude": "lat",
-        "Longitude": "long",
+        "Latitude": "1234",
+        "Longitude": "1234",
         "ModelNo": "modelname",
         "IPAddress": "ipadd",
         "Address": "address",
         "City": "city",
-        "PostalCode": "postcode",
+        "PostalCode": "123456",
         "InternetTYPE":"netname"
       });
       final http.Response response = await http.get(
@@ -389,6 +389,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           var passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
           if(loginsts == "Y"){
 
@@ -397,41 +398,51 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             }
             if (message == "BOXNOTOPEN") {
 
-              var kycvideostatus = data["message"]["VIDEOKYC"];
+              if(verifymailmob == "true"){
 
-              if(kycvideostatus =="VideoKYCNOTDONE"){
-
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
-              }else if(kycvideostatus == "VideoKYCPENDING"){
-
-                showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    builder: (BuildContext context) {
-                      return WillPopScope(
-                        onWillPop: () async => false,
-                        child: CustomDialog(
-                          buttonText:"Log out",
-                          color: Colors.yellow[700],
-                          description: "Your Video Kyc is Pending. Contact to Admin.",
-                          title: "Pending",
-                          icon: Icons.watch_later_outlined,
-                          onpress: () {
-                            final storage = new FlutterSecureStorage();
-                            storage.deleteAll();
-                            Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(builder: (context) => LoginPage()));
-                          },
-                        ),
-                      );
-                    });
-
+                verifyusers();
 
               }else{
 
+                var kycvideostatus = data["message"]["VIDEOKYC"];
+
+                if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                }else if(kycvideostatus == "VideoKYCPENDING"){
+
+                  showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (BuildContext context) {
+                        return WillPopScope(
+                          onWillPop: () async => false,
+                          child: CustomDialog(
+                            buttonText:"Log out",
+                            color: Colors.yellow[700],
+                            description: "Your Video Kyc is Pending. Contact to Admin.",
+                            title: "Pending",
+                            icon: Icons.watch_later_outlined,
+                            onpress: () {
+                              final storage = new FlutterSecureStorage();
+                              storage.deleteAll();
+                              Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => LoginPage()));
+                            },
+                          ),
+                        );
+                      });
+
+
+                }else{
+
+                }
+
               }
+
+
 
             }
           }
@@ -483,7 +494,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       if(status == "NOTOTP"){
 
-        authtask();
+         authtask();
 
       }else{
 
@@ -600,9 +611,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     // TODO: implement initState
     super.initState();
+    authtask();
     checklogin();
     checkadharpanver();
-    verifyusers();
     userIdenty();
     userdetails();
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());

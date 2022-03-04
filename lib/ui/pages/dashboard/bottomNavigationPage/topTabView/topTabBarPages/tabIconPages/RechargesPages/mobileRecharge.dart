@@ -1925,7 +1925,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                             },
                                                                             child: Container(
                                                                                 padding: EdgeInsets.only(left: 5),
-                                                                                child: Text("Recent 5 Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
+                                                                                child: Text("Recent 5 Transaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),))),
 
                                                                         SizedBox(
                                                                           height: 5,

@@ -1527,7 +1527,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
                             children: [
                               Container(
                                   padding: EdgeInsets.only(left: 10),
-                                  child: Text(" 5 Recent Trasaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)),
+                                  child: Text(" 5 Recent Transaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)),
                               SizedBox(
                                 height: 5,
                               ),

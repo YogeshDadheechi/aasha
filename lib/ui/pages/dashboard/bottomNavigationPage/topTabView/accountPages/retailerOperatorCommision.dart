@@ -2808,7 +2808,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.5),
                                   ),
                                   Flexible(
                                     fit: FlexFit.loose,
@@ -2819,7 +2819,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color:PrimaryColor.withOpacity(0.5),
                                   ),
                                   Expanded(
                                       child: Text("Commision By Range",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
@@ -2861,7 +2861,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               ),
                               Container(
                                 height: 1,
-                                color: Colors.white,
+                                color:PrimaryColor.withOpacity(0.5),
                               ),
                               Row(
                                 children: [
@@ -2870,7 +2870,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.5),
                                   ),
                                   Flexible(
                                       fit: FlexFit.loose,
@@ -2880,26 +2880,30 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.5),
                                   ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                          Container(
-                                          decoration: BoxDecoration(
-                                            border: Border(right: BorderSide(width: 1,color:Colors.white)),
-                                          ),
-                                          child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                          Container(
-                                          decoration: BoxDecoration(
-                                            border: Border(
-                                                right: BorderSide(width: 1,color:Colors.white)),
-                                          ),
-                                          child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                          Container(
-                                          child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
-                                    ],
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                            child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                        Container(
+                                          width: 1,
+                                          height: 15,
+                                          color: PrimaryColor.withOpacity(0.5),
+                                        ),
+                                        Container(
+                                            child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                        Container(
+                                          width: 1,
+                                          height: 15,
+                                          color: PrimaryColor.withOpacity(0.5),
+                                        ),
+                                        Container(
+                                            child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
+
+                                      ],
+                                    ),
                                   )
                                 ],
                               ),

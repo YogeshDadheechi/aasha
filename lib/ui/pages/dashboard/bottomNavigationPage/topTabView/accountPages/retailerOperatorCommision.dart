@@ -94,16 +94,49 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
       throw Exception('Failed to load themes');
     }
   }
+
+  Future<void> retailerOperatorCommisionheader() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/RetailerOpertorByCommission",{
+      "ddltype":"Header",
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      setState(() {
+        range1 = data[0]["Header1"];
+        range2 = data[0]["Header2"];
+        range3 = data[0]["Header3"];
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    retailerOperatorCommisionheader();
     receive = "Prepaid";
     retailerOperatorCommision(receive);
-
-
   }
+
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
   void operatorCommisiondialog(){
@@ -196,6 +229,11 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
   }
   ScrollController listScroll = ScrollController();
+
+  String range1 = "0";
+  String range2 = "0";
+  String range3 = "300 To Above";
+
 
   @override
   Widget build(BuildContext context) {
@@ -2756,18 +2794,111 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                           ],
                         ):
                     Column(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
                           color: PrimaryColor.withOpacity(0.8),
-                          padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                          padding: EdgeInsets.only(left: 15,right: 5,top: 5,bottom: 5),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              Expanded(child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
-                              Expanded(child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
-                              Expanded(child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
+                              Row(
+                                children: [
+                                  Expanded(
+                                      child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                                  Container(
+                                    width: 1,
+                                    height: 15,
+                                    color: Colors.white,
+                                  ),
+                                  Expanded(
+                                      child: Container(
+                                          child: Text("Code" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,))),
+                                  Container(
+                                    width: 1,
+                                    height: 15,
+                                    color: Colors.white,
+                                  ),
+                                  Expanded(
+                                      child: Text("Commision By Range",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
+                                  /*Expanded(
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Container(
+                                              margin: EdgeInsets.only(top: 10),
+                                              child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
+                                          Container(
+                                            width: 150,
+                                            height: 1,
+                                            color: Colors.white,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                                  Container(
+                                                  decoration: BoxDecoration(
+                                                    border: Border(left: BorderSide(width: 1,color: Colors.white),
+                                                        right: BorderSide(width: 1,color:Colors.white)),
+                                                  ),
+                                                  child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                                  Container(
+                                                  decoration: BoxDecoration(
+                                                    border: Border(
+                                                        right: BorderSide(width: 1,color:Colors.white)),
+                                                  ),
+                                                  child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                                  Container(
+                                                  child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.right,)),
+                                            ],
+                                          )
+                                        ],
+                                      ))*/
+                                ],
+                              ),
+                              Container(
+                                height: 1,
+                                color: Colors.white,
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                      child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.start,)),
+                                  Container(
+                                    width: 1,
+                                    height: 15,
+                                    color: Colors.white,
+                                  ),
+                                  Expanded(
+                                      child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
+                                  Container(
+                                    width: 1,
+                                    height: 15,
+                                    color: Colors.white,
+                                  ),
+                                  Expanded(
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        children: [
+                                              Container(
+                                              decoration: BoxDecoration(
+                                                border: Border(left: BorderSide(width: 1,color: Colors.white),
+                                                    right: BorderSide(width: 1,color:Colors.white)),
+                                              ),
+                                              child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                              Container(
+                                              decoration: BoxDecoration(
+                                                border: Border(
+                                                    right: BorderSide(width: 1,color:Colors.white)),
+                                              ),
+                                              child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                              Container(
+                                              child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
+                                        ],
+                                      ))
+                                ],
+                              ),
                             ],
                           ),
                         ),
@@ -2820,14 +2951,39 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                             ),
                                           ),
-                                          Expanded(
+                                          /*Expanded(
                                             child: Container(
                                               alignment: Alignment.centerRight,
                                               child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                             ),
-                                          ),
+                                          ),*/
+                                          Expanded(
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Container(
+                                                  alignment: Alignment.center,
+                                                  child: Text(operatorInfoList[index]["Commission"].toString() == null ? "":  operatorInfoList[index]["Commission"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ),
+                                                Container(
+                                                  alignment: Alignment.center,
+                                                  child: Text(operatorInfoList[index]["Commission1"].toString() == null ? "":  operatorInfoList[index]["Commission1"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ),
+                                                Container(
+                                                  alignment: Alignment.center,
+                                                  child: Text(operatorInfoList[index]["Commission2"].toString() == null ? "":  operatorInfoList[index]["Commission2"].toString(),
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ),
+                                              ],
+                                            ),
+                                          )
                                         ],
                                       ),
                                     ),

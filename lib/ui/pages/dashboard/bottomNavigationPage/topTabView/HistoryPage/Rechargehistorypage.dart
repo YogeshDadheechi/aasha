@@ -1258,8 +1258,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                               ),
                                               Text(
                                                 "${selectedDate2.toLocal()}".split(' ')[0],
-                                                style: TextStyle(
-                                                    fontSize: 14, color: TextColor),
+                                                style: TextStyle(fontSize: 14, color: TextColor),
 
                                               ),
                                             ],
@@ -1343,17 +1342,17 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                       color: TextColor,
                                       splashColor: Colors.purple,
                                       onPressed: () async{
+
                                         setState(() {
                                           loadersho =true;
                                         });
 
                                         frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                        toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                        toDate  = "${selectedDate.toLocal()}".split(' ')[0];
 
                                         originalItems.clear();
                                         items.clear();
                                         rechargehistory(pageIndex.toString(),userid, frmDate, toDate, "Retailer", _rechanumber.text, statuss, "ALL");
-
 
                                       },
                                     ),
@@ -1423,13 +1422,14 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                   child: Text(getTranslated(context, 'Load More'),style: TextStyle(color: TextColor),),
                                   onPressed: () {
                                     setState(() {
+
                                       if((present + perPage )> originalItems.length) {
                                         items.addAll(originalItems.getRange(present, originalItems.length));
                                       } else {
-                                        items.addAll(
-                                            originalItems.getRange(present, present + perPage));
+                                        items.addAll(originalItems.getRange(present, present + perPage));
                                       }
-                                      present = present + perPage;
+                                        present = present + perPage;
+
                                     });
                                   },
                                 ),

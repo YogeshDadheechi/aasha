@@ -531,7 +531,6 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                               )
                                           )),
                                     ),
-
                                     Container(
                                       decoration: BoxDecoration(
 
@@ -639,18 +638,16 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                         onPressed: () async{
 
                                           frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                          toDate  = "${selectedDate.toLocal()}".split(' ')[0];
 
                                           originalItems.clear();
                                           items.clear();
 
                                           if(_rechanumber.text == ""){
-
                                             _rechanumber.text = "ALL";
                                           }
 
                                           Aepshistory(pageIndex.toString(),userid, frmDate, toDate, statuss,paymode,_rechanumber.text);
-
 
                                         },
                                       ),

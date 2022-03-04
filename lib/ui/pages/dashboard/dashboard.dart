@@ -613,7 +613,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     super.initState();
     authtask();
     checklogin();
-    checkadharpanver();
+    //checkadharpanver();
     userIdenty();
     userdetails();
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());

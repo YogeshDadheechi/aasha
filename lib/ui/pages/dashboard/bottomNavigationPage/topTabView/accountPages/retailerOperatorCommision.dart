@@ -2797,14 +2797,14 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                       children: [
                         Container(
                           color: PrimaryColor.withOpacity(0.8),
-                          padding: EdgeInsets.only(left: 15,right: 5,top: 5,bottom: 5),
+                          padding: EdgeInsets.only(left: 0,right: 0,top: 5,bottom: 5),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
                                   Expanded(
-                                      child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                                      child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
                                   Container(
                                     width: 1,
                                     height: 15,
@@ -2866,7 +2866,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               Row(
                                 children: [
                                   Expanded(
-                                      child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.start,)),
+                                      child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
                                   Container(
                                     width: 1,
                                     height: 15,
@@ -2882,27 +2882,25 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                     height: 15,
                                     color: Colors.white,
                                   ),
-                                  Expanded(
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment: CrossAxisAlignment.end,
-                                        children: [
-                                              Container(
-                                              decoration: BoxDecoration(
-                                                border: Border(
-                                                    right: BorderSide(width: 1,color:Colors.white)),
-                                              ),
-                                              child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                              Container(
-                                              decoration: BoxDecoration(
-                                                border: Border(
-                                                    right: BorderSide(width: 1,color:Colors.white)),
-                                              ),
-                                              child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                              Container(
-                                              child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
-                                        ],
-                                      ))
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                          Container(
+                                          decoration: BoxDecoration(
+                                            border: Border(right: BorderSide(width: 1,color:Colors.white)),
+                                          ),
+                                          child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                          Container(
+                                          decoration: BoxDecoration(
+                                            border: Border(
+                                                right: BorderSide(width: 1,color:Colors.white)),
+                                          ),
+                                          child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                          Container(
+                                          child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
+                                    ],
+                                  )
                                 ],
                               ),
                             ],

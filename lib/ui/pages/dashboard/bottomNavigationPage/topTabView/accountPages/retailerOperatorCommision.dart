@@ -2810,9 +2810,12 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                     height: 15,
                                     color: Colors.white,
                                   ),
-                                  Expanded(
-                                      child: Container(
-                                          child: Text("Code" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,))),
+                                  Flexible(
+                                    fit: FlexFit.loose,
+                                    child: Container(
+                                        margin: EdgeInsets.only(left: 30,right: 33),
+                                        child: Text("Code" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
+                                  ),
                                   Container(
                                     width: 1,
                                     height: 15,
@@ -2869,8 +2872,11 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                     height: 15,
                                     color: Colors.white,
                                   ),
-                                  Expanded(
-                                      child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
+                                  Flexible(
+                                      fit: FlexFit.loose,
+                                      child: Container(
+                                          margin: EdgeInsets.only(left: 20,right: 20),
+                                          child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,))),
                                   Container(
                                     width: 1,
                                     height: 15,
@@ -2883,7 +2889,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                         children: [
                                               Container(
                                               decoration: BoxDecoration(
-                                                border: Border(left: BorderSide(width: 1,color: Colors.white),
+                                                border: Border(
                                                     right: BorderSide(width: 1,color:Colors.white)),
                                               ),
                                               child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
@@ -2939,8 +2945,10 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                               ),
                                             ),
                                           ),
-                                          Expanded(
+                                          Flexible(
+                                            fit: FlexFit.loose,
                                             child: Container(
+                                              margin: EdgeInsets.only(left: 20,right: 20),
                                               alignment: Alignment.center,
                                               decoration: BoxDecoration(
                                                 border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),

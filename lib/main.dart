@@ -118,8 +118,6 @@ class _MyAppState extends State<MyApp> {
                 icon: '@mipmap/ic_launcher',
               ),
             ));
-
-
         setState(() async{
           titile = notification.title.toString();
           dis = notification.body.toString();

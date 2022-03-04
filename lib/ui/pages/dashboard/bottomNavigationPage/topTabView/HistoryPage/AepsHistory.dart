@@ -620,7 +620,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                     Container(
                                       margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
-                                      width: 60,
+                                      width: 50,
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(

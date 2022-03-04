@@ -831,7 +831,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
                               children: [
                                 Container(
                                     padding: EdgeInsets.only(left: 10),
-                                    child: Text(" 5 Recent Transaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)),
+                                    child: Text("Recent 5 Transaction", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),)),
                                 SizedBox(
                                   height: 5,
                                 ),

@@ -380,7 +380,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               setState(() {
                                 _validate = true;
                               });
-
                               ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
                             }else {
@@ -404,8 +403,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                 btnclick = false;
                               });
 
-                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
-
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", "lat", "long", modelname, "city", "postcode", netname, "address");
                             }
                           },
                           child: Row(

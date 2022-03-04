@@ -321,7 +321,7 @@ class _MicroAtmRentalReportState extends State<MicroAtmRentalReport> {
                                 Container(
                                   margin: EdgeInsets.only(right: 10),
                                   height: 40,
-                                  width: 55,
+                                  width: 50,
                                   decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(3),
                                       border: Border.all(

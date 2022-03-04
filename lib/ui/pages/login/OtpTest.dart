@@ -10,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 import 'package:http/http.dart' as http;
@@ -32,12 +33,17 @@ class _OTPTESTState extends State<OTPTEST> {
   TextEditingController emailotp3 = TextEditingController();
   TextEditingController emailotp4 = TextEditingController();
 
+  TextEditingController emailotp5 = TextEditingController();
+  TextEditingController emailotp6 = TextEditingController();
+  TextEditingController emailotp7 = TextEditingController();
+  TextEditingController emailotp8 = TextEditingController();
+
   Future<void> verifyotp(String mobileotp, String emailotp) async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserMobileEmailOTP", {
       "hdmobileotp": mobileotp,
       "hdemailotp": emailotp,
     });
@@ -57,7 +63,6 @@ class _OTPTESTState extends State<OTPTEST> {
       var msz = dataa["msg"];
 
 
-
       if(status == "Success"){
 
         CoolAlert.show(
@@ -69,7 +74,7 @@ class _OTPTESTState extends State<OTPTEST> {
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.green,
           onConfirmBtnTap: (){
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));},
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
 
         );
 
@@ -219,8 +224,10 @@ class _OTPTESTState extends State<OTPTEST> {
                             Container(
                               child: Center(
                                 child: Text(
-                                  "Note:- Mobile OTP Auto Read from Message Inbox.\nRegistered Mobile SIM must be required in the slot.",
-                                  style: TextStyle(fontSize: 11,color: Colors.red,fontWeight: FontWeight.bold),
+                                  "Mobile OTP received on your Registered Mobile No.",
+                                  style: TextStyle(
+                                      fontSize: 11,color:PrimaryColor,
+                                      fontWeight: FontWeight.bold),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -232,55 +239,148 @@ class _OTPTESTState extends State<OTPTEST> {
                               height: 10,
                             ),
                             Container(
-                              padding: EdgeInsets.only(left: 10, right: 10,),
-                              child:PinFieldAutoFill(
-                                codeLength: 4,
-                                decoration: UnderlineDecoration(
-                                  textStyle: TextStyle(fontSize: 20, color: Colors.black),
-                                  colorBuilder: FixedColorBuilder(PrimaryColor.withOpacity(0.4)),
-                                  bgColorBuilder: FixedColorBuilder(PrimaryColor.withOpacity(0.1)),
+                                child:Container(
+                                  height: 60,
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Expanded(child: TextField(
+                                        controller: emailotp5,
+                                        textAlign: TextAlign.center,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 1,
+                                        cursorColor: PrimaryColor,
+                                        cursorHeight: 20,
+                                        decoration: InputDecoration(
+                                          hintText: "-",
+                                          counterText: '',
+                                          hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                              borderRadius: BorderRadius.circular(2)
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                            borderRadius: BorderRadius.circular(3),
 
-                                ),
+                                          ),
 
-                                onCodeChanged: (code) {
-                                  if (code.length == 4) {
-                                    mobileottp = code;
-                                    FocusScope.of(context).requestFocus(FocusNode());
-                                  }
+                                        ),
+                                        onChanged: (value){
+                                          if(value.length == 1){
+                                            FocusScope.of(context).nextFocus();
+                                          }
+                                          else if(value.length == 0){
+                                            FocusScope.of(context).previousFocus();
+                                          }
+                                        },
+                                      )),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Expanded(child: TextField(
+                                        textAlign: TextAlign.center,
+                                        controller: emailotp6,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 1,
+                                        cursorColor: PrimaryColor,
+                                        cursorHeight: 20,
+                                        decoration: InputDecoration(
+                                          hintText: "-",
+                                          counterText: '',
+                                          hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                              borderRadius: BorderRadius.circular(2)
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                            borderRadius: BorderRadius.circular(3),
 
-                                },
-                              ),
-                              /*Row(
-                                children: [
-                                  SizedBox(
-                                    width: 10,
+                                          ),
+
+                                        ),
+                                        onChanged: (value){
+                                          if(value.length == 1){
+                                            FocusScope.of(context).nextFocus();
+                                          }
+                                          else if(value.length == 0){
+                                            FocusScope.of(context).previousFocus();
+                                          }
+                                        },
+                                      )),
+                                      SizedBox(width: 10),
+                                      Expanded(child: TextField(
+                                        textAlign: TextAlign.center,
+                                        controller: emailotp7,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 1,
+                                        cursorColor: PrimaryColor,
+                                        cursorHeight: 20,
+                                        decoration: InputDecoration(
+                                          hintText: "-",
+                                          counterText: '',
+                                          hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                              borderRadius: BorderRadius.circular(2)
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                            borderRadius: BorderRadius.circular(3),
+
+                                          ),
+
+                                        ),
+                                        onChanged: (value){
+                                          if(value.length == 1){
+                                            FocusScope.of(context).nextFocus();
+                                          }
+                                          else if(value.length == 0){
+                                            FocusScope.of(context).previousFocus();
+                                          }
+                                        },
+                                      )),
+                                      SizedBox(width: 10),
+                                      Expanded(child: TextField(
+                                        textAlign: TextAlign.center,
+                                        controller: emailotp8,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 1,
+                                        cursorColor: PrimaryColor,
+                                        cursorHeight: 20,
+                                        decoration: InputDecoration(
+                                          hintText: "-",
+                                          counterText: '',
+                                          hintStyle: TextStyle(color: Colors.black, fontSize: 20.0),
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),),
+                                              borderRadius: BorderRadius.circular(2)
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: PrimaryColor.withOpacity(0.4),width: 2),
+                                            borderRadius: BorderRadius.circular(3),
+
+                                          ),
+
+                                        ),
+                                        onChanged: (value){
+                                          if(value.length == 1){
+                                            FocusScope.of(context).nextFocus();
+                                          }
+                                          else if(value.length == 0){
+                                            FocusScope.of(context).previousFocus();
+                                          }
+                                        },
+                                      )),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                    ],
                                   ),
-                                  Expanded(
-                                      child: OTPWidget(
-
-                                  )),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  Expanded(
-                                      child: OTPWidget(
-
-                                  )),
-                                  SizedBox(width: 10),
-                                  Expanded(
-                                      child: OTPWidget(
-
-                                  )),
-                                  SizedBox(width: 10),
-                                  Expanded(
-                                      child: OTPWidget(
-
-                                  )),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                ],
-                              ),*/
+                                )
                             ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -508,6 +608,7 @@ class _OTPTESTState extends State<OTPTEST> {
                         onPressed: () {
 
                           String emailotp = emailotp1.text+emailotp2.text+emailotp3.text+emailotp4.text;
+                          String mobileottp = emailotp5.text+emailotp6.text+emailotp7.text+emailotp8.text;
 
                           verifyotp(mobileottp, emailotp);
                         }),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
+import 'package:device_info/device_info.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -71,13 +72,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
-    var fingerauthenticate = await storage.read(key: "authenticate");
-
-    if(fingerauthenticate == "true"){
-      _authenticateWithBiometrics();
-    }else{
-      print("pause");
-    }
 
     var url = new Uri.http("api.vastwebindia.com", "/api/Account/AAdharPan_Status",{
       "userid":userid
@@ -186,7 +180,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 title: getTranslated(context, 'Warning'),
                 icon: Icons.cancel,
                 onpress: (){
-                  /*Navigator.of(context).pop();*/
+                  Navigator.of(context).pop();
                   SystemNavigator.pop();
                 },
               ),
@@ -366,13 +360,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": "androidid",
-        "Latitude": "lat",
-        "Longitude": "long",
+        "Latitude": "1234",
+        "Longitude": "1234",
         "ModelNo": "modelname",
         "IPAddress": "ipadd",
         "Address": "address",
         "City": "city",
-        "PostalCode": "postcode",
+        "PostalCode": "123456",
         "InternetTYPE":"netname"
       });
       final http.Response response = await http.get(
@@ -395,6 +389,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           var passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
           if(loginsts == "Y"){
 
@@ -403,41 +398,51 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
             }
             if (message == "BOXNOTOPEN") {
 
-              var kycvideostatus = data["message"]["VIDEOKYC"];
+              if(verifymailmob == "true"){
 
-              if(kycvideostatus =="VideoKYCNOTDONE"){
-
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
-              }else if(kycvideostatus == "VideoKYCPENDING"){
-
-                showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    builder: (BuildContext context) {
-                      return WillPopScope(
-                        onWillPop: () async => false,
-                        child: CustomDialog(
-                          buttonText:"Log out",
-                          color: Colors.yellow[700],
-                          description: "Your Video Kyc is Pending. Contact to Admin.",
-                          title: "Pending",
-                          icon: Icons.watch_later_outlined,
-                          onpress: () {
-                            final storage = new FlutterSecureStorage();
-                            storage.deleteAll();
-                            Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(builder: (context) => LoginPage()));
-                          },
-                        ),
-                      );
-                    });
-
+                verifyusers();
 
               }else{
 
+                var kycvideostatus = data["message"]["VIDEOKYC"];
+
+                if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                }else if(kycvideostatus == "VideoKYCPENDING"){
+
+                  showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (BuildContext context) {
+                        return WillPopScope(
+                          onWillPop: () async => false,
+                          child: CustomDialog(
+                            buttonText:"Log out",
+                            color: Colors.yellow[700],
+                            description: "Your Video Kyc is Pending. Contact to Admin.",
+                            title: "Pending",
+                            icon: Icons.watch_later_outlined,
+                            onpress: () {
+                              final storage = new FlutterSecureStorage();
+                              storage.deleteAll();
+                              Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => LoginPage()));
+                            },
+                          ),
+                        );
+                      });
+
+
+                }else{
+
+                }
+
               }
+
+
 
             }
           }
@@ -489,13 +494,65 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       if(status == "NOTOTP"){
 
-        authtask();
+         authtask();
 
       }else{
 
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => OTPTEST()));
+
+      }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> checklogin() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var fingerauthenticate = await storage.read(key: "authenticate");
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+    String androidid = androidDeviceInfo.androidId;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/Account/CheckLogin",{
+      "imeino":androidid
+    });
+    final http.Response response = await http.post(
+      url,
+      headers:{
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var loginsts = dataa["loginstatus"];
+      var changepassword = dataa["changepassword"];
+
+      if(loginsts == true || changepassword == true){
+
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => LoginPage()),
+        );
+
+      }else{
+
+        if(fingerauthenticate == "true"){
+          _authenticateWithBiometrics();
+        }else{
+          print("pause");
+        }
 
       }
 
@@ -554,8 +611,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     // TODO: implement initState
     super.initState();
+    authtask();
+    checklogin();
     checkadharpanver();
-    verifyusers();
     userIdenty();
     userdetails();
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
@@ -576,12 +634,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           print("pause");
           break;
       case AppLifecycleState.resumed:
-        if(fingerauthenticate == "true"){
-          _authenticateWithBiometrics();
-        }else{
-          print("pause");
-        }
-
+         checklogin();
          break;
     }
 

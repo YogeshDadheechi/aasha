@@ -8,6 +8,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/login/login.dart';
 import 'dashboard.dart';
 
 
@@ -277,7 +278,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                                           border: Border.all(
                                             width: 1,color: PrimaryColor,
                                           ),
-                                          borderRadius: BorderRadius.circular(5)
+                                          borderRadius:BorderRadius.circular(5)
                                       ),
                                       child: Text(
                                         aadhardivide,
@@ -331,8 +332,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                           ),
                           Container(
                               alignment: Alignment.center,
-                              padding: EdgeInsets.only(
-                                  right: 6, top: 8, bottom: 8),
+                              padding: EdgeInsets.only(right: 6, top: 8, bottom: 8),
                               decoration: BoxDecoration(
                                   color: SecondaryColor.withOpacity(0.05),
                                   borderRadius: BorderRadius.circular(2),
@@ -619,11 +619,23 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                       ),
                       Container(
                         padding: EdgeInsets.only(top: 20,left: 5),
-                        child: Row(
-                          children: [
-                            Icon(Icons.arrow_back,color: Colors.black,),
-                            Text("Back",style: TextStyle(fontSize: 16),)
-                          ],
+                        child: GestureDetector(
+                          onTap: (){
+
+                            final storage = new FlutterSecureStorage();
+                            storage.deleteAll();
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => LoginPage()),
+                            );
+
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.arrow_back,color: Colors.black,),
+                              Text("Logout",style: TextStyle(fontSize: 16),)
+                            ],
+                          ),
                         ),
                       ),
                     ],

@@ -613,7 +613,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                     Container(
                                       margin: EdgeInsets.only(right: 3,left: 0),
                                       height: 40,
-                                      width: 60,
+                                      width: 50,
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(3),
                                           border: Border.all(
@@ -663,7 +663,6 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                           child: AnimatedTextKit(
                             isRepeatingAnimation: false,
                             animatedTexts: [
-
                               TypewriterAnimatedText(
                                 '------',
                                 textStyle: const TextStyle(
@@ -682,7 +681,6 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
                                 ),
                                 speed: const Duration(milliseconds: 1),
                               ),
-
                             ],
                           ),
                         )

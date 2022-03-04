@@ -1532,8 +1532,9 @@ class _ElectricityPageState extends State<ElectricityPage> {
                                 height: 5,
                               ),
                               Container(
-                                margin: EdgeInsets.only(left:12,),
-                                height:1,
+                                color: Colors.black,
+                                margin: EdgeInsets.only(left:8,),
+                                height:2,
                                 width: 135,
                               )
                             ],

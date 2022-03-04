@@ -836,9 +836,10 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   height: 5,
                                 ),
                                 Container(
-                                  margin: EdgeInsets.only(left:12,),
-                                  height:1,
+                                  height:2,
                                   width: 135,
+                                  color: Colors.black,
+                                  margin: EdgeInsets.only(left:8,),
                                 )
                               ],
                             ),

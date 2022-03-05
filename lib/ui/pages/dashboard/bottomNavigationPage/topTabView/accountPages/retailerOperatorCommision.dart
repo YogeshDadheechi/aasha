@@ -2823,40 +2823,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   ),
                                   Expanded(
                                       child: Text("Commision By Range",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
-                                  /*Expanded(
-                                      child: Column(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Container(
-                                              margin: EdgeInsets.only(top: 10),
-                                              child: Text(getTranslated(context, 'Commission') +" \u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
-                                          Container(
-                                            width: 150,
-                                            height: 1,
-                                            color: Colors.white,
-                                          ),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.end,
-                                            children: [
-                                                  Container(
-                                                  decoration: BoxDecoration(
-                                                    border: Border(left: BorderSide(width: 1,color: Colors.white),
-                                                        right: BorderSide(width: 1,color:Colors.white)),
-                                                  ),
-                                                  child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                                  Container(
-                                                  decoration: BoxDecoration(
-                                                    border: Border(
-                                                        right: BorderSide(width: 1,color:Colors.white)),
-                                                  ),
-                                                  child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                                  Container(
-                                                  child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.right,)),
-                                            ],
-                                          )
-                                        ],
-                                      ))*/
+
                                 ],
                               ),
                               Container(
@@ -2865,51 +2832,46 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               ),
                               Row(
                                 children: [
-                                  Text("         Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,),
-                                  SizedBox(
-                                    width: 40,
+                                  Expanded(
+                                    child: Container(
+                                        child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
                                   ),
                                   Container(
                                     width: 1,
                                     height: 15,
                                     color: PrimaryColor.withOpacity(0.2),
                                   ),
-
-                                  Container(
-                                      child: Text("  By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
-                                  SizedBox(
-                                    width: 15,
-                                  ),
+                                  Expanded(
+                                    flex: 0,
+                                    child: Container(
+                                      margin: EdgeInsets.only(right: 20),
+                                      child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),),
                                   Container(
                                     width: 1,
                                     height: 15,
                                     color: PrimaryColor.withOpacity(0.2),
                                   ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-
-                                          Container(
-                                          decoration: BoxDecoration(
-                                            border: Border(right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
-                                          ),
-                                          child: Text("   ${range1}  ",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                          Container(
-                                          decoration: BoxDecoration(
-                                            border: Border(
-                                                right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
-                                          ),
-                                          child: Text("${range2}  ",style: TextStyle(color: Colors.white,fontSize: 10),)),
-                                          SizedBox(
-                                            width: 3,
-                                          ),
-                                          Container(
-                                          child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
-                                    ],
+                                  Expanded(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                            Container(
+                                              margin: EdgeInsets.only(left: 10),
+                                            decoration: BoxDecoration(
+                                              border: Border(right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
+                                            ),
+                                            child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                            Container(
+                                            decoration: BoxDecoration(
+                                              border: Border(
+                                                  right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
+                                            ),
+                                            child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                            Container(
+                                              margin: EdgeInsets.only(right: 5),
+                                            child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.start,)),
+                                      ],
+                                    ),
                                   )
                                 ],
                               ),

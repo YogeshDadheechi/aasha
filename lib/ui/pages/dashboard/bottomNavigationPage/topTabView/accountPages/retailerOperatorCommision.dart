@@ -2808,7 +2808,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.2),
                                   ),
                                   Flexible(
                                     fit: FlexFit.loose,
@@ -2819,7 +2819,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.2),
                                   ),
                                   Expanded(
                                       child: Text("Commision By Range",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
@@ -2861,42 +2861,52 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
                               ),
                               Container(
                                 height: 1,
-                                color: Colors.white,
+                                color: PrimaryColor.withOpacity(0.2),
                               ),
                               Row(
                                 children: [
-                                  Expanded(
-                                      child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
-                                  Container(
-                                    width: 1,
-                                    height: 15,
-                                    color: Colors.white,
+                                  Text("         Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,),
+                                  SizedBox(
+                                    width: 40,
                                   ),
-                                  Flexible(
-                                      fit: FlexFit.loose,
-                                      child: Container(
-                                          margin: EdgeInsets.only(left: 20,right: 20),
-                                          child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,))),
                                   Container(
                                     width: 1,
                                     height: 15,
-                                    color: Colors.white,
+                                    color: PrimaryColor.withOpacity(0.2),
+                                  ),
+
+                                  Container(
+                                      child: Text("  By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
+                                  SizedBox(
+                                    width: 15,
+                                  ),
+                                  Container(
+                                    width: 1,
+                                    height: 15,
+                                    color: PrimaryColor.withOpacity(0.2),
                                   ),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
+
                                           Container(
                                           decoration: BoxDecoration(
-                                            border: Border(right: BorderSide(width: 1,color:Colors.white)),
+                                            border: Border(right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
                                           ),
-                                          child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                          child: Text("   ${range1}  ",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
                                           Container(
                                           decoration: BoxDecoration(
                                             border: Border(
-                                                right: BorderSide(width: 1,color:Colors.white)),
+                                                right: BorderSide(width: 1,color:PrimaryColor.withOpacity(0.2))),
                                           ),
-                                          child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                          child: Text("${range2}  ",style: TextStyle(color: Colors.white,fontSize: 10),)),
+                                          SizedBox(
+                                            width: 3,
+                                          ),
                                           Container(
                                           child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 9),textAlign: TextAlign.right,)),
                                     ],

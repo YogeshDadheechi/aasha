@@ -37,7 +37,7 @@
 
 
     <application
-        android:label="newaashaflutter"
+        android:label="Aasha Digital India"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
         android:allowBackup="true"

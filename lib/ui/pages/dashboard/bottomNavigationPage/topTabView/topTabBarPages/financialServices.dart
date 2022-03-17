@@ -28,6 +28,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/toWallet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:blinking_text/blinking_text.dart';
 
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
@@ -54,6 +55,7 @@ class _FinancialServicesState extends State<FinancialServices> {
   Image image11;
   Image image12;
   Image image13;
+  Image image14;
 
   var devicesrn;
   String pagename,aepspag;
@@ -527,6 +529,7 @@ class _FinancialServicesState extends State<FinancialServices> {
     image11 = Image.asset('assets/pngImages/Mini-ststment.png', width: 32,);
     image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
     image13 = Image.asset('assets/pngImages/pancard.png', width: 32,);
+    image14 = Image.asset('assets/pngImages/axis.png', width: 32,);
   }
 
   final snackBar = SnackBar(
@@ -551,6 +554,7 @@ class _FinancialServicesState extends State<FinancialServices> {
     precacheImage(image11.image, context);
     precacheImage(image12.image, context);
     precacheImage(image13.image, context);
+    precacheImage(image14.image, context);
 
   }
 
@@ -835,13 +839,34 @@ class _FinancialServicesState extends State<FinancialServices> {
                   children: [
                     Row(
                       children: [
-                        Expanded(
-                            child: Container(
-                                margin: EdgeInsets.only(
-                                    left: 5,top: 6,bottom: 6),
-                                child: Text(
-                                  getTranslated(context, 'Other services'),
-                                  style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
+                        Container(
+                            margin: EdgeInsets.only(
+                                left: 5,top: 6,bottom: 6),
+                            child: Text(
+                              getTranslated(context, 'Other services'),
+                              style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)),
+                        SizedBox(
+                          width: 25,
+                        ),
+
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: SecondaryColor,
+                              width: 2
+                            ),
+                            borderRadius: BorderRadius.circular(45)
+                          ),
+                            margin: EdgeInsets.only(
+                                left: 5,top: 6,bottom: 6),
+                            child: BlinkText(
+                                ' New ',
+                                style: TextStyle(fontSize: 15, color: DashboardCardTextColor, fontWeight: FontWeight.bold),
+                                beginColor: PrimaryColor,
+                                endColor: SecondaryColor,
+                                times: 100,
+                            ),
+                        ),
                       ],
                     ),
                     Row(
@@ -860,13 +885,25 @@ class _FinancialServicesState extends State<FinancialServices> {
                           ),
 
                         ),
-                        Expanded(child: Container()),
+                        Expanded(
+                          child: IconButtonInk1(
+                        onPressed: () async {
+
+                        //pancardstatus();
+
+                        },
+                        icon:image14,
+                        colors: Colors.white,
+                        text: "Account Open",
+                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                        ),),
                         Expanded(child: Container()),
                         Expanded(child: Container()),
 
                       ],
                     ),
                     SizedBox(height: 3,),
+
                   ],
                 ),
               ),

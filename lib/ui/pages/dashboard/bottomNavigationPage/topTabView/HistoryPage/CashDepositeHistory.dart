@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Sharecashdeposithistory.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -796,7 +797,34 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
                                                   ],
                                                 ),
                                               ),
-                                            )
+                                            ),
+                                            SizedBox(
+                                              width: 2,
+                                            ),
+                                            Container(
+                                              child: IconButton(
+                                                onPressed: (){
+
+
+                                                  String date =  items[index]["res_date"].toString();
+                                                  String status =  items[index]["status"];
+                                                  String amount = items[index]["amount"].toString();
+                                                  String number = items[index]["RetailerName"].toString();
+                                                  String trnsid = items[index]["reqid"].toString();
+                                                  String txntype = items[index]["txntype"];
+                                                  String aadhar = items[index]["bankrrn"].toString();
+                                                  String bnkname = items[index]["bankname"];
+                                                  String accnum = items[index]["accountno"].toString();
+
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => PrintCashDepositdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,aadharnum: aadhar,bnkname: bnkname,)));
+
+                                                },
+                                                icon: Icon(Icons.share),
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       ),

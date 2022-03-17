@@ -10,7 +10,7 @@ import 'package:printing/printing.dart';
 
 
 class Printaepsdata extends StatefulWidget {
-  const Printaepsdata({Key key, this.Number, this.amount, this.status, this.bnkname, this.txntype, this.trnsid, this.date, this.accno, this.aadharnum}) : super(key: key);
+  const Printaepsdata({Key key, this.Number, this.amount, this.status, this.bnkname, this.txntype, this.trnsid, this.date, this.accno, this.aadharnum, this.Remname, this.Currentrem}) : super(key: key);
   final String Number;
   final String amount;
   final String status;
@@ -20,6 +20,8 @@ class Printaepsdata extends StatefulWidget {
   final String date;
   final String accno;
   final String aadharnum;
+  final String Remname;
+  final String Currentrem;
 
 
 
@@ -28,6 +30,9 @@ class Printaepsdata extends StatefulWidget {
 }
 
 class _PrintaepsdataState extends State<Printaepsdata> {
+
+
+
 
 
 
@@ -56,8 +61,8 @@ class _PrintaepsdataState extends State<Printaepsdata> {
             children: [
 
               pw.SizedBox(
-                height: 100,
-                width: 100,
+                height: 80,
+                width: 80,
                 child: pw.Image(img),
               ),
 
@@ -78,7 +83,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                             )
                         ),
                         pw.SizedBox(
-                            height: 20
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -97,7 +102,26 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child: pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Retailer Name : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Remname,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -111,15 +135,15 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                               children: [
 
                                 pw.Text("Bank Name : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
-                               pw.Expanded(
-                                 child:  pw.Text(widget.bnkname,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
-                               )
+                                pw.Expanded(
+                                  child:  pw.Text(widget.bnkname,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                )
                               ]
                           ),
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -138,7 +162,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -158,7 +182,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -177,7 +201,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -196,7 +220,26 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Remain Amount : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Currentrem,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -218,7 +261,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -239,7 +282,7 @@ class _PrintaepsdataState extends State<Printaepsdata> {
 
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
 
                         pw.Container(

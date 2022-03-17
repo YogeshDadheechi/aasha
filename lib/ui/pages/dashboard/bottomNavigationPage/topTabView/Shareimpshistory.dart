@@ -10,7 +10,7 @@ import 'package:printing/printing.dart';
 
 
 class PrintImpsdata extends StatefulWidget {
-  const PrintImpsdata({Key key, this.Number, this.amount, this.status, this.bnkname, this.txntype, this.trnsid, this.date, this.accno, this.ifsc}) : super(key: key);
+  const PrintImpsdata({Key key, this.Number, this.amount, this.status, this.bnkname, this.txntype, this.trnsid, this.date, this.accno, this.ifsc, this.Rempre, this.Rempost, this.Remname, this.Charge}) : super(key: key);
   final String Number;
   final String amount;
   final String status;
@@ -20,6 +20,10 @@ class PrintImpsdata extends StatefulWidget {
   final String date;
   final String accno;
   final String ifsc;
+  final String Rempre;
+  final String Rempost;
+  final String Remname;
+  final String Charge;
 
 
 
@@ -59,15 +63,15 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
             children: [
 
               pw.SizedBox(
-                height: 100,
-                width: 100,
+                height: 80,
+                width: 80,
                 child: pw.Image(img),
               ),
 
               pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
-                  height: 10
+                  height: 5
               ),
 
               pw.Container(
@@ -81,7 +85,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                             )
                         ),
                         pw.SizedBox(
-                            height: 20
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -100,7 +104,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -120,7 +124,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -139,7 +143,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -159,7 +163,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -178,7 +182,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -197,7 +201,83 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                           ),
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Retailer Name : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Remname,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Retailer Pre : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Rempre,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Retailer Post : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Rempost,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                              children: [
+
+                                pw.Text("Charge: ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text(widget.Charge,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.SizedBox(
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -217,7 +297,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                         ),
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -238,7 +318,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
 
 
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
 
                         pw.Container(

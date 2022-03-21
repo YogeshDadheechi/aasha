@@ -846,7 +846,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                               getTranslated(context, 'Other services'),
                               style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)),
                         SizedBox(
-                          width: 25,
+                          width: 10,
                         ),
 
                         Container(
@@ -864,7 +864,7 @@ class _FinancialServicesState extends State<FinancialServices> {
                                 style: TextStyle(fontSize: 15, color: DashboardCardTextColor, fontWeight: FontWeight.bold),
                                 beginColor: PrimaryColor,
                                 endColor: SecondaryColor,
-                                times: 100,
+                                times: 1000,
                             ),
                         ),
                       ],

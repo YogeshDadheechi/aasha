@@ -253,7 +253,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                 Container(
                   padding: EdgeInsets.only(top: 15,bottom: 15,),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
+                      gradient: LinearGradient(
                       colors: [const Color(0xFFda0828),const Color(0xff141414),],
                       begin: FractionalOffset.centerLeft,
                       end: FractionalOffset.bottomRight,

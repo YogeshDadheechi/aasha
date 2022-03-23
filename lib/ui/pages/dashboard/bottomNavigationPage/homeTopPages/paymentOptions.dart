@@ -690,7 +690,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   Future<Null> gatwaypay(String type) async {
 
     try {
-      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile});
+      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile, 'txnid':uniqid});
       print(result);
     } on PlatformException catch (e) {
       String _message = "Can't do native stuff ${e.message}.";

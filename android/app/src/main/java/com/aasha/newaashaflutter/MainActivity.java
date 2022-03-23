@@ -112,7 +112,7 @@ public class MainActivity extends FlutterFragmentActivity {
     String surl;
     String furl;
     String merchkey,merchsalt;
-    String payamount,paymobile,payname,payemail;
+    String payamount,paymobile,payname,payemail,pytxnid;
 
 
 
@@ -207,6 +207,7 @@ public class MainActivity extends FlutterFragmentActivity {
                         payname = call.argument("pyname").toString();
                         paymobile = call.argument("pymobile").toString();
                         payemail = call.argument("pyemail").toString();
+                        pytxnid = call.argument("txnid").toString();
 
                         startPayment(view);
                         //pay(upiamnt,upiid);
@@ -251,7 +252,6 @@ public class MainActivity extends FlutterFragmentActivity {
         startActivityForResult(intent, 1);
 
     }
-
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -363,7 +363,7 @@ public class MainActivity extends FlutterFragmentActivity {
                             Messge = data.getStringExtra("PID_DATA");
 
 
-                         /*File tarjeta = Environment.getExternalStorageDirectory();
+                          /*File tarjeta = Environment.getExternalStorageDirectory();
                         File logFile = new File(tarjeta.getAbsolutePath() + "/", "pidDataXML.txt");
                         if (!logFile.exists()) {
                             try {
@@ -598,18 +598,18 @@ public class MainActivity extends FlutterFragmentActivity {
         }
     }
 
-/**********************************Aadhar Scan**************************************/
+    /**********************************Aadhar Scan**************************************/
 
-   public void aadharscan(){
+    public void aadharscan(){
 
-    IntentIntegrator integrator = new IntentIntegrator(MainActivity.this);
-    integrator.setDesiredBarcodeFormats(IntentIntegrator.QR_CODE_TYPES);
-    integrator.setPrompt("Scan a Aadharcard QR Code");
-    integrator.setResultDisplayDuration(250);
-    integrator.setCameraId(0); // Use a specific camera of the device
-    integrator.initiateScan();
+        IntentIntegrator integrator = new IntentIntegrator(MainActivity.this);
+        integrator.setDesiredBarcodeFormats(IntentIntegrator.QR_CODE_TYPES);
+        integrator.setPrompt("Scan a Aadharcard QR Code");
+        integrator.setResultDisplayDuration(250);
+        integrator.setCameraId(0); // Use a specific camera of the device
+        integrator.initiateScan();
 
-}
+    }
 
     protected void processScannedData(String scanData){
         Log.d("Rajdeol",scanData);
@@ -1013,7 +1013,7 @@ public class MainActivity extends FlutterFragmentActivity {
                 .setProductInfo("Macbook Pro")
                 .setKey(merchkey)
                 .setPhone(paymobile)
-                .setTransactionId(String.valueOf(System.currentTimeMillis()))
+                .setTransactionId(pytxnid)
                 .setFirstName(payname)
                 .setEmail(payemail)
                 .setSurl(surl)
@@ -1035,6 +1035,9 @@ public class MainActivity extends FlutterFragmentActivity {
     }
 
     private void initUiSdk(PayUPaymentParams payUPaymentParams) {
+
+
+
         PayUCheckoutPro.open(
                 this,
                 payUPaymentParams,
@@ -1043,13 +1046,14 @@ public class MainActivity extends FlutterFragmentActivity {
 
                     @Override
                     public void onPaymentSuccess(Object response) {
-                        showAlertDialog(response);
-                        System.out.println(response);
+                        //showAlertDialog(response);
+                        //Log.d("paykaresponse1", String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
+                        //System.out.println(response);
                     }
 
                     @Override
                     public void onPaymentFailure(Object response) {
-                        showAlertDialog(response);
+                        //showAlertDialog(response);
                     }
 
                     @Override

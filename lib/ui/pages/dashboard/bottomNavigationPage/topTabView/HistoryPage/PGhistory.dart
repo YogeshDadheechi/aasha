@@ -9,6 +9,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import '../Sharepghistory.dart';
+
 
 
 class pghistorypage extends StatefulWidget {
@@ -635,15 +637,14 @@ class _pghistorypageState extends State<pghistorypage> {
                                             String amount = items[index]["amount"].toString();
                                             String trnsid = items[index]["txnid"].toString();
                                             String txntype = items[index]["mode"];
-                                            //String crdnum = items[index]["cardnumber"].toString();
-                                            // paymth = items[index]["payment_method"];
+                                            String crdnum = items[index]["cardnumber"].toString();
+                                            String paymth = items[index]["PG_TYPE"];
                                             String accnum = items[index]["bankrrnno"].toString();
 
-                                           /* Navigator.push(
+                                            Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) => Printmatmdata(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
-*/
+                                                    builder: (context) => printpghist(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
                                           },
                                           child: Column(
                                             children: [

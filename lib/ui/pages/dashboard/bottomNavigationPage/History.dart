@@ -268,18 +268,18 @@ class _HistoryState extends State<History> {
                               height: 60,
                               width: 60,
                               child: PaymentsButtons(
-                                  onPressed: () {
-                                    onTap2();
-                                  },
-                                  color1:
-                                  check2 ? TextColor : Colors.transparent,
-                                  color2: check2 ? Colors.green : Colors.black38,
-                                  color3:
-                                  check2 ? Colors.green : Colors.transparent,
-                                  widget:Image.asset(
-                                    'assets/pngImages/mobile-phone.png',
-                                    height: 35,
-                                  ),
+                                onPressed: () {
+                                  onTap2();
+                                },
+                                color1:
+                                check2 ? TextColor : Colors.transparent,
+                                color2: check2 ? Colors.green : Colors.black38,
+                                color3:
+                                check2 ? Colors.green : Colors.transparent,
+                                widget:Image.asset(
+                                  'assets/pngImages/mobile-phone.png',
+                                  height: 35,
+                                ),
                               ),
                             ),
                             SizedBox(
@@ -474,14 +474,14 @@ class _HistoryState extends State<History> {
                                       : Colors.transparent,
                                   widget: Stack(children: [
                                     Positioned(
-                                        left: -2,
-                                        right: 0,
-                                        top: -2,
-                                        bottom: 0,
-                                        child: Image.asset(
-                                          'assets/pngImages/pancard.png',
-                                          height: 35,
-                                        ),),
+                                      left: -2,
+                                      right: 0,
+                                      top: -2,
+                                      bottom: 0,
+                                      child: Image.asset(
+                                        'assets/pngImages/pancard.png',
+                                        height: 35,
+                                      ),),
                                   ])),
                             ),
                             SizedBox(
@@ -526,14 +526,14 @@ class _HistoryState extends State<History> {
                                         color: Theme.of(context).accentColor),
                                     child: Stack(children: [
                                       Positioned(
-                                          left: -2,
-                                          right: 0,
-                                          top: -0,
-                                          bottom: 0,
-                                          child: Image.asset(
-                                            'assets/pngImages/cashDeposit.png',
-                                            height: 35,
-                                          ),),
+                                        left: -2,
+                                        right: 0,
+                                        top: -0,
+                                        bottom: 0,
+                                        child: Image.asset(
+                                          'assets/pngImages/cashDeposit.png',
+                                          height: 35,
+                                        ),),
                                     ]),
                                   )),
                             ),

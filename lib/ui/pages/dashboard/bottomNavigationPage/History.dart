@@ -13,6 +13,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Impshistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/MircroATMhistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/MposHistory.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PGhistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Possreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
@@ -267,18 +268,18 @@ class _HistoryState extends State<History> {
                               height: 60,
                               width: 60,
                               child: PaymentsButtons(
-                                  onPressed: () {
-                                    onTap2();
-                                  },
-                                  color1:
-                                  check2 ? TextColor : Colors.transparent,
-                                  color2: check2 ? Colors.green : Colors.black38,
-                                  color3:
-                                  check2 ? Colors.green : Colors.transparent,
-                                  widget:Image.asset(
-                                    'assets/pngImages/mobile-phone.png',
-                                    height: 35,
-                                  ),
+                                onPressed: () {
+                                  onTap2();
+                                },
+                                color1:
+                                check2 ? TextColor : Colors.transparent,
+                                color2: check2 ? Colors.green : Colors.black38,
+                                color3:
+                                check2 ? Colors.green : Colors.transparent,
+                                widget:Image.asset(
+                                  'assets/pngImages/mobile-phone.png',
+                                  height: 35,
+                                ),
                               ),
                             ),
                             SizedBox(
@@ -473,14 +474,14 @@ class _HistoryState extends State<History> {
                                       : Colors.transparent,
                                   widget: Stack(children: [
                                     Positioned(
-                                        left: -2,
-                                        right: 0,
-                                        top: -2,
-                                        bottom: 0,
-                                        child: Image.asset(
-                                          'assets/pngImages/pancard.png',
-                                          height: 35,
-                                        ),),
+                                      left: -2,
+                                      right: 0,
+                                      top: -2,
+                                      bottom: 0,
+                                      child: Image.asset(
+                                        'assets/pngImages/pancard.png',
+                                        height: 35,
+                                      ),),
                                   ])),
                             ),
                             SizedBox(
@@ -525,14 +526,14 @@ class _HistoryState extends State<History> {
                                         color: Theme.of(context).accentColor),
                                     child: Stack(children: [
                                       Positioned(
-                                          left: -2,
-                                          right: 0,
-                                          top: -0,
-                                          bottom: 0,
-                                          child: Image.asset(
-                                            'assets/pngImages/cashDeposit.png',
-                                            height: 35,
-                                          ),),
+                                        left: -2,
+                                        right: 0,
+                                        top: -0,
+                                        bottom: 0,
+                                        child: Image.asset(
+                                          'assets/pngImages/cashDeposit.png',
+                                          height: 35,
+                                        ),),
                                     ]),
                                   )),
                             ),
@@ -669,7 +670,7 @@ class _HistoryState extends State<History> {
                                           top: -2,
                                           bottom: 0,
                                           child:  Image.asset(
-                                            'assets/pngImages/hotel.png',
+                                            'assets/pngImages/pgimage.png',
                                             height: 35,
                                           ))
                                     ],
@@ -679,7 +680,7 @@ class _HistoryState extends State<History> {
                               height: 5,
                             ),
                             Text(
-                              getTranslated(context, 'Hotel Booking'),
+                              "Payment Gateway",
                               style: style,
                             ),
                           ],
@@ -789,7 +790,7 @@ class _HistoryState extends State<History> {
                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => PancardHistory())):
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => BusbookingHistoryPage())):
                   check4? Navigator.push(context, MaterialPageRoute(builder: (_) => CashDepositeHistoryPage())):
-                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => HotelbookHistoryPage())):
+                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => pghistorypage())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => Possreport())):
                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
                   Navigator.push(
@@ -798,7 +799,7 @@ class _HistoryState extends State<History> {
                   );
 
                 },
-                btnText: check11 ? "Wallet Unload \n Report" : check1 ? "IMPS/NEFT Report"  : check2 ? "Recharge History"  : check3 ? "M-Pos Report" : check4 ? "Cash Deposite Report" : check5 ? "Pancard Report" : check6 ? "mATM Report" : check7 ? "Flight Booking Report" : check8 ? "Bus Booking Report" : check9 ? "Hotel Booking Report" : check10 ? "Poss Report" : check ? "AEPS Report" : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? "Wallet Unload \n Report" : check1 ? "IMPS/NEFT Report"  : check2 ? "Recharge History"  : check3 ? "M-Pos Report" : check4 ? "Cash Deposite Report" : check5 ? "Pancard Report" : check6 ? "mATM Report" : check7 ? "Flight Booking Report" : check8 ? "Bus Booking Report" : check9 ? "Payment Gateway" : check10 ? "Poss Report" : check ? "AEPS Report" : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

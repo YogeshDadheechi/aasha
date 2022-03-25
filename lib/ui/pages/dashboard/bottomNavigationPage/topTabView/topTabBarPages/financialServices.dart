@@ -12,6 +12,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsmainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Axis%20Bank%20Account%20Opening.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/CashDeposite/cashDeposit.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/CheckbalancePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Matmstatuscheck.dart';
@@ -39,7 +40,42 @@ class FinancialServices extends StatefulWidget {
   _FinancialServicesState createState() => _FinancialServicesState();
 }
 
-class _FinancialServicesState extends State<FinancialServices> {
+class _FinancialServicesState extends State<FinancialServices> with SingleTickerProviderStateMixin {
+
+  AnimationController animationController;
+
+  @override
+
+  Animatable<Color> background = TweenSequence<Color>([
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.blueAccent,
+        end: Colors.greenAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.greenAccent,
+        end: Colors.pinkAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.pinkAccent,
+        end: Colors.orangeAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.orangeAccent,
+        end: Colors.blueAccent,
+      ),
+    ),
+  ]);
 
   Image image1;
   Image image2;
@@ -54,6 +90,7 @@ class _FinancialServicesState extends State<FinancialServices> {
   Image image11;
   Image image12;
   Image image13;
+  Image image14;
 
   var devicesrn;
   String pagename,aepspag;
@@ -527,6 +564,12 @@ class _FinancialServicesState extends State<FinancialServices> {
     image11 = Image.asset('assets/pngImages/Mini-ststment.png', width: 32,);
     image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
     image13 = Image.asset('assets/pngImages/pancard.png', width: 32,);
+    image14 = Image.asset('assets/pngImages/accountaxisbank.jpg', width: 32,);
+
+    animationController = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat();
   }
 
   final snackBar = SnackBar(
@@ -551,6 +594,7 @@ class _FinancialServicesState extends State<FinancialServices> {
     precacheImage(image11.image, context);
     precacheImage(image12.image, context);
     precacheImage(image13.image, context);
+    precacheImage(image14.image, context);
 
   }
 
@@ -860,7 +904,51 @@ class _FinancialServicesState extends State<FinancialServices> {
                           ),
 
                         ),
-                        Expanded(child: Container()),
+                        Expanded(
+                          child:
+
+                            Container(
+                              child: Stack(
+                                children: [
+                                  IconButtonInk1(
+                                    onPressed: () async {
+                                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
+                                    },
+                                    icon:image14,
+                                    colors: Colors.white,
+                                    text:"A/C Opening",
+                                    textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                                  ),
+                                  Positioned(
+                                    top: 3,
+                                    right: 5,
+                                    child: AnimatedBuilder(
+                                      animation: animationController,
+                                        builder: (context, child) {
+                                      return Container(
+
+                                        width: 30,
+                                        decoration: BoxDecoration(
+                                            color: background.evaluate(
+                                                AlwaysStoppedAnimation(animationController.value)),
+                                            borderRadius: BorderRadius.circular(100),
+                                            border: Border.all(color: Colors.white, width: 1)),
+
+                                        child: Center(
+                                          child: Text(
+                                            "New",
+                                            style: TextStyle(fontSize: 10,color: Colors.white,),
+                                          ),
+                                        ),
+                                      );
+                                        }
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                        ),
                         Expanded(child: Container()),
                         Expanded(child: Container()),
 

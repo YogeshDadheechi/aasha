@@ -1,3 +1,4 @@
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -547,6 +548,99 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
   }
 
+  Future<void> Axisbnkstatus() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningStatus");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["status"];
+      var msz = dataa["Message"];
+
+      if(status == true){
+
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
+
+      }else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.info,
+          text: "You Are Not Register With This Service",
+          title: "",
+          confirmBtnText: 'Register Now',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Axisusernotregister();
+          },
+        );
+
+        //Axisusernotregister();
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  Future<void> Axisusernotregister() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/ActivateAccountOpening");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["status"];
+      var msz = dataa["message"];
+
+      if(status == true){
+
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
+
+      }else {
+
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -906,47 +1000,17 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                         ),
                         Expanded(
                           child:
+                          IconButtonInk1(
+                            onPressed: () async {
 
-                            Container(
-                              child: Stack(
-                                children: [
-                                  IconButtonInk1(
-                                    onPressed: () async {
-                                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
-                                    },
-                                    icon:image14,
-                                    colors: Colors.white,
-                                    text:"A/C Opening",
-                                    textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
-                                  ),
-                                  Positioned(
-                                    top: 3,
-                                    right: 5,
-                                    child: AnimatedBuilder(
-                                      animation: animationController,
-                                        builder: (context, child) {
-                                      return Container(
+                              Axisbnkstatus();
 
-                                        width: 30,
-                                        decoration: BoxDecoration(
-                                            color: background.evaluate(
-                                                AlwaysStoppedAnimation(animationController.value)),
-                                            borderRadius: BorderRadius.circular(100),
-                                            border: Border.all(color: Colors.white, width: 1)),
-
-                                        child: Center(
-                                          child: Text(
-                                            "New",
-                                            style: TextStyle(fontSize: 10,color: Colors.white,),
-                                          ),
-                                        ),
-                                      );
-                                        }
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                            },
+                            icon:image14,
+                            colors: Colors.white,
+                            text:"A/C Opening",
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          ),
 
                         ),
                         Expanded(child: Container()),

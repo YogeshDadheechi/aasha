@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/CommanWidget/Servicepurchasepage.dart';
 import 'package:myapp/CommanWidget/otpPage.dart';
+import 'package:myapp/test.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/Club&AssPage.dart';
@@ -28,6 +29,7 @@ import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
 import 'tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:http/http.dart' as http;
+import 'tabIconPages/financialServicesPages/Axis Bank Account Opening.dart';
 
 class RechargeAndBill extends StatefulWidget {
   const RechargeAndBill({Key key}) : super(key: key);
@@ -335,7 +337,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                         child: IconButtonInk1(
                           onPressed: () {
 
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: "ggg",pancard: "fff",)));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage2()));
 
                           },
                           icon:image10,

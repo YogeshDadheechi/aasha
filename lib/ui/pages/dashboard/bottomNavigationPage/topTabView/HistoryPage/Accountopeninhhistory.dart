@@ -12,7 +12,6 @@ import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
-import '../Sharepghistory.dart';
 
 class Accopenhistory extends StatefulWidget {
   const Accopenhistory({Key key}) : super(key: key);
@@ -859,65 +858,38 @@ class _AccopenhistoryState extends State<Accopenhistory> {
                                             ),
                                           ],
                                         ),
-                                        GestureDetector(
-                                          onTap: (){
+                                        Visibility(
+                                          visible: items[index]["status"] == "pending" ||  items[index]["status"] == "Pending" ? true : false,
+                                          child: GestureDetector(
+                                            onTap: (){
 
-                                            String date =  dattee;
-                                            String status =  items[index]["status"];
-                                            String amount = items[index]["amount"].toString();
-                                            String trnsid = items[index]["txnid"].toString();
-                                            String txntype = items[index]["mode"];
-                                            String crdnum = items[index]["cardnumber"].toString();
-                                            String paymth = items[index]["PG_TYPE"];
-                                            String accnum = items[index]["bankrrnno"].toString();
-
-                                            Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) => printpghist(status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,cardnum: crdnum,paymode: paymth,)));
-                                          },
-                                          child: Column(
-                                            children: [
-                                              Container(
-                                                  child: Icon(Icons.share,size: 19,)
-                                              ),
-                                              SizedBox(
-                                                height: 1,
-                                              ),
-                                              Container(
-                                                padding: EdgeInsets.only(left: 5,right: 5),
-                                                decoration: BoxDecoration(
-                                                    color: SecondaryColor,
-                                                    borderRadius: BorderRadius.circular(40)
-                                                ),
-                                                child: Text("Share",style: TextStyle(color: Colors.white,fontSize: 8),),
-                                              )
-                                            ],
+                                              String uniqid = uuid.v1().substring(0,16);
+                                              checkstatus(uniqid);
+                                            },
+                                            child: Column(
+                                              children: [
+                                                Container(
+                                                    height: 34,
+                                                    width: 35,
+                                                    padding: EdgeInsets.only(left: 0.5,right: 0.5,top: 2,bottom: 2),
+                                                    decoration: BoxDecoration(
+                                                        color: SecondaryColor,
+                                                        border: Border.all(
+                                                            width: 0.5,
+                                                            color: Colors.deepPurple
+                                                        )
+                                                    ),
+                                                    child: Text("Check Status",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
+                                                )
+                                              ],
+                                            ),
                                           ),
-                                        ),
+                                        )
                                       ],
                                     ),
                                   ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0,bottom: 3),
-                                    height: 1,
-                                    color: PrimaryColor.withOpacity(0.1),
-                                  ),
-                                  Visibility(
-                                    visible: items[index]["status"] == "pending" ||  items[index]["status"] == "Pending" ? true : false,
-                                    child: GestureDetector(
-                                      onTap: () {
 
-                                        String uniqid = uuid.v1().substring(0,16);
-                                        checkstatus(uniqid);
-                                      },
-                                      child: Container(
-                                        color: PrimaryColor,
-                                        width: MediaQuery.of(context).size.width,
-                                        child: Text("Check Status",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,),
-                                      ),
-                                    ),
-                                  )
+
 
                                 ],
                               ),

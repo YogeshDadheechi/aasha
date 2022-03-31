@@ -28,7 +28,7 @@ import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
 import 'tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:http/http.dart' as http;
-import 'tabIconPages/financialServicesPages/Axis Bank Account Opening.dart';
+import 'tabIconPages/AxisAccount/Axis Bank Account Opening.dart';
 
 class RechargeAndBill extends StatefulWidget {
   const RechargeAndBill({Key key}) : super(key: key);

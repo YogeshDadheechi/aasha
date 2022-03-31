@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -9,10 +10,9 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:uuid/uuid.dart';
 
 import '../Sharepghistory.dart';
-
-
 
 class Accopenhistory extends StatefulWidget {
   const Accopenhistory({Key key}) : super(key: key);
@@ -151,8 +151,6 @@ class _AccopenhistoryState extends State<Accopenhistory> {
       });
   }
 
-
-
   Future<void> Accopnghistory(String fromdate, String todate) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -188,6 +186,86 @@ class _AccopenhistoryState extends State<Accopenhistory> {
         setState(() {
           items = dataa;
         });
+
+
+
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      print(e);
+    }
+
+  }
+
+  var uuid = Uuid();
+
+  Future<void> checkstatus(String uniqid) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningStatusCheck", {
+        "uniqueid": uniqid,
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+          _isloading = false;
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        print(dataa);
+        var status = dataa["status"].toString();
+        var msz = dataa["message"];
+
+        if(status == "true"){
+
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: msz,
+            title: status,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Accopenhistory()));
+            },
+
+          );
+
+        }else{
+
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.info,
+            text: msz,
+            title: status,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.orange,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();
+            },
+          );
+        }
 
 
 
@@ -820,6 +898,26 @@ class _AccopenhistoryState extends State<Accopenhistory> {
                                       ],
                                     ),
                                   ),
+                                  Container(
+                                    margin: EdgeInsets.only(top: 0,bottom: 3),
+                                    height: 1,
+                                    color: PrimaryColor.withOpacity(0.1),
+                                  ),
+                                  Visibility(
+                                    visible: items[index]["status"] == "pending" ||  items[index]["status"] == "Pending" ? true : false,
+                                    child: GestureDetector(
+                                      onTap: () {
+
+                                        String uniqid = uuid.v1().substring(0,16);
+                                        checkstatus(uniqid);
+                                      },
+                                      child: Container(
+                                        color: PrimaryColor,
+                                        width: MediaQuery.of(context).size.width,
+                                        child: Text("Check Status",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,),
+                                      ),
+                                    ),
+                                  )
 
                                 ],
                               ),

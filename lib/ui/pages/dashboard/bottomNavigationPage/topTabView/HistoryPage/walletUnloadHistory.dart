@@ -440,7 +440,6 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                                   Text ("Status",style: TextStyle(fontSize: 10,),),
                                                   Text (inforeport[index]["Status"] == null ? "0 0 0" :inforeport[index]["Status"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                 ]),
-
                                           ],
                                         ),
                                       ),

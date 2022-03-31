@@ -1741,6 +1741,43 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       ),
                                                     ),
                                                   ),
+                                                  /*Visibility(
+                                                    visible: items[index]["operator_type"] == "DTH" && items[index]["Status"] == "SUCCESS"?true:false,
+                                                    child: Container(
+                                                      margin: EdgeInsets.only(left: 7),
+                                                      child: GestureDetector(
+                                                        onTap: (){
+
+                                                          String opeStatus = items[index]["Status"];
+                                                          if(opeStatus == "SUCCESS"){
+
+                                                            String opeConsumer = items[index]["Operator_name"];
+                                                            String opeNumber = items[index]["Recharge_number"];
+                                                            heavyRequest(opeConsumer, opeNumber);
+
+                                                          }
+
+                                                        },
+                                                        child: Column(
+                                                          children: [
+                                                            Container(
+                                                                height: 32,
+                                                                width: 40,
+                                                                padding: EdgeInsets.only(left: 0.5,right: 0.5,top: 2,bottom: 2),
+                                                                decoration: BoxDecoration(
+                                                                    color: SecondaryColor,
+                                                                    border: Border.all(
+                                                                        width: 0.5,
+                                                                        color: Colors.deepPurple
+                                                                    )
+                                                                ),
+                                                                child: Text("Heavy Request",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),*/
                                                 ],
                                               ),
                                             ],

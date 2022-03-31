@@ -429,6 +429,12 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                                   Text (inforeport[index]["TransferType"] == "" ? "....." :inforeport[index]["TransferType"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                 ]),
                                             Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text("Bank RRN",style: TextStyle(fontSize: 10,),),
+                                                  Text (inforeport[index]["BankRRN"] == "" ? "....." :inforeport[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                ]),
+                                            Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
                                                   Text ("Status",style: TextStyle(fontSize: 10,),),

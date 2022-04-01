@@ -79,7 +79,7 @@ dependencies:
   custom_switch: ^0.0.1
   animated_text_kit: ^4.2.1
   firebase_messaging_platform_interface: 3.1.6
-  blinking_text: ^1.0.1+2
+  f_logs: ^2.0.0
 
 dev_dependencies:
   flutter_test:

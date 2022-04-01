@@ -232,6 +232,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       final key = encrypt.Key.fromUtf8(keySTR);
       final iv = encrypt.IV.fromUtf8(ivSTR);
 
+
       final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
       final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
       final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
@@ -257,6 +258,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       firmname = decrypted1.toString();
       balance = decrypted2.toString();
+
+      prefs.setString("firmname", firmname);
 
       allBalanceShow();
 
@@ -611,9 +614,9 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   void initState() {
     // TODO: implement initState
     super.initState();
+    checkadharpanver();
     authtask();
     checklogin();
-    //checkadharpanver();
     userIdenty();
     userdetails();
     timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());

@@ -408,6 +408,7 @@ class _AepsmainState extends State<Aepsmain> {
       uri,
       headers: {
         'Accept': 'application/json',
+
         'Authorization': 'Bearer $token',
       },
     ).timeout(Duration(seconds: 15), onTimeout: (){
@@ -1094,7 +1095,7 @@ class _AepsmainState extends State<Aepsmain> {
                                           ),
                                           child: Icon(Icons.notification_important,size: 50,)),
                                       Expanded(
-                                          child: Text("Dear User Your Video Verification is due For this transaction. So firstly upload video for more thransaction.",overflow: TextOverflow.clip,style: TextStyle(color: Colors.red,fontSize: 16),textAlign: TextAlign.justify,)),
+                                          child: Text("Dear User Your Video Verification is due For this transaction. So firstly upload video for more thransaction.",overflow: TextOverflow.clip,style: TextStyle(color: SecondaryColor,fontSize: 16),textAlign: TextAlign.justify,)),
                                     ],
                                   ),
                                 ),

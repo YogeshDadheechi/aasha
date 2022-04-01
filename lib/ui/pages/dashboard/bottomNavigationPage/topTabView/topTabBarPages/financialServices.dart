@@ -1,3 +1,4 @@
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -12,6 +13,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsmainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/AxisAccount/Axis%20Bank%20Account%20Opening.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/CashDeposite/cashDeposit.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/CheckbalancePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Matmstatuscheck.dart';
@@ -28,7 +30,6 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/toWallet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:blinking_text/blinking_text.dart';
 
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
@@ -40,7 +41,42 @@ class FinancialServices extends StatefulWidget {
   _FinancialServicesState createState() => _FinancialServicesState();
 }
 
-class _FinancialServicesState extends State<FinancialServices> {
+class _FinancialServicesState extends State<FinancialServices> with SingleTickerProviderStateMixin {
+
+  AnimationController animationController;
+
+  @override
+
+  Animatable<Color> background = TweenSequence<Color>([
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.blueAccent,
+        end: Colors.greenAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.greenAccent,
+        end: Colors.pinkAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.pinkAccent,
+        end: Colors.orangeAccent,
+      ),
+    ),
+    TweenSequenceItem(
+      weight: 1.0,
+      tween: ColorTween(
+        begin: Colors.orangeAccent,
+        end: Colors.blueAccent,
+      ),
+    ),
+  ]);
 
   Image image1;
   Image image2;
@@ -512,6 +548,99 @@ class _FinancialServicesState extends State<FinancialServices> {
 
   }
 
+  Future<void> Axisbnkstatus() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningStatus");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["status"];
+      var msz = dataa["Message"];
+
+      if(status == true){
+
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
+
+      }else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.info,
+          text: "You Are Not Register With This Service",
+          title: "",
+          confirmBtnText: 'Register Now',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Axisusernotregister();
+          },
+        );
+
+        //Axisusernotregister();
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+  Future<void> Axisusernotregister() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/ActivateAccountOpening");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["status"];
+      var msz = dataa["message"];
+
+      if(status == true){
+
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AxisAccountOpening()));
+
+      }else {
+
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -529,7 +658,12 @@ class _FinancialServicesState extends State<FinancialServices> {
     image11 = Image.asset('assets/pngImages/Mini-ststment.png', width: 32,);
     image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
     image13 = Image.asset('assets/pngImages/pancard.png', width: 32,);
-    image14 = Image.asset('assets/pngImages/axis.png', width: 32,);
+    image14 = Image.asset('assets/pngImages/accountaxisbank.jpg', width: 32,);
+
+    animationController = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat();
   }
 
   final snackBar = SnackBar(
@@ -839,34 +973,13 @@ class _FinancialServicesState extends State<FinancialServices> {
                   children: [
                     Row(
                       children: [
-                        Container(
-                            margin: EdgeInsets.only(
-                                left: 5,top: 6,bottom: 6),
-                            child: Text(
-                              getTranslated(context, 'Other services'),
-                              style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)),
-                        SizedBox(
-                          width: 10,
-                        ),
-
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: SecondaryColor,
-                              width: 2
-                            ),
-                            borderRadius: BorderRadius.circular(45)
-                          ),
-                            margin: EdgeInsets.only(
-                                left: 5,top: 6,bottom: 6),
-                            child: BlinkText(
-                                ' New ',
-                                style: TextStyle(fontSize: 15, color: DashboardCardTextColor, fontWeight: FontWeight.bold),
-                                beginColor: PrimaryColor,
-                                endColor: SecondaryColor,
-                                times: 1000,
-                            ),
-                        ),
+                        Expanded(
+                            child: Container(
+                                margin: EdgeInsets.only(
+                                    left: 5,top: 6,bottom: 6),
+                                child: Text(
+                                  getTranslated(context, 'Other services'),
+                                  style: TextStyle(fontSize: 12,color: DashboardCardTextColor),)))
                       ],
                     ),
                     Row(
@@ -886,24 +999,26 @@ class _FinancialServicesState extends State<FinancialServices> {
 
                         ),
                         Expanded(
-                          child: IconButtonInk1(
-                        onPressed: () async {
+                          child:
+                          IconButtonInk1(
+                            onPressed: () async {
 
-                        //pancardstatus();
+                              Axisbnkstatus();
 
-                        },
-                        icon:image14,
-                        colors: Colors.white,
-                        text: "Account Open",
-                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
-                        ),),
+                            },
+                            icon:image14,
+                            colors: Colors.white,
+                            text:"A/C Opening",
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          ),
+
+                        ),
                         Expanded(child: Container()),
                         Expanded(child: Container()),
 
                       ],
                     ),
                     SizedBox(height: 3,),
-
                   ],
                 ),
               ),

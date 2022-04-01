@@ -431,8 +431,8 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                             Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text ("Bank RRN",style: TextStyle(fontSize: 10,),),
-                                                  Text (inforeport[index]["BankRRN"] == null ? "0 0 0" :inforeport[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                  Text("Bank RRN",style: TextStyle(fontSize: 10,),),
+                                                  Text (inforeport[index]["BankRRN"] == "" ? "....." :inforeport[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                 ]),
                                             Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -440,7 +440,6 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                                   Text ("Status",style: TextStyle(fontSize: 10,),),
                                                   Text (inforeport[index]["Status"] == null ? "0 0 0" :inforeport[index]["Status"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
                                                 ]),
-
                                           ],
                                         ),
                                       ),

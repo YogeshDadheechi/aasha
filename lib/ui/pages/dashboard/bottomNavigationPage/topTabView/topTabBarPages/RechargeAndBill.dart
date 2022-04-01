@@ -28,6 +28,7 @@ import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
 import 'tabIconPages/RechargesPages/mobileRecharge.dart';
 import 'package:http/http.dart' as http;
+import 'tabIconPages/AxisAccount/Axis Bank Account Opening.dart';
 
 class RechargeAndBill extends StatefulWidget {
   const RechargeAndBill({Key key}) : super(key: key);
@@ -334,8 +335,6 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: "ggg",pancard: "fff",)));
 
                           },
                           icon:image10,

@@ -658,7 +658,9 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       throw Exception('Failed');
     }
   }
+
   var uuid = Uuid();
+
   void detailss()async{
 
     final prefs = await SharedPreferences.getInstance();

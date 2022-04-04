@@ -963,11 +963,17 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                 String aadhar = items[index]["AccountHolderAadhar"].toString();
                                                 String bnkname = items[index]["BankName"];
                                                 String accnum = items[index]["BankId"].toString();
+                                                /*String rempre = items[index]["REM_Remain_Pre"].toString();*/
+                                                String currentrem = items[index]["current_remain"].toString();
+                                                String remname = items[index]["RetailerName"].toString();
 
                                                 Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
-                                                        builder: (context) => Printaepsdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,aadharnum: aadhar,bnkname: bnkname,)));
+                                                        builder: (context) => Printaepsdata(Number: number,status: status,
+                                                          date: date,trnsid: trnsid,amount: amount,txntype: txntype,
+                                                          accno: accnum,aadharnum: aadhar,bnkname: bnkname,Remname: remname,
+                                                          Currentrem: currentrem,)));
 
                                               },
                                               child: Column(

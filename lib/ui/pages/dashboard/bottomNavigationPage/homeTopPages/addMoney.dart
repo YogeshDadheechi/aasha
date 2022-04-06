@@ -123,6 +123,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
   double internationalcharge1 , internationalnet1;
   double walletcharge1 ,walletnet1;
   double gatewaycharge1 ,gatewaynet1;
+  double axischarge1 ,axisnet1;
+  double othercharge1 , othernet1;
   var upislabstatus1;
   double upicharge1, upinet1;
   var upi1;
@@ -268,16 +270,20 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
       var dataa4 = dataa["WalletChargesenc"];
       debitcharge1 = dataa4["debitCardcharges"]["total"];
       debitnet1 = dataa4["debitCardcharges"]["netrecived"];
-      prepaidcharge1 = dataa4["PrepaidCardcharges"]["total"];
-      prepaidnet1 = dataa4["PrepaidCardcharges"]["netrecived"];
+      /*prepaidcharge1 = dataa4["PrepaidCardcharges"]["total"];
+      prepaidnet1 = dataa4["PrepaidCardcharges"]["netrecived"];*/
+      axischarge1 = dataa4["axis"]["total"];
+      axisnet1 = dataa4["axis"]["netrecived"];
+      othercharge1 = dataa4["others"]["total"];
+      othernet1 = dataa4["others"]["netrecived"];
       rupaycharge1 = dataa4["Rupay"]["total"];
       rupaynet1 = dataa4["Rupay"]["netrecived"];
       creditcharge1 = dataa4["Creditcard"]["total"];
       creditnet1 =dataa4["Creditcard"]["netrecived"];
       netbankingcharge1 = dataa4["Netbanking"]["total"];
       netbankingnet1 = dataa4["Netbanking"]["netrecived"];
-      amexcharge1 = dataa4["amex"]["total"];
-      amexnet1 = dataa4["amex"]["netrecived"];
+      /*amexcharge1 = dataa4["amex"]["total"];
+      amexnet1 = dataa4["amex"]["netrecived"];*/
       internationalcharge1 = dataa4["International"]["total"];
       internationalnet1 = dataa4["International"]["netrecived"];
       walletcharge1 = dataa4["Wallet"]["total"];
@@ -311,7 +317,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
             prepaidcharge2: prepaidcharge1.toString(),prepaidnet2: prepaidnet1.toString(),rupaycharge2: rupaycharge1.toString(),rupaynet2: rupaynet1.toString(),
             creditcharge2: creditcharge1.toString(),creditnet2: creditnet1.toString(),netbankingcharge2: netbankingcharge1.toString(),netbankingnet2: netbankingnet1.toString(),
             amexcharge2: amexcharge1.toString(),amexnet2: amexnet1.toString(),internationalcharge2: internationalcharge1.toString(),internationalnet2: internationalnet1.toString(),
-            walletcharge2: walletcharge1.toString(),walletnet2: walletnet1.toString(),upicharge2: gatewaycharge1.toString(),upinet3: gatewaynet1.toString(),)));
+            walletcharge2: walletcharge1.toString(),walletnet2: walletnet1.toString(),upicharge2: gatewaycharge1.toString(),upinet3: gatewaynet1.toString(),
+          axischarge2: axischarge1.toString(), axisnet2: axisnet1.toString(),otherscharge2: othercharge1.toString(), othersnet2: othernet1.toString(),)));
 
 
     } else {
@@ -458,7 +465,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 2,right: 2),
-                          child: Text(getTranslated(context, 'Charges Information')),),
+                          child: Text("Charges Information Exclude GST"),),
                         Expanded(
                           child: Container(
                             height: 1,
@@ -565,12 +572,12 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                               ),
                             ],
                           )),
-                      SizedBox(
+                     /* SizedBox(
                         height: 3,),
                       ChargeInfoText(
                         text:getTranslated(context, 'Amax Card'),
                         text3: amex == null ? DoteLoader(): Text("% "+amex.toString()),
-                      ),
+                      ),*/
                       SizedBox(
                         height: 3,),
                       Container(
@@ -619,7 +626,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                               SizedBox(height: 3,),
                               ChargeInfoText(
                                 text: "Net Banking (Others Bank)",
-                                text3: netbankingother == null ? DoteLoader():Text("% "+netbankingother.toString()),
+                                text3: netbankingother == null ? DoteLoader():Text(" \u{20B9} "+netbankingother.toString()),
                               ),
                               SizedBox(height: 3,),
                               Container(

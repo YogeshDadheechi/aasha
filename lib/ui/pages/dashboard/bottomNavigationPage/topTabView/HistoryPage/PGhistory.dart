@@ -31,6 +31,9 @@ class _pghistorypageState extends State<pghistorypage> {
   DateTime selectedDate2 = DateTime.now();
   bool _isloading = false;
 
+  bool loadersho = false;
+
+
   TextEditingController _rechanumber = TextEditingController();
 
   Future<void> _selectDate(BuildContext context) async {
@@ -174,7 +177,9 @@ class _pghistorypageState extends State<pghistorypage> {
       print(response);
 
       if (response.statusCode == 200) {
-        _isloading = false;
+        setState(() {
+          loadersho =false;
+        });
         var dataa = json.decode(response.body);
         var data = dataa["RESULT"];
 
@@ -343,21 +348,38 @@ class _pghistorypageState extends State<pghistorypage> {
                                           color: SecondaryColor
                                       ),
                                       alignment: Alignment.center,
-                                      child:IconButton(
-                                        icon: Icon(
-                                          Icons.search,
+                                      child:Visibility(
+                                        visible: loadersho,
+                                        child: SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                                Colors.white),
+                                            strokeWidth: 2,
+                                          ),
                                         ),
-                                        iconSize: 25,
-                                        color: TextColor,
-                                        splashColor: Colors.purple,
-                                        onPressed: () {
+                                        replacement: IconButton(
+                                          icon: Icon(
+                                            Icons.search,
+                                          ),
+                                          iconSize: 25,
+                                          color: TextColor,
+                                          splashColor: Colors.purple,
+                                          onPressed: () async{
 
-                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
-                                          pghistory(frmDate, toDate);
+                                            setState(() {
+                                              loadersho =true;
+                                            });
 
+                                            frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                            toDate  = "${selectedDate.toLocal()}".split(' ')[0];
 
-                                        },
+                                            pghistory(frmDate, toDate);
+
+                                          },
+                                        ),
                                       ),
 
                                     ),

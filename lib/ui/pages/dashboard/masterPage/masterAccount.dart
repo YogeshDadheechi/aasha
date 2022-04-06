@@ -5,9 +5,11 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterAddBankAddWallet.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterCreditReport.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterDayBook.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFund%20TransferReport.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterFundReceive.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterOutStanding.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterAccountPage/masterledgerReport.dart';
 import 'masterAccountPage/masterIncomeReport.dart';
 import 'masterAccountPage/masterOperatorCommission.dart';
 
@@ -50,6 +52,10 @@ bool check5 = false;
 bool check6 = false;
 bool check7 = false;
 bool check8 = false;
+bool check9 = false;
+
+
+
 String text = "";
 class _MasterAccountState extends State<MasterAccount> {
   @override
@@ -67,6 +73,8 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
+
       });
 
     }
@@ -81,6 +89,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
 
 
@@ -96,6 +105,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap3() async{
@@ -109,6 +119,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap4() async{
@@ -122,6 +133,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap5() async{
@@ -135,6 +147,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap6() async{
@@ -148,6 +161,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check1 = false;
         check7 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap7() async{
@@ -161,6 +175,7 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check1 = false;
         check8 = false;
+        check9 = false;
       });
     }
     void onTap8() async{
@@ -174,14 +189,31 @@ class _MasterAccountState extends State<MasterAccount> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check9 = false;
       });
     }
+
+    void onTap9() async{
+      setState(() {
+        check9 = true;
+        check  = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+        check8 = false;
+      });
+    }
+
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
       child: SafeArea(
         child: Container(
           color: TextColor,
-          padding: EdgeInsets.only(bottom: 38),
+          padding: EdgeInsets.only(bottom: 18),
           child: Column(
               children: [
                 Container(
@@ -434,6 +466,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                             ],
                                           ),
                                         ),
+
                                         Expanded(
                                           child: Column(
                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -459,6 +492,34 @@ class _MasterAccountState extends State<MasterAccount> {
                                         ),
                                       ],
                                     ),
+                                    SizedBox(height: 20,),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                height: 60,
+                                                width: 60,
+                                                child: PaymentsButtons(
+                                                  onPressed: (){
+                                                    onTap9();
+                                                  },
+                                                  color1: check9 ? Colors.white: Colors.transparent,
+                                                  color2:check9 ? Colors.green: Colors.black38,
+                                                  color3: check9 ? Colors.green:Colors.transparent,
+                                                  widget: Image.asset('assets/pngImages/ledger.png',height: 35,),
+                                                ),
+                                              ),
+                                              SizedBox(height: 5,),
+                                              Text("Ledger Report",style: style,textAlign: TextAlign.center,),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ],
                                 ),
                               ),
@@ -466,9 +527,10 @@ class _MasterAccountState extends State<MasterAccount> {
                           ),
 
                           Container(
-                            margin: EdgeInsets.only(top: 15),
+                            margin: EdgeInsets.only(top: 5),
                             child: MainButton(
                               onPressed: (){
+                                check? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterDayBook())):
                                 check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterCreditReport())):
                                 check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterIncomeReport())):
                                 check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundTraReport())):
@@ -476,6 +538,7 @@ class _MasterAccountState extends State<MasterAccount> {
                                 check7? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOutStanding())):
                                 check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOperatorCommission())):
                                 check5? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAddWalletAddBank())):
+                                check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterLedgerReport())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
 
                               },
@@ -487,13 +550,15 @@ class _MasterAccountState extends State<MasterAccount> {
                               check5 ? getTranslated(context, 'Add & Manage Account'):
                               check6 ? getTranslated(context, 'Fund Receive'):
                               check7 ? getTranslated(context, 'OutStanding'):
-                              check8 ? getTranslated(context, 'Commission'): getTranslated(context, 'Day & Month Book'),
+                              check8 ? getTranslated(context, 'Commission'):
+                              check9 ? "Ledger Report":
+                              getTranslated(context, 'Day & Month Book'),
                               color: SecondaryColor,
                             ),
                           ),
 
                           Container(
-                            height: 20,
+                            height: 10,
                             child: Row(
                               children: [
 

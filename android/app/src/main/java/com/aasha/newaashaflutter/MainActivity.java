@@ -980,8 +980,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
     /***********************************Payment Gatway*****************************************/
 
-
-    private PayUPaymentParams preparePayUBizParams() {
+      private PayUPaymentParams preparePayUBizParams()  {
 
         HashMap<String, Object> additionalParams = new HashMap<>();
         additionalParams.put(PayUCheckoutProConstants.CP_UDF1, "udf1");

@@ -871,20 +871,27 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                   ),
                                                   onPressed: (){
 
-                                                    String date =  items2[index]["M_Date"].toString();
-                                                    String status = items2[index]["Status"];
-                                                    String amount = items2[index]["Amount"].toString();
-                                                    String number = items2[index]["Sender"].toString();
-                                                    String trnsid = items2[index]["TransactionId"].toString();
-                                                    String txntype = items2[index]["TransactionType"];
-                                                    String ifscc = items2[index]["IFSC"].toString();
-                                                    String bnkname = items2[index]["BankName"];
-                                                    String accnum = items2[index]["AccountNo"].toString();
+                                                    String date =  items[index]["M_Date"].toString();
+                                                    String status = items[index]["Status"];
+                                                    String amount = items[index]["Amount"].toString();
+                                                    String number = items[index]["Sender"].toString();
+                                                    String trnsid = items[index]["TransactionId"].toString();
+                                                    String txntype = items[index]["TransactionType"];
+                                                    String ifscc = items[index]["IFSC"].toString();
+                                                    String bnkname = items[index]["BankName"];
+                                                    String accnum = items[index]["AccountNo"].toString();
+                                                    String rempre = items[index]["REM_Remain_Pre"].toString();
+                                                    String rempost = items[index]["REM_Remain_Post"].toString();
+                                                    String remname = items[index]["RetailerName"].toString();
+                                                    String charge = items[index]["Income"].toString();
 
                                                     Navigator.push(
                                                         context,
                                                         MaterialPageRoute(
-                                                            builder: (context) => PrintImpsdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,ifsc: ifscc,bnkname: bnkname,)));
+                                                            builder: (context) => PrintImpsdata(Number: number,status: status,
+                                                              date: date,trnsid: trnsid,amount: amount,txntype: txntype,
+                                                              accno: accnum,ifsc: ifscc,bnkname: bnkname,Rempre: rempre,
+                                                              Rempost: rempost,Remname: remname,Charge: charge,)));
                                                   },
                                                   child: Row(
                                                     mainAxisAlignment: MainAxisAlignment.center,

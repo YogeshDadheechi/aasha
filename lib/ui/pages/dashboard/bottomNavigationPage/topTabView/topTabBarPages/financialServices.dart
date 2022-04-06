@@ -121,9 +121,6 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
       var status = data["Response"];
       var msz = data["Message"];
 
-      print(status);
-      print(msz);
-
       if(status == "BOTHNOTDONE"){
 
         Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "PANCARD",)));
@@ -689,7 +686,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     precacheImage(image12.image, context);
     precacheImage(image13.image, context);
     precacheImage(image14.image, context);
-
+    precacheImage(image13.image, context);
   }
 
   @override
@@ -712,7 +709,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
               child: Container(
                 padding: EdgeInsets.all(5),
                 color: DashboardCardPrimaryColor.withOpacity(0.9),
-                child: Column(
+                child: Column( 
                   children: [
                     Row(
                       children: [
@@ -984,12 +981,11 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                     ),
                     Row(
                       children: [
+
                         Expanded(
                           child:IconButtonInk1(
                             onPressed: () async {
-
                               pancardstatus();
-
                             },
                             icon:image13,
                             colors: Colors.white,
@@ -1013,8 +1009,10 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                           ),
 
                         ),
-                        Expanded(child: Container()),
-                        Expanded(child: Container()),
+                        Expanded(
+                            child: Container()),
+                        Expanded(
+                            child: Container()),
 
                       ],
                     ),

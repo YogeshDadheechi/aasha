@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -30,6 +31,8 @@ class _CashDepositState extends State<CashDeposit> {
 
   List Banklist = [];
 
+  var uuid = Uuid();
+
   bool _isloading = false;
   bool _validate = false;
   bool btnclick = false;
@@ -51,7 +54,6 @@ class _CashDepositState extends State<CashDeposit> {
   String accountHoldername = "";
   String status3 = "";
 
-
   ScrollController listSlide = ScrollController();
   TextEditingController _textController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
@@ -62,7 +64,7 @@ class _CashDepositState extends State<CashDeposit> {
   TextEditingController otpController = TextEditingController();
   TextEditingController amountController = TextEditingController();
 
-
+  TextEditingController namecontroler = TextEditingController();
 
   void banklistdialog(){
     showDialog(
@@ -168,16 +170,17 @@ class _CashDepositState extends State<CashDeposit> {
                                           onPressed: (){
 
                                             setState(() {
-                                              bankhint = Banklist[index]["bankName"];
-                                              bankid = Banklist[index]["id"].toString();
-                                              bankiin = Banklist[index]["iINNo"] == null ? "":Banklist[index]["iINNo"];
+                                              bankhint = Banklist[index]["Key"];
+                                              //bankid = Banklist[index]["Value"].toString();
+                                              //bankiin = Banklist[index]["iINNo"] == null ? "":Banklist[index]["iINNo"];
                                               btnclick = true;
+                                              bankhint == "Paytm Bank" ? pytmshow = true : pytmshow = false;
                                             });
                                             Navigator.of(context).pop();
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
-                                            child: Text(Banklist[index]["bankName"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            child: Text(Banklist[index]["Key"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                           ),
                                         ),
                                       ),
@@ -186,9 +189,9 @@ class _CashDepositState extends State<CashDeposit> {
                                   Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
                                 ],
                               );
-                            } else if (Banklist[index]["bankName"]
+                            } else if (Banklist[index]["Key"]
                                 .toLowerCase()
-                                .contains(_textController.text) || Banklist[index]["bankName"]
+                                .contains(_textController.text) || Banklist[index]["Key"]
                                 .toUpperCase()
                                 .contains(_textController.text)) {
                               return Column(
@@ -207,17 +210,18 @@ class _CashDepositState extends State<CashDeposit> {
 
 
                                             setState(() {
-                                              bankhint = Banklist[index]["bankName"];
-                                              bankid = Banklist[index]["id"].toString();
-                                              bankiin = Banklist[index]["iINNo"] == null ? "":Banklist[index]["iINNo"];
+                                              bankhint = Banklist[index]["Key"];
+                                              //bankid = Banklist[index]["Value"].toString();
+                                             // bankiin = Banklist[index]["iINNo"] == null ? "":Banklist[index]["iINNo"];
                                               btnclick = true;
+                                              bankhint == "Paytm Bank" ? pytmshow = true : pytmshow = false;
                                             });
                                             _textController.clear();
                                             Navigator.of(context).pop();
                                           },
                                           child: Container(
                                             alignment: Alignment.centerLeft,
-                                            child: Text(Banklist[index]["bankName"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            child: Text(Banklist[index]["Key"],textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
                                           ),
                                         ),
                                       ),
@@ -279,7 +283,6 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
-
   Future<void> cashDepositBank() async {
 
     final storage = new FlutterSecureStorage();
@@ -287,7 +290,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/fetchCashDepositBanks");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -300,16 +303,12 @@ class _CashDepositState extends State<CashDeposit> {
 
     if (response.statusCode == 200) {
       var dataa1 = json.decode(response.body);
-      var result = dataa1["RESULT"];
-      var addinfo = dataa1["ADDINFO"];
-      var status = addinfo["status"];
-      var msz = addinfo["message"];
-      var data = addinfo["data"];
+
 
 
       setState(() {
 
-        Banklist = data;
+        Banklist = dataa1;
 
       });
 
@@ -321,8 +320,7 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
-  Future<void> generateOtp(String latitude, String longitude, String mobile, String iin,
-      String ammount ,String account, String deviceid) async {
+  Future<void> generateOtp(String latitude, String longitude, String mobile, String iin, String ammount ,String account, String deviceid) async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -372,9 +370,7 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
-
-  Future<void> verifyOtp(String latitude, String longitude, String mobile, String iin,
-      String ammount ,String account,String fing, String otp, String cdid , String deviceid) async {
+  Future<void> verifyOtp(String latitude, String longitude, String mobile, String iin, String ammount ,String account,String fing, String otp, String cdid , String deviceid) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
@@ -454,10 +450,7 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
-
-
-  Future<void> makePayment( String amount2,String lat3,String long3,String mobile3,String iin3,String account3,String fing3,
-      String otp3,String cdpk2,String bank3,String benname3,String device3,String key1,String vi1) async  {
+  Future<void> makePayment( String amount2,String lat3,String long3,String mobile3,String iin3,String account3,String fing3, String otp3,String cdpk2,String bank3,String benname3,String device3,String key1,String vi1) async  {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -553,6 +546,331 @@ class _CashDepositState extends State<CashDeposit> {
 
   }
 
+  Future<void> Paymentsendotp(String mobile, String amount) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/PaytmWalletGenrateOtp",{
+      "mobile":mobile,
+      "amount":amount
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var status = dataa1["status"];
+
+      if(status == true){
+
+        setState(() {
+          otpInput = true;
+          otpButton = false;
+          submitOtpButton = true;
+        });
+      }else{
+
+        var msz = dataa1["message"];
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> Paymentsubmitotp(String otp, String mobile, String amount, String uniqid, String bankname, String name) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Verifyotp_PaytmWallet",{
+      "otp":mobile,
+      "mobile":mobile,
+      "amount":amount,
+      "referenceid":uniqid,
+      "bankname":bankname,
+      "benname":name,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var status = dataa1["status"];
+      var msz = dataa1["message"];
+
+      if(status == true){
+
+        var bnkrrn = dataa1["bankrrn"];
+
+        setState(() {
+          username = name;
+          trnstatus = status;
+          trnbnkrrn = bnkrrn;
+          userbankname = bankname;
+        });
+
+        depositeresponsedialog();
+
+        /*CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status.toString(),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));},
+
+        );*/
+
+
+      }else{
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  static GlobalKey previewContainer = new GlobalKey();
+
+  String trnstatus = "";
+  String trnsamount = "";
+  String trnbnkrrn = "";
+  String remamount = "";
+  String userbankname = "";
+  String username = "";
+
+  void depositeresponsedialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return RepaintBoundary(
+              key: previewContainer,
+              child: Container(
+                color: Colors.black.withOpacity(0.8),
+                alignment: Alignment.topLeft,
+                child: AlertDialog(
+                  insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
+                  /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 10, right: 10),
+                  title: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: EdgeInsets.only(
+                                    top: 15, bottom: 15, left: 10, right: 10),
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.check_circle,color: Colors.green,),
+                                    SizedBox(
+                                      width: 4,
+                                    ),
+                                    Text(
+                                      'Cash Deposite Receipt'.toUpperCase(),
+                                      style:
+                                      TextStyle(color: TextColor, fontSize: 18),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  content: Container(
+                    height: 230,
+                    margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0XFFe8e8e8),
+                            blurRadius: .5,
+                            spreadRadius: 1,
+                            offset:
+                            Offset(.0, .0), // shadow direction: bottom right
+                          )
+                        ],
+                      ),
+                      child: Container(
+                        color: TextColor,
+                        padding: EdgeInsets.only(
+                            top: 10, bottom: 0, left: 5, right: 5),
+                        child: Column(
+                          children: [
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Bank Name'),
+                              secondText: userbankname,
+                            ),
+                            CustomerInfo(
+                              firstText:"Name",
+                              secondText: username,
+                            ),
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Transaction Status'),
+                              secondText: trnstatus,
+                            ),
+                            CustomerInfo(
+                              firstText: getTranslated(context, 'Bank RRN'),
+                              secondText: trnbnkrrn,
+                            ),
+                            CustomerInfo(
+                                firstText:getTranslated(context, 'Amount'),
+                                secondText: "\u{20B9} $trnsamount"
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: ()async{
+
+                                    /*RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
+                                    ui.Image image = await boundary.toImage();
+                                    final directory = (await getApplicationDocumentsDirectory()).path;
+                                    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+                                    Uint8List pngBytes = byteData.buffer.asUint8List();
+                                    print(pngBytes);
+                                    File imgFile =new File('$directory/ddd.png');
+                                    imgFile.writeAsBytes(pngBytes);
+
+                                    final result = await ImageGallerySaver.saveImage(pngBytes);
+
+                                    final imagePicker = ImagePicker();
+                                    final pickedFile = await imagePicker.getImage(
+                                      source: ImageSource.gallery,
+                                    );
+                                    if (pickedFile != null) {
+                                      setState(() {
+                                        imagePaths.add(pickedFile.path);
+                                      });
+                                    }
+
+                                    _onShareData(context);*/
+
+                                  },
+                                  child: Container(
+                                      margin: EdgeInsets.only(right: 1),
+                                      padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                              color: PrimaryColor
+                                          ),
+                                          color: PrimaryColor
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.share,color: TextColor,size: 16,),
+                                          SizedBox(
+                                            width: 4,
+                                          ),
+                                          Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: TextColor,fontSize: 12),),
+                                        ],
+                                      )
+                                  ),
+                                ),
+
+                                GestureDetector(
+                                  onTap: (){
+
+                                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+
+                                  },
+                                  child: Container(
+                                      margin: EdgeInsets.only(right: 0),
+                                      padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                              color: PrimaryColor
+                                          ),
+                                          color: PrimaryColor
+                                      ),
+                                      child: Row(
+                                        children: [
+
+                                          Icon(Icons.clear,color: TextColor,size: 16,),
+                                          SizedBox(
+                                            width: 4,
+                                          ),
+                                          Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                        ],
+                                      )
+                                  ),
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+          );
+        });
+  }
+
+  bool pytmshow = false;
 
   @override
   void initState() {
@@ -603,21 +921,40 @@ class _CashDepositState extends State<CashDeposit> {
             ),
             SizedBox(height: 10,),
 
-            Container(
-              child:InputTextField(
-                controller: accountController,
-                keyBordType: TextInputType.number,
-                label: getTranslated(context, 'Account No'),
-                obscureText: false,
-                labelStyle: TextStyle(
-                  color: PrimaryColor,
+            Visibility(
+              visible: pytmshow ?false : true,
+              child: Container(
+                child:InputTextField(
+                  controller: accountController,
+                  keyBordType: TextInputType.number,
+                  label: getTranslated(context, 'Account No'),
+                  obscureText: false,
+                  labelStyle: TextStyle(
+                    color: PrimaryColor,
+                  ),
+                  borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                  onChange: (String value) {
+
+                  },
                 ),
-                borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                onChange: (String value) {
 
-                },
               ),
+              replacement: Container(
+                child:InputTextField(
+                  controller: namecontroler,
+                  keyBordType: TextInputType.text,
+                  label: "Name",
+                  obscureText: false,
+                  labelStyle: TextStyle(
+                    color: PrimaryColor,
+                  ),
+                  borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                  onChange: (String value) {
 
+                  },
+                ),
+
+              ),
             ),
             Container(
               child:InputTextField(
@@ -748,12 +1085,41 @@ class _CashDepositState extends State<CashDeposit> {
                       modelname = androidDeviceInfo.model;
                       androidid = androidDeviceInfo.androidId;
 
-                      otpInput = true;
-                      otpButton = false;
-                      submitOtpButton = true;
+                      if(bankhint == "Paytm Bank"){
 
-                      generateOtp(lat,long,mobileController.text,bankiin,reAmountController.text,
-                          accountController.text,androidid);
+                        double amount = double.parse(amountController.text);
+
+                        if(amount < 100 || amount > 5000){
+
+
+
+                          final snackBar = SnackBar(
+                            backgroundColor: Colors.red[900],
+                            content: Text('Amount Should be between \u{20B9} 100 To \u{20B9} 5000',style: TextStyle(color: Colors.yellowAccent),),
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+
+                        }else{
+
+                          Paymentsendotp(mobileController.text,amountController.text);
+                        }
+
+
+
+                      }else{
+
+                        otpInput = true;
+                        otpButton = false;
+                        submitOtpButton = true;
+
+                        generateOtp(lat,long,mobileController.text,bankiin,reAmountController.text,
+                            accountController.text,androidid);
+
+                      }
+
+
 
                     }else{
 
@@ -795,13 +1161,24 @@ class _CashDepositState extends State<CashDeposit> {
                     modelname = androidDeviceInfo.model;
                     androidid = androidDeviceInfo.androidId;
 
-                    setState(() {
 
-                      verifyOtp(lat,long,mobileController.text,bankiin,reAmountController.text,
-                          accountController.text,fingPay,otpController.text,cdPkId,androidid);
+                    var uniqid = uuid.v1().substring(0,16);
+
+                    if(bankhint == "Payment Bank"){
+
+                     Paymentsubmitotp(otpController.text, mobileController.text, amountController.text, uniqid, bankhint, namecontroler.text);
+
+                    }else{
+
+                      setState(() {
+
+                        verifyOtp(lat,long,mobileController.text,bankiin,reAmountController.text,
+                            accountController.text,fingPay,otpController.text,cdPkId,androidid);
+                      });
+
+                    }
 
 
-                    });
 
 
                   },
@@ -847,10 +1224,8 @@ class _CashDepositState extends State<CashDeposit> {
 
                     }
 
-
                     makePaymentEncription(lat,long,mobileController.text,bankiin,
                         accountController.text,fingPay,otpController.text,bankhint,accountHoldername,androidid);
-
 
                   },
                   color: SecondaryColor,
@@ -881,11 +1256,9 @@ class _CashDepositState extends State<CashDeposit> {
     );
 
 
-
   }
 
   void makePaymentEncription(String lat1, String long1,String mobile1, String iin1,String account1,String fing1, String otp1,String bank,String benname, String device1) async{
-
 
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0,16);
@@ -914,8 +1287,6 @@ class _CashDepositState extends State<CashDeposit> {
     final encrypted9 =encrypter.encrypt(benname, iv: iv);
     final encrypted10 =encrypter.encrypt(device1, iv: iv);
 
-
-
     String amount1 = reAmountController.text;
     String cdpk1 = cdPkId;
 
@@ -931,13 +1302,10 @@ class _CashDepositState extends State<CashDeposit> {
     String benname2 = encrypted9.base64;
 
 
-
-
     makePayment(amount1,lat2,long2,mobile2,iin2,account2,fing2,otp2,cdpk1,
         bank2,benname2,device2,keyencoded,viencoded);
 
   }
-
 
   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
@@ -970,8 +1338,44 @@ class _CashDepositState extends State<CashDeposit> {
     }
   }
 
+}
 
 
+class CustomerInfo extends StatelessWidget {
+  final String firstText, secondText;
+  final Widget test;
 
+  const CustomerInfo({
+    Key key,
+    this.firstText,
+    this.secondText, this.test,
+  }) : super(key: key);
 
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: 3, bottom: 3),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                  child: Text(firstText)),
+              Expanded(
+                  child: Text(secondText,
+                      style: TextStyle(fontSize: 16,),
+                      textAlign: TextAlign.right))
+            ],
+          ),
+        ),
+        Container(
+          height: 1,
+
+          color: PrimaryColor.withOpacity(0.1),
+        )
+      ],
+    );
+  }
 }

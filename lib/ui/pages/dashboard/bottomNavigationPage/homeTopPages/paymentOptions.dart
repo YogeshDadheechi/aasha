@@ -48,9 +48,13 @@ class PaymentOptions extends StatefulWidget {
   final String gatewaynet2;
   final String upicharge2;
   final String upinet3;
+  final String axischarge2;
+  final String axisnet2;
+  final String otherscharge2;
+  final String othersnet2;
 
 
-  const PaymentOptions({Key key, this.amount, this.debitcharge2, this.debitnet2, this.prepaidcharge2, this.prepaidnet2, this.rupaycharge2, this.rupaynet2, this.creditcharge2, this.creditnet2, this.netbankingcharge2, this.netbankingnet2, this.amexcharge2, this.amexnet2, this.internationalcharge2, this.internationalnet2, this.walletcharge2, this.walletnet2, this.gatewaycharge2, this.gatewaynet2, this.upicharge2, this.upinet3, }) : super(key: key);
+  const PaymentOptions({Key key, this.amount, this.debitcharge2, this.debitnet2, this.prepaidcharge2, this.prepaidnet2, this.rupaycharge2, this.rupaynet2, this.creditcharge2, this.creditnet2, this.netbankingcharge2, this.netbankingnet2, this.amexcharge2, this.amexnet2, this.internationalcharge2, this.internationalnet2, this.walletcharge2, this.walletnet2, this.gatewaycharge2, this.gatewaynet2, this.upicharge2, this.upinet3, this.axischarge2, this.axisnet2, this.otherscharge2, this.othersnet2, }) : super(key: key);
   /*const PaymentOptions({
     Key keyz, this.amount,
   }) : super(key: key);*/
@@ -207,7 +211,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               uniqid = uuid.v1().substring(0,16);
             });
 
-             Apitransitionsencrypt(widget.amount, "CC", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+             Apitransitionsencrypt(widget.amount, "CC", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
 
           }else if(type == "DC"){
 
@@ -216,7 +220,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               uniqid = uuid.v1().substring(0,16);
             });
 
-            Apitransitionsencrypt(widget.amount, "DC", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+            Apitransitionsencrypt(widget.amount, "DC", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
 
           }else if(type == "WA"){
 
@@ -225,7 +229,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               uniqid = uuid.v1().substring(0,16);
             });
 
-            Apitransitionsencrypt(widget.amount, "WA", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+            Apitransitionsencrypt(widget.amount, "WA", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
 
           }else if(type == "NB"){
 
@@ -234,7 +238,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               uniqid = uuid.v1().substring(0,16);
             });
 
-            Apitransitionsencrypt(widget.amount, "NB", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+            Apitransitionsencrypt(widget.amount, "NB", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
 
           }else if(type == "UPI"){
 
@@ -243,7 +247,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
               uniqid = uuid.v1().substring(0,16);
             });
 
-            Apitransitionsencrypt(widget.amount, "UP", androidid, lat, long, modelname, city, postcode, netname, ipadd, address);
+            Apitransitionsencrypt(widget.amount, "UP", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
 
           }
 
@@ -883,11 +887,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                           children: [
                             Expanded(
                               child: Container(
-                                padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
+                                padding: EdgeInsets.only(top: 8,left: 10,right: 10,bottom: 8),
                                 child: Column(
                                   children: [
-                                    Text(
-                                      getTranslated(context, 'Transaction Charges'),
+                                    Text("Trans. Charges Include GST",
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: TextColor,
@@ -901,8 +904,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                       children: [
                                         Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                         Text(check ? widget.upicharge2:check1 ? widget.upicharge2:check2 ? widget.creditcharge2 : check3 ? widget.debitcharge2
-                                            : check4 ? widget.netbankingcharge2 : check5 ? widget.walletcharge2 : check6 ? widget.prepaidcharge2 :"0.0" ,
-                                          style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
+                                            : check4 ? widget.netbankingcharge2 + " | " + widget.axischarge2 + " | " + widget.otherscharge2 : check5 ? widget.walletcharge2 : check6 ? widget.prepaidcharge2 :"0.0" ,
+                                          style: TextStyle(color: TextColor,fontSize: 12,fontWeight: FontWeight.bold),),
                                       ],
                                     )
                                   ],
@@ -912,7 +915,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                             Container(height: 35,width: 1,color: TextColor,),
                             Expanded(
                               child: Container(
-                                padding: EdgeInsets.only(top: 8,left: 20,right: 20,bottom: 8),
+                                padding: EdgeInsets.only(top: 8,left: 2,right: 2,bottom: 8),
                                 child: Column(
                                   children: [
                                     Text(
@@ -928,7 +931,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                       children: [
                                         Text("\u{20B9}",style: TextStyle(color: TextColor,fontSize: 16,fontWeight: FontWeight.bold),),
                                         Text(check ? widget.upinet3:check1 ? widget.upinet3:check2 ? widget.creditnet2 : check3 ? widget.debitnet2
-                                            : check4 ? widget.netbankingnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,style: TextStyle(fontWeight: FontWeight.bold,color: TextColor,fontSize: 16),),
+                                            : check4 ? widget.netbankingnet2 + " | " + widget.axisnet2 + " | " + widget.othersnet2 : check5 ? widget.walletnet2 : check6 ? widget.prepaidnet2 : check7 ? widget.amount :check8 ? widget.amount : "0.0" ,
+                                          style: TextStyle(fontWeight: FontWeight.bold,color: TextColor,fontSize: 12),),
                                       ],
                                     )
                                   ],

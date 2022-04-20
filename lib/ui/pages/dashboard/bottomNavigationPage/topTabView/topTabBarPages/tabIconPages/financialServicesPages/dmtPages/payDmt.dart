@@ -464,6 +464,31 @@ class _DmtPayState extends State<DmtPay> {
 
   }
 
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
+
   Future<void> getlocationcall()async{
 
     await getCurrentLocation();
@@ -474,6 +499,7 @@ class _DmtPayState extends State<DmtPay> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    getloctation();
     getlocationcall();
     getdata();
   }

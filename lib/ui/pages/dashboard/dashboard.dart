@@ -605,7 +605,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   }
 
-
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';

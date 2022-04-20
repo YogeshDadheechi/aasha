@@ -172,7 +172,7 @@ class _pancardverfState extends State<pancardverf> {
                 Column(
                   children: [
                     Visibility(
-                      visible: widget.aadharcard == "null" || widget.aadharcard == "" ? false: true,
+                      visible: widget.aadharcard == "null" || widget.aadharcard == "" ? true: false,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

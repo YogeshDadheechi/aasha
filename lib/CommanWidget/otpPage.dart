@@ -68,7 +68,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       flutterStorage.addNewItem('accessToken', response['access_token']);
       flutterStorage.addNewItem('userId', response['userId']);
       flutterStorage.addNewItem('role', response['role']);
-      authtask();
+      getloctation();
 
     } catch (e) {
 
@@ -93,6 +93,43 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       );
     }
   }
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<dynamic> getloctation() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    setState(() {
+      modelname = androidDeviceInfo.model;
+      androidid = androidDeviceInfo.androidId;
+      netname = prefs.getString('conntype');
+      ipadd = prefs.getString('ipaddress');
+    });
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+      authtask();
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
 
   Future<void> authtask() async {
     final storage = new FlutterSecureStorage();
@@ -106,15 +143,15 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "testing",
+        "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
-        "Latitude": "1234",
-        "Longitude": "1234",
+        "Latitude": lat,
+        "Longitude": long,
         "ModelNo": modelname,
         "IPAddress": ipadd,
-        "Address": "null",
-        "City": "null",
-        "PostalCode": "123456",
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(

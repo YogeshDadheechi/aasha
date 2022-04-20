@@ -443,7 +443,7 @@ class _DmtPayState extends State<DmtPay> {
      }
 
 
-     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
+     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
 
    }catch(e){
@@ -1090,7 +1090,7 @@ class _DmtPayState extends State<DmtPay> {
                               btnclick = false;
                             });
 
-                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
+                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
                           }
 

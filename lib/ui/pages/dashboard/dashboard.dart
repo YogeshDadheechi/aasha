@@ -351,7 +351,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   int selectedPage = 0;
   final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History()];
 
-
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   Future<void> authtask() async {
@@ -649,7 +648,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     timer.cancel();
     super.dispose();
   }
-
 
   AppLifecycleState _notification;
   final LocalAuthentication auth = LocalAuthentication();

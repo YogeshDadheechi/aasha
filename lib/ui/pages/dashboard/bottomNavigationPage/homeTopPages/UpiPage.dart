@@ -244,7 +244,6 @@ class _UpimainpageState extends State<Upimainpage> {
         // ignore: missing_return
       ).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
-
         });
       });
 
@@ -262,10 +261,7 @@ class _UpimainpageState extends State<Upimainpage> {
           backgroundColor: Colors.greenAccent,
           content: Text(msz,style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
 
       } else {

@@ -308,7 +308,8 @@ class _State extends State<LoginPage> {
 
         } else {
 
-          authtask2();
+          getloctation();
+
 
         }
       } else {
@@ -338,13 +339,13 @@ class _State extends State<LoginPage> {
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
-        "Latitude": "1234",
-        "Longitude": "1234",
+        "Latitude": lat,
+        "Longitude": long,
         "ModelNo": modelname,
         "IPAddress": ipadd,
-        "Address": "Address",
-        "City": "City",
-        "PostalCode": "123456",
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(
@@ -539,7 +540,6 @@ class _State extends State<LoginPage> {
     }
 
   }
-
 
   Future<void> verifyusers() async {
     final storage = new FlutterSecureStorage();
@@ -792,7 +792,6 @@ class _State extends State<LoginPage> {
     _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb").then((value) => Text("value"));*/
-    timer = Timer.periodic(Duration(seconds: 2), (Timer t) => getCurrentLocation());
     rremember();
   }
 
@@ -872,6 +871,34 @@ class _State extends State<LoginPage> {
 
 
   }
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+      authtask2();
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
+
 
   final snackBar2 = SnackBar(
     content: Row(

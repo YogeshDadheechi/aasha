@@ -656,8 +656,7 @@ class _CashDepositState extends State<CashDeposit> {
 
         );*/
 
-
-      }else{
+       }else{
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
@@ -726,7 +725,6 @@ class _CashDepositState extends State<CashDeposit> {
                                 ),
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -742,15 +740,13 @@ class _CashDepositState extends State<CashDeposit> {
                             color: const Color(0XFFe8e8e8),
                             blurRadius: .5,
                             spreadRadius: 1,
-                            offset:
-                            Offset(.0, .0), // shadow direction: bottom right
+                            offset: Offset(.0, .0), // shadow direction: bottom right
                           )
                         ],
                       ),
                       child: Container(
                         color: TextColor,
-                        padding: EdgeInsets.only(
-                            top: 10, bottom: 0, left: 5, right: 5),
+                        padding: EdgeInsets.only(top: 10, bottom: 0, left: 5, right: 5),
                         child: Column(
                           children: [
                             CustomerInfo(
@@ -793,6 +789,8 @@ class _CashDepositState extends State<CashDeposit> {
 
                                     final result = await ImageGallerySaver.saveImage(pngBytes);
 
+                                    final
+
                                     final imagePicker = ImagePicker();
                                     final pickedFile = await imagePicker.getImage(
                                       source: ImageSource.gallery,
@@ -827,7 +825,6 @@ class _CashDepositState extends State<CashDeposit> {
                                       )
                                   ),
                                 ),
-
                                 GestureDetector(
                                   onTap: (){
 

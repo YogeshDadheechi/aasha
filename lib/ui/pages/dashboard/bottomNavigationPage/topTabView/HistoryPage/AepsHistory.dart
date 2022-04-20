@@ -252,18 +252,16 @@ class _AepshistorypageState extends State<Aepshistorypage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
     toDate = "${selectedDate.toLocal()}".split(' ')[0];
-
     retid();
   }
+  
   void retid() async{
-
     final storage = new FlutterSecureStorage();
     userid = await storage.read(key: "userId");
     Aepshistory(pageIndex.toString(),userid, frmDate, toDate, "ALL","ALL","ALL");
-  }
+  } 
 
   bool notLaunchUrl = false;
   ScrollController _controllerList = new ScrollController();
@@ -1175,6 +1173,5 @@ class _AepshistorypageState extends State<Aepshistorypage> {
     );
 
   }
-
 
 }

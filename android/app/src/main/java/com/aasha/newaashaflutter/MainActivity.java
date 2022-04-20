@@ -2,6 +2,8 @@ package com.aasha.newaashaflutter;
 
 import in.credopay.payment.sdk.Utils;
 import io.flutter.embedding.android.FlutterActivity;
+import android.location.Geocoder;
+import android.location.Address;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -76,6 +78,8 @@ import java.util.Random;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
+import java.util.Locale;
+
 import in.credopay.payment.sdk.CredopayPaymentConstants;
 import in.credopay.payment.sdk.LoginActivity;
 import in.credopay.payment.sdk.PaymentActivity;
@@ -114,7 +118,7 @@ public class MainActivity extends FlutterFragmentActivity {
     String merchkey,merchsalt;
     String payamount,paymobile,payname,payemail,pytxnid;
 
-
+    String latt = "", lng = "", Address = "", City = "",postcodee = "";
 
     private long mLastClickTime;
     private final String testMerchantSecretKey = "<Please_add_your_merchant_secret_key>";
@@ -212,6 +216,9 @@ public class MainActivity extends FlutterFragmentActivity {
                         startPayment(view);
                         //pay(upiamnt,upiid);
 
+                    }else if (call.method.equals("getlocation")){
+
+                        getlocation(MainActivity.this);
                     }
 
                 });
@@ -972,9 +979,6 @@ public class MainActivity extends FlutterFragmentActivity {
         result.success(hash_map);
 
 
-
-
-
     }
 
 
@@ -1025,7 +1029,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return payUPaymentParams;
     }
 
-    public void startPayment(View view) {
+      public void startPayment(View view) {
         // Preventing multiple clicks, using threshold of 1 second
         if (SystemClock.elapsedRealtime() - mLastClickTime < 1000)
             return;
@@ -1034,7 +1038,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
     }
 
-    private void initUiSdk(PayUPaymentParams payUPaymentParams) {
+      private void initUiSdk(PayUPaymentParams payUPaymentParams) {
 
 
 
@@ -1105,7 +1109,7 @@ public class MainActivity extends FlutterFragmentActivity {
         );
     }
 
-    private void showAlertDialog(Object response){
+      private void showAlertDialog(Object response){
         HashMap<String,Object> result = (HashMap<String, Object>) response;
         new AlertDialog.Builder(this)
                 .setCancelable(false)
@@ -1122,7 +1126,7 @@ public class MainActivity extends FlutterFragmentActivity {
                 }).show();
     }
 
-    private String calculateHmacSHA1Hash(String data, String key) {
+      private String calculateHmacSHA1Hash(String data, String key) {
         String HMAC_SHA1_ALGORITHM = "HmacSHA1";
         String result = null;
 
@@ -1140,7 +1144,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return result;
     }
 
-    private String calculateHash(String hashString) {
+      private String calculateHash(String hashString) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
             messageDigest.update(hashString.getBytes());
@@ -1152,7 +1156,7 @@ public class MainActivity extends FlutterFragmentActivity {
         }
     }
 
-    private PayUCheckoutProConfig getCheckoutProConfig() {
+       private PayUCheckoutProConfig getCheckoutProConfig() {
         PayUCheckoutProConfig checkoutProConfig = new PayUCheckoutProConfig();
         //checkoutProConfig.setPaymentModesOrder(getCheckoutOrderList());
         checkoutProConfig.setOfferDetails(getOfferDetailsList());
@@ -1173,7 +1177,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return checkoutProConfig;
     }
 
-    private String getHexString(byte[] array){
+       private String getHexString(byte[] array){
         StringBuilder hash = new StringBuilder();
         for (byte hashByte : array) {
             hash.append(Integer.toString((hashByte & 0xff) + 0x100, 16).substring(1));
@@ -1247,6 +1251,47 @@ public class MainActivity extends FlutterFragmentActivity {
 
 
         return enforceList;
+    }
+
+    /************************************* Lat or Long ************************************/
+
+    public void getlocation(Context context) {
+        // when you need location
+        // if inside activity context = this;
+
+        SingleShotLocationProvider.requestSingleUpdate(context,
+                new SingleShotLocationProvider.LocationCallback() {
+                    @Override public void onNewLocationAvailable(SingleShotLocationProvider.GPSCoordinates location) {
+                        Log.d("Location", "my location is " + location.toString());
+                        latt = String.valueOf(location.latitude);
+                        lng = String.valueOf(location.longitude);
+                        Geocoder geocoder = new Geocoder(MainActivity.this, Locale.getDefault());
+                        try {
+                            List<Address> addresses = geocoder.getFromLocation(location.latitude, location.longitude, 1);
+                            if(addresses != null && addresses.size() > 0 && addresses.get(0).getLocality() != null){
+                                City = addresses.get(0).getLocality();
+                                postcodee = addresses.get(0).getPostalCode();
+                                Address = addresses.get(0).getAddressLine(0);
+                                System.out.println(City + Address);
+
+                                HashMap<String, String> hash_map = new HashMap<String, String>();
+
+
+                                hash_map.put("1",latt);
+                                hash_map.put("2",lng);
+                                hash_map.put("3",City);
+                                hash_map.put("4",Address);
+                                hash_map.put("5",postcodee);
+
+                                result.success(hash_map);
+
+                            }
+
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
     }
 
 }

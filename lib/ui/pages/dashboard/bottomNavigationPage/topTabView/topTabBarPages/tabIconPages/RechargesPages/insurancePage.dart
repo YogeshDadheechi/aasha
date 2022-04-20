@@ -307,7 +307,8 @@ class insurancestate extends State<insurancePage> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      status = data["RESULT"];
+
+       status = data["RESULT"];
 
       setState(() {
         status;

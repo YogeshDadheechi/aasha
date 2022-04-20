@@ -138,7 +138,6 @@ class _AepsmainState extends State<Aepsmain> {
 
   void scnatime(){
 
-
     Future.delayed(const Duration(seconds: 7),(){
 
       setState(() {
@@ -745,7 +744,6 @@ class _AepsmainState extends State<Aepsmain> {
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
     });
-
     _getPorts();
 
   }
@@ -1263,7 +1261,6 @@ class _AepsmainState extends State<Aepsmain> {
 
   Future<void> responseFromNativeCode2() async  {
     String response = "";
-
 
     try {
       final result = await platform.invokeMethod('scandevice',{

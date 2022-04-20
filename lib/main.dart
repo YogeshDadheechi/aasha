@@ -401,7 +401,7 @@ class _permissionsState extends State<permissions> {
         'Authorization': 'Bearer $token',
       },
     ).timeout(const Duration(seconds: 30), onTimeout: () {
-
+      getlocation();
     });
 
     print(response);

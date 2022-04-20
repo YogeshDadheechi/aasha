@@ -497,7 +497,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       if(status == "NOTOTP"){
 
-         authtask();
+        getloctation();
 
       }else{
 

@@ -619,8 +619,10 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     checklogin();
     userIdenty();
     userdetails();
-    timer = Timer.periodic(Duration(seconds: 60), (Timer t) => userIdenty());
+    SessionOut();
+    timer = Timer.periodic(Duration(seconds: 20), (Timer t) => userIdenty());
     timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
+    timer2 = Timer.periodic(Duration(seconds: 10), (Timer t) => userdetails());
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -656,7 +658,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   bool blTest = false;
   bool blTest1 = false;
-  Timer timer,timer1;
+  Timer timer,timer1,timer2;
 
   @override
   Widget build(BuildContext context) {

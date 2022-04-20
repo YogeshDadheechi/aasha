@@ -55,6 +55,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   var News = "";
   String posBalance  = "";
   String userId="";
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
 
   Future<void> userIdenty() async {
 
@@ -361,15 +362,15 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
-        "ImeiNo": "androidid",
-        "Latitude": "1234",
-        "Longitude": "1234",
-        "ModelNo": "modelname",
-        "IPAddress": "ipadd",
-        "Address": "address",
-        "City": "city",
-        "PostalCode": "123456",
-        "InternetTYPE":"netname"
+        "ImeiNo": androidid,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":netname
       });
       final http.Response response = await http.get(
         uri,
@@ -564,6 +565,49 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     }
   }
 
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<dynamic> getloctation() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    var dd= IpHelper().getCurrentLocation();
+    var hu= IpHelper().getconnectivity();
+    var hdddu= IpHelper().getLocalIpAddress();
+
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+   setState(() {
+     modelname = androidDeviceInfo.model;
+     androidid = androidDeviceInfo.androidId;
+     netname = prefs.getString('conntype');
+     ipadd = prefs.getString('ipaddress');
+   });
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+      authtask();
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
+
+
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
@@ -614,7 +658,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     // TODO: implement initState
     super.initState();
     checkadharpanver();
-    authtask();
+    getloctation();
+    //authtask();
     checklogin();
     userIdenty();
     userdetails();

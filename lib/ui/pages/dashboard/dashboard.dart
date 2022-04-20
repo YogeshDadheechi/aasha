@@ -570,10 +570,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   Future<dynamic> getloctation() async {
 
     final prefs = await SharedPreferences.getInstance();
-    var dd= IpHelper().getCurrentLocation();
-    var hu= IpHelper().getconnectivity();
-    var hdddu= IpHelper().getLocalIpAddress();
-
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 

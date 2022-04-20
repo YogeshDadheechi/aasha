@@ -409,7 +409,6 @@ class _permissionsState extends State<permissions> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var status = data["status"];
-      var msz = data["msg"];
       currentVersion = data["currentversion"].toString();
 
       if(status == "Success"){

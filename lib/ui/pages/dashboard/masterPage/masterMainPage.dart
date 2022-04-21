@@ -201,13 +201,15 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
 
   }
 
-  Timer timer;
+  Timer timer,timer1;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userIdenty();
+    SessionOut();
     timer = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
+    timer1 = Timer.periodic(Duration(seconds: 20), (Timer t) => userIdenty());
     masteruserdetails();
   }
 

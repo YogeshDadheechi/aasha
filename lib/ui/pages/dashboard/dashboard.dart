@@ -8,6 +8,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:myapp/CommanWidget/app_name.dart';
@@ -647,7 +649,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   }
 
-
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
@@ -692,6 +693,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       _authorized = message;
     });
   }
+  Position _currentPosition;
 
   @override
   void initState() {
@@ -699,6 +701,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     super.initState();
     checkadharpanver();
     getloctation();
+    getCurrentLocation();
     //authtask();
     checklogin();
     userIdenty();
@@ -906,6 +909,40 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           ),
         ),
         onWillPop: _onbackpress);
+  }
+
+  getCurrentLocation() {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
+      setState(() {
+        _currentPosition = position;
+        print(_currentPosition);
+      });
+      _getAddressFromLatLng();
+    }).catchError((e) {
+      print(e);
+    });
+  }
+
+  _getAddressFromLatLng() async {
+    try {
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
+
+      Placemark place = p[0];
+
+      setState(() {
+        lat = _currentPosition.latitude.toString();
+        long = _currentPosition.longitude.toString();
+        address = place.street;
+        city = place.locality;
+        postcode = place.postalCode;
+      });
+
+
+    } catch (e) {
+      print(e);
+    }
   }
 
 }

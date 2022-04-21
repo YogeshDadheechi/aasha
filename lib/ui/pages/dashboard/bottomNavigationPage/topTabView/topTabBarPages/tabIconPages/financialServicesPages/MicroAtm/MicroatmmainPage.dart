@@ -222,10 +222,36 @@ class _MatmMainPageState extends State<MatmMainPage> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    getloctation();
     vm30activiation();
     getlocationcall();
   }
@@ -403,7 +429,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                 btnclick = false;
                               });
 
-                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", "lat", "long", modelname, "city", "postcode", netname, "address");
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
                             }
                           },
                           child: Row(

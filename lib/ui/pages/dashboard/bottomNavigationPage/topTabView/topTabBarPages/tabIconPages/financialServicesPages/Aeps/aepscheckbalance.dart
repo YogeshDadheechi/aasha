@@ -897,6 +897,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   Future<void> getlocationcall ()async{
 
     await getCurrentLocation();
+    return getCurrentLocation();
   }
 
   @override

@@ -307,8 +307,23 @@ class _State extends State<LoginPage> {
 
 
         } else {
-
+          //getloctation();
           getloctation();
+          //String message = data["message"];
+
+          /*CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.info,
+            text: message,
+            title: status,
+            confirmBtnText: 'Retry',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();
+              getloctation();
+            },
+          );*/
 
 
         }
@@ -779,15 +794,12 @@ class _State extends State<LoginPage> {
 
   Timer timer;
 
-  Future<void> getlocationcall ()async{
-    await getCurrentLocation();
-  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    getlocationcall();
+    getCurrentLocation();
    /* _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) => Text("value"));
@@ -869,12 +881,11 @@ class _State extends State<LoginPage> {
       throw Exception('Failed to load themes');
     }
 
-
   }
 
   static const platform = const MethodChannel('com.aasha/credoPay');
 
-  Future<dynamic> getloctation() async {
+  Future<void> getloctation() async {
 
     try {
       final result = await platform.invokeMethod('getlocation');
@@ -889,7 +900,7 @@ class _State extends State<LoginPage> {
         postcode = result['5'].toString();
       });
 
-      authtask2();
+     return authtask2();
 
 
     } on PlatformException catch (e) {

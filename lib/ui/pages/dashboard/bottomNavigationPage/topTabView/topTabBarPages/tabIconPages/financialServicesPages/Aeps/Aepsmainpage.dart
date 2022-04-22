@@ -732,11 +732,35 @@ class _AepsmainState extends State<Aepsmain> {
     }
   }
 
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        address = result['4'].toString();
+      });
+
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
+
+
   @override
   void initState() {
     super.initState();
     checkaepstrnstatus();
     funt();
+    getloctation();
     getlocationcall();
     aepsbank();
     //getCurrentLocation();
@@ -757,6 +781,7 @@ class _AepsmainState extends State<Aepsmain> {
   Future<void> getlocationcall ()async{
 
    await getCurrentLocation();
+   return getCurrentLocation();
   }
 
   void funt(){

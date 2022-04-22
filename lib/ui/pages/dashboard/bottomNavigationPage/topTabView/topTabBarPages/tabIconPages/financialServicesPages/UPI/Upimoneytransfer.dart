@@ -456,6 +456,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
   Future<void> getlocationcall ()async{
 
     await getCurrentLocation();
+    return getCurrentLocation();
   }
 
   @override

@@ -354,6 +354,7 @@ class _MinistatementState extends State<Ministatement> {
   Future<void> getlocationcall ()async{
 
     await getCurrentLocation();
+    return getCurrentLocation();
   }
 
   @override

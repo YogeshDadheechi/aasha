@@ -357,6 +357,17 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   Future<void> authtask() async {
+    final prefs = await SharedPreferences.getInstance();
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+    setState(() {
+      modelname = androidDeviceInfo.model;
+      androidid = androidDeviceInfo.androidId;
+      netname = prefs.getString('conntype');
+      ipadd = prefs.getString('ipaddress');
+    });
+
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
     try{
@@ -499,7 +510,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       if(status == "NOTOTP"){
 
-        getloctation();
+        authtask();
 
       }else{
 
@@ -571,16 +582,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   Future<dynamic> getloctation() async {
 
-    final prefs = await SharedPreferences.getInstance();
-    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-   setState(() {
-     modelname = androidDeviceInfo.model;
-     androidid = androidDeviceInfo.androidId;
-     netname = prefs.getString('conntype');
-     ipadd = prefs.getString('ipaddress');
-   });
 
     try {
       final result = await platform.invokeMethod('getlocation');
@@ -595,7 +596,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         postcode = result['5'].toString();
       });
 
-      authtask();
+     return authtask();
 
 
     } on PlatformException catch (e) {
@@ -656,9 +657,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     // TODO: implement initState
     super.initState();
     checkadharpanver();
-    getloctation();
     getCurrentLocation();
-    //authtask();
+    getloctation();
     checklogin();
     userIdenty();
     userdetails();

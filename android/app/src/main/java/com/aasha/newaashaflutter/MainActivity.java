@@ -5,6 +5,9 @@ import io.flutter.embedding.android.FlutterActivity;
 import android.location.Geocoder;
 import android.location.Address;
 
+import android.location.Location;
+import android.location.LocationManager;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -111,8 +114,7 @@ public class MainActivity extends FlutterFragmentActivity {
     String selectedPackage = "";
     String Messge,MyDevice,Devicesrno,name1,mobileNo;
     String aadhanum,consuname,bnkname,bnkidd,lat,longg,address,imeii,otp;
-
-
+    AppLocationService appLocationService;
     String surl;
     String furl;
     String merchkey,merchsalt;
@@ -132,6 +134,7 @@ public class MainActivity extends FlutterFragmentActivity {
         GeneratedPluginRegistrant.registerWith(flutterEngine);
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), CHANNEL)
                 .setMethodCallHandler((call, result) -> {
+                    appLocationService = new AppLocationService(this);
                     MainActivity.result = result;
                     if (call.method.equals("payAmount")) {
 
@@ -218,7 +221,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                     }else if (call.method.equals("getlocation")){
 
-                        getlocation(MainActivity.this);
+                        getNetworkLocation();
                     }
 
                 });
@@ -1255,43 +1258,39 @@ public class MainActivity extends FlutterFragmentActivity {
 
     /************************************* Lat or Long ************************************/
 
-    public void getlocation(Context context) {
-        // when you need location
-        // if inside activity context = this;
+    void getNetworkLocation() {
+        Location nwLocation = appLocationService.getLocation(LocationManager.NETWORK_PROVIDER);
+        System.out.println(nwLocation);
+        if (nwLocation != null) {
 
-        SingleShotLocationProvider.requestSingleUpdate(context,
-                new SingleShotLocationProvider.LocationCallback() {
-                    @Override public void onNewLocationAvailable(SingleShotLocationProvider.GPSCoordinates location) {
-                        Log.d("Location", "my location is " + location.toString());
-                        latt = String.valueOf(location.latitude);
-                        lng = String.valueOf(location.longitude);
-                        Geocoder geocoder = new Geocoder(MainActivity.this, Locale.getDefault());
-                        try {
-                            List<Address> addresses = geocoder.getFromLocation(location.latitude, location.longitude, 1);
-                            if(addresses != null && addresses.size() > 0 && addresses.get(0).getLocality() != null){
-                                City = addresses.get(0).getLocality();
-                                postcodee = addresses.get(0).getPostalCode();
-                                Address = addresses.get(0).getAddressLine(0);
-                                System.out.println(City + Address);
+            latt = String.valueOf(nwLocation.getLatitude());
+            lng = String.valueOf(nwLocation.getLongitude());
+            Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+            try {
+                List<android.location.Address> addresses = geocoder.getFromLocation(nwLocation.getLatitude(), nwLocation.getLongitude(), 1);
+                if(addresses != null && addresses.size() > 0 && addresses.get(0).getLocality() != null){
+                    City = addresses.get(0).getLocality();
+                    Address = addresses.get(0).getAddressLine(0);
+                    postcodee = addresses.get(0).getPostalCode();
 
-                                HashMap<String, String> hash_map = new HashMap<String, String>();
+                    HashMap<String, String> hash_map = new HashMap<String, String>();
 
+                    hash_map.put("1",latt);
+                    hash_map.put("2",lng);
+                    hash_map.put("3",City);
+                    hash_map.put("4",Address);
+                    hash_map.put("5",postcodee);
 
-                                hash_map.put("1",latt);
-                                hash_map.put("2",lng);
-                                hash_map.put("3",City);
-                                hash_map.put("4",Address);
-                                hash_map.put("5",postcodee);
+                    result.success(hash_map);
+                }
 
-                                result.success(hash_map);
-
-                            }
-
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                });
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            /*Toast.makeText(getApplicationContext(),"Mobile Location (NW): \nLatitude: " + lat + "\nLongitude: " + lng,Toast.LENGTH_LONG).show();*/
+        } else {
+            /*showSettingsAlert("NETWORK");*/
+        }
     }
 
 }

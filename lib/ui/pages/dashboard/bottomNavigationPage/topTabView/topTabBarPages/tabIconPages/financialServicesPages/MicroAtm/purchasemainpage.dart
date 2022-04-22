@@ -215,20 +215,40 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
+  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     vm30activiation();
-    getlocationcall();
+    getloctation();
     getCurrentLocation();
   }
 
-  Future<void> getlocationcall ()async{
-
-    await getCurrentLocation();
-  }
 
   @override
   Widget build(BuildContext context) {

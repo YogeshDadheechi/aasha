@@ -259,6 +259,9 @@ class _MatmMainPageState extends State<MatmMainPage> {
   Future<void> getlocationcall ()async{
 
     await getCurrentLocation();
+
+    return getCurrentLocation();
+
   }
 
   Future<bool> hh(){

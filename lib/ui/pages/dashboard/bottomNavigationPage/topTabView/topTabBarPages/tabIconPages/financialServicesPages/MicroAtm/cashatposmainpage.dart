@@ -217,6 +217,7 @@ class _CashatposPageState extends State<CashatposPage> {
   Future<void> getlocationcall ()async{
 
     await getCurrentLocation();
+    return getCurrentLocation();
   }
 
   @override

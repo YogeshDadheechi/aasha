@@ -213,7 +213,7 @@ class _DashboardState extends State<DealermaninDashboard> {
 
   }
 
-  Timer timer;
+  Timer timer,timer1;
   int selectedPage = 0;
   final _pageOptions = [DealerDashboard(),  DealerAccount(),ECommerce(),OtherServices(),DealerHistory(), ];
 
@@ -223,8 +223,10 @@ class _DashboardState extends State<DealermaninDashboard> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    SessionOut();
     timer = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
     userIdenty();
+    timer1 = Timer.periodic(Duration(seconds: 20), (Timer t) => userIdenty());
     dealeruserdetails();
   }
 

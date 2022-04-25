@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:intro_slider/intro_slider.dart';
+import 'package:myapp/IntroSliderPages/IntroSlider.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
@@ -160,7 +161,7 @@ class _permissionsState extends State<permissions> {
 
       if(token == null){
 
-        Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSlider()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
 
       } else{
 

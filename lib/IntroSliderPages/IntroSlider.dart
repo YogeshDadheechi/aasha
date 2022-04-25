@@ -5,12 +5,12 @@ import 'AppLogin.dart';
 import 'BodyCenterSlider.dart';
 import 'Logo.dart';
 
-class IntroSlider extends StatefulWidget {
+class IntroSliderPage extends StatefulWidget {
   @override
-  _IntroSliderState createState() => _IntroSliderState();
+  _IntroSliderPageState createState() => _IntroSliderPageState();
 }
 
-class _IntroSliderState extends State<IntroSlider> {
+class _IntroSliderPageState extends State<IntroSliderPage> {
 
   DateTime backbuttonpressedTime;
 

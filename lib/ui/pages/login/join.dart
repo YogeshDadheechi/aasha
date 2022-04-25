@@ -777,7 +777,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
   Future<bool> _onbackpress() {
     Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => IntroSlider()));
+        context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
   }
 
   void _changeColor() {

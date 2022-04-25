@@ -81,7 +81,7 @@ dependencies {
     /*implementation 'in.credopay.payment.sdk:vm30-payment-sdk:1.1.4'*/
     implementation('in.credopay.payment.sdk:vm30-payment-sdk:2.0.2')
             {
-                exclude module:'retrofit'
+                exclude module: 'logging-interceptor'
                 exclude group: 'org.json'
             }
 

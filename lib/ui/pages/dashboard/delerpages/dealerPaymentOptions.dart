@@ -42,9 +42,13 @@ class DealerPaymentOption extends StatefulWidget {
   final String gatewaynet2;
   final String upicharge2;
   final String upinet3;
+  final String axischarge2;
+  final String axisnet2;
+  final String otherscharge2;
+  final String othersnet2;
 
 
-  const DealerPaymentOption({Key key, this.amount, this.debitcharge2, this.debitnet2, this.prepaidcharge2, this.prepaidnet2, this.rupaycharge2, this.rupaynet2, this.creditcharge2, this.creditnet2, this.netbankingcharge2, this.netbankingnet2, this.amexcharge2, this.amexnet2, this.internationalcharge2, this.internationalnet2, this.walletcharge2, this.walletnet2, this.gatewaycharge2, this.gatewaynet2, this.upicharge2, this.upinet3, }) : super(key: key);
+  const DealerPaymentOption({Key key, this.amount, this.debitcharge2, this.debitnet2, this.prepaidcharge2, this.prepaidnet2, this.rupaycharge2, this.rupaynet2, this.creditcharge2, this.creditnet2, this.netbankingcharge2, this.netbankingnet2, this.amexcharge2, this.amexnet2, this.internationalcharge2, this.internationalnet2, this.walletcharge2, this.walletnet2, this.gatewaycharge2, this.gatewaynet2, this.upicharge2, this.upinet3, this.axischarge2, this.axisnet2, this.otherscharge2, this.othersnet2, }) : super(key: key);
 
 
   @override

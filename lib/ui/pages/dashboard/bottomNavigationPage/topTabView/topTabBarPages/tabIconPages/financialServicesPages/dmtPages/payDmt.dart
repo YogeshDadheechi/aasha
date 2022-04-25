@@ -31,8 +31,8 @@ import '../../../../../../dashboard.dart';
 
 
 class DmtPay extends StatefulWidget {
-  final String bankname,accnum,ifscc,remid,mode,name,uniqueid;
-  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name, this.uniqueid}) : super(key: key);
+  final String bankname,accnum,ifscc,remid,mode,name,uniqueid,kycsts;
+  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name, this.uniqueid, this.kycsts}) : super(key: key);
 
   @override
   _DmtPayState createState() => _DmtPayState();
@@ -90,9 +90,9 @@ class _DmtPayState extends State<DmtPay> {
       "peee": mode,
       "nbb": devicid,
       "bnm":bnkname,
-      "kyc": aadharcard.text,
+      "kyc": widget.kycsts == "Done"? "None" : aadharcard.text,
       "ip": ipaddr,
-      "mac": pancard.text,
+      "mac":  widget.kycsts == "Done"? "None" :pancard.text,
       "ottp": servicefee.text,
       "Devicetoken": city,
       "Latitude": lat,
@@ -200,9 +200,9 @@ class _DmtPayState extends State<DmtPay> {
       "peee": mode,
       "nbb": devicid,
       "bnm":bnkname,
-      "kyc": aadharcard.text,
+      "kyc":  widget.kycsts == "Done"? "None" :aadharcard.text,
       "ip": ipaddr,
-      "mac": pancard.text,
+      "mac":  widget.kycsts == "Done"? "None" :pancard.text,
       "ottp": servicefee.text,
       "Devicetoken": city,
       "Latitude": lat,
@@ -430,19 +430,6 @@ class _DmtPayState extends State<DmtPay> {
      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
      imagepath = base64Encode(bytes1);
 
-     if(_currentPosition == null){
-
-       setState(() {
-         lat = "null";
-         long = "null";
-         city = "null";
-         address = "null";
-         postcode = "null";
-       });
-
-     }
-
-
      sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
 
 
@@ -641,112 +628,116 @@ class _DmtPayState extends State<DmtPay> {
                         ),
                       ),
                     ),
-                    Container(
-                        margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 8),
-                        color: SecondaryColor,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Container(
-                              child: Row(
-                                children: [
-                                  Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: TextColor),),
-                                  Icon(Icons.play_arrow_outlined,color: TextColor,),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Radio(
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
-                                    value: 1,
-                                    groupValue: id,
-                                    onChanged: (val) {
-                                      setState(() {
-                                        aasharvis = true;
-                                        panvisi = false;
-                                        idpr = true;
-                                        id = 1;
-                                        adhrrr = "true";
-                                        pancc = "false";
-                                      });
-                                    },
-                                  ),
-                                  Text(getTranslated(context, 'Aadhaar'),
-                                    style: new TextStyle(fontSize: 12,color: TextColor),
-                                  ),
-                                ],
-                              ),
-                            ),
 
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Radio(
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
-                                    value: 2,
-                                    groupValue: id,
-                                    onChanged: (val) {
-                                      setState(() {
-                                        aasharvis = false;
-                                        panvisi = true;
-                                        idpr = true;
-                                        id = 2;
-                                        adhrrr = "false";
-                                        pancc = "true";
-                                      });
-                                    },
-                                  ),
-                                  Container(
-                                    width: 50,
-                                    child: Text(getTranslated(context, 'pancard'),
-                                      style: new TextStyle(
-                                          fontSize: 12,
-                                          color: TextColor
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            Expanded(child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Radio(
-                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  value: 3,
-                                  fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
-                                  groupValue: id,
-                                  onChanged: (val) {
-                                    setState(() {
-
-                                      aasharvis = false;
-                                      panvisi = false;
-                                      idpr = false;
-                                      id = 3;
-                                      adhrrr = "false";
-                                      pancc = "false";
-
-                                    });
-                                  },
+                    Visibility(
+                      visible: widget.kycsts == "Done"? false:true,
+                      child: Container(
+                          margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 8),
+                          color: SecondaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Text(getTranslated(context, 'ID'),style: TextStyle(fontWeight:FontWeight.bold,fontSize: 18,color: TextColor),),
+                                    Icon(Icons.play_arrow_outlined,color: TextColor,),
+                                  ],
                                 ),
-                                Text(getTranslated(context, 'none'),
-                                  style: new TextStyle(fontSize: 12,color: TextColor),
-                                )
-                              ],
-                            ))
-                          ],
-                        )
+                              ),
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                      value: 1,
+                                      groupValue: id,
+                                      onChanged: (val) {
+                                        setState(() {
+                                          aasharvis = true;
+                                          panvisi = false;
+                                          idpr = true;
+                                          id = 1;
+                                          adhrrr = "true";
+                                          pancc = "false";
+                                        });
+                                      },
+                                    ),
+                                    Text(getTranslated(context, 'Aadhaar'),
+                                      style: new TextStyle(fontSize: 12,color: TextColor),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                      value: 2,
+                                      groupValue: id,
+                                      onChanged: (val) {
+                                        setState(() {
+                                          aasharvis = false;
+                                          panvisi = true;
+                                          idpr = true;
+                                          id = 2;
+                                          adhrrr = "false";
+                                          pancc = "true";
+                                        });
+                                      },
+                                    ),
+                                    Container(
+                                      width: 50,
+                                      child: Text(getTranslated(context, 'pancard'),
+                                        style: new TextStyle(
+                                            fontSize: 12,
+                                            color: TextColor
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              Expanded(child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Radio(
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    value: 3,
+                                    fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                    groupValue: id,
+                                    onChanged: (val) {
+                                      setState(() {
+
+                                        aasharvis = false;
+                                        panvisi = false;
+                                        idpr = false;
+                                        id = 3;
+                                        adhrrr = "false";
+                                        pancc = "false";
+
+                                      });
+                                    },
+                                  ),
+                                  Text(getTranslated(context, 'none'),
+                                    style: new TextStyle(fontSize: 12,color: TextColor),
+                                  )
+                                ],
+                              ))
+                            ],
+                          )
+                      ),
                     ),
                   ],
                 ),
@@ -1036,7 +1027,7 @@ class _DmtPayState extends State<DmtPay> {
 
                             ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                          }else if(amnt > 24999){
+                          }else if(amnt > 24999 &&  widget.kycsts == "Not Done"){
 
                             if(adhrrr == "true" && aadharnaun < 12){
 

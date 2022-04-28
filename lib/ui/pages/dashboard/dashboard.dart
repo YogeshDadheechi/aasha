@@ -709,7 +709,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     SessionOut();
     timer = Timer.periodic(Duration(seconds: 20), (Timer t) => userIdenty());
     timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
-    timer2 = Timer.periodic(Duration(seconds: 10), (Timer t) => userdetails());
+    timer2 = Timer.periodic(Duration(seconds: 20), (Timer t) => userdetails());
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -1019,7 +1019,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     // TODO: implement initState
     super.initState();
     userdetails();
-    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => userdetails());
+    timer = Timer.periodic(Duration(seconds: 20), (Timer t) => userdetails());
   }
 
   @override
@@ -1160,7 +1160,7 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
     // TODO: implement initState
     super.initState();
     userdetails();
-    timer = Timer.periodic(Duration(seconds: 5), (Timer t) => userdetails());
+    timer = Timer.periodic(Duration(seconds: 20), (Timer t) => userdetails());
   }
 
   @override

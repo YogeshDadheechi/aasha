@@ -7,6 +7,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
 import '../../dashboard.dart';
+import 'masterprepaidslabsetting.dart';
 
 class MasterOperatorCommission extends StatefulWidget {
   const MasterOperatorCommission({Key key}) : super(key: key);
@@ -218,7 +219,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
         child: Column(children: [
           Container(
             color: PrimaryColor.withOpacity(0.8),
-            margin: EdgeInsets.only(bottom: 10),
+            margin: EdgeInsets.only(bottom: 0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -2773,6 +2774,19 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        Container(
+                          padding: EdgeInsets.only(left: 10),
+                          alignment: Alignment.centerLeft,
+                          child: FlatButton(
+                            color: PrimaryColor.withOpacity(0.8),
+                            onPressed: (){
+                              Navigator.pushReplacement(
+                                context, MaterialPageRoute(builder: (context) => MasterPrepaidSlabSetting()),);
+                            },
+                            child: /*Icon(Icons.home,color: TextColor,),*/
+                            Text("Slab Setting Retailer",style: TextStyle(color: TextColor,fontSize: 14),)
+                          ),
+                        ),
                         Container(
                           color: PrimaryColor.withOpacity(0.8),
                           padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),

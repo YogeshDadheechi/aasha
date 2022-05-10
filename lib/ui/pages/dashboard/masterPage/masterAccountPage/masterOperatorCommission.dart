@@ -187,7 +187,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                         itemBuilder: (context,  index) {
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
+                            children: [   
                               Expanded(
                                 child: Container(
                                   alignment: Alignment.centerLeft,
@@ -329,8 +329,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                           color: PrimaryColor.withOpacity(0.08),
                                           blurRadius: .5,
                                           spreadRadius: 1,
-                                          offset:
-                                          Offset(.0, .0), // shadow direction: bottom right
+                                          offset: Offset(.0, .0), // shadow direction: bottom right
                                         )
                                       ],
                                     ),

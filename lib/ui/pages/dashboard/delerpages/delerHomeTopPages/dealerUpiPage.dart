@@ -394,7 +394,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
       content: Text('Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
     );
     return Material(
-      child: AppBarWidget(
+      child: AppBarWidget1(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
           topText:getTranslated(context, 'Selected Info'),

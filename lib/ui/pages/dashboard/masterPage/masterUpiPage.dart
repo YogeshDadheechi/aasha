@@ -391,65 +391,58 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
   @override
   Widget build(BuildContext context) {
-    final snackBar = SnackBar(
-      content: Text('Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
-    );
-    return Material(
-      child: AppBarWidget(
-        title: CenterAppbarTitle(
-          svgImage: 'assets/pngImages/BBPS.png',
-          topText:getTranslated(context, 'Selected Info'),
-          selectedItemName:getTranslated(context, 'UPI'),
-        ),
-        body: SingleChildScrollView(
-          child: Column(
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.only(top: 15,bottom: 15,),
-                decoration: BoxDecoration(
-                  color:PrimaryColor.withOpacity(0.9),),
-                child:Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      alignment: Alignment.center,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  width: 0,
-                                  color: TextColor,
-                                ),
-                                shape: BoxShape.circle,
-                                color: TextColor
-                            ),
-                            child: Image.asset('assets/pngImages/UPI.png',width: 60,),
+    return AppBarWidget1(
+      title: Align(
+          alignment:  Alignment(-.4, 0),
+          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
+      body: SingleChildScrollView(
+        child: Column(
+          children: <Widget>[
+            Container(
+              padding: EdgeInsets.only(top: 15,bottom: 15,),
+              decoration: BoxDecoration(
+                color:PrimaryColor.withOpacity(0.9),),
+              child:Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    alignment: Alignment.center,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 0,
+                                color: TextColor,
+                              ),
+                              shape: BoxShape.circle,
+                              color: TextColor
                           ),
-                          SizedBox(height: 8,),
-                          Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
-                        ],
-                      ),
-
+                          child: Image.asset('assets/pngImages/UPI.png',width: 60,),
+                        ),
+                        SizedBox(height: 8,),
+                        Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
+                      ],
                     ),
-                  ],
-                ),
+
+                  ),
+                ],
               ),
-              SizedBox(
-                height: 20,
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Visibility(
+              visible: visible,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: _androidApps(),
               ),
-              Visibility(
-                visible: visible,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: _androidApps(),
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );

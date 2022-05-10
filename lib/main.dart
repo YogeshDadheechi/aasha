@@ -121,6 +121,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return ConnectivityBuilder(
         builder: (context, isConnected, status){
+
           return MaterialApp(
             debugShowCheckedModeBanner:false,
             themeMode: ThemeMode.system,
@@ -140,20 +141,17 @@ class _MyAppState extends State<MyApp> {
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
-
             ],
             localeResolutionCallback: (locale, supportedLocales) {
               for (var supportedLocale in supportedLocales) {
                 if (supportedLocale.languageCode == locale.languageCode &&
                     supportedLocale.countryCode == locale.countryCode) {
-                  return supportedLocale;
+                    return supportedLocale;
                 }
               }
               return supportedLocales.first;
             },
-
             home: isConnected == true ? permissions() : DataConnectionLost(),
-
           );
         }
     );

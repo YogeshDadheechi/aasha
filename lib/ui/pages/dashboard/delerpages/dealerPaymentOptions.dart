@@ -264,31 +264,22 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
           if(typee == "CC"){
 
             gatwaypay("CC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "DC"){
 
-
             gatwaypay("DC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "WA"){
 
-
             gatwaypay("WA");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }else if(typee == "NB"){
 
             gatwaypay("NB");
 
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
-
           }else if(typee == "UPI"){
 
             gatwaypay("UPI");
-
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }
 
@@ -308,7 +299,6 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
         }
 
 
-
       } else {
         throw Exception('Failed');
       }
@@ -326,7 +316,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
   Future<Null> gatwaypay(String type) async {
 
     try {
-      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile});
+      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile,'txnid':uniqid});
       print(result);
     } on PlatformException catch (e) {
       String _message = "Can't do native stuff ${e.message}.";

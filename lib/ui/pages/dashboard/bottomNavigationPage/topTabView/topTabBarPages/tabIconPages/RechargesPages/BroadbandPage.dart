@@ -171,7 +171,8 @@ class Broadbandstate extends State<Broadbandpage> {
         "InternetTYPE":intype,
         "Addresss":address,
         "value1":key,
-        "value2":iv
+        "value2":iv,
+        "billduedate":billduedate
       });
       final http.Response response = await http.post(
         uri,
@@ -293,7 +294,6 @@ class Broadbandstate extends State<Broadbandpage> {
       if(status.contains("true")){
 
         var billinfo = resp["BillInfo"];
-
         billamnt = billinfo["billAmount"];
         billduedate = billinfo["billDueDate"];
         customername = billinfo["customerName"];
@@ -311,7 +311,6 @@ class Broadbandstate extends State<Broadbandpage> {
 
       }else{
 
-
         setState(() {
           connectionerror = false;
           loader = false;
@@ -319,16 +318,9 @@ class Broadbandstate extends State<Broadbandpage> {
           nodatalay = true;
           custominfolay1 = false;
         });
-
       }
 
-
-
-
-
     } else {
-
-
       throw Exception('Failed to load data from internet');
     }
   }
@@ -1121,8 +1113,7 @@ class Broadbandstate extends State<Broadbandpage> {
                         ),
                         child: Container(
                           color: PrimaryColor.withOpacity(0.08),
-                          padding: EdgeInsets.only(
-                              top: 10, bottom: 10, left: 5, right: 5),
+                          padding: EdgeInsets.only(top: 10, bottom: 10, left: 5, right: 5),
                           child: Column(
                             children: [
                               CustomerInfo(

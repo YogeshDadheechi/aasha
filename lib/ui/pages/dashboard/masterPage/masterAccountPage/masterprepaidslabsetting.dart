@@ -6,9 +6,6 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
-import 'package:myapp/ui/pages/dashboard/masterPage/DBorModel/Databaseclass.dart';
-import 'package:myapp/ui/pages/dashboard/masterPage/DBorModel/Model.dart';
-
 
 class MasterPrepaidSlabSetting extends StatefulWidget {
   const MasterPrepaidSlabSetting({Key key}) : super(key: key);
@@ -18,6 +15,7 @@ class MasterPrepaidSlabSetting extends StatefulWidget {
 }
 
 class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
+
   ScrollController listScroll = ScrollController();
   bool prepaidtrue = true;
   List operatorInfoList = [];
@@ -26,20 +24,19 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
   bool distributorslablist = false;
   double range1 = 0;
   double range2 = 0;
-  String receive = "Select Operator";
+  double dealerrange1 = 0;
+  double dealerrange2 = 0;
   String fff;
   List operatorList = ["Prepaid","Utility","Money","Pancard","Aeps &Aadhar Services","MPOS","FLIGHT","HOTEL","BUS","MICROATMCASH","VM30PURCHASE"];
   List optlistitem = [];
 
+  List dealeroptlistitem = [];
 
+  String username = "ALL";
 
-  List<productdb> item;
-
-  Future<void> masterOperatorCommisionlist(String operator) async {
+  Future<void> masterOperatorCommisionlist() async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
-    item = await databasehandler.retrieveUsers();
-    print(item.length);
     String token = a;
     var url =
     new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_common_commision");
@@ -64,7 +61,6 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
         range1;
         range2;
         optlistitem;
-        item;
       });
 
     } else {
@@ -76,25 +72,94 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
   bool edittextvisibility = true;
   bool savbtnvisibility = false;
 
-  DatabaseHandler databasehandler;
 
   Map map;
 
   List dataitem = [];
 
-  void getdata()async{
+  String dealerid = "null";
+  String receive = "Select Dealer";
 
-
-
-
-    setState(() {
-      dataitem;
-    });
-    print(dataitem);
-
-    String body = json.encode(dataitem);
-
-    print(body);
+  void dealerlistdialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                title: Container(
+                  color:PrimaryColor.withOpacity(0.8),
+                  padding: EdgeInsets.all(10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text("Select Dealer",
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(// Change as per your requirement
+                  width: MediaQuery.of(context).size.width,
+                  child: SingleChildScrollView(
+                    child: Container(
+                      child: ListView.builder(
+                        padding: EdgeInsets.all(0),
+                        shrinkWrap: true,
+                        controller: listSlide,
+                        itemCount: dealerlist.length,
+                        itemBuilder: (context,  index) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.only(left: 10,right: 10),
+                                  decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
+                                  child: TextButton(
+                                    style: ButtonStyle(
+                                      overlayColor: MaterialStateProperty.all(Colors.transparent),
+                                      shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                                      padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        receive = dealerlist[index]["Name"];
+                                        username = dealerlist[index]["Name"];
+                                        updatenewuser = false;
+                                        dealerid = dealerlist[index]["UserID"];
+                                      });
+                                      Navigator.of(context).pop();
+                                      calldealerselectservice(dealerid);
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(dealerlist[index]["Name"],
+                                        style: TextStyle(color: PrimaryColor),),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),),
+                  ),
+                ),
+              ),
+            );
+          });
+        });
 
   }
 
@@ -145,108 +210,297 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     }
   }
 
+  Future<void> senddatadestslab(String button) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+      "role":"Dealer",
+      "userid":"null",
+      "ddlUserId":"null",
+      "Button":button
+    });
+
+    Map map = {
+      "UpdateDealer": dataitem,
+    };
+
+    String body = json.encode(map);
+
+    try{
+
+      http.Response response = await http.post(url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": "Bearer $token"
+          },
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+      });;
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        dealeroptlistitem = dataa["UpdateDealer"];
+
+
+        setState(() {
+          dealeroptlistitem;
+        });
+
+
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+
+    }
+  }
+
+  Future<void> senddatadestslab1(String button) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+      "role":"Dealer",
+      "userid":dealerid,
+      "ddlUserId":"null",
+      "Button":button
+    });
+
+    Map map = {
+      "UpdateDealer": dataitem,
+    };
+
+    String body = json.encode(map);
+
+    try{
+
+      http.Response response = await http.post(url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": "Bearer $token"
+          },
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+      });;
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        dealeroptlistitem = dataa["UpdateDealer"];
+
+        setState(() {
+          dealeroptlistitem;
+        });
+
+
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+
+    }
+  }
+
+  Future<void> calldealerservice() async {
+
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var role = await storage.read(key: "role");
+    //var userid = await storage.read(key: "userId");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+      "role":"Dealer",
+      "userid":"null",
+      "ddlUserId":"null",
+      "Button":"null"
+    });
+
+    Map map = {
+      "common": optlistitem,
+    };
+
+    String body = json.encode(map);
+
+    try{
+
+      http.Response response = await http.post(url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": "Bearer $token"
+          },
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+      });;
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        var amntrange = dataa["AmountRange"];
+        dealerrange1 = amntrange[0]["maximum1"];
+        dealerrange2 = amntrange[0]["maximum2"];
+        dealeroptlistitem = dataa["UpdateDealer"];
+
+
+        setState(() {
+          dealeroptlistitem;
+          dealerrange1;
+          dealerrange2;
+        });
+
+
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+
+    }
+  }
+
+  Future<void> calldealerselectservice(String userid) async {
+
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var role = await storage.read(key: "role");
+    //var userid = await storage.read(key: "userId");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+      "role":"Dealer",
+      "userid":userid,
+      "ddlUserId":"null",
+      "Button":"null"
+    });
+
+    Map map = {
+      "common": optlistitem,
+    };
+
+    String body = json.encode(map);
+
+    try{
+
+      http.Response response = await http.post(url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": "Bearer $token"
+          },
+          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+      });;
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        var amntrange = dataa["AmountRange"];
+        dealerrange1 = amntrange[0]["maximum1"];
+        dealerrange2 = amntrange[0]["maximum2"];
+        dealeroptlistitem = dataa["Dealeruser"];
+
+
+        setState(() {
+          dealeroptlistitem;
+          dealerrange1;
+          dealerrange2;
+          edittextvisibility = true;
+          savbtnvisibility = false;
+          distributorslablist = true;
+        });
+
+
+      } else {
+
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+
+    }
+  }
+
+  List dealerlist = [];
+
+  Future<void> dealerList(String master) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist", {
+      "masterid" :master,
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+
+      setState(() {
+        dealerlist = data;
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
   List<TextEditingController> _controllers1 = new List();
   List<TextEditingController> _controllers2 = new List();
   List<TextEditingController> _controllers3 = new List();
+
+  bool updatenewuser = true;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    masterOperatorCommisionlist(receive);
-    databasehandler = DatabaseHandler();
-    getdata();
+    masterOperatorCommisionlist();
   }
+
   ScrollController listSlide = ScrollController();
-  void operatorCommisiondialog(){
-    showDialog(
-        barrierDismissible: false,
-        context: context,
-        builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setState){
-            return Container(
-              color: Colors.black.withOpacity(0.8),
-              child: AlertDialog(
-                buttonPadding: EdgeInsets.all(0),
-                titlePadding: EdgeInsets.all(0),
-                contentPadding: EdgeInsets.only(left: 10,right: 10),
-                title: Container(
-                  color:PrimaryColor.withOpacity(0.8),
-                  padding: EdgeInsets.all(10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Text(getTranslated(context, 'Select Category'),
-                          style: TextStyle(color: TextColor,fontSize: 20),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                content: Container(// Change as per your requirement
-                  width: MediaQuery.of(context).size.width,
-                  child: SingleChildScrollView(
-                    child: Container(
-                      child: ListView.builder(
-                        padding: EdgeInsets.all(0),
-                        shrinkWrap: true,
-                        controller: listSlide,
-                        itemCount: operatorList.length,
-                        itemBuilder: (context,  index) {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  alignment: Alignment.centerLeft,
-                                  padding: EdgeInsets.only(left: 10,right: 10),
-                                  decoration: BoxDecoration(border: Border(bottom: (BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))))),
-                                  child: TextButton(
-                                    style: ButtonStyle(
-                                      overlayColor: MaterialStateProperty.all(Colors.transparent),
-                                      shadowColor: MaterialStateProperty.all(Colors.transparent),
-                                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
-                                      padding: MaterialStateProperty.all(EdgeInsets.all(0)),
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        receive = operatorList[index] == null ?"":operatorList[index];
 
-                                        if(receive == "Aeps &Aadhar Services") {
-
-                                          fff = "AEPS";
-
-                                        }else{
-
-
-                                          fff = receive;
-                                        }
-
-                                        masterOperatorCommisionlist(fff);});
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(operatorList[index],
-                                        style: TextStyle(color: PrimaryColor),),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),),
-                  ),
-                ),
-              ),
-            );
-          });
-        });
-
-  }
   @override
   Widget build(BuildContext context) {
     return SimpleAppBarWidget(
@@ -277,7 +531,14 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                     abc = true;
                                     commonslab = true;
                                     distributorslab = false;
+
+                                    edittextvisibility = true;
+                                    savbtnvisibility = false;
+                                    distributorslablist = false;
+                                    dealerid = "ALL";
+                                    receive = "Select Dealer";
                                   });
+                                  masterOperatorCommisionlist();
                                 },
                                 child: /*Icon(Icons.home,color: TextColor,),*/
                                 Text("Common Slab",style: TextStyle(color: abc == true ? Colors.white: PrimaryColor.withOpacity(0.8),fontSize: 14),)
@@ -288,12 +549,18 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                 color: abc == true ? Colors.transparent: PrimaryColor.withOpacity(0.8),
                                 shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor.withOpacity(0.8), width: 1, style: BorderStyle.solid),
                                   borderRadius: new BorderRadius.circular(50),),
-                                onPressed: (){
+                                onPressed: ()async{
                                   setState(() {
                                     abc = false;
                                     commonslab = false;
                                     distributorslab = true;
+                                    updatenewuser = true;
                                   });
+
+                                  calldealerservice();
+                                  final storage = new FlutterSecureStorage();
+                                  var masterid = await storage.read(key: "userId");
+                                  dealerList(masterid);
                                 },
                                 child: /*Icon(Icons.home,color: TextColor,),*/
                                 Text("Distributor Slab",style: TextStyle(color: abc == true ? PrimaryColor.withOpacity(0.8): Colors.white,fontSize: 14),)
@@ -330,7 +597,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                             padding: EdgeInsets.only(top: 10,bottom: 10,),
                                             alignment: Alignment.center,
                                             child: Text(getTranslated(context, 'Operator Name') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
-                                        Expanded(
+                                            Expanded(
                                             child: Container(
                                                 decoration: BoxDecoration(
                                                   border: Border(
@@ -384,32 +651,18 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                                       savbtnvisibility = false;
                                                                     });
 
-                                                                    for(int i =0; i < optlistitem.length; i++){
-
-                                                                      productdb additem = productdb(
-                                                                        id: optlistitem[i]["idno"],
-                                                                        name: optlistitem[i]["OperatorName"],
-                                                                        range1: _controllers1[i].value.text,
-                                                                        range2: _controllers2[i].value.text,
-                                                                        range3: _controllers3[i].value.text,
-                                                                        optcode: optlistitem[i]["optcode"].toString(),
-                                                                      );
-                                                                      databasehandler.update(additem);
-                                                                    }
-
-                                                                    var item = await databasehandler.retrieveUsers();
-
-                                                                    for(int i = 0; i < item.length; i++){
+                                                                    for(int i =0; i < optlistitem.length; i++) {
+                                                                      
                                                                       map = {
-                                                                        "idno":item[i].id,
-                                                                        "optcode":item[i].optcode,
-                                                                        "OperatorName":item[i].name,
+                                                                        "idno":optlistitem[i]["idno"],
+                                                                        "optcode":optlistitem[i]["optcode"].toString(),
+                                                                        "OperatorName":optlistitem[i]["OperatorName"],
                                                                         "mastercomm": null,
                                                                         "mastercomm1": null,
                                                                         "mastercomm2": null,
-                                                                        "dlmcomm":item[i].range1,
-                                                                        "dlmcomm1":item[i].range2,
-                                                                        "dlmcomm2":item[i].range3,
+                                                                        "dlmcomm":_controllers1[i].value.text,
+                                                                        "dlmcomm1":_controllers2[i].value.text,
+                                                                        "dlmcomm2":_controllers3[i].value.text,
                                                                         "dlm_rem_comm": null,
                                                                         "dlm_rem_comm1": null,
                                                                         "dlm_rem_comm2": null,
@@ -420,6 +673,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                                         "whitelabelcomm": null
                                                                       };
                                                                       dataitem.add(map);
+
                                                                     }
 
                                                                     senddatatouser();
@@ -478,7 +732,6 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                 ],
                               ),
                             ),
-
                             Container(
                               decoration: BoxDecoration(
                                 border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
@@ -493,29 +746,12 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                   itemCount:optlistitem.length,
                                   itemBuilder: (BuildContext context, int index) {
 
-
                                     _controllers1.add(new TextEditingController());
                                     _controllers2.add(new TextEditingController());
                                     _controllers3.add(new TextEditingController());
-
                                     _controllers1[index].text = optlistitem[index]["dlmcomm"].toString();
                                     _controllers2[index].text = optlistitem[index]["dlmcomm1"].toString();
                                     _controllers3[index].text = optlistitem[index]["dlmcomm2"].toString();
-
-                                    if(item.length == 0){
-                                      productdb additem = productdb(
-                                        id: optlistitem[index]["idno"],
-                                        name: optlistitem[index]["OperatorName"],
-                                        range1: optlistitem[index]["dlmcomm"].toString(),
-                                        range2: optlistitem[index]["dlmcomm1"].toString(),
-                                        range3: optlistitem[index]["dlmcomm2"].toString(),
-                                        optcode: optlistitem[index]["optcode"].toString(),
-                                      );
-                                      List<productdb> listOfUsers = [additem];
-                                      databasehandler.insertUser(listOfUsers);
-
-                                    }
-
 
                                     return Column(
                                       children: [
@@ -594,8 +830,8 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                             visible: edittextvisibility,
                                                             child: Text(optlistitem[index]["dlmcomm2"].toString(),
                                                               overflow: TextOverflow.ellipsis,
-                                                              style: TextStyle(color: Colors.black,fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
-                                                            replacement: Container(
+                                                              style: TextStyle(color:Colors.black,fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
+                                                              replacement: Container(
                                                                 height: 20,
                                                                 child: TextField(
                                                                   controller: _controllers3[index],
@@ -649,6 +885,8 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                       ),
                     ),
 
+                    /******** Dealer Slab ******/
+
                     Visibility(
                       visible: distributorslab,
                       child: Container(
@@ -676,11 +914,12 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                       focusColor:PrimaryColor ,
                                       padding: EdgeInsets.only(top: 0,bottom: 0,left: 10,right: 10),
                                       borderSide: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.8)),
-                                      onPressed: operatorCommisiondialog,
+                                      onPressed: dealerlistdialog,
                                       child: Container(
                                         child: Row(
                                           children: [
-                                            Expanded(child: Text(receive,style: TextStyle(color: PrimaryColor.withOpacity(0.8),fontWeight: FontWeight.normal,fontSize: 16),)),
+                                            Expanded(child:
+                                            Text(receive,style: TextStyle(color: Colors.black,fontWeight: FontWeight.normal,fontSize: 16),)),
                                             SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor.withOpacity(0.8),),)
                                           ],
                                         ),
@@ -698,12 +937,11 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                               child: Visibility(
                                 visible: savbtnvisibility == true ? false : true,
                                 child: Container(
-                                  height: 20,
-                                  width: 80,
+                                  width: 100,
                                   child: FlatButton(
                                     color: SecondaryColor,
                                     shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                    padding: EdgeInsets.all(0),
+                                    padding: EdgeInsets.all(5),
                                     onPressed: () {
                                       setState(() {
                                         edittextvisibility = false;
@@ -724,63 +962,44 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      FlatButton(
-                                        color: SecondaryColor,
-                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                        padding: EdgeInsets.all(5),
-                                        onPressed: () async{
-                                          setState(() {
-                                            edittextvisibility = true;
-                                            savbtnvisibility = false;
-                                            distributorslablist = false;
-                                          });
-                                          for(int i =0; i < optlistitem.length; i++){
+                                      Visibility(
+                                        visible: updatenewuser,
+                                        child: FlatButton(
+                                          color: SecondaryColor,
+                                          shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                          padding: EdgeInsets.all(5),
+                                          onPressed: () async{
 
-                                            productdb additem = productdb(
-                                              id: optlistitem[i]["idno"],
-                                              name: optlistitem[i]["OperatorName"],
-                                              range1: _controllers1[i].value.text,
-                                              range2: _controllers2[i].value.text,
-                                              range3: _controllers3[i].value.text,
-                                              optcode: optlistitem[i]["optcode"].toString(),
-                                            );
-                                            databasehandler.update(additem);
-                                          }
+                                            setState(() {
+                                              edittextvisibility = true;
+                                              savbtnvisibility = false;
+                                              distributorslablist = false;
+                                            });
 
-                                          var item = await databasehandler.retrieveUsers();
+                                            for(int i =0; i < dealeroptlistitem.length; i++){
 
-                                          for(int i = 0; i < item.length; i++){
-                                            map = {
-                                              "idno":item[i].id,
-                                              "optcode":item[i].optcode,
-                                              "OperatorName":item[i].name,
-                                              "mastercomm": null,
-                                              "mastercomm1": null,
-                                              "mastercomm2": null,
-                                              "dlmcomm":item[i].range1,
-                                              "dlmcomm1":item[i].range2,
-                                              "dlmcomm2":item[i].range3,
-                                              "dlm_rem_comm": null,
-                                              "dlm_rem_comm1": null,
-                                              "dlm_rem_comm2": null,
-                                              "retailercomm": null,
-                                              "retailercomm1": null,
-                                              "retailercomm2": null,
-                                              "apicomm": null,
-                                              "whitelabelcomm": null
-                                            };
-                                            dataitem.add(map);
-                                          }
-
-                                          senddatatouser();
+                                              map = {
+                                                "idno":dealeroptlistitem[i]["idno"],
+                                                "comm":_controllers1[i].value.text,
+                                                "comm1":_controllers2[i].value.text,
+                                                "comm2":_controllers3[i].value.text,
+                                                "OperatorName":dealeroptlistitem[i]["OperatorName"],
+                                                "optcode":dealeroptlistitem[i]["optcode"].toString(),
+                                              };
+                                              dataitem.add(map);
+                                            }
 
 
-                                        },
-                                        child:Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            Text("Update Existing & New Users",style: TextStyle(fontSize: 12,color: TextColor),),
-                                          ],
+                                            senddatadestslab("Update Existing and New Users");
+
+
+                                          },
+                                          child:Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                            children: [
+                                              Text("Update Existing & New Users",style: TextStyle(fontSize: 12,color: TextColor),),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                       FlatButton(
@@ -793,45 +1012,46 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                             savbtnvisibility = false;
                                             distributorslablist = false;
                                           });
-                                          for(int i =0; i < optlistitem.length; i++){
 
-                                            productdb additem = productdb(
-                                              id: optlistitem[i]["idno"],
-                                              name: optlistitem[i]["OperatorName"],
-                                              range1: _controllers1[i].value.text,
-                                              range2: _controllers2[i].value.text,
-                                              range3: _controllers3[i].value.text,
-                                              optcode: optlistitem[i]["optcode"].toString(),
-                                            );
-                                            databasehandler.update(additem);
+
+                                          if(dealerid !="null" || dealerid != "ALL"){
+
+                                            for(int i =0; i < dealeroptlistitem.length; i++){
+
+                                              map = {
+                                                "idno":dealeroptlistitem[i]["idno"],
+                                                "comm":_controllers1[i].value.text,
+                                                "comm1":_controllers2[i].value.text,
+                                                "comm2":_controllers3[i].value.text,
+                                                "OperatorName":dealeroptlistitem[i]["OperatorName"],
+                                                "optcode":dealeroptlistitem[i]["optcode"].toString(),
+                                              };
+                                              dataitem.add(map);
+                                            }
+
+                                            senddatadestslab1("Update For Existing Users");
+
+
+                                          }else{
+
+                                            for(int i =0; i < dealeroptlistitem.length; i++){
+
+                                              map = {
+                                                "idno":dealeroptlistitem[i]["idno"],
+                                                "comm":_controllers1[i].value.text,
+                                                "comm1":_controllers2[i].value.text,
+                                                "comm2":_controllers3[i].value.text,
+                                                "OperatorName":dealeroptlistitem[i]["OperatorName"],
+                                                "optcode":dealeroptlistitem[i]["optcode"].toString(),
+                                              };
+                                              dataitem.add(map);
+
+                                             }
+
+                                            senddatadestslab("Update For Existing Users");
+
+
                                           }
-
-                                          var item = await databasehandler.retrieveUsers();
-
-                                          for(int i = 0; i < item.length; i++){
-                                            map = {
-                                              "idno":item[i].id,
-                                              "optcode":item[i].optcode,
-                                              "OperatorName":item[i].name,
-                                              "mastercomm": null,
-                                              "mastercomm1": null,
-                                              "mastercomm2": null,
-                                              "dlmcomm":item[i].range1,
-                                              "dlmcomm1":item[i].range2,
-                                              "dlmcomm2":item[i].range3,
-                                              "dlm_rem_comm": null,
-                                              "dlm_rem_comm1": null,
-                                              "dlm_rem_comm2": null,
-                                              "retailercomm": null,
-                                              "retailercomm1": null,
-                                              "retailercomm2": null,
-                                              "apicomm": null,
-                                              "whitelabelcomm": null
-                                            };
-                                            dataitem.add(map);
-                                          }
-
-                                          senddatatouser();
 
 
                                         },
@@ -906,7 +1126,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                         children: [
                                                           Expanded(
                                                             child: Container(
-                                                                child: Text("1 To ${range1}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                                child: Text("1 To ${dealerrange1}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
                                                           ),
                                                           Expanded(
                                                             child: Container(
@@ -914,11 +1134,11 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                                   border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5)),
                                                                       right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
                                                                 ),
-                                                                child: Text("${range1 +1} To ${range2}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                                child: Text("${dealerrange1 +1} To ${dealerrange2}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
                                                           ),
                                                           Expanded(
                                                             child: Container(
-                                                                child: Text("${range2 + 1} & Above",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                                child: Text("${dealerrange2 + 1} & Above",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
                                                           ),
                                                         ],
                                                       ),
@@ -936,8 +1156,6 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                               ),
                             ),
 
-
-
                             Visibility(
                               visible: distributorslablist,
                               child: Container(
@@ -951,33 +1169,19 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                     controller: listScroll,
                                     shrinkWrap: true,
                                     scrollDirection: Axis.vertical,
-                                    itemCount:optlistitem.length,
+                                    itemCount:dealeroptlistitem.length,
                                     itemBuilder: (BuildContext context, int index) {
-
 
                                       _controllers1.add(new TextEditingController());
                                       _controllers2.add(new TextEditingController());
                                       _controllers3.add(new TextEditingController());
 
-                                      _controllers1[index].text = optlistitem[index]["dlmcomm"].toString();
-                                      _controllers2[index].text = optlistitem[index]["dlmcomm1"].toString();
-                                      _controllers3[index].text = optlistitem[index]["dlmcomm2"].toString();
+                                      _controllers1[index].text = dealeroptlistitem[index]["comm"].toString();
+                                      _controllers2[index].text = dealeroptlistitem[index]["comm1"].toString();
+                                      _controllers3[index].text = dealeroptlistitem[index]["comm2"].toString();
 
-                                      if(item.length == 0){
-                                        productdb additem = productdb(
-                                          id: optlistitem[index]["idno"],
-                                          name: optlistitem[index]["OperatorName"],
-                                          range1: optlistitem[index]["dlmcomm"].toString(),
-                                          range2: optlistitem[index]["dlmcomm1"].toString(),
-                                          range3: optlistitem[index]["dlmcomm2"].toString(),
-                                          optcode: optlistitem[index]["optcode"].toString(),
-                                        );
-                                        List<productdb> listOfUsers = [additem];
-                                        databasehandler.insertUser(listOfUsers);
-
-                                      }
-
-
+                                   
+                                      
                                       return Column(
                                         children: [
                                           Container(
@@ -995,7 +1199,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                     border: Border(
                                                         right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
                                                   ),
-                                                  child: Text("All",
+                                                  child: Text(username,
                                                     overflow: TextOverflow.ellipsis,
                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                 ),
@@ -1005,10 +1209,9 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                   alignment: Alignment.center,
                                                   padding: EdgeInsets.only(top: 3,bottom: 3),
                                                   decoration: BoxDecoration(
-                                                    border: Border(
-                                                        right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                    border: Border(right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
                                                   ),
-                                                  child: Text(optlistitem[index]["OperatorName"],
+                                                  child: Text(dealeroptlistitem[index]["OperatorName"],
                                                     overflow: TextOverflow.ellipsis,
                                                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                 ),
@@ -1024,7 +1227,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                               height: 20,
                                                               padding: EdgeInsets.only(left: 5,right: 5),
                                                               alignment: Alignment.center,
-                                                              child: Text(optlistitem[index]["dlmcomm"].toString(),
+                                                              child: Text(dealeroptlistitem[index]["comm"].toString(),
                                                                 overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(color: Colors.black,fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ),
@@ -1048,7 +1251,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                             alignment: Alignment.center,
                                                             child: Visibility(
                                                               visible: edittextvisibility,
-                                                              child: Text(optlistitem[index]["dlmcomm1"].toString(),
+                                                              child: Text(dealeroptlistitem[index]["comm1"].toString(),
                                                                 overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(color: Colors.black,fontSize: 12,fontWeight: FontWeight.bold),),
                                                               replacement: Container(
@@ -1066,7 +1269,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                                           child: Container(
                                                             child: Visibility(
                                                               visible: edittextvisibility,
-                                                              child: Text(optlistitem[index]["dlmcomm2"].toString(),
+                                                              child: Text(dealeroptlistitem[index]["comm2"].toString(),
                                                                 overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(color: Colors.black,fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,),
                                                               replacement: Container(
@@ -1120,6 +1323,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
                                 ),
                               ),
                             ),
+
                           ],
                         ),
                       ),

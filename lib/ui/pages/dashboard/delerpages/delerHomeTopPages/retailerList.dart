@@ -70,6 +70,7 @@ class _RetailerListState extends State<RetailerList> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      print(data);
 
       setState(() {
         retailerlist = data;

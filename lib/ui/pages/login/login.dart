@@ -401,7 +401,6 @@ class _State extends State<LoginPage> {
 
         if (status == "SUCCESS") {
 
-
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
@@ -414,8 +413,6 @@ class _State extends State<LoginPage> {
 
               Navigator.pushReplacement(
                   context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
-
-
             }
 
             if (message == "BOXNOTOPEN") {

@@ -137,7 +137,8 @@ class Loanpagestate extends State<Loanpage> {
         "InternetTYPE":intype,
         "Addresss":address,
         "value1":key,
-        "value2":iv
+        "value2":iv,
+        "billduedate":billduedate
       });
       final http.Response response = await http.post(
         uri,

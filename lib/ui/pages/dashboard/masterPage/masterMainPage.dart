@@ -32,6 +32,7 @@ class MasterManinDashboard extends StatefulWidget {
 }
 
 class _MasterManinDashboardState extends State<MasterManinDashboard> {
+
   String Message = "";
   var msz;
   String firmname = "";
@@ -165,7 +166,6 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
     var a = await storage.read(key: "userId");
 
     setState(() {
-
       autoFillWallet(a);
     });
   }
@@ -281,7 +281,6 @@ class _MasterManinDashboardState extends State<MasterManinDashboard> {
                 ),
               ],
             ),
-
             body: _pageOptions[selectedPage],
             bottomNavigationBar: BottomNavyBar(
               backgroundColor: SecondaryColor,

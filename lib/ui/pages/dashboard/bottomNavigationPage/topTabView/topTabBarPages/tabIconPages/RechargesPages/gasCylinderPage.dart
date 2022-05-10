@@ -61,7 +61,8 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
   List statesList = [];
   List districtlist = [];
   List agencylist = [];
-  String gascode,billamnt,billduedate,customername;
+  String gascode,billamnt,customername;
+  String billduedate = "";
   String msz ="";
   String gasopt = "Select LPG Gas Operator";
   String firsttexthint = "Consumer No";
@@ -137,7 +138,8 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
         "InternetTYPE":intype,
         "Addresss":address,
         "value1":key,
-        "value2":iv
+        "value2":iv,
+        "billduedate":billduedate
       });
       final http.Response response = await http.post(
         uri,

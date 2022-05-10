@@ -197,10 +197,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
       });
     });
 
-
-
     print(response);
-
 
       if (response.statusCode == 200) {
 
@@ -210,8 +207,9 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
         });
 
         var data = json.decode(response.body);
-       var  status = data["Response"];
-       var  msz = data["Message"];
+        var status = data["Response"];
+        var msz = data["Message"];
+
 
         if (status == "Success") {
 

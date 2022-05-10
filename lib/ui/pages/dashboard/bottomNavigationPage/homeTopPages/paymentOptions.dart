@@ -62,6 +62,7 @@ class PaymentOptions extends StatefulWidget {
   @override
   _PaymentOptionsState createState() => _PaymentOptionsState();
 }
+
 bool check = true;
 bool check1 = false;
 bool check2 = false;
@@ -71,8 +72,7 @@ bool check5 = false;
 bool check6 = false;
 bool check7 = false;
 bool check8 = false;
- String text = "";
-
+String text = "";
 
 class _PaymentOptionsState extends State<PaymentOptions> {
 
@@ -86,7 +86,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String typee;
 
   var selfupistatus;
-
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl,mrchname,merchemail,merchmobile;
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
@@ -174,20 +173,22 @@ class _PaymentOptionsState extends State<PaymentOptions> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
-        setState(() {
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
-          );
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-        });
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
       });
 
       print(response);
 
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
+
+        print(data);
         var resp = data["Response"];
         var msz = data["Message"];
 
@@ -248,7 +249,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
             });
 
             Apitransitionsencrypt(widget.amount, "UP", androidid, "lat", "long", modelname, "city", "postcode", netname, ipadd, "address");
-
           }
 
         }else{
@@ -331,31 +331,22 @@ class _PaymentOptionsState extends State<PaymentOptions> {
           if(typee == "CC"){
 
             gatwaypay("CC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "DC"){
 
-
             gatwaypay("DC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "WA"){
 
-
             gatwaypay("WA");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }else if(typee == "NB"){
 
             gatwaypay("NB");
 
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
-
           }else if(typee == "UPI"){
 
             gatwaypay("UPI");
-
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }
 
@@ -471,9 +462,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+      print(data);
       setState(() {
         selfupistatus = data["Status"];
       });
+
 
     } else {
       throw Exception('Failed');
@@ -839,6 +832,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
 
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
+
     return Material(
       child: Scaffold(
         backgroundColor: TextColor,
@@ -1180,9 +1174,9 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                         check1? upitrncheck():
                         check2? gatewaytype("CC")://gatwaypay("CC"):
                         check3? gatewaytype("DC"):
-                        check5?gatewaytype("WA"):
+                        check5? gatewaytype("WA"):
                         check4? gatewaytype("NB"):
-                        check? selfupistatus == "Y" ? Upistatus(): gatewaytype("UPI"):
+                        check?  selfupistatus == "Y" ? Upistatus(): gatewaytype("UPI"):
                         check6?internationcard():
                         Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                           distributeramount: widget.amount,

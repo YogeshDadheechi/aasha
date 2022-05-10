@@ -230,7 +230,6 @@ class _permissionsState extends State<permissions> {
   }
 
   Future<void> checkversion() async {
-
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
@@ -305,8 +304,8 @@ class _permissionsState extends State<permissions> {
     super.initState();
     checkversion();
   }
-  @override
 
+  @override
   Widget build(BuildContext context) {
     return Material(
       child: Center(
@@ -314,5 +313,4 @@ class _permissionsState extends State<permissions> {
       ),
     );
   }
-
 }

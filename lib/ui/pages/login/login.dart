@@ -211,7 +211,6 @@ class _State extends State<LoginPage> {
       print(response);
 
       if (response.statusCode == 200) {
-        _isloading = false;
         var data = json.decode(response.body);
         String status = data["status"].toString();
 
@@ -307,9 +306,7 @@ class _State extends State<LoginPage> {
 
 
         } else {
-          //getloctation();
-          //getloctation();
-          String message = data["message"];
+
 
           CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
@@ -395,13 +392,14 @@ class _State extends State<LoginPage> {
       print(response);
 
       if (response.statusCode == 200) {
-        _isloading = false;
+        setState(() {
+          _isloading = false;
+        });
         var data = json.decode(response.body);
         String status = data["status"].toString();
 
 
         if (status == "SUCCESS") {
-
 
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
@@ -415,8 +413,6 @@ class _State extends State<LoginPage> {
 
               Navigator.pushReplacement(
                   context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
-
-
             }
 
             if (message == "BOXNOTOPEN") {
@@ -577,14 +573,11 @@ class _State extends State<LoginPage> {
 
       }).timeout(Duration(seconds: 15), onTimeout: (){
         setState(() {
-
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
             content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
           );
-
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -595,27 +588,19 @@ class _State extends State<LoginPage> {
         var data = json.decode(response.body);
         String status = data["status"].toString();
 
-
         if (status == "SUCCESS") {
-
-
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
           var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
-
           if(loginsts == "Y"){
-
             if(message == "BOXOPEN"){
-
-              Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
-
-
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
             }
 
             if (message == "BOXNOTOPEN") {
+
               _isloading = false;
 
               if(role == "Retailer"){
@@ -1083,6 +1068,9 @@ class _State extends State<LoginPage> {
 
   Future<void> getloctation() async {
 
+    setState(() {
+      _isloading = true;
+    });
     try {
       final result = await platform.invokeMethod('getlocation');
 

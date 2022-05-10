@@ -35,7 +35,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
   bool moneyVisible = false;
   bool aepsVisible = false;
   bool panCardVisible = false;
-
+  bool btnvisibility = false;
 
   Future<void> masterOperatorCommision(String operator) async {
     final storage = new FlutterSecureStorage();
@@ -105,18 +105,49 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
       throw Exception('Failed to load themes');
     }
   }
+
+  Future<void> masterOperatorCommisionvisibility() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/allow_commission");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      setState(() {
+        btnvisibility = data["Status"];
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
     receive = "Prepaid";
     masterOperatorCommision(receive);
-
+    masterOperatorCommisionvisibility();
 
   }
+
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
+
   void operatorCommisiondialog(){
     showDialog(
         barrierDismissible: false,
@@ -176,9 +207,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                         if(receive == "Aeps &Aadhar Services") {
 
                                           fff = "AEPS";
-
                                         }else{
-
 
                                           fff = receive;
                                         }
@@ -206,17 +235,22 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
         });
 
   }
+
   ScrollController listScroll = ScrollController();
+
+  List<String> listOne = ["a","5","4","d"];
+  List<String> listOn = ["a","6","0","e"];
 
 
   @override
   Widget build(BuildContext context) {
+
+
     return SimpleAppBarWidget(
-      title: Align(
-          alignment:  Alignment(-.4, 0),
-          child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
+      title: Align(alignment:  Alignment(-.4, 0), child: Text(getTranslated(context, 'Operator Commission'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)),
       body: SingleChildScrollView(
-        child: Column(children: [
+        child: Column(
+          children: [
           Container(
             color: PrimaryColor.withOpacity(0.8),
             margin: EdgeInsets.only(bottom: 0),
@@ -2774,17 +2808,20 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          padding: EdgeInsets.only(left: 10),
-                          alignment: Alignment.centerLeft,
-                          child: FlatButton(
-                            color: PrimaryColor.withOpacity(0.8),
-                            onPressed: (){
-                              Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => MasterPrepaidSlabSetting()),);
-                            },
-                            child: /*Icon(Icons.home,color: TextColor,),*/
-                            Text("Slab Setting Retailer",style: TextStyle(color: TextColor,fontSize: 14),)
+                        Visibility(
+                          visible: btnvisibility ? true : false,
+                          child: Container(
+                            padding: EdgeInsets.only(left: 10),
+                            alignment: Alignment.centerLeft,
+                            child: FlatButton(
+                              color: PrimaryColor.withOpacity(0.8),
+                              onPressed: (){
+                                Navigator.push(
+                                  context, MaterialPageRoute(builder: (context) => MasterPrepaidSlabSetting()),);
+                              },
+                              child: /*Icon(Icons.home,color: TextColor,),*/
+                              Text("Slab Setting Retailer",style: TextStyle(color: TextColor,fontSize: 14),)
+                            ),
                           ),
                         ),
                         Container(
@@ -2793,8 +2830,10 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
-                              Expanded(child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
+                              Expanded(
+                                  child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.start,)),
+                              Expanded(
+                                  child: Text(getTranslated(context, 'Operator Code') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.center,)),
                               Expanded(child: Text(getTranslated(context, 'Commission') +"\u{20B9}",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 14,color: TextColor),textAlign: TextAlign.end,)),
                             ],
                           ),

@@ -445,15 +445,11 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
                           } else if (dd != null) {
 
                             errorText = false;
-
                             paymentgatewaycharge(amountController.text);
-
 
                           }
 
-
                         });
-
 
                       },
                       color: SecondaryColor,

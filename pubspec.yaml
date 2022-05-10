@@ -80,8 +80,6 @@ dependencies:
   animated_text_kit: ^4.2.1
   firebase_messaging_platform_interface: 3.1.6
   f_logs: ^2.0.0
-  sqflite: ^2.0.2
-  path: ^1.8.0
   cross_connectivity:
 
 dev_dependencies:

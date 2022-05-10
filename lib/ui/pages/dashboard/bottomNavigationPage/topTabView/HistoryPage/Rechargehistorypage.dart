@@ -169,6 +169,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
       });
   }
 
+
   Future<void> rechargehistory(String pgrind ,String retailerid, String fromdate, String todate, String role, String rechargenum,String status, String optname) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -1822,6 +1823,27 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                       )
                                                                       //Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
                                                                     ],
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              Visibility(
+                                                                visible: items[index]["BillDueDate"] == null ? false : true,
+                                                                child: Expanded(
+                                                                  child: Container(
+                                                                    alignment: Alignment.centerLeft,
+                                                                    child: Column(
+                                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                                      children: [
+                                                                        Text("Due Date",
+                                                                          style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
+                                                                          overflow: TextOverflow.ellipsis,softWrap: true,textAlign: TextAlign.left,),
+                                                                        SizedBox(height: 2,),
+                                                                        SelectableText(
+                                                                          items[index]["BillDueDate"].toString(),textAlign: TextAlign.right,
+                                                                        )
+                                                                        //Text(items[index]["Request_ID"].toString(),textAlign: TextAlign.right,)
+                                                                      ],
+                                                                    ),
                                                                   ),
                                                                 ),
                                                               ),

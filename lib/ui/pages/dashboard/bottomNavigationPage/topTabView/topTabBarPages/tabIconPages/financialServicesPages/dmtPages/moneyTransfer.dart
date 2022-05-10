@@ -63,10 +63,13 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
       var addinfo = data["ADDINFO"];
       var status = addinfo["statuscode"];
 
+
       if(status == "TXN"){
         var remmname = addinfo["data"]["remitter"]["name"];
         var consumelimit = addinfo["data"]["remitter"]["consumedlimit"].toString();
         var remainlimit = addinfo["data"]["remitter"]["remaininglimit"].toString();
+        var kycsts = addinfo["data"]["remitter"]["kycdone"].toString();
+        var photo = addinfo["data"]["remitter"]["Photo"].toString();
         var benificiary = addinfo["data"]["beneficiary"];
         var remid = addinfo["data"]["remitter"]["id"];
         prefs.setString('sendnum', number);
@@ -74,6 +77,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
         prefs.setString('consumelim', consumelimit);
         prefs.setString('remainlim', remainlimit);
         prefs.setString('remidd', remid);
+        prefs.setString('kycsts', kycsts);
+        prefs.setString('photo', photo);
         setState(() {
           sendernum.clear();
           onTap1 = false;

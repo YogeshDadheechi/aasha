@@ -9,6 +9,7 @@ import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 
 import '../../dashboard.dart';
+import 'dealereditcommision.dart';
 
 class DealerOperatorCommision extends StatefulWidget {
   const DealerOperatorCommision({Key key}) : super(key: key);
@@ -41,6 +42,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
   bool aepsVisible = false;
   bool panCardVisible = false;
 
+  bool btnvisibility = false;
 
   Future<void> dealerOperatorCommision(String operator) async {
     final storage = new FlutterSecureStorage();
@@ -110,8 +112,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
 
     receive = "Prepaid";
     dealerOperatorCommision(receive);
-
-
+    dealerOperatorCommisionvisibility();
   }
 
 
@@ -213,6 +214,35 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
 
   ScrollController listScroll = ScrollController();
 
+  Future<void> dealerOperatorCommisionvisibility() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/Dealer_allow_commission");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      print(data);
+      setState(() {
+        btnvisibility = data["Status"];
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
 
 
 
@@ -266,7 +296,7 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                 color: TextColor,
                 child: Column(
                   children: [
-                    receive == "Money"?
+                        receive == "Money"?
                         Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -1427,6 +1457,23 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
+
+                                Visibility(
+                                  visible: btnvisibility ? true : false,
+                                  child: Container(
+                                    padding: EdgeInsets.only(left: 10),
+                                    alignment: Alignment.centerLeft,
+                                    child: FlatButton(
+                                        color: PrimaryColor.withOpacity(0.8),
+                                        onPressed: (){
+                                          Navigator.push(
+                                            context, MaterialPageRoute(builder: (context) => Dealereditcommisonslab()),);
+                                        },
+                                        child: /*Icon(Icons.home,color: TextColor,),*/
+                                        Text("Slab Setting Retailer",style: TextStyle(color: TextColor,fontSize: 14),)
+                                    ),
+                                  ),
+                                ),
                                 Container(
                                   color: PrimaryColor.withOpacity(0.8),
                                   padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
@@ -1507,7 +1554,6 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                 ),
                               ],
                             ),
-
 
                         SizedBox(height: 10,),
 

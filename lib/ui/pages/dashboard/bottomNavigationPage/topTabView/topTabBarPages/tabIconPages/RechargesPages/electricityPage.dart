@@ -59,7 +59,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
   bool operatordilvis = false;
 
   List custparam = [];
-  String eleccode,billamnt,billduedate,customername;
+  String eleccode,billamnt,customername;
+  String billduedate = "";
   String msz ="";
   String elecopt = "Select Electricity Operator";
   String selstate = "Select Your state";
@@ -183,15 +184,6 @@ class _ElectricityPageState extends State<ElectricityPage> {
   }
 
 
-
-
-
-
-
-
-
-
-
   Future<void> statelist() async {
 
 
@@ -306,7 +298,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
         "InternetTYPE":intype,
         "Addresss":address,
         "value1":key,
-        "value2":iv
+        "value2":iv,
+        "billduedate":billduedate
       });
       final http.Response response = await http.post(
         uri,

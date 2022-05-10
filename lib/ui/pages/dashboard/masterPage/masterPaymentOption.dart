@@ -408,44 +408,32 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
         var resp = data["Status"];
-        //var msz = data["txnid"];
 
         if(resp == "Success"){
 
           if(typee == "CC"){
 
             gatwaypay("CC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => creditgatway(amount: widget.amount,creditamnt: widget.creditcharge2,creditnet: widget.creditnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "DC"){
 
-
             gatwaypay("DC");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => debitgetway(amount: widget.amount,debitamnt: widget.debitcharge2,debitnet: widget.debitnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid,)));
 
           }else if(typee == "WA"){
 
-
             gatwaypay("WA");
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => walletgetway(amount: widget.amount,walletcredi: widget.walletcharge2,walletnet: widget.walletnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
 
           }else if(typee == "NB"){
 
             gatwaypay("NB");
 
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
-
           }else if(typee == "UPI"){
 
             gatwaypay("UPI");
 
-            //Navigator.push(context, MaterialPageRoute(builder: (_) => netbankingpage(amount: widget.amount,netbnkcredit: widget.netbankingcharge2,netbnknet: widget.netbankingnet2,mercentid: Merchantid,merchkey: Merchantkey,succurl: txnsuccessUrl,failurl: txnfailureUrl,uniqid: uniqid)));
-
           }
 
         }else{
-
-
 
           var msz = data["txnid"];
 
@@ -477,7 +465,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
   Future<Null> gatwaypay(String type) async {
 
     try {
-      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile});
+      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile,'txnid':uniqid});
       print(result);
     } on PlatformException catch (e) {
       String _message = "Can't do native stuff ${e.message}.";
@@ -817,7 +805,6 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                             SizedBox(height: 20,),
                             Row(
                               children: [
-
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -866,7 +853,8 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
                                   ),
                                 ),
 
-                                Expanded(child: Container())
+                                Expanded(
+                                    child: Container())
                               ],
                             ),
                           ],

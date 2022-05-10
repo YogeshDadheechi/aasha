@@ -1188,7 +1188,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return hash.toString();
     }
 
-    private ArrayList<PayUOfferDetails> getOfferDetailsList() {
+       private ArrayList<PayUOfferDetails> getOfferDetailsList() {
         ArrayList<PayUOfferDetails> offerDetails = new ArrayList<>();
         PayUOfferDetails payUOfferDetails1 = new PayUOfferDetails();
         payUOfferDetails1.setOfferTitle("Instant discount of Rs.2");
@@ -1213,7 +1213,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return offerDetails;
     }
 
-    private ArrayList<HashMap<String, String>> getEnforcePaymentList() {
+        private ArrayList<HashMap<String, String>> getEnforcePaymentList() {
         ArrayList<HashMap<String, String>> enforceList = new ArrayList();
         HashMap<String, String> map1 = new HashMap<>();
         //For Card
@@ -1289,6 +1289,34 @@ public class MainActivity extends FlutterFragmentActivity {
             }
             /*Toast.makeText(getApplicationContext(),"Mobile Location (NW): \nLatitude: " + lat + "\nLongitude: " + lng,Toast.LENGTH_LONG).show();*/
         } else {
+
+            nwLocation = appLocationService.getLocation(LocationManager.GPS_PROVIDER);
+            System.out.println(nwLocation);
+            latt = String.valueOf(nwLocation.getLatitude());
+            lng = String.valueOf(nwLocation.getLongitude());
+            Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+            try {
+                List<android.location.Address> addresses = geocoder.getFromLocation(nwLocation.getLatitude(), nwLocation.getLongitude(), 1);
+                if(addresses != null && addresses.size() > 0 && addresses.get(0).getLocality() != null){
+                    City = addresses.get(0).getLocality();
+                    Address = addresses.get(0).getAddressLine(0);
+                    postcodee = addresses.get(0).getPostalCode();
+
+                    HashMap<String, String> hash_map = new HashMap<String, String>();
+
+                    hash_map.put("1",latt);
+                    hash_map.put("2",lng);
+                    hash_map.put("3",City);
+                    hash_map.put("4",Address);
+                    hash_map.put("5",postcodee);
+
+                    result.success(hash_map);
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
             /*showSettingsAlert("NETWORK");*/
         }
     }

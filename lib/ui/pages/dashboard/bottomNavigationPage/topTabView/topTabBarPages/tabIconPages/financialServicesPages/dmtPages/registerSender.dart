@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/AddnewBeneficary.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/Kycaadhar.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/numberRegister.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,9 +35,12 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
   String sendname = "";
   String consumelimit = "";
   String remainlimit = "";
+  String kycstatus = "";
   List benificiarylist = [];
   var benelist,mode;
   var remid, benefid;
+  Uint8List image;
+  String usphoto;
 
   TextEditingController editsennumber = TextEditingController();
   ScrollController scollable = new ScrollController();
@@ -93,7 +99,6 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       throw Exception('Failed to load themes');
     }
   }
-
   void getnum() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -103,12 +108,37 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       remid  = prefs.getString("remidd");
       consumelimit = prefs.getString("consumelim");
       remainlimit = prefs.getString("remainlim");
+      var kystus = prefs.getString("kycsts");
+      usphoto = prefs.getString("photo");
 
+      if(kystus == "true"){
+
+        setState(() {
+          kycstatus = "Done";
+        });
+      }else{
+
+        setState(() {
+          kycstatus = "Not Done";
+        });
+      }
+
+      if(usphoto != ""){
+
+        setState(() {
+          image = base64.decode(usphoto);
+        });
+      }else{
+        
+        setState(() {
+          usphoto = null;
+        });
+        
+      }
 
       remeterdetails(sendnum);
     });
   }
-
   Future<void> checksendernumber(String number) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -127,12 +157,10 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       },
     ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
       });
@@ -150,12 +178,15 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
         var remmname = addinfo["data"]["remitter"]["name"];
         var consumelimit =
         addinfo["data"]["remitter"]["consumedlimit"].toString();
-        var remainlimit =
-        addinfo["data"]["remitter"]["remaininglimit"].toString();
+        var remainlimit = addinfo["data"]["remitter"]["remaininglimit"].toString();
+        var kycsts = addinfo["data"]["remitter"]["kycdone"].toString();
+        var photo = addinfo["data"]["remitter"]["Photo"].toString();
         prefs.setString('sendnum', number);
         prefs.setString('sendname', remmname);
         prefs.setString('consumelim', consumelimit);
         prefs.setString('remainlim', remainlimit);
+        prefs.setString('kycsts', kycsts);
+        prefs.setString('photo', photo);
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
@@ -175,7 +206,6 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
       throw Exception('Failed to load themes');
     }
   }
-
   Future<void> deletebeneficiary(String number, String ifsc, String remid, String benid) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -271,12 +301,71 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
             remid: remid,
             mode: mode,
             uniqueid: unqid,
+            kycsts: kycstatus,
           ),
       ),);
 
     } else {
       throw Exception('Failed to load data from internet');
     }
+  }
+
+  void showimage(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        useSafeArea: true,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                //contentPadding: EdgeInsets.only(left: 5,right: 5),
+                title:Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color:PrimaryColor,
+                        padding: EdgeInsets.only(top: 8,),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Text("User Image",
+                                  style: TextStyle(color: TextColor,fontSize: 20),
+                                  textAlign: TextAlign.start,
+                                ),
+                              ),
+                              IconButton(
+                                  onPressed: (){
+                                    Navigator.of(context).pop();
+                                  },
+                                  icon: Icon(Icons.close,color: Colors.white,))
+                            ],
+                          ),
+
+                        ),
+                      ),
+
+                    ],
+                  ),
+                ),
+                content: Container(
+                  height: 200,
+                  width: 200,
+                  child: image != null ? Image.memory(image,fit: BoxFit.fill,) : Text("")
+              ),
+
+              ),
+            );
+          });
+        });
+
   }
 
   @override
@@ -303,20 +392,34 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Container(
-                              decoration: BoxDecoration(
-                                border:
+                              decoration: BoxDecoration(border:
                                 Border.all(width: 1, color: PrimaryColor),
                                 color: PrimaryColor.withOpacity(0.5),
-                                borderRadius: BorderRadius.only(
-                                  bottomRight: Radius.circular(2),
-                                  bottomLeft: Radius.circular(2),
+                                borderRadius: BorderRadius.only(bottomRight: Radius.circular(2), bottomLeft: Radius.circular(2),
                                 ),
                               ),
                               child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  Visibility(
+                                    visible: usphoto == null ? false : true,
+                                    child: GestureDetector(
+                                      onTap: (){
+                                        showimage();
+                                      },
+                                      child: Container(
+                                        height: 50,
+                                        width: 50,
+                                        padding: EdgeInsets.all(2),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(50),
+                                          child:image != null ? Image.memory(image,fit: BoxFit.fill,) : Text("")
+                                        ),
+
+                                      ),
+                                    ),
+                                  ),
                                   Expanded(
                                     child: Container(
                                       alignment: Alignment.centerLeft,
@@ -346,9 +449,12 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 Text(getTranslated(context, 'Hi'),
                                                   style: TextStyle(
                                                       color: SecondaryColor,
-                                                      fontSize: 14,fontWeight: FontWeight.bold),
+                                                      fontSize: 12,fontWeight: FontWeight.bold),
                                                 )
                                               ],
+                                            ),
+                                            SizedBox(
+                                              height: 3,
                                             ),
                                             Container(
                                               width: 160,
@@ -356,7 +462,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 sendname,
                                                 style: TextStyle(
                                                     color: TextColor,
-                                                    fontSize: 16),
+                                                    fontSize: 15),
                                                 overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
@@ -384,18 +490,20 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                               bottom: 0,
                                             ),
                                             child: Column(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.end,
+                                              mainAxisAlignment: MainAxisAlignment.end,
                                               children: [
                                                 Text(getTranslated(context, 'Monthly Limit'),
                                                   style: TextStyle(
                                                       color: colorWhite,
                                                       fontSize: 9),
                                                 ),
+                                                SizedBox(
+                                                  height: 3,
+                                                ),
                                                 Text(consumelimit,
                                                     style: TextStyle(
                                                         color: colorWhite,
-                                                        fontSize: 18))
+                                                        fontSize: 16))
                                               ],
                                             ),
                                           ),
@@ -422,10 +530,13 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                       color: colorWhite,
                                                       fontSize: 9),
                                                 ),
+                                                SizedBox(
+                                                  height: 3,
+                                                ),
                                                 Text(remainlimit,
                                                     style: TextStyle(
                                                         color: colorWhite,
-                                                        fontSize: 18))
+                                                        fontSize: 16))
                                               ],
                                             ),
                                           ),
@@ -447,8 +558,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                       MainAxisAlignment.center,
                                       children: [
                                         Expanded(
-                                          child: editText
-                                              ? Container(
+                                          child: editText ? Container(
                                             color: PrimaryColor,
                                             child: TextFormField(
                                               maxLength: 10,
@@ -586,12 +696,16 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 right: 0,
                                                 top: 1,
                                                 bottom: 1),
-                                               color: PrimaryColor,
+                                               decoration: BoxDecoration(
+                                                   color: PrimaryColor,
+                                                 border: Border.all(
+                                                   color: kycstatus == "Done" ? Colors.green : Colors.red
+                                                 )
+                                               ),
                                                child: Row(
                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                children: [
-                                                Expanded(
-                                                    child: Text(
+                                                Expanded(child: Text(
                                                       sendnum,
                                                       style: TextStyle(
                                                           color: TextColor,
@@ -648,6 +762,47 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                         SizedBox(
                                           width: 8,
                                         ),
+                                        Visibility(
+                                          visible: kycstatus == "Done" ? false : true,
+                                          child: Container(
+                                              margin: EdgeInsets.only(right: 5),
+                                              color: SecondaryColor,
+                                              child: TextButton(
+                                                style: ButtonStyle(
+                                                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                                    RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.zero,
+                                                        side: BorderSide(
+                                                            width: 0,
+                                                            color: Colors.transparent)),
+                                                  ),
+                                                  padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                                ),
+                                                child: Visibility(
+                                                  maintainSize: false,
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    children: [
+                                                      Text("ADD KYC",
+                                                        style: TextStyle(
+                                                            fontSize: 14,
+                                                            fontWeight: FontWeight.bold,
+                                                            color: Colors.white),
+                                                      ),
+                                                      Text("Upgrade Limit",
+                                                        style: TextStyle(
+                                                            fontSize: 9,
+                                                            color: TextColor),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                onPressed: () {
+                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => Aadharkyc(sendernum: sendnum,)));
+
+                                                },
+                                              )),
+                                        ),
                                         Container(
                                             color: SecondaryColor,
                                             child: TextButton(
@@ -700,6 +855,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                                                 );
                                               },
                                             )),
+
                                       ],
                                     ),
                                   ),
@@ -714,15 +870,35 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                       ),
                     ),
                     content: benificiarylist.length == 0 ? Container(
-                      margin: EdgeInsets.only(top: 50),
-                      child: Center(child: CircularProgressIndicator(
-                        valueColor:
-                        AlwaysStoppedAnimation<Color>(
-                            SecondaryColor),
-                        strokeWidth: 2,
-                      )),
-                    ) :
-                    Container(
+                      margin: EdgeInsets.only(top: 200,left: 10,right: 10),
+                      child: Center(
+                        child: AnimatedTextKit(
+                          isRepeatingAnimation: false,
+                          animatedTexts: [
+
+                            TypewriterAnimatedText(
+                              '-----',
+                              textStyle: const TextStyle(
+                                fontSize: 52.0,
+                                color: SecondaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              cursor: "",
+                              speed: const Duration(milliseconds: 1000),
+                            ),
+                            TypewriterAnimatedText(
+                              'No Data Found!',
+                              textStyle: const TextStyle(
+                                fontSize: 32.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              speed: const Duration(milliseconds: 1),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    ) : Container(
                         margin:EdgeInsets.only(top: 10),
                         child: ListView.builder(
                             padding: EdgeInsets.all(0),

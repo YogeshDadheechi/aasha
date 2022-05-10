@@ -469,9 +469,7 @@ class _UpimainpageState extends State<Upimainpage> {
           key: ObjectKey(it.upiApplication),
           child: InkWell(
             onTap:() async {
-
               await _onTap(it);
-
             },
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -522,7 +520,6 @@ class _UpimainpageState extends State<Upimainpage> {
     final encrypted8 =encrypter.encrypt(pin, iv: iv);
     final encrypted9 =encrypter.encrypt(intype, iv: iv);
     final encrypted10 =encrypter.encrypt(address, iv: iv);
-
 
 
     String trnstpee = encrypted1.base64;

@@ -158,6 +158,7 @@ class _UpimainpageState extends State<Upimainpage> {
     try{
 
       var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Insert_TXN", {
+        "type":"retailer",
         "amount": amnt,
         "refid":trnsid,
         "Devicetoken": model,

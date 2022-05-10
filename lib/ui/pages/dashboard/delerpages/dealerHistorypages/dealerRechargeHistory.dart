@@ -36,6 +36,13 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
   List originalItems = [];
   List items = [];
 
+  String retailerName = "Select Retailer Name";
+  String retailerId = "";
+  String retailerFirm = "";
+  String retailerAmount = "";
+  String trasactionId = "";
+  String retailerCredit = "";
+
   int id = 1;
   bool idpr = false;
   String statuss = "ALL";
@@ -50,6 +57,235 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
  DateTime selectedDate2 = DateTime.now();
 
   TextEditingController _rechanumber = TextEditingController();
+
+  List retailer = [];
+  TextEditingController _textController = TextEditingController();
+  ScrollController listSlide = ScrollController();
+
+
+  Future<void> retailerList() async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+
+
+      setState(() {
+        retailer = dataa1;
+
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+
+  void retailerListdialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.all(0),
+                contentPadding: EdgeInsets.only(left: 10,right: 10),
+                title: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        color:PrimaryColor,
+                        padding: EdgeInsets.only(top: 8,),
+                        child: Container(
+                          margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                          color: PrimaryColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Text(getTranslated(context, 'Select Retailer'),
+                                  style: TextStyle(color: TextColor,fontSize: 20),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(top: 8,bottom: 8,left: 10,right: 10),
+                        color: PrimaryColor.withOpacity(0.9),
+                        child: TextField(
+                          onChanged: (value) {
+                            setStatee(() {
+
+                            });
+                          },
+                          controller: _textController,
+                          decoration: InputDecoration(
+                            labelText:getTranslated(context, 'Search'),
+                            hintText:getTranslated(context, 'Search'),
+                            labelStyle: TextStyle(color: TextColor),
+                            hintStyle: TextStyle(color: TextColor),
+                            contentPadding: EdgeInsets.only(left: 25),
+                            suffixIcon:Icon(Icons.search,color: TextColor,) ,
+                            border: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: TextColor)
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: TextColor)
+                            ),
+                            focusedBorder:  OutlineInputBorder(
+                                gapPadding: 1,
+                                borderRadius: BorderRadius.circular(50),
+                                borderSide: BorderSide(width: 1,color: TextColor)
+                            ),
+                          ),
+                          style: TextStyle(color: TextColor,fontSize: 20),
+                          cursorColor: TextColor,
+                          cursorHeight: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                content: Container(// Change as per your requirement
+                    width: MediaQuery.of(context).size.width,
+                    child: SingleChildScrollView(
+                      child: Container(
+                        child: ListView.builder(
+                          padding: EdgeInsets.all(0),
+                          shrinkWrap: true,
+                          controller: listSlide,
+                          itemCount: retailer.length,
+                          itemBuilder: (context,  index) {
+                            if (_textController.text.isEmpty) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: TextButton(
+                                      style: ButtonStyle(
+                                        overlayColor: MaterialStateProperty.all(Colors.transparent) ,
+                                        shadowColor: MaterialStateProperty.all(Colors.transparent),
+                                        backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
+                                        padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                      ),
+                                      onPressed: (){
+
+                                        setState(() {
+
+                                          retailerName = retailer[index]["Name"];
+                                          retailerId  =  retailer[index]["UserID"];
+                                          retailerFirm = retailer[index]["firmName"];
+
+
+                                        });
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.only(top: 5),
+                                        alignment: Alignment.centerLeft,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(getTranslated(context, 'Name') + ":" +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Text( getTranslated(context, 'FirmName') +" : " +retailer[index]["firmName"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                            Container(margin: EdgeInsets.only(top: 5),height: 1,color: PrimaryColor,)
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            } else if (retailer[index]["Name"]
+                                .toLowerCase()
+                                .contains(_textController.text) || retailer[index]["Name"]
+                                .toUpperCase()
+                                .contains(_textController.text)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: TextButton(
+                                          style: ButtonStyle(
+                                            padding: MaterialStateProperty.all(EdgeInsets.all(0)),
+                                          ),
+                                          onPressed: (){
+
+                                            setState(() {
+
+                                              retailerName = retailer[index]["Name"];
+                                              retailerId  =  retailer[index]["UserID"];
+                                              retailerFirm = retailer[index]["firmName"];
+
+
+                                            });
+                                            _textController.clear();
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(getTranslated(context, 'Name') +retailer[index]["Name"].toString().toUpperCase(),textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+                                                Text(getTranslated(context, 'FirmName') +retailer[index]["firmName"].toString().toUpperCase() ,textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor),),
+
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(height: 1,color: PrimaryColor,margin: EdgeInsets.only(top: 0,bottom: 0),)
+                                ],
+                              );
+                            } else {
+                              return Container(
+                              );
+                            }
+
+                          },
+                        ),),
+                    )
+                ),
+              ),
+            );
+          });
+        });
+
+  }
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
@@ -260,6 +496,8 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
     // TODO: implement initState
     super.initState();
 
+    retailerList();
+
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
     toDate = "${selectedDate.toLocal()}".split(' ')[0];
 
@@ -410,35 +648,14 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                               Container(
                                 color: PrimaryColor.withOpacity(0.8),
                                 padding: EdgeInsets.only(top: 5,bottom: 5),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                child: Column(
                                   children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
 
-                                    Visibility(
-                                      visible: downiconvis,
-                                      child: Container(
-                                          width: 40,
-                                          height: 40,
-                                          decoration: BoxDecoration(
-                                              border: Border.all(width: 2,color: SecondaryColor),
-                                              borderRadius: BorderRadius.circular(3)
-                                          ),
-                                          margin: EdgeInsets.only(left: 6),
-                                          child: TextButton(
-
-                                            onPressed: (){
-                                              setState(() {
-                                                filtervisi = true;
-                                                upiconvis = true;
-                                                downiconvis = false;
-                                              });
-
-                                            },
-                                            child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
-                                          )
-                                      ),
-                                      replacement:Visibility(
-                                          visible: upiconvis,
+                                        Visibility(
+                                          visible: downiconvis,
                                           child: Container(
                                               width: 40,
                                               height: 40,
@@ -448,148 +665,205 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                               ),
                                               margin: EdgeInsets.only(left: 6),
                                               child: TextButton(
-                                                  onPressed: (){
 
-                                                    setState(() {
-                                                      filtervisi = false;
-                                                      upiconvis = false;
-                                                      _rechanumber.clear();
-                                                      statuss = "ALL";
-                                                      downiconvis = true;
-                                                    });
+                                                onPressed: (){
+                                                  setState(() {
+                                                    filtervisi = true;
+                                                    upiconvis = true;
+                                                    downiconvis = false;
+                                                  });
 
-
-
-                                                  },
-                                                  child:Transform.rotate(
-                                                    angle:3.15,
-                                                    child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
-                                                  )
-                                                /*Image.asset(
-                                                'assets/pngImages/upicon2.png',
-                                                color: TextColor,),*/
+                                                },
+                                                child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
                                               )
-                                          )),
-                                    ),
-                                    Container(
-                                      decoration: BoxDecoration(
-
-                                          borderRadius: BorderRadius.circular(3),
-                                          border: Border.all(
-                                            color: TextColor,
-                                          )
-                                      ),
-                                      margin: EdgeInsets.only(left: 8,right: 5),
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
-                                            ),
-                                            GestureDetector(
-                                              onTap: (){
-                                                _selectDate2(context);
-                                              },
-                                              child:Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    getTranslated(context, 'From Date'),
-                                                    style: TextStyle(
-                                                        fontSize: 10, color: TextColor),
-                                                  ),
-                                                  Text(
-                                                    "${selectedDate2.toLocal()}".split(' ')[0],
-                                                    style: TextStyle(
-                                                        fontSize: 14, color: TextColor),
-
-                                                  ),
-                                                ],
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(left: 5,right: 5),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(3),
-                                          border: Border.all(
-                                            color: TextColor,
-                                          )
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.all(4.0),
-                                              child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
-                                            ),
-                                            GestureDetector(
-                                              onTap: (){
-                                                _selectDate(context);
-                                              },
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    getTranslated(context, 'To Date'),
-                                                    style: TextStyle(
-                                                        fontSize: 10, color: TextColor),
-                                                  ),
-                                                  Text(
-                                                    "${selectedDate.toLocal()}".split(' ')[0],
-                                                    style: TextStyle(
-                                                        fontSize: 14, color: TextColor),
-
-                                                  ),
-                                                ],
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(right: 5,left: 0),
-                                      height: 40,
-                                      width: 50,
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(3),
-                                          border: Border.all(
-                                            color: SecondaryColor,
                                           ),
-                                          color: SecondaryColor
-                                      ),
-                                      alignment: Alignment.center,
-                                      child:IconButton(
-                                        icon: Icon(
-                                          Icons.search,
+                                          replacement:Visibility(
+                                              visible: upiconvis,
+                                              child: Container(
+                                                  width: 40,
+                                                  height: 40,
+                                                  decoration: BoxDecoration(
+                                                      border: Border.all(width: 2,color: SecondaryColor),
+                                                      borderRadius: BorderRadius.circular(3)
+                                                  ),
+                                                  margin: EdgeInsets.only(left: 6),
+                                                  child: TextButton(
+                                                      onPressed: (){
+
+                                                        setState(() {
+                                                          filtervisi = false;
+                                                          upiconvis = false;
+                                                          _rechanumber.clear();
+                                                          statuss = "ALL";
+                                                          downiconvis = true;
+                                                        });
+
+
+
+                                                      },
+                                                      child:Transform.rotate(
+                                                        angle:3.15,
+                                                        child: Image.asset('assets/pngImages/downicon2.png',color: SecondaryColor,width: 30,),
+                                                      )
+                                                    /*Image.asset(
+                                                    'assets/pngImages/upicon2.png',
+                                                    color: TextColor,),*/
+                                                  )
+                                              )),
                                         ),
-                                        iconSize: 25,
-                                        color: TextColor,
-                                        splashColor: Colors.purple,
-                                        onPressed: () async{
+                                        Container(
+                                          decoration: BoxDecoration(
 
-                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                              borderRadius: BorderRadius.circular(3),
+                                              border: Border.all(
+                                                color: TextColor,
+                                              )
+                                          ),
+                                          margin: EdgeInsets.only(left: 8,right: 5),
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(4.0),
+                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: (){
+                                                    _selectDate2(context);
+                                                  },
+                                                  child:Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        getTranslated(context, 'From Date'),
+                                                        style: TextStyle(
+                                                            fontSize: 10, color: TextColor),
+                                                      ),
+                                                      Text(
+                                                        "${selectedDate2.toLocal()}".split(' ')[0],
+                                                        style: TextStyle(
+                                                            fontSize: 14, color: TextColor),
 
-                                          originalItems.clear();
-                                          items.clear();
-                                          dealerRechargeHistory(pageIndex.toString(),userid, frmDate, toDate, "Dealer", _rechanumber.text, statuss, "ALL");
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        Container(
+                                          margin: EdgeInsets.only(left: 5,right: 5),
+                                          decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(3),
+                                              border: Border.all(
+                                                color: TextColor,
+                                              )
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(top: 2,left: 3,right: 8,bottom: 2),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(4.0),
+                                                  child: Icon(Icons.calendar_today_outlined,size: 25,color: TextColor,),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: (){
+                                                    _selectDate(context);
+                                                  },
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        getTranslated(context, 'To Date'),
+                                                        style: TextStyle(
+                                                            fontSize: 10, color: TextColor),
+                                                      ),
+                                                      Text(
+                                                        "${selectedDate.toLocal()}".split(' ')[0],
+                                                        style: TextStyle(
+                                                            fontSize: 14, color: TextColor),
+
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        Container(
+                                          margin: EdgeInsets.only(right: 5,left: 0),
+                                          height: 40,
+                                          width: 50,
+                                          decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(3),
+                                              border: Border.all(
+                                                color: SecondaryColor,
+                                              ),
+                                              color: SecondaryColor
+                                          ),
+                                          alignment: Alignment.center,
+                                          child:IconButton(
+                                            icon: Icon(
+                                              Icons.search,
+                                            ),
+                                            iconSize: 25,
+                                            color: TextColor,
+                                            splashColor: Colors.purple,
+                                            onPressed: () async{
+
+                                              frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                              toDate = "${selectedDate.toLocal()}".split(' ')[0];
+
+                                              originalItems.clear();
+                                              items.clear();
+                                              dealerRechargeHistory(pageIndex.toString(),retailerId, frmDate, toDate, "Dealer", _rechanumber.text, statuss, "ALL");
 
 
-                                        },
-                                      ),
+                                            },
+                                          ),
 
+                                        ),
+
+                                        SizedBox(height: 5,)
+                                      ],
                                     ),
-                                    SizedBox(height: 5,)
+                                    Row(
+                                      children: [
+                                        Container(
+                                          height: 45,
+                                          color: Colors.transparent,
+                                          margin: EdgeInsets.all(10),
+                                          child: OutlineButton(
+                                            shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                                            splashColor: Colors.transparent,
+                                            hoverColor: Colors.transparent,
+                                            clipBehavior: Clip.none,
+                                            autofocus: false,
+                                            color:Colors.transparent ,
+                                            highlightColor:Colors.transparent ,
+                                            highlightedBorderColor: TextColor,
+                                            focusColor: TextColor,
+                                            borderSide: BorderSide(width: 1,color: TextColor,),
+                                            onPressed: retailerListdialog,
+                                            child: Container(
+                                              width: 320,
+                                              child: Row(
+                                                children: [
+                                                  Expanded(child: Text(retailerName,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
+                                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
                                   ],
                                 ),
                               ),

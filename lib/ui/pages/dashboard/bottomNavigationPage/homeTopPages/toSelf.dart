@@ -76,6 +76,12 @@ class _ToSelfState extends State<ToSelf> {
   String bankacc = "";
   String bankifse = "";
 
+  List walletUnloadList = [];
+
+  String walletunloadBank = "Select Bank";
+  String bankAccountNo = "Select Acc No.";
+  String bankIfscCode = "Select IFSC";
+
   Future<void> allBalanceShow() async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -121,6 +127,85 @@ class _ToSelfState extends State<ToSelf> {
     retailerBankDetails();
   }
 
+
+  void retailerwalletbankdialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.all(0),
+              contentPadding: EdgeInsets.only(left: 10, right: 10),
+              title: Container(
+                margin: EdgeInsets.only(bottom: 8),
+                padding:
+                EdgeInsets.only(top: 15, bottom: 15, left: 10, right: 10),
+                color: PrimaryColor,
+                child: Text("Select Bank/Acc No.",
+                  style: TextStyle(color: TextColor, fontSize: 22),
+                ),
+              ),
+              content: Container(
+                // Change as per your requirement
+                width: MediaQuery.of(context).size.width,
+                child: ListView.builder(
+                  padding: EdgeInsets.all(0),
+                  shrinkWrap: true,
+                  itemCount: walletUnloadList.length,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      visualDensity: VisualDensity(vertical: 0, horizontal: 0),
+                      isThreeLine: false,
+                      contentPadding: EdgeInsets.all(0),
+                      minVerticalPadding: 2,
+                      horizontalTitleGap: 0,
+                      onTap: () {
+
+                        setState(() {
+                          walletunloadBank = walletUnloadList[index]["Bank_Name"];
+                          bankAccountNo = walletUnloadList[index]["BankAccountNo"].toString();
+                          bankIfscCode = walletUnloadList[index]["IFSC_CODE"].toString();
+
+
+                        });
+
+                        Navigator.of(context).pop();
+                      },
+                      title: Container(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text("Bank Name : " +
+                              walletUnloadList[index]["Bank_Name"],
+                              textAlign: TextAlign.left,
+                            ),
+                            Text("Acc No :"+
+                              walletUnloadList[index]["BankAccountNo"],
+                              textAlign: TextAlign.left,
+                            ),
+                            Container(
+                              height: 1,
+                              color: PrimaryColor,
+                              margin: EdgeInsets.only(top: 8, bottom: 0),
+                            )
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        });
+  }
+
+
   Future<void> retailerBankDetails() async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -160,15 +245,21 @@ class _ToSelfState extends State<ToSelf> {
 
       var dataa4 = dataa2["data"];
 
-      bankname = dataa4["bankname"].toString();
-      bankacc = dataa4["accno"].toString();
-      bankifse = dataa4["bankifsccode"].toString();
-
       setState(() {
+        walletUnloadList = dataa4;
+
+
+      });
+
+     /* bankname = dataa4["bankname"].toString();
+      bankacc = dataa4["accno"].toString();
+      bankifse = dataa4["bankifsccode"].toString();*/
+
+      /*setState(() {
         bankname == null ? "" :bankname;
         bankacc == null ? "" : bankacc;
         bankifse == null ? "" : bankifse;
-      });
+      });*/
 
 
     } else {
@@ -331,7 +422,7 @@ class _ToSelfState extends State<ToSelf> {
     }
   }
 
-  Future<void> walletTransitionId(String amountChek, String amountType) async {
+  Future<void> walletTransitionId(String amountChek, String amountType, String accNo) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
@@ -341,6 +432,7 @@ class _ToSelfState extends State<ToSelf> {
         "/WalletUnload/api/data/GenerateWalletTransectiongenerateid", {
           "Amount": amountChek,
           "Type": amountType,
+          "AccountNo":accNo,
         });
     final http.Response response = await http.post(
       uri,
@@ -361,7 +453,7 @@ class _ToSelfState extends State<ToSelf> {
         transid;
 
         walletUnload(
-            amountController.text, btnTextChange, transid, pinController.text);
+            amountController.text, btnTextChange, transid, pinController.text,bankAccountNo);
       });
     } else {
       throw Exception('Failed to load data from internet');
@@ -551,7 +643,7 @@ class _ToSelfState extends State<ToSelf> {
                           children: [
 
                             SizedBox(
-                              height: 8,
+                              height: 10,
                             ),
                             Visibility(
                               child: Container(
@@ -574,7 +666,7 @@ class _ToSelfState extends State<ToSelf> {
                                           )
                                         ],
                                       ),
-                                      child:bankname.length <1? DoteLoader(): Container(
+                                      child:walletUnloadList.length <1? DoteLoader(): Container(
                                         margin: EdgeInsets.only(
                                             left: 0.5,
                                             right: 0.5,
@@ -592,16 +684,16 @@ class _ToSelfState extends State<ToSelf> {
                                             children: [
                                               CustomerInfo(
                                                 firstText:getTranslated(context, 'Bank name'),
-                                                secondText: bankname == null ? "": bankname,
+                                                secondText: walletunloadBank == null ? "": walletunloadBank,
 
                                               ),
                                               CustomerInfo(
                                                 firstText:getTranslated(context, 'Account Number'),
-                                                secondText: bankacc == null ? "": bankacc,
+                                                secondText: bankAccountNo == null ? "": bankAccountNo,
                                               ),
                                               CustomerInfo(
                                                 firstText:getTranslated(context, 'IFSC Code'),
-                                                secondText: bankifse == null ? "" : bankifse,
+                                                secondText: bankIfscCode == null ? "" : bankIfscCode,
                                               ),
                                             ],
                                           ),
@@ -721,6 +813,42 @@ class _ToSelfState extends State<ToSelf> {
                               height: 10,
                             ),
                             Container(
+                              margin: EdgeInsets.only(left: 10,right: 10,top: 20,),
+                              child: OutlineButton(
+                                shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                                splashColor: Colors.transparent,
+                                hoverColor: Colors.transparent,
+                                clipBehavior: Clip.none,
+                                autofocus: false,
+                                color:Colors.transparent ,
+                                highlightColor:Colors.transparent ,
+                                highlightedBorderColor: PrimaryColor,
+                                focusColor:PrimaryColor ,
+                                padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                                borderSide: BorderSide(width: 1,color: PrimaryColor),
+                                onPressed: retailerwalletbankdialog,
+                                child: Container(
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child:
+                                        Text(bankAccountNo,
+                                          overflow:TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                          softWrap: true,
+                                          style: TextStyle(color: PrimaryColor,fontWeight:FontWeight.normal, fontSize: 18,),
+                                        ),
+                                      ),
+                                      SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Container(
                               decoration: BoxDecoration(
                                 borderRadius: const BorderRadius.all(
                                   const Radius.circular(10.0),
@@ -755,7 +883,7 @@ class _ToSelfState extends State<ToSelf> {
                                             setState(() {
                                               _isloading = true;
                                             });
-                                            walletTransitionId(amountController.text, btnTextChange);
+                                            walletTransitionId(amountController.text, btnTextChange,bankAccountNo);
                                           },
                                           child:_isloading ? Center(
                                             child: SizedBox(
@@ -920,7 +1048,7 @@ class _ToSelfState extends State<ToSelf> {
     );
   }
 
-  Future<void> walletUnload(String amount, String type, String id, String pin) async {
+  Future<void> walletUnload(String amount, String type, String id, String pin , String bankAccNo) async {
       final storage = new FlutterSecureStorage();
       var token = await storage.read(key: "accessToken");
 
@@ -930,6 +1058,7 @@ class _ToSelfState extends State<ToSelf> {
           "Type": type,
           "transid": id,
           "dmtpin": pin,
+            "BankAccountNo" :bankAccountNo,
         });
     final http.Response response = await http.post(
       uri,

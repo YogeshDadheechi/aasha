@@ -15,6 +15,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/reque
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerReuqestToMaster.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerrequestToAdmin.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerUpiPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -67,6 +68,14 @@ String text = "";
 class _DealerPaymentOptionState extends State<DealerPaymentOption> {
 
 
+  String upiid = "";
+  String minamnt = "1";
+  String maxamnt = "10";
+  String  name1 = "";
+  String mobile1 = "";
+  String email1  = "";
+
+
   var selfupistatus;
   var statuss,marsalt;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl,mrchname,merchemail,merchmobile;
@@ -75,6 +84,224 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
   var uuid = Uuid();
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+
+  Future<void> Upistatus() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Status"];
+
+      if(status == "Y"){
+
+        upiuserdetails();
+
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(status,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> chkUpistatus() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      setState(() {
+        selfupistatus = data["Status"];
+      });
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> upiuserdetails() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["Status"].toString();
+      var msz = data["Message"];
+
+      if(status == "true"){
+
+        upiid = data["VPAID"].toString();
+        minamnt = data["Minamount"].toString();
+        maxamnt = data["Maxamount"].toString();
+
+
+        double amount = double.parse(widget.amount);
+        double min = double.parse(minamnt);
+        double maxx = double.parse(maxamnt);
+
+        if(amount >= min && amount <= maxx){
+
+          Navigator.push(context, MaterialPageRoute(builder: (_) => DealerUpiMainPage(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,)));
+
+
+        }else{
+
+          final snackBar = SnackBar(
+            content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+        }
+
+
+      }else {
+
+        final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Container(
+              child: Text(msz+" !!",style: TextStyle(color: Colors.yellow,),textAlign:TextAlign.center ,),
+            )
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      }
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  /*Future<void> upitrncheck() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPITRANSFERChekStatuss");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      statuss = data["ShowQR"];
+      var msz = data["msg"];
+
+      if(statuss == "PRICEBASE"){
+
+        var min = msz["minmium"].toString();
+        var max = msz["maximium"].toString();
+
+        Navigator.push(context, MaterialPageRoute(builder: (_) => Qrwithamnt(minamnt: min,maxamnt: max,status: statuss,) ));
+
+      }else{
+
+        Qrcodestatus("1");
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }*/
+
+
 
 
   Future<void> gatewaytype(String type) async {
@@ -339,6 +566,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
+    chkUpistatus();
   }
 
   @override
@@ -809,7 +1037,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
                         check3? gatewaytype("DC"):
                         check5? gatewaytype("WA"):
                         check4? gatewaytype("NB"):
-                        check?  gatewaytype("UPI"):
+                        check?  selfupistatus == "Y" ? Upistatus():gatewaytype("UPI"):
                         Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                           distributeramount: widget.amount,
                         )));

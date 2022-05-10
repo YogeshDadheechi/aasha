@@ -10,6 +10,8 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -24,17 +26,11 @@ class ManageAccounts extends StatefulWidget {
   _ManageAccountsState createState() => _ManageAccountsState();
 }
 
-TextEditingController controller = TextEditingController();
-TextEditingController controller1 = TextEditingController();
-TextEditingController controller2 = TextEditingController();
-TextEditingController controller3 = TextEditingController();
-TextEditingController controller4 = TextEditingController();
-TextEditingController controller5 = TextEditingController();
 
 ScrollController scrollController = ScrollController();
 class _ManageAccountsState extends State<ManageAccounts> {
 
-  bool visibleInput = false;
+  //bool visibleInput = false;
   bool visibleText = true;
   bool buttonVisible = false;
   List Banklist = [];
@@ -43,6 +39,33 @@ class _ManageAccountsState extends State<ManageAccounts> {
   bool btnclick = false;
   bool _isloading = false;
   bool _validate = false;
+
+
+  List retailerAccountList = [];
+
+  String accountId = "";
+  String walletId = "";
+
+  bool editVisible = false;
+  bool savebtn = false;
+  bool addbtn = true;
+  bool circularVisibale  = false;
+
+
+  TextEditingController bankNameController = TextEditingController();
+  TextEditingController ifscCodeController = TextEditingController();
+  TextEditingController accHoldernameController = TextEditingController();
+  TextEditingController accNumberController = TextEditingController();
+  TextEditingController branchController = TextEditingController();
+
+
+  TextEditingController bankNameController1 = TextEditingController();
+  TextEditingController ifscCodeController1 = TextEditingController();
+  TextEditingController accHoldernameController1 = TextEditingController();
+  TextEditingController accNumberController1 = TextEditingController();
+  TextEditingController branchController1 = TextEditingController();
+
+
 
 
   String modelname = "";
@@ -68,139 +91,141 @@ class _ManageAccountsState extends State<ManageAccounts> {
   String idNumber = "";
 
   bool checkVisible  = false;
-  bool checkdetails = true;
+  //bool checkdetails = true;
 
   String roll1 = "Retailer";
-
 
   void uploaddialog() {
     showDialog(
 
         context: context,
         builder: (BuildContext context) {
-          return Container(
-            color: Colors.black.withOpacity(0.8),
-            alignment: Alignment.topLeft,
-            child: AlertDialog(
-              insetPadding: EdgeInsets.only(bottom: 0),
-              buttonPadding: EdgeInsets.all(0),
-              titlePadding: EdgeInsets.only(left: 0, right: 0,top: 0),
-              contentPadding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 15,),
-              title: Container(
-                color: PrimaryColor.withOpacity(0.8),
-                padding: EdgeInsets.only(top: 7,bottom: 7,left: 10,right: 10,),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
-                        Container(width: MediaQuery.of(context).size.width/1.6,child: Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: TextColor,),overflow: TextOverflow.ellipsis,)),
-                      ],
-                    ),
-                    Container(
-                      alignment: Alignment.center,
-                      height: 25,
-                      width: 25,
-                      child: FlatButton(
-                        color: PrimaryColor.withOpacity(0.8),
-                        shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
-                          borderRadius: new BorderRadius.circular(50),),
-                        padding: EdgeInsets.all(0),
-                        onPressed: () => Navigator.of(context).pop(),
-                        child:Icon(Icons.clear,color: TextColor,size: 22,),
+          return WillPopScope(
+            onWillPop: () async => false,
+            child: Container(
+              color: Colors.black.withOpacity(0.8),
+              alignment: Alignment.topLeft,
+              child: AlertDialog(
+                insetPadding: EdgeInsets.only(bottom: 0),
+                buttonPadding: EdgeInsets.all(0),
+                titlePadding: EdgeInsets.only(left: 0, right: 0,top: 0),
+                contentPadding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 15,),
+                title: Container(
+                  color: PrimaryColor.withOpacity(0.8),
+                  padding: EdgeInsets.only(top: 7,bottom: 7,left: 10,right: 10,),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
+                          Container(width: MediaQuery.of(context).size.width/1.6,child: Text(getTranslated(context, 'upload Cancel Check') , style: TextStyle(fontSize: 18,color: TextColor,),overflow: TextOverflow.ellipsis,)),
+                        ],
                       ),
-                    ),
+                      // Container(
+                      //   alignment: Alignment.center,
+                      //   height: 25,
+                      //   width: 25,
+                      //   child: FlatButton(
+                      //     color: PrimaryColor.withOpacity(0.8),
+                      //     shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                      //       borderRadius: new BorderRadius.circular(50),),
+                      //     padding: EdgeInsets.all(0),
+                      //     onPressed: () => Navigator.of(context).pop(),
+                      //     child:Icon(Icons.clear,color: TextColor,size: 22,),
+                      //   ),
+                      // ),
 
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              content: Container(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Container(
-                        alignment: Alignment.centerRight,
-                        height: 30,
-                        child: FlatButton(
-                          color: TextColor,
-                          shape:RoundedRectangleBorder(side: BorderSide(
-                              color: SecondaryColor.withOpacity(0.8),
-                              width: 2,
-                              style: BorderStyle.solid
-                          ),borderRadius: new BorderRadius.circular(0),),
-                          padding: EdgeInsets.only(left: 5,right: 5,),
-                          onPressed: () {
-                            setState(() {
+                content: Container(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Container(
+                          alignment: Alignment.centerRight,
+                          height: 30,
+                          child: FlatButton(
+                            color: TextColor,
+                            shape:RoundedRectangleBorder(side: BorderSide(
+                                color: SecondaryColor.withOpacity(0.8),
+                                width: 2,
+                                style: BorderStyle.solid
+                            ),borderRadius: new BorderRadius.circular(0),),
+                            padding: EdgeInsets.only(left: 5,right: 5,),
+                            onPressed: () {
+                              setState(() {
 
-                              _pickImageFromGallery3();
+                                _pickImageFromGallery3();
 
-                            });
-                          },
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
-                              SizedBox(width: 2,),
-                              Container(
-                                width: 100,
-                                child: Text(
-                                  getTranslated(context, 'Upload From Gallery'),
-                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
-                                  overflow: TextOverflow.ellipsis,
+                              });
+                            },
+                            child:Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
+                                SizedBox(width: 2,),
+                                Container(
+                                  width: 100,
+                                  child: Text(
+                                    getTranslated(context, 'Upload From Gallery'),
+                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
 
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: 7,),
-                    Expanded(
-                      child: Container(
-                        alignment: Alignment.centerRight,
-                        height: 30,
-                        child: FlatButton(
-                          color: TextColor,
-                          shape:RoundedRectangleBorder(side: BorderSide(
-                              color: SecondaryColor.withOpacity(0.8),
-                              width: 2,
-                              style: BorderStyle.solid
-                          ),borderRadius: new BorderRadius.circular(0),),
-                          padding: EdgeInsets.only(left: 5,right: 5,),
-                          onPressed: () {
-                            setState(() {
+                      SizedBox(width: 7,),
+                      Expanded(
+                        child: Container(
+                          alignment: Alignment.centerRight,
+                          height: 30,
+                          child: FlatButton(
+                            color: TextColor,
+                            shape:RoundedRectangleBorder(side: BorderSide(
+                                color: SecondaryColor.withOpacity(0.8),
+                                width: 2,
+                                style: BorderStyle.solid
+                            ),borderRadius: new BorderRadius.circular(0),),
+                            padding: EdgeInsets.only(left: 5,right: 5,),
+                            onPressed: () {
+                              setState(() {
 
-                              _pickImageFromCamera3();
+                                _pickImageFromCamera3();
 
-                            });
-                          },
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
-                              SizedBox(width: 2,),
-                              Container(
-                                width: 100,
-                                child: Text(
-                                  getTranslated(context, 'Upload From Camera'),
-                                  style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
-                                  overflow: TextOverflow.ellipsis,
+                              });
+                            },
+                            child:Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
+                                SizedBox(width: 2,),
+                                Container(
+                                  width: 100,
+                                  child: Text(
+                                    getTranslated(context, 'Upload From Camera'),
+                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
 
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
 
+              ),
             ),
           );
         });
@@ -347,7 +372,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
           "Accept": "application/json",
           "Authorization": "Bearer $token",
         },
-        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+        body: body).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         final snackBar2 = SnackBar(
@@ -399,7 +424,6 @@ class _ManageAccountsState extends State<ManageAccounts> {
       throw Exception('Failed');
     }
   }
-
 
 
   TextEditingController _textController = TextEditingController();
@@ -459,7 +483,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
   }
 
 
-  Future<void> bankDetailsSubmit(String accHolder2,String accNo2,String bankIfsc2,String bankName2,
+  Future<void> bankDetailsSubmit(String idno,String accHolder2,String accNo2,String bankIfsc2,String bankName2,
       String bankAddress2, String ip2,String deviceToken2,String latitude2,String longitude2,
       String model2,String city2,String postal2,String internet2,String address2) async {
 
@@ -471,6 +495,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
     var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/UpdateRetailerBank");
 
     Map map = {
+      "txtid3": idno,
       "txtaccholder": accHolder2,
       "txtbankaccountno": accNo2,
       "txtifsc": bankIfsc2,
@@ -498,7 +523,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
       },
       body: body,
 
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         _isloading = false;
@@ -518,13 +543,15 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
 
     if (response.statusCode == 200) {
-      _isloading = false;
+
+      setState(() {
+        circularVisibale = false;
+      });
 
       var data = json.decode(response.body);
       var status = data["Response"];
       var msz = data["Message"];
       idNumber = data["idno"].toString();
-
 
 
       if (status == "Success") {
@@ -539,12 +566,19 @@ class _ManageAccountsState extends State<ManageAccounts> {
           confirmBtnColor: Colors.green,
           onConfirmBtnTap: (){
             setState(() {
-              _isloading = false;
-              checkdetails = true;
-              visibleInput = false;
+              //_isloading = false;
+              //checkdetails = true;
+              //visibleInput = false;
+
+              Navigator.of(context).pop();
+              uploaddialog();
 
             });
-            Navigator.of(context).pop();},
+
+
+           /* Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => ManageAccounts()));*/
+            },
 
         );
       } else {
@@ -568,9 +602,6 @@ class _ManageAccountsState extends State<ManageAccounts> {
       throw Exception('Failed');
     }
   }
-
-
-
 
 
   Future<void> showBankDetails() async {
@@ -606,13 +637,13 @@ class _ManageAccountsState extends State<ManageAccounts> {
       var dataa1 = json.decode(response.body);
       var result = dataa1["Response"];
       var message = dataa1["Message"];
-       accHolderName = message["accountholder"];
-       accNumber = message["Bankaccountno"];
-       accIfscCode = message["Ifsccode"];
-       bankNamee = message["bankname"];
-       bankBranch = message["bankAddress"];
-       lastUpdateStatus = message["LastAddedAcStatus"];
-       cancelCheckPath1 = message["canbcelchkpath"];
+
+      setState(() {
+
+        retailerAccountList = message;
+
+
+      });
 
 
 
@@ -628,9 +659,6 @@ class _ManageAccountsState extends State<ManageAccounts> {
     showBankDetails();
     bankList();
   }
-
-
-
 
 
   void banklistdialog(){
@@ -773,8 +801,6 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                           ),
                                           onPressed: (){
 
-
-
                                             setState(() {
                                               bankhint = Banklist[index]["bankName"];
 
@@ -810,108 +836,395 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
   }
 
+
+
   @override
   Widget build(BuildContext context) {
-    /*setState(() {
-      controller.text = accName;
-      controller1.text = accNumber;
-      controller2.text = ifsCode;
-      controller3.text = accBranch;
-    });*/
-    return Scaffold(
-      backgroundColor: TextColor,
-      body: Material(
+
+    return Material(
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Container(
+          child: Scaffold(
+            backgroundColor: Colors.white,
+            body: SingleChildScrollView(
               child: Column(
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(
-                      10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PrimaryColor.withOpacity(0.8),
-                    ),
-                    child: Container(
-                      padding: EdgeInsets.only(
-                        top: 0,
-                        left: 0,
-                        bottom: 10,
-                        right: 0,
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                child: Stack(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          padding: const EdgeInsets.all(0),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: lastUpdateStatus == "Pending" ?Icon(
-                                              Icons.watch_later,
-                                              color: Colors.yellow[800],
-                                              size: 100,
-                                            ) : lastUpdateStatus == "Success" ? Icon(
-                                              Icons.check_circle,
-                                              color: Colors.green,
-                                              size: 100,
-                                            ) :lastUpdateStatus == "Failed" ? Icon(
-                                              Icons.cancel,
-                                              color: Colors.red,
-                                              size: 100,
-                                            ) :lastUpdateStatus == "Approved" ? Icon(
-                                              Icons.check_circle,
-                                              color: Colors.green,
-                                              size: 100,
-                                            ): Icon(
-                                              Icons.warning,
-                                              color: Colors.yellow,
-                                              size: 100,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    Positioned(
-                                      left: 0,
-                                      child:  Container(
-                                      margin: EdgeInsets.only(top: 0),
-                                      child: BackButton(color: SecondaryColor,)
-                                    ),)
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(lastUpdateStatus == null ? "status" :lastUpdateStatus.toUpperCase(),
-                                style: TextStyle(color: TextColor),
-                              ),
-                            ],
+                  Visibility(
+                    visible: addbtn,
+                    child:Container(
+                      margin: EdgeInsets.only(left: 10, right: 10, bottom: 10,top: 10),
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: PrimaryColor.withOpacity(0.08),
+                            blurRadius: 0,
+                            spreadRadius: 1,
+                            offset: Offset(.0, .0), // shadow direction: bottom right
                           )
                         ],
                       ),
+                      child: Container(
+                        margin: EdgeInsets.only(
+                            left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                        child: Container(
+                          color: TextColor.withOpacity(0.5),
+                          padding: EdgeInsets.only(top: 5, bottom: 0, left: 5, right: 5),
+                          child: Column(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.only(top: 0, bottom: 5),
+                                decoration: BoxDecoration(
+                                    border: Border(
+                                        bottom: BorderSide(
+                                          color: PrimaryColor.withOpacity(0.5),
+                                          width: 3,
+                                        ))),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          getTranslated(context, 'Bank Account Information'),
+                                          style: TextStyle(
+                                              fontSize: 20, color: SecondaryColor),
+                                          textAlign: TextAlign.left,
+                                        ),
+
+                                        Container(
+                                          alignment: Alignment.center,
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: FlatButton(
+                                            color: SecondaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              setState(() {
+                                                addbtn = false;
+                                                editVisible = false;
+                                                savebtn = true;
+
+                                              });
+                                            },
+                                            child:Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Icon(
+                                                  Icons.add_outlined,
+                                                  size: 14,
+                                                  color: TextColor,
+                                                ),
+                                                Text(getTranslated(context, 'Add'),style: TextStyle(fontSize: 12,color: TextColor),),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              FutureBuilder(
+                                builder: (context, projectSnap) {
+                                  if (projectSnap.connectionState ==
+                                      ConnectionState.none &&
+                                      projectSnap.hasData == null) {
+                                    //print('project snapshot data is: ${projectSnap.data}');
+                                    return Container();
+                                  }
+                                  return ListView.builder(
+                                    controller: listSlide,
+                                    shrinkWrap: true,
+                                    itemCount: retailerAccountList.length,
+                                    padding: EdgeInsets.zero,
+                                    scrollDirection: Axis.vertical,
+                                    itemBuilder: (BuildContext context, int index) {
+                                      return Stack(
+                                        children: [
+
+                                          Container(
+                                            margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                            padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                            decoration: BoxDecoration(
+                                                color: TextColor,
+                                                border: Border.all(
+                                                  color: PrimaryColor.withOpacity(0.1),
+                                                  width: 1,
+                                                )),
+                                            child: Column(
+                                              children: [
+                                                Container(
+                                                  padding: EdgeInsets.only(top: 5, bottom: 5),
+                                                  decoration: BoxDecoration(
+                                                      border: Border(
+                                                          bottom: BorderSide(
+                                                            color: PrimaryColor.withOpacity(0.1),
+                                                            width: 1,
+                                                          ))),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            getTranslated(context, 'Bank Name'),
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.left,
+                                                          ),
+                                                          Text(
+                                                            getTranslated(context, 'IFSC Code'),
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.right,
+                                                          ),
+
+
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Expanded(
+                                                            child:retailerAccountList[index]["Bank_Name"] == null ? DoteLoader():  Text(retailerAccountList[index]["Bank_Name"],
+                                                              style: TextStyle(
+                                                                  fontSize: 14,fontWeight: FontWeight.bold),
+                                                              textAlign: TextAlign.left,
+                                                              overflow: TextOverflow.clip,
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child:retailerAccountList[index]["IFSC_CODE"].toString() == null ? DoteLoader():  Text(retailerAccountList[index]["IFSC_CODE"].toString(),style: TextStyle(
+                                                                fontSize: 14,fontWeight: FontWeight.bold),
+                                                              textAlign: TextAlign.right,
+                                                              overflow: TextOverflow.clip,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Container(
+                                                  padding: EdgeInsets.only(top: 5, bottom: 5),
+                                                  decoration: BoxDecoration(
+                                                      border: Border(
+                                                          bottom: BorderSide(
+                                                            color: PrimaryColor.withOpacity(0.1),
+                                                            width: 1,
+                                                          ))),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            getTranslated(context, 'Account Holder Name'),
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.left,
+                                                          ),
+                                                          Text(
+                                                            getTranslated(context, 'Account No'),
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.right,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Expanded(
+                                                            child: retailerAccountList[index]["AcconutHolderName"] == null ? DoteLoader(): Text(retailerAccountList[index]["AcconutHolderName"],
+                                                              style: TextStyle(
+                                                                  fontSize: 14,fontWeight: FontWeight.bold),
+                                                              textAlign: TextAlign.left,
+                                                              overflow: TextOverflow.clip,
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child:retailerAccountList[index]["BankAccountNo"].toString() == null ? DoteLoader():  Text(retailerAccountList[index]["BankAccountNo"].toString(),
+                                                              style: TextStyle(
+                                                                  fontSize: 14,fontWeight: FontWeight.bold),
+                                                              textAlign: TextAlign.right,
+                                                              overflow: TextOverflow.clip,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Container(
+                                                  padding: EdgeInsets.only(top: 5, bottom: 5),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            getTranslated(context, 'Branch') ,
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.left,
+                                                          ),
+                                                          Text("Account Status",
+                                                            style: TextStyle(
+                                                              fontSize: 10,),
+                                                            textAlign: TextAlign.right,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Expanded(
+                                                            child:retailerAccountList[index]["Bank_Address"] == null ? DoteLoader():  Text(retailerAccountList[index]["Bank_Address"],
+                                                              style: TextStyle(
+                                                                  fontSize: 14,fontWeight: FontWeight.bold),
+                                                              textAlign: TextAlign.left,
+                                                              overflow: TextOverflow.clip,
+                                                            ),
+                                                          ),
+                                                          Container(
+                                                            alignment: Alignment.centerRight,
+                                                            decoration: BoxDecoration(
+                                                              color: TextColor,
+                                                              border: Border.all(
+                                                                color: PrimaryColor.withOpacity(0.3),
+                                                              ),),
+                                                            child: Column(
+                                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                                              children: [
+                                                                Text("Cancel Cheque",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                                                Row(
+                                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                  children: [
+                                                                    retailerAccountList[index]["Status"] == "Approved" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                                    retailerAccountList[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.yellow,size: 20,):
+                                                                    Icon(Icons.cancel,color: Colors.red,size: 20,),
+                                                                    SizedBox(width: 3,),
+                                                                    Container(
+                                                                      height: 20,
+                                                                      width: 45,
+                                                                      margin: EdgeInsets.only(top: 2),
+                                                                      child: FlatButton(
+                                                                        color: SecondaryColor.withOpacity(0.4),
+                                                                        shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                                        padding: EdgeInsets.all(0),
+                                                                        onPressed: () {
+                                                                          setState(() {
+
+
+
+                                                                           /* uploadType = getTranslated(context, 'Selfie Upload');
+                                                                            viewType = getTranslated(context, 'Selfie View');*/
+
+                                                                          });
+
+                                                                          if(retailerAccountList[index]["Status"] == "Pending" && retailerAccountList[index]["CancelCheckFile"] == null){
+
+                                                                            setState(() {
+
+                                                                              idNumber = retailerAccountList[index]["Idno"].toString();
+                                                                              print(idNumber);
+
+                                                                            });
+
+                                                                            uploaddialog();
+                                                                          }else{
+
+                                                                            setState(() {
+
+                                                                              cancelCheckPath1 = retailerAccountList[index]["CancelCheckFile"].toString();
+                                                                              print(cancelCheckPath1);
+                                                                            });
+
+                                                                            viewdialog();
+                                                                          }
+
+                                                                        },
+                                                                        child:Text(retailerAccountList[index]["Status"] == "Pending" && retailerAccountList[index]["CancelCheckFile"] == null  ? getTranslated(context, 'Upload')
+                                                                            :getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                )
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.end,
+                                            children: [
+                                              Visibility(
+                                                visible: retailerAccountList[index]["Status"] == "Approved" ? false:true,
+                                                child: Positioned(
+                                                  top: -0,
+                                                  right: -1,
+                                                  child: GestureDetector(
+                                                    child: Icon(
+                                                      Icons.edit,
+                                                      size: 16,
+                                                      color: Colors.red,
+
+                                                    ),
+                                                    onTap: (){
+
+                                                      setState(() {
+                                                        editVisible = true;
+                                                        addbtn = false;
+                                                         idNumber = retailerAccountList[index]["Idno"].toString();
+
+                                                         bankNameController1.text = retailerAccountList[index]["Bank_Name"].toString();
+                                                         ifscCodeController1.text = retailerAccountList[index]["IFSC_CODE"].toString();
+                                                         accHoldernameController1.text = retailerAccountList[index]["AcconutHolderName"].toString();
+                                                         accNumberController1.text = retailerAccountList[index]["BankAccountNo"].toString();
+                                                         branchController1.text = retailerAccountList[index]["Bank_Address"].toString();
+
+                                                      });
+
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+
+
+                                            ],
+                                          )
+                                        ],
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-
-                  Container(
-                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  Visibility(
+                    visible: editVisible,
+                      child: Container(
+                    margin: EdgeInsets.only(left: 10, right: 10, bottom: 10,top: 10),
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(
@@ -927,116 +1240,701 @@ class _ManageAccountsState extends State<ManageAccounts> {
                           left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
                       child: Container(
                         color: TextColor.withOpacity(0.5),
-                        padding:EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                        padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
                         child: Column(
                           children: [
-                            Visibility(
-                              visible: checkdetails,
-                              child: Container(
-                                margin: EdgeInsets.only(top: 10,right: 0,left: 0,bottom: 0),
-                                padding: EdgeInsets.all(5),
+                            Container(
+                              padding: EdgeInsets.only(top: 0, bottom: 5),
+                              decoration: BoxDecoration(
+                                  border: Border(
+                                      bottom: BorderSide(
+                                        color: PrimaryColor.withOpacity(0.5),
+                                        width: 3,
+                                      ))),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Edit Bank Info",
+                                        style: TextStyle(
+                                            fontSize: 20, color: SecondaryColor),
+                                        textAlign: TextAlign.left,
+                                      ),
+                                      Container(
+                                        alignment: Alignment.center,
+                                        height: 26,
+                                        width: 45,
+                                        margin: EdgeInsets.only(top: 2),
+                                        child: Visibility(
+                                          visible: circularVisibale == false?false:true,
+                                          child: SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  PrimaryColor),
+                                              strokeWidth: 2,
+                                            ),
+                                          ),
+                                          replacement: FlatButton(
+                                            color: SecondaryColor,
+                                            shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                            padding: EdgeInsets.all(0),
+                                            onPressed: () {
+                                              setState(() async {
+
+                                                if(bankNameController1.text == ""){
+
+                                                  final snackBar2 = SnackBar(
+                                                    backgroundColor: Colors.red[900],
+                                                    content: Text("Please Select Bank",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                  );
+                                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                }else if(ifscCodeController1.text == ""){
+
+                                                  final snackBar2 = SnackBar(
+                                                    backgroundColor: Colors.red[900],
+                                                    content: Text("Please Select IFSC Code",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                  );
+                                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                }else if(accHoldernameController1.text == ""){
+
+                                                  final snackBar2 = SnackBar(
+                                                    backgroundColor: Colors.red[900],
+                                                    content: Text("Please Select Holder Name",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                  );
+                                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                }else if(accNumberController1.text == ""){
+
+                                                  final snackBar2 = SnackBar(
+                                                    backgroundColor: Colors.red[900],
+                                                    content: Text("Please Write Acc No.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                  );
+                                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                }else if(branchController1.text == ""){
+
+                                                  final snackBar2 = SnackBar(
+                                                    backgroundColor: Colors.red[900],
+                                                    content: Text("Please Select Branch",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                  );
+                                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                }else{
+
+                                                 setState(() {
+                                                   circularVisibale = true;
+                                                   editVisible = true;
+                                                   savebtn = false;
+                                                 });
+
+                                                  final prefs =
+                                                  await SharedPreferences.getInstance();
+                                                  var dd = IpHelper().getCurrentLocation();
+                                                  var hu = IpHelper().getconnectivity();
+                                                  var hdddu = IpHelper().getLocalIpAddress();
+
+                                                  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                                  AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                                                  modelname = androidDeviceInfo.model;
+                                                  androidid = androidDeviceInfo.androidId;
+
+                                                  lat = prefs.getString(
+                                                      'lat2');
+                                                  long = prefs.getString(
+                                                      'long2');
+                                                  city = prefs.getString(
+                                                      'city2');
+                                                  address = prefs.getString(
+                                                      'add2');
+                                                  postcode = prefs.getString(
+                                                      'post2');
+                                                  netname = prefs.getString(
+                                                      'conntype');
+                                                  ipadd = prefs.getString(
+                                                      'ipaddress');
+
+                                                  bankDetailsSubmit(idNumber,accHoldernameController1.text,accNumberController1.text,
+                                                      ifscCodeController1.text,bankNameController1.text,
+                                                      branchController1.text,ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+
+                                                }
+
+
+                                              });
+                                            },
+                                            child:Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                /*Icon(
+                                                  Icons.save_rounded,
+                                                  size: 14,
+                                                  color: TextColor,
+                                                ),*/
+                                                Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
+                                              ],
+                                            ),
+                                          ),
+
+                                        )
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
+                                                controller: bankNameController1,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black),
+                                                decoration: InputDecoration(
+                                                  labelText: "Bank Name",
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
+                                                controller: ifscCodeController1,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black),
+                                                decoration: InputDecoration(
+                                                  labelText: "IFSC Code",
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      SizedBox(width: 5,),
+
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
+                                                controller: accHoldernameController1,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black),
+                                                decoration: InputDecoration(
+                                                  labelText: "Account Holder Name",
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
+                                                controller: accNumberController1,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black),
+                                                decoration: InputDecoration(
+                                                  labelText: "Account Number",
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              child:TextFormField(
+                                                onChanged: (String val) {},
+                                                controller: branchController1,
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.black),
+                                                decoration: InputDecoration(
+                                                  labelText:"Branch",
+                                                  isCollapsed: true,
+                                                  labelStyle:
+                                                  TextStyle(color: PrimaryColor),
+                                                  contentPadding: EdgeInsets.only(
+                                                    top: 12,
+                                                    bottom: 12,
+                                                    left: 10,
+                                                    right: 10,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )),
+                  Visibility(
+                    visible: savebtn,
+                    child:
+                    Container(
+                      margin: EdgeInsets.only(left: 10, right: 10, bottom: 10,top: 10),
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: PrimaryColor.withOpacity(0.08),
+                            blurRadius: 0,
+                            spreadRadius: 1,
+                            offset: Offset(.0, .0), // shadow direction: bottom right
+                          )
+                        ],
+                      ),
+                      child: Container(
+                        margin: EdgeInsets.only(
+                            left: 0.5, right: 0.5, top: 0.5, bottom: 0.5),
+                        child: Container(
+                          color: TextColor.withOpacity(0.5),
+                          padding: EdgeInsets.only(top: 5, bottom: 5, left: 5, right: 5),
+                          child: Column(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.only(top: 0, bottom: 5),
                                 decoration: BoxDecoration(
-                                    border: Border.all(width: 1,color: PrimaryColor,
-                                    )),
+                                    border: Border(
+                                        bottom: BorderSide(
+                                          color: PrimaryColor.withOpacity(0.5),
+                                          width: 3,
+                                        ))),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                lastUpdateStatus == "Pending"  && cancelCheckPath1 == null ?Icon(Icons.cancel,color: Colors.red,size: 14,)
-                                                    :lastUpdateStatus == "Success" ? Icon(Icons.check_circle,color: Colors.green,size: 14,)
-                                                    :lastUpdateStatus == "Pending" && cancelCheckPath1 != null ?Icon(Icons.watch_later,color: Colors.yellow[800],size: 14,)
-                                                    : Icon(Icons.cancel,color: Colors.red,size: 14,),
-                                                SizedBox(width: 3,),
-                                                Text(
-                                                  getTranslated(context, 'Cancel Cheque') ,
-                                                  style: TextStyle(
-                                                    fontSize: 12,),
-                                                ),
-                                              ],
-                                            ),
-                                            Text(getTranslated(context, 'Cancel Cheque') , style: TextStyle(fontSize: 16,),)
-
-                                          ],
+                                        Text(
+                                          getTranslated(context, 'Add Bank Account'),
+                                          style: TextStyle(
+                                              fontSize: 20, color: SecondaryColor),
+                                          textAlign: TextAlign.left,
                                         ),
                                         Container(
-                                          alignment: Alignment.centerRight,
-                                          height: 28,
-                                          child: FlatButton(
-                                              color: TextColor,
-                                              shape:RoundedRectangleBorder(side: BorderSide(
-                                                  color: SecondaryColor.withOpacity(0.8),
-                                                  width: 1,
-                                                  style: BorderStyle.solid
-                                              ),borderRadius: new BorderRadius.circular(0),),
+                                          alignment: Alignment.center,
+                                          height: 26,
+                                          width: 45,
+                                          margin: EdgeInsets.only(top: 2),
+                                          child: Visibility(
+                                            visible: circularVisibale == false?false:true,
+                                            child: SizedBox(
+                                              height: 20,
+                                              width: 20,
+                                              child: CircularProgressIndicator(
+                                                valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                                    PrimaryColor),
+                                                strokeWidth: 2,
+                                              ),
+                                            ),
+                                            replacement: FlatButton(
+                                              color: SecondaryColor,
+                                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
                                               padding: EdgeInsets.all(0),
-                                              onPressed: (){
-                                                setState(() {
+                                              onPressed: () {
 
-                                                  if(lastUpdateStatus == "Pending" && cancelCheckPath1 == null){
+                                                setState(() async {
 
-                                                    uploaddialog();
-                                                  }else if(lastUpdateStatus == "Success"){
-                                                    viewdialog();
-                                                  }else if (lastUpdateStatus == "Pending" && cancelCheckPath1 != null){
 
-                                                    viewdialog();
-                                                  }else{
+                                                  if(bankhint == ""){
 
-                                                    uploaddialog();
+                                                    final snackBar2 = SnackBar(
+                                                      backgroundColor: Colors.red[900],
+                                                      content: Text("Please Select Bank",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                    );
+                                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                  }else if(ifscCodeController.text == ""){
+
+                                                    final snackBar2 = SnackBar(
+                                                      backgroundColor: Colors.red[900],
+                                                      content: Text("Please Select IFSC Code",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                    );
+                                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                  }else if(accHoldernameController.text == ""){
+
+                                                    final snackBar2 = SnackBar(
+                                                      backgroundColor: Colors.red[900],
+                                                      content: Text("Please Select Holder Name",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                    );
+                                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                  }else if(accNumberController.text == ""){
+
+                                                    final snackBar2 = SnackBar(
+                                                      backgroundColor: Colors.red[900],
+                                                      content: Text("Please Write Acc No.",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                    );
+                                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                  }else if(branchController.text == ""){
+
+                                                    final snackBar2 = SnackBar(
+                                                      backgroundColor: Colors.red[900],
+                                                      content: Text("Please Select Branch",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                                    );
+                                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+                                                  } else{
+
+                                                    setState(() {
+                                                      editVisible = false;
+                                                      savebtn = true;
+                                                      circularVisibale = true;
+                                                    });
+
+                                                    final prefs =
+                                                    await SharedPreferences.getInstance();
+                                                    var dd = IpHelper().getCurrentLocation();
+                                                    var hu = IpHelper().getconnectivity();
+                                                    var hdddu = IpHelper().getLocalIpAddress();
+
+                                                    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                                    AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                                                    modelname = androidDeviceInfo.model;
+                                                    androidid = androidDeviceInfo.androidId;
+
+                                                    lat = prefs.getString(
+                                                        'lat2');
+                                                    long = prefs.getString(
+                                                        'long2');
+                                                    city = prefs.getString(
+                                                        'city2');
+                                                    address = prefs.getString(
+                                                        'add2');
+                                                    postcode = prefs.getString(
+                                                        'post2');
+                                                    netname = prefs.getString(
+                                                        'conntype');
+                                                    ipadd = prefs.getString(
+                                                        'ipaddress');
+
+                                                    bankDetailsSubmit( "",accHoldernameController.text,accNumberController.text,
+                                                        ifscCodeController.text,bankhint,
+                                                        branchController.text,ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+
+
                                                   }
+
 
                                                 });
                                               },
-                                              child: lastUpdateStatus == "Pending" && cancelCheckPath1 == null ?Row(
+                                              child:Row(
                                                 mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
-                                                  SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'Upload'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
-                                                  ),
+                                                  /*Icon(
+                                                    Icons.save_rounded,
+                                                    size: 14,
+                                                    color: TextColor,
+                                                  ),*/
+                                                  Text(getTranslated(context, 'Save'),style: TextStyle(fontSize: 12,color: TextColor),),
                                                 ],
-                                              ) :lastUpdateStatus == "Success" ? Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
-                                                  SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'View'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                height: 40,
+                                child: OutlineButton(
+                                  onPressed:banklistdialog,
+                                  shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
+                                  splashColor: Colors.transparent,
+                                  hoverColor: Colors.transparent,
+                                  clipBehavior: Clip.none,
+                                  autofocus: false,
+                                  color:Colors.transparent ,
+                                  highlightColor:Colors.transparent ,
+                                  highlightedBorderColor: PrimaryColor,
+                                  focusColor:PrimaryColor ,
+                                  disabledBorderColor: PrimaryColor,
+                                  padding: EdgeInsets.only(left: 10,right: 10),
+                                  borderSide: BorderSide(width: 1,color: PrimaryColor),
+                                  child: Container(
+                                    child: Row(
+                                      children: [
+                                        Expanded(child: Text(bankhint,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
+                                        SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                padding: EdgeInsets.only(top: 5, bottom: 5),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                child:TextFormField(
+                                                  onChanged: (String val) {},
+                                                  controller: ifscCodeController,
+                                                  style: TextStyle(
+                                                      fontSize: 16,
+                                                      color: Colors.black),
+                                                  decoration: InputDecoration(
+                                                    labelText: "IFSC Code",
+                                                    isCollapsed: true,
+                                                    labelStyle:
+                                                    TextStyle(color: PrimaryColor),
+                                                    contentPadding: EdgeInsets.only(
+                                                      top: 12,
+                                                      bottom: 12,
+                                                      left: 10,
+                                                      right: 10,
+                                                    ),
                                                   ),
-                                                ],
-                                              ) :lastUpdateStatus == "Pending" && cancelCheckPath1 != null ?  Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
-                                                  SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'View'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+
+
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: EdgeInsets.only(top: 5, bottom: 5),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                child:TextFormField(
+                                                  onChanged: (String val) {},
+                                                  controller: accHoldernameController,
+                                                  style: TextStyle(
+                                                      fontSize: 16,
+                                                      color: Colors.black),
+                                                  decoration: InputDecoration(
+                                                    labelText: "Account Holder Name",
+                                                    isCollapsed: true,
+                                                    labelStyle:
+                                                    TextStyle(color: PrimaryColor),
+                                                    contentPadding: EdgeInsets.only(
+                                                      top: 12,
+                                                      bottom: 12,
+                                                      left: 10,
+                                                      right: 10,
+                                                    ),
                                                   ),
-                                                ],
-                                              ) :Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(Icons.upload_file,color: SecondaryColor,size: 16,),
-                                                  SizedBox(width: 3,),
-                                                  Text(
-                                                    getTranslated(context, 'Upload'),
-                                                    style: TextStyle(color: SecondaryColor,fontSize: 16,fontWeight: FontWeight.normal),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+
+
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: EdgeInsets.only(top: 5, bottom: 5),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                child:TextFormField(
+                                                  onChanged: (String val) {},
+                                                  controller: accNumberController,
+                                                  style: TextStyle(
+                                                      fontSize: 16,
+                                                      color: Colors.black),
+                                                  decoration: InputDecoration(
+                                                    labelText: "Account Number",
+                                                    isCollapsed: true,
+                                                    labelStyle:
+                                                    TextStyle(color: PrimaryColor),
+                                                    contentPadding: EdgeInsets.only(
+                                                      top: 12,
+                                                      bottom: 12,
+                                                      left: 10,
+                                                      right: 10,
+                                                    ),
                                                   ),
-                                                ],
-                                              )
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
 
@@ -1045,665 +1943,66 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                   ],
                                 ),
                               ),
-                            ),
-                            Visibility(
-                              visible: visibleText,
-                              child: Column(
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.only(top: 5, bottom: 10),
-                                    decoration: BoxDecoration(
-                                        border:visibleInput ? Border() : Border(
-                                            bottom: BorderSide(
-                                              color: PrimaryColor.withOpacity(0.1),
-                                              width: 1,
-                                            ))),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                              Container(
+                                padding: EdgeInsets.only(top: 5, bottom: 5),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
                                       children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  Icons.account_balance_sharp,
-                                                  size: 16,
-                                                  color: SecondaryColor,
-                                                ),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Text(
-                                                  getTranslated(context, 'Bank Account Info') ,
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                child:TextFormField(
+                                                  onChanged: (String val) {},
+                                                  controller: branchController,
                                                   style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: SecondaryColor),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                              ],
-                                            ),
-                                            visibleInput ? IconButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  visibleText = false;
-                                                  visibleInput = true;
-                                                  buttonVisible = true;
-                                                  controller.clear();
-                                                  controller1.clear();
-                                                  controller2.clear();
-                                                  controller3.clear();
-                                                  controller4.clear();
-                                                });
-                                              },
-                                              icon: Icon(Icons.close),
-                                            ) :
-                                            IconButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  visibleInput = true;
-                                                  visibleText = false;
-                                                  buttonVisible = true;
-                                                  checkdetails = false;
-
-                                                });
-                                              },
-                                              icon: Icon(Icons.edit),
-                                            )
-                                          ],
-                                        ),
-                                        Visibility(
-                                          maintainSize: false,
-                                          visible: visibleText,
-                                          child: Container(
-                                            child: Row(
-                                              mainAxisAlignment:MainAxisAlignment.start,
-                                              crossAxisAlignment:CrossAxisAlignment.center,
-                                              children: [
-                                                Expanded(
-                                                  child: Container(
-                                                    alignment: Alignment.centerLeft,
-                                                    child: Text(bankNamee == null ?getTranslated(context, 'Bank')  :bankNamee
-                                                      ,style: TextStyle(fontSize: 20,color:PrimaryColor),
-                                                      overflow:TextOverflow.clip,
-                                                      textAlign: TextAlign.left,
+                                                      fontSize: 16,
+                                                      color: Colors.black),
+                                                  decoration: InputDecoration(
+                                                    labelText:"Branch",
+                                                    isCollapsed: true,
+                                                    labelStyle:
+                                                    TextStyle(color: PrimaryColor),
+                                                    contentPadding: EdgeInsets.only(
+                                                      top: 12,
+                                                      bottom: 12,
+                                                      left: 10,
+                                                      right: 10,
                                                     ),
                                                   ),
-                                                ),
-
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Visibility(
-                                          maintainSize: false,
-                                          visible: visibleInput,
-                                          child:Container(
-                                            height: 40,
-                                            child: OutlineButton(
-                                              onPressed:banklistdialog,
-                                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                                              splashColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              clipBehavior: Clip.none,
-                                              autofocus: false,
-                                              color:Colors.transparent ,
-                                              highlightColor:Colors.transparent ,
-                                              highlightedBorderColor: PrimaryColor,
-                                              focusColor:PrimaryColor ,
-                                              disabledBorderColor: PrimaryColor,
-                                              padding: EdgeInsets.only(left: 10,right: 10),
-                                              borderSide: BorderSide(width: 1,color: PrimaryColor),
-                                              child: Container(
-                                                child: Row(
-                                                  children: [
-                                                    Expanded(child: Text(bankhint,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
-                                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                                                  ],
                                                 ),
                                               ),
-                                            ),
+                                            ],
                                           ),
                                         ),
                                       ],
                                     ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    decoration: BoxDecoration(
-                                        border: Border(
-                                            bottom: BorderSide(
-                                      color: PrimaryColor.withOpacity(0.1),
-                                      width: 1,
-                                    ))),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          getTranslated(context, 'AC Name') ,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Text(accHolderName == null ? getTranslated(context, 'Name') :accHolderName,
-                                                style:
-                                                    TextStyle(fontSize: 17),
-                                              )),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    decoration: BoxDecoration(
-                                        border: Border(
-                                            bottom: BorderSide(
-                                      color: PrimaryColor.withOpacity(0.1),
-                                      width: 1,
-                                    ))),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          getTranslated(context, 'A/C Number') ,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Column(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Text(accNumber == null ?getTranslated(context, 'Number')  :accNumber,
-                                                    style:
-                                                        TextStyle(fontSize: 17),
-                                                  ),
-                                                ],
-                                              )),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    decoration: BoxDecoration(
-                                        border: Border(
-                                            bottom: BorderSide(
-                                      color: PrimaryColor.withOpacity(0.1),
-                                      width: 1,
-                                    ))),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          getTranslated(context, 'IFSCode') ,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Column(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Text(accIfscCode == null ? getTranslated(context, 'Ifsc')  :accIfscCode,
-                                                    style:
-                                                        TextStyle(fontSize: 17),
-                                                  ),
-                                                ],
-                                              )),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 5),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          getTranslated(context, 'Branch') ,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Expanded(
-                                          child: Container(
-                                            alignment: Alignment.centerRight,
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Text(bankBranch == null ? getTranslated(context, 'Branch')  :bankBranch,
-                                                  style: TextStyle(fontSize: 17),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            Visibility(
-                              visible: visibleInput,
-                              child: Column(
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.only(top: 5, bottom: 10),
-                                    decoration: BoxDecoration(
-                                        border:visibleInput ? Border() : Border(
-                                            bottom: BorderSide(
-                                              color: PrimaryColor.withOpacity(0.1),
-                                              width: 1,
-                                            ))),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  Icons.account_balance_sharp,
-                                                  size: 16,
-                                                  color: SecondaryColor,
-                                                ),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Text(
-                                                  getTranslated(context, 'Bank Account Info') ,
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: SecondaryColor),
-                                                  textAlign: TextAlign.left,
-                                                ),
-                                              ],
-                                            ),
-                                            visibleInput ? IconButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  visibleText = true;
-                                                  visibleInput = false;
-                                                  buttonVisible = false;
-                                                  checkdetails = true;
-                                                  controller.clear();
-                                                  controller1.clear();
-                                                  controller2.clear();
-                                                  controller3.clear();
-                                                  controller4.clear();
-                                                });
-                                              },
-                                              icon: Icon(Icons.close),
-                                            ) :
-                                            IconButton(
-                                              onPressed: () {
-                                                setState(() {
-                                                  visibleInput = true;
-                                                  visibleText = false;
-                                                  buttonVisible = true;
-                                                  checkdetails = false;
 
-                                                });
-                                              },
-                                              icon: Icon(Icons.clear),
-                                            )
-                                          ],
-                                        ),
-                                        Visibility(
-                                          maintainSize: false,
-                                          visible: visibleText,
-                                          child: Container(
-                                            child: Row(
-                                              mainAxisAlignment:MainAxisAlignment.start,
-                                              crossAxisAlignment:CrossAxisAlignment.center,
-                                              children: [
-                                                Expanded(
-                                                  child: Container(
-                                                    alignment: Alignment.centerLeft,
-                                                    child: Text(bankNamee == null ?getTranslated(context, 'Bank')  :bankNamee
-                                                      ,style: TextStyle(fontSize: 20,color:PrimaryColor),
-                                                      overflow:TextOverflow.clip,
-                                                      textAlign: TextAlign.left,
-                                                    ),
-                                                  ),
-                                                ),
-
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        Visibility(
-                                          maintainSize: false,
-                                          visible: visibleInput,
-                                          child:Container(
-                                            height: 40,
-                                            child: OutlineButton(
-                                              onPressed:banklistdialog,
-                                              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                                              splashColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              clipBehavior: Clip.none,
-                                              autofocus: false,
-                                              color:Colors.transparent ,
-                                              highlightColor:Colors.transparent ,
-                                              highlightedBorderColor: PrimaryColor,
-                                              focusColor:PrimaryColor ,
-                                              disabledBorderColor: PrimaryColor,
-                                              padding: EdgeInsets.only(left: 10,right: 10),
-                                              borderSide: BorderSide(width: 1,color: PrimaryColor),
-                                              child: Container(
-                                                child: Row(
-                                                  children: [
-                                                    Expanded(child: Text(bankhint,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
-                                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Container(
-                                                height: 40,
-                                                  child: TextFormField(
-                                                    controller: controller,
-                                                    validator: (value) {
-                                                      if (value == null || value.isEmpty) {
-                                                        return "null";
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration:InputDecoration(
-                                                      contentPadding:EdgeInsets.only(left: 10),
-                                                      labelText: getTranslated(context, 'A/C Holder Name') ,
-                                                      labelStyle: TextStyle(color: PrimaryColor)
-                                                    ),
-                                                  ))),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Container(
-                                                  height: 40,
-                                                  child: TextFormField(
-                                                    controller: controller1,
-                                                    validator: (value) {
-                                                      if (value == null || value.isEmpty) {
-                                                        return "null";
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration:InputDecoration(
-                                                        contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: getTranslated(context, 'A/C Number') ,
-                                                        labelStyle: TextStyle(color: PrimaryColor)
-                                                    ),
-                                                  ))),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Container(
-                                                  height: 40,
-                                                  child: TextFormField(
-                                                    controller: controller5,
-                                                    onChanged: (String val){
-
-                                                      String enteramnt = controller1.text;
-                                                      String reenteramntt = controller5.text;
-
-                                                      if(enteramnt == reenteramntt){
-
-                                                        setState(() {
-                                                          _validate = false;
-                                                        });
-                                                      }else{
-
-                                                        setState(() {
-                                                          _validate = true;
-                                                        });
-
-                                                      }
-
-                                                    },
-                                                    validator: (value) {
-                                                      if (value == null || value.isEmpty) {
-                                                        return "null";
-                                                      }
-                                                      return null;
-                                                    },
-
-                                                    decoration:InputDecoration(
-                                                        contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: getTranslated(context, 'Re Enter A/C Number') ,
-                                                        errorText:  _validate ? '' : null,
-                                                        labelStyle: TextStyle(color: PrimaryColor)
-                                                    ),
-                                                  ))),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Container(
-                                                  height: 40,
-                                                  child: TextFormField(
-                                                    controller: controller2,
-                                                    validator: (value) {
-                                                      if (value == null || value.isEmpty) {
-                                                        return "null";
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration:InputDecoration(
-                                                        contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: getTranslated(context, 'IFSCode') ,
-                                                        labelStyle: TextStyle(color: PrimaryColor)
-                                                    ),
-                                                  ))),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 5),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Container(
-                                                  height: 40,
-                                                  child: TextFormField(
-                                                    controller: controller3,
-                                                    validator: (value) {
-                                                      if (value == null || value.isEmpty) {
-                                                        return "null";
-                                                      }
-                                                      return null;
-                                                    },
-                                                    decoration:InputDecoration(
-                                                        contentPadding:EdgeInsets.only(left: 10),
-                                                        labelText: getTranslated(context, 'Branch') ,
-                                                        labelStyle: TextStyle(color: PrimaryColor)
-                                                    ),
-                                                  ))),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.only(top: 10, bottom: 5),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                            alignment: Alignment.centerRight,
-                                            child: Visibility(
-                                                visible: buttonVisible,
-                                                child: MainButtonSecodn(
-                                                    onPressed:btnclick == false ? null : ()async{
-
-                                                      String enteramnt = controller1.text;
-                                                      String reenteramntt = controller5.text;
-
-                                                      if(enteramnt == reenteramntt){
-
-                                                        setState(() {
-                                                          _isloading = true;
-                                                          _validate = false;
-                                                        });
-
-
-
-                                                        final prefs =
-                                                        await SharedPreferences.getInstance();
-                                                        var dd = IpHelper().getCurrentLocation();
-                                                        var hu = IpHelper().getconnectivity();
-                                                        var hdddu = IpHelper().getLocalIpAddress();
-
-                                                        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                                                        AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                                                        modelname = androidDeviceInfo.model;
-                                                        androidid = androidDeviceInfo.androidId;
-
-                                                        lat = prefs.getString(
-                                                            'lat2');
-                                                        long = prefs.getString(
-                                                            'long2');
-                                                        city = prefs.getString(
-                                                            'city2');
-                                                        address = prefs.getString(
-                                                            'add2');
-                                                        postcode = prefs.getString(
-                                                            'post2');
-                                                        netname = prefs.getString(
-                                                            'conntype');
-                                                        ipadd = prefs.getString(
-                                                            'ipaddress');
-
-
-
-                                                        bankDetailsSubmit(controller.text,controller5.text,controller2.text,bankhint,
-                                                            controller3.text,ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
-
-
-
-                                                      }else{
-
-                                                        setState(() {
-                                                          _validate = true;
-                                                        });
-                                                      }
-
-
-                                                    },
-                                                    color: SecondaryColor,
-                                                    btnText:Row(
-                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                      children: [
-                                                        Expanded(
-                                                            child: _isloading ? Center(child: SizedBox(
-                                                              height: 20,
-                                                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                                            ),) :
-                                                            Text(getTranslated(context, 'Submit'),style: TextStyle(color: TextColor),textAlign: TextAlign.center,)
-                                                        )
-                                                      ],
-                                                    )
-                                                ),),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-
-                                ],
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+
                 ],
               ),
             ),
           ),
-        ),
-      ),
+
+        )
     );
   }
 

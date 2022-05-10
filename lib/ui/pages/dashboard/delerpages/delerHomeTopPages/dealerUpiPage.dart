@@ -398,8 +398,9 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
+            backgroundColor: PrimaryColor,
             title: Center(
-                child: Text("Dealer UPI")),
+                child: Text("Dealer UPI",style: TextStyle(color: Colors.white),)),
           ),
           body: SingleChildScrollView(
             child: Column(

@@ -396,8 +396,9 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
+            backgroundColor: PrimaryColor,
             title: Center(
-                child: Text("Master UPI")),
+                child: Text("Master UPI",style: TextStyle(color: Colors.white))),
           ),
           body: SingleChildScrollView(
             child: Column(

@@ -394,6 +394,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
+          backgroundColor: Colors.white,
           appBar: AppBar(
             title: Text("Master UPI"),
           ),

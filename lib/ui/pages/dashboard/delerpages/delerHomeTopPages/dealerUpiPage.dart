@@ -396,6 +396,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
     return Material(
       child: SafeArea(
         child: Scaffold(
+          backgroundColor: Colors.white,
           appBar: AppBar(
             title: Text("Dealer UPI"),
           ),

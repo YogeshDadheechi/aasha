@@ -397,6 +397,9 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             backgroundColor: PrimaryColor,
+            iconTheme: IconThemeData(
+              color: Colors.white
+            ),
             title: Center(
                 child: Text("Master UPI",style: TextStyle(color: Colors.white))),
           ),

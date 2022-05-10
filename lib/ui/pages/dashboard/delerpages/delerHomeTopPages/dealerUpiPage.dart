@@ -399,6 +399,9 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             backgroundColor: PrimaryColor,
+            iconTheme: IconThemeData(
+                color: Colors.white
+            ),
             title: Center(
                 child: Text("Dealer UPI",style: TextStyle(color: Colors.white),)),
           ),

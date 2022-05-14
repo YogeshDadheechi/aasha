@@ -430,7 +430,7 @@ class _DmtPayState extends State<DmtPay> {
      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
      imagepath = base64Encode(bytes1);
 
-     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
 
 
    }catch(e){
@@ -1107,7 +1107,7 @@ class _DmtPayState extends State<DmtPay> {
                               btnclick = false;
                             });
 
-                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, lat, long, modelname, address, city, postcode, netname);
+                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
 
                           }
 

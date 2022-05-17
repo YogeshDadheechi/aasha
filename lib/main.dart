@@ -87,6 +87,7 @@ class _MyAppState extends State<MyApp> {
       RemoteNotification notification = message.notification;
       AndroidNotification android = message.notification?.android;
       if (notification != null && android != null) {
+
         flutterLocalNotificationsPlugin.show(
             notification.hashCode,
             notification.title,
@@ -101,15 +102,16 @@ class _MyAppState extends State<MyApp> {
                 icon: '@mipmap/ic_launcher',
               ),
             ));
-        setState(() async{
-          titile = notification.title.toString();
-          dis = notification.body.toString();
-          SharedPreferences prefs = await SharedPreferences.getInstance();
-          notificationlist.add(titile);
-          notificationlist2.add(dis);
-          prefs.setStringList('Categories', notificationlist);
-          prefs.setStringList('Categories2', notificationlist2);
-        });
+
+           setState(() async{
+            titile = notification.title.toString();
+            dis = notification.body.toString();
+            SharedPreferences prefs = await SharedPreferences.getInstance();
+            notificationlist.add(titile);
+            notificationlist2.add(dis);
+            prefs.setStringList('Categories',  notificationlist);
+            prefs.setStringList('Categories2', notificationlist2);
+         });
 
       }
     });
@@ -145,7 +147,7 @@ class _MyAppState extends State<MyApp> {
             localeResolutionCallback: (locale, supportedLocales) {
               for (var supportedLocale in supportedLocales) {
                 if (supportedLocale.languageCode == locale.languageCode &&
-                    supportedLocale.countryCode == locale.countryCode) {
+                supportedLocale.countryCode == locale.countryCode) {
                     return supportedLocale;
                 }
               }

@@ -544,6 +544,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                                 ],
                               ),
                             ),
+
                             Expanded(
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -603,7 +604,8 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               ),
                             ),
 
-                            Expanded(child: Row(
+                            Expanded(
+                                child: Row(
                               mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [

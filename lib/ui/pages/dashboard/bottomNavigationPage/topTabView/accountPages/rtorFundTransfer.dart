@@ -87,7 +87,7 @@ class _RToRFundState extends State<RToRFund> {
         });
 
         retailerFundEncription(mobileController.text,commentController.text,
-            ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+            ipadd,deviceToken,"lat","long",androidid,"city","postcode",netname,"address");
 
 
       });
@@ -106,7 +106,7 @@ class _RToRFundState extends State<RToRFund> {
       });
 
       retailerFundEncription(mobileController.text,commentController.text,
-          ipadd,deviceToken,lat,long,androidid,city,postcode,netname,address);
+          ipadd,deviceToken,"lat","long",androidid,"city","postcode",netname,"address");
 
     }
     setState(() {
@@ -422,9 +422,6 @@ class _RToRFundState extends State<RToRFund> {
   @override
   Widget build(BuildContext context) {
 
-    setState(() {
-      getCurrentLocation;
-    });
     return SimpleAppBarWidget(
       title: CenterAppbarTitle(
         svgImage: 'assets/pngImages/BBPS.png',

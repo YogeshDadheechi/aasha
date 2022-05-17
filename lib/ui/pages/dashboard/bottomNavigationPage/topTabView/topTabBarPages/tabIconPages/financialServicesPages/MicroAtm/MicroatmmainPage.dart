@@ -89,7 +89,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
       var uri = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Apitransitions", {
         "Transtionid": trnsid,
-        "Amount": amnt,
+        "Amount": amount.text,
         "IPaddressss": ipadd,
         "Type": type,
         "Devicetoken": model,
@@ -402,6 +402,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             backgroundColor:SecondaryColor,
                             shadowColor:Colors.transparent,),
                             onPressed:btnclick == false ? null :()async{
+
                             int amnt = int.parse(amount.text);
 
                             if(amount.text == "" || amnt <= 200 || amnt >10001){
@@ -416,8 +417,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
                               var uuid = Uuid();
                               trnsidd = uuid.v1().substring(0, 16);
                               final prefs = await SharedPreferences.getInstance();
-                              var hu = IpHelper().getconnectivity();
-                              var hdddu = IpHelper().getLocalIpAddress();
 
                               DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                               AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
@@ -432,7 +431,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                 btnclick = false;
                               });
 
-                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", lat, long, modelname, city, postcode, netname, address);
+                              Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", "lat", "long", modelname, "city", "postcode", netname, "address");
                             }
                           },
                           child: Row(

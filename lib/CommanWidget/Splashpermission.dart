@@ -35,6 +35,7 @@ class _permissionsState extends State<permissions> {
   }
 
   Position _currentPosition;
+
   String _currentAddress = "";
 
   String currentVersion = "";
@@ -105,7 +106,7 @@ class _permissionsState extends State<permissions> {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('location Permission'),
+            title:   Text('location Permission'),
             content: Text(
                 'This app needs access the location'),
             actions: <Widget>[
@@ -125,10 +126,11 @@ class _permissionsState extends State<permissions> {
           ));
 
     } else if (await Permission.location.request().isDenied) {
+
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
-            title: Text('location Permission'),
+            title:   Text('location Permission'),
             content: Text(
                 'This app needs access the location'),
             actions: <Widget>[

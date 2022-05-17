@@ -157,7 +157,6 @@ class _SlidePageState extends State<SlidePage> {
                             textAlign: TextAlign.justify
                             ,),
                         )
-
                       ],
                     ),
                     Column(
@@ -187,7 +186,6 @@ class _SlidePageState extends State<SlidePage> {
                             textAlign: TextAlign.justify
                             ,),
                         )
-
                       ],
                     ),
                     Column(
@@ -225,7 +223,6 @@ class _SlidePageState extends State<SlidePage> {
                       children: [
                         image4 != null ? Image.memory(image4) :Image.asset('assets/SL3.png'),
                         //Image.asset('assets/SL3.png'),
-
                         SizedBox(height: 10,),
                         Text(header4,
                           style: TextStyle(

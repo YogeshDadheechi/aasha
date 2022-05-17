@@ -824,8 +824,6 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                                 pagename = "microatm";
                               });
                               vm30status();
-
-
                             },
                             icon:image5,
                             colors: Colors.white,
@@ -841,6 +839,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                               setState(() {
                                 pagename = "cashpos";
                               });
+
                               vm30status();
 
                             },

@@ -89,7 +89,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
       var uri =
       new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Apitransitions", {
         "Transtionid": trnsid,
-        "Amount": amnt,
+        "Amount": amount.text,
         "IPaddressss": ipadd,
         "Type": type,
         "Devicetoken": model,
@@ -194,8 +194,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
   }
 
   static const platform = const MethodChannel('com.aasha/credoPay');
-  String _responseFromNativeCode = 'Waiting for Response...';
-
 
   Future<Null> _credoLpogin(bool isChangedPassword) async {
 
@@ -215,6 +213,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
+
   Future<dynamic> getloctation() async {
 
     try {
@@ -388,9 +387,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
                               final prefs = await SharedPreferences.getInstance();
 
-                              var hu = IpHelper().getconnectivity();
-                              var hdddu = IpHelper().getLocalIpAddress();
-
                               DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                               AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
@@ -399,17 +395,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              if(_currentPosition == null){
-
-                                setState(() {
-                                  lat = "null";
-                                  long = "null";
-                                  city = "null";
-                                  address = "null";
-                                  postcode = "null";
-                                });
-
-                              }
 
                               setState(() {
                                 _isloading = true;
@@ -511,8 +496,6 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
   void Apitransitionsencrypt(String trnsid, String amnt, String ipadd, String type, String lat,String long, String model, String city, String pin,String intype,String address) async{
 
-
-    final storage = new FlutterSecureStorage();
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0,16);
     var ivstr = uuid.v4().substring(0,16);

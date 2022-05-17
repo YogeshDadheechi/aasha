@@ -87,7 +87,7 @@ class _CashatposPageState extends State<CashatposPage> {
       var uri =
       new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Apitransitions", {
         "Transtionid": trnsid,
-        "Amount": amnt,
+        "Amount": amount.text,
         "IPaddressss": ipadd,
         "Type": type,
         "Devicetoken": model,

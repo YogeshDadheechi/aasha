@@ -31,25 +31,10 @@ class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTic
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  SizedBox(height: 10,),
-                                  Container(
-                                      width: 100,
-                                      height: 100,
-                                      decoration: BoxDecoration(
-                                        color: TextColor,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Transform.translate(
-                                        offset: Offset(0,-5),
-                                        child: Center(
-                                          child:Image(
-                                            width: 70,
-                                            image: AssetImage('assets/complain.png'),
-                                          ) ,
-                                        ),
-                                      )
-                                  ),
-                                  SizedBox(height: 10,),
+                                  SizedBox(
+                                    height: 10,),
+                                  SizedBox(
+                                    height: 10,),
                                   Column(
                                     children: [
                                       Text("Connection Lost !",style: TextStyle(fontSize: 35,fontWeight: FontWeight.bold,color: TextColor),),

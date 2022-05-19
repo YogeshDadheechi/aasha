@@ -10,6 +10,18 @@ buildscript {
     }
 }
 
+subprojects {
+    configurations.all {
+        resolutionStrategy {
+            eachDependency { details ->
+                if ('io.socket' == details.requested.group) {
+                    details.useVersion "0.8.3"
+                }
+            }
+        }
+    }
+}
+
 allprojects {
     repositories {
         google()

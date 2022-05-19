@@ -686,15 +686,57 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   static const platform = const MethodChannel('com.aasha/credoPay');
 
-  Future<Null> gatwaypay(String type) async {
+  Future<dynamic> gatwaypay(String type) async {
 
     try {
-      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile, 'txnid':uniqid});
+      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : "test.abc.com", 'pyfurl': "test.abc.com", 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile, 'txnid':uniqid});
       print(result);
+
+      if(result != null){
+
+        sendpgresponse(result);
+      }
+
+
     } on PlatformException catch (e) {
       String _message = "Can't do native stuff ${e.message}.";
     }
 
+  }
+
+  void sendpgresponse(String sendresp) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/PaymentGateway/api/data/Gatewayresponse");
+    Map map = {
+      "Response":sendresp,
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(
+      url,
+      headers: {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+    );
+
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+
+    } else {
+
+      throw Exception('Failed');
+    }
   }
 
   @override

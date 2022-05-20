@@ -1052,7 +1052,12 @@ public class MainActivity extends FlutterFragmentActivity {
                     @Override
                     public void onPaymentSuccess(Object response) {
 
-                        getpgresponse(response.toString());
+
+                        HashMap<String,Object> result = (HashMap<String, Object>) response;
+                        Log.d("paykaresponse1", String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
+                        getpgresponse(String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
+
+                        //getpgresponse(response.toString());
                         Log.d("TAG5", "onPaymentSuccess: " + response.toString());
                         //showAlertDialog(response);
                         //Log.d("paykaresponse1", String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
@@ -1062,9 +1067,12 @@ public class MainActivity extends FlutterFragmentActivity {
                     @Override
                     public void onPaymentFailure(Object response) {
 
-                        getpgresponse(response.toString());
+                        HashMap<String,Object> result = (HashMap<String, Object>) response;
+                        Log.d("paykaresponse1", String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
+                        getpgresponse(String.valueOf(result.get(PayUCheckoutProConstants.CP_PAYU_RESPONSE)));
                         Log.d("TAG6", "onPaymentfail: " + response.toString());
                         //showAlertDialog(response);
+
                     }
 
                     @Override

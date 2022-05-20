@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -14,6 +15,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'Noconnection.dart';
 import 'dialogBox.dart';
 
 class permissions extends StatefulWidget {
@@ -297,6 +299,20 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        print('connected');
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+    }
+  }
+
   var  aadad;
   String frmDate;
 
@@ -304,6 +320,7 @@ class _permissionsState extends State<permissions> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    dataconnection();
     checkversion();
   }
 

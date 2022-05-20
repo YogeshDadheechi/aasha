@@ -1,5 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/ui/pages/login/login.dart';
+
+import 'buttons.dart';
 
 class DataConnectionLost extends StatefulWidget {
   const DataConnectionLost({Key key}) : super(key: key);
@@ -9,6 +14,29 @@ class DataConnectionLost extends StatefulWidget {
 }
 
 class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTickerProviderStateMixin {
+
+
+  Future<String> dataconnection() async{
+
+    try {
+      final result = await InternetAddress.lookup('example.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));
+
+      }
+    } on SocketException catch (_) {
+
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DataConnectionLost()));
+
+    }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
 
   @override
@@ -65,7 +93,27 @@ class _DataConnectionLostState extends  State<DataConnectionLost> with SingleTic
                         ],
                       ),
                     )
-                )
+                ),
+                Container(
+                  margin: EdgeInsets.only(bottom: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: MainButton(
+                          onPressed: (){
+
+                            dataconnection();
+
+                          },
+                          color: SecondaryColor,
+                          btnText: "Retry",
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+
               ],
 
             ),

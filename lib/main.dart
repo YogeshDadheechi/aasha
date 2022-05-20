@@ -1,4 +1,3 @@
-import 'package:cross_connectivity/cross_connectivity.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -121,41 +120,36 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ConnectivityBuilder(
-        builder: (context, isConnected, status){
-
-          return MaterialApp(
-            debugShowCheckedModeBanner:false,
-            themeMode: ThemeMode.system,
-            theme: MyThemes.lightTheme,
-            darkTheme: MyThemes.lightTheme,
-            locale: _locale,
-            supportedLocales: [
-              Locale("en", "US"),
-              Locale("ar", "SA"),
-              Locale("hi", "IN"),
-              Locale("mr", "IN"),
-              Locale("gu", "IN"),
-              Locale("ta", "IN"),
-            ],
-            localizationsDelegates: [
-              DemoLocalization.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            localeResolutionCallback: (locale, supportedLocales) {
-              for (var supportedLocale in supportedLocales) {
-                if (supportedLocale.languageCode == locale.languageCode &&
-                supportedLocale.countryCode == locale.countryCode) {
-                    return supportedLocale;
-                }
-              }
-              return supportedLocales.first;
-            },
-            home: isConnected == true ? permissions() : DataConnectionLost(),
-          );
+    return MaterialApp(
+      debugShowCheckedModeBanner:false,
+      themeMode: ThemeMode.system,
+      theme: MyThemes.lightTheme,
+      darkTheme: MyThemes.lightTheme,
+      locale: _locale,
+      supportedLocales: [
+        Locale("en", "US"),
+        Locale("ar", "SA"),
+        Locale("hi", "IN"),
+        Locale("mr", "IN"),
+        Locale("gu", "IN"),
+        Locale("ta", "IN"),
+      ],
+      localizationsDelegates: [
+        DemoLocalization.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      localeResolutionCallback: (locale, supportedLocales) {
+        for (var supportedLocale in supportedLocales) {
+          if (supportedLocale.languageCode == locale.languageCode &&
+              supportedLocale.countryCode == locale.countryCode) {
+            return supportedLocale;
+          }
         }
+        return supportedLocales.first;
+      },
+      home:permissions(),
     );
   }
 }

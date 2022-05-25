@@ -313,15 +313,13 @@ class _permissionsState extends State<permissions> {
     }
   }
 
-  var  aadad;
-  String frmDate;
-
   @override
   void initState() {
+    checkversion();
     // TODO: implement initState
     super.initState();
     dataconnection();
-    checkversion();
+
   }
 
   @override

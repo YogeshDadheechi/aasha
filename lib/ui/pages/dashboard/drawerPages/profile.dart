@@ -3042,7 +3042,7 @@ class _ProfileState extends State<Profile> {
 
                                                 profileUpload1(NameController.text,MobileController.text,DobController.text,
                                                   EmailController.text,PositionController.text,BusinessController.text,
-                                                  AadhaarController.text,PenController.text,GstController.text,
+                                                  "",PenController.text,GstController.text,
 
                                                   FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
 

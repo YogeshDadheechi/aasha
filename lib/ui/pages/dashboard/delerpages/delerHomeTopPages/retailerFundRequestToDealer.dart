@@ -1,10 +1,13 @@
 import 'dart:convert';
 
+import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/retailerList.dart';
@@ -29,9 +32,15 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
   String frmDate = "";
   String toDate = "";
 
+  bool loader = false;
+
+  String idno1 = "";
+  String type1 = "";
+  String comment1 = "";
+
 
   DateTime selectedDate = DateTime.now();
- DateTime selectedDate2 = DateTime.now();
+  DateTime selectedDate2 = DateTime.now();
 
 
   Future<void> _selectDate(BuildContext context) async {
@@ -168,6 +177,10 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        loader = false;
+      });
       var data = json.decode(response.body);
       var respo = data["Response"];
       var message = data["Message"];
@@ -181,11 +194,80 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
   }
 
 
+  Future<void> requestAcceptReject(String idno , String type, String comment) async{
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/update_purchase_dlm_to_rem", {
+      "hdidno":idno,
+      "hdtype" :type,
+      "txtcommentwrite":comment,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var respo = data["Response"];
+      var message = data["Message"];
+
+      if(respo == "Success"){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: message.toString(),
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+          },
+        );
+
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: message.toString(),
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+
 
   TextEditingController _textController = TextEditingController();
   TextEditingController _textController1 = TextEditingController();
 
   String retailerName = "";
+
 
   @override
   void initState() {
@@ -323,7 +405,20 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                       color: SecondaryColor
                                   ),
                                   alignment: Alignment.center,
-                                  child:IconButton(
+                                  child:loader
+                                      ? SizedBox(
+                                    width: 15,
+                                    height: 15,
+                                    child:
+                                    CircularProgressIndicator(
+                                      valueColor:
+                                      AlwaysStoppedAnimation<Color>(
+                                          SecondaryColor),
+                                      strokeWidth:
+                                      2,
+                                    ),
+                                  ):
+                                  IconButton(
                                     icon: Icon(
                                       Icons.search,
                                     ),
@@ -331,6 +426,9 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                     color: TextColor,
                                     splashColor: Colors.purple,
                                     onPressed: () {
+                                      setState(() {
+                                        loader = true;
+                                      });
 
                                       frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
                                       toDate = "${selectedDate.toLocal()}".split(' ')[0];
@@ -355,18 +453,43 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  requestList.length == 0 ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      DoteLoader(),
-                    ],
-                  ): ListView.builder(
+                   ListView.builder(
                       controller: _controllerList,
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
                       itemCount:requestList.length,
                       itemBuilder: (BuildContext context, int index) {
-                        return Column(
+                        return  requestList.length == 0 ? Container(
+                            margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                            child: Center(
+                              child: AnimatedTextKit(
+                                isRepeatingAnimation: false,
+                                animatedTexts: [
+
+                                  TypewriterAnimatedText(
+                                    '------',
+                                    textStyle: const TextStyle(
+                                      fontSize: 52.0,
+                                      color: SecondaryColor,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    cursor: "",
+                                    speed: const Duration(milliseconds: 1000),
+                                  ),
+                                  TypewriterAnimatedText(
+                                    'No Data Found!',
+                                    textStyle: const TextStyle(
+                                      fontSize: 32.0,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    speed: const Duration(milliseconds: 1),
+                                  ),
+
+                                ],
+                              ),
+                            )
+                        ):
+                        Column(
                           children: [
                             Container(
                               decoration: BoxDecoration(
@@ -395,6 +518,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                         child:Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
+
                                             Row(
                                               children: [
                                                 requestList[index]["crests"] == "Pending"?
@@ -410,11 +534,55 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                                     ]),
                                               ],
                                             ),
-                                            Column(
-                                                crossAxisAlignment: CrossAxisAlignment.end,
+                                            Row(
+                                                mainAxisAlignment: MainAxisAlignment.start,
                                                 children: [
-                                                  Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
-                                                  Text (requestList[index]["reqdate"] == null ? "0 0 0" :requestList[index]["reqdate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                                  Text("Click To",style: TextStyle(fontSize: 8),),
+                                                 GestureDetector(
+                                                   onTap: (){
+
+                                                     setState(() {
+                                                       idno1 = requestList[index]["idno"].toString();
+                                                       type1 = "APP";
+                                                       comment1 = requestList[index]["details"].toString();
+
+                                                       requestAcceptReject(idno1, type1, comment1);
+
+                                                     });
+
+
+                                                   },
+                                                   child: Row(
+                                                     children: [
+                                                       Icon(Icons.check_circle),
+                                                       Text("Accept",style: TextStyle(fontSize: 12,color: Colors.lightGreen),),
+                                                     ],
+                                                   ),
+                                                 ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                 GestureDetector(
+                                                   onTap: (){
+
+                                                     setState(() {
+                                                       idno1 = requestList[index]["idno"].toString();
+                                                       type1 = "NoAPP";
+                                                       comment1 = requestList[index]["details"].toString();
+
+                                                       requestAcceptReject(idno1, type1, comment1);
+
+                                                     });
+                                                   },
+                                                   child: Row(
+                                                     children: [
+                                                       Icon(Icons.cancel,color: Colors.red,),
+                                                       Text("reject",style: TextStyle(fontSize: 12,color: Colors.red),),
+                                                     ],
+                                                   ),
+                                                 )
+
+
                                                 ]),
 
                                           ],
@@ -494,12 +662,20 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                               ),
                                             ),
                                           ),
-
                                         ],
                                       ),
                                       SizedBox(
                                         height: 5,
-                                      )
+                                      ),
+                                      Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            Text (getTranslated(context, 'Date'),style: TextStyle(fontSize: 10,),),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Text (requestList[index]["reqdate"] == null ? "0 0 0" :requestList[index]["reqdate"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                                          ]),
                                     ],
 
                                   ),

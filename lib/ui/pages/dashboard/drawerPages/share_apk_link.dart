@@ -12,9 +12,9 @@ class ShareApkLink extends StatefulWidget {
 
 class _ShareApkLinkState extends State<ShareApkLink> {
   String text = 'https://play.google.com/store/apps/details?id=com.aasha.newaashaflutter';
-  String text2 = 'https://www.test.vastwebindia.com/Home/Index1';
-  String text3 = 'https://www.test.vastwebindia.com/Home/Index1';
-  String text4 = 'https://www.test.vastwebindia.com/Home/Index1';
+  String text2 = 'https://test.vastwebindia.com/Home/Index1';
+  String text3 = 'https://test.vastwebindia.com/Home/Index1';
+  String text4 = 'https://test.vastwebindia.com/Home/Index1';
   String subject = 'App Link';
   List<String> imagePaths = [];
 

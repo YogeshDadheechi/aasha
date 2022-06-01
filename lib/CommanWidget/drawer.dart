@@ -23,6 +23,7 @@ import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MyDrawer extends StatefulWidget {
   final String firmname;
@@ -108,6 +109,16 @@ class _MyDrawerState extends State<MyDrawer> {
     setState(() {
       _authorized = message;
     });
+  }
+
+
+  _launchURL() async {
+    const url = 'https://test.vastwebindia.com/Home/privacy';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 
   @override
@@ -595,6 +606,28 @@ class _MyDrawerState extends State<MyDrawer> {
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text(getTranslated(context, 'Login History'),
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed:(){
+                            _launchURL();
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.privacy_tip,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Privacy Policy",
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),

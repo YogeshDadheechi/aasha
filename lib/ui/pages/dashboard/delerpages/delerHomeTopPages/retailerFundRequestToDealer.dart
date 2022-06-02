@@ -4,6 +4,8 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -33,10 +35,116 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
   String toDate = "";
 
   bool loader = false;
+  bool loader1 = false;
 
   String idno1 = "";
   String type1 = "";
   String comment1 = "";
+
+  TextEditingController inputController  = TextEditingController();
+
+  void rejectRequestDialog(){
+    showDialog(
+        barrierDismissible: false,
+        context: context,
+        useSafeArea: true,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStatee){
+            return Container(
+              color: Colors.black.withOpacity(0.8),
+              child: AlertDialog(
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 5,right: 5),
+                  title: Container(
+                    child: Column(
+                      children:  [
+                        Container(
+                          color:PrimaryColor,
+                          padding: EdgeInsets.only(top: 8,),
+                          child: Container(
+                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                            color: PrimaryColor,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Text("Reject Request",
+                                    style: TextStyle(color: TextColor,fontSize: 20),
+                                    textAlign: TextAlign.left,
+                                  ),
+                                ),
+                                CloseButton(
+                                  color: TextColor,
+                                ),
+                              ],
+                            ),
+
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  content: Container(
+                    margin: EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: 10,),
+                          InputTextField(
+                            controller: inputController,
+                            hint: "Enter Comment",
+                            label: "Enter Comment",
+                            obscureText: false,
+                          ),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              alignment: Alignment.centerRight,
+                              width: 120,
+                              child: MainButtonSecodn(
+                                  onPressed:() async{
+                                    setState(() {
+                                      loader1 = true;
+                                      requestAcceptReject(idno1, type1, inputController.text);
+                                      Navigator.of(context).pop();
+                                    });
+                                  },
+                                  color: SecondaryColor,
+                                  btnText:Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                          child: loader1
+                                              ? SizedBox(
+                                            width: 15,
+                                            height: 15,
+                                            child:
+                                            CircularProgressIndicator(
+                                              valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  SecondaryColor),
+                                              strokeWidth:
+                                              2,
+                                            ),
+                                          ) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),overflow: TextOverflow.ellipsis,maxLines: 1,)
+                                      ),
+                                    ],
+                                  )
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  )
+              ),
+            );
+          });
+        });
+
+  }
 
 
   DateTime selectedDate = DateTime.now();
@@ -216,6 +324,10 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        loader1  = false;
+      });
 
       var data = json.decode(response.body);
       var respo = data["Response"];
@@ -413,9 +525,8 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                     CircularProgressIndicator(
                                       valueColor:
                                       AlwaysStoppedAnimation<Color>(
-                                          SecondaryColor),
-                                      strokeWidth:
-                                      2,
+                                          Colors.white),
+                                      strokeWidth: 2,
                                     ),
                                   ):
                                   IconButton(
@@ -453,7 +564,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   ListView.builder(
+                  ListView.builder(
                       controller: _controllerList,
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
@@ -521,10 +632,10 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
 
                                             Row(
                                               children: [
-                                                requestList[index]["crests"] == "Pending"?
-                                                Icon(Icons.watch_later,color: Colors.yellow[800],):
-                                                    requestList[index]["crests"] == "CLEAR"?
-                                                    Icon(Icons.check_circle,color: Colors.green,):Icon(Icons.cancel,color: Colors.red,),
+                                                requestList[index]["sts"] == "REJECTED"?
+                                                Icon(Icons.cancel,color: Colors.red,):
+                                                requestList[index]["sts"] == "APPROVED"?
+                                                Icon(Icons.check_circle,color: Colors.green,):Icon(Icons.watch_later,color: Colors.yellow[800],),
                                                 SizedBox(width: 5,),
                                                 Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -534,53 +645,54 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
                                                     ]),
                                               ],
                                             ),
+                                            requestList[index]["sts"] == "REJECTED" || requestList[index]["sts"] == "APPROVED"?
+                                            Container():
                                             Row(
                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                 children: [
                                                   Text("Click To",style: TextStyle(fontSize: 8),),
-                                                 GestureDetector(
-                                                   onTap: (){
+                                                  GestureDetector(
+                                                    onTap: (){
 
-                                                     setState(() {
-                                                       idno1 = requestList[index]["idno"].toString();
-                                                       type1 = "APP";
-                                                       comment1 = requestList[index]["details"].toString();
+                                                      setState(() {
+                                                        idno1 = requestList[index]["idno"].toString();
+                                                        type1 = "APP";
+                                                        comment1 = requestList[index]["details"].toString();
 
-                                                       requestAcceptReject(idno1, type1, comment1);
+                                                        requestAcceptReject(idno1, type1, comment1);
 
-                                                     });
+                                                      });
 
 
-                                                   },
-                                                   child: Row(
-                                                     children: [
-                                                       Icon(Icons.check_circle),
-                                                       Text("Accept",style: TextStyle(fontSize: 12,color: Colors.lightGreen),),
-                                                     ],
-                                                   ),
-                                                 ),
+                                                    },
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(Icons.check_circle),
+                                                        Text("Accept",style: TextStyle(fontSize: 10,color: Colors.lightGreen),),
+                                                      ],
+                                                    ),
+                                                  ),
                                                   SizedBox(
                                                     width: 5,
                                                   ),
-                                                 GestureDetector(
-                                                   onTap: (){
+                                                  GestureDetector(
+                                                    onTap: (){
 
-                                                     setState(() {
-                                                       idno1 = requestList[index]["idno"].toString();
-                                                       type1 = "NoAPP";
-                                                       comment1 = requestList[index]["details"].toString();
+                                                      setState(() {
+                                                        idno1 = requestList[index]["idno"].toString();
+                                                        type1 = "NoAPP";
 
-                                                       requestAcceptReject(idno1, type1, comment1);
+                                                        rejectRequestDialog();
 
-                                                     });
-                                                   },
-                                                   child: Row(
-                                                     children: [
-                                                       Icon(Icons.cancel,color: Colors.red,),
-                                                       Text("reject",style: TextStyle(fontSize: 12,color: Colors.red),),
-                                                     ],
-                                                   ),
-                                                 )
+                                                      });
+                                                    },
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(Icons.cancel,color: Colors.red,),
+                                                        Text("Reject",style: TextStyle(fontSize: 10,color: Colors.red),),
+                                                      ],
+                                                    ),
+                                                  )
 
 
                                                 ]),

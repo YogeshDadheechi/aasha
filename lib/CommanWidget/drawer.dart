@@ -617,28 +617,6 @@ class _MyDrawerState extends State<MyDrawer> {
                         ),
                         Divider(height: 1,),
                         TextButton(
-                          onPressed:(){
-                            _launchURL();
-                          },
-                          child: Container(
-                            margin: EdgeInsets.only(left: 8),
-                            child: Row(
-                              children: [
-                                Icon(Icons.privacy_tip,color: SecondaryColor,),
-                                SizedBox(width: 14,),
-                                Expanded(
-                                  child: Text("Privacy Policy",
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
-                                  ),
-                                ),
-                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Divider(height: 1,),
-                        TextButton(
                           onPressed:()async {
                             final storage = new FlutterSecureStorage();
                             storage.deleteAll();
@@ -656,6 +634,27 @@ class _MyDrawerState extends State<MyDrawer> {
                                 Expanded(
                                   child: Text(getTranslated(context, 'Logout APP'), overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed:(){
+                            _launchURL();
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.privacy_tip,color: PrimaryColor,size: 12,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Privacy Policy",
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
                                   ),
                                 ),
                                 Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),

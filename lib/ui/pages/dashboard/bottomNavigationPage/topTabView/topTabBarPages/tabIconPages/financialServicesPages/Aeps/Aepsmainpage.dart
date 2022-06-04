@@ -2026,7 +2026,7 @@ class CustomerInfo extends StatelessWidget {
               Expanded(
                   child: Text(secondText,
                       style: TextStyle(fontSize: 16,),
-                      textAlign: TextAlign.right))
+                      textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
             ],
           ),
         ),

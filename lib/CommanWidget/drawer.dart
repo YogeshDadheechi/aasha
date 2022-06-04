@@ -649,7 +649,6 @@ class _MyDrawerState extends State<MyDrawer> {
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
                               children: [
-                                Icon(Icons.privacy_tip,color: PrimaryColor,size: 12,),
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text("Privacy Policy",

@@ -145,7 +145,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
 
 
-  var maxlen = 8;
+  var maxlen;
   Position _currentPosition;
   List operatorlisr = [];
   String dthoperator = "Select DTH Operator";

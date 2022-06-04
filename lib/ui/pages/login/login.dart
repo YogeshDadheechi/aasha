@@ -237,7 +237,7 @@ class _State extends State<LoginPage> {
 
               if(role == "Retailer"){
 
-                /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
 
                 if(verifymailmob == "true"){
 
@@ -263,13 +263,13 @@ class _State extends State<LoginPage> {
 
               }else if (role == "Dealer"){
 
-                /*_firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
               }else{
 
-                /*_firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
@@ -420,7 +420,7 @@ class _State extends State<LoginPage> {
 
               if(role == "Retailer"){
 
-                /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
 
                 if(verifymailmob == "true"){
 
@@ -472,13 +472,13 @@ class _State extends State<LoginPage> {
 
               }else if (role == "Dealer"){
 
-               /* _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
               }else{
 
-               /* _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
@@ -605,7 +605,7 @@ class _State extends State<LoginPage> {
 
               if(role == "Retailer"){
 
-                /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
 
                 if(verifymailmob == "true"){
 
@@ -657,13 +657,13 @@ class _State extends State<LoginPage> {
 
               }else if (role == "Dealer"){
 
-                /* _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
+                 _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
               }else{
 
-                /* _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
+                 _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
 
                 Navigator.pushReplacement(
                     context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
@@ -839,13 +839,12 @@ class _State extends State<LoginPage> {
 
   void rremember()async{
 
-   /* _firebaseMessaging.getToken().then((token){
+    _firebaseMessaging.getToken().then((token){
       fcmtoken = token;
       print("token - $fcmtoken");
 
       _firebaseMessaging.subscribeToTopic("vastweb").then((value) => Text("value"));
     });
-*/
 
 
     final prefs = await SharedPreferences.getInstance();
@@ -981,10 +980,10 @@ class _State extends State<LoginPage> {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
-   /* _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) => Text("value"));
+    _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) => Text("value"));
     _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) => Text("value"));
-    _firebaseMessaging.unsubscribeFromTopic("vastweb").then((value) => Text("value"));*/
+    _firebaseMessaging.unsubscribeFromTopic("vastweb").then((value) => Text("value"));
     rremember();
   }
 

@@ -12,6 +12,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:uuid/uuid.dart';
 
 class CollectuserInfo extends StatefulWidget {
   const CollectuserInfo({Key key}) : super(key: key);
@@ -102,8 +103,74 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
   String roll1 = "Retailer";
   String dialogName = "Upload Aadhar Front Pic";
 
+  Future<void> userInfo(String username7,String useremail7,
+      String useraddress7,String usermobile7,String key7,String vii7) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
 
-  /*Future<void> remProfile() async {
+    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Retailerrequestdata",
+        {
+          "name": username7,
+          "email": useremail7,
+          "address":useraddress7,
+          "mobile" :usermobile7,
+          "value1":key7,
+          "value2":vii7,
+        });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      // ignore: missing_return
+    ).timeout(Duration(seconds: 30), onTimeout: (){
+      setState(() {
+        _isloading = false;
+
+      });
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      setState(() {
+        _isloading = false;
+      });
+      var data = json.decode(response.body);
+      var Status = data["status"].toString();
+      var msz = data["message"].toString();
+
+      if(Status == "SUCCESS"){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz + "\n Plaese Contact To Dealer",
+          title: Status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+            setState(() {
+              _isloading = false;
+            });
+            },
+        );
+
+
+      }else{
+      }
+
+    } else {
+      throw Exception('Service Failed');
+    }
+  }
+
+
+  Future<void> remProfile() async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -161,7 +228,7 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
       pinCode1 = data2["PIN"];
       email1 = data2["Email"];
       address1 = data2["Address"];
-      district1 = data2["District"];
+      /*district1 = data2["District"];
       districtId1 = data2["DistrictID"].toString();
       state1 = data2["State"];
       stateId1 = data2["StateID"].toString();
@@ -199,7 +266,7 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
       businessTypeCode1 = data2["BusinessTypeCode"];
 
       DateTime dateJoin = DateTime.parse(joinDate1);
-      dateNow = DateFormat.yMd().format(dateJoin);
+      dateNow = DateFormat.yMd().format(dateJoin);*/
 
 
     } else {
@@ -209,160 +276,12 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
 
   }
 
-  Future<void> userdetails() async {
-
-    final prefs = await SharedPreferences.getInstance();
-    final storage = new FlutterSecureStorage();
-    var a = await storage.read(key: "accessToken");
-
-    String token = a;
-
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
-
-    final http.Response response = await http.get(url,
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
-
-    });
-
-    print(response);
-
-    if (response.statusCode == 200) {
-      var dataa = json.decode(response.body);
-      var data = dataa["data"];
-      var keyy = data["kkkk"];
-      var vii = data["vvvv"];
-      var firmnamee = data["frmanems"];
-      var remainbal = data["remainbal"];
-      var photoo = data["photoss"];
-      var adminfirmnam = data["adminfarmname"];
-      var passcode = data["passcodests"]["Status"];
-
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-
-
-      final encrypter = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-      final decrypted1 = encrypter.decrypt(encrypt.Encrypted.fromBase64(firmnamee), iv: iv);
-      final decrypted2 = encrypter.decrypt(encrypt.Encrypted.fromBase64(remainbal), iv: iv);
-
-      if(adminfirmnam == null){
-
-        setState(() {
-          adminfirmname = "No Firm Name";
-        });
-
-      }else{
-
-        final decrypted4 = encrypter.decrypt(encrypt.Encrypted.fromBase64(adminfirmnam), iv: iv);
-        adminfirmname = decrypted4.toString();
-      }
-
-      if(photoo == null){
-        photoo = "";
-      }else{
-        final decrypted3 = encrypter.decrypt(encrypt.Encrypted.fromBase64(photoo), iv: iv);
-        photo = decrypted3.toString();
-      }
-
-      firmname = decrypted1.toString();
-      balance = decrypted2.toString();
-
-      prefs.setString("firmname", firmname);
-
-      *//*allBalanceShow();*//*
-
-    } else {
-      throw Exception('Failed to load themes');
-    }
-
-    setState(() {
-      firmname;
-      adminfirmname;
-    });
-    *//*setState(() {
-      if(balance == null || posBalance == null){
-        blTest = true;
-      }
-      else{
-        blTest = false;
-      }
-    });*//*
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    remProfile();
   }
-
-  getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
-        .then((Position position) {
-      setState(() {
-        _currentPosition = position;
-        print(_currentPosition);
-      });
-      _getAddressFromLatLng();
-    }).catchError((e) {
-      print(e);
-    });
-  }
-
-  _getAddressFromLatLng() async {
-    try {
-      List<Placemark> p = await placemarkFromCoordinates(
-          _currentPosition.latitude, _currentPosition.longitude);
-
-      Placemark place = p[0];
-
-      setState(() {
-        lat = _currentPosition.latitude.toString();
-        long = _currentPosition.longitude.toString();
-        address = place.street;
-        city = place.locality;
-        postcode = place.postalCode;
-      });
-
-
-    } catch (e) {
-      print(e);
-    }
-  }
-
-  static const platform = const MethodChannel('com.aasha/credoPay');
-
-  Future<void> getloctation() async {
-
-    setState(() {
-      _isloading = true;
-    });
-    try {
-      final result = await platform.invokeMethod('getlocation');
-
-      print(result);
-
-      setState(() {
-        lat = result['1'].toString();
-        long = result['2'].toString();
-        city = result['3'].toString();
-        address = result['4'].toString();
-        postcode = result['5'].toString();
-      });
-
-
-
-    } on PlatformException catch (e) {
-
-      print(e);
-    }
-
-  }*/
-
-
 
 
   @override
@@ -497,47 +416,30 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
                       setState(() {
                         _isloading = true;
 
-                        CoolAlert.show(
-                          backgroundColor: PrimaryColor.withOpacity(0.7),
-                          context: context,
-                          type: CoolAlertType.error,
-                          text: "These Data Is Important For Account Management In App So Can Not Delete Data ",
-                          title: "Failed",
-                          confirmBtnText: 'OK',
-                          confirmBtnColor: Colors.red,
-                          onConfirmBtnTap: (){
-                            Navigator.pop(context);
-                            setState(() {
-                              _isloading = false;
-                            });
-
-                          },
-                        );
                       });
 
-                     /* String collect1 = showvalue1.toString();
+                      String collect1 = showvalue1.toString();
                       String collect2 = showvalue2.toString();
                       String collect3 = showvalue3.toString();
                       String collect4 = showvalue4.toString();
-                      var obj = {};*/
+                      var obj = {};
 
-                      /*if(collect1 == "true"){
+                      if(collect1 == "true"){
                         name5 = name1.toString();
-                        obj["Name"] = name1.toString();
+                        //obj["Name"] = name1.toString();
                       }
                       if(collect2 == "true"){
                         email5 = email1.toString();
-                        obj["Email"] = name1.toString();
+                        //obj["Email"] = name1.toString();
                       }
                       if(collect3 == "true"){
                         address5 = address1.toString();
                       }
                       if(collect4 == "true"){
                         mobile5 = mobile1.toString();
-                      }*/
+                      }
 
-
-
+                      userInfoEncrypt(name5,email5,address5,mobile5);
 
 
 
@@ -552,6 +454,18 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
                     ),
                   )
                 ),
+                SizedBox(
+                  height: 10,
+                ),
+                Container(
+                  margin: EdgeInsets.all(10),
+                  child: Row(
+                    children: [
+                      Text("NOTE :-",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: PrimaryColor),),
+                      Text("Following Data Use In Account management",style: TextStyle(color: SecondaryColor),),
+                    ],
+                  ),
+                )
 
               ],
             ),
@@ -562,4 +476,39 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
 
     );
   }
+
+  void userInfoEncrypt(String name6, String email6,String address6,String mobile6) async {
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0, 16);
+    var ivstr = uuid.v4().substring(0, 16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR = ivstr.toString(); //16 byte
+
+     String keyencoded1 = base64.encode(utf8.encode(keySTR));
+      print(keyencoded1);
+     String viencoded1= base64.encode(utf8.encode(ivSTR));
+      print(viencoded1);
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(
+        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+    final encrypted1 = encrypter.encrypt(name6, iv: iv);
+    final encrypted2 = encrypter.encrypt(email6, iv: iv);
+    final encrypted3 = encrypter.encrypt(address6, iv: iv);
+    final encrypted4 = encrypter.encrypt(mobile6, iv: iv);
+
+    String username2 = encrypted1.base64;
+    String useremail2 = encrypted2.base64;
+    String useraddress2 = encrypted3.base64;
+    String usermobile2 = encrypted4.base64;
+
+
+    userInfo(username2,useremail2,useraddress2,usermobile2,keyencoded1,viencoded1);
+
+  }
+
 }

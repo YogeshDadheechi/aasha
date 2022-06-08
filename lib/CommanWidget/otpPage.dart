@@ -23,6 +23,8 @@ import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:uuid/uuid.dart';
+import 'package:encrypt/encrypt.dart' as encrypt;
 
 
 class VerifyPhone extends StatefulWidget {
@@ -41,6 +43,9 @@ class _VerifyPhoneState extends State<VerifyPhone> {
   bool _isloading = false;
   String netname,ipadd,modelname,androidid;
   String passType;
+  String keyencoded2;
+  String viencoded2;
+  String accessToken = '';
 
   String role;
   Position _currentPosition;
@@ -55,23 +60,67 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     getCurrentLocation();
   }
 
-  Future<void> _executeLogin(String otp) async {
+
+
+
+  Future<void> _executeLogin(String user1,String pass1,String otp1,BuildContext ctx) async {
+    var url = new Uri.http("api.vastwebindia.com", "/token");
+    print(url);
+
     Map body = {
-      'UserName': widget.email,
-      'Password': widget.pass,
+      'UserName': user1,
+      'Password': pass1,
       'grant_type': 'password',
-      'X-OTP':otp
+      'X-OTP':otp1
     };
+
+    http.Response response = await http.post(
+      url,
+      headers: {"Accept": "*/*", "Authorization": 'bearer'+ accessToken,"value1": keyencoded2,
+        "value2": viencoded2 },
+      body: body,
+    );
+
+    print(response);
+
     try {
-      final Map response = await ApiBaseHelper().post('/token', {}, body);
-      var flutterStorage = FlutterStorageHelper();
-      flutterStorage.addNewItem('accessToken', response['access_token']);
-      flutterStorage.addNewItem('userId', response['userId']);
-      flutterStorage.addNewItem('role', response['role']);
-      getloctation();
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        print(dataa);
+        /* final Map response = await ApiBaseHelper().post('/token', {}, body);*/
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('accessToken', dataa['access_token']);
+        flutterStorage.addNewItem('userId', dataa['userId']);
+        flutterStorage.addNewItem('role', dataa['role']);
+        //flutterStorage.addNewItem('tokendate', dataa['.expires']);
+
+        getloctation();
+      }else{
+
+        setState(() {
+          _isloading = false;
+
+        });
+
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CustomDialog(
+                buttonText:getTranslated(context, 'ok'),
+                color: Colors.red,
+                description: "Invalid OTP",
+                title: getTranslated(context, 'Warning'),
+                icon: Icons.cancel,
+                onpress: (){ Navigator.of(context).pop();},
+              );
+
+
+            });
+
+
+      }
 
     } catch (e) {
-
 
       print(e);
 
@@ -80,17 +129,20 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
       });
 
-      CoolAlert.show(
-        backgroundColor: PrimaryColor.withOpacity(0.6),
-        context: context,
-        type: CoolAlertType.error,
-        text: "Invalid OTP",
-        title: getTranslated(context, 'Warning'),
-        confirmBtnText: 'OK',
-        confirmBtnColor: Colors.red,
-        onConfirmBtnTap: (){
-          Navigator.of(context).pop();},
-      );
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return CustomDialog(
+              buttonText:getTranslated(context, 'ok'),
+              color: Colors.red,
+              description: "Invalid OTP",
+              title: getTranslated(context, 'Warning'),
+              icon: Icons.cancel,
+              onpress: (){ Navigator.of(context).pop();},
+            );
+
+
+          });
     }
   }
   static const platform = const MethodChannel('com.aasha/credoPay');
@@ -307,11 +359,16 @@ class _VerifyPhoneState extends State<VerifyPhone> {
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> OTPCheck() async {
+  Future<void> OTPCheck(String user4,String pass4,String key4,String vii4) async {
     String token = "";
 
     var uri = new Uri.http("api.vastwebindia.com", "/api/Account/getOtp",
-        {"userid": widget.email, "pwd": widget.pass});
+        {
+          "userid": user4,
+          "pwd": pass4,
+          "valuess1":key4,
+          "valuesss2" :vii4,
+        });
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -446,7 +503,8 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                OTPCheck();
+                                //OTPCheck();
+                                OTPCheckEncrypt(widget.email,widget.pass);
                               },
                               child: Text(
                                 "Resend",
@@ -485,7 +543,11 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                               netname = prefs.getString('conntype');
                               ipadd = prefs.getString('ipaddress');
 
-                              _executeLogin(code);
+                              //_executeLogin(code);
+
+                              print(widget.email);
+                              print(widget.pass);
+                              _executeLoginEncrypt1(widget.email,widget.pass,code);
 
                             },
                             child: _isloading
@@ -600,6 +662,68 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     } catch (e) {
       print(e);
     }
+  }
+
+  void OTPCheckEncrypt(String name, String pass) async {
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0, 16);
+    var ivstr = uuid.v4().substring(0, 16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR = ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(
+        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+    final encrypted1 = encrypter.encrypt(name, iv: iv);
+    final encrypted2 = encrypter.encrypt(pass, iv: iv);
+
+    String username = encrypted1.base64;
+    String userpass = encrypted2.base64;
+
+    OTPCheck(username, userpass,keyencoded,viencoded);
+
+  }
+
+
+  void _executeLoginEncrypt1(String name1,String pass1,String code1) async {
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0, 16);
+    var ivstr = uuid.v4().substring(0, 16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR = ivstr.toString(); //16 byte
+
+    keyencoded2 = base64.encode(utf8.encode(keySTR));
+    print(keyencoded2);
+    viencoded2 = base64.encode(utf8.encode(ivSTR));
+    print(viencoded2);
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(
+        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+    final encrypted1 = encrypter.encrypt(name1, iv: iv);
+    final encrypted2 = encrypter.encrypt(pass1, iv: iv);
+    final encrypted3 = encrypter.encrypt(code1, iv: iv);
+
+    String username1 = encrypted1.base64;
+    print(username1);
+    String userpass1 = encrypted2.base64;
+    print(userpass1);
+    String usercode1 = encrypted3.base64;
+    print(usercode1);
+
+    _executeLogin(username1, userpass1,usercode1,context);
+
   }
 
 }

@@ -1522,7 +1522,7 @@ class _ProfileState extends State<Profile> {
                       children: [
                         Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
                         Container(
-                          width: MediaQuery.of(context).size.width/1.5,
+                            width: MediaQuery.of(context).size.width/1.5,
                             child: Text(viewType == getTranslated(context, 'View panCard') ? getTranslated(context, 'View PanCard pic') :viewType == null ?"":viewType, style: TextStyle(fontSize: 18,color: TextColor),overflow: TextOverflow.ellipsis,)),
                       ],
                     ),
@@ -2312,7 +2312,7 @@ class _ProfileState extends State<Profile> {
                                         style: TextStyle(
                                             fontSize: 20, color: SecondaryColor),
                                         textAlign: TextAlign.left,
-                                          overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
 
@@ -3674,7 +3674,7 @@ class _ProfileState extends State<Profile> {
                                         style: TextStyle(
                                             fontSize: 18, color: SecondaryColor),
                                         textAlign: TextAlign.left,
-                                          overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                     Container(

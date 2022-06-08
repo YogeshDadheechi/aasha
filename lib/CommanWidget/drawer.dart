@@ -12,6 +12,7 @@ import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/Notification.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/careandsupport.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/collectUserInfo.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/companyinformaction.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/distributorinformation.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/loginReport.dart';
@@ -543,6 +544,27 @@ class _MyDrawerState extends State<MyDrawer> {
                                 SizedBox(width: 14,),
                                 Expanded(
                                   child: Text(getTranslated(context, 'Distributor'), overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1,),
+                        TextButton(
+                          onPressed: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => CollectuserInfo()));
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(left: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.assignment_ind_outlined,color: SecondaryColor,),
+                                SizedBox(width: 14,),
+                                Expanded(
+                                  child: Text("Collect User Info", overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 16),
                                   ),
                                 ),

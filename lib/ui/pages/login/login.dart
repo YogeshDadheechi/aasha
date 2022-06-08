@@ -30,6 +30,8 @@ import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:device_info/device_info.dart';
+import 'package:uuid/uuid.dart';
+import 'package:encrypt/encrypt.dart' as encrypt;
 
 class LoginPage extends StatefulWidget {
   @override
@@ -44,13 +46,22 @@ class _State extends State<LoginPage> {
 
   String passType;
 
+  String keyencoded1;
+  String viencoded1;
+  String accessToken = '';
+
   // ignore: unused_element, non_constant_identifier_names
 
-  Future<void> OTPCheck(String email, String pass) async {
+  Future<void> OTPCheck(String email, String pass , String Key,String vii) async {
     String token = "";
 
     var uri = new Uri.http("api.vastwebindia.com", "/api/Account/getOtp",
-        {"userid": email, "pwd": pass});
+        {
+          "userid": email,
+          "pwd": pass,
+          "valuess1":Key,
+          "valuesss2" :vii,
+        });
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -78,7 +89,12 @@ class _State extends State<LoginPage> {
 
       if (status == "FAILED") {
         if (message == "2FA is disabled") {
-          _executeLogin(email, pass, context);
+
+          //_executeLogin(email, pass, context);
+
+          _executeLoginEncrypt(nameController.text, passwordController.text);
+
+
         } else {
           setState(() {
             _isloading = false;
@@ -107,7 +123,7 @@ class _State extends State<LoginPage> {
         _isloading = false;
         Navigator.pushReplacement(
             context, MaterialPageRoute(builder: (context) => VerifyPhone(
-          email: email,pass: pass,)));
+          email: nameController.text,pass: passwordController.text,)));
       }else{
 
 
@@ -136,23 +152,53 @@ class _State extends State<LoginPage> {
   }
 
   Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
-
+    var url = new Uri.http("api.vastwebindia.com", "/token");
+    print(url);
 
     Map body = {
       'UserName': username,
       'Password': password,
       'grant_type': 'password'
     };
+
+    http.Response response = await http.post(
+      url,
+      headers: {"Accept": "*/*", "Authorization": 'bearer'+ accessToken,"value1": keyencoded1,
+      "value2": viencoded1 },
+      body: body,
+    );
+
+    print(response);
+
     try {
-      final Map response = await ApiBaseHelper().post('/token', {}, body);
-      var flutterStorage = FlutterStorageHelper();
-      flutterStorage.addNewItem('accessToken', response['access_token']);
-      flutterStorage.addNewItem('userId', response['userId']);
-      flutterStorage.addNewItem('role', response['role']);
-      flutterStorage.addNewItem('tokendate', response['.expires']);
+      if (response.statusCode == 200) {
+        var dataa = json.decode(response.body);
+        print(dataa);
+        /* final Map response = await ApiBaseHelper().post('/token', {}, body);*/
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('accessToken', dataa['access_token']);
+        flutterStorage.addNewItem('userId', dataa['userId']);
+        flutterStorage.addNewItem('role', dataa['role']);
+        flutterStorage.addNewItem('tokendate', dataa['.expires']);
 
 
-      authtask();
+        authtask();
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: "Service Error",
+          title: getTranslated(context, 'Warning'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
+
+
+      }
     } catch (e) {
       print(e);
       _isloading = false;
@@ -181,7 +227,7 @@ class _State extends State<LoginPage> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "fcmtoken",
+        "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
         "Longitude": long,
@@ -220,7 +266,6 @@ class _State extends State<LoginPage> {
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
           var verifymailmob = data["message"]["VEREmailPhone"].toString();
-
 
           if(loginsts == "Y"){
 
@@ -349,7 +394,7 @@ class _State extends State<LoginPage> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "fcmtoken",
+        "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
         "Longitude": long,
@@ -397,6 +442,7 @@ class _State extends State<LoginPage> {
         });
         var data = json.decode(response.body);
         String status = data["status"].toString();
+
 
 
         if (status == "SUCCESS") {
@@ -544,7 +590,7 @@ class _State extends State<LoginPage> {
 
       var uri =
       new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
-        "Devicetoken": "fcmtoken",
+        "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": "No location get",
         "Longitude": "No location get",
@@ -1354,7 +1400,7 @@ class _State extends State<LoginPage> {
                                             }
                                           });
 
-                                          OTPCheck(nameController.text, passwordController.text);
+                                          OTPCheckEncrypt(nameController.text, passwordController.text);
                                         }
 
                                       },
@@ -1408,6 +1454,67 @@ class _State extends State<LoginPage> {
       ), );
 
   }
+
+  void OTPCheckEncrypt(String name, String pass) async {
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0, 16);
+    var ivstr = uuid.v4().substring(0, 16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR = ivstr.toString(); //16 byte
+
+    String keyencoded = base64.encode(utf8.encode(keySTR));
+    String viencoded = base64.encode(utf8.encode(ivSTR));
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(
+        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+    final encrypted1 = encrypter.encrypt(name, iv: iv);
+    final encrypted2 = encrypter.encrypt(pass, iv: iv);
+
+    String username = encrypted1.base64;
+    String userpass = encrypted2.base64;
+
+    OTPCheck(username, userpass,keyencoded,viencoded);
+
+  }
+
+
+  void _executeLoginEncrypt(String name1, String pass1) async {
+    var uuid = Uuid();
+    var keyst = uuid.v1().substring(0, 16);
+    var ivstr = uuid.v4().substring(0, 16);
+
+    String keySTR = keyst.toString(); //16 byte
+    String ivSTR = ivstr.toString(); //16 byte
+
+     keyencoded1 = base64.encode(utf8.encode(keySTR));
+     print(keyencoded1);
+     viencoded1= base64.encode(utf8.encode(ivSTR));
+     print(viencoded1);
+
+    final key = encrypt.Key.fromUtf8(keySTR);
+    final iv = encrypt.IV.fromUtf8(ivSTR);
+
+    final encrypter = encrypt.Encrypter(
+        encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
+
+    final encrypted1 = encrypter.encrypt(name1, iv: iv);
+    final encrypted2 = encrypter.encrypt(pass1, iv: iv);
+
+    String username1 = encrypted1.base64;
+    print(username1);
+    String userpass1 = encrypted2.base64;
+    print(userpass1);
+
+    _executeLogin(username1, userpass1,context);
+
+  }
+
+
 
    getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)

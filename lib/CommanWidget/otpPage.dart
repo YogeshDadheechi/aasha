@@ -19,6 +19,7 @@ import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
+import 'package:myapp/ui/pages/login/OtpTest.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -94,7 +95,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
         flutterStorage.addNewItem('role', dataa['role']);
         //flutterStorage.addNewItem('tokendate', dataa['.expires']);
 
-        getloctation();
+        authtask();
       }else{
 
         setState(() {
@@ -173,7 +174,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
         postcode = result['5'].toString();
       });
 
-     return authtask();
+     return authtask2();
 
 
     } on PlatformException catch (e) {
@@ -317,26 +318,29 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
         }else {
 
-          String message = data["message"];
+          /*String message = data["message"];
           final storage = new FlutterSecureStorage();
           storage.deleteAll();
 
           setState(() {
             _isloading = false;
 
-          });
+          });*/
 
           CoolAlert.show(
-            backgroundColor: PrimaryColor.withOpacity(0.6),
+            backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
-            type: CoolAlertType.error,
-            text: message.toUpperCase(),
-            title: getTranslated(context, 'Warning'),
-            confirmBtnText: 'OK',
-            confirmBtnColor: Colors.red,
+            type: CoolAlertType.info,
+            text: "Right now we are not able to proceed as we haven't received 'GPS Location' and 'GPRS Location' yet, please try again after changing current location or double click on Try Again button.",
+            title: status,
+            confirmBtnText: 'Try Again',
+            confirmBtnColor: Colors.green,
             onConfirmBtnTap: (){
-              Navigator.of(context).pop();},
+              Navigator.of(context).pop();
+              getloctation();
+            },
           );
+
 
         }
       } else {
@@ -356,6 +360,445 @@ class _VerifyPhoneState extends State<VerifyPhone> {
       storage.deleteAll();
     }
 
+  }
+
+  Future<void> authtask2() async {
+    final storage = new FlutterSecureStorage();
+    final prefs = await SharedPreferences.getInstance();
+    var token = await storage.read(key: "accessToken");
+    role = await storage.read(key: "role");
+
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+        "Devicetoken": "fcmtoken",
+        "ImeiNo": androidid,
+        "Latitude": lat,
+        "Longitude": long,
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": address,
+        "City": city,
+        "PostalCode": postcode,
+        "InternetTYPE":netname
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+        // ignore: unnecessary_statements
+        SnackBar;
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      }).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        setState(() {
+          _isloading = false;
+        });
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+
+        if (status == "SUCCESS") {
+
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+          passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
+
+
+          if(loginsts == "Y"){
+
+            if(message == "BOXOPEN"){
+
+              Navigator.pushReplacement(
+                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+            }
+
+            if (message == "BOXNOTOPEN") {
+              _isloading = false;
+
+              if(role == "Retailer"){
+
+                /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
+
+                if(verifymailmob == "true"){
+
+                  verifyusers();
+
+                }else{
+
+                  var kycvideostatus = data["message"]["VIDEOKYC"];
+                  var referalcode = data["message"]["SELFREFFERALCODE"];
+                  prefs.setString('referlcode', referalcode);
+                  prefs.setString('kyvvideostatus', kycvideostatus);
+
+                  if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                  } else if(kycvideostatus == "VideoKYCPENDING"){
+
+                    CoolAlert.show(
+                      backgroundColor: PrimaryColor.withOpacity(0.6),
+                      context: context,
+                      type: CoolAlertType.warning,
+                      text: "Your Video Kyc is Pending. Contact to Admin.",
+                      title: "Pending",
+                      confirmBtnText: 'OK',
+                      confirmBtnColor: Colors.yellow[700],
+                      onConfirmBtnTap: (){
+                        setState(() {
+                          _isloading = false;
+                        });
+                        final storage = new FlutterSecureStorage();
+                        storage.deleteAll();
+                        Navigator.of(context).pop();
+
+                      },
+                    );
+
+
+                  }else {
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => Dashboard()));
+                  }
+
+
+                }
+
+
+
+              }else if (role == "Dealer"){
+
+                /* _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }else{
+
+                /* _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
+              }
+
+            } else {
+
+            }
+
+          }else{
+
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+
+            setState(() {
+              _isloading = false;
+
+            });
+
+
+            CoolAlert.show(
+              backgroundColor: PrimaryColor.withOpacity(0.6),
+              context: context,
+              type: CoolAlertType.error,
+              text: "Contact to Admin. Please Check login status.",
+              title: getTranslated(context, 'Warning'),
+              confirmBtnText: 'OK',
+              confirmBtnColor: Colors.red,
+              onConfirmBtnTap: (){
+                Navigator.of(context).pop();},
+            );
+          }
+
+
+        } else {
+
+          authtask3();
+        }
+
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
+  Future<void> authtask3() async {
+    final storage = new FlutterSecureStorage();
+    final prefs = await SharedPreferences.getInstance();
+    var token = await storage.read(key: "accessToken");
+    role = await storage.read(key: "role");
+
+
+    try{
+
+      var uri =
+      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+        "Devicetoken": "fcmtoken",
+        "ImeiNo": androidid,
+        "Latitude": "No location get",
+        "Longitude": "No location get",
+        "ModelNo": modelname,
+        "IPAddress": ipadd,
+        "Address": "No location get",
+        "City": "No location get",
+        "PostalCode": "No location get",
+        "InternetTYPE":netname
+      });
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+        setState(() {
+          _isloading = false;
+
+        });
+        // ignore: unnecessary_statements
+        SnackBar;
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+      }).timeout(Duration(seconds: 15), onTimeout: (){
+        setState(() {
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.greenAccent,
+            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+        });
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        _isloading = false;
+        var data = json.decode(response.body);
+        String status = data["status"].toString();
+
+        if (status == "SUCCESS") {
+          var message = data["message"]["Status"];
+          var loginsts = data["message"]["APPLOGINSTATUS"];
+          passType = data["message"]["BOXTYPE"];
+          var verifymailmob = data["message"]["VEREmailPhone"].toString();
+
+          if(loginsts == "Y"){
+            if(message == "BOXOPEN"){
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+            }
+
+            if (message == "BOXNOTOPEN") {
+
+              _isloading = false;
+
+              if(role == "Retailer"){
+
+                /*_firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));*/
+
+                if(verifymailmob == "true"){
+
+                  verifyusers();
+
+                }else{
+
+                  var kycvideostatus = data["message"]["VIDEOKYC"];
+                  var referalcode = data["message"]["SELFREFFERALCODE"];
+                  prefs.setString('referlcode', referalcode);
+                  prefs.setString('kyvvideostatus', kycvideostatus);
+
+                  if(kycvideostatus =="VideoKYCNOTDONE"){
+
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
+
+                  } else if(kycvideostatus == "VideoKYCPENDING"){
+
+                    CoolAlert.show(
+                      backgroundColor: PrimaryColor.withOpacity(0.6),
+                      context: context,
+                      type: CoolAlertType.warning,
+                      text: "Your Video Kyc is Pending. Contact to Admin.",
+                      title: "Pending",
+                      confirmBtnText: 'OK',
+                      confirmBtnColor: Colors.yellow[700],
+                      onConfirmBtnTap: (){
+                        setState(() {
+                          _isloading = false;
+                        });
+                        final storage = new FlutterSecureStorage();
+                        storage.deleteAll();
+                        Navigator.of(context).pop();
+
+                      },
+                    );
+
+
+                  }else {
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => Dashboard()));
+                  }
+
+
+                }
+
+
+
+              }else if (role == "Dealer"){
+
+                /* _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));*/
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
+              }else{
+
+                /* _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));*/
+
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+
+              }
+
+            } else {
+
+            }
+
+          }else{
+
+            final storage = new FlutterSecureStorage();
+            storage.deleteAll();
+
+            setState(() {
+              _isloading = false;
+
+            });
+
+
+            CoolAlert.show(
+              backgroundColor: PrimaryColor.withOpacity(0.6),
+              context: context,
+              type: CoolAlertType.error,
+              text: "Contact to Admin. Please Check login status.",
+              title: getTranslated(context, 'Warning'),
+              confirmBtnText: 'OK',
+              confirmBtnColor: Colors.red,
+              onConfirmBtnTap: (){
+                Navigator.of(context).pop();},
+            );
+          }
+
+
+        } else {
+
+          String message = data["message"];
+          final storage = new FlutterSecureStorage();
+          storage.deleteAll();
+
+          setState(() {
+            _isloading = false;
+          });
+
+
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.6),
+            context: context,
+            type: CoolAlertType.error,
+            text: message.toUpperCase(),
+            title: getTranslated(context, 'Warning'),
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.of(context).pop();},
+          );
+        }
+
+      } else {
+        _isloading = false;
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+    }
+
+  }
+
+  Future<void> verifyusers() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http(
+        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var status = dataa["status"];
+
+      setState(() {
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => OTPTEST()));
+      });
+    } else {
+      throw Exception('Failed');
+    }
   }
 
   // ignore: non_constant_identifier_names

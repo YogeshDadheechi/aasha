@@ -689,7 +689,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   Future<dynamic> gatwaypay(String type) async {
 
     try {
-      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : "test.abc.com", 'pyfurl': "test.abc.com", 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile, 'txnid':uniqid});
+      final String result = await platform.invokeMethod('paygatway', {'type' : type, 'pyamount' : widget.amount, 'pysurl' : txnsuccessUrl, 'pyfurl': txnfailureUrl, 'pykey': Merchantkey,'pysalt':marsalt,'pyname':mrchname,'pyemail':merchemail,'pymobile':merchmobile, 'txnid':uniqid});
       print(result);
 
       if(result != null){

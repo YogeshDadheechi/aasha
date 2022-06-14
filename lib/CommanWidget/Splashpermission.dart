@@ -183,6 +183,7 @@ class _permissionsState extends State<permissions> {
 
         }else{
 
+          Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
         }
       }
 
@@ -232,6 +233,8 @@ class _permissionsState extends State<permissions> {
               ),
             ],
           ));
+    }else{
+      Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
     }
   }
 
@@ -317,9 +320,9 @@ class _permissionsState extends State<permissions> {
 
   @override
   void initState() {
-    checkversion();
     // TODO: implement initState
     super.initState();
+    checkversion();
     dataconnection();
 
   }
@@ -327,8 +330,10 @@ class _permissionsState extends State<permissions> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      child: Center(
-        child: Image.asset('assets/aashalogo.png'),
+      child: Container(
+        child: Center(
+          child: Image.asset('assets/aashalogo.png'),
+        ),
       ),
     );
   }

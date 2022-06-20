@@ -367,11 +367,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       var offelist = data["Response"];
 
 
-      /* if (offelist.contains(null) ||
+       if (offelist.contains(null) ||
           offerlist1.length == "" ||
           offerlist1.length == 0) {
         plancheking(operator, circle, "FULLTT", "mobile");
-      }*/
+      }
 
       setState(() {
         _isvisible = true;

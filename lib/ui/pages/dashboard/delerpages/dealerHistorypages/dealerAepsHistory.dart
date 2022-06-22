@@ -28,7 +28,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
 
 
   DateTime selectedDate = DateTime.now();
- DateTime selectedDate2 = DateTime.now();
+  DateTime selectedDate2 = DateTime.now();
 
   Future<void> _selectDate(BuildContext context) async {
 
@@ -673,9 +673,15 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
                                             children: [
                                               Row(
                                                 children: [
-                                                  delHistory[index]["status"] == "Pending"?
+                                                  delHistory[index]["Status"] == "Pending"?
                                                   Icon(Icons.watch_later,color: Colors.yellow[800],):
-                                                  delHistory[index]["status"] == "SUCCESS"?
+                                                  delHistory[index]["Status"] == "Balance"?
+                                                  Icon(Icons.format_bold_rounded,color: Colors.brown[800],):
+                                                  delHistory[index]["Status"] == "Refund"?
+                                                  Icon(Icons.refresh_rounded,color: Colors.blue[800],):
+                                                  delHistory[index]["Status"] == "M_Success"?
+                                                  Icon(Icons.check_circle,color: Colors.green,):
+                                                  delHistory[index]["Status"] == "Success"?
                                                   Icon(Icons.check_circle,color: Colors.green,):Icon(Icons.cancel,color: Colors.red,),
                                                   SizedBox(width: 5,),
                                                   Column(
@@ -754,7 +760,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: [
                                                     Text(getTranslated(context, 'Type') ,style: TextStyle(fontSize: 10),),
-                                                    Text( delHistory[index]["Type"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
+                                                    Text(delHistory[index]["Type"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),textAlign: TextAlign.center,)
                                                   ],
                                                 ),
                                               ),
@@ -767,14 +773,13 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
                                         Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text("Bank UTR",style: TextStyle(fontSize: 10,),),
-                                                    Text (delHistory[index]["BankRRN"] == "" ? "....." :delHistory[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                                  ],
-                                                )),
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text("Bank UTR",style: TextStyle(fontSize: 10,),),
+                                                Text (delHistory[index]["BankRRN"] == null ? " " :delHistory[index]["BankRRN"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                              ],
+                                            ),
                                           ],
                                         ),
                                       ],

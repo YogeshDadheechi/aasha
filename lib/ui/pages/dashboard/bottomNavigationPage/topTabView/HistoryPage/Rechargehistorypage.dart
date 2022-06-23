@@ -517,7 +517,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
                           Icon(Icons.warning_rounded,color: Colors.red,size: 80,),
                           Container(
                              margin: EdgeInsets.only(left: 5,right: 5),
-                              child: Text("Your Dispute Request Already in Queue",style: TextStyle(color: Colors.red),)),
+                              child: Text(disputemsz.toString(),style: TextStyle(color: Colors.red),)),
                           SizedBox(
                             height: 10,
                           ),

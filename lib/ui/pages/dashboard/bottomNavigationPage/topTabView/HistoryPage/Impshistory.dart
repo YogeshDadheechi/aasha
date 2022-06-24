@@ -1853,11 +1853,18 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             String ifscc = items[index]["IFSC"].toString();
                                                             String bnkname = items[index]["BankName"];
                                                             String accnum = items[index]["AccountNo"].toString();
+                                                            String rempre = items[index]["REM_Remain_Pre"].toString();
+                                                            String rempost = items[index]["REM_Remain_Post"].toString();
+                                                            String remname = items[index]["RetailerName"].toString();
+                                                            String charge = items[index]["Income"].toString();
 
                                                             Navigator.push(
                                                                 context,
                                                                 MaterialPageRoute(
-                                                                    builder: (context) => PrintImpsdata(Number: number,status: status,date: date,trnsid: trnsid,amount: amount,txntype: txntype,accno: accnum,ifsc: ifscc,bnkname: bnkname,)));
+                                                                    builder: (context) => PrintImpsdata(Number: number,status: status,
+                                                                      date: date,trnsid: trnsid,amount: amount,txntype: txntype,
+                                                                      accno: accnum,ifsc: ifscc,bnkname: bnkname,Rempre: rempre,
+                                                                      Rempost: rempost,Remname: remname,Charge: charge,)));
                                                           },
                                                           child: Column(
                                                             children: [

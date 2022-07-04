@@ -77,7 +77,7 @@ class _SharecashdepositeState extends State<Sharecashdeposite> {
                 child: pw.Image(img),
               ),
 
-              pw.Text("Recharge Drishti",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
+              pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
                   height: 10

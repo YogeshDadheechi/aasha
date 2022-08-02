@@ -573,8 +573,7 @@ class _AccountState extends State<Account> {
                                       ? Colors.green
                                       : Colors.transparent,
                                   widget: Stack(
-                                    overflow: Overflow.visible,
-                                    children: [
+                                    clipBehavior: Clip.none, children: [
                                       Positioned(
                                           left: -3,
                                           right: 0,

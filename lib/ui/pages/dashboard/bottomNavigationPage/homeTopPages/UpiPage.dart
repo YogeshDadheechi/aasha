@@ -34,13 +34,18 @@ class _UpimainpageState extends State<Upimainpage> {
 
   bool visible = false;
   double amount;
+  List blocAppList = [];
+  List bloclist = [];
+  List blockApps = [];
   var uniqid;
   bool _validate = false;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   Position _currentPosition;
   String _currentAddress = "";
   var name = "testingupii";
+
   String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
+  String apprno,responsecode,txnref,launcherror,appname,txnidd;
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -73,6 +78,7 @@ class _UpimainpageState extends State<Upimainpage> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var upilist = data["Upi_List"];
+      bloclist = data["Block_Upimodes"];
 
       for(int i=0; i < upilist.length;i++){
 
@@ -104,9 +110,9 @@ class _UpimainpageState extends State<Upimainpage> {
 
         }else if(upiids == "5"){
 
-         setState(() {
-           whstid  = upilist[i]["VPAID"];
-         });
+          setState(() {
+            whstid  = upilist[i]["VPAID"];
+          });
 
         }
       }
@@ -135,7 +141,7 @@ class _UpimainpageState extends State<Upimainpage> {
     netname = prefs.getString('conntype');
     ipadd = prefs.getString('ipaddress');
 
-    upitransaction(uniqid, widget.amount, ipadd, "lat", "long", modelname, "city", "postcode", netname, "address");
+    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address);
   }
 
   @override
@@ -149,6 +155,7 @@ class _UpimainpageState extends State<Upimainpage> {
     });
     super.initState();
     getCurrentLocation();
+    getloctation();
   }
 
   Future<void> upitxn(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address,var key, var iv) async {
@@ -159,8 +166,8 @@ class _UpimainpageState extends State<Upimainpage> {
 
       var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Insert_TXN", {
         "type":"retailer",
-        "amount": amnt,
         "refid":trnsid,
+        "amount": amnt,
         "Devicetoken": model,
         "ip": ipadd,
         "Latitude": lat,
@@ -224,7 +231,8 @@ class _UpimainpageState extends State<Upimainpage> {
 
   }
 
-  Future<void> updateresponse(String refid, String status, String bankrrn) async {
+  Future<void> updateresponse(String refid, String status, String bankrrn,String approveno,
+      String responseCode1,String txnref1, String launcherror1,String appname1) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -234,6 +242,11 @@ class _UpimainpageState extends State<Upimainpage> {
         "refid": refid,
         "status":status,
         "bankrrn": bankrrn,
+        "approvalrefno":approveno,
+        "responsecode":responseCode1,
+        "txnref":txnref1,
+        "launcherror":launcherror1,
+        "appname":appname1,
 
       });
       final http.Response response = await http.get(
@@ -282,6 +295,8 @@ class _UpimainpageState extends State<Upimainpage> {
 
     print(app.upiApplication.appName);
 
+    //appname = app.upiApplication.appName;
+
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
 
@@ -289,7 +304,6 @@ class _UpimainpageState extends State<Upimainpage> {
 
     final prefs = await SharedPreferences.getInstance();
     name = prefs.getString("name");
-
 
     if(app.upiApplication.appName == "Paytm"){
 
@@ -339,9 +353,14 @@ class _UpimainpageState extends State<Upimainpage> {
       // merchantCode: '7372',
     );
 
+
     String statuss = response.status.toString();
-    String txnidd = response.txnId.toString();
-    String apprno = response.approvalRefNo.toString();
+    txnidd = response.txnId.toString();
+    apprno = response.approvalRefNo.toString();
+    //launcherror = response.launchError.toString();
+    txnref = response.txnRef.toString();
+    responsecode = response.responseCode.toString();
+
 
     if(statuss == "UpiTransactionStatus.success"){
 
@@ -359,11 +378,11 @@ class _UpimainpageState extends State<Upimainpage> {
 
     if(apprno == "null"){
 
-      updateresponse(uniqid,statuss,txnidd);
+      updateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }else{
 
-      updateresponse(uniqid,statuss,apprno);
+      updateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }
 
@@ -466,28 +485,47 @@ class _UpimainpageState extends State<Upimainpage> {
       // childAspectRatio: 1.6,
       physics: NeverScrollableScrollPhysics(),
       children: apps.map((it) => Material(
-          key: ObjectKey(it.upiApplication),
-          child: InkWell(
-            onTap:() async {
-              await _onTap(it);
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                it.iconImage(48),
-                Container(
-                  margin: EdgeInsets.only(top: 4),
-                  alignment: Alignment.center,
-                  child: Text(
-                    it.upiApplication.getAppName(),
-                    textAlign: TextAlign.center,
-                  ),
+        key: ObjectKey(it.upiApplication),
+        child: InkWell(
+          onTap:() async {
+
+            appname = it.upiApplication.appName;
+
+            var isBlock = bloclist.indexOf(appname) >= 0;
+
+            if(isBlock == true){
+              setState(() {
+                final snackBar2 = SnackBar(
+                  backgroundColor: Colors.red[900],
+                  content: Text("UPI Channel Is BLOCK By ADMIN",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                );
+
+                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+              });
+            }else{
+              setState(() async {
+                await _onTap(it);
+              });
+            }
+
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              it.iconImage(48),
+              Container(
+                margin: EdgeInsets.only(top: 4),
+                alignment: Alignment.center,
+                child: Text(
+                  it.upiApplication.getAppName(),
+                  textAlign: TextAlign.center,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
+      ),
       )
           .toList(),
     );
@@ -538,20 +576,20 @@ class _UpimainpageState extends State<Upimainpage> {
 
   Widget _androidApps() {
     return Container(
-      margin: EdgeInsets.only(top: 32, bottom: 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Container(
-            margin: EdgeInsets.only(bottom: 12),
-            child: Text(
-              'UPI Apps',
-              style: Theme.of(context).textTheme.bodyText1,
+        margin: EdgeInsets.only(top: 32, bottom: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Container(
+              margin: EdgeInsets.only(bottom: 12),
+              child: Text(
+                'UPI Apps',
+                style: Theme.of(context).textTheme.bodyText1,
+              ),
             ),
-          ),
-          if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
-        ],
-      )
+            if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
+          ],
+        )
     );
   }
 
@@ -584,6 +622,31 @@ class _UpimainpageState extends State<Upimainpage> {
     } catch (e) {
       print(e);
     }
+  }
+
+  static const platform = const MethodChannel('com.aasha/credoPay');
+
+  Future<dynamic> getloctation() async {
+
+    try {
+      final result = await platform.invokeMethod('getlocation');
+
+      print(result);
+
+      setState(() {
+        lat = result['1'].toString();
+        long = result['2'].toString();
+        city = result['3'].toString();
+        address = result['4'].toString();
+        postcode = result['5'].toString();
+      });
+
+
+    } on PlatformException catch (e) {
+
+      print(e);
+    }
+
   }
 
 }

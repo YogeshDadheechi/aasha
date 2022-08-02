@@ -613,17 +613,22 @@ class _MasterFundTraReportState extends State<MasterFundTraReport> {
                                   height: 45,
                                   color: Colors.transparent,
                                   margin: EdgeInsets.all(10),
-                                  child: OutlineButton(
-                                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                                    splashColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
+                                  child: ElevatedButton(
                                     clipBehavior: Clip.none,
                                     autofocus: false,
-                                    color:Colors.transparent ,
-                                    highlightColor:Colors.transparent ,
-                                    highlightedBorderColor: TextColor,
-                                    focusColor: TextColor,
-                                    borderSide: BorderSide(width: 1,color: TextColor,),
+                                    style: ElevatedButton.styleFrom(
+                                        minimumSize: Size(0, 0),
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(4)
+                                        ),
+                                        side: BorderSide(
+                                            width: 1,
+                                            color: TextColor
+                                        ),
+                                        shadowColor: Colors.transparent,
+                                        primary: Colors.transparent
+                                    ),
                                     onPressed: dealerListdialog,
                                     child: Container(
                                       width: 320,

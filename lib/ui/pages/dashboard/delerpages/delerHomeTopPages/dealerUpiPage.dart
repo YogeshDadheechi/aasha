@@ -19,7 +19,6 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:upi_pay/upi_pay.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -53,7 +52,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
     fontSize: 14,
   );
 
-  List<ApplicationMeta> _apps;
+  //List<ApplicationMeta> _apps;
 
   Future<void> upiuserdetails() async {
 
@@ -143,11 +142,11 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
   void initState() {
     upiservice();
     upiuserdetails();
-    Future.delayed(Duration(milliseconds: 0), () async {
+    /*Future.delayed(Duration(milliseconds: 0), () async {
       _apps = await UpiPay.getInstalledUpiApplications(
           statusType: UpiApplicationDiscoveryAppStatusType.all);
       setState(() {});
-    });
+    });*/
     super.initState();
     getCurrentLocation();
   }
@@ -278,7 +277,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
 
   }
 
-  Future<void> _onTap(ApplicationMeta app) async {
+  /*Future<void> _onTap(ApplicationMeta app) async {
 
 
     print(app.upiApplication.appName);
@@ -368,7 +367,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
 
     }
 
-  }
+  }*/
 
   showLoaderDialog(BuildContext context) {
     AlertDialog alert = AlertDialog(
@@ -460,7 +459,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
     );
   }
 
-  GridView _appsGrid(List<ApplicationMeta> apps) {
+  /*GridView _appsGrid(List<ApplicationMeta> apps) {
     apps.sort((a, b) => a.upiApplication
         .getAppName()
         .toLowerCase()
@@ -500,7 +499,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
       )
           .toList(),
     );
-  }
+  }*/
 
   void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address) async{
 
@@ -559,7 +558,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
                 style: Theme.of(context).textTheme.bodyText1,
               ),
             ),
-            if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
+            /*if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),*/
           ],
         )
     );

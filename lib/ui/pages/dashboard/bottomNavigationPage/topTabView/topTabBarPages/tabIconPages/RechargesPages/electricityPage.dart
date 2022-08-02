@@ -1169,21 +1169,25 @@ class _ElectricityPageState extends State<ElectricityPage> {
                   ),
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
-                    child: OutlineButton(
+                    child: ElevatedButton(
                       onPressed: (){
                         statedialog();
                       },
-                      shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                      splashColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
                       clipBehavior: Clip.none,
                       autofocus: false,
-                      color:Colors.transparent,
-                      highlightColor:Colors.transparent ,
-                      highlightedBorderColor: PrimaryColor,
-                      focusColor:PrimaryColor ,
-                      padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                      borderSide: BorderSide(width: 1,color: PrimaryColor),
+                      style: ElevatedButton.styleFrom(
+                          padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                          minimumSize: Size(0, 0),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4)
+                          ),
+                          side: BorderSide(
+                              color: PrimaryColor
+                          ),
+                          shadowColor: Colors.transparent,
+                          primary: Colors.transparent
+                      ),
                       child: Container(
                         child: Row(
                           children: [
@@ -1202,21 +1206,25 @@ class _ElectricityPageState extends State<ElectricityPage> {
                     child: Container(
                       margin: EdgeInsets.only(left: 10,right: 10,top: 10),
                       // ignore: deprecated_member_use
-                      child: OutlineButton(
+                      child: ElevatedButton(
                         onPressed: (){
                           elecoperatordialog();
                         },
-                        shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                        splashColor: Colors.transparent,
-                        hoverColor: Colors.transparent,
                         clipBehavior: Clip.none,
                         autofocus: false,
-                        color:Colors.transparent ,
-                        highlightColor:Colors.transparent ,
-                        highlightedBorderColor: PrimaryColor,
-                        focusColor:PrimaryColor,
-                        padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                        borderSide: BorderSide(width: 1,color: PrimaryColor),
+                        style: ElevatedButton.styleFrom(
+                            padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                            minimumSize: Size(0, 0),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4)
+                            ),
+                            side: BorderSide(
+                                color: PrimaryColor
+                            ),
+                            shadowColor: Colors.transparent,
+                            primary: Colors.transparent
+                        ),
                         child: Container(
                           child: Row(
                             children: [

@@ -8,8 +8,7 @@ class Rechargedialog extends StatelessWidget {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       child: Stack(
-        overflow: Overflow.visible,
-        alignment: Alignment.topCenter,
+        clipBehavior: Clip.none, alignment: Alignment.topCenter,
         children: [
           Container(
             height: 180,

@@ -757,7 +757,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                       child: InputTextField(
                         label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
-                        inputFormatter: [ WhitelistingTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        inputFormatter: [ FilteringTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
                         maxLength: 10,
                         obscureText: false,

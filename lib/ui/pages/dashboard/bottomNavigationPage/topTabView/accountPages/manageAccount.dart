@@ -1788,20 +1788,23 @@ class _ManageAccountsState extends State<ManageAccounts> {
                               ),
                               Container(
                                 height: 40,
-                                child: OutlineButton(
+                                child: ElevatedButton(
                                   onPressed:banklistdialog,
-                                  shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                                  splashColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
                                   clipBehavior: Clip.none,
                                   autofocus: false,
-                                  color:Colors.transparent ,
-                                  highlightColor:Colors.transparent ,
-                                  highlightedBorderColor: PrimaryColor,
-                                  focusColor:PrimaryColor ,
-                                  disabledBorderColor: PrimaryColor,
-                                  padding: EdgeInsets.only(left: 10,right: 10),
-                                  borderSide: BorderSide(width: 1,color: PrimaryColor),
+                                  style: ElevatedButton.styleFrom(
+                                      padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                                      minimumSize: Size(0, 0),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(4)
+                                      ),
+                                      side: BorderSide(
+                                          color: PrimaryColor
+                                      ),
+                                      shadowColor: Colors.transparent,
+                                      primary: Colors.transparent
+                                  ),
                                   child: Container(
                                     child: Row(
                                       children: [

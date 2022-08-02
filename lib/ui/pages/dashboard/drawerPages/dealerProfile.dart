@@ -3170,7 +3170,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                             DobController.text = date.toString().substring(0,10);
                                           },
                                           inputFormatters: [
-                                            WhitelistingTextInputFormatter(RegExp("[0-9/]")),
+                                            FilteringTextInputFormatter(RegExp("[0-9/]")),
                                             LengthLimitingTextInputFormatter(10),
 
                                           ],
@@ -4032,24 +4032,24 @@ class _DealerProfileState extends State<DealerProfile> {
                                     Expanded(
                                       child: Container(
                                         padding: EdgeInsets.only(top: 5, left: 0, right: 0),
-                                        child:OutlineButton(
+                                        child:ElevatedButton(
                                           onPressed: statedialog,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(4),
-                                          ),
-                                          splashColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
                                           clipBehavior: Clip.none,
                                           autofocus: false,
-                                          disabledBorderColor: PrimaryColor,
-                                          color: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          highlightedBorderColor: PrimaryColor,
-                                          focusColor: PrimaryColor,
-                                          padding: EdgeInsets.only(
-                                              top: 10, bottom: 10, left: 10, right: 10),
-                                          borderSide:
-                                          BorderSide(width: 1, color: PrimaryColor),
+                                          style: ElevatedButton.styleFrom(
+                                              padding: EdgeInsets.only(top: 10,bottom: 10,left: 10,right: 10),
+                                              minimumSize: Size(0, 0),
+                                              elevation: 0,
+                                              shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(4)
+                                              ),
+                                              side: BorderSide(
+                                                width: 1,
+                                                color: PrimaryColor,
+                                              ),
+                                              shadowColor: Colors.transparent,
+                                              primary: Colors.transparent
+                                          ),
                                           child: Container(
                                             child: Row(
                                               children: [
@@ -4084,24 +4084,24 @@ class _DealerProfileState extends State<DealerProfile> {
                                     Expanded(
                                       child: Container(
                                         padding: EdgeInsets.only(top: 5, left: 0, right: 0),
-                                        child: OutlineButton(
+                                        child: ElevatedButton(
                                           onPressed:districtdialog,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(4),
-                                          ),
-                                          splashColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
                                           clipBehavior: Clip.none,
                                           autofocus: false,
-                                          disabledBorderColor: PrimaryColor,
-                                          color: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          highlightedBorderColor: PrimaryColor,
-                                          focusColor: PrimaryColor,
-                                          padding: EdgeInsets.only(
-                                              top: 10, bottom: 10, left: 10, right: 10),
-                                          borderSide:
-                                          BorderSide(width: 1, color: PrimaryColor),
+                                          style: ElevatedButton.styleFrom(
+                                              padding: EdgeInsets.only(top: 10,bottom: 10,left: 10,right: 10),
+                                              minimumSize: Size(0, 0),
+                                              elevation: 0,
+                                              shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(4)
+                                              ),
+                                              side: BorderSide(
+                                                width: 1,
+                                                color: PrimaryColor,
+                                              ),
+                                              shadowColor: Colors.transparent,
+                                              primary: Colors.transparent
+                                          ),
                                           child: Container(
                                             child: Row(
                                               children: [

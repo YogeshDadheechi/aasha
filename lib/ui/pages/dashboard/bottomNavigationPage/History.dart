@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/OtherServices.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/BusBookinghistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/CashDepositeHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/DigitalGifCardhistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/E-commercehistory.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Finoreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/FlightHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/HotelBookinghistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Impshistory.dart';
@@ -19,6 +21,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/walletUnloadHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
+import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 
 import 'homeTopPages/paymentOptions.dart';
 
@@ -39,6 +42,8 @@ bool check8 = false;
 bool check9 = false;
 bool check10 = false;
 bool check11 = false;
+bool check12 = false;
+bool check13 = false;
 
 class _HistoryState extends State<History> {
   @override
@@ -57,6 +62,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -74,6 +81,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -91,6 +100,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -108,6 +119,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -125,6 +138,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -142,6 +157,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -159,6 +176,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -176,6 +195,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -193,6 +214,8 @@ class _HistoryState extends State<History> {
         check9 = false;
         check10 = false;
         check11 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -210,6 +233,8 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -227,6 +252,8 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check12 = false;
+        check13 = false;
       });
     }
 
@@ -244,6 +271,44 @@ class _HistoryState extends State<History> {
         check6 = false;
         check7 = false;
         check1 = false;
+        check12 = false;
+        check13 = false;
+      });
+    }
+    void onTap12() async {
+      setState(() {
+        check9 = false;
+        check10 = false;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+        check12 = true;
+        check13 = false;
+      });
+    }
+    void onTap13() async {
+      setState(() {
+        check9 = false;
+        check10 = false;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+        check12 = false;
+        check13 = true;
       });
     }
 
@@ -772,6 +837,108 @@ class _HistoryState extends State<History> {
                       ),
                     ],
                   ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: 60,
+                              width: 60,
+                              child: PaymentsButtons(
+                                  onPressed: () {
+                                    onTap12();
+                                  },
+                                  color1: check12
+                                      ? TextColor
+                                      : Colors.transparent,
+                                  color2:
+                                  check12 ? Colors.green : Colors.black38,
+                                  color3: check12
+                                      ? Colors.green
+                                      : Colors.transparent,
+                                  widget: Stack(
+                                    children: [
+                                      Positioned(
+                                          left: -2,
+                                          right: 0,
+                                          top: -2,
+                                          bottom: 0,
+                                          child:  Image.asset(
+                                            'assets/pngImages/finoimage.jpg',
+                                            height: 35,
+                                          ))
+                                    ],
+                                  )),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Text(
+                              "FINO Report",
+                              style: style,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: 60,
+                              width: 60,
+                              child: PaymentsButtons(
+                                onPressed: () {
+                                  onTap13();
+                                },
+                                color1:
+                                check13 ? TextColor : Colors.transparent,
+                                color2: check13 ? Colors.green : Colors.black38,
+                                color3:
+                                check13 ? Colors.green : Colors.transparent,
+                                widget: Stack(children: [
+                                  Positioned(
+                                      left: -2,
+                                      right: 0,
+                                      top: -0,
+                                      bottom: 0,
+                                      child:  Image.asset(
+                                        'assets/pngImages/airtelimage.jpg',
+                                        height: 35,
+                                      ))
+                                ]),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Text(
+                              "Airtel Report",
+                              style: style,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+
                 ],
               ),
             ),
@@ -793,13 +960,15 @@ class _HistoryState extends State<History> {
                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => pghistorypage())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => Possreport())):
                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
+                  check12? Navigator.push(context, MaterialPageRoute(builder: (_) => FinoReportPage())):
+                  check13? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                   Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => ManageAccounts())
                   );
 
                 },
-                btnText: check11 ? "Wallet Unload \n Report" : check1 ? "IMPS/NEFT Report"  : check2 ? "Recharge History"  : check3 ? "M-Pos Report" : check4 ? "Cash Deposite Report" : check5 ? "Pancard Report" : check6 ? "mATM Report" : check7 ? "Flight Booking Report" : check8 ? "Bus Booking Report" : check9 ? "Payment Gateway" : check10 ? "Poss Report" : check ? "AEPS Report" : getTranslated(context, 'Day Book') ,
+                btnText: check11 ? "Wallet Unload \n Report" :check12 ? "FINO CMS Report" :check13 ? "AirTel CMS Report" :  check1 ? "IMPS/NEFT Report"  : check2 ? "Recharge History"  : check3 ? "M-Pos Report" : check4 ? "Cash Deposite Report" : check5 ? "Pancard Report" : check6 ? "mATM Report" : check7 ? "Flight Booking Report" : check8 ? "Bus Booking Report" : check9 ? "Payment Gateway" : check10 ? "Poss Report" : check ? "AEPS Report" : getTranslated(context, 'Day Book') ,
                 color: SecondaryColor,
               ),
             ),

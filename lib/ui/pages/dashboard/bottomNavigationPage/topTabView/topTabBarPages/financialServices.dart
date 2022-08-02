@@ -30,6 +30,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/toWallet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
@@ -92,12 +93,15 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
   Image image12;
   Image image13;
   Image image14;
+  Image image15;
+  Image image16;
 
   var devicesrn;
   String pagename,aepspag;
   String upiid = "";
   String minamnt = "1";
   String maxamnt = "10";
+  String finoUrl;
 
   Future<void> pancardstatus() async {
 
@@ -638,6 +642,67 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
   }
 
+  _launchURL() async {
+    if (await canLaunch(finoUrl)) {
+      await launch(finoUrl);
+    } else {
+      throw 'Could not launch $finoUrl';
+    }
+  }
+
+  Future<void> finoCmsstatus() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/generate_fino_url");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response.statusCode);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["status"];
+      finoUrl = dataa["url"];
+
+      if(status == true){
+
+        _launchURL();
+
+
+      }else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.info,
+          text: status,
+          title: "",
+          confirmBtnText: 'HomePage',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pop(context);
+          },
+        );
+
+
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
+
+
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -656,6 +721,9 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     image12 = Image.asset('assets/pngImages/Check-Bal.png', width: 32,);
     image13 = Image.asset('assets/pngImages/pancard.png', width: 32,);
     image14 = Image.asset('assets/pngImages/accountaxisbank.jpg', width: 32,);
+    image15 = Image.asset('assets/pngImages/finoimage.jpg', width: 32,);
+    image16 = Image.asset('assets/pngImages/airtelimage.jpg', width: 32,);
+
 
     animationController = AnimationController(
       duration: const Duration(seconds: 2),
@@ -686,7 +754,8 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     precacheImage(image12.image, context);
     precacheImage(image13.image, context);
     precacheImage(image14.image, context);
-    precacheImage(image13.image, context);
+    precacheImage(image15.image, context);
+    precacheImage(image16.image, context);
   }
 
   @override
@@ -984,11 +1053,36 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                         Expanded(
                           child:IconButtonInk1(
                             onPressed: () async {
-                              pancardstatus();
+                              finoCmsstatus();
                             },
-                            icon:image13,
+                            icon:image15,
                             colors: Colors.white,
-                            text:getTranslated(context, 'Pan Card'),
+                            text:"FINO CMS",
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          ),
+
+                        ),
+                        Expanded(
+                          child:IconButtonInk1(
+                            onPressed: () async {
+                              setState(() {
+                                CoolAlert.show(
+                                  backgroundColor: PrimaryColor.withOpacity(0.7),
+                                  context: context,
+                                  type: CoolAlertType.info,
+                                  text: "Comming Soon Service!",
+                                  title: "As Soon as Possible",
+                                  confirmBtnText: 'HomePage',
+                                  confirmBtnColor: Colors.green,
+                                  onConfirmBtnTap: (){
+                                    Navigator.pop(context);
+                                  },
+                                );
+                              });
+                            },
+                            icon:image16,
+                            colors: Colors.white,
+                            text: "AirTel CMS",
                             textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                           ),
 
@@ -1009,9 +1103,17 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
                         ),
                         Expanded(
-                            child: Container()),
-                        Expanded(
-                            child: Container()),
+                          child:IconButtonInk1(
+                            onPressed: () async {
+                              pancardstatus();
+                            },
+                            icon:image13,
+                            colors: Colors.white,
+                            text:getTranslated(context, 'Pan Card'),
+                            textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                          ),
+
+                        ),
 
                       ],
                     ),

@@ -821,20 +821,24 @@ class ClubState extends State<ClubPage> {
                   ),
                   Container(
                     margin: EdgeInsets.only(left: 10,right: 10),
-                    child: OutlineButton(
+                    child: ElevatedButton(
                       onPressed:Cluboperatordialog,
-                      shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                      splashColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
+                      style: ElevatedButton.styleFrom(
+                          padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                          minimumSize: Size(0, 0),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4)
+                          ),
+                          side: BorderSide(
+                              color: PrimaryColor
+                          ),
+                          shadowColor: Colors.transparent,
+                          primary: Colors.transparent
+                      ),
+
                       clipBehavior: Clip.none,
                       autofocus: false,
-                      color:Colors.transparent ,
-                      highlightColor:Colors.transparent ,
-                      highlightedBorderColor: PrimaryColor,
-                      focusColor:PrimaryColor ,
-                      disabledBorderColor: PrimaryColor,
-                      padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                      borderSide: BorderSide(width: 1,color: PrimaryColor),
                       child: Container(
                         child: Row(
                           children: [

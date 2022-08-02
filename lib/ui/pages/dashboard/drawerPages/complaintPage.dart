@@ -175,7 +175,6 @@ class _ComplaintState extends State<Complaint> with TickerProviderStateMixin {
                         });
                       },
                       decoration: InputDecoration(
-                        hasFloatingPlaceholder: false,
                         hintText: 'Type Text Here...',
                         hintStyle: TextStyle(color: Colors.grey),
                         filled: true,

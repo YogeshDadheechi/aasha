@@ -639,7 +639,7 @@ class _VideoKycState extends State<VideoKyc> {
                               ),
                               SizedBox(height: 20,),
 
-                              if (_cameraVideo != null)_cameraVideoPlayerController.value.initialized ?
+                              if (_cameraVideo != null)_cameraVideoPlayerController.value.isInitialized ?
                               Visibility(
                                   visible: vidosecc,
                                   child: Container(

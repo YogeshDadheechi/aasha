@@ -1,3 +1,4 @@
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,11 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/AxisAccount/Axis%20Bank%20Account%20Opening.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/Aadharpay2.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/Aeps2StatusCheck.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/AepsCheckBalance2.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/AepsMiniStatement2.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/AepsmainPage2.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/CashDeposite/cashDeposit.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/CheckbalancePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/MicroAtm/Matmstatuscheck.dart';
@@ -103,6 +109,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
   String maxamnt = "10";
   String finoUrl;
 
+
   Future<void> pancardstatus() async {
 
     final prefs = await SharedPreferences.getInstance();
@@ -153,13 +160,13 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
       }else{
 
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-          );
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
 
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-        }
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
 
 
     } else {
@@ -200,13 +207,13 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
       }else if(status == "StatusCheck"){
         Navigator.push( context, MaterialPageRoute( builder: (context) => mAtmstatuscheck()), ).then((value) => setState(() {}));
-       /*
+        /*
         Navigator.push(context, MaterialPageRoute(builder: (_) => mAtmstatuscheck()));
 */
       }else if (status == "Device"){
         devicesrn = data["devicesr"];
         Navigator.push( context, MaterialPageRoute( builder: (context) => registervm30()), ).then((value) => setState(() {}));
-       /*
+        /*
         Navigator.push(context, MaterialPageRoute(builder: (_) => registervm30(deviceSerial: devicesrn,)));
 */
 
@@ -778,7 +785,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
               child: Container(
                 padding: EdgeInsets.all(5),
                 color: DashboardCardPrimaryColor.withOpacity(0.9),
-                child: Column( 
+                child: Column(
                   children: [
                     Row(
                       children: [

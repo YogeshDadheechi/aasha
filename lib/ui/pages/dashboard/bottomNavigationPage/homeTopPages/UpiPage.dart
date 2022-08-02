@@ -141,7 +141,7 @@ class _UpimainpageState extends State<Upimainpage> {
     netname = prefs.getString('conntype');
     ipadd = prefs.getString('ipaddress');
 
-    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address);
+    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address,"Admin");
   }
 
   @override
@@ -158,7 +158,9 @@ class _UpimainpageState extends State<Upimainpage> {
     getloctation();
   }
 
-  Future<void> upitxn(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address,var key, var iv) async {
+  Future<void> upitxn(String trnsid, String amnt, String ipadd, String lat,String
+  long, String model, String city, String pin,String intype,
+      String address,String admin3,var key, var iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -177,6 +179,7 @@ class _UpimainpageState extends State<Upimainpage> {
         "PostalCode": pin,
         "InternetTYPE":intype,
         "Addresss":address,
+        "Dealerid":admin3,
         "value1":key,
         "value2":iv
       });
@@ -531,7 +534,8 @@ class _UpimainpageState extends State<Upimainpage> {
     );
   }
 
-  void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city, String pin,String intype,String address) async{
+  void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long, String model, String city,
+      String pin,String intype,String address,String admin1) async{
 
     var uuid = Uuid();
     var keyst = uuid.v1().substring(0,16);
@@ -558,6 +562,7 @@ class _UpimainpageState extends State<Upimainpage> {
     final encrypted8 =encrypter.encrypt(pin, iv: iv);
     final encrypted9 =encrypter.encrypt(intype, iv: iv);
     final encrypted10 =encrypter.encrypt(address, iv: iv);
+    final encrypted11 =encrypter.encrypt(admin1, iv: iv);
 
 
     String trnstpee = encrypted1.base64;
@@ -569,9 +574,10 @@ class _UpimainpageState extends State<Upimainpage> {
     String pinn = encrypted8.base64;
     String inttypee = encrypted9.base64;
     String addrsss = encrypted10.base64;
+    String admin2 = encrypted11.base64;
 
 
-    upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss, keyencoded, viencoded);
+    upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss,admin2, keyencoded, viencoded);
   }
 
   Widget _androidApps() {

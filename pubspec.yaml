@@ -81,6 +81,7 @@ dependencies:
   animated_text_kit: ^4.2.1
   firebase_messaging_platform_interface: ^3.2.0
   f_logs: ^2.0.0
+  awesome_dialog: ^2.0.0
   flutter_localizations:
    sdk: flutter
 

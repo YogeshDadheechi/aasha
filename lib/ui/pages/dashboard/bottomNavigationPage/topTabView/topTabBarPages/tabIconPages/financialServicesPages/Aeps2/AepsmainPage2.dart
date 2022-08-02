@@ -1730,20 +1730,24 @@ class _AepsmainPage2State extends State<AepsmainPage2> {
                 SizedBox(height: 8,),
                 Container(
                   margin: EdgeInsets.only(left: 10,right: 10),
-                  child: OutlineButton(
+                  child: ElevatedButton(
                     onPressed:aepsbanklistdialog,
-                    shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(4) ),
-                    splashColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
                     clipBehavior: Clip.none,
                     autofocus: false,
-                    color:Colors.transparent ,
-                    highlightColor:Colors.transparent ,
-                    highlightedBorderColor: PrimaryColor,
-                    focusColor:PrimaryColor ,
-                    disabledBorderColor: PrimaryColor,
-                    padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                    borderSide: BorderSide(width: 1,color: PrimaryColor),
+                    style: ElevatedButton.styleFrom(
+                        minimumSize: Size(0, 0),
+                        elevation: 0,
+                        padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4)
+                        ),
+                        side: BorderSide(
+                            width: 1,
+                            color: PrimaryColor
+                        ),
+                        shadowColor: Colors.transparent,
+                        primary: Colors.transparent
+                    ),
                     child: Container(
                       child: Row(
                         children: [

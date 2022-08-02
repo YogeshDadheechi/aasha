@@ -36,11 +36,22 @@ class _permissionsState extends State<permissions> {
     }
   }
 
+  _launchURL1() async {
+    const url = 'https://test.vastwebindia.com/Home/DownloadAPK';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   Position _currentPosition;
 
   String _currentAddress = "";
 
   String currentVersion = "";
+
+  String playStoreStatus;
 
   Future getstorage() async {
 
@@ -243,7 +254,7 @@ class _permissionsState extends State<permissions> {
     var token = await storage.read(key: "accessToken");
     var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
         {
-          "vs_no":"1.0.0"
+          "vs_no":"2"
         });
     final http.Response response = await http.get(
       url,
@@ -261,6 +272,7 @@ class _permissionsState extends State<permissions> {
       var data = json.decode(response.body);
       var status = data["status"];
       currentVersion = data["currentversion"].toString();
+      playStoreStatus = data["isgoogle"].toString();
 
       if(status == "Success"){
 
@@ -278,7 +290,7 @@ class _permissionsState extends State<permissions> {
               context: context,
               builder: (BuildContext context) {
                 return updatedialog(
-                  buttonText: "Update",
+                  buttonText: playStoreStatus == "true" ?"Play Update":"Web Update",
                   color: Colors.yellow[800],
                   description: "Sorry for the inconvenience, Updated application is available with some improvements, you can update it by clicking the button below, if any inconvenience please uninstall the application and reinstall it",
                   title: " Update Notification",
@@ -287,7 +299,12 @@ class _permissionsState extends State<permissions> {
                   oldversion: "CURRENT APP VERSION IS : 1.0.0",
                   /*onpress: () => Navigator.of(context).pop(),*/
                   onpress: () {
-                    _launchURL();
+                    if(playStoreStatus == "true"){
+                      _launchURL();
+                    }else{
+                      _launchURL1();
+                    }
+
                   },
                 );
               });

@@ -248,12 +248,14 @@ class _DealerRecentTraState extends State<DealerRecentTra> {
                                   textAlign: TextAlign.left,
                                 ),
                                 SizedBox(height: 1,),
-                                Text(
-                                  dealerDetails[index]["tbl1"]["Description"],
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,
-                                  style: TextStyle(fontSize: 12),
-                                  textAlign: TextAlign.left,
+                                Expanded(
+                                  child: Text(
+                                    dealerDetails[index]["tbl1"]["Description"],
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 2,
+                                    style: TextStyle(fontSize: 12),
+                                    textAlign: TextAlign.left,
+                                  ),
                                 ),
                               ],
                             ),

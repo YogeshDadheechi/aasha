@@ -725,6 +725,21 @@ class _DealerOperatorCommisionState extends State<DealerOperatorCommision> {
                                                                 ],
                                                               ),
                                                             ),
+                                                            Container(
+                                                              padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                                              decoration: BoxDecoration(color: TextColor,border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.3)))),
+                                                              child: Row(
+                                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                children: [
+                                                                  Text("Above 25k",overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(fontSize: 12,),
+                                                                  ),
+                                                                  operatorInfoList[index]["Type_26000"] == "%" ? Text(operatorInfoList[index]["per_26000"].toString() + "%" == null ? "":  operatorInfoList[index]["per_26000"].toString() + "%",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)):
+                                                                  Text("\u{20B9} " + operatorInfoList[index]["comm_26000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_26000"].toString(),
+                                                                    style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            ),
                                                           ],
                                                         ),
                                                       ),

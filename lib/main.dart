@@ -119,6 +119,10 @@ class _MyAppState extends State<MyApp> {
     print(_locale);
   }
 
+  /*static FirebaseAnalytics analytics =  new FirebaseAnalytics();
+  static FirebaseAnalyticsObserver observer = new FirebaseAnalyticsObserver(analytics: analytics);
+*/
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -150,6 +154,7 @@ class _MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
+     /* navigatorObservers: <NavigatorObserver>[observer],*/
       home:permissions(),
     );
   }

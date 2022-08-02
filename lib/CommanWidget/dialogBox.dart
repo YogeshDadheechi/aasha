@@ -718,6 +718,9 @@ class _updatedialogState extends State<updatedialog> {
                       onPressed: widget.onpress,
                       child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
                     ),
+                    SizedBox(
+                      width: 5,
+                    ),
 
                   ],
                 ),

@@ -273,7 +273,7 @@ class _CreateUserState extends State<CreateUser> {
         "Accept": "application/json",
         "Authorization": "Bearer $token"},
       body: body,
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
 
         final snackBar2 = SnackBar(
@@ -531,15 +531,6 @@ class _CreateUserState extends State<CreateUser> {
                                   final snackBar2 = SnackBar(
                                     backgroundColor: Colors.red[900],
                                     content: Text("Enter Your Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
-
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-                                }else if(emailController.text == ""){
-
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Your Email id" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
                                   );
 
                                   ScaffoldMessenger.of(context).showSnackBar(snackBar2);

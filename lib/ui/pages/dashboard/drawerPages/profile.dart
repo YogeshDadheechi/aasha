@@ -108,6 +108,8 @@ class _ProfileState extends State<Profile> {
   String roll1 = "Retailer";
   String dialogName = "Upload Aadhar Front Pic";
 
+  String maskingAadhar;
+
 
 
   Future<void> remProfile() async {
@@ -231,6 +233,11 @@ class _ProfileState extends State<Profile> {
         DisctrictController.text = district1;
         CityController.text = cityName1;
         PinController.text = pinCode1;
+
+        setState(() {
+          maskingAadhar = "XXXXXXXX" + aadharNumber1.substring(8);
+
+        });
 
 
 
@@ -2550,9 +2557,9 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ],
                                         ),
-                                        aadharNumber1== null  ? Container(
+                                        maskingAadhar== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
-                                            child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
+                                            child: DoteLoader()): Text(maskingAadhar,style: TextStyle(fontSize: 16,),)
                                       ],
                                     ),
                                     Container(
@@ -3042,7 +3049,7 @@ class _ProfileState extends State<Profile> {
 
                                                 profileUpload1(NameController.text,MobileController.text,DobController.text,
                                                   EmailController.text,PositionController.text,BusinessController.text,
-                                                  "",PenController.text,GstController.text,
+                                                  AadhaarController.text,PenController.text,GstController.text,
 
                                                   FirmnameController.text,address1,pinCode1,districtId1,stateId1,pinNumber1,password1,joinDate1,cityName1,);
 
@@ -3725,7 +3732,7 @@ class _ProfileState extends State<Profile> {
 
                                             profileUpload1(name1,mobile1,dobDate1,
                                                 email1,businessType1,businessTypeCode1,
-                                                "",panNumber1,gstNumber1,
+                                                aadharNumber1,panNumber1,gstNumber1,
                                                 firmName1,BusinessaddressController.text,PinController.text,
                                                 _mydis,_myState,
                                                 pinNumber1,password1,joinDate1,CityController.text);

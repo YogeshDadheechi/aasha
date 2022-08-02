@@ -3,6 +3,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/DealerUpiIdAdd.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/Dealer_AddWallet&AddAccount.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerCreditReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerAccountPages/dealerDayBook.dart';
@@ -537,11 +538,11 @@ class _DealerAccountState extends State<DealerAccount> {
                                                     color1: check8 ? Colors.white: Colors.transparent,
                                                     color2:check8 ? Colors.green: Colors.black38,
                                                     color3: check8 ? Colors.green:Colors.transparent,
-                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                    widget: Image.asset('assets/pngImages/UPI.png',height: 35,),
                                                   ),
                                                 ),
                                                 SizedBox(height: 5,),
-                                                Text(getTranslated(context, 'Rewards'),style: style,textAlign: TextAlign.center,),
+                                                Text("ADD UPI ID",style: style,textAlign: TextAlign.center,),
                                               ],
                                             ),
                                           ),
@@ -643,7 +644,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                   check5? Navigator.push(context, MaterialPageRoute(builder: (_) => AddAccountAndWallet())):
                                   check6? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                                   check7? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
-                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAddUpiIdPage())):
                                   check? Navigator.push(context,  MaterialPageRoute(builder: (_) => DealerDayBook())):
                                   Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory()));
 
@@ -656,7 +657,7 @@ class _DealerAccountState extends State<DealerAccount> {
                                 check5 ? getTranslated(context, 'Add & Manage Account'):
                                 check6 ? getTranslated(context, 'Tax Invoice'):
                                 check7 ? getTranslated(context, 'TDS Report'):
-                                check8 ? getTranslated(context, 'Rewards'):
+                                check8 ? "ADD UPI ID":
                                 check9 ? getTranslated(context, 'Operator Commision'):
                                 check10 ? getTranslated(context, 'Credit Report'):
                                 check11 ? getTranslated(context, 'Fund Receive Report'):getTranslated(context, 'Day & Month Book'),

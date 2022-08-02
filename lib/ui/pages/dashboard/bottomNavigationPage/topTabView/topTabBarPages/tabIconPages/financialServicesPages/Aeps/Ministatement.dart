@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/Aeps2StatusCheck.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/AepsMiniStatement2.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share/share.dart';
@@ -43,6 +46,7 @@ class Ministatement extends StatefulWidget {
 
 class _MinistatementState extends State<Ministatement> {
 
+
   UsbPort _port;
   String _status = "Idle";
   List<Widget> _ports = [];
@@ -57,6 +61,69 @@ class _MinistatementState extends State<Ministatement> {
   String trnbnkrrn = "";
   var uniquid;
   List statment = [];
+
+  bool aeps2Visible = false;
+
+  Future<void> checkAepsOutlet() async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/checkRetailerOutlet");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var dataa = json.decode(response.body);
+      var status = dataa["status"];
+
+      if(status == true){
+
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => MinistatementPage2(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.info,
+          text: "You Are Not Register With This Service",
+          title: "AEPS2",
+          confirmBtnText: 'Register Now',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            setState(() {
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AEPS2StatusCheck()));
+            });
+
+          },
+        );
+
+      }
+
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -186,6 +253,9 @@ class _MinistatementState extends State<Ministatement> {
     });
   }
 
+
+
+
   Future<void> ministatement(var captures, var cardnum) async {
 
     final storage = new FlutterSecureStorage();
@@ -265,6 +335,7 @@ class _MinistatementState extends State<Ministatement> {
 
         setState(() {
           _isloading = false;
+          aeps2Visible = true;
         });
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
@@ -1350,6 +1421,47 @@ class _MinistatementState extends State<Ministatement> {
                   ),
                 ),
                 SizedBox(height: 10,),
+                Visibility(
+                  visible: aeps2Visible,
+                  child: Container(
+                      child: Column(
+                        children: [
+                          Text("If You Want To Try AEPS2 Service Please Click On Try Again Button",style:
+                          TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,
+                          ),textAlign: TextAlign.center,),
+                          Container(
+                            margin: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 4),
+                            height: 1,
+                            color: PrimaryColor,
+                          ),
+                          Container(
+                            child: GestureDetector(
+                              onTap: (){
+                                checkAepsOutlet();
+                              },
+                              child: Container(
+                                  margin: EdgeInsets.only(right: 1),
+                                  padding: EdgeInsets.only(left: 15,right: 15,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: SecondaryColor
+                                      ),
+                                      color: SecondaryColor
+                                  ),
+                                  child: Text("Try Again",style: TextStyle(color: TextColor,fontSize: 12),)
+                              ),
+                            ),
+                          ),
+                          Container(),
+
+                        ],
+                      )
+
+                  ),
+                )
+
+
               ],
             ),
           ),

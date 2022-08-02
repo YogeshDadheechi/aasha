@@ -9,6 +9,7 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -78,6 +79,47 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
   bool _isloading = false;
   bool btnclick = true;
+
+  var chargebackSts;
+
+  Future<void> checkChargebackOTPsts() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/CheckOTPChargebackonoff");
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      setState(() {
+        chargebackSts = data["status"];
+      });
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
 
   void paymentModedialog() {
     showDialog(
@@ -1154,6 +1196,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     super.initState();
     retailerList();
     adminDealerBankList();
+    checkChargebackOTPsts();
   }
 
   @override
@@ -1667,8 +1710,16 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
                                 }else{
 
+                                  if(chargebackSts == "Y"){
+                                    chargebacksendotp(retailerId);
+                                  }else{
+                                    setState(() {
+                                      inputVisible = false;
+                                      textVisible = true;
+                                    });
+                                    generateUniqueId();
+                                  }
 
-                                  chargebacksendotp(retailerId);
 
 
                                 }

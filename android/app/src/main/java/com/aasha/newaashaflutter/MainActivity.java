@@ -87,6 +87,11 @@ import in.credopay.payment.sdk.CredopayPaymentConstants;
 import in.credopay.payment.sdk.LoginActivity;
 import in.credopay.payment.sdk.PaymentActivity;
 
+import android.os.Environment;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+
 public class MainActivity extends FlutterFragmentActivity {
 
     private static final String CHANNEL = "com.aasha/credoPay";
@@ -126,6 +131,7 @@ public class MainActivity extends FlutterFragmentActivity {
     private final String testMerchantSecretKey = "<Please_add_your_merchant_secret_key>";
     View view;
     String paytype;
+    String helpresponse;
 
     private static MethodChannel.Result result;
 
@@ -222,6 +228,10 @@ public class MainActivity extends FlutterFragmentActivity {
                     }else if (call.method.equals("getlocation")){
 
                         getNetworkLocation();
+                    }else if (call.method.equals("logfileresponse")){
+
+                        //helpresponse = call.argument("help1").toString();
+                        logfile();
                     }
 
                 });
@@ -470,6 +480,25 @@ public class MainActivity extends FlutterFragmentActivity {
 
                                         hmac = jsonObject.getString("Hmac");
 
+                                        JSONObject addinfooo = DeviceInfo.getJSONObject("additional_info");
+
+                                        JSONArray jsonArray = addinfooo.getJSONArray("Param");
+
+                                        for (int d = 0; d < jsonArray.length(); d++) {
+
+                                            JSONObject param = jsonArray.getJSONObject(d);
+                                            String name = param.getString("name");
+
+                                            if (name.equalsIgnoreCase("srno")){
+
+                                                Devicesrno = param.getString("value");
+
+                                            }
+
+                                        }
+
+
+
                                         JSONObject response = jsonObject.getJSONObject("Resp");
                                         errCode = response.getString("errCode");
 
@@ -715,18 +744,18 @@ public class MainActivity extends FlutterFragmentActivity {
             if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
 
                 //================================================ Mantra Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"2\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
 
             }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
 
                 //================================================ Startek Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"2\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
                 //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
 
             }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
 
                 //============================================ Morpho Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"2\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================
@@ -741,6 +770,39 @@ public class MainActivity extends FlutterFragmentActivity {
             Log.d( "device not connect" /*e.getMessage()*/, "ALERT!!");
         }
 
+    }
+
+
+    public  void logfile(){
+
+        File tarjeta = Environment.getExternalStorageDirectory();
+            File logFile = new File(tarjeta.getAbsolutePath()+"/", "response result22.txt");
+            if (!logFile.exists())
+            {
+                try
+                {
+                    logFile.createNewFile();
+                }
+                catch (IOException e)
+                {
+                    //TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+            }
+            try
+            {
+                System.out.println("prinrrt done");
+                //BufferedWriter for performance, true to set append to file flag
+                BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
+                buf.append("sikandar");
+                buf.newLine();
+                buf.close();
+            }
+            catch (IOException e)
+            {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
     }
 
     public void scaninger(){
@@ -759,18 +821,18 @@ public class MainActivity extends FlutterFragmentActivity {
             if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
 
                 //================================================ Mantra Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"2\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
 
             }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
 
                 //================================================ Startek Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"2\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
                 //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
 
             }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
 
                 //============================================ Morpho Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"2\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================

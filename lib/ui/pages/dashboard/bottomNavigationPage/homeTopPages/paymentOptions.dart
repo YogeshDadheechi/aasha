@@ -11,6 +11,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/DebitcardPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/NetbankingPage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPageDealerUpiId.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPage.dart';
@@ -84,12 +85,15 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String email1  = "";
   String uniqid;
   String typee;
+  String perdaylimit,uselimit,limitmessage;
 
   var selfupistatus;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl,mrchname,merchemail,merchmobile;
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   var statuss,marsalt;
+
+  String dealerUpiStatus,dealerAmmount,dealerId;
 
   Future<void> remProfile() async {
 
@@ -498,6 +502,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     print(response);
 
     if (response.statusCode == 200) {
+
       var data = json.decode(response.body);
       var status = data["Status"].toString();
       var msz = data["Message"];
@@ -507,28 +512,78 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         upiid = data["VPAID"].toString();
         minamnt = data["Minamount"].toString();
         maxamnt = data["Maxamount"].toString();
+        perdaylimit = data["PerdayLimit"].toString();
+        uselimit = data["UpiUseLimit"].toString();
+        limitmessage = data["PerdayLimitmsg"].toString();
+        dealerUpiStatus = data["Dealer status"].toString();
 
+        double perday = double.parse(perdaylimit);
+        double useday = double.parse(uselimit);
 
         double amount = double.parse(widget.amount);
         double min = double.parse(minamnt);
         double maxx = double.parse(maxamnt);
 
-        if(amount >= min && amount <= maxx){
 
-          Navigator.push(context, MaterialPageRoute(builder: (_) => Upimainpage(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,)));
+        if(dealerUpiStatus == "true"){
 
+          dealerAmmount = data["Dealer Balance"].toString();
+          dealerId = data["Dealerid"].toString();
+
+          double dealerBal = double.parse(dealerAmmount);
+
+
+          if(amount <= dealerBal){
+
+            if(amount >= min && amount <= maxx){
+
+              Navigator.push(context, MaterialPageRoute(builder: (_) => UpipageDealerUpiId(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,dealeruserid: dealerId,)));
+
+            }else{
+
+              final snackBar = SnackBar(
+                content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+            }
+
+          }else{
+
+            final snackBar = SnackBar(
+              content: Text("Dealer Amount Is Low Please Contact To Dealer",style: TextStyle(color: Colors.yellowAccent),),
+            );
+            ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+          }
 
         }else{
 
-          final snackBar = SnackBar(
-            content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
-          );
-          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+          if(useday <= perday){
+
+            if(amount >= min && amount <= maxx){
+
+              Navigator.push(context, MaterialPageRoute(builder: (_) => Upimainpage(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,)));
+
+
+            }else{
+
+              final snackBar = SnackBar(
+                content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+            }
+          }else{
+
+            final snackBar = SnackBar(
+              content: Text(limitmessage.toString(),style: TextStyle(color: Colors.yellowAccent),),
+            );
+            ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+          }
 
         }
-
-
-
 
       }else {
 
@@ -545,6 +600,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     } else {
       throw Exception('Failed');
     }
+
   }
 
   Future<void> upitrncheck() async {

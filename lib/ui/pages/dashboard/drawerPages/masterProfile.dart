@@ -114,6 +114,8 @@ class _MasterProfileState extends State<MasterProfile> {
 
   String userID1 = "";
 
+  String maskingAadhar;
+
 
   Future<void> userID() async {
     final storage = new FlutterSecureStorage();
@@ -242,6 +244,13 @@ class _MasterProfileState extends State<MasterProfile> {
         DisctrictController.text = district1;
         CityController.text = cityName1;
         PinController.text = pinCode1;
+
+        setState(() {
+          setState(() {
+            maskingAadhar = "XXXXXXXX" + aadharNumber1.substring(8);
+
+          });
+        });
       });
     } else {
       throw Exception('Failed to load themes');
@@ -2568,9 +2577,9 @@ class _MasterProfileState extends State<MasterProfile> {
                                             ),
                                           ],
                                         ),
-                                        aadharNumber1== null  ? Container(
+                                        maskingAadhar== null  ? Container(
                                             margin: EdgeInsets.only(left: 3,top: 2),
-                                            child: DoteLoader()): Text(aadharNumber1,style: TextStyle(fontSize: 16,),)
+                                            child: DoteLoader()): Text(maskingAadhar,style: TextStyle(fontSize: 16,),)
                                       ],
                                     ),
                                     Container(

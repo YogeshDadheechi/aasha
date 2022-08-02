@@ -770,6 +770,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
     // TODO: implement initState
     super.initState();
     checkSignUpToken();
+    checkEmailStatus();
     statelist();
     _timer = Timer.periodic(_animationDuration, (timer) => _changeColor());
     _color = Colors.white;
@@ -824,6 +825,8 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   bool _isloading1 = false;
   bool _isloading2 = false;
 
+  String emailIdStatus;
+
   Future<void> checkSignUpToken() async {
 
     var url = new Uri.http(
@@ -868,6 +871,40 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
 
       }
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> checkEmailStatus() async {
+
+    var url = new Uri.http(
+      "api.vastwebindia.com", "/Common/api/data/Checkmailverifysts",);
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+       emailIdStatus = dataa["STATUS"];
 
 
     } else {
@@ -972,11 +1009,21 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
           _isloading2 =false;
         });
 
+        if(emailIdStatus == "OFF"){
+
+          setState(() {
+            checkUnable = true;
+            iconVisible = true;
+
+          });
+        }
+
       }else{
 
         setState(() {
           _isloading2 =false;
         });
+
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
           content: Text("Invalid OTP",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
@@ -1741,6 +1788,10 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                     EmailIdCheck(emailController.text, "");
                                   }else{
 
+                                    setState(() {
+                                      _isloading1 = false;
+                                    });
+
                                     final snackBar2 = SnackBar(
                                       backgroundColor: Colors.red[900],
                                       content: Text("Please Enter Valid Email Id",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
@@ -1754,7 +1805,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               ),
                               child: Icon(
                                 Icons.check_circle,
-                                color: Colors.green,
+                                color: emailIdStatus == "OFF"?Colors.transparent:Colors.green,
                               ),
                             ),
                             onChange: (val){

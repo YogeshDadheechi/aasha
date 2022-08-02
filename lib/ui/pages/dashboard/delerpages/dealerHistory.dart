@@ -4,6 +4,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
+import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/RetailerToDealerUpiReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerAepsHistory.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMicroAtmRentalReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMpossHistory.dart';
@@ -295,7 +296,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                                   color1: check3 ? Colors.white: Colors.transparent,
                                                   color2:check3 ? Colors.green: Colors.black38,
                                                   color3: check3 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/qr-code.png',),
+                                                  widget: Image.asset('assets/pngImages/UPI.png',),
                                                 ),
                                               ),
                                               SizedBox(height: 5,),
@@ -442,6 +443,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                                 check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
                                 check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
                                 check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMicroAtmRentalReport())):
+                                check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerToDealerUpiHistory())):
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
 
                                 )));
@@ -450,7 +452,7 @@ class _DealerHistoryState extends State<DealerHistory> {
                               btnText: check ? getTranslated(context, 'Recharge Utility History'):
                               check1 ? getTranslated(context, 'Aeps Aadhar History'):
                               check2 ? getTranslated(context, 'Money Transfer History'):
-                              check3 ? getTranslated(context, 'Add Money History'):
+                              check3 ? "Add Money History":
                               check4 ? getTranslated(context, 'Travel History'):
                               check5 ? getTranslated(context, 'Pan Card History'):
                               check6 ? getTranslated(context, 'Pos ATM History'):

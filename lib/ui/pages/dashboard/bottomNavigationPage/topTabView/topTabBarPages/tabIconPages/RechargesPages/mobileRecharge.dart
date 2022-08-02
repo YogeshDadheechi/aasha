@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/cupertino.dart';
@@ -861,34 +862,27 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
           );
         } else {
 
-          CoolAlert.show(
-            backgroundColor: PrimaryColor.withOpacity(0.6),
+          AwesomeDialog(
             context: context,
-            type: CoolAlertType.confirm,
-            text: msz,
+            dialogType: DialogType.ERROR,
+            animType: AnimType.TOPSLIDE,
             title: status,
-            confirmBtnText: 'Stay Page',
-            confirmBtnColor: Colors.orange,
-            onConfirmBtnTap: (){
-              Navigator.of(context).pop();
-            },
-            cancelBtnText: 'Back To Home',
-            cancelBtnTextStyle: TextStyle(
-              decoration: TextDecoration.underline,
-              decorationStyle: TextDecorationStyle.solid,
-              color: Colors.red,
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
+            desc: msz,
+            btnCancelText: "Home",
+            btnCancelIcon: Icons.home,
+            btnOkText: "Stay Page",
+            btnCancelOnPress: () {
 
-            onCancelBtnTap: (){
               Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
                       builder: (context) => Dashboard()));
             },
+            btnOkOnPress: () {
+              Navigator.of(context).pop();
+            },
+          )..show();
 
-          );
         }
       } else {
         _isloading4 = false;

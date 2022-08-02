@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -9,6 +12,11 @@ import 'dart:convert';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Shareimpshistory.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/numberRegister.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmtAgain.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -41,9 +49,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   bool idpr = false;
   String statuss = "ALL";
   String paymode = "ALL";
+  String accnum1, ifscc1 ,number1,Receiver1,Trans1,bankname1,beneficiryID,Ammount1;
 
   bool upiconvis = false;
   bool downiconvis = true;
+  bool addaccVisible = true;
 
   bool filtervisi = false;
   var userid;
@@ -52,6 +62,448 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   DateTime selectedDate2 = DateTime.now();
 
   TextEditingController _rechanumber = TextEditingController();
+
+
+  List benificiarylist = [];
+  var benelist,mode;
+  var remid, benefid;
+  String personName,kycstatus1;
+  Uint8List image1;
+  bool onTap11 = false;
+  bool onTap12 = false;
+  bool onTap13 = false;
+
+  Future<void> statusCheckAll() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http(
+        "api.vastwebindia.com", "/Retailer/api/data/Dmt_status_check_all");
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: () {
+      setState(() {
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      //print(data);
+      setState(() {
+        onTap11 = false;
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Impshistorypage()));
+      });
+
+    }
+  }
+
+  Future<void> checksendernumPayAgain(String number) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+      "sender_number": number,
+    });
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var addinfo = data["ADDINFO"];
+      var status = addinfo["statuscode"];
+
+
+      if(status == "TXN"){
+        var remmname = addinfo["data"]["remitter"]["name"];
+        var consumelimit = addinfo["data"]["remitter"]["consumedlimit"].toString();
+        var remainlimit = addinfo["data"]["remitter"]["remaininglimit"].toString();
+        var kycsts = addinfo["data"]["remitter"]["kycdone"].toString();
+        var photo = addinfo["data"]["remitter"]["Photo"].toString();
+        var benificiary = addinfo["data"]["beneficiary"];
+        var remid = addinfo["data"]["remitter"]["id"];
+        prefs.setString('sendnum', number);
+        prefs.setString('sendname', remmname);
+        prefs.setString('consumelim', consumelimit);
+        prefs.setString('remainlim', remainlimit);
+        prefs.setString('remidd', remid);
+        prefs.setString('kycsts', kycsts);
+        prefs.setString('photo', photo);
+
+        setState(() {
+
+          if(kycsts == "true"){
+
+            setState(() {
+              kycstatus1 = "Done";
+            });
+          }else{
+
+            setState(() {
+              kycstatus1 = "Not Done";
+            });
+          }
+
+          if(photo != ""){
+
+            setState(() {
+              image1 = base64.decode(photo);
+            });
+          }else{
+
+            setState(() {
+              photo = null;
+            });
+
+          }
+
+          remeterdetails(number1);
+
+        });
+
+
+
+        /*Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => RegisterSenderPagePayAgin(),
+            transitionDuration: Duration(seconds: 0),
+          ),);*/
+
+      }else if(status == "RNF"){
+        prefs.setString('sendnum', number);
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => NumberRegister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> remeterdetails(String number) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http(
+        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+      "sender_number": number,
+    });
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      debugPrint("datata: $data");
+
+      setState(() {
+        onTap12 = false;
+      });
+
+      var addinfo = data["ADDINFO"];
+      var status = addinfo["statuscode"];
+
+      if (status == "TXN") {
+        benelist = addinfo["data"]["beneficiary"];
+        remid = addinfo["data"]["remitter"]["id"];
+
+        setState(() {
+          benificiarylist = benelist;
+
+          var result = benificiarylist.where((s) => s["account"] == accnum1).toList();
+
+          if(!result.isEmpty) {
+            //print("result.first");
+            var resultresponse = result.first;
+            beneficiryID = resultresponse["id"];
+            //print(hello["id"]);
+
+            setState(() {
+
+              genuniqeid(Trans1,Receiver1,bankname1,accnum1,ifscc1,beneficiryID);
+
+            });
+
+          } else {
+            print("No Data");
+          }
+        });
+      } else if (status == "RNF") {
+        prefs.setString('sendnum', number);
+
+        Navigator.pop(context);
+      }
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+  Future<void> genuniqeid(String mode, String name, String bankname, String acc, String ifsc, String remid) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    final http.Response response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 12), onTimeout: (){
+
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var data = json.decode(response.body);
+      var unqid = data["Message"];
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) =>
+          DmatPayAgain(
+            name: Receiver1,
+            bankname: bankname1,
+            accnum: accnum1,
+            ifscc: ifscc1,
+            remid: beneficiryID,
+            mode: Trans1,
+            uniqueid: unqid,
+            kycsts: kycstatus1,
+            payAgainAmount: Ammount1,
+          ),
+      ),);
+
+    } else {
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+
+
+  Future<void> checksendernumber(String number) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+      "sender_number": number,
+    });
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: (){
+      setState(() {
+       /* onTap1 = false;
+        onTap = true;
+        nxtbtn = true;*/
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var addinfo = data["ADDINFO"];
+      var status = addinfo["statuscode"];
+
+
+      if(status == "TXN"){
+       /* var remmname = addinfo["data"]["remitter"]["name"];
+        var consumelimit = addinfo["data"]["remitter"]["consumedlimit"].toString();
+        var remainlimit = addinfo["data"]["remitter"]["remaininglimit"].toString();
+        var kycsts = addinfo["data"]["remitter"]["kycdone"].toString();
+        var photo = addinfo["data"]["remitter"]["Photo"].toString();
+        var benificiary = addinfo["data"]["beneficiary"];*/
+        var remid = addinfo["data"]["remitter"]["id"];
+      /*  prefs.setString('sendnum', number);
+        prefs.setString('sendname', remmname);
+        prefs.setString('consumelim', consumelimit);
+        prefs.setString('remainlim', remainlimit);
+        prefs.setString('remidd', remid);
+        prefs.setString('kycsts', kycsts);
+        prefs.setString('photo', photo);*/
+        setState(() {
+        /*  sendernum.clear();
+          onTap1 = false;
+          onTap = true;*/
+
+          addbeneficiary(Receiver1, accnum1, ifscc1, number1, remid, ifscc1);
+
+        });
+       /* Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+            transitionDuration: Duration(seconds: 0),
+          ),);*/
+
+      }else if(status == "RNF"){
+        /*prefs.setString('sendnum', number);
+        setState(() {
+          sendernum.clear();
+          onTap1 = false;
+          onTap = true;
+        });*/
+        Navigator.pushReplacement(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation1, animation2) => NumberRegister(),
+            transitionDuration: Duration(seconds: 0),
+          ),);
+      }
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+
+  }
+
+  Future<void> addbeneficiary(String name, String accno, String ifsc, String sendnum, String remid,String orgifsc) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/AddNewRecipient", {
+      "Name": name,
+      "AccountNo": accno,
+      "IFSC":ifsc,
+      "Mobile": "",
+      "SenderNo": sendnum,
+      "remitterid": remid,
+      "ifscoriginal": orgifsc,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        _isloading = false;
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      _isloading = false;
+      var data = json.decode(response.body);
+      var result = data["RESULT"];
+      var msz = data["ADDINFO"];
+
+      setState(() {
+        onTap13 = false;
+      });
+
+      if(result == "0"){
+
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: getTranslated(context, 'Beneficiary Add Successfully'),
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation1, animation2) => RegisterSenderPage(),
+                transitionDuration: Duration(seconds: 0),
+              ),);
+          },
+        );
+
+      }else{
+
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: result,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
+      }
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
@@ -1684,12 +2136,129 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                 ],
                                                               ),
                                                             ),
+                                                          ),
+                                                          SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          Visibility(
+                                                            visible: items[index]["TransactionType"] == "IMPS_VERIFY"
+                                                                && items[index]["Status"] == "SUCCESS" ? true:false,
+                                                            child: GestureDetector(
+
+                                                              onTap: (){
+
+                                                                setState(() {
+
+                                                                  onTap13 = true;
+
+                                                                  Receiver1 = items[index]["Receiver"].toString();
+                                                                  number1 = items[index]["Sender"].toString();
+                                                                  ifscc1 = items[index]["IFSC"].toString();
+                                                                  accnum1 = items[index]["AccountNo"].toString();
+
+                                                                  checksendernumber(number1);
+
+                                                                });
+
+                                                              },
+
+                                                              child: Container(
+                                                                height: 25,
+                                                                width: 25,
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.circular(5),
+                                                                    color: Colors.green
+                                                                ),
+                                                                child: onTap13 ? CircularProgressIndicator(
+                                                                  valueColor:
+                                                                  AlwaysStoppedAnimation<Color>(
+                                                                      Colors.white),
+                                                                  strokeWidth: 2,
+                                                                ):Center(child: Text(" Add\n Acc.",style: TextStyle(fontSize: 8,color: Colors.white),)),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          Visibility(
+                                                            visible: items[index]["TransactionType"] != "IMPS_VERIFY"
+                                                                && items[index]["Status"] == "Pending" ? true:false,
+                                                            child: GestureDetector(
+                                                              onTap: (){
+                                                                setState(() {
+                                                                  onTap11 = true;
+                                                                  statusCheckAll();
+                                                                });
+
+                                                              },
+                                                              child: Container(
+                                                                height: 25,
+                                                                width: 25,
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.circular(5),
+                                                                  color: Colors.orange
+                                                                ),
+                                                                child: onTap11 ? CircularProgressIndicator(
+                                                                  valueColor:
+                                                                  AlwaysStoppedAnimation<Color>(
+                                                                      Colors.white),
+                                                                  strokeWidth: 2,
+                                                                ):Center(child: Text("Status\nCheck",style: TextStyle(fontSize: 8,color: Colors.white),)),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          Visibility(
+                                                            visible: items[index]["TransactionType"] != "IMPS_VERIFY"
+                                                                && items[index]["Status"] != "Pending" ? true:false,
+                                                            child: GestureDetector(
+                                                              onTap: (){
+                                                                setState(() {
+                                                                  onTap12 = true;
+                                                                  bankname1 = items[index]["BankName"].toString();
+                                                                  Receiver1 = items[index]["Receiver"].toString();
+                                                                  number1 = items[index]["Sender"].toString();
+                                                                  ifscc1 = items[index]["IFSC"].toString();
+                                                                  accnum1 = items[index]["AccountNo"].toString();
+                                                                  Trans1 = items[index]["TransactionType"].toString();
+                                                                  Ammount1 = items[index]["Amount"].toString();
+                                                                  checksendernumPayAgain(number1);
+                                                                });
+                                                              },
+                                                              child: Container(
+                                                                height: 25,
+                                                                width: 25,
+                                                                decoration: BoxDecoration(
+                                                                  borderRadius: BorderRadius.circular(5),
+                                                                    color: Colors.red
+                                                                ),
+                                                                child: onTap12 ? CircularProgressIndicator(
+                                                                  valueColor:
+                                                                  AlwaysStoppedAnimation<Color>(
+                                                                      Colors.white),
+                                                                  strokeWidth: 2,
+                                                                ):Center(child: Text(" PAY\nAgain",style: TextStyle(fontSize: 8,color: Colors.white),)),
+                                                              ),
+                                                            ),
                                                           )
                                                         ],
                                                       ),
                                                     ),
                                                   ),
                                                 ),
+                                                Container(
+                                                  margin: EdgeInsets.only(top: 0,bottom: 3),
+                                                  height: 1,
+                                                  color: PrimaryColor.withOpacity(0.1),
+                                                ),
+                                                Container(
+                                                  child: Row(
+                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    children: [
+                                                      Text("Receiver Name",style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,),
+                                                      SizedBox(height: 1,),
+                                                      Text(items[index]["Receiver"],style: TextStyle(fontSize: 14 ,fontWeight: FontWeight.bold),textAlign: TextAlign.right,)
+                                                    ],
+                                                  ),
+                                                ),
+
                                                 Container(
                                                   margin: EdgeInsets.only(top: 0,bottom: 3),
                                                   height: 1,
@@ -1886,6 +2455,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                           ),
                                                         ),
                                                       ),
+
                                                     ],
                                                   ),
                                                 ),

@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart'as http;
+import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
@@ -160,6 +163,80 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
   bool loadersho = false;
 
   int pageIndex = 1;
+
+  TextEditingController pinController = TextEditingController();
+  bool _isloading = false;
+
+  Future<void> dealerChangeStatusManual(String idno11,String Statustype,
+      String bankrrn1,String pinco) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.vastwebindia.com", "/api/data/UPI_Manual_Pending_To_Success",{
+      "hideupiidres":idno11,
+      "hideupiidrestypes":Statustype,
+      "txtBankRRN" : bankrrn1,
+      "txtcode" :pinco,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataa1 = json.decode(response.body);
+      var status = dataa1["Message"].toString();
+
+      setState(() {
+        _isloading = false;
+      });
+
+
+      if(status == "Success"){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: status,
+          title: "SUCCESS",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => RetailerToDealerUpiHistory()));
+          },
+        );
+
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: status,
+          title: "FAILED",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+          },
+        );
+      }
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+
+  }
 
   Future<void> retailerList() async {
 
@@ -850,6 +927,121 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
                                                         Text(getTranslated(context, 'Name'),style: TextStyle(fontSize: 10,),),
                                                         Text (delHistory[index]["RetailerName"] == "" ? "....." :delHistory[index]["RetailerName"],style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                       ]),
+                                                ],
+                                              ),
+                                              delHistory[index]["status"] == "Pending"?Row(
+                                                children: [
+                                                  GestureDetector(
+                                                    onTap: (){
+                                                      AwesomeDialog(
+                                                        context: context,
+                                                        dialogType: DialogType.INFO_REVERSED,
+                                                        animType: AnimType.TOPSLIDE,
+                                                        title: "Change Status",
+                                                        desc: "FAILED To SUCCESS & SUCCESS TO FAILED",
+                                                        btnCancelText:"SUCCESS",
+                                                        body: InputTextField(
+                                                          controller: pinController,
+                                                          hint: "Transaction PIN",
+                                                          label: "Transaction PIN",
+                                                          maxLength: 4,
+                                                          obscureText: false,
+                                                        ),
+                                                        btnCancel: GestureDetector(
+                                                          onTap: (){
+
+                                                            setState(() {
+                                                              _isloading = true;
+                                                            });
+
+                                                            String idno = delHistory[index]["idno"].toString();
+                                                            String bankrrn = delHistory[index]["BankRRN"].toString();
+                                                            String approveStatus = "APPROVED";
+                                                            String pinNumber = pinController.text;
+
+                                                            dealerChangeStatusManual(idno,approveStatus,bankrrn,pinNumber);
+
+                                                          },
+                                                          child: Container(
+                                                            padding: EdgeInsets.all(10),
+                                                            decoration: BoxDecoration(
+                                                                color: Colors.green,
+                                                                borderRadius: BorderRadius.circular(2),
+                                                                border: Border.all(
+                                                                    width: 1,
+                                                                    color: Colors.black
+                                                                )
+                                                            ),
+                                                            child: Center(child:
+                                                            _isloading ? Center(child: SizedBox(
+                                                              height: 20,
+                                                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                                            ),) :
+                                                            Text("SUCCESS",style: TextStyle(color: Colors.white),)),
+                                                          ),
+                                                        ),
+                                                        btnOk: GestureDetector(
+                                                          onTap: (){
+
+                                                            setState(() {
+                                                              _isloading = true;
+                                                            });
+                                                            String idno = delHistory[index]["idno"].toString();
+                                                            //String bankrrn = delHistory[index]["BankRRN"].toString();
+                                                            String approveStatus = "REJECTED";
+                                                            String pinNumber = pinController.text;
+
+                                                            dealerChangeStatusManual(idno,approveStatus,"",pinNumber);
+                                                          },
+                                                          child: Container(
+                                                            padding: EdgeInsets.all(10),
+                                                            decoration: BoxDecoration(
+                                                                color: Colors.red,
+                                                                borderRadius: BorderRadius.circular(2),
+                                                                border: Border.all(
+                                                                    width: 1,
+                                                                    color: Colors.black
+                                                                )
+                                                            ),
+                                                            child: Center(child: _isloading ? Center(child: SizedBox(
+                                                              height: 20,
+                                                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                                            ),) :
+                                                            Text("FAILED",style: TextStyle(color: Colors.white),)),
+                                                          ),
+                                                        ),
+                                                      )..show();
+                                                    },
+                                                    child: Container(
+                                                      padding: EdgeInsets.only(top: 2,bottom: 2,right: 2,left: 2),
+                                                      decoration: BoxDecoration(
+                                                          color: Colors.yellow[800],
+                                                          borderRadius: BorderRadius.circular(2),
+                                                          border: Border.all(
+                                                              color: Colors.black,
+                                                              width: 1
+                                                          )
+                                                      ),
+                                                      child: Row(
+                                                        children: [
+                                                          Icon(Icons.repeat,color: Colors.white,size: 17,),
+                                                          SizedBox(width: 3,),
+                                                          Column(
+                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                              children: [
+                                                                Text("Change \n Status",style:
+                                                                TextStyle(fontSize: 6,color: Colors.white),),
+                                                              ]),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              ):
+                                              Row(
+                                                children: [
+
+                                                  Icon(Icons.repeat,color: Colors.transparent,),
                                                 ],
                                               ),
                                               Column(

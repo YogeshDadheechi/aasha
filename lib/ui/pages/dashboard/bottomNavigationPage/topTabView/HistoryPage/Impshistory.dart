@@ -1009,7 +1009,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             child: Column(
                                                               mainAxisAlignment: MainAxisAlignment.end,
                                                               children: [
-                                                                Text("Refunded",style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,),
+                                                                Text(items2[index]["Status"],style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,),
                                                               ],
                                                             ),
                                                           ),
@@ -2022,7 +2022,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                         child: Column(
                                                                           mainAxisAlignment: MainAxisAlignment.end,
                                                                           children: [
-                                                                            Text("Refunded",style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,),
+                                                                            Text(items[index]["Status"],style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis,textAlign: TextAlign.right,),
                                                                           ],
                                                                         ),
                                                                       ),

@@ -202,7 +202,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   void scnatime(){
 
 
-    Future.delayed(const Duration(seconds: 7),(){
+    Future.delayed(const Duration(seconds: 5),(){
 
       setState(() {
         responseFromNativeCode();
@@ -247,7 +247,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       }else{
 
         _responseFromNativeCode = "Device is Not Connected";
-        lodervisi = false;
+        lodervisi = true;
         deviconn = true;
       }
 

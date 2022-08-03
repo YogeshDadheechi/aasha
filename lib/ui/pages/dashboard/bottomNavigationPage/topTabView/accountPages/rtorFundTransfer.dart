@@ -58,7 +58,7 @@ class _RToRFundState extends State<RToRFund> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
 
-  Future<void> _authenticateWithBiometrics() async {
+  /*Future<void> _authenticateWithBiometrics() async {
     bool authenticated = false;
     try {
       setState(() {
@@ -112,7 +112,7 @@ class _RToRFundState extends State<RToRFund> {
     setState(() {
       _authorized = message;
     });
-  }
+  }*/
 
   Future<void> rtorFundTransfer(String retailer2, String amount1,String comment2,String ip2,
       String device2,String latitude2,String longitude2,String model2,String city2,String postal2,

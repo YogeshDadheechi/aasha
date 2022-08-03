@@ -56,9 +56,7 @@ class _MyDrawerState extends State<MyDrawer> {
         _authorized = 'Authenticating';
       });
       authenticated = await auth.authenticate(localizedReason: 'Scan your fingerprint (or face or whatever) to authenticate',
-          useErrorDialogs: true,
-          stickyAuth: true,
-          biometricOnly: true);
+          options: const AuthenticationOptions(biometricOnly: true,stickyAuth: true,useErrorDialogs: true));
       setState((){
         _isAuthenticating = false;
         _authorized = 'Authenticating';

@@ -537,7 +537,7 @@ class _AepsmainState extends State<Aepsmain> {
 
   _pickVideoFromCamera(String agentid) async {
 
-    PickedFile pickedFile = await picker.getVideo(source: ImageSource.camera, maxDuration: Duration(seconds: 38));
+    PickedFile pickedFile = await picker.getVideo(source: ImageSource.camera, maxDuration: Duration(seconds: 15));
 
     try{
       _cameraVideo = File(pickedFile.path);
@@ -604,7 +604,19 @@ class _AepsmainState extends State<Aepsmain> {
             "Content-Type": "application/json",
             "Accept": "application/json",
           },
-          body: body).timeout(Duration(seconds: 30), onTimeout: () {
+          body: body).timeout(Duration(seconds: 15), onTimeout: () {
+
+        setState(() {
+            _isloading = false;
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("DATA NOT FOUND TRY AGAIN !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
 
       });;
 
@@ -1183,7 +1195,7 @@ class _AepsmainState extends State<Aepsmain> {
                                           ),
                                           child: Icon(Icons.notification_important,size: 50,)),
                                       Expanded(
-                                          child: Text("Dear User Your Video Verification is due For this transaction. So firstly upload video for more thransaction.",overflow: TextOverflow.clip,style: TextStyle(color: SecondaryColor,fontSize: 16),textAlign: TextAlign.justify,)),
+                                          child: Text("Dear User Your Video Verification is due For this transaction. So firstly upload video for more Trasaction.",overflow: TextOverflow.clip,style: TextStyle(color: SecondaryColor,fontSize: 16),textAlign: TextAlign.justify,)),
                                     ],
                                   ),
                                 ),

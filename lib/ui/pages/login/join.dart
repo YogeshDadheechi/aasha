@@ -2026,29 +2026,44 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           child: MainButtonSecodn(
                             color: SecondaryColor,
                             onPressed: () {
-                              if (nameController.text == "" || nameController.text == "0") {
-                                setState(() {
-                                  _validate = true;
-                                });
-                              }   else if (pincodeController.text == "" || pincodeController.text == "0") {
-                                setState(() {
-                                  _validate5 = true;
-                                });
-                              } else if (passwordController.text == "" || passwordController.text == "0" || repasswordController.text != passwordController.text) {
-                                setState(() {
-                                  _validate6 = true;
-                                });
-                              }  else if (compnameController.text == "" || compnameController.text == "0") {
-                                setState(() {
-                                  _validate8 = true;
-                                });
-                              } else {
+                              bool emailValid1 = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z]+\.[a-zA-Z]+").hasMatch(emailController.text);
 
-                                setState(() {
-                                  _isloading = true;
-                                });
+                              if(emailValid1 == true) {
 
-                                newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, compnameController.text);
+                                if (nameController.text == "" || nameController.text == "0") {
+                                  setState(() {
+                                    _validate = true;
+                                  });
+                                }   else if (pincodeController.text == "" || pincodeController.text == "0") {
+                                  setState(() {
+                                    _validate5 = true;
+                                  });
+                                } else if (passwordController.text == "" || passwordController.text == "0" || repasswordController.text != passwordController.text) {
+                                  setState(() {
+                                    _validate6 = true;
+                                  });
+                                }  else if (compnameController.text == "" || compnameController.text == "0") {
+                                  setState(() {
+                                    _validate8 = true;
+                                  });
+                                } else {
+
+                                  setState(() {
+                                    _isloading = true;
+                                  });
+
+                                  newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, compnameController.text);
+                                }
+
+                              }else{
+
+                                final snackBar2 = SnackBar(
+                                  backgroundColor: Colors.red[900],
+                                  content: Text("Please Enter Valid Email Id",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                );
+
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
                               }
                             },
                             btnText:  _isloading

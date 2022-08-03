@@ -25,6 +25,8 @@ import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/OtpTest.dart';
+import 'package:myapp/ui/pages/login/OtptestEmail.dart';
+import 'package:myapp/ui/pages/login/OtptestMobile.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -101,8 +103,16 @@ class _State extends State<LoginPage> {
 
           });
 
+          setState(() {
 
-          ScaffoldMessenger.of(context).showSnackBar(wrongpass);
+            final wrongpass22 = SnackBar(
+              backgroundColor: Colors.red[900],
+              content: Text(message,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            );
+            ScaffoldMessenger.of(context).showSnackBar(wrongpass22);
+          });
+
+          //ScaffoldMessenger.of(context).showSnackBar(wrongpass);
           /*showDialog(
               context: context,
               builder: (BuildContext context) {
@@ -814,10 +824,34 @@ class _State extends State<LoginPage> {
       var dataa = json.decode(response.body);
       var status = dataa["status"];
 
-      setState(() {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => OTPTEST()));
-      });
+      if(status == "MOBILE"){
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
+        });
+
+      }else if(status == "EMAIL"){
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTESTEMAIL()));
+        });
+
+      }else if(status == "OTP"){
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTEST()));
+        });
+      }else{
+        setState(() {
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => Dashboard()));
+        });
+
+      }
+
+
+
     } else {
       throw Exception('Failed');
     }

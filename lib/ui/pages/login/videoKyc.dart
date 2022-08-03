@@ -93,7 +93,7 @@ class _VideoKycState extends State<VideoKyc> {
 
 
     PickedFile pickedFile = await picker.getVideo(
-        source: ImageSource.camera, maxDuration: Duration(seconds: 38));
+        source: ImageSource.camera, maxDuration: Duration(seconds: 32));
 
 
 

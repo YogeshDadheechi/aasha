@@ -2310,20 +2310,24 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                       ),
                                                       Visibility(
                                                         visible: items[index]["Status"] == "SUCCESS" ? true : items[index]["Status"] == "FAILED" ? true : items[index]["Status"] == "Pending" ? true : false,
-                                                        child: Container(
-                                                          margin: EdgeInsets.only(left: 20),
-                                                          child: Column(
-                                                            children: [
-                                                              Text(
-                                                                "Transaction Mode",
-                                                                style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold,),textAlign: TextAlign.right,
-                                                              ),
-                                                              Text(
-                                                                items[index]["TransactionType"] + " BY " + items[index]["TransactionDeviceType"].toString().toUpperCase(),
-                                                                style:TextStyle(fontSize: 14),
-                                                                textAlign: TextAlign.start,
-                                                              ),
-                                                            ],
+                                                        child: Expanded(
+                                                          child: Container(
+                                                            margin: EdgeInsets.only(left: 20),
+                                                            child: Column(
+                                                              children: [
+                                                                Text(
+                                                                  "Transaction Mode",
+                                                                  style:TextStyle(fontSize: 11,fontWeight: FontWeight.bold,),textAlign: TextAlign.right,
+                                                                ),
+                                                                Text(
+                                                                  items[index]["TransactionType"] + " BY " + items[index]["TransactionDeviceType"].toString().toUpperCase(),
+                                                                  style:TextStyle(fontSize: 14),
+                                                                  overflow: TextOverflow.ellipsis,
+                                                                  maxLines: 2,
+                                                                  textAlign: TextAlign.start,
+                                                                ),
+                                                              ],
+                                                            ),
                                                           ),
                                                         ),
                                                       ),

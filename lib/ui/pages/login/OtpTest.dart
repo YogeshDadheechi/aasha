@@ -179,9 +179,9 @@ class _OTPTESTState extends State<OTPTEST> {
   Widget build(BuildContext context) {
     return WillPopScope(
         child: Scaffold(
-        appBar: AppBar(
+        appBar: AppBar(backgroundColor: PrimaryColor,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: SecondaryColor),
           onPressed: () {
             final storage = new FlutterSecureStorage();
             storage.deleteAll();

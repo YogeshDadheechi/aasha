@@ -25,6 +25,8 @@ import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/dashboard/pancardcheckver.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:myapp/ui/pages/login/OtpTest.dart';
+import 'package:myapp/ui/pages/login/OtptestEmail.dart';
+import 'package:myapp/ui/pages/login/OtptestMobile.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:progress_indicators/progress_indicators.dart';
@@ -556,13 +558,26 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
         authtask();
 
-      }else{
+      }else if(status == "MOBILE"){
+          setState(() {
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
+          });
 
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => OTPTEST()));
+        }else if(status == "EMAIL"){
+          setState(() {
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => OTPTESTEMAIL()));
+          });
 
-      }
+        }else{
+          setState(() {
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => OTPTEST()));
+          });
+        }
+
+
 
 
     } else {

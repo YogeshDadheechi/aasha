@@ -42,6 +42,11 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
+
+        lintOptions {
+            disable 'InvalidPackage'
+            checkReleaseBuilds false
+        }
     }
 
     /* signingConfigs {

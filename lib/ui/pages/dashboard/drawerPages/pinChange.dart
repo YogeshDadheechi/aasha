@@ -191,7 +191,7 @@ class _ChangePinState extends State<ChangePin> {
 
       var data1 = json.decode(response.body);
       var msz = data1["Message"];
-      var status = data1["status"];
+      var status = data1["Response"];
 
       if (status == "Success") {
 
@@ -200,6 +200,7 @@ class _ChangePinState extends State<ChangePin> {
           context: context,
           type: CoolAlertType.success,
           text: msz,
+          title: status,
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.green,
           onConfirmBtnTap: (){
@@ -212,6 +213,7 @@ class _ChangePinState extends State<ChangePin> {
           context: context,
           type: CoolAlertType.error,
           text: msz,
+          title: status,
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
           onConfirmBtnTap: (){

@@ -23,6 +23,7 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
   String frmDate = "";
   String toDate = "";
   String retailerId = "ALL";
+  bool loadersho = false;
 
   DateTime selectedDate = DateTime.now();
   DateTime selectedDate2 = DateTime.now();
@@ -172,6 +173,11 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
     print(response);
 
     if (response.statusCode == 200) {
+
+      setState(() {
+        loadersho = false;
+      });
+
       var data = json.decode(response.body);
       var status = data["status"];
       var result = data["Response"];
@@ -318,32 +324,49 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                 ),
 
                                 Container(
-                                  margin: EdgeInsets.only(right: 10),
+                                  margin: EdgeInsets.only(right: 3,left: 0),
                                   height: 40,
-                                  width: 55,
+                                  width: 50,
                                   decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(3),
                                       border: Border.all(
-                                        color: PrimaryColor,
+                                        color: SecondaryColor,
                                       ),
                                       color: SecondaryColor
                                   ),
                                   alignment: Alignment.center,
-                                  child:IconButton(
-                                    icon: Icon(
-                                      Icons.search,
-                                    ),
-                                    iconSize: 25,
-                                    color: TextColor,
-                                    splashColor: Colors.purple,
-                                    onPressed: () {
+                                  child:Visibility(
+                                      visible: loadersho,
+                                      child: SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                          AlwaysStoppedAnimation<Color>(
+                                              Colors.white),
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                      replacement: IconButton(
+                                        icon: Icon(
+                                          Icons.search,
+                                        ),
+                                        iconSize: 25,
+                                        color: TextColor,
+                                        splashColor: Colors.purple,
+                                        onPressed: () async{
 
-                                      frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
-                                      toDate = "${selectedDate.toLocal()}".split(' ')[0];
-                                      walletUnloadReport(frmDate, toDate);
 
+                                          setState(() {
+                                            loadersho =true;
+                                          });
 
-                                    },
+                                          frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
+                                          toDate = "${selectedDate.toLocal()}".split(' ')[0];
+                                          walletUnloadReport(frmDate, toDate);
+
+                                        },
+                                      )
                                   ),
 
                                 ),
@@ -376,6 +399,10 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                           children: [
                             Container(
                               decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: PrimaryColor,
+                                  width: 1
+                                ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: PrimaryColor.withOpacity(0.08),
@@ -487,6 +514,11 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                           ),
                                           Expanded(
                                             child: Container(
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                    right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                              ),
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
@@ -498,6 +530,7 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                           ),
                                           Expanded(
                                             child: Container(
+                                              alignment: Alignment.center,
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
@@ -507,7 +540,6 @@ class _WalletUnloadReportState extends State<WalletUnloadReport> {
                                               ),
                                             ),
                                           ),
-
                                         ],
                                       ),
                                       SizedBox(

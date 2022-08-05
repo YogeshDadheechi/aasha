@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   String frmDate = "";
   String toDate = "";
   bool _isloading = false;
+  bool _isloading2 = false;
   int get count => rechhislist.length;
 
   List rechhislist = [];
@@ -72,6 +74,361 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   bool onTap11 = false;
   bool onTap12 = false;
   bool onTap13 = false;
+  bool onTap14 = false;
+  bool onTap15 = false;
+  String transidmore;
+  List dataMore = [];
+
+  Future<void> moreDetailsCheck(String moreOne) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http(
+        "api.vastwebindia.com", "/Retailer/api/data/Dmt_more_detail",{
+          "trans_id":"1234",
+    });
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: () {
+      setState(() {
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var dataMore = json.decode(response.body);
+      var message1 = dataMore["Message1"];
+      var message2 = dataMore["Message2"];
+
+      setState(() {
+        onTap14 = false;
+      });
+
+      if(dataMore.length>0){
+
+        AwesomeDialog(
+          context: context,
+          dialogType: DialogType.WARNING,
+          animType: AnimType.TOPSLIDE,
+          body: Container(
+            padding: EdgeInsets.all(2),
+            child: Column(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                      border: Border(bottom: BorderSide(width: 1,color: PrimaryColor))
+                  ),
+                  child: Text("Transaction In Processes/Pending",style: TextStyle(
+                      fontWeight: FontWeight.bold,fontSize: 16,color: Colors.yellow[800]
+                  ),),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(message1.toString()
+                  ,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(message2.toString()
+                  ,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,),),
+                SizedBox(
+                  height: 5,
+                ),
+                Text("Dear Retail Partner Presently The Transaction is Pending / In Process as our Bank "
+                    "Is Not Getting Any Response From The Beneficiary Bank. In This Case "
+                    "about 90% of the transactions are successful in 02 to 60 minutes and "
+                    "remaining is credited to the Beneficiary/sender account within 72 "
+                    "Bank working hours."
+                  ,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: Colors.red),),
+                SizedBox(
+                  height: 3,
+                ),
+                Text("With Your Response we can Solve This Transaction within Few minutes."
+                  ,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                SizedBox(
+                  height: 5,
+                ),
+                Text("Few Easy Steps",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: Colors.green),
+                  textAlign: TextAlign.left,),
+                SizedBox(
+                  height: 3,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text("*",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.green,fontSize: 15),),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    Text(
+                      "Tell the customer to check the message."
+                      ,style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text("*",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.green,fontSize: 15),),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    Text(
+                      "Customers can get updates by calling Bank Care."
+                      ,style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text("*",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.green,fontSize: 15),),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    Text(
+                      "Balance check can be done through micro ATM machine."
+                      ,style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text("*",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.green,fontSize: 15),),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    Text(
+                      "You can get the mini statement checked by AEPS."
+                      ,style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text("*",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.green,fontSize: 15),),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    Text("The customer should check the statement from The\n Nearest ATM machine."
+                      ,style: TextStyle(fontSize: 9,fontWeight: FontWeight.bold),),
+                  ],
+                ),
+                SizedBox(
+                  height: 3,
+                ),
+                Text(
+                  "If The Customer Has Received The Money Then You Should Match The Transaction with The Bank RRN Number and Make The Transaction Successful."
+                  ,style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),
+                )
+              ],
+            ),
+          ),
+          btnCancel: GestureDetector(
+            onTap: (){
+              Navigator.pop(context);
+            },
+            child: Container(
+              height: 25,
+              margin: EdgeInsets.only(left: 20,right: 20),
+              decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: BorderRadius.circular(90),
+                  border: Border.all(
+                      width: 1,
+                      color: Colors.red
+                  )
+              ),
+              child: Center(child:
+              _isloading ? Center(child: SizedBox(
+                height: 20,
+                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+              ),) :
+              Text("Close",style: TextStyle(color: Colors.white),)),
+            ),
+          ),
+          btnOk: GestureDetector(
+            onTap: (){
+
+              AwesomeDialog(
+                context: context,
+                dialogType: DialogType.QUESTION,
+                animType: AnimType.BOTTOMSLIDE,
+                title: "Are You Sure !!!",
+                btnCancel: GestureDetector(
+                  onTap: (){
+                    Navigator.pop(context);
+                  },
+                  child: Container(
+                    height: 25,
+                    margin: EdgeInsets.only(left: 20,right: 20),
+                    decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(90),
+                        border: Border.all(
+                            width: 1,
+                            color: Colors.red
+                        )
+                    ),
+                    child: Center(child:
+                    Text("Back",style: TextStyle(color: Colors.white),)),
+                  ),
+                ),
+                btnOk: GestureDetector(
+                  onTap: (){
+
+                    setState(() {
+                      onTap15 = true;
+                    });
+
+                    moreDetailsStatus(transidmore);
+                    //Navigator.pop(context);
+                  },
+                  child: Container(
+                   padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+
+                        color: Colors.green,
+                        borderRadius: BorderRadius.circular(90),
+                        border: Border.all(
+                            width: 1,
+                            color: Colors.green
+                        )
+                    ),
+                    child: Center(child:
+                    onTap15 ? CircularProgressIndicator(
+                      valueColor:
+                      AlwaysStoppedAnimation<Color>(
+                          Colors.white),
+                      strokeWidth: 2,
+                    ):
+                    Text("Ok",style: TextStyle(color: Colors.white),)),
+                  ),
+                ),
+              )..show();
+
+
+            },
+            child: Container(
+              padding: EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                  color: Colors.green,
+                  borderRadius: BorderRadius.circular(90),
+                  border: Border.all(
+                      width: 1,
+                      color: Colors.green
+                  )
+              ),
+              child: Center(child:
+              Text("Go To Success",style: TextStyle(color: Colors.white),)),
+            ),
+          ),
+        )..show();
+
+      }else{
+
+        setState(() {
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text("Data Not Found",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        });
+
+      }
+      
+    }
+  }
+
+  Future<void> moreDetailsStatus(String moreOne2) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    final prefs = await SharedPreferences.getInstance();
+
+    var url1 = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Dmt_more_Statuschk",{
+      "trans_id":moreOne2,
+    });
+
+    final http.Response response = await http.get(
+      url1,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: () {
+      setState(() {
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        onTap15 = false;
+      });
+
+      var dataMore = json.decode(response.body);
+      var message = dataMore["Message"].toString();
+
+      if(message == "Success"){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: message,
+          title: "Success",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Impshistorypage()));},
+
+        );
+
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: message,
+          title: "Failed",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
+      }
+
+
+
+
+    }
+  }
 
   Future<void> statusCheckAll() async {
     final storage = new FlutterSecureStorage();
@@ -1414,6 +1771,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
 
 
   ScrollController _controllerList = new ScrollController();
+  ScrollController _controllerList2 = new ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -2088,7 +2446,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                     child: Padding(
                                                       padding: const EdgeInsets.only(top: 0.0),
                                                       child: Row(
-                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        mainAxisAlignment: MainAxisAlignment.start,
                                                         children: [
                                                           Expanded(
                                                             child: Container(
@@ -2126,7 +2484,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                           ),
                                                           Expanded(
                                                             child: Container(
-                                                              alignment: Alignment.centerRight,
+                                                              alignment: Alignment.center,
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                                 children: [
@@ -2136,9 +2494,6 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                 ],
                                                               ),
                                                             ),
-                                                          ),
-                                                          SizedBox(
-                                                            width: 5,
                                                           ),
                                                           Visibility(
                                                             visible: items[index]["TransactionType"] == "IMPS_VERIFY"
@@ -2205,6 +2560,56 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                               ),
                                                             ),
                                                           ),
+                                                          SizedBox(
+                                                            width: 3,
+                                                          ),
+                                                          Visibility(
+                                                            visible: items[index]["TransactionType"] != "IMPS_VERIFY"
+                                                                && items[index]["Status"] == "Pending" ? true:false,
+                                                            child: GestureDetector(
+                                                              onTap: (){
+                                                                setState(() {
+                                                                  onTap14 = true;
+                                                                   transidmore = items[index]["TransactionId"].toString();
+                                                                  moreDetailsCheck(transidmore);
+
+                                                                });
+
+                                                              },
+                                                              child: Container(
+                                                                height: 25,
+                                                                width: 25,
+                                                                decoration: BoxDecoration(
+                                                                    borderRadius: BorderRadius.circular(5),
+                                                                    color: Colors.indigo
+                                                                ),
+                                                                child: onTap14 ? CircularProgressIndicator(
+                                                                  valueColor:
+                                                                  AlwaysStoppedAnimation<Color>(
+                                                                      Colors.white),
+                                                                  strokeWidth: 2,
+                                                                ):Container(
+                                                                 child: Row(
+                                                                   children: [
+                                                                   Column(
+                                                                     children: [
+                                                                       Text("!",style: TextStyle(fontSize: 20,color: Colors.white),),
+                                                                     ],
+                                                                   ),
+                                                                   Column(
+                                                                     mainAxisAlignment: MainAxisAlignment.center,
+                                                                     children: [
+                                                                       Center(child: Text("more\nINFO",style: TextStyle(fontSize: 6,color: Colors.white,),)),
+                                                                     ],
+                                                                   )
+                                                                   ],
+                                                                 ),
+
+
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
                                                           Visibility(
                                                             visible: items[index]["TransactionType"] != "IMPS_VERIFY"
                                                                 && items[index]["Status"] != "Pending" ? true:false,
@@ -2237,7 +2642,8 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                 ):Center(child: Text(" PAY\nAgain",style: TextStyle(fontSize: 8,color: Colors.white),)),
                                                               ),
                                                             ),
-                                                          )
+                                                          ),
+
                                                         ],
                                                       ),
                                                     ),

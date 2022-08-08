@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:fluttercontactpicker/fluttercontactpicker.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:local_auth/local_auth.dart';
@@ -1606,7 +1607,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   ),
                                                   onPressed: ()async{
 
-                                                    /*final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
+                                                    final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
                                                     String number = num.replaceAll("+91", "");
                                                     setState(() {
@@ -1626,7 +1627,6 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                       currentFocus.unfocus();
                                                       Checkcircle(controller.text);
                                                     }
-*/
                                                   },
                                                 ),
                                               ),
@@ -3002,7 +3002,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                   ),
                                                   onPressed: () async {
 
-                                                    /*final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
+                                                    final PhoneContact contact = await FlutterContactPicker.pickPhoneContact();
                                                     String num = contact.phoneNumber.number;
                                                     String number = num.replaceAll("+91", "");
                                                     setState(() {
@@ -3013,8 +3013,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                       FocusScopeNode currentFocus =
                                                       FocusScope.of(context);
                                                       currentFocus.unfocus();
-                                                      *//*Checkcircle2(controller.text);*//*
-                                                    }*/
+                                                      //Checkcircle2(controller.text);
+                                                    }
                                                   },
                                                 ),
                                               ),

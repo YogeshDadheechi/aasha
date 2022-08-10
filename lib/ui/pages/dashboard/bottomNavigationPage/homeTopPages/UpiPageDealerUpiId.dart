@@ -155,7 +155,6 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     });
     super.initState();
     getCurrentLocation();
-    getloctation();
   }
 
   Future<void> upitxn(String trnsid, String amnt, String ipadd, String lat,String long,
@@ -518,47 +517,52 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
   void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long,
       String model, String city, String pin,String intype,String address,String dealerid1) async{
 
-    var uuid = Uuid();
-    var keyst = uuid.v1().substring(0,16);
-    var ivstr = uuid.v4().substring(0,16);
+   if(lat == null){
+     getloctation();
+   }else{
+     var uuid = Uuid();
+     var keyst = uuid.v1().substring(0,16);
+     var ivstr = uuid.v4().substring(0,16);
 
-    String keySTR = keyst.toString(); //16 byte
-    String ivSTR =  ivstr.toString(); //16 byte
+     String keySTR = keyst.toString(); //16 byte
+     String ivSTR =  ivstr.toString(); //16 byte
 
-    String keyencoded = base64.encode(utf8.encode(keySTR));
-    String viencoded = base64.encode(utf8.encode(ivSTR));
-
-
-    final key = encrypt.Key.fromUtf8(keySTR);
-    final iv = encrypt.IV.fromUtf8(ivSTR);
-
-    final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
-
-    final encrypted1 =encrypter.encrypt(trnsid, iv: iv);
-    final encrypted2 =encrypter.encrypt(ipadd, iv: iv);
-    final encrypted4 =encrypter.encrypt(lat, iv: iv);
-    final encrypted5 =encrypter.encrypt(long, iv: iv);
-    final encrypted6 =encrypter.encrypt(model, iv: iv);
-    final encrypted7 =encrypter.encrypt(city, iv: iv);
-    final encrypted8 =encrypter.encrypt(pin, iv: iv);
-    final encrypted9 =encrypter.encrypt(intype, iv: iv);
-    final encrypted10 =encrypter.encrypt(address, iv: iv);
-    final encrypted11 =encrypter.encrypt(dealerid1, iv: iv);
+     String keyencoded = base64.encode(utf8.encode(keySTR));
+     String viencoded = base64.encode(utf8.encode(ivSTR));
 
 
-    String trnstpee = encrypted1.base64;
-    String ipadde = encrypted2.base64;
-    String latt = encrypted4.base64;
-    String longg = encrypted5.base64;
-    String modell = encrypted6.base64;
-    String city1 = encrypted7.base64;
-    String pinn = encrypted8.base64;
-    String inttypee = encrypted9.base64;
-    String addrsss = encrypted10.base64;
-    String dealerid2 = encrypted11.base64;
+     final key = encrypt.Key.fromUtf8(keySTR);
+     final iv = encrypt.IV.fromUtf8(ivSTR);
+
+     final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+
+     final encrypted1 =encrypter.encrypt(trnsid, iv: iv);
+     final encrypted2 =encrypter.encrypt(ipadd, iv: iv);
+     final encrypted4 =encrypter.encrypt(lat, iv: iv);
+     final encrypted5 =encrypter.encrypt(long, iv: iv);
+     final encrypted6 =encrypter.encrypt(model, iv: iv);
+     final encrypted7 =encrypter.encrypt(city, iv: iv);
+     final encrypted8 =encrypter.encrypt(pin, iv: iv);
+     final encrypted9 =encrypter.encrypt(intype, iv: iv);
+     final encrypted10 =encrypter.encrypt(address, iv: iv);
+     final encrypted11 =encrypter.encrypt(dealerid1, iv: iv);
 
 
-    upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss,dealerid2, keyencoded, viencoded);
+     String trnstpee = encrypted1.base64;
+     String ipadde = encrypted2.base64;
+     String latt = encrypted4.base64;
+     String longg = encrypted5.base64;
+     String modell = encrypted6.base64;
+     String city1 = encrypted7.base64;
+     String pinn = encrypted8.base64;
+     String inttypee = encrypted9.base64;
+     String addrsss = encrypted10.base64;
+     String dealerid2 = encrypted11.base64;
+
+
+     upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss,dealerid2, keyencoded, viencoded);
+   }
+
   }
 
   Widget _androidApps() {
@@ -627,6 +631,8 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
         address = result['4'].toString();
         postcode = result['5'].toString();
       });
+
+      return upiservice();
 
 
     } on PlatformException catch (e) {

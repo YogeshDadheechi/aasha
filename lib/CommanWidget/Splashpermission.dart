@@ -273,6 +273,12 @@ class _permissionsState extends State<permissions> {
       var status = data["status"];
       currentVersion = data["currentversion"].toString();
       playStoreStatus = data["isgoogle"].toString();
+      var fTypee1 = data["aepscode"].toString();
+      final prefs = await SharedPreferences.getInstance();
+      prefs.setString('aepscode', fTypee1);
+
+
+
 
       if(status == "Success"){
 

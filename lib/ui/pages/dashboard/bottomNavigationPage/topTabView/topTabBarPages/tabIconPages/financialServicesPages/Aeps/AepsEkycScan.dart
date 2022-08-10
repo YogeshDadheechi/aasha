@@ -16,6 +16,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
@@ -47,6 +48,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
   String late,long,address,uniqid,imei,datee;
   Position _currentPosition;
   DateTime now = DateTime.now();
+  String fTypee2;
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -206,6 +208,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
     try {
       final result = await platform.invokeMethod('ekycscandevice',{
 
+        'fTypee':fTypee2,
         'aaadharnum' : "",
         'mobilnum': "",
         'namee': "",
@@ -424,6 +427,9 @@ class _AepsekycscanState extends State<Aepsekycscan> {
                         setState(() {
                           _isloading = true;
                         });
+
+                        final prefs = await SharedPreferences.getInstance();
+                        fTypee2 = prefs.getString('aepscode');
 
                         responseFromNativeCode2();
 

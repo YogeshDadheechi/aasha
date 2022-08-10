@@ -175,6 +175,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                     }else if (call.method.equals("scandevice")){
 
+                        fType = call.argument("fTypee").toString();
                         aadhanum = call.argument("aaadharnum").toString();
                         consuname = call.argument("mobilnum").toString();
                         mobileNo = call.argument("namee").toString();
@@ -192,6 +193,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                     }else if (call.method.equals("ekycscandevice")){
 
+                        fType = call.argument("fTypee").toString();
                         aadhanum = call.argument("aaadharnum").toString();
                         consuname = call.argument("mobilnum").toString();
                         mobileNo = call.argument("namee").toString();
@@ -449,7 +451,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                                         errInfo = response.getString("errInfo");
                                         fCount = response.getString("fCount");
-                                        fType = response.getString("fType");
+                                        //fType = response.getString("fType");
                                         iCount = response.getString("iCount");
                                         //iType = response.getString("iType");
                                         nmPoints = response.getString("nmPoints");
@@ -504,7 +506,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                                         errInfo = response.getString("errInfo");
                                         fCount = response.getString("fCount");
-                                        fType = response.getString("fType");
+                                        //fType = response.getString("fType");
                                         //iCount = response.getString("iCount");
                                         //iType = response.getString("iType");
                                         nmPoints = response.getString("nmPoints");
@@ -556,7 +558,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                                         //errInfo = response.getString("errInfo");
                                         fCount = response.getString("fCount");
-                                        fType = response.getString("fType");
+                                        //fType = response.getString("fType");
                                         iCount = response.getString("iCount");
                                         iType = response.getString("iType");
                                         nmPoints = response.getString("nmPoints");

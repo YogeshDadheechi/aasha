@@ -29,6 +29,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share/share.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
@@ -1063,6 +1064,7 @@ class _AadharpayState extends State<Aadharpay> {
   String devicename;
   bool deviconn = false;
   DateTime now = DateTime.now();
+  String fTypee2;
 
   Future<void> responseFromNativeCode2() async  {
     String response = "";
@@ -1071,6 +1073,7 @@ class _AadharpayState extends State<Aadharpay> {
     try {
       final result = await platform.invokeMethod('scandevice',{
 
+        'fTypee':fTypee2,
         'aaadharnum' : aadharnum.text,
         'mobilnum': mobilenum.text,
         'namee': consumername.text,
@@ -1159,6 +1162,9 @@ class _AadharpayState extends State<Aadharpay> {
       var status = data["status"];
 
       if(status == true){
+
+        final prefs = await SharedPreferences.getInstance();
+        fTypee2 = prefs.getString('aepscode');
 
         responseFromNativeCode2();
       }else{

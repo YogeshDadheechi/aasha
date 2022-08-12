@@ -32,7 +32,7 @@ class UpipageDealerUpiId extends StatefulWidget {
 
 class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
 
-  bool visible = true;
+  bool visible = false;
   double amount;
   List blocAppList = [];
   List bloclist = [];

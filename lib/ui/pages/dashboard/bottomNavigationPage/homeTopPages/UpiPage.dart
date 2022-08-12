@@ -32,7 +32,7 @@ class Upimainpage extends StatefulWidget {
 
 class _UpimainpageState extends State<Upimainpage> {
 
-  bool visible = true;
+  bool visible = false;
   double amount;
   List blocAppList = [];
   List bloclist = [];

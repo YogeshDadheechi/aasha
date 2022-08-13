@@ -92,13 +92,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
       if(status == true){
 
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation1, animation2) => AepscheckbalancePage2(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-            transitionDuration: Duration(seconds: 0),
-          ),);
-
       }else{
 
         CoolAlert.show(
@@ -204,7 +197,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   void scnatime(){
 
 
-    Future.delayed(const Duration(seconds: 5),(){
+    Future.delayed(const Duration(milliseconds: 10),(){
 
       setState(() {
         responseFromNativeCode();
@@ -304,6 +297,98 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
       String result = dataa["RESULT"].toString();
       var addinfo = dataa["ADDINFO"];
+
+      if(result == "0"){
+
+        setState(() {
+          trnstatus = addinfo["TransactionStatus"].toString();
+          trnbnkrrn = addinfo["BankRrn"].toString();
+          trnsamount = addinfo["BalanceAmount"].toString();
+          trnsdatee = addinfo["RequestTransactionTime"].toString();
+          aepsresponsedialog();
+        });
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+          aeps2Visible = true;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(addinfo + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+      setState(() {
+        _responseFromNativeCode = dataa.toString();
+      });
+
+
+    } else {
+
+      setState(() {
+        _isloading = false;
+      });
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> balanceinq2(var captures, var cardnum) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/balanceEnquiry2");
+    Map map = {
+      "captureResponse": captures,
+      "cardnumberORUID": cardnum,
+      "languageCode": "en",
+      "latitude": lat,
+      "longitude": long,
+      "mobileNumber": mobilenum.text,
+      "merchantTranId":uniquid,
+      "merchantTransactionId":uniquid,
+      "paymentType": "B",
+      "otpnum": "",
+      "requestRemarks": "TN3000CA06532",
+      "subMerchantId":"A2zsuvidhaa",
+      "timestamp": datee,
+      "transactionType": "BE",
+      "name":consumername.text,
+      "Address": address,
+      "transactionAmount": "",
+    };
+
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(
+      url,
+      headers: {
+        "trnTimestamp": datee,
+        "deviceIMEI": imei,
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+    );
+    print(response);
+
+    if (response.statusCode == 200) {
+
+      var dataa = json.decode(response.body);
+      debugPrint('chedhdhdataa$dataa');
+
+      String result = dataa["RESULT"].toString();
+      var addinfo = dataa["ADDINFO"];
+
+      /*  setState(() {
+        mainFunction(result,addinfo);
+      });*/
 
       if(result == "0"){
 
@@ -463,6 +548,10 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   bool deviconn = false;
   DateTime now = DateTime.now();
 
+  bool viewVisible = true;
+  bool viewVisible1 = false;
+  var aepsType = "AEPSService1";
+
   Future<void> responseFromNativeCode2() async  {
     String response = "";
 
@@ -495,7 +584,12 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
         debugPrint("output:$dddfe");
         debugPrint("output2:$dsdsd");
 
-        balanceinq(dddfe,dsdsd);
+        if(aepsType == "AEPSService1"){
+          balanceinq(dddfe,dsdsd);
+        }else{
+          balanceinq2(dddfe, dsdsd);
+        }
+
       });
 
       response = result.toString();
@@ -973,6 +1067,8 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     return getCurrentLocation();
   }
 
+
+
   @override
   Widget build(BuildContext context) {
 
@@ -983,7 +1079,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Check-Bal.png',
         topText:getTranslated(context, 'Aeps'),
-        selectedItemName: "Balance Check",
+        selectedItemName: aepsType == "AEPSService1" ?"Balance Check":"Balance Check 2",
       ),
       body: Container(
         child: SingleChildScrollView(
@@ -1066,6 +1162,93 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                       ),
                     ),
                   ),),
+                SizedBox(height: 2,),
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                 children: [
+                   GestureDetector(
+                     onTap: (){
+                       setState(() {
+                         aepsType = "AEPSService1";
+                         viewVisible = true;
+                         viewVisible1 = false;
+
+                       });
+                     },
+                     child: Container(
+                       padding: EdgeInsets.only(
+                         top: viewVisible ? 7 : 6,
+                         bottom: viewVisible ? 8 : 6,
+                         right: viewVisible ? 20 : 8,
+                         left: viewVisible ? 20 : 8,
+                       ),
+                       alignment: Alignment.center,
+                       decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                           borderRadius: BorderRadius.all(Radius.circular(50))),
+                       child: Row(
+                         mainAxisAlignment: MainAxisAlignment.center,
+                         children: [
+                           Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
+                           SizedBox(
+                             width: viewVisible ? 5 : 0,
+                           ),
+                           Container(
+                             child: Text("AEPS 1",
+                               style: TextStyle(
+                                   fontWeight: viewVisible
+                                       ? FontWeight.bold
+                                       : viewVisible1
+                                       ? FontWeight.normal
+                                       : FontWeight.normal),
+                             ),
+                           )
+                         ],
+                       ),
+                     ),
+                   ),
+                   GestureDetector(
+                     onTap: (){
+                       setState(() {
+                         aepsType = "AEPSService2";
+                         viewVisible = false;
+                         viewVisible1 = true;
+                         checkAepsOutlet();
+
+                       });
+                     },
+                     child: Container(
+                       padding: EdgeInsets.only(
+                         top: viewVisible1 ? 7 : 6,
+                         bottom: viewVisible1 ? 8 : 6,
+                         right: viewVisible1 ? 20 : 8,
+                         left: viewVisible1 ? 20 : 8,
+                       ),
+                       alignment: Alignment.center,
+                       decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                           borderRadius: BorderRadius.all(Radius.circular(50))),
+                       child: Row(
+                         mainAxisAlignment: MainAxisAlignment.center,
+                         children: [
+                           Icon(viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,),
+                           SizedBox(
+                             width: viewVisible1 ? 5 : 0,
+                           ),
+                           Container(
+                             child: Text("AEPS 2",
+                               style: TextStyle(
+                                   fontWeight: viewVisible1
+                                       ? FontWeight.bold
+                                       : viewVisible
+                                       ? FontWeight.normal
+                                       : FontWeight.normal),
+                             ),
+                           )
+                         ],
+                       ),
+                     ),
+                   ),
+                 ],
+               ),
                 SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
@@ -1241,6 +1424,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                         imei = androidDeviceInfo.androidId;
 
+                        //print(aepsType);
 
                         checkaadhar(aadharnum.text);
 
@@ -1371,7 +1555,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                   child: Container(
                       child: Column(
                         children: [
-                          Text("If You Want To Try AEPS2 Service Please Click On Try Again Button",style:
+                          Text("If You Want To Try Other Service Please Click On Try Again Button",style:
                           TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,
                           ),textAlign: TextAlign.center,),
                           Container(
@@ -1382,7 +1566,42 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           Container(
                             child: GestureDetector(
                               onTap: (){
-                                checkAepsOutlet();
+
+                                if(viewVisible == true){
+                                  setState(() {
+                                    viewVisible1 = true;
+                                    viewVisible = false;
+                                    if(aepsType == "AEPSService1"){
+                                      setState(() {
+                                        aepsType = "AEPSService2";
+                                        checkAepsOutlet();
+                                      });
+                                    }else{
+                                      setState(() {
+                                        aepsType = "AEPSService1";
+                                      });
+                                    }
+
+                                  });
+                                }else{
+                                  setState(() {
+                                    viewVisible = true;
+                                    viewVisible1 = false;
+                                    if(aepsType == "AEPSService2"){
+                                      setState(() {
+                                        aepsType = "AEPSService1";
+                                      });
+                                    }else{
+                                      setState(() {
+                                        aepsType = "AEPSService2";
+                                        checkAepsOutlet();
+                                      });
+                                    }
+
+                                  });
+
+                                }
+
                               },
                               child: Container(
                                   margin: EdgeInsets.only(right: 1),

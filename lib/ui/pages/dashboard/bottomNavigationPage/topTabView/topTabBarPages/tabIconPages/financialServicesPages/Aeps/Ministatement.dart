@@ -90,13 +90,6 @@ class _MinistatementState extends State<Ministatement> {
 
       if(status == true){
 
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation1, animation2) => MinistatementPage2(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-            transitionDuration: Duration(seconds: 0),
-          ),);
-
       }else{
 
         CoolAlert.show(
@@ -202,7 +195,7 @@ class _MinistatementState extends State<Ministatement> {
   void scnatime(){
 
 
-    Future.delayed(const Duration(seconds: 7),(){
+    Future.delayed(const Duration(milliseconds: 10),(){
 
       setState(() {
         responseFromNativeCode();
@@ -331,6 +324,109 @@ class _MinistatementState extends State<Ministatement> {
          statment = addinfo;
          ministatementresponse();
        });
+
+      }else{
+
+        setState(() {
+          _isloading = false;
+          aeps2Visible = true;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(addinfo + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+      setState(() {
+        _responseFromNativeCode = dataa.toString();
+      });
+
+
+    } else {
+
+      setState(() {
+        _isloading = false;
+      });
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> ministatement2(var captures, var cardnum) async {
+
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/MiniStatement2");
+    Map map = {
+      "captureResponse": captures,
+      "cardnumberORUID": cardnum,
+      "languageCode": "en",
+      "latitude": lat,
+      "longitude": long,
+      "mobileNumber": mobilenum.text,
+      "merchantTranId":uniquid,
+      "merchantTransactionId":uniquid,
+      "paymentType": "B",
+      "otpnum": "",
+      "requestRemarks": "TN3000CA06532",
+      "subMerchantId":"A2zsuvidhaa",
+      "timestamp": datee,
+      "name":consumername.text,
+      "Address": address,
+      "transactionAmount": "",
+    };
+
+
+    String body = json.encode(map);
+
+    debugPrint('chedhdhddddddddminisdataa$body');
+
+    http.Response response = await http.post(
+      url,
+      headers: {
+        "trnTimestamp": datee,
+        "deviceIMEI": imei,
+        "Content-type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      body: body,
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+
+    print(response);
+
+
+    if (response.statusCode == 200) {
+
+      setState(() {
+        _isloading = false;
+
+      });
+      var dataa = json.decode(response.body);
+      debugPrint('chedhdhminisdataa$dataa');
+      String result = dataa["RESULT"].toString();
+      var addinfo = dataa["ADDINFO"];
+
+      if(result == "0"){
+
+        setState(() {
+          statment = addinfo;
+          ministatementresponse();
+        });
 
       }else{
 
@@ -534,6 +630,10 @@ class _MinistatementState extends State<Ministatement> {
   DateTime now = DateTime.now();
   String fTypee2;
 
+  bool viewVisible = true;
+  bool viewVisible1 = false;
+  var aepsType = "AEPSService1";
+
   Future<void> responseFromNativeCode2() async  {
     String response = "";
 
@@ -563,7 +663,13 @@ class _MinistatementState extends State<Ministatement> {
         var dddfe = json.decode(captureResponse);
         var dsdsd = json.decode(cardnumberORUID);
 
-        ministatement(dddfe,dsdsd);
+        if(aepsType == "AEPSService1"){
+          ministatement(dddfe,dsdsd);
+        }else{
+          ministatement2(dddfe,dsdsd);
+        }
+
+
       });
 
       response = result.toString();
@@ -1052,7 +1158,7 @@ class _MinistatementState extends State<Ministatement> {
       title: AepsAppbarTitle(
         svgImage: 'assets/pngImages/Mini-ststment.png',
         topText:getTranslated(context, 'Aeps'),
-        selectedItemName: "Mini-Statement",
+        selectedItemName:  aepsType == "AEPSService1"?"Mini-Statement": "Mini Statement 2",
       ),
       body: Container(
         child: SingleChildScrollView(
@@ -1134,6 +1240,93 @@ class _MinistatementState extends State<Ministatement> {
                       ),
                     ),
                   ),),
+                SizedBox(height: 2,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    GestureDetector(
+                      onTap: (){
+                        setState(() {
+                          aepsType = "AEPSService1";
+                          viewVisible = true;
+                          viewVisible1 = false;
+
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: viewVisible ? 7 : 6,
+                          bottom: viewVisible ? 8 : 6,
+                          right: viewVisible ? 20 : 8,
+                          left: viewVisible ? 20 : 8,
+                        ),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                            borderRadius: BorderRadius.all(Radius.circular(50))),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
+                            SizedBox(
+                              width: viewVisible ? 5 : 0,
+                            ),
+                            Container(
+                              child: Text("AEPS 1",
+                                style: TextStyle(
+                                    fontWeight: viewVisible
+                                        ? FontWeight.bold
+                                        : viewVisible1
+                                        ? FontWeight.normal
+                                        : FontWeight.normal),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: (){
+                        setState(() {
+                          aepsType = "AEPSService2";
+                          viewVisible = false;
+                          viewVisible1 = true;
+                          checkAepsOutlet();
+
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: viewVisible1 ? 7 : 6,
+                          bottom: viewVisible1 ? 8 : 6,
+                          right: viewVisible1 ? 20 : 8,
+                          left: viewVisible1 ? 20 : 8,
+                        ),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                            borderRadius: BorderRadius.all(Radius.circular(50))),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,),
+                            SizedBox(
+                              width: viewVisible1 ? 5 : 0,
+                            ),
+                            Container(
+                              child: Text("AEPS 2",
+                                style: TextStyle(
+                                    fontWeight: viewVisible1
+                                        ? FontWeight.bold
+                                        : viewVisible
+                                        ? FontWeight.normal
+                                        : FontWeight.normal),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
                 SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
@@ -1435,7 +1628,7 @@ class _MinistatementState extends State<Ministatement> {
                   child: Container(
                       child: Column(
                         children: [
-                          Text("If You Want To Try AEPS2 Service Please Click On Try Again Button",style:
+                          Text("If You Want To Try Other Service Please Click On Try Again Button",style:
                           TextStyle(color:SecondaryColor,fontSize: 10,fontWeight: FontWeight.w500,
                           ),textAlign: TextAlign.center,),
                           Container(
@@ -1446,7 +1639,41 @@ class _MinistatementState extends State<Ministatement> {
                           Container(
                             child: GestureDetector(
                               onTap: (){
-                                checkAepsOutlet();
+                                if(viewVisible == true){
+                                  setState(() {
+                                    viewVisible1 = true;
+                                    viewVisible = false;
+                                    if(aepsType == "AEPSService1"){
+                                      setState(() {
+                                        aepsType = "AEPSService2";
+                                        checkAepsOutlet();
+                                      });
+                                    }else{
+                                      setState(() {
+                                        aepsType = "AEPSService1";
+                                      });
+                                    }
+
+                                  });
+                                }else{
+                                  setState(() {
+                                    viewVisible = true;
+                                    viewVisible1 = false;
+                                    if(aepsType == "AEPSService2"){
+                                      setState(() {
+                                        aepsType = "AEPSService1";
+                                      });
+                                    }else{
+                                      setState(() {
+                                        aepsType = "AEPSService2";
+                                        checkAepsOutlet();
+                                      });
+                                    }
+
+                                  });
+
+                                }
+
                               },
                               child: Container(
                                   margin: EdgeInsets.only(right: 1),

@@ -1169,6 +1169,7 @@ class _State extends State<LoginPage> {
     } on PlatformException catch (e) {
 
       print(e);
+      return authtask3();
     }
 
   }

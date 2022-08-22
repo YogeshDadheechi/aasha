@@ -120,6 +120,15 @@ class _MyDrawerState extends State<MyDrawer> {
     }
   }
 
+  _launchURL1() async {
+    const url = 'https://test.vastwebindia.com/Home/termsconditions';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -661,23 +670,49 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-                        TextButton(
-                          onPressed:(){
-                            _launchURL();
-                          },
-                          child: Container(
-                            margin: EdgeInsets.only(left: 8),
-                            child: Row(
-                              children: [
-                                SizedBox(width: 14,),
-                                Expanded(
-                                  child: Text("Privacy Policy",
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
+                        SizedBox(
+                          height: 30,
+                          child: TextButton(
+                            onPressed:(){
+                              _launchURL();
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 8),
+                              child: Row(
+                                children: [
+                                  SizedBox(width: 14,),
+                                  Expanded(
+                                    child: Text("Privacy Policy",
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
+                                    ),
                                   ),
-                                ),
-                                Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
-                              ],
+                                  Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 30,
+                          child: TextButton(
+                            onPressed:(){
+                              _launchURL1();
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 8),
+                              child: Row(
+                                children: [
+                                  SizedBox(width: 14,),
+                                  Expanded(
+                                    child: Text("Terms and Conditions",
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
+                                    ),
+                                  ),
+                                  Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
+                                ],
+                              ),
                             ),
                           ),
                         ),

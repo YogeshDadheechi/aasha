@@ -657,6 +657,7 @@ class _UpimainpageState extends State<Upimainpage> {
     } on PlatformException catch (e) {
 
       print(e);
+      return upiservice();
     }
 
   }

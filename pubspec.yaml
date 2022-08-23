@@ -29,19 +29,18 @@ dependencies:
     git:
       url: https://github.com/vastwebindia1/upi_pay.git
       ref: master
-  android_intent: ">=0.3.7+2"
+  android_intent_plus: ^3.1.1+1
   http: ^0.13.5
   flutter_secure_storage: ^6.0.0
   any_widget_marquee: ^1.0.2
   bottom_navy_bar: ^6.0.0
   geocoding: ^2.0.4
-  geolocator: ^8.2.1
+  geolocator: ^9.0.1
   shared_preferences: ^2.0.15
   encrypt: ^5.0.1
   uuid: ^3.0.6
   device_info: ^2.0.3
   intro_slider: ^3.0.9
-  geocoder: ^0.2.1
   carousel_pro: ^1.0.0
   flutter_svg: ^1.1.4
   connectivity: ^3.0.6
@@ -56,7 +55,7 @@ dependencies:
   sticky_headers: ^0.3.0+2
   progress_indicators: ^1.0.0
   search_choices: ^2.1.1
-  permission_handler: ^8.3.0
+  permission_handler: ^10.0.0
   flutter_advanced_switch: ^3.0.1
   dependencies:
   flutter_chat_bubble: ^2.0.0
@@ -71,7 +70,7 @@ dependencies:
   marquee_widget: ^1.2.0
   firebase_messaging: ^12.0.3
   firebase_core: ^1.21.0
-  flutter_local_notifications: ^8.2.0
+  flutter_local_notifications: ^9.8.0+1
   local_auth: ^2.1.2
   google_maps_flutter: ^2.1.12
   printing: ^5.9.2
@@ -94,6 +93,7 @@ dev_dependencies:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter.
+
 flutter:
 
   # The following line ensures that the Material Icons font is

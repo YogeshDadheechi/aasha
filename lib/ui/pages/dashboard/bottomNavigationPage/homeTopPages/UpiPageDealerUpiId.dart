@@ -638,6 +638,7 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     } on PlatformException catch (e) {
 
       print(e);
+      return upiservice();
     }
 
   }

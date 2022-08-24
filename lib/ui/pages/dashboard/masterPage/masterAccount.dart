@@ -211,367 +211,369 @@ class _MasterAccountState extends State<MasterAccount> {
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
     return Material(
       child: SafeArea(
-        child: Container(
-          color: TextColor,
-          padding: EdgeInsets.only(bottom: 18),
-          child: Column(
-              children: [
-                Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        color: PrimaryColor,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: EdgeInsets.only(top: 5),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Container(
-                                    height: 45,
-                                    alignment: Alignment.center,
-                                    margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
-                                    padding: EdgeInsets.all(6),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: PrimaryColor,
-                                    ),
-
-                                    child: Text(getTranslated(context, 'accMsg'),
-                                      style: TextStyle(color: TextColor,),),
-                                  ),
-
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                    ],
-                  ),
-                ),
-                Column(
-                  children: [
-                    Container(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+        child: SingleChildScrollView(
+          child: Container(
+            color: TextColor,
+            padding: EdgeInsets.only(bottom: 18),
+            child: Column(
+                children: [
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          color: PrimaryColor,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                                padding: EdgeInsets.only(top: 5),
                                 child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap();
-                                                  },
-                                                  color1: check ? Colors.white: Colors.transparent,
-                                                  color2:check ? Colors.green: Colors.black38,
-                                                  color3: check ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/book.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Day & Month Book'),style: style,textAlign: TextAlign.center),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap1();
-                                                  },
-                                                  color1: check1 ? Colors.white: Colors.transparent,
-                                                  color2:check1 ? Colors.green: Colors.black38,
-                                                  color3: check1 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Mini-ststment.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text("Credit Report",style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap2();
-                                                  },
-                                                  color1: check2 ? Colors.white: Colors.transparent,
-                                                  color2:check2 ? Colors.green: Colors.black38,
-                                                  color3: check2 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Loan.png',height: 38,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Day Earn'),style: style,textAlign: TextAlign.center),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 20,),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap3();
-                                                  },
-                                                  color1: check3 ? Colors.white: Colors.transparent,
-                                                  color2:check3 ? Colors.green: Colors.black38,
-                                                  color3: check3 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/cashDeposit.png',),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Add Money History'),style: style,textAlign: TextAlign.center),
-                                            ],
-                                          ),
-                                        ),
+                                    Container(
+                                      height: 45,
+                                      alignment: Alignment.center,
+                                      margin: EdgeInsets.only(top: 10, left: 10, right: 10,bottom: 15),
+                                      padding: EdgeInsets.all(6),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                        color: PrimaryColor,
+                                      ),
 
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap4();
-                                                  },
-                                                  color1: check4 ? Colors.white: Colors.transparent,
-                                                  color2:check4 ? Colors.green: Colors.black38,
-                                                  color3: check4 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/money-transfer.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Fund Transfer History'),style: style,textAlign: TextAlign.center),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap5();
-                                                  },
-                                                  color1: check5 ? Colors.white: Colors.transparent,
-                                                  color2:check5 ? Colors.green: Colors.black38,
-                                                  color3: check5 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Society.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Add & Manage Account'),style: style,textAlign: TextAlign.center),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                      child: Text(getTranslated(context, 'accMsg'),
+                                        style: TextStyle(color: TextColor,),),
                                     ),
-                                    SizedBox(height: 20,),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap6();
-                                                  },
-                                                  color1: check6 ? Colors.white: Colors.transparent,
-                                                  color2:check6 ? Colors.green: Colors.black38,
-                                                  color3: check6 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Mini-ststment.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Fund Receive'),textAlign: TextAlign.center,style: style,),
-                                            ],
-                                          ),
-                                        ),
 
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap7();
-                                                  },
-                                                  color1: check7 ? Colors.white: Colors.transparent,
-                                                  color2:check7 ? Colors.green: Colors.black38,
-                                                  color3: check7 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'OutStanding'),style: style,textAlign: TextAlign.center,),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap8();
-                                                  },
-                                                  color1: check8 ? Colors.white: Colors.transparent,
-                                                  color2:check8 ? Colors.green: Colors.black38,
-                                                  color3: check8 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Commission'),style: style,textAlign: TextAlign.center,),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 20,),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap9();
-                                                  },
-                                                  color1: check9 ? Colors.white: Colors.transparent,
-                                                  color2:check9 ? Colors.green: Colors.black38,
-                                                  color3: check9 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/ledger.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text("Ledger Report",style: style,textAlign: TextAlign.center,),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
                                   ],
                                 ),
                               ),
                             ],
                           ),
+                        ),
 
-                          Container(
-                            margin: EdgeInsets.only(top: 5),
-                            child: MainButton(
-                              onPressed: (){
-                                check? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterDayBook())):
-                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterCreditReport())):
-                                check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterIncomeReport())):
-                                check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundTraReport())):
-                                check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundReceive())):
-                                check7? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOutStanding())):
-                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOperatorCommission())):
-                                check5? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAddWalletAddBank())):
-                                check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterLedgerReport())):
-                                Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
-
-                              },
-                              btnText: check ? getTranslated(context, 'Day & Month Book'):
-                              check1 ? "Credit Report":
-                              check2 ? getTranslated(context, 'Day Earn'):
-                              check3 ? getTranslated(context, 'Add Money History'):
-                              check4 ? getTranslated(context, 'Fund Transfer History'):
-                              check5 ? getTranslated(context, 'Add & Manage Account'):
-                              check6 ? getTranslated(context, 'Fund Receive'):
-                              check7 ? getTranslated(context, 'OutStanding'):
-                              check8 ? getTranslated(context, 'Commission'):
-                              check9 ? "Ledger Report":
-                              getTranslated(context, 'Day & Month Book'),
-                              color: SecondaryColor,
-                            ),
-                          ),
-
-                          Container(
-                            height: 10,
-                            child: Row(
+                      ],
+                    ),
+                  ),
+                  Column(
+                    children: [
+                      Container(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
+                                Container(
+                                  margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap();
+                                                    },
+                                                    color1: check ? Colors.white: Colors.transparent,
+                                                    color2:check ? Colors.green: Colors.black38,
+                                                    color3: check ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/book.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Day & Month Book'),style: style,textAlign: TextAlign.center),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap1();
+                                                    },
+                                                    color1: check1 ? Colors.white: Colors.transparent,
+                                                    color2:check1 ? Colors.green: Colors.black38,
+                                                    color3: check1 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/Mini-ststment.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Credit Report",style: style,),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap2();
+                                                    },
+                                                    color1: check2 ? Colors.white: Colors.transparent,
+                                                    color2:check2 ? Colors.green: Colors.black38,
+                                                    color3: check2 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/Loan.png',height: 38,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Day Earn'),style: style,textAlign: TextAlign.center),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 20,),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap3();
+                                                    },
+                                                    color1: check3 ? Colors.white: Colors.transparent,
+                                                    color2:check3 ? Colors.green: Colors.black38,
+                                                    color3: check3 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/cashDeposit.png',),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Add Money History'),style: style,textAlign: TextAlign.center),
+                                              ],
+                                            ),
+                                          ),
 
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap4();
+                                                    },
+                                                    color1: check4 ? Colors.white: Colors.transparent,
+                                                    color2:check4 ? Colors.green: Colors.black38,
+                                                    color3: check4 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/money-transfer.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Fund Transfer History'),style: style,textAlign: TextAlign.center),
+                                              ],
+                                            ),
+                                          ),
+
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap5();
+                                                    },
+                                                    color1: check5 ? Colors.white: Colors.transparent,
+                                                    color2:check5 ? Colors.green: Colors.black38,
+                                                    color3: check5 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/Society.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Add & Manage Account'),style: style,textAlign: TextAlign.center),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 20,),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap6();
+                                                    },
+                                                    color1: check6 ? Colors.white: Colors.transparent,
+                                                    color2:check6 ? Colors.green: Colors.black38,
+                                                    color3: check6 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/Mini-ststment.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Fund Receive'),textAlign: TextAlign.center,style: style,),
+                                              ],
+                                            ),
+                                          ),
+
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap7();
+                                                    },
+                                                    color1: check7 ? Colors.white: Colors.transparent,
+                                                    color2:check7 ? Colors.green: Colors.black38,
+                                                    color3: check7 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'OutStanding'),style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap8();
+                                                    },
+                                                    color1: check8 ? Colors.white: Colors.transparent,
+                                                    color2:check8 ? Colors.green: Colors.black38,
+                                                    color3: check8 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(getTranslated(context, 'Commission'),style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 20,),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Container(
+                                                  height: 60,
+                                                  width: 60,
+                                                  child: PaymentsButtons(
+                                                    onPressed: (){
+                                                      onTap9();
+                                                    },
+                                                    color1: check9 ? Colors.white: Colors.transparent,
+                                                    color2:check9 ? Colors.green: Colors.black38,
+                                                    color3: check9 ? Colors.green:Colors.transparent,
+                                                    widget: Image.asset('assets/pngImages/ledger.png',height: 35,),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text("Ledger Report",style: style,textAlign: TextAlign.center,),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ],
                             ),
-                          ),
 
-                        ],
+                            Container(
+                              margin: EdgeInsets.only(top: 5),
+                              child: MainButton(
+                                onPressed: (){
+                                  check? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterDayBook())):
+                                  check1? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterCreditReport())):
+                                  check2? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterIncomeReport())):
+                                  check4? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundTraReport())):
+                                  check6? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterFundReceive())):
+                                  check7? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOutStanding())):
+                                  check8? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterOperatorCommission())):
+                                  check5? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterAddWalletAddBank())):
+                                  check9? Navigator.push(context, MaterialPageRoute(builder: (_) => MasterLedgerReport())):
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) =>  ComingSoon()));
+
+                                },
+                                btnText: check ? getTranslated(context, 'Day & Month Book'):
+                                check1 ? "Credit Report":
+                                check2 ? getTranslated(context, 'Day Earn'):
+                                check3 ? getTranslated(context, 'Add Money History'):
+                                check4 ? getTranslated(context, 'Fund Transfer History'):
+                                check5 ? getTranslated(context, 'Add & Manage Account'):
+                                check6 ? getTranslated(context, 'Fund Receive'):
+                                check7 ? getTranslated(context, 'OutStanding'):
+                                check8 ? getTranslated(context, 'Commission'):
+                                check9 ? "Ledger Report":
+                                getTranslated(context, 'Day & Month Book'),
+                                color: SecondaryColor,
+                              ),
+                            ),
+
+                            Container(
+                              height: 10,
+                              child: Row(
+                                children: [
+
+                                ],
+                              ),
+                            ),
+
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                )
-              ],
+                    ],
+                  )
+                ],
+            ),
           ),
         ),
       ),

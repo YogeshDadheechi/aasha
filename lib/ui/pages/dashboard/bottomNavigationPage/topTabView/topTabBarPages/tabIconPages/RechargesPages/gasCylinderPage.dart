@@ -257,7 +257,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 10), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: (){
       setState(() {
         loader = false;
         connectionerror = true;

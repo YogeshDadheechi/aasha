@@ -57,7 +57,7 @@ class _permissionsState extends State<permissions> {
 
     if (await Permission.storage.request().isGranted) {
 
-      getcamera();
+     getcontacts();
 
     } else if (await Permission.storage.request().isPermanentlyDenied) {
 
@@ -84,6 +84,50 @@ class _permissionsState extends State<permissions> {
           ));
 
     } else if (await Permission.storage.request().isDenied) {
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title: Text('Storage Permission'),
+            content: Text(
+                'This app needs access the storage permission'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.storage.request().isLimited) {
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title: Text('Storage Permission'),
+            content: Text(
+                'This app needs access the storage permission'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.storage.request().isRestricted) {
       showDialog(
           context: context,
           builder: (BuildContext context) => CupertinoAlertDialog(
@@ -146,6 +190,154 @@ class _permissionsState extends State<permissions> {
             title:   Text('location Permission'),
             content: Text(
                 'This app needs access the location'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.location.request().isLimited) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('location Permission'),
+            content: Text(
+                'This app needs access the location'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.location.request().isRestricted) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('location Permission'),
+            content: Text(
+                'This app needs access the location'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    }
+  }
+
+  Future getcontacts() async {
+
+    if (await Permission.contacts.request().isGranted) {
+
+      getcamera();
+
+    } else if (await Permission.contacts.request().isPermanentlyDenied) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('Contacts Permission'),
+            content: Text(
+                'This app needs access the Contacts'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+
+    } else if (await Permission.contacts.request().isDenied) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('Contacts Permission'),
+            content: Text(
+                'This app needs access the Contacts'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.contacts.request().isLimited) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('Contacts Permission'),
+            content: Text(
+                'This app needs access the Contacts'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.contacts.request().isRestricted) {
+
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title:   Text('Contacts Permission'),
+            content: Text(
+                'This app needs access the Contacts'),
             actions: <Widget>[
               CupertinoDialogAction(
                 child: Text('Deny'),
@@ -244,7 +436,51 @@ class _permissionsState extends State<permissions> {
               ),
             ],
           ));
-    }else{
+    } else if (await Permission.camera.request().isLimited) {
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title: Text('Camera Permission'),
+            content: Text(
+                'This app needs camera access to take pictures for upload user profile photo'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else if (await Permission.camera.request().isRestricted) {
+      showDialog(
+          context: context,
+          builder: (BuildContext context) => CupertinoAlertDialog(
+            title: Text('Camera Permission'),
+            content: Text(
+                'This app needs camera access to take pictures for upload user profile photo'),
+            actions: <Widget>[
+              CupertinoDialogAction(
+                child: Text('Deny'),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              CupertinoDialogAction(
+                  child: Text('Allow'),
+                  onPressed: ()async {
+                    openAppSettings();
+                    Navigator.of(context).pop();
+
+                  }
+              ),
+            ],
+          ));
+    } else{
       Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
     }
   }

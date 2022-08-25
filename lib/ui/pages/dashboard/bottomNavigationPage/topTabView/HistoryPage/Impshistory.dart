@@ -2341,8 +2341,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                     SizedBox(height: 1,),
                                                                     Text(
                                                                       items[index]["AccountNo"],
-                                                                      maxLines: 1,
-                                                                      style: TextStyle(fontWeight: FontWeight.bold),
+                                                                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 15),
                                                                       textAlign: TextAlign.left,
                                                                     ),
                                                                   ],

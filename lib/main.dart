@@ -154,7 +154,7 @@ class _MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
-     /* navigatorObservers: <NavigatorObserver>[observer],*/
+       /* navigatorObservers: <NavigatorObserver>[observer],*/
       home:permissions(),
     );
   }

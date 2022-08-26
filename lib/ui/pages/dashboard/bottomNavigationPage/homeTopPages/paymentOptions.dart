@@ -86,6 +86,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String uniqid;
   String typee;
   String perdaylimit,uselimit,limitmessage;
+  String dealerUpiid = "";
 
   var selfupistatus;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl,mrchname,merchemail,merchmobile;
@@ -516,6 +517,8 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         uselimit = data["UpiUseLimit"].toString();
         limitmessage = data["PerdayLimitmsg"].toString();
         dealerUpiStatus = data["Dealer status"].toString();
+        dealerUpiid = data["Dealer_VPAID"].toString();
+
 
         double perday = double.parse(perdaylimit);
         double useday = double.parse(uselimit);
@@ -537,7 +540,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
             if(amount >= min && amount <= maxx){
 
-              Navigator.push(context, MaterialPageRoute(builder: (_) => UpipageDealerUpiId(upiid: upiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,dealeruserid: dealerId,)));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => UpipageDealerUpiId(upiid: dealerUpiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,dealeruserid: dealerId,)));
 
             }else{
 

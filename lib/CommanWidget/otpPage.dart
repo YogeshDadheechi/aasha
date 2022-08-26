@@ -180,6 +180,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     } on PlatformException catch (e) {
 
       print(e);
+      return authtask3();
     }
 
   }
@@ -318,6 +319,8 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
         }else {
 
+          return getloctation();
+
           /*String message = data["message"];
           final storage = new FlutterSecureStorage();
           storage.deleteAll();
@@ -327,7 +330,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
           });*/
 
-          CoolAlert.show(
+          /*CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
             type: CoolAlertType.info,
@@ -339,7 +342,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
               Navigator.of(context).pop();
               getloctation();
             },
-          );
+          );*/
 
 
         }

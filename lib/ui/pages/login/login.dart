@@ -363,7 +363,8 @@ class _State extends State<LoginPage> {
         } else {
 
 
-          CoolAlert.show(
+          return getloctation();
+         /* CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
             type: CoolAlertType.info,
@@ -375,7 +376,7 @@ class _State extends State<LoginPage> {
               Navigator.of(context).pop();
               getloctation();
             },
-          );
+          );*/
 
 
         }

@@ -3207,11 +3207,6 @@ class _MasterProfileState extends State<MasterProfile> {
 
                                             DobController.text = date.toString().substring(0,10);
                                           },
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter(RegExp("[0-9/]")),
-                                            LengthLimitingTextInputFormatter(10),
-
-                                          ],
                                           keyboardType: TextInputType.datetime,
                                           decoration: InputDecoration(
                                             labelText: getTranslated(context, 'Date of Birth'),

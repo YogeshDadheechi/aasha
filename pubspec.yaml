@@ -82,6 +82,7 @@ dependencies:
   f_logs: ^2.0.1
   awesome_dialog: ^2.2.1
   fluttercontactpicker: ^4.7.0
+  cashfree_pg: 2.0.12+32
   flutter_localizations:
     sdk: flutter
 

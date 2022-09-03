@@ -31,6 +31,13 @@
         <package android:name="com.acpl.registersdk" />
     </queries>
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
 
     <application
         android:label="Aasha Digital India"

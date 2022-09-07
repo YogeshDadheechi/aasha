@@ -1822,6 +1822,17 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                           keyBordType: TextInputType.text,
                           controller: nameController,
                           obscureText: false,
+                          onChange: (value){
+
+                            if(value.length > 1){
+
+                              setState(() {
+                                btndis = true;
+                              });
+
+                            }
+
+                          },
                           label:getTranslated(context, 'User Name'),
                           labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                           errorText: _validate ? '' : null,
@@ -1840,18 +1851,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                          controller: compnameController,
                           labelStyle: TextStyle(color: checkUnable ? Colors.black : Colors.grey),
                          errorText: _validate8 ? '' : null,
-                         onChange: (value){
-
-                           if(value.length > 1){
-
-                             setState(() {
-                               btndis = true;
-                             });
-
-                           }
-
-                         },
-                         label:getTranslated(context, 'Company Name'),
+                         label:"Business Name (Optional) ",
                        ),
                         Container(
                           padding:
@@ -2042,18 +2042,20 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                                   setState(() {
                                     _validate6 = true;
                                   });
-                                }  else if (compnameController.text == "" || compnameController.text == "0") {
-                                  setState(() {
-                                    _validate8 = true;
-                                  });
                                 } else {
-
                                   setState(() {
                                     _isloading = true;
                                   });
 
-                                  newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, compnameController.text);
+                                  if (compnameController.text == "") {
+
+                                    newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, nameController.text);
+
+                                  } else {
+                                    newuserdata(nameController.text, numberController.text, emailController.text, stateid.toString(), distid.toString(), pincodeController.text, passwordController.text, compnameController.text);
+                                  }
                                 }
+
 
                               }else{
 

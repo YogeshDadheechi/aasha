@@ -524,9 +524,6 @@ class _State extends State<LoginPage> {
 
 
                 }
-
-
-
               }else if (role == "Dealer"){
 
                 _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));

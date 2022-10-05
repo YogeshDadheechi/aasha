@@ -91,11 +91,8 @@ class _VideoKycState extends State<VideoKyc> {
   // This funcion will helps you to pick a Video File from Camera
   _pickVideoFromCamera() async {
 
-
     PickedFile pickedFile = await picker.getVideo(
-        source: ImageSource.camera, maxDuration: Duration(seconds: 32));
-
-
+        source: ImageSource.camera, maxDuration: Duration(seconds: 25));
 
     try{
       _cameraVideo = File(pickedFile.path);
@@ -123,7 +120,7 @@ class _VideoKycState extends State<VideoKyc> {
       deleteOrigin: false,
     );
 
-    MediaInfo mediaInfo1 = await VideoCompress.compressVideo(
+   /* MediaInfo mediaInfo1 = await VideoCompress.compressVideo(
       mediaInfo.path,
       quality: VideoQuality.LowQuality,
       includeAudio: true,
@@ -136,8 +133,14 @@ class _VideoKycState extends State<VideoKyc> {
       includeAudio: true,
       deleteOrigin: false,
     );
+    MediaInfo mediaInfo3 = await VideoCompress.compressVideo(
+      mediaInfo2.path,
+      quality: VideoQuality.LowQuality,
+      includeAudio: true,
+      deleteOrigin: false,
+    );*/
 
-    final bytes = Io.File(mediaInfo2.path).readAsBytesSync();
+    final bytes = Io.File(mediaInfo.path).readAsBytesSync();
 
     video641 = base64Encode(bytes);
 

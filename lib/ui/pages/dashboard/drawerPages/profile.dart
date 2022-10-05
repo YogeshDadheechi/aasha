@@ -3074,6 +3074,7 @@ class _ProfileState extends State<Profile> {
                           Container(
                             margin: EdgeInsets.only(top: 5),
                             child: TextField(
+                              enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                               controller: FirmnameController,
                               style: TextStyle(
                                 fontSize: 14,
@@ -3110,6 +3111,7 @@ class _ProfileState extends State<Profile> {
                                     Expanded(
                                       child: Container(
                                         child: TextField(
+                                          enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                           controller: NameController,
                                           style: TextStyle(
                                               fontSize: 16,
@@ -3129,6 +3131,7 @@ class _ProfileState extends State<Profile> {
                                     Expanded(
                                       child: Container(
                                         child: TextFormField(
+                                          enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                           readOnly: true,
                                           controller: DobController,
                                           style: TextStyle(
@@ -3225,6 +3228,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText:getTranslated(context, 'Mobile No'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
@@ -3243,6 +3247,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText: getTranslated(context, 'Email Id'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
@@ -3279,6 +3284,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText: getTranslated(context, 'Position'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
@@ -3297,6 +3303,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText: getTranslated(context, 'Business Type'),
                                             isCollapsed: true,
                                             labelStyle: TextStyle(color: PrimaryColor),
@@ -3334,6 +3341,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration: InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText: getTranslated(context, 'Aadhaar Card'),
                                             isCollapsed: true,
                                             prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
@@ -3374,6 +3382,7 @@ class _ProfileState extends State<Profile> {
                                               color: Colors.black
                                           ),
                                           decoration:InputDecoration(
+                                            enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? false:true,
                                             labelText: getTranslated(context, 'Pan Card'),
                                             isCollapsed: true,
                                             prefixIconConstraints:BoxConstraints(maxWidth: 20,minWidth: 15) ,
@@ -3407,6 +3416,7 @@ class _ProfileState extends State<Profile> {
                                         children: [
                                           Container(
                                             child: TextField(
+                                             /* enabled: aadharStatus1 == "Y" || panStatus1 == "Y" ? true:false,*/
                                               controller: GstController,
                                               style: TextStyle(
                                                   fontSize: 16,

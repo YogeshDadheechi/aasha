@@ -33,6 +33,7 @@ class Upimainpage extends StatefulWidget {
 class _UpimainpageState extends State<Upimainpage> {
 
   bool visible = false;
+  bool payUrl = false;
   double amount;
   List blocAppList = [];
   List bloclist = [];
@@ -43,6 +44,9 @@ class _UpimainpageState extends State<Upimainpage> {
   Position _currentPosition;
   String _currentAddress = "";
   var name = "testingupii";
+  bool _isloading = false;
+
+  TextEditingController upiController = TextEditingController();
 
   String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
   String apprno,responsecode,txnref,launcherror,appname,txnidd;
@@ -376,6 +380,10 @@ class _UpimainpageState extends State<Upimainpage> {
         statuss = "Failed";
       });
 
+    }else {
+      setState(() {
+        statuss = "Failed";
+      });
     }
 
     if(apprno == "null"){
@@ -458,8 +466,80 @@ class _UpimainpageState extends State<Upimainpage> {
                 ),
               ),
               SizedBox(
-                height: 20,
+                height: 10,
               ),
+            /*  Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  GestureDetector(
+                    onTap: (){
+                      setState(() {
+                        visible = true;
+                        payUrl = false;
+
+                      });
+                    },
+                      child: Text("Pay By UPI Apps",style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.bold,fontSize: 15),)),
+                  GestureDetector(
+                    onTap: (){
+                      setState(() {
+                        visible = false;
+                        payUrl = true;
+
+                      });
+                    },
+                      child: Text("Pay By URL",style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.bold,fontSize: 15))),
+                ],
+              ),
+              SizedBox(
+                height: 20,
+              ),*/
+            /*  Visibility(
+                visible: payUrl,
+                child: Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      InputTextField(
+                        controller: upiController,
+                        labelStyle: TextStyle(color: PrimaryColor),
+                        label: "Enter UPI ID",
+                        obscureText: false,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                                height: 50,
+                                margin: EdgeInsets.only(left: 10, right: 10),
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: EdgeInsets.all(0),
+                                    backgroundColor: SecondaryColor,
+                                    shadowColor: Colors.transparent,
+                                  ),
+                                  onPressed:(){
+
+                                  },
+                                  child: _isloading ? Center(child: SizedBox(
+                                    height: 20,
+                                    child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                  ),) :Text("Pay",
+                                      style: TextStyle(
+                                        color: TextColor,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                      )),
+                                )
+                            ),
+                          ),
+                        ],
+                      ),
+
+                    ],
+                  ),
+                ),
+              ),*/
               Visibility(
                 visible: visible,
                 child: Container(

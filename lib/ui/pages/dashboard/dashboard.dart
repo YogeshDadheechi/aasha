@@ -98,8 +98,41 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
       var panstatus = dataa["pan_status"].toString();
       var aadhar = dataa["aadhar"].toString();
       var pancrd = dataa["pan"].toString();
+      var verifyType = dataa["verify_type"].toString();
 
-      if(aadhrstatus == "false"){
+      var isVerify = false;
+
+      if(verifyType == "all") {
+        isVerify = aadhrstatus == "true" && panstatus == "true";
+      }
+      else if(verifyType == "aadhar") {
+        isVerify = aadhrstatus == "true";
+      }
+      else if(verifyType == "pan") {
+        isVerify = panstatus == "true";
+      }
+
+      if(!isVerify) {
+        if(aadhrstatus != "true"){
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,verifytype: verifyType,)));
+        }
+        else if(panstatus != "true") {
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => pancardverf(aadharcard: aadhar,pancard: pancrd,verifytype: verifyType,)));
+        }
+      }
+      else {
+
+      }
+
+
+
+
+
+      /*if(aadhrstatus == "false"){
 
         Navigator.pushReplacement(
             context,
@@ -116,7 +149,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
-      }
+      }*/
 
     } else {
       throw Exception('Failed to load themes');

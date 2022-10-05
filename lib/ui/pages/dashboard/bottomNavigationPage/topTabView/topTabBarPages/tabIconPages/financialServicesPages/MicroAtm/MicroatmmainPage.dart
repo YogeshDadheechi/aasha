@@ -404,6 +404,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             onPressed:btnclick == false ? null :()async{
 
                             int amnt = int.parse(amount.text);
+                            print(amnt);
 
                             if(amount.text == "" || amnt <= 200 || amnt >10001){
 

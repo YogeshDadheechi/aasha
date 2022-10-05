@@ -1490,11 +1490,11 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       children: [
                                                         Container(
-                                                          height: 25,
-                                                          width: 25,
+                                                          height: 35,
+                                                          width: 35,
                                                           child: CircleAvatar(
                                                               backgroundColor: Colors.transparent,
-                                                              child:Image.asset("assets/pngImages/mobile-phone.png",width: 25,height: 25,)
+                                                              child:Image.asset("assets/pngImages/mobile-phone.png",width: 35,height: 35,)
                                                           ),
                                                         ),
                                                         SizedBox(
@@ -1516,7 +1516,20 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                   style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),
                                                                 ),
                                                                 SizedBox(height: 1,),
-                                                                Text(items[index]["Recharge_number"].toString(),textAlign: TextAlign.right,)
+                                                                Visibility(
+                                                                  visible: items[index]["Circle"].toString() == null || items[index]["Circle"].toString() == "null"
+                                                                  || items[index]["Circle"].toString() == "" ? false:true,
+                                                                  child: Text(
+                                                                    items[index]["Circle"].toString().toUpperCase(),
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    maxLines: 1,
+                                                                    textAlign: TextAlign.left,
+                                                                    style: TextStyle(fontWeight: FontWeight.bold,fontSize: 8),
+                                                                  ),
+                                                                ),
+                                                                SizedBox(height: 1,),
+                                                                Text(items[index]["Recharge_number"].toString(),
+                                                                    textAlign: TextAlign.right,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12))
                                                               ],
                                                             ),
                                                           ),

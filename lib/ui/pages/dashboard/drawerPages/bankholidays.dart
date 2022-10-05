@@ -105,7 +105,7 @@ class _BankHolidaysState extends State<BankHolidays> {
         child: SingleChildScrollView(
           child:Column(
             children: [
-              Container(
+             /* Container(
                 padding: EdgeInsets.only(top: 15,bottom: 15,),
                 decoration: BoxDecoration(
                   color:PrimaryColor.withOpacity(0.9),
@@ -157,82 +157,98 @@ class _BankHolidaysState extends State<BankHolidays> {
                     )
                   ],
                 ),
-              ),
+              ),*/
               SizedBox(height: 20,),
-              ListView.builder(
-                controller: listScroll,
-                itemCount: holidayBank.length,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return Column(
+              Container(
+                  padding: EdgeInsets.only(top:10,bottom: 10),
+                  decoration: BoxDecoration(
+                      border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,),
+                      top: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,)
+                  ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(
-                          left: 10,right: 10,),
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              color: PrimaryColor.withOpacity(0.08),
-                              blurRadius: 0,
-                              spreadRadius: 1,
-                              offset: Offset(.0, .0), // shadow direction: bottom right
-                            )
-                          ],
-                        ),
-                        child: Container(
+                      Text("Bank HoliDay Information",style: TextStyle(color: SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
+                    ],
+                  )
+              ),
+              Container(
+                child: ListView.builder(
+                  controller: listScroll,
+                  itemCount: holidayBank.length,
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    return Column(
+                      children: [
+                        Container(
                           margin: EdgeInsets.only(
-                              left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
+                            left: 10,right: 10,),
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                color: PrimaryColor.withOpacity(0.08),
+                                blurRadius: 0,
+                                spreadRadius: 1,
+                                offset: Offset(.0, .0), // shadow direction: bottom right
+                              )
+                            ],
+                          ),
                           child: Container(
-                            color: TextColor.withOpacity(0.5),
-                            padding: EdgeInsets.only(
-                                top: 10, bottom: 5, left: 5, right: 5),
-                            child: Column(
-                              children: [
-                                Container(
-                                    padding: EdgeInsets.only(top:0,bottom: 5),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                children: [
-                                                  Icon(Icons.event_busy_sharp,size: 35,color: PrimaryColor,),
-                                                  SizedBox(width: 5,),
-                                                  Text(holidayBank[index]["HolidayDate"].toString() == null ?"20 November 2021":holidayBank[index]["HolidayDate"].toString(),style: TextStyle(color: PrimaryColor,fontSize: 32,fontWeight: FontWeight.bold),),
-                                                ],
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(holidayBank[index]["HolidayName"].toString() == null ? "Sunday" : holidayBank[index]["HolidayName"].toString() ,style: TextStyle(color: SecondaryColor,fontSize: 20,fontWeight: FontWeight.bold),),
-                                            ],
+                            margin: EdgeInsets.only(
+                                left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
+                            child: Container(
+                              color: TextColor.withOpacity(0.5),
+                              padding: EdgeInsets.only(
+                                  top: 10, bottom: 5, left: 5, right: 5),
+                              child: Column(
+                                children: [
+                                  Container(
+                                      padding: EdgeInsets.only(top:0,bottom: 5),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  children: [
+                                                    Icon(Icons.event_busy_sharp,size: 35,color: PrimaryColor,),
+                                                    SizedBox(width: 5,),
+                                                    Text(holidayBank[index]["HolidayDate"].toString() == null ?"20 November 2021":holidayBank[index]["HolidayDate"].toString(),style: TextStyle(color: PrimaryColor,fontSize: 32,fontWeight: FontWeight.bold),),
+                                                  ],
+                                                ),
+                                                SizedBox(height: 5,),
+                                                Text(holidayBank[index]["HolidayName"].toString() == null ? "Sunday" : holidayBank[index]["HolidayName"].toString() ,style: TextStyle(color: SecondaryColor,fontSize: 20,fontWeight: FontWeight.bold),),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        // Expanded(
-                                        //   child: Column(
-                                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                                        //     children: [
-                                        //       // Text("Day",style: TextStyle(color: SecondaryColor,fontSize: 24,fontWeight: FontWeight.bold),),
-                                        //       Text("Sunday",style: TextStyle(color: SecondaryColor,fontSize: 30,fontWeight: FontWeight.bold),),
-                                        //
-                                        //     ],
-                                        //   ),
-                                        // )
-                                      ],
-                                    )
-                                ),
-                              ],
+                                          // Expanded(
+                                          //   child: Column(
+                                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                                          //     children: [
+                                          //       // Text("Day",style: TextStyle(color: SecondaryColor,fontSize: 24,fontWeight: FontWeight.bold),),
+                                          //       Text("Sunday",style: TextStyle(color: SecondaryColor,fontSize: 30,fontWeight: FontWeight.bold),),
+                                          //
+                                          //     ],
+                                          //   ),
+                                          // )
+                                        ],
+                                      )
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      SizedBox(height: 15,),
+                        SizedBox(height: 15,),
 
-                    ],
-                  );
-                },
+                      ],
+                    );
+                  },
+                ),
               )
 
 

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/bankholidays.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart'as http;
 
@@ -34,10 +35,10 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
     super.initState();
     controller =
         AnimationController(duration: const Duration(seconds: 1), vsync: this);
-    animation =
-    ColorTween(begin: Colors.indigo, end: Colors.lime).animate(controller)
+    animation = ColorTween(begin: Colors.indigo, end: Colors.lime).animate(controller)
       ..addListener(() {
         setState(() {
+          controller.forward(from: 0.0);
           // The state that has changed here is the animation object’s value.
         });
       });
@@ -103,6 +104,9 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
 
   String careMobile;
   String careEmail;
+
+  bool viewVisible = true;
+  bool viewVisible1 = false;
 
 
   Future<void> careSupport() async {
@@ -489,134 +493,229 @@ class _CareAndSupportState extends State<CareAndSupport> with SingleTickerProvid
                 ),
               ),
 
-
               SizedBox(height: 20,),
               Container(
-                margin: EdgeInsets.only(
-                  left: 10,right: 10,),
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: PrimaryColor.withOpacity(0.08),
-                      blurRadius: 0,
-                      spreadRadius: 1,
-                      offset: Offset(.0, .0), // shadow direction: bottom right
-                    )
+                child:  Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    GestureDetector(
+                      onTap: (){
+                        setState(() {
+                          viewVisible = true;
+                          viewVisible1 = false;
+
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: viewVisible ? 7 : 6,
+                          bottom: viewVisible ? 8 : 6,
+                          right: viewVisible ? 20 : 8,
+                          left: viewVisible ? 20 : 8,
+                        ),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                            borderRadius: BorderRadius.all(Radius.circular(50))),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
+                            SizedBox(
+                              width: viewVisible ? 5 : 0,
+                            ),
+                            Container(
+                              child: Text("Support",
+                                style: TextStyle(
+                                    fontWeight: viewVisible
+                                        ? FontWeight.bold
+                                        : viewVisible1
+                                        ? FontWeight.normal
+                                        : FontWeight.normal),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: (){
+                        setState(() {
+                          viewVisible = false;
+                          viewVisible1 = true;
+
+                        });
+                      },
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: viewVisible1 ? 7 : 6,
+                          bottom: viewVisible1 ? 8 : 6,
+                          right: viewVisible1 ? 20 : 8,
+                          left: viewVisible1 ? 20 : 8,
+                        ),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                            borderRadius: BorderRadius.all(Radius.circular(50))),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,),
+                            SizedBox(
+                              width: viewVisible1 ? 5 : 0,
+                            ),
+                            Container(
+                              child: Text("Bank Holiday",
+                                style: TextStyle(
+                                    fontWeight: viewVisible1
+                                        ? FontWeight.bold
+                                        : viewVisible
+                                        ? FontWeight.normal
+                                        : FontWeight.normal),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
+              ),
+              SizedBox(height: 10,),
+              Visibility(
+                visible: viewVisible,
                 child: Container(
                   margin: EdgeInsets.only(
-                      left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
+                    left: 10,right: 10,),
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withOpacity(0.08),
+                        blurRadius: 0,
+                        spreadRadius: 1,
+                        offset: Offset(.0, .0), // shadow direction: bottom right
+                      )
+                    ],
+                  ),
                   child: Container(
-                    color: TextColor.withOpacity(0.5),
-                    padding: EdgeInsets.only(
-                        top: 10, bottom: 5, left: 5, right: 5),
-                    child: Column(
-                      children: [
-                        Container(
-                            padding: EdgeInsets.only(top:0,bottom: 10),
+                    margin: EdgeInsets.only(
+                        left: 0.5,right: 0.5,top: 0.5,bottom: 0.5),
+                    child: Container(
+                      color: TextColor.withOpacity(0.5),
+                      padding: EdgeInsets.only(
+                          top: 10, bottom: 5, left: 5, right: 5),
+                      child: Column(
+                        children: [
+                          Container(
+                              padding: EdgeInsets.only(top:0,bottom: 10),
+                              decoration: BoxDecoration(
+                                  border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text("OUR Support Timing",style: TextStyle(color: SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
+                                ],
+                              )
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
                             decoration: BoxDecoration(
                                 border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
                             ),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(getTranslated(context, 'Support Timing Information'),style: TextStyle(color: SecondaryColor,fontWeight: FontWeight.bold,fontSize: 18),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day2,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(mondayStatus == "N" ? "Office Close": mon1 +" To " +mon2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day3,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(tuesdayStatus == "N" ? "Office Close": tue1 + " To " + tue2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
                               ],
-                            )
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day2,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(mondayStatus == "N" ? "Office Close": mon1 +" To " +mon2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),],
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day4,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(wednesdayStatus == "N" ? "Office Close" :wed1 +" To " + wed2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
+                              ],
+                            ),
                           ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day5,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(thursdayStatus == "N" ? "Office Close" :thu1 +" To " + thu2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
+                              ],
+                            ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day3,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(tuesdayStatus == "N" ? "Office Close": tue1 + " To " + tue2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
-                            ],
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day6,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(fridayStatus == "N" ? "Office Close" :fri1 +" To " + fri2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
+                              ],
+                            ),
                           ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day7,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(saturdayStatus == "N" ? "Office Close": sat1 +" To " + sat2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,)
+                              ],
+                            ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day4,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(wednesdayStatus == "N" ? "Office Close" :wed1 +" To " + wed2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
-                            ],
+                          Container(
+                            padding: EdgeInsets.only(top:10,bottom: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day1,style: TextStyle(fontSize: 16),),
+                                careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(sundayStatus == "N" ? "Office Close": sun1 + " To " + sun2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,)
+                              ],
+                            ),
                           ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day5,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(thursdayStatus == "N" ? "Office Close" :thu1 +" To " + thu2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day6,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(fridayStatus == "N" ? "Office Close" :fri1 +" To " + fri2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day7,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(saturdayStatus == "N" ? "Office Close": sat1 +" To " + sat2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,)
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.only(top:10,bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(day1,style: TextStyle(fontSize: 16),),
-                              careMobile == null ? Align(alignment: Alignment.centerRight,child: DoteLoader()): Text(sundayStatus == "N" ? "Office Close": sun1 + " To " + sun2,style: TextStyle(fontSize: 16),textAlign: TextAlign.right,)
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
+              Visibility(
+                visible: viewVisible1,
+                child: Container(
+                  child: BankHolidays(),
+                ),
+              )
+
 
 
             ],

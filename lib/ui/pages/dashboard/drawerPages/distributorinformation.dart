@@ -272,7 +272,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                         top: 5, bottom: 0, left: 5, right: 5),
                     child: Column(
                       children: [
-                        Container(
+                       /* Container(
                           padding: EdgeInsets.only(top:5,bottom: 10),
                           decoration: BoxDecoration(
                               border: Border(bottom: BorderSide(color: PrimaryColor.withOpacity(0.1),width: 1,))
@@ -284,7 +284,7 @@ class _DistributorInformationState extends State<DistributorInformation> {
                               Text("......",style: TextStyle(fontSize: 17),textAlign: TextAlign.right,)
                             ],
                           ),
-                        ),
+                        ),*/
                         Container(
                           padding: EdgeInsets.only(top:10,bottom: 10),
                           decoration: BoxDecoration(

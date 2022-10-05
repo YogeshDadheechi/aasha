@@ -1,4 +1,4 @@
-
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
@@ -36,10 +37,14 @@ class QRCodePage extends StatefulWidget {
 class _QRCodePageState extends State<QRCodePage> {
 
   Uint8List showqr;
-  var qrcode1;
+  String qrcode1;
   var mszz = "Create";
+  String todayDate;
+  Timer timer;
 
-  Future<void> Qrcodestatus() async {
+  DateTime selectedDate = DateTime.now();
+
+  Future<void> Qrcodestatus() async                                                                            {
 
     final prefs = await SharedPreferences.getInstance();
     final storage = new FlutterSecureStorage();
@@ -71,7 +76,19 @@ class _QRCodePageState extends State<QRCodePage> {
 
       if(status == "Success"){
 
-        showqrcode();
+
+        qrcode1 = data["QRCODE"];
+        /* qrcode1.split('data:image/png;base64,');*/
+
+        showqr = base64.decode(qrcode1);
+        /*showqr = base64Decode(qrcode1);*/
+
+
+        setState(() {
+          showqr;
+        });
+
+       /* showqrcode();*/
 
       }else{
 
@@ -123,9 +140,11 @@ class _QRCodePageState extends State<QRCodePage> {
       var msz1 = data["Message"];
       var charge1 = data["charge"];
       var min1 = data["min"];
-       qrcode1 = data["QRCODE"];
+      qrcode1 = data["QRCODE"];
+     /* qrcode1.split('data:image/png;base64,');*/
 
       showqr = base64.decode(qrcode1);
+      /*showqr = base64Decode(qrcode1);*/
 
 
       setState(() {
@@ -233,11 +252,19 @@ class _QRCodePageState extends State<QRCodePage> {
     }
   }
 
+  void dateFunction(){
+    DateTime tempDate1 = DateTime.parse(selectedDate.toString());
+    todayDate = DateFormat.yMMMd().add_jm().format(tempDate1);
+  }
+
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    dateFunction();
+    timer = Timer.periodic(Duration(seconds: 60), (Timer t) => dateFunction());
     Qrcodestatus();
   }
 
@@ -322,6 +349,12 @@ class _QRCodePageState extends State<QRCodePage> {
                       key: previewContainer,
                       child: Image.memory(showqr),
                     ) ,
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    child: Text("This QR Is Valid On " + todayDate.toString()),
                   ),
                   SizedBox(
                     height: 30,

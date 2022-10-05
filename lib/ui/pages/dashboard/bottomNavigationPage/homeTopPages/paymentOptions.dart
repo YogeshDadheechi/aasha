@@ -1,5 +1,10 @@
+import 'dart:collection';
 import 'dart:convert';
+import 'dart:ffi';
+import 'dart:typed_data';
 
+import 'package:cashfree_pg/cashfree_pg.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,11 +12,14 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
+import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/DebitcardPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/NetbankingPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPageDealerUpiId.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/addMoney.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/qrCodePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/requestToAdmin.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPage.dart';
@@ -87,12 +95,25 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   String typee;
   String perdaylimit,uselimit,limitmessage;
   String dealerUpiid = "";
+  String dealerCapping = "";
 
   var selfupistatus;
   var Merchantkey,Merchantid,USERID,Privatekey,txnsuccessUrl,txnfailureUrl,mrchname,merchemail,merchmobile;
   Position _currentPosition;
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
   var statuss,marsalt;
+
+  bool CashFreeUpiOptions = false;
+  bool MainButtonVisible = true;
+  bool viewVisible = true;
+  bool viewVisible1 = false;
+  bool payUrl = false;
+  bool _isloading = false;
+  bool _isloading2 = false;
+  TextEditingController upiController = TextEditingController();
+  String cashFreeType = "UPIAPP";
+
+  String cashFreeMob, cashFreeEmail,cashFreeRetailer, cashFreeFirm,cashFreeUrl,cashFreeXclient,cashFreeSecret, cashFreeOrderId;
 
   String dealerUpiStatus,dealerAmmount,dealerId;
 
@@ -160,7 +181,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       throw Exception('Failed to load themes');
     }
 
-
   }
 
   Future<void> gatewaytype(String type) async {
@@ -196,6 +216,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         print(data);
         var resp = data["Response"];
         var msz = data["Message"];
+
+        setState(() {
+          _isloading = false;
+        });
 
         if(resp == "Success"){
            Merchantkey = data["Merchantkey"];
@@ -284,7 +308,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   Future<void> paymodegate(String amount, String type, String devtoke,String lat, String long,String model, String city, String post, String InternetTYPE, String ip, String addesss, String value1, String value2) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-
     try{
 
       var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/sendgateway_request", {
@@ -351,7 +374,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
           }else if(typee == "UPI"){
 
-            gatwaypay("UPI");
+            //gatwaypay("UPI");
 
           }
 
@@ -508,6 +531,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       var status = data["Status"].toString();
       var msz = data["Message"];
 
+      setState(() {
+        _isloading2 = false;
+      });
+
       if(status == "true"){
 
         upiid = data["VPAID"].toString();
@@ -518,6 +545,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         limitmessage = data["PerdayLimitmsg"].toString();
         dealerUpiStatus = data["Dealer status"].toString();
         dealerUpiid = data["Dealer_VPAID"].toString();
+        dealerCapping = data["Dealer_caption"].toString();
 
 
         double perday = double.parse(perdaylimit);
@@ -526,6 +554,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         double amount = double.parse(widget.amount);
         double min = double.parse(minamnt);
         double maxx = double.parse(maxamnt);
+        double cappAmount = double.parse(dealerCapping);
 
 
         if(dealerUpiStatus == "true"){
@@ -535,21 +564,35 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
           double dealerBal = double.parse(dealerAmmount);
 
+          final payAmmot = (dealerBal-amount);
 
           if(amount <= dealerBal){
 
-            if(amount >= min && amount <= maxx){
+            if(payAmmot > cappAmount){
 
-              Navigator.push(context, MaterialPageRoute(builder: (_) => UpipageDealerUpiId(upiid: dealerUpiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,dealeruserid: dealerId,)));
+              if(amount >= min && amount <= maxx){
 
+                Navigator.push(context, MaterialPageRoute(builder: (_) => UpipageDealerUpiId(upiid: dealerUpiid,minamnt: minamnt,maxamnt: maxamnt,amount: widget.amount,dealeruserid: dealerId,)));
+
+              }else{
+
+                final snackBar = SnackBar(
+                  content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+              }
             }else{
 
               final snackBar = SnackBar(
-                content: Text('For UPI Amount Shold be between \u{20B9} ${minamnt} To \u{20B9} ${maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+                content: Text("Dealer Capping Is Low Please Contact To Admin",style: TextStyle(color: Colors.yellowAccent),),
               );
               ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
             }
+
+
+
+
 
           }else{
 
@@ -606,6 +649,22 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
   }
 
+  void upitrncheckFirst (){
+    setState(() {
+      _isloading2 = true;
+      upitrncheck();
+
+    });
+  }
+
+  void cashfreeFisrt(){
+    setState(() {
+      _isloading2 = true;
+      cashFreeStatus();
+
+    });
+  }
+
   Future<void> upitrncheck() async {
 
     final storage = new FlutterSecureStorage();
@@ -643,7 +702,25 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         var min = msz["minmium"].toString();
         var max = msz["maximium"].toString();
 
-        Navigator.push(context, MaterialPageRoute(builder: (_) => Qrwithamnt(minamnt: min,maxamnt: max,status: statuss,) ));
+        double amount1 = double.parse(widget.amount);
+        double min1 = double.parse(min);
+        double maxx1 = double.parse(max);
+
+        if(amount1 >= min1 && amount1 <= maxx1){
+
+          Qrcodestatus(widget.amount);
+
+         /* Navigator.push(context, MaterialPageRoute(builder: (_) => Qrwithamnt(minamnt: min,maxamnt: max,status: statuss,) ));
+*/
+
+        }else{
+
+          final snackBar = SnackBar(
+            content: Text('For UPI Amount Shold be between \u{20B9} ${min1} To \u{20B9} ${maxx1}  ',style: TextStyle(color: Colors.yellowAccent),),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+        }
 
       }else{
 
@@ -692,6 +769,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
       var status = data["Status"];
       var msz = data["Message"];
 
+      setState(() {
+        _isloading2 = false;
+      });
+
       if(status == "Success"){
 
         Navigator.push(context, MaterialPageRoute(builder: (_) => QRCodePage(qramount: widget.amount,status: statuss,)));
@@ -734,6 +815,10 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   }
 
   void internationcard(){
+
+    setState(() {
+      _isloading2 = false;
+    });
 
     final snackBar2 = SnackBar(
       backgroundColor: Colors.red[900],
@@ -798,6 +883,459 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     }
   }
 
+  List _selectedApp = [];
+  String cashToken;
+  String  applicationId;
+
+
+
+
+  Future<void> cashFreeStatus() async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/cashfreestatus");
+      final http.Response response = await http.get(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+        var resp = data["Status"];
+        var msz = data["Message"];
+        cashFreeMob = data["Mobile"];
+        cashFreeEmail = data["Email"];
+        cashFreeFirm = data["FrmName"];
+        cashFreeUrl = data["url"];
+        cashFreeSecret = data["xsecretkey"];
+        cashFreeXclient = data["xclientid"];
+
+        setState(() {
+          _isloading2 = false;
+        });
+
+
+        if(resp == "Success"){
+          setState(() {
+            MainButtonVisible = false;
+            CashFreeUpiOptions = true;
+            if (cashFreeType == "UPIAPP") {
+              UpiGrid = true;
+            } else {
+              UpiGrid = false;
+            }
+          });
+
+        }else{
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        }
+
+
+
+      } else {
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      print(e);
+    }
+
+  }
+
+  Future<void> cashFreeGenrateToken(String cashFreeid, String cashFreeAmount) async {
+
+    var url = new Uri.https("api.cashfree.com", "/api/v2/cftoken/order");
+
+    Map map = {
+      "orderId":cashFreeid,
+      "orderAmount":cashFreeAmount,
+      "orderCurrency": "INR",
+    };
+
+    String body = json.encode(map);
+
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'x-client-id': cashFreeXclient,
+        'x-client-secret': cashFreeSecret,
+      },
+      body: body,
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      var status = data["status"];
+      var messaz = data["message"];
+       cashToken = data["cftoken"];
+
+      if(status == "OK"){
+
+          cashFreeReturn(cashFreeid,widget.amount);
+
+
+      }else {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(status,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> cashFreeReturn(String odrrr , String Ammmt) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/cashfreeorder",
+      {
+        "orderid": odrrr,
+      "amount":Ammmt,
+      });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+        var resp = data["status"];
+        var msz = data["Message"];
+
+        setState(() {
+        _isloading = false;
+        });
+
+        if(resp == "Success"){
+
+          if(cashFreeType == "UPIAPP"){
+            cashFreeInitPaymentApp();
+          }else{
+            cashFreeInitPaymentRequest();
+          }
+
+
+        }else{
+
+          final snackBar2 = SnackBar(
+            backgroundColor: Colors.red[900],
+            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          );
+
+          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+        }
+
+
+
+      } else {
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      print(e);
+    }
+
+  }
+
+  Future<void> cashFreeUpdateRes(String cfid , String camount , String cStatus, String respo, String  bankrr) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    try{
+      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/cashfreerespsave",
+          {
+            "cfid": cfid,
+            "amount":camount,
+            "paymentstatus": cStatus,
+            "response	":respo,
+            "bankrr": bankrr,
+
+          });
+      final http.Response response = await http.post(
+        uri,
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        // ignore: missing_return
+      ).timeout(Duration(seconds: 30), onTimeout: (){
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+
+      print(response);
+
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+        var resp = data["status"];
+        var msz = data["response"].toString();
+
+        if(resp == "SUCCESS"){
+
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.success,
+            text: "Add SuccessFully",
+            title: resp,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.green,
+            onConfirmBtnTap: (){
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => Dashboard()));
+            },
+          );
+
+        }else{
+
+          CoolAlert.show(
+            backgroundColor: PrimaryColor.withOpacity(0.7),
+            context: context,
+            type: CoolAlertType.error,
+            text: "Not Add",
+            title: resp,
+            confirmBtnText: 'OK',
+            confirmBtnColor: Colors.red,
+            onConfirmBtnTap: (){
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => Dashboard()));
+            },
+          );
+
+        }
+
+
+
+      } else {
+        throw Exception('Failed');
+      }
+
+
+    }catch(e){
+
+      print(e);
+    }
+
+  }
+
+
+
+
+
+
+  String abc;
+  Map<String, String> dataresponse ;
+  var cashFreeResList = {};
+  var cashFreeAppList = {};
+  bool UpiGrid = false;
+  String AppNameid;
+
+
+  final Map<int, String> planets = HashMap();
+
+  Uint8List _imageBytesDecoded;
+  var app;
+  List AppValue =  [];
+
+  Future <void> GETupiApp() async {
+
+    final  value  = await CashfreePGSDK.getUPIApps();
+
+    // if(value != null && value.length > 0) {
+    //   _imageBytesDecoded = Base64Codec().decode(app["icon"]);
+    // }
+
+    for(var i=0; i<value.length; i++){
+      // AppValue = value[i][""];
+      var val = value[i];
+      val["icon"] = base64.decode(val["icon"]);
+      setState(() {
+        AppValue.add(val);
+        print(AppValue);
+      });
+    }
+
+  }
+
+
+  Future<void> cashFreeInitPaymentApp() async {
+
+   Map<String, String> inputs = {
+     "orderId": cashFreeOrderId,
+     "orderAmount": widget.amount,
+     "customerName": cashFreeFirm,
+     "orderCurrency": "INR",
+     "appId": cashFreeXclient,
+     "customerPhone": cashFreeMob,
+     "customerEmail": cashFreeEmail,
+     "stage": "PROD",
+     "notifyUrl": cashFreeUrl,
+     "orderNote": "orderNote",
+     "appName":AppNameid,
+     /*"upi_vpa":"8696573851@ybl",*/
+     /*"paymentOption":"upi",*/
+     "tokenData":cashToken,
+   };
+
+    final resp = await CashfreePGSDK.doUPIPayment(inputs);
+
+   resp?.forEach((key, value) {
+     cashFreeResList[key] = value;
+   });
+
+   var finalStatus = cashFreeResList["txStatus"];
+   var finalOrderId = cashFreeResList["orderId"];
+   var finalMessage = cashFreeResList["txMsg"];
+  /* var finalType = cashFreeResList["type"];*/
+   var finalAmmount = cashFreeResList["orderAmount"];
+   var finalrefferId = cashFreeResList["referenceId"];
+
+   if(finalStatus == "SUCCESS"){
+     cashFreeUpdateRes(finalrefferId,finalAmmount,finalStatus,finalMessage,"");
+   }else{
+     cashFreeUpdateRes(finalOrderId,widget.amount,finalStatus,finalMessage,"");
+   }
+
+
+
+   /*final snackBar2 = SnackBar(
+     backgroundColor: Colors.red[900],
+     content: Text(finalStatus  +  finalMessage ,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+   );
+
+   ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
+
+
+  }
+
+
+  Future <void> cashFreeInitPaymentRequest() async{
+
+    Map<String, String> inputs = {
+      "orderId": cashFreeOrderId,
+      "orderAmount": widget.amount,
+      "customerName": cashFreeFirm,
+      "orderCurrency": "INR",
+      "appId": cashFreeXclient,
+      "customerPhone": cashFreeMob,
+      "customerEmail": cashFreeEmail,
+      "stage": "PROD",
+      "notifyUrl": cashFreeUrl, //addditionalparam
+      "orderNote": "orderNote",
+      "paymentOption":"upi",
+      /*"appName":_selectedApp["id"],*/
+      "upi_vpa":upiController.text,
+      "tokenData":cashToken,
+    };
+
+    final resp = await CashfreePGSDK.doPayment(inputs);
+
+    resp?.forEach((key, value) {
+      cashFreeResList[key] = value;
+    });
+
+    var finalStatus = cashFreeResList["txStatus"];
+    var finalOrderId = cashFreeResList["orderId"];
+    var finalMessage = cashFreeResList["txMsg"];
+   /* var finalType = cashFreeResList["type"];*/
+    var finalAmmount = cashFreeResList["orderAmount"];
+    var finalrefferId = cashFreeResList["referenceId"];
+
+
+    if(finalStatus == "SUCCESS"){
+      cashFreeUpdateRes(finalrefferId,finalAmmount,finalStatus,finalMessage,"");
+    }else{
+      cashFreeUpdateRes(finalOrderId,widget.amount,finalStatus,finalMessage,"");
+    }
+
+   /* final snackBar2 = SnackBar(
+      backgroundColor: Colors.red[900],
+      content: Text(finalStatus + finalMessage,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar2);*/
+
+
+
+    /* CashfreePGSDK.doPayment(inputs)
+        .then((value) => value?.forEach((key, value) {
+    print("$key : $value");
+    //Do something with the result
+    }));*/
+
+
+
+  }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -806,6 +1344,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     chkUpistatus();
     detailss();
     remProfile();
+    GETupiApp();
   }
 
   @override
@@ -934,6 +1473,13 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     TextStyle style= TextStyle(fontSize: 12,color: PrimaryColor);
 
+
+   /* final List<Map> myProducts =
+    List.generate(100000, (index) => {"id": index, "name": "Product $index"})
+        .toList();*/
+
+
+
     return Material(
       child: Scaffold(
         backgroundColor: TextColor,
@@ -1037,273 +1583,484 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                           ],
                         ),
                       ),
-                      Container(
-                        margin: EdgeInsets.only(top: 30,left: 10,right: 10),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                      Visibility(
+                        visible: CashFreeUpiOptions == true ? false:true ,
+                        replacement: Container(
+                          margin: EdgeInsets.only(top: 10),
+                          child:  Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              GestureDetector(
+                                onTap: (){
+                                  setState(() {
+                                    cashFreeType = "UPIAPP";
+                                    viewVisible = true;
+                                    viewVisible1 = false;
+                                    payUrl = false;
+                                    UpiGrid = true;
+
+                                  });
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.only(
+                                    top: viewVisible ? 7 : 6,
+                                    bottom: viewVisible ? 8 : 6,
+                                    right: viewVisible ? 20 : 8,
+                                    left: viewVisible ? 20 : 8,
+                                  ),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                                      borderRadius: BorderRadius.all(Radius.circular(50))),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap();
-                                          },
-                                          color1: check ? Colors.white: Colors.transparent,
-                                          color2:check ? Colors.green: Colors.black38,
-                                          color3: check ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/UPI.png',height: 35,),
-                                        ),
+                                      Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
+                                      SizedBox(
+                                        width: viewVisible ? 5 : 0,
                                       ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'UPI'),style: style,),
+                                      Container(
+                                        child: Text("UPI APP",
+                                          style: TextStyle(
+                                              fontWeight: viewVisible
+                                                  ? FontWeight.bold
+                                                  : viewVisible1
+                                                  ? FontWeight.normal
+                                                  : FontWeight.normal),
+                                        ),
+                                      )
                                     ],
                                   ),
                                 ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                              ),
+                              GestureDetector(
+                                onTap: (){
+                                  setState(() {
+                                    cashFreeType = "UPIREQ";
+                                    viewVisible = false;
+                                    viewVisible1 = true;
+                                    payUrl = true;
+                                    UpiGrid = false;
+                                   /* checkAepsOutlet();*/
+
+                                  });
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.only(
+                                    top: viewVisible1 ? 7 : 6,
+                                    bottom: viewVisible1 ? 8 : 6,
+                                    right: viewVisible1 ? 20 : 8,
+                                    left: viewVisible1 ? 20 : 8,
+                                  ),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
+                                      borderRadius: BorderRadius.all(Radius.circular(50))),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap1();
-                                          },
-                                          color1: check1 ? Colors.white: Colors.transparent,
-                                          color2:check1 ? Colors.green: Colors.black38,
-                                          color3: check1 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/qr-code.png',height: 35,),
-                                        ),
+                                      Icon(viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,),
+                                      SizedBox(
+                                        width: viewVisible1 ? 5 : 0,
                                       ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'QR Code'),style: style,),
+                                      Container(
+                                        child: Text("UPI Request",
+                                          style: TextStyle(
+                                              fontWeight: viewVisible1
+                                                  ? FontWeight.bold
+                                                  : viewVisible
+                                                  ? FontWeight.normal
+                                                  : FontWeight.normal),
+                                        ),
+                                      )
                                     ],
                                   ),
                                 ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap2();
-                                          },
-                                          color1: check2 ? Colors.white: Colors.transparent,
-                                          color2:check2 ? Colors.green: Colors.black38,
-                                          color3: check2 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/creditCard.png',height: 38,),
+                              ),
+                            ],
+                          ),
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.only(top: 30,left: 10,right: 10),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap();
+                                            },
+                                            color1: check ? Colors.white: Colors.transparent,
+                                            color2:check ? Colors.green: Colors.black38,
+                                            color3: check ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/UPI.png',height: 35,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Credit Card'),style: style,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'UPI'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 20,),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap3();
-                                          },
-                                          color1: check3 ? Colors.white: Colors.transparent,
-                                          color2:check3 ? Colors.green: Colors.black38,
-                                          color3: check3 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/Debitcard.png',),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap1();
+                                            },
+                                            color1: check1 ? Colors.white: Colors.transparent,
+                                            color2:check1 ? Colors.green: Colors.black38,
+                                            color3: check1 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/qr-code.png',height: 35,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Debit Card01'),style: style,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'QR Code'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap6();
-                                          },
-                                          color1: check6 ? Colors.white: Colors.transparent,
-                                          color2:check6 ? Colors.green: Colors.black38,
-                                          color3: check6 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/internationalCard.png',height: 35,),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap2();
+                                            },
+                                            color1: check2 ? Colors.white: Colors.transparent,
+                                            color2:check2 ? Colors.green: Colors.black38,
+                                            color3: check2 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/creditCard.png',height: 38,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text("International Card",textAlign: TextAlign.center,style: style,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Credit Card'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap5();
-                                          },
-                                          color1: check5 ? Colors.white: Colors.transparent,
-                                          color2:check5 ? Colors.green: Colors.black38,
-                                          color3: check5 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                ],
+                              ),
+                              SizedBox(height: 20,),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap3();
+                                            },
+                                            color1: check3 ? Colors.white: Colors.transparent,
+                                            color2:check3 ? Colors.green: Colors.black38,
+                                            color3: check3 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/Debitcard.png',),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Wallets'),style: style,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Debit Card01'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 20,),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap4();
-                                          },
-                                          color1: check4 ? Colors.white: Colors.transparent,
-                                          color2:check4 ? Colors.green: Colors.black38,
-                                          color3: check4 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/netBanking.png',height: 35,),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap6();
+                                            },
+                                            color1: check6 ? Colors.white: Colors.transparent,
+                                            color2:check6 ? Colors.green: Colors.black38,
+                                            color3: check6 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/internationalCard.png',height: 35,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Net Banking'),style: style,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text("International Card",textAlign: TextAlign.center,style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap7();
-                                          },
-                                          color1: check7 ? Colors.white: Colors.transparent,
-                                          color2:check7 ? Colors.green: Colors.black38,
-                                          color3: check7 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap5();
+                                            },
+                                            color1: check5 ? Colors.white: Colors.transparent,
+                                            color2:check5 ? Colors.green: Colors.black38,
+                                            color3: check5 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Request Distributor'),style: style,textAlign: TextAlign.center,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Wallets'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        child: PaymentsButtons(
-                                          onPressed: (){
-                                            onTap8();
-                                          },
-                                          color1: check8 ? Colors.white: Colors.transparent,
-                                          color2:check8 ? Colors.green: Colors.black38,
-                                          color3: check8 ? Colors.green:Colors.transparent,
-                                          widget: Image.asset('assets/pngImages/reqToAdmin.png',height: 35,),
+                                ],
+                              ),
+                              SizedBox(height: 20,),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap4();
+                                            },
+                                            color1: check4 ? Colors.white: Colors.transparent,
+                                            color2:check4 ? Colors.green: Colors.black38,
+                                            color3: check4 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/netBanking.png',height: 35,),
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 5,),
-                                      Text(getTranslated(context, 'Request Admin'),style: style,textAlign: TextAlign.center,),
-                                    ],
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Net Banking'),style: style,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap7();
+                                            },
+                                            color1: check7 ? Colors.white: Colors.transparent,
+                                            color2:check7 ? Colors.green: Colors.black38,
+                                            color3: check7 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                          ),
+                                        ),
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Request Distributor'),style: style,textAlign: TextAlign.center,),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          child: PaymentsButtons(
+                                            onPressed: (){
+                                              onTap8();
+                                            },
+                                            color1: check8 ? Colors.white: Colors.transparent,
+                                            color2:check8 ? Colors.green: Colors.black38,
+                                            color3: check8 ? Colors.green:Colors.transparent,
+                                            widget: Image.asset('assets/pngImages/reqToAdmin.png',height: 35,),
+                                          ),
+                                        ),
+                                        SizedBox(height: 5,),
+                                        Text(getTranslated(context, 'Request Admin'),style: style,textAlign: TextAlign.center,),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
+                      Visibility(
+                        visible: UpiGrid,
+                        child: Container(
+                          padding: EdgeInsets.all(10),
+                          height: 500,
+                          child: GridView.builder(
+                              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 100,
+                                  childAspectRatio: 3/2,
+                                  crossAxisSpacing: 50,
+                                  mainAxisSpacing: 50),
+                              itemCount:AppValue.length,
+                              itemBuilder: (BuildContext ctx, index) {
+                                return AppValue.length == 0 ? Container(
+                                  height: 200,
+                                  width: 200,
+                                  child: Center(
+                                      child: Text("No UPI APP Found")),
+                                ):GestureDetector(
+                                  onTap: (){
+                                    AppNameid = AppValue[index]["id"];
+                                     cashFreeOrderId = uuid.v1().substring(0,16);
+                                    cashFreeGenrateToken(cashFreeOrderId,widget.amount);
+
+                                  },
+                                    child: Container(
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            child: Container(
+                                                child: Image.memory(AppValue[index]["icon"],fit: BoxFit.fill,)),
+                                          ),
+                                          Text(AppValue[index]["displayName"], overflow: TextOverflow.ellipsis,),
+                                        ],
+                                      ),
+                                    ),
+
+                                );
+                              }),
+                        ),
+                      ),
+                      Visibility(
+                        visible: payUrl,
+                        child: Container(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              InputTextField(
+                                controller: upiController,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                label: "Enter UPI ID",
+                                obscureText: false,
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Container(
+                                        height: 50,
+                                        margin: EdgeInsets.only(left: 10, right: 10),
+                                        child: OutlinedButton(
+                                          style: OutlinedButton.styleFrom(
+                                            padding: EdgeInsets.all(0),
+                                            backgroundColor: SecondaryColor,
+                                            shadowColor: Colors.transparent,
+                                          ),
+                                          onPressed:(){
+                                            setState(() {
+                                             _isloading = true;
+                                            });
+
+                                            cashFreeOrderId = uuid.v1().substring(0,16);
+                                            cashFreeGenrateToken(cashFreeOrderId,widget.amount);
+                                          },
+                                          child: _isloading ? Center(child: SizedBox(
+                                            height: 20,
+                                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                                          ),) :Text("Pay",
+                                              style: TextStyle(
+                                                color: TextColor,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 18,
+                                              )),
+                                        )
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ),
+
                     ],
                   ),
-                  Container(
-                    margin: EdgeInsets.only(top: 15),
-                    child: MainButton(
-                      onPressed: (){
-                        check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
-                        check1? upitrncheck():
-                        check2? gatewaytype("CC")://gatwaypay("CC"):
-                        check3? gatewaytype("DC"):
-                        check5? gatewaytype("WA"):
-                        check4? gatewaytype("NB"):
-                        check?  selfupistatus == "Y" ? Upistatus(): gatewaytype("UPI"):
-                        check6?internationcard():
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
-                          distributeramount: widget.amount,
-                        )));
-                      },
-                      btnText: check ?getTranslated(context, 'Pay By UPI'):
-                      check1 ?getTranslated(context, 'Pay By QR'):
-                      check2 ?getTranslated(context, 'Pay By Credit Card'):
-                      check3 ?getTranslated(context, 'Pay By Debit Card'):
-                      check4 ?getTranslated(context, 'Pay By Net Banking') :
-                      check5 ?getTranslated(context, 'Pay By Wallets') :
-                      check6 ?getTranslated(context, 'Pay By International Card'):
-                      check7 ?getTranslated(context, 'Request to Distributor') :
-                      check8 ?getTranslated(context, 'Request to Admin'):getTranslated(context, 'Pay By UPI'),
-                      color: SecondaryColor,
+                  Visibility(
+                    visible: MainButtonVisible,
+                    child: Container(
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 45,
+                            width: double.infinity,
+                            margin: EdgeInsets.only(top: 15,left: 15,right: 15),
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                padding: EdgeInsets.all(0),
+                                backgroundColor: SecondaryColor,
+                                shadowColor: Colors.transparent,
+                              ),
+                              onPressed:(){
+                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToAdmin(adminamount: widget.amount,))):
+                                check1? upitrncheckFirst():
+                                check2? gatewaytype("CC")://gatwaypay("CC"):
+                                check3? gatewaytype("DC"):
+                                check5? gatewaytype("WA"):
+                                check4? gatewaytype("NB"):
+                                check?  selfupistatus == "Y" ? Upistatus(): cashfreeFisrt():
+                                check6?internationcard():
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
+                                  distributeramount: widget.amount,
+                                )));
+                              },
+                              child: _isloading2 ? Center(child: SizedBox(
+                                height: 20,
+                                child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                              ),) :Text(
+                                check ?getTranslated(context, 'Pay By UPI'):
+                                check1 ?getTranslated(context, 'Pay By QR'):
+                                check2 ?getTranslated(context, 'Pay By Credit Card'):
+                                check3 ?getTranslated(context, 'Pay By Debit Card'):
+                                check4 ?getTranslated(context, 'Pay By Net Banking') :
+                                check5 ?getTranslated(context, 'Pay By Wallets') :
+                                check6 ?getTranslated(context, 'Pay By International Card'):
+                                check7 ?getTranslated(context, 'Request to Distributor') :
+                                check8 ?getTranslated(context, 'Request to Admin'):getTranslated(context, 'Pay By UPI'),
+                                style: TextStyle(color: TextColor,fontWeight: FontWeight.bold,fontSize: 15),
+                              ),
+                            )
+                          ),
+                          Container(
+                            child: Row(
+                              children: [
+                                BackButtons(
+                                  btnText:getTranslated(context, 'back'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    child: Row(
-                      children: [
-                        BackButtons(
-                          btnText:getTranslated(context, 'back'),
-                        ),
-                      ],
-                    ),
-                  ),
+                  )
                 ],
               ),
             ),

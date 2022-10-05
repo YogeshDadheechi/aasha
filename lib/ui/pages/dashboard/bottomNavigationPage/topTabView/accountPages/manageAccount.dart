@@ -1793,7 +1793,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                   clipBehavior: Clip.none,
                                   autofocus: false,
                                   style: ElevatedButton.styleFrom(
-                                      padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                                      padding: EdgeInsets.only(top: 10,bottom: 10,left: 10,right: 10),
                                       minimumSize: Size(0, 0),
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(

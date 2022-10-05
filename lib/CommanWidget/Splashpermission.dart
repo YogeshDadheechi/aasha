@@ -11,6 +11,7 @@ import 'package:myapp/IntroSliderPages/IntroSlider.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
+import 'package:myapp/ui/pages/login/PrivacyPolicy.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -368,7 +369,7 @@ class _permissionsState extends State<permissions> {
 
       if(token == null){
 
-        Navigator.push(context, MaterialPageRoute(builder: (context) => IntroSliderPage()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy(privacyButton: "true",privacyCheckBox: "true",)));
 
       } else{
 

@@ -609,7 +609,7 @@ class _State extends State<LoginPage> {
         "IPAddress": ipadd,
         "Address": "No location get",
         "City": "No location get",
-        "PostalCode": "Nolocation",
+        "PostalCode": "Nogetloc",
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(

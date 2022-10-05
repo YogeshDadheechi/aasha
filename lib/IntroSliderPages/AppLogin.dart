@@ -5,6 +5,8 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/IntroSliderPages/AppSignUpButton.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/login/PrivacyPolicy.dart';
+import 'package:myapp/ui/pages/login/TearmConditions.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:http/http.dart' as http;
@@ -36,13 +38,13 @@ class _AppLoginButtonState extends State<AppLoginButton> {
             },),
           ),
           Container(
-            padding: EdgeInsets.only(left: 20,right: 10),
+            padding: EdgeInsets.only(left: 20,right: 20,top: 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Version 1.0.0",
-                  style: TextStyle(color: TextColor),),
-                TextButtons(
+                  style: TextStyle(color: TextColor,fontSize: 10),),
+                /*TextButtons(
                   onPressed:  () {
                     Navigator.pushReplacement(
                         context, MaterialPageRoute(builder: (context) => JoinPage()));
@@ -53,7 +55,22 @@ class _AppLoginButtonState extends State<AppLoginButton> {
                     color: TextColor,
                     fontSize: 14,
                   ),
-                ),
+                ),*/
+                GestureDetector(
+                  onTap: (){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => PrivacyPolicy(privacyButton: "false",privacyCheckBox: "false",)));
+                  },
+                  child: Container(
+                    child: Text("Privacy Policy",style: TextStyle(color: Colors.white,fontSize: 10),),
+                  ),
+                ), GestureDetector(
+                  onTap: (){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => TermConditions()));
+                  },
+                  child: Container(
+                    child: Text("Terms & Conditions",style: TextStyle(color: Colors.white,fontSize: 10),),
+                  ),
+                )
               ],
             ),
           )

@@ -42,6 +42,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
   String _currentAddress = "";
   var name = "testingupii";
   String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
+  String apprno,responsecode,txnref,launcherror,appname,txnidd;
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -227,7 +228,8 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
 
   }
 
-  Future<void> dealerUpdateresponse(String refid, String status, String bankrrn) async {
+  Future<void> dealerUpdateresponse(String refid, String status, String bankrrn,String approveno,
+      String responseCode1,String txnref1, String launcherror1,String appname1) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -237,6 +239,11 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
         "refid": refid,
         "status":status,
         "bankrrn": bankrrn,
+        "approvalrefno":approveno,
+        "responsecode":responseCode1,
+        "txnref":txnref1,
+        "launcherror":launcherror1,
+        "appname":appname1,
 
       });
       final http.Response response = await http.get(
@@ -284,6 +291,7 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
 
 
     print(app.upiApplication.appName);
+
 
     final transactionRef = Random.secure().nextInt(1 << 32).toString();
     print("Starting transaction with id $transactionRef");
@@ -343,8 +351,10 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
     );
 
     String statuss = response.status.toString();
-    String txnidd = response.txnId.toString();
-    String apprno = response.approvalRefNo.toString();
+    txnidd = response.txnId.toString();
+    apprno = response.approvalRefNo.toString();
+    txnref = response.txnRef.toString();
+    responsecode = response.responseCode.toString();
 
     if(statuss == "UpiTransactionStatus.success"){
 
@@ -362,11 +372,11 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
 
     if(apprno == "null"){
 
-      dealerUpdateresponse(uniqid,statuss,txnidd);
+      dealerUpdateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }else{
 
-      dealerUpdateresponse(uniqid,statuss,apprno);
+      dealerUpdateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }
 
@@ -479,7 +489,9 @@ class _DealerUpiMainPageState extends State<DealerUpiMainPage> {
         child: InkWell(
           onTap:() async {
 
+            appname = it.upiApplication.appName;
             await _onTap(it);
+
 
           },
           child: Column(

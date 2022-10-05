@@ -135,11 +135,52 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
     }
   }
 
+  Future<void> masterOperatorCommisionheader() async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.http("api.vastwebindia.com", "/api/data/MasterOpertorByCommission",{
+      "ddltype":"Header",
+
+    });
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        "Accept": "application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      setState(() {
+        range1 = data[0]["Header1"];
+        range2 = data[0]["Header2"];
+        range3 = data[0]["Header3"];
+      });
+
+
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
+
+  String range1 = "0";
+  String range2 = "0";
+  String range3 = "300 To Above";
+  bool prepaidtrue = true;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     receive = "Prepaid";
+    masterOperatorCommisionheader();
     masterOperatorCommision(receive);
     masterOperatorCommisionvisibility();
 
@@ -208,8 +249,16 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
                                           fff = "AEPS";
                                         }else{
+                                          if(receive == "Prepaid"){
 
-                                          fff = receive;
+                                            prepaidtrue = true;
+                                            fff = receive;
+                                          }else{
+
+                                            prepaidtrue = false;
+                                            fff = receive;
+
+                                          }
                                         }
 
                                         masterOperatorCommision(fff);});
@@ -380,7 +429,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("1 To 1000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["Comm_1_1000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["Comm_1_1000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_1000"] == "Per" ?  " % " + operatorInfoList[index]["comm_1000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_1000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_1000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_1000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -394,7 +443,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("1001 To 2000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_1001_2000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_1001_2000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_2000"] == "Per" ?  " % " + operatorInfoList[index]["comm_2000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_2000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_2000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_2000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -408,7 +457,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("2001 To 3000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_2001_3000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_2001_3000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_3000"] == "Per" ?  " % " + operatorInfoList[index]["comm_3000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_3000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_3000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_3000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -422,7 +471,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("3001 To 4000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_3001_4000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_3001_4000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_4000"] == "Per" ?  " % " + operatorInfoList[index]["comm_4000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_4000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_4000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_4000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -436,7 +485,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("4001 To 5000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_4001_5000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_4001_5000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_5000"] == "Per" ?  " % " + operatorInfoList[index]["comm_5000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_5000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_5000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_5000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -450,7 +499,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("5001 To 6000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_6000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_6000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_6000"] == "Per" ?  " % " + operatorInfoList[index]["comm_6000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_6000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_6000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_6000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -464,7 +513,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("6001 To 7000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_7000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_7000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_7000"] == "Per" ?  " % " + operatorInfoList[index]["comm_7000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_7000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_7000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_7000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -478,7 +527,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("7001 To 8000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_8000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_8000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_8000"] == "Per" ?  " % " + operatorInfoList[index]["comm_8000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_8000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_8000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_8000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -492,7 +541,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("8001 To 9000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_9000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_9000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_9000"] == "Per" ?  " % " + operatorInfoList[index]["comm_9000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_9000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_9000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_9000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -506,7 +555,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("9001 To 10000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_10000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_10000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_10000"] == "Per" ?  " % " + operatorInfoList[index]["comm_10000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_10000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_10000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_10000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -520,7 +569,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("10001 To 11000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_11000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_11000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_11000"] == "Per" ?  " % " + operatorInfoList[index]["comm_11000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_11000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_11000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_11000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -534,7 +583,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("11001 To 12000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_12000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_12000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_12000"] == "Per" ?  " % " + operatorInfoList[index]["comm_12000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_12000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_12000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_12000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -548,7 +597,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("12001 To 13000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_13000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_13000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_13000"] == "Per" ?  " % " + operatorInfoList[index]["comm_13000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_13000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_13000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_13000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -562,7 +611,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("13001 To 14000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_14000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_14000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_14000"] == "Per" ?  " % " + operatorInfoList[index]["comm_14000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_14000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_14000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_14000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -576,7 +625,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("14001 To 15000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_15000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_15000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_15000"] == "Per" ?  " % " + operatorInfoList[index]["comm_15000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_15000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_15000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_15000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -590,7 +639,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("15001 To 16000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_16000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_16000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_16000"] == "Per" ?  " % " + operatorInfoList[index]["comm_16000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_16000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_16000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_16000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -604,7 +653,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("16001 To 17000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_17000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_17000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_17000"] == "Per" ?  " % " + operatorInfoList[index]["comm_17000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_17000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_17000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_17000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -618,7 +667,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("17001 To 18000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_18000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_18000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_18000"] == "Per" ?  " % " + operatorInfoList[index]["comm_18000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_18000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_18000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_18000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -632,7 +681,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("18001 To 19000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_19000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_19000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_19000"] == "Per" ?  " % " + operatorInfoList[index]["comm_19000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_19000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_19000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_19000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -646,7 +695,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("19001 To 20000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_20000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_20000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_20000"] == "Per" ?  " % " + operatorInfoList[index]["comm_20000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_20000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_20000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_20000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -660,7 +709,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("20001 To 21000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_21000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_21000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_21000"] == "Per" ?  " % " + operatorInfoList[index]["comm_21000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_21000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_21000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_21000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -674,7 +723,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("21001 To 22000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_22000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_22000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_22000"] == "Per" ?  " % " + operatorInfoList[index]["comm_22000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_22000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_22000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_22000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -688,7 +737,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("22001 To 23000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_23000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_23000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_23000"] == "Per" ?  " % " + operatorInfoList[index]["comm_23000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_23000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_23000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_23000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -702,7 +751,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("23001 To 24000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_24000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_24000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_24000"] == "Per" ?  " % " + operatorInfoList[index]["comm_24000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_24000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_24000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_24000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -716,7 +765,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("24001 To 25000",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              Text("\u{20B9} " + operatorInfoList[index]["comm_25000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_25000"].toString(),
+                                                              Text(operatorInfoList[index]["Type_25000"] == "Per" ?  " % " + operatorInfoList[index]["comm_25000"].toString() == null ? "":  " % " + operatorInfoList[index]["comm_25000"].toString()  : "\u{20B9} " + operatorInfoList[index]["comm_25000"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["comm_25000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
                                                           ),
@@ -730,7 +779,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                                                               Text("Above 25k",overflow: TextOverflow.ellipsis,
                                                                 style: TextStyle(fontSize: 12,),
                                                               ),
-                                                              operatorInfoList[index]["Type_26000"] == "%" ? Text(operatorInfoList[index]["per_26000"].toString() + "%" == null ? "":  operatorInfoList[index]["per_26000"].toString() + "%",style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)):
+                                                              operatorInfoList[index]["Type_26000"] == "Per" ? Text("%"+ operatorInfoList[index]["per_26000"].toString() == null ? "":   "%" + operatorInfoList[index]["per_26000"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)):
                                                               Text("\u{20B9} " + operatorInfoList[index]["comm_26000"].toString() == null ? "":  "\u{20B9} " + operatorInfoList[index]["comm_26000"].toString(),
                                                                 style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
                                                             ],
@@ -2863,64 +2912,214 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
                             Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
                           ],
                         ):
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
-                            boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
-                          ),
-                          padding: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 0),
-                          margin: EdgeInsets.only(left: 10,right: 10,top: 0,bottom: 10),
-                          child: ListView.builder(
-                              controller: listScroll,
-                              shrinkWrap: true,
-                              scrollDirection: Axis.vertical,
-                              itemCount:operatorInfoList.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                return Column(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.fromLTRB(0, 5, 0, 5),
-                                      decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)))),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Expanded(
-                                            child: Container(
-                                              alignment: Alignment.centerLeft,
-                                              child: Text(
-                                                operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-                                              ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
-                                                    right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
-                                              ),
-                                              child: Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              alignment: Alignment.centerRight,
-                                              child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                        Column(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.only(left: 0,right: 0),
+                              child:Column(
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.only(left: 0,right: 0,top: 0,bottom: 0),
+                                    decoration: BoxDecoration(
+                                      color: PrimaryColor.withOpacity(0.8),
+                                      border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5)),
+                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
                                     ),
-                                  ],
-                                );
-                              }
-                          ),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          padding: EdgeInsets.only(right: 7,left: 7),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                  child: Container(
+                                                      padding: EdgeInsets.only(left: 0,),
+                                                      alignment: Alignment.centerLeft,
+                                                      child: Text(getTranslated(context, 'Operator') ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,))),
+
+                                              Container(
+                                                  width: 80,
+                                                  padding: EdgeInsets.only(top: 5,bottom: 5,),
+                                                  alignment: Alignment.center,
+                                                  decoration: BoxDecoration(
+                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5)),
+                                                        right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
+                                                  ),
+                                                  child: Text("Code" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.center,)),
+                                              Expanded(
+                                                  child: Container(
+                                                      child: Text("Commision By Range",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 12,color: TextColor),textAlign: TextAlign.right,))),
+                                            ],
+                                          ),
+                                        ),
+                                        Container(
+                                          height: 1,
+                                          color:PrimaryColor.withOpacity(0.5),
+                                        ),
+                                        Visibility(
+                                          visible: prepaidtrue ? true:false,
+                                          child: Container(
+                                            padding: EdgeInsets.only(right: 7,left: 7),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Expanded(
+                                                    child: Container(
+                                                        child: Text("Prepaid/Postpaid" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.left,))),
+                                                Container(
+                                                    width: 80,
+                                                    padding: EdgeInsets.only(top: 5,bottom: 5,),
+                                                    decoration: BoxDecoration(
+                                                      border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5)),
+                                                          right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
+                                                    ),
+                                                    child: Text("By Operator" ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10,color: TextColor),textAlign: TextAlign.center,)),
+
+                                                Expanded(
+
+                                                  child: Container(
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      children: [
+                                                        Expanded(
+                                                          child: Container(
+                                                              child: Text("${range1}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                        ),
+                                                        Expanded(
+                                                          child: Container(
+                                                              decoration: BoxDecoration(
+                                                                border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5)),
+                                                                    right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.5))),
+                                                              ),
+                                                              child: Text("${range2}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                        ),
+                                                        Expanded(
+                                                          child: Container(
+                                                              child: Text("${range3}",style: TextStyle(color: Colors.white,fontSize: 10),textAlign: TextAlign.center,)),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),)
+                                      ],
+                                    ),
+                                  ),
+                                  operatorInfoList.length == 0 ? Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(getTranslated(context, 'No Data') ,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),),
+                                    ],
+                                  ):
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: PrimaryColor.withOpacity(0.1),width: 1),
+                                      boxShadow: [BoxShadow(color: PrimaryColor.withOpacity(0.08), blurRadius: .5, spreadRadius: 1, offset: Offset(.0, .0),)],
+                                    ),
+                                    padding: EdgeInsets.only(left: 0,right: 0,top: 0,bottom: 0),
+                                    margin: EdgeInsets.only(left: 0,right: 0,top: 0,bottom: 10),
+                                    child: ListView.builder(
+                                        controller: listScroll,
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.vertical,
+                                        itemCount:operatorInfoList.length,
+                                        itemBuilder: (BuildContext context, int index) {
+                                          return Column(
+                                            children: [
+                                              Container(
+                                                padding: EdgeInsets.only(right: 7,left: 7),
+                                                decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)))),
+                                                child: Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        alignment: Alignment.centerLeft,
+                                                        child: Text(
+                                                          operatorInfoList[index]["OperatorName"].toString() == null ? "": operatorInfoList[index]["OperatorName"].toString(),
+                                                          overflow: TextOverflow.ellipsis,
+                                                          style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Container(
+                                                      width: 80,
+                                                      alignment: Alignment.center,
+                                                      padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                      decoration: BoxDecoration(
+                                                        border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                            right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                      ),
+                                                      child: Text(operatorInfoList[index]["OperatorCode"].toString() == null ? "":  operatorInfoList[index]["OperatorCode"].toString(),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                    ),
+
+                                                    Visibility(
+                                                      visible: prepaidtrue ? true : false,
+                                                      child: Expanded(
+                                                        child: Container(
+                                                          child: Row(
+                                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                            children: [
+                                                              Expanded(
+                                                                child: Container(
+                                                                  alignment: Alignment.center,
+                                                                  child: Text(operatorInfoList[index]["Commission"].toString() == null ? "":  operatorInfoList[index]["Commission"].toString(),
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(color: Colors.black45,fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ),
+                                                              ),
+                                                              Expanded(
+                                                                child: Container(
+                                                                  padding: EdgeInsets.only(top: 3,bottom: 3),
+                                                                  decoration: BoxDecoration(
+                                                                    border: Border(left: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1)),
+                                                                        right: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1))),
+                                                                  ),
+                                                                  alignment: Alignment.center,
+                                                                  child: Text(operatorInfoList[index]["Commission1"].toString() == null ? "":  operatorInfoList[index]["Commission1"].toString(),
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(color: PrimaryColor,fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ),
+                                                              ),
+                                                              Expanded(
+                                                                child: Container(
+                                                                  alignment: Alignment.center,
+                                                                  child: Text(operatorInfoList[index]["Commission2"].toString() == null ? "":  operatorInfoList[index]["Commission2"].toString(),
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    style: TextStyle(color: Colors.black45,fontSize: 12,fontWeight: FontWeight.bold),),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      replacement: Expanded(
+                                                        child: Container(
+                                                          alignment: Alignment.center,
+                                                          child: Text("\u{20B9} " + operatorInfoList[index]["Commission"].toString() == null ? "": "\u{20B9} " + operatorInfoList[index]["Commission"].toString(),
+                                                            overflow: TextOverflow.ellipsis,
+                                                            style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold),),
+                                                        ),
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

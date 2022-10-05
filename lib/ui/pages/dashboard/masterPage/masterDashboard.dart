@@ -26,7 +26,7 @@ class _MasterDashboardState extends State<MasterDashboard> {
       child: SafeArea(
         child: Column(
           children: [
-            Container(
+            /*Container(
                 alignment: Alignment.center,
                 height: 35,
                 color: TextColor,
@@ -55,7 +55,7 @@ class _MasterDashboardState extends State<MasterDashboard> {
                                           item["images"],
                                           height: 22,
                                         ),
-                              /*Image.asset('assets/pngImages/decrease.png',height: 25,),*/
+                              *//*Image.asset('assets/pngImages/decrease.png',height: 25,),*//*
                               SizedBox(
                                 width: 5,
                               ),
@@ -78,7 +78,7 @@ class _MasterDashboardState extends State<MasterDashboard> {
                   directionMarguee: DirectionMarguee.TwoDirection,
                   autoRepeat: true,
                   direction: Axis.horizontal,
-                )),
+                )),*/
             Container(
                 height: 78,
                 color: TextColor.withOpacity(0.1),

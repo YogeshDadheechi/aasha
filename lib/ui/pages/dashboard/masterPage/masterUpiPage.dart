@@ -43,6 +43,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
   String _currentAddress = "";
   var name = "testingupii";
   String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
+  String apprno,responsecode,txnref,launcherror,appname,txnidd;
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -228,7 +229,8 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
   }
 
-  Future<void> masterUpdateResponse(String refid, String status, String bankrrn) async {
+  Future<void> masterUpdateResponse(String refid, String status, String bankrrn,String approveno,
+      String responseCode1,String txnref1, String launcherror1,String appname1) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
@@ -238,6 +240,11 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
         "refid": refid,
         "status":status,
         "bankrrn": bankrrn,
+        "approvalrefno":approveno,
+        "responsecode":responseCode1,
+        "txnref":txnref1,
+        "launcherror":launcherror1,
+        "appname":appname1,
 
       });
       final http.Response response = await http.get(
@@ -344,8 +351,11 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
     );
 
     String statuss = response.status.toString();
-    String txnidd = response.txnId.toString();
-    String apprno = response.approvalRefNo.toString();
+    txnidd = response.txnId.toString();
+    apprno = response.approvalRefNo.toString();
+    //launcherror = response.launchError.toString();
+    txnref = response.txnRef.toString();
+    responsecode = response.responseCode.toString();
 
     if(statuss == "UpiTransactionStatus.success"){
 
@@ -363,11 +373,11 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
     if(apprno == "null"){
 
-      masterUpdateResponse(uniqid,statuss,txnidd);
+      masterUpdateResponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }else{
 
-      masterUpdateResponse(uniqid,statuss,apprno);
+      masterUpdateResponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
 
     }
 
@@ -477,6 +487,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
         child: InkWell(
           onTap:() async {
 
+            appname = it.upiApplication.appName;
             await _onTap(it);
 
           },

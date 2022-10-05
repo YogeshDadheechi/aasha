@@ -3,6 +3,7 @@ import 'package:cool_alert/cool_alert.dart';
 import 'package:custom_switch/custom_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -10,6 +11,7 @@ import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
+import 'dart:io' as Io;
 
 class RetailerList extends StatefulWidget {
   const RetailerList({Key key}) : super(key: key);
@@ -39,6 +41,927 @@ class _RetailerListState extends State<RetailerList> {
   String Status = "ALL";
   String Retailerid = "";
   String Retailerstatus = "";
+
+  String checkAadharFrontPath1 = "";
+  String checkAadharbackpath1 = "";
+  String checkPanPath1 = "";
+  String checkSelfieShop1 = "" ;
+  String checkRegisterPath1 = "";
+  String checkServiceAgrementPath1 = "";
+  String pan = "";
+  String userid1 = "";
+  String roll1 = "Retailer";
+  String aadharFront = "";
+  String aadharBack = "";
+  String dialogName = "Upload Aadhar Front Pic";
+ /* String checkSelfieShop1 = "";
+  String checkSelfieShop1 = "";
+  String checkSelfieShop1 = "";*/
+
+  String uploadType = "";
+  String viewType = "";
+
+
+  void uploaddialog() {
+    showDialog(
+
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              insetPadding: EdgeInsets.only(bottom: 0),
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.only(left: 0, right: 0,top: 0),
+              contentPadding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 15,),
+              title: Container(
+                color: PrimaryColor.withOpacity(0.8),
+                padding: EdgeInsets.only(top: 7,bottom: 7,left: 10,right: 10,),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
+                        Text(uploadType.toUpperCase() == getTranslated(context, 'upload PanCard Pic') ? getTranslated(context, 'Upload pan Card') :uploadType.toUpperCase(), style: TextStyle(fontSize: 18,color: TextColor,),),
+                      ],
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      height: 25,
+                      width: 25,
+                      child: FlatButton(
+                        color: PrimaryColor.withOpacity(0.8),
+                        shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                          borderRadius: new BorderRadius.circular(50),),
+                        padding: EdgeInsets.all(0),
+                        onPressed: () => Navigator.of(context).pop(),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+              content: Container(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        height: 30,
+                        child: FlatButton(
+                          color: TextColor,
+                          shape:RoundedRectangleBorder(side: BorderSide(
+                              color: SecondaryColor.withOpacity(0.8),
+                              width: 2,
+                              style: BorderStyle.solid
+                          ),borderRadius: new BorderRadius.circular(0),),
+                          padding: EdgeInsets.only(left: 5,right: 5,),
+                          onPressed: () {
+                            setState(() {
+
+                              _pickImageFromGallery3();
+
+                            });
+                          },
+                          child:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
+                              SizedBox(width: 2,),
+                              Text(
+                                getTranslated(context, 'Upload From Gallery'),
+                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 7,),
+                    Expanded(
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        height: 30,
+                        child: FlatButton(
+                          color: TextColor,
+                          shape:RoundedRectangleBorder(side: BorderSide(
+                              color: SecondaryColor.withOpacity(0.8),
+                              width: 2,
+                              style: BorderStyle.solid
+                          ),borderRadius: new BorderRadius.circular(0),),
+                          padding: EdgeInsets.only(left: 5,right: 5,),
+                          onPressed: () {
+                            setState(() {
+
+                              _pickImageFromCamera3();
+
+                            });
+                          },
+                          child:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
+                              SizedBox(width: 2,),
+                              Text(
+                                getTranslated(context, 'Upload From Camera'),
+                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            ),
+          );
+        });
+  }
+
+  void viewdialog() {
+    showDialog(
+
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              insetPadding: EdgeInsets.only(bottom: 0),
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.only(left: 0, right: 0,top: 0),
+              contentPadding: EdgeInsets.only(left: 0, right: 0,top: 0,bottom: 0,),
+              title: Container(
+                color: PrimaryColor.withOpacity(0.8),
+                padding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 10,),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
+                        Container(
+                            width: MediaQuery.of(context).size.width/1.5,
+                            child: Text(viewType == getTranslated(context, 'View panCard') ? getTranslated(context, 'View PanCard pic') :viewType == null ?"":viewType, style: TextStyle(fontSize: 18,color: TextColor),overflow: TextOverflow.ellipsis,)),
+                      ],
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      height: 25,
+                      width: 25,
+                      child: FlatButton(
+                        color: PrimaryColor.withOpacity(0.8),
+                        shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                          borderRadius: new BorderRadius.circular(50),),
+                        padding: EdgeInsets.all(0),
+                        onPressed: () => Navigator.of(context).pop(),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+              content: Container(
+                height: 250,
+                padding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 10,),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(left: 10,right: 10,bottom: 10,top: 10),
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 5,color: PrimaryColor)
+                      ),
+                      child: viewType ==getTranslated(context, 'View panCard pic') ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage("https://test.vastwebindia.com/" + checkPanPath1),
+                      )
+                          : viewType == getTranslated(context, 'Selfie View') ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage("https://test.vastwebindia.com/" + checkSelfieShop1),
+                      )
+                          : viewType == getTranslated(context, 'View Gst pic') ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage("https://test.vastwebindia.com/" + checkRegisterPath1),
+                      )
+                          : viewType == getTranslated(context, 'View Service Agreement') ? Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage("https://test.vastwebindia.com/" + checkServiceAgrementPath1),
+                      )
+                          : Image(
+                        width: 290,
+                        height: 200,
+                        fit: BoxFit.fill,
+                        image: NetworkImage("https://www.planetware.com/wpimages/2020/02/france-in-pictures-beautiful-places-to-photograph-eiffel-tower.jpg"),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+
+            ),
+          );
+        });
+  }
+
+  void uploadAadhardialog() {
+    showDialog(
+
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              insetPadding: EdgeInsets.only(bottom: 0),
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.only(left: 10, right: 10,top: 10),
+              contentPadding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 15,),
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.upload_file,color: SecondaryColor,size: 20,),
+                      Text(dialogName.toUpperCase(), style: TextStyle(fontSize: 18),),
+                    ],
+                  ),
+                  Container(
+                    alignment: Alignment.center,
+                    height: 25,
+                    width: 25,
+                    child: FlatButton(
+                      color: PrimaryColor.withOpacity(0.8),
+                      shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                        borderRadius: new BorderRadius.circular(50),),
+                      padding: EdgeInsets.all(0),
+                      onPressed: () => Navigator.of(context).pop(),
+                      child:Icon(Icons.clear,color: TextColor,size: 22,),
+                    ),
+                  ),
+
+                ],
+              ),
+              content: Container(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        height: 30,
+                        child: FlatButton(
+                          color: TextColor,
+                          shape:RoundedRectangleBorder(side: BorderSide(
+                              color: SecondaryColor.withOpacity(0.8),
+                              width: 1,
+                              style: BorderStyle.solid
+                          ),borderRadius: new BorderRadius.circular(0),),
+                          padding: EdgeInsets.only(left: 5,right: 5,),
+                          onPressed: () {
+                            setState(() {
+
+                              if(dialogName == "Upload aadhar Back Pic"){
+
+                                _pickImageFromGallery2();
+                              }else{
+
+                                _pickImageFromGallery();
+                              }
+
+                            });
+                          },
+                          child:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.insert_photo_outlined,color: SecondaryColor,size: 14,),
+                              SizedBox(width: 2,),
+                              Text(
+                                getTranslated(context, 'Upload From Gallery'),
+                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 7,),
+                    Expanded(
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        height: 30,
+                        child: FlatButton(
+                          color: TextColor,
+                          shape:RoundedRectangleBorder(side: BorderSide(
+                              color: SecondaryColor.withOpacity(0.8),
+                              width: 1,
+                              style: BorderStyle.solid
+                          ),borderRadius: new BorderRadius.circular(0),),
+                          padding: EdgeInsets.only(left: 5,right: 5,),
+                          onPressed: () {
+                            setState(() {
+
+
+                              if(dialogName == "Upload aadhar Back Pic"){
+
+                                _pickImageFromCamera2();
+                              }else{
+
+                                _pickImageFromCamera();
+                              }
+
+
+                            });
+                          },
+                          child:Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.camera_alt_rounded,color: SecondaryColor,size: 14,),
+                              SizedBox(width: 2,),
+                              Text(
+                                getTranslated(context, 'Upload From Camera'),
+                                style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal,letterSpacing: -0.5,),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            ),
+          );
+        });
+  }
+
+  void viewAadhardialog() {
+    showDialog(
+
+        context: context,
+        builder: (BuildContext context) {
+          return Container(
+            color: Colors.black.withOpacity(0.8),
+            alignment: Alignment.topLeft,
+            child: AlertDialog(
+              insetPadding: EdgeInsets.only(bottom: 0),
+              buttonPadding: EdgeInsets.all(0),
+              titlePadding: EdgeInsets.only(left: 0, right: 0,top: 0),
+              contentPadding: EdgeInsets.only(left: 0, right: 0,top: 0,bottom: 0,),
+              title: Container(
+                color: PrimaryColor.withOpacity(0.8),
+                padding: EdgeInsets.only(left: 10, right: 10,top: 10,bottom: 10,),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.image_rounded,color: SecondaryColor,size: 20,),
+                        Text(getTranslated(context, 'Image'), style: TextStyle(fontSize: 18,color: TextColor),),
+                      ],
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      height: 25,
+                      width: 25,
+                      child: FlatButton(
+                        color: PrimaryColor.withOpacity(0.8),
+                        shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                          borderRadius: new BorderRadius.circular(50),),
+                        padding: EdgeInsets.all(0),
+                        onPressed: () => Navigator.of(context).pop(),
+                        child:Icon(Icons.clear,color: TextColor,size: 22,),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+              content: Container(
+                height: 470,
+                padding: EdgeInsets.only(left: 10, right: 10,top: 0,bottom: 0,),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(left: 10,right: 10,bottom: 10,top: 5),
+                      margin: EdgeInsets.only(bottom: 10,),
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 5,color: PrimaryColor)
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  getTranslated(context, 'Front Side'),
+                                  style: TextStyle(fontSize: 16,color: SecondaryColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5,),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(0),
+                              child: Image(
+                                width: 290,
+                                height: 170,
+                                fit: BoxFit.fill,
+                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharFrontPath1),
+                              ),
+                            ),
+
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(left: 10,right: 10,bottom: 10,top: 5),
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 5,color: PrimaryColor)
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  getTranslated(context, 'Back Side'),
+                                  style: TextStyle(fontSize: 16,color: SecondaryColor),
+                                ),
+
+                              ],
+                            ),
+
+                          ),
+                          Container(
+                            padding: EdgeInsets.only(top: 5,),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(0),
+                              child: Image(
+                                width: 290,
+                                height: 170,
+                                fit: BoxFit.fill,
+                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharbackpath1),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            ),
+          );
+        });
+  }
+
+  final panGalleryPicker = ImagePicker();
+  _pickImageFromGallery3() async {
+    PickedFile pickedFile = await panGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50,);
+
+    /* File image = File(pickedFile.path);*/
+
+    final bytes2 = Io.File(pickedFile.path).readAsBytesSync();
+
+    pan = base64Encode(bytes2);
+
+
+    setState(() {
+
+      if(uploadType == "upload PanCard Pic") {
+
+        uploadPan(pan, userid1, roll1);
+        Navigator.of(context).pop();
+
+      }else if(uploadType == "Selfie Upload") {
+
+        uploadShopSelfie(pan, userid1, roll1);
+        Navigator.of(context).pop();
+
+      }else if(uploadType == "Select Picture"){
+
+        /*uploadDisplayPic(pan,userid1,roll1);
+        Navigator.of(context).pop();*/
+
+      } else if(uploadType == "upload Gst Certificate"){
+
+       /* uploadGstCertificate(pan, userid1, roll1);
+        Navigator.of(context).pop();*/
+
+      } else if(uploadType == "Service Agreement"){
+
+       /* uploadServiceAgreement(pan, userid1, roll1);
+        Navigator.of(context).pop();*/
+
+      }else {
+
+      }
+
+    });
+  }
+
+  final panCamerapicker = ImagePicker();
+  _pickImageFromCamera3() async {
+    PickedFile pickedFile = await panCamerapicker.getImage(source: ImageSource.camera, imageQuality: 50);
+
+    /*File image = File(pickedFile.path);*/
+
+    final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
+
+    pan = base64Encode(bytes1);
+
+    setState(() {
+
+
+      if(uploadType == "upload PanCard Pic") {
+
+        uploadPan(pan, userid1, roll1);
+        Navigator.of(context).pop();
+
+      }else if(uploadType == "Selfie Upload") {
+
+        uploadShopSelfie(pan, userid1, roll1);
+        Navigator.of(context).pop();
+
+      }else if(uploadType == "Select Picture"){
+
+       /* uploadDisplayPic(pan,userid1,roll1);
+        Navigator.of(context).pop();*/
+
+      } else if(uploadType == "upload Gst Certificate"){
+
+       /* uploadGstCertificate(pan, userid1, roll1);
+        Navigator.of(context).pop();*/
+
+      } else if(uploadType == "Service Agreement"){
+
+      /*  uploadServiceAgreement(pan, userid1, roll1);
+        Navigator.of(context).pop();*/
+
+      }else {
+
+      }
+
+
+
+
+    });
+  }
+
+  final aadharFrontGalleryPicker = ImagePicker();
+  _pickImageFromGallery() async {
+    PickedFile pickedFile = await aadharFrontGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50);
+
+    /* File image = File(pickedFile.path);*/
+
+    final bytes2 = Io.File(pickedFile.path).readAsBytesSync();
+
+    aadharFront = base64Encode(bytes2);
+
+
+    setState(() {
+
+      dialogName = "Upload aadhar Back Pic";
+      uploadAadhardialog();
+
+
+    });
+  }
+
+  final aadharFrontCameraPicker = ImagePicker();
+  _pickImageFromCamera() async {
+    PickedFile pickedFile = await aadharFrontCameraPicker.getImage(source: ImageSource.camera, imageQuality: 50);
+
+    final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
+
+    aadharFront = base64Encode(bytes1);
+
+    setState(() {
+
+      dialogName = "Upload aadhar Back Pic";
+      uploadAadhardialog();
+
+    });
+  }
+
+  final aadharBackGalleryPicker = ImagePicker();
+  _pickImageFromGallery2() async {
+    PickedFile pickedFile = await aadharBackGalleryPicker.getImage(source: ImageSource.gallery);
+
+    /* File image = File(pickedFile.path);*/
+
+    final bytes2 = Io.File(pickedFile.path).readAsBytesSync();
+
+    aadharBack = base64Encode(bytes2);
+
+
+    setState(() {
+
+      uploadAadhar(aadharFront,aadharBack,userid1,roll1);
+      Navigator.of(context).pop();
+    });
+  }
+
+  final aadharBackCameraPicker = ImagePicker();
+  _pickImageFromCamera2() async {
+    PickedFile pickedFile = await aadharBackCameraPicker.getImage(source: ImageSource.camera, imageQuality: 50);
+
+    /*File image = File(pickedFile.path);*/
+
+    final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
+
+    aadharBack = base64Encode(bytes1);
+
+    setState(() {
+
+
+      uploadAadhar(aadharFront,aadharBack,userid1,roll1);
+      Navigator.of(context).pop();
+
+
+    });
+  }
+
+
+
+  Future<void> uploadAadhar(String front, String back ,String id, String roll) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    Map map = {
+      "AadharcardFront" : front,
+      "AadharcardBack" : back,
+      "txtretailerid" : id,
+      "currentrole" : roll,
+
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token",
+        },
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+    print(response);
+
+    if (response.statusCode == 201) {
+      var dataa = json.decode(response.body);
+
+      var sts = dataa["Message"];
+
+
+      if (sts == "Image Updated Successfully.") {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              retailerList();
+            });
+          },
+        );
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+
+          },
+        );
+
+      }
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> uploadPan(String pan1 ,String id, String roll) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    Map map = {
+      "PancardFront" : pan1,
+      "txtretailerid" : id,
+      "currentrole" : roll,
+
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token",
+        },
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+    print(response);
+
+    if (response.statusCode == 201) {
+      var dataa = json.decode(response.body);
+
+      var sts = dataa["Message"];
+
+
+      if (sts == "Image Updated Successfully.") {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              retailerList();
+            });
+          },
+        );
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+
+          },
+        );
+
+      }
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+  Future<void> uploadShopSelfie(String selfie ,String id, String roll) async {
+
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+    var url =
+    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    Map map = {
+      "ShopeWithSelfie" : selfie,
+      "txtretailerid" : id,
+      "currentrole" : roll,
+
+    };
+
+    String body = json.encode(map);
+
+    http.Response response = await http.post(url,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token",
+        },
+        body: body).timeout(Duration(seconds: 15), onTimeout: (){
+
+      setState(() {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      });
+
+    });
+
+
+    print(response);
+
+    if (response.statusCode == 201) {
+      var dataa = json.decode(response.body);
+      var sts = dataa["Message"];
+
+
+      if (sts == "Image Updated Successfully.") {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: sts,
+          title: getTranslated(context, 'Success'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.maybePop(context);
+            setState(() {
+              retailerList();
+            });
+          },
+        );
+      }else{
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: sts,
+          title: getTranslated(context, 'Failed'),
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();
+
+          },
+        );
+
+      }
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
 
   Future<void> retailerList() async {
     final storage = new FlutterSecureStorage();
@@ -125,10 +1048,12 @@ class _RetailerListState extends State<RetailerList> {
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.green,
           onConfirmBtnTap: (){
-            Navigator.pushReplacement(
+            Navigator.pop(context);
+            retailerList();
+            /*Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => DealermaninDashboard()));
+                    builder: (context) => RetailerList()));*/
           },
         );
 
@@ -240,10 +1165,9 @@ class _RetailerListState extends State<RetailerList> {
                 itemBuilder: (BuildContext context, int index) {
                   if (_textController.text.isEmpty) {
                     return ExpansionTile(
-                      childrenPadding: EdgeInsets.all(10),
+                      childrenPadding: EdgeInsets.all(15),
                       textColor: Colors.black,
                       title: Container(
-                        padding: EdgeInsets.all(5),
                         decoration: BoxDecoration(
                           boxShadow: [BoxShadow(
                             color: PrimaryColor.withOpacity(0.08),
@@ -347,7 +1271,7 @@ class _RetailerListState extends State<RetailerList> {
                                                       ),
                                                     )
                                                         : Container(
-                                                      width: 290,
+                                                      width: 250,
                                                       alignment: Alignment.center,
                                                       child: Text(retailerlist[index]["firmName"].toString(),
                                                         textAlign: TextAlign.center,
@@ -600,7 +1524,11 @@ class _RetailerListState extends State<RetailerList> {
                                     onChanged: (value) {
                                       print("VALUE : $value");
                                       setState(() {
-                                        CoolAlert.show(
+
+                                        Retailerstatus = retailerlist[index]["Status"];
+                                        Retailerid = retailerlist[index]["UserID"].toString();
+                                        retailerActiveDeactive(Retailerid, Retailerstatus);
+                                       /* CoolAlert.show(
                                           backgroundColor: PrimaryColor.withOpacity(0.7),
                                           context: context,
                                           type: CoolAlertType.success,
@@ -614,7 +1542,7 @@ class _RetailerListState extends State<RetailerList> {
                                             retailerActiveDeactive(Retailerid, Retailerstatus);
                                             Navigator.of(context).pop();
                                           },
-                                        );
+                                        );*/
                                       });
                                     },
                                   ),
@@ -859,6 +1787,255 @@ class _RetailerListState extends State<RetailerList> {
                                   ],
                                 ),
                               ),
+                             /* SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  border: Border(top: BorderSide(width: 1,color: PrimaryColor.withOpacity(0.1),)),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        width: 55,
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: TextColor,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Aadhar",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                               *//* selfieShopStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                selfieShopStatus1 == "N"  && checkSelfieShop1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    : Icon(Icons.watch_later,color: Colors.yellow,size: 20,),*//*
+                                                Container(
+                                                  height: 20,
+                                                  width: 35,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+
+                                                      *//*  uploadType = getTranslated(context, 'Selfie Upload');
+                                                        viewType = getTranslated(context, 'Selfie View');*//*
+                                                        checkAadharFrontPath1 = retailerlist[index]["aadharcardPath"].toString();
+                                                        checkAadharbackpath1 =  retailerlist[index]["aadharcardBacksidePath"].toString();
+
+                                                      });
+
+                                                     if(checkAadharFrontPath1 == "null" && checkAadharbackpath1 == "null"){
+
+                                                       uploadAadhardialog();
+                                                      }else{
+                                                       viewAadhardialog();
+                                                      }
+                                                    },
+                                                    child:Text(retailerlist[index]["aadharcardPath"]  == null && retailerlist[index]["aadharcardBacksidePath"]  == null ? getTranslated(context, 'Upload')
+                                                        :getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                        width: 55,
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: TextColor,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("PanCard",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                *//* selfieShopStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                selfieShopStatus1 == "N"  && checkSelfieShop1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    : Icon(Icons.watch_later,color: Colors.yellow,size: 20,),*//*
+                                                SizedBox(width: 3,
+                                                  height: 5,),
+                                                Container(
+                                                  height: 20,
+                                                  width: 35,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+
+                                                        uploadType = getTranslated(context, 'upload PanCard Pic');
+                                                        viewType = getTranslated(context, 'View panCard pic');
+
+                                                        checkPanPath1 = retailerlist[index]["pancardPath"].toString();
+
+                                                      });
+
+                                                      if(checkPanPath1 == "null"){
+
+                                                        uploaddialog();
+                                                      }else{
+                                                        viewdialog();
+                                                      }
+                                                    },
+                                                    child:Text(retailerlist[index]["pancardPath"] == null ? getTranslated(context, 'Upload')
+                                                        :getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                        width: 55,
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: TextColor,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Selfie",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                *//* selfieShopStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                selfieShopStatus1 == "N"  && checkSelfieShop1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    : Icon(Icons.watch_later,color: Colors.yellow,size: 20,),*//*
+                                                Container(
+                                                  height: 20,
+                                                  width: 35,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+
+                                                        uploadType = getTranslated(context, 'Selfie Upload');
+                                                        viewType = getTranslated(context, 'Selfie View');
+                                                        checkSelfieShop1 = retailerlist[index]["ShopwithSalfie"].toString();
+
+                                                      });
+
+                                                       if(checkSelfieShop1 == "null"){
+
+                                                        uploaddialog();
+                                                      }else{
+                                                        viewdialog();
+                                                      }
+                                                    },
+                                                    child:Text(retailerlist[index]["ShopwithSalfie"] == null? getTranslated(context, 'Upload')
+                                                        :getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                        width: 55,
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          color: TextColor,
+                                          border: Border.all(
+                                            color: PrimaryColor.withOpacity(0.3),
+                                          ),),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Text("Video KYC",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                *//* selfieShopStatus1 == "Y" ? Icon(Icons.check_circle,color: Colors.green,size: 20,) :
+                                                selfieShopStatus1 == "N"  && checkSelfieShop1 == "null" ? Icon(Icons.cancel,color: Colors.red,size: 20,)
+                                                    : Icon(Icons.watch_later,color: Colors.yellow,size: 20,),*//*
+
+                                                Container(
+                                                  height: 20,
+                                                  width: 35,
+                                                  margin: EdgeInsets.only(top: 2),
+                                                  child: FlatButton(
+                                                    color: SecondaryColor.withOpacity(0.4),
+                                                    shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                    padding: EdgeInsets.all(0),
+                                                    onPressed: () {
+                                                      setState(() {
+
+                                                        uploadType = getTranslated(context, 'Selfie Upload');
+                                                        viewType = getTranslated(context, 'Selfie View');
+
+                                                      });
+
+                                                      *//* if(selfieShopStatus1 == "N" && checkSelfieShop1 == "null"){
+
+                                                        uploaddialog();
+                                                      }else{
+                                                        viewdialog();
+                                                      }
+*//*
+                                                    },
+                                                    child:Text(*//*selfieShopStatus1 == "N" && checkSelfieShop1 == "null"  ? getTranslated(context, 'Upload')
+                                                        :*//*getTranslated(context, 'View'),style: TextStyle(fontSize: 10,),),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+
+                                  ],
+                                ),
+                              )*/
+
                             ],
                           ),
                         )
@@ -1424,6 +2601,7 @@ class _RetailerListState extends State<RetailerList> {
                                   ],
                                 ),
                               ),
+
                             ],
                           ),
                         )

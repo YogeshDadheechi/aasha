@@ -410,7 +410,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                               crossAxisAlignment: CrossAxisAlignment.center,
                                               mainAxisAlignment: MainAxisAlignment.start,
                                               children: [
-                                                Container(
+                                               /* Container(
                                                   margin: EdgeInsets.only(right: 5),
                                                   height: 20,
                                                   width: 20,
@@ -419,7 +419,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                       child:inforeport[index]["Apinm"] == "SELF" ? Image.asset('assets/pngImages/UPI.png', width: 20,):
                                                       Image.asset('assets/pngImages/qr-code.png', width: 20,),
                                                   ),
-                                                ),
+                                                ),*/
                                                 Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
@@ -433,7 +433,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       mainAxisAlignment: MainAxisAlignment.center,
                                                       children: [
-                                                        Text(inforeport[index]["Apinm"] == "SELF" ?getTranslated(context, 'BY UPI') : getTranslated(context, 'By QR'),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: SecondaryColor,),),
+                                                        Text(inforeport[index]["Apinm"].toString(),style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: SecondaryColor,),),
                                                       ],
                                                     ),
                                                   ],

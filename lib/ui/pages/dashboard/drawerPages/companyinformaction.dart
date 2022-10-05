@@ -24,6 +24,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
   String state = "";
   String gst = "";
   String cityName = "";
+  String registerNo = "";
 
   Future<void> companyinform() async {
     final storage = new FlutterSecureStorage();
@@ -66,6 +67,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
       district = msz["District"];
       state = msz["State"];
       gst = msz["GST"];
+      registerNo = msz["registrationno"];
 
       setState(() {
         name;
@@ -401,7 +403,7 @@ class _CompanyInformationState extends State<CompanyInformation> {
                               Container(
                                   alignment: Alignment.centerRight,
                                   child: Text(
-                                    ".....",
+                                    registerNo.toString() == "" || registerNo.toString() == null || registerNo.toString() == "null"? "No Data":registerNo.toString(),
                                     style: TextStyle(fontSize: 17),
                                     textAlign: TextAlign.right,
                                   ))

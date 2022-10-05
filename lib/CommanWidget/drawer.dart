@@ -1,7 +1,10 @@
+import 'package:custom_switch/custom_switch.dart';
+import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:myapp/IntroSliderPages/Logo.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -20,6 +23,8 @@ import 'package:myapp/ui/pages/dashboard/drawerPages/profile.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/share_apk_link.dart';
 import 'package:myapp/ui/pages/languagePage.dart';
+import 'package:myapp/ui/pages/login/PrivacyPolicy.dart';
+import 'package:myapp/ui/pages/login/TearmConditions.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,7 +41,9 @@ class MyDrawer extends StatefulWidget {
 }
 ScrollController scroll = ScrollController();
 
-class _MyDrawerState extends State<MyDrawer> {
+
+
+class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
 
   String referlcode = "";
   String dpPicture = "";
@@ -47,6 +54,7 @@ class _MyDrawerState extends State<MyDrawer> {
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
   final LocalAuthentication auth = LocalAuthentication();
+
 
   Future<void> _authenticateWithBiometrics() async {
     bool authenticated = false;
@@ -110,32 +118,121 @@ class _MyDrawerState extends State<MyDrawer> {
     });
   }
 
+  Future<void> checkVoiceStatus () async {
 
-  _launchURL() async {
+    final storage = new FlutterSecureStorage();
+    var voiceStatus = await storage.read(key: "voicestatus");
+
+    if(voiceStatus == "Hindi"){
+      setState(() {
+        voiceOnOff = false;
+        voiceEnglish = false;
+        voiceHindi = true;
+
+      });
+    }else if (voiceStatus == "English"){
+      setState(() {
+        voiceOnOff = false;
+        voiceEnglish = true;
+        voiceHindi = false;
+
+      });
+
+    }else {
+      setState(() {
+        voiceOnOff = true;
+        voiceEnglish = false;
+        voiceHindi = false;
+
+      });
+    }
+  }
+
+
+
+  Future<void> voiceOnOffFunction() async {
+
+    if(voiceOnOff == true){
+      setState(() {
+        tts.setLanguage('en');
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('voicestatus', "English");
+       /* flutterStorage.addNewItem("voicelang", "english");*/
+        var reusult = tts.speak("Voice Notification ON").toString();
+        voiceEnglish = true;
+        voiceOnOff = false;
+        voiceHindi = false;
+        print(reusult);
+
+        /*var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('voicestatus', "false");
+        voiceOnOff = false;
+        var reusult = tts.stop();
+        print(reusult);*/
+      });
+    }else if(voiceEnglish == true){
+      setState(() {
+        tts.setLanguage('hi-IN');
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('voicestatus', "Hindi");
+      /*  flutterStorage.addNewItem("voicelang", "Hindi");*/
+        var reusult = tts.speak("Voice Notification ON").toString();
+        voiceEnglish = false;
+        voiceHindi = true;
+        voiceOnOff = false;
+        print(reusult);
+      });
+    }else{
+      setState(() {
+        /*tts.setLanguage('en');*/
+        var flutterStorage = FlutterStorageHelper();
+        flutterStorage.addNewItem('voicestatus', "true");
+        voiceOnOff = true;
+        voiceHindi = false;
+        voiceEnglish = false;
+        var reusult = tts.stop();
+        print(reusult);
+      });
+    }
+
+  }
+
+
+
+
+  /*_launchURL() async {
     const url = 'https://test.vastwebindia.com/Home/privacy';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
       throw 'Could not launch $url';
     }
-  }
+  }*/
 
-  _launchURL1() async {
+  /*_launchURL1() async {
     const url = 'https://test.vastwebindia.com/Home/termsconditions';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
       throw 'Could not launch $url';
     }
-  }
+  }*/
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    checkVoiceStatus();
     refrcode();
     dpPhoto();
   }
+
+    /*@override
+    void didChangeAppLifecycleState(AppLifecycleState state) {
+      print('state = $state');
+      tts.speak("aasha digital india Private Limited");
+    }*/
+
 
   void refrcode()async{
 
@@ -171,6 +268,11 @@ class _MyDrawerState extends State<MyDrawer> {
   }
 
   bool fingeronoff = false;
+  bool voiceOnOff = true;
+  bool voiceHindi = false;
+  bool voiceEnglish = false;
+
+  final FlutterTts tts = FlutterTts();
 
   void dpPhoto()async{
     setState(() {
@@ -370,7 +472,7 @@ class _MyDrawerState extends State<MyDrawer> {
                                     ],
                                   ),
                                   Visibility(
-                                    visible: fingeronoff == true ? true : false,
+                                    visible: fingeronoff == true ? false : true,
                                     child: Expanded(
                                       child: Container(
                                         margin: EdgeInsets.only(left: 20),
@@ -403,6 +505,113 @@ class _MyDrawerState extends State<MyDrawer> {
                                       ),
                                     ),
                                   )
+
+
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Divider(height: 1,),
+                        Container(
+                          color: PrimaryColor.withOpacity(0.8),
+                          child: TextButton(
+                            onPressed:()async{
+                              voiceOnOffFunction();
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 8),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.settings_voice_sharp,color: Colors.white,),
+                                  SizedBox(width: 14,),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text("Voice Notification", overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 10),
+                                      ),
+                                      Text("Current Status", overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.left,style: TextStyle(color: Colors.white,fontSize: 10),
+                                      ),
+                                    ],
+                                  ),
+                                  Visibility(
+                                    visible: voiceOnOff,
+                                    child: Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 20),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topRight,
+                                              end: Alignment.bottomLeft,
+                                              colors: [
+                                                SecondaryColor,
+                                                SecondaryColor,
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(30),
+                                            border: Border.all(
+                                                color: Colors.white,
+                                                width: .5
+                                            )
+
+                                        ),
+                                        child: Text("OFF",style: TextStyle(color: Colors.white,fontSize: 12),textAlign: TextAlign.center,),
+                                      ),
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: voiceEnglish,
+                                    child: Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 20),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topRight,
+                                              end: Alignment.bottomLeft,
+                                              colors: [
+                                                Colors.red,
+                                                Colors.blue,
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(30),
+                                            border: Border.all(
+                                                color: Colors.white,
+                                                width: .5
+                                            )
+                                        ),
+                                        child: Text("English ON",style: TextStyle(color: Colors.white,fontSize: 12),textAlign: TextAlign.center,),
+                                      ),
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: voiceHindi,
+                                    child: Expanded(
+                                      child: Container(
+                                        margin: EdgeInsets.only(left: 20),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topRight,
+                                              end: Alignment.bottomLeft,
+                                              colors: [
+                                                Colors.red,
+                                                Colors.yellow,
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(30),
+                                            border: Border.all(
+                                                color: Colors.white,
+                                                width: .5
+                                            )
+                                        ),
+                                        child: Text("Hindi ON",style: TextStyle(color: Colors.white,fontSize: 12),textAlign: TextAlign.center,),
+                                      ),
+                                    ),
+                                  ),
 
 
                                 ],
@@ -452,7 +661,7 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-                        Divider(height: 1,),
+                       /* Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => BankHolidays()));
@@ -472,7 +681,7 @@ class _MyDrawerState extends State<MyDrawer> {
                               ],
                             ),
                           ),
-                        ),
+                        ),*/
                         Divider(height: 1,),
                         TextButton(
                           onPressed:(){
@@ -670,52 +879,54 @@ class _MyDrawerState extends State<MyDrawer> {
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height: 30,
-                          child: TextButton(
-                            onPressed:(){
-                              _launchURL();
-                            },
-                            child: Container(
-                              margin: EdgeInsets.only(left: 8),
-                              child: Row(
-                                children: [
-                                  SizedBox(width: 14,),
-                                  Expanded(
-                                    child: Text("Privacy Policy",
-                                      overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
-                                    ),
-                                  ),
-                                  Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
-                                ],
+                        DottedLine(
+                  direction: Axis.horizontal,
+                    lineLength: double.infinity,
+                    lineThickness: 1.0,
+                    dashLength: 4.0,
+                    dashColor: SecondaryColor,
+                    dashGradient: [SecondaryColor, SecondaryColor],
+                    dashRadius: 0.0,
+                    dashGapLength: 1.0,
+                    dashGapColor: Colors.transparent,
+                    dashGapGradient: [Colors.transparent, Colors.transparent],
+                    dashGapRadius: 0.0,
+                  ),
+                        Container(
+                          padding: EdgeInsets.all(5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.all(5),
+                                child: Text("Version - "+ "1.0.0",style: TextStyle(fontSize: 10),),
                               ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 30,
-                          child: TextButton(
-                            onPressed:(){
-                              _launchURL1();
-                            },
-                            child: Container(
-                              margin: EdgeInsets.only(left: 8),
-                              child: Row(
-                                children: [
-                                  SizedBox(width: 14,),
-                                  Expanded(
-                                    child: Text("Terms and Conditions",
-                                      overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 12),
-                                    ),
-                                  ),
-                                  Icon(Icons.keyboard_arrow_right,color: PrimaryColor,),
-                                ],
+                              GestureDetector(
+                                onTap: (){
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy(privacyButton: "false",privacyCheckBox: "false",)));
+                                },
+                                child: Container(
+                                  child: Text("Privacy Policy",
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 10),
+                                ),
+                                ),
                               ),
-                            ),
+                              GestureDetector(
+                                onTap: (){
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => TermConditions()));
+                                },
+                                child: Container(
+                                  child: Text("Terms & Conditions",
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 10),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
+                        )
                       ],
                     ),
                   ),

@@ -200,8 +200,10 @@ class _QrwithamntState extends State<Qrwithamnt> {
                       onPressed:()async{
 
                         int amnt = int.parse(amount.text);
+                        int minamount1 = int.parse(widget.minamnt);
+                        int maxammount1 = int.parse(widget.maxamnt);
 
-                        if(amount.text == "" || amnt <100 || amnt >500){
+                        if(amount.text == "" || amnt <minamount1 || amnt >maxammount1){
 
 
                           final snackBar2 = SnackBar(

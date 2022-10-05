@@ -13,8 +13,8 @@ import 'dashboard.dart';
 
 
 class pancardverf extends StatefulWidget {
-  final String aadharcard,pancard;
-  const pancardverf({Key key, this.aadharcard, this.pancard}) : super(key: key);
+  final String aadharcard,pancard,verifytype;
+  const pancardverf({Key key, this.aadharcard, this.pancard, this.verifytype}) : super(key: key);
 
   @override
   _pancardverfState createState() => _pancardverfState();
@@ -172,7 +172,7 @@ class _pancardverfState extends State<pancardverf> {
                 Column(
                   children: [
                     Visibility(
-                      visible: widget.aadharcard == "null" || widget.aadharcard == "" ? true: false,
+                      visible: widget.aadharcard == "null" || widget.aadharcard == "" || widget.aadharcard == "" ? false: true,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -253,25 +253,49 @@ class _pancardverfState extends State<pancardverf> {
                     ),
                   ),
                 ),
-                Container(
-                  padding: EdgeInsets.only(top: 20,left: 5),
-                  child: GestureDetector(
-                    onTap: (){
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(top: 20,left: 5),
+                      child: GestureDetector(
+                        onTap: (){
 
-                      final storage = new FlutterSecureStorage();
-                      storage.deleteAll();
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => LoginPage()),
-                      );
-                    },
-                    child: Row(
-                      children: [
-                        Icon(Icons.arrow_back,color: Colors.black,),
-                        Text("Logout",style: TextStyle(fontSize: 16),)
-                      ],
+                          final storage = new FlutterSecureStorage();
+                          storage.deleteAll();
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (context) => LoginPage()),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            Icon(Icons.arrow_back,color: Colors.black,),
+                            Text("Logout",style: TextStyle(fontSize: 16),)
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
+                    Visibility(
+                      visible: widget.verifytype == "aadhar" ? true:false,
+                      child: Container(
+                        padding: EdgeInsets.only(top: 20,right: 5),
+                        child: GestureDetector(
+                          onTap: (){
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(builder: (context) => pancardverf(aadharcard: widget.aadharcard,pancard: widget.pancard,verifytype: widget.verifytype,)));
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.arrow_back,color: Colors.black,),
+                              Text("Skip",style: TextStyle(fontSize: 16),)
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

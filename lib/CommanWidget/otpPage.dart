@@ -579,7 +579,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
         "IPAddress": ipadd,
         "Address": "No location get",
         "City": "No location get",
-        "PostalCode": "No location get",
+        "PostalCode": "Nogetloc",
         "InternetTYPE":netname
       });
       final http.Response response = await http.get(

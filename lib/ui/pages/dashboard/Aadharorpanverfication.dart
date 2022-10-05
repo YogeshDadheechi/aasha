@@ -8,13 +8,14 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/dashboard/pancardcheckver.dart';
 import 'package:myapp/ui/pages/login/login.dart';
 import 'dashboard.dart';
 
 
 class aadhrpanverify extends StatefulWidget {
-  final String aadharcard,pancard;
-  const aadhrpanverify({Key key, this.aadharcard, this.pancard}) : super(key: key);
+  final String aadharcard,pancard,verifytype;
+  const aadhrpanverify({Key key, this.aadharcard, this.pancard, this.verifytype}) : super(key: key);
 
   @override
   _aadhrpanverifyState createState() => _aadhrpanverifyState();
@@ -617,27 +618,52 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
                           ),
                         ),
                       ),
-                      Container(
-                        padding: EdgeInsets.only(top: 20,left: 5),
-                        child: GestureDetector(
-                          onTap: (){
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.only(top: 20,left: 5),
+                            child: GestureDetector(
+                              onTap: (){
 
-                            final storage = new FlutterSecureStorage();
-                            storage.deleteAll();
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(builder: (context) => LoginPage()),
-                            );
+                                final storage = new FlutterSecureStorage();
+                                storage.deleteAll();
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => LoginPage()),
+                                );
 
-                          },
-                          child: Row(
-                            children: [
-                              Icon(Icons.arrow_back,color: Colors.black,),
-                              Text("Logout",style: TextStyle(fontSize: 16),)
-                            ],
+                              },
+                              child: Row(
+                                children: [
+                                  Icon(Icons.arrow_back,color: Colors.black,),
+                                  Text("Logout",style: TextStyle(fontSize: 16),)
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
+                          Visibility(
+                            visible: widget.verifytype == "pan" ? true:false,
+                            child: Container(
+                              padding: EdgeInsets.only(top: 20,right: 5),
+                              child: GestureDetector(
+                                onTap: (){
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => pancardverf(aadharcard: widget.aadharcard,pancard: widget.pancard,verifytype: widget.verifytype,)));
+                                },
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.arrow_back,color: Colors.black,),
+                                    Text("Skip",style: TextStyle(fontSize: 16),)
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+
                     ],
                   ),
                   replacement: Column(

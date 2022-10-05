@@ -835,34 +835,36 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
                                     ),
                                     Row(
                                       children: [
-                                        Container(
-                                          height: 45,
-                                          color: Colors.transparent,
-                                          margin: EdgeInsets.all(10),
-                                          child: ElevatedButton(
-                                            clipBehavior: Clip.none,
-                                            autofocus: false,
-                                            style: ElevatedButton.styleFrom(
-                                                minimumSize: Size(0, 0),
-                                                elevation: 0,
-                                                shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(4)
+                                        Expanded(
+                                          child: Container(
+                                            height: 45,
+                                            color: Colors.transparent,
+                                            margin: EdgeInsets.all(10),
+                                            child: ElevatedButton(
+                                              clipBehavior: Clip.none,
+                                              autofocus: false,
+                                              style: ElevatedButton.styleFrom(
+                                                  minimumSize: Size(0, 0),
+                                                  elevation: 0,
+                                                  shape: RoundedRectangleBorder(
+                                                      borderRadius: BorderRadius.circular(4)
+                                                  ),
+                                                  side: BorderSide(
+                                                      width: 1,
+                                                      color: TextColor
+                                                  ),
+                                                  shadowColor: Colors.transparent,
+                                                  primary: Colors.transparent
+                                              ),
+                                              onPressed: retailerListdialog,
+                                              child: Container(
+                                                child: Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(retailerName,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),),
+                                                    SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
+                                                  ],
                                                 ),
-                                                side: BorderSide(
-                                                    width: 1,
-                                                    color: PrimaryColor
-                                                ),
-                                                shadowColor: Colors.transparent,
-                                                primary: Colors.transparent
-                                            ),
-                                            onPressed: retailerListdialog,
-                                            child: Container(
-                                              width: 320,
-                                              child: Row(
-                                                children: [
-                                                  Expanded(child: Text(retailerName,style: TextStyle(color: TextColor,fontWeight: FontWeight.normal,fontSize: 16),)),
-                                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: TextColor,),)
-                                                ],
                                               ),
                                             ),
                                           ),

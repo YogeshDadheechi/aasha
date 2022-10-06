@@ -67,7 +67,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   bool aeps2Visible = false;
 
-  Future<void> checkAepsOutlet() async {
+ /* Future<void> checkAepsOutlet() async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -119,7 +119,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     }
 
 
-  }
+  }*/
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -1206,7 +1206,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                        ),
                      ),
                    ),
-                   GestureDetector(
+                  /* GestureDetector(
                      onTap: (){
                        setState(() {
                          aepsType = "AEPSService2";
@@ -1246,7 +1246,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                          ],
                        ),
                      ),
-                   ),
+                   ),*/
                  ],
                ),
                 SizedBox(height: 2,),
@@ -1550,7 +1550,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 SizedBox(height: 10,),
 
-                Visibility(
+              /*  Visibility(
                   visible: aeps2Visible,
                   child: Container(
                       child: Column(
@@ -1623,7 +1623,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                       )
 
                   ),
-                )
+                )*/
 
               ],
             ),

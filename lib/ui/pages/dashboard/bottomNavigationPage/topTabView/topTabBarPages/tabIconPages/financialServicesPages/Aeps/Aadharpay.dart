@@ -67,7 +67,7 @@ class _AadharpayState extends State<Aadharpay> {
   var uniquid;
   bool aeps2Visible = false;
 
-  Future<void> checkAepsOutlet() async {
+  /*Future<void> checkAepsOutlet() async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -119,7 +119,7 @@ class _AadharpayState extends State<Aadharpay> {
     }
 
 
-  }
+  }*/
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -1937,7 +1937,7 @@ class _AadharpayState extends State<Aadharpay> {
                         ),
                       ),
                     ),
-                    GestureDetector(
+                  /*  GestureDetector(
                       onTap: (){
                         setState(() {
                           aepsType = "AEPSService2";
@@ -1977,7 +1977,7 @@ class _AadharpayState extends State<Aadharpay> {
                           ],
                         ),
                       ),
-                    ),
+                    ),*/
                   ],
                 ),
                 SizedBox(height: 2,),
@@ -2464,7 +2464,7 @@ class _AadharpayState extends State<Aadharpay> {
                   ),
                 ),
                 SizedBox(height: 10,),
-                Visibility(
+             /*   Visibility(
                   visible: aeps2Visible,
                   child: Container(
                     child: Column(
@@ -2537,7 +2537,7 @@ class _AadharpayState extends State<Aadharpay> {
                     )
 
                   ),
-                )
+                )*/
 
 
 

@@ -113,7 +113,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
   TextEditingController upiController = TextEditingController();
   String cashFreeType = "UPIAPP";
 
-  String cashFreeMob, cashFreeEmail,cashFreeRetailer, cashFreeFirm,cashFreeUrl,cashFreeXclient,cashFreeSecret, cashFreeOrderId;
+  String cashFreeMob, cashFreeEmail,cashFreeRetailer, cashFreeFirm,cashFreeUrl,cashFreeXclient,cashFreeSecret, cashFreeOrderId ,cashFreeMin, cashFreeMax;
 
   String dealerUpiStatus,dealerAmmount,dealerId;
 
@@ -219,6 +219,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
         setState(() {
           _isloading = false;
+          _isloading2 = false;
         });
 
         if(resp == "Success"){
@@ -374,7 +375,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
           }else if(typee == "UPI"){
 
-            //gatwaypay("UPI");
+            gatwaypay("UPI");
 
           }
 
@@ -392,8 +393,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
         }
-
-
 
       } else {
         throw Exception('Failed');
@@ -452,9 +451,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
-
-
-
     } else {
       throw Exception('Failed');
     }
@@ -490,11 +486,47 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      print(data);
-      setState(() {
-        selfupistatus = data["Status"];
-      });
+      var active = data["ActiveApi"];
+      var selfupistatus = data["Status"];
+      var payuMin =  data["Minqr"].toString();
+      var payuMax =  data["Maxqr"].toString();
 
+      if(selfupistatus == "Y"){
+        Upistatus();
+      }else{
+        if(active == "PAYU"){
+          double payuamount = double.parse(widget.amount);
+          double paymin = double.parse(payuMin);
+          double paymaxx = double.parse(payuMax);
+
+            if (payuamount >= paymin && payuamount <= paymaxx) {
+
+              payUFisrt();
+
+            } else {
+              final snackBar = SnackBar(
+                content: Text(
+                  'For UPI Amount Shold be between \u{20B9} ${payuMin} To \u{20B9} ${payuMax}  ',
+                  style: TextStyle(color: Colors.yellowAccent),),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+          }
+
+        }else if(active == "CFREE"){
+
+          cashfreeFisrt();
+
+        }else{
+          setState(() {
+            final snackBar2 = SnackBar(
+              backgroundColor: Colors.red[900],
+              content: Text("Not Active Self UPI" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            );
+            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+          });
+        }
+      }
 
     } else {
       throw Exception('Failed');
@@ -664,6 +696,13 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     });
   }
+  void payUFisrt(){
+    setState(() {
+      _isloading2 = true;
+      gatewaytype("UPI");
+
+    });
+  }
 
   Future<void> upitrncheck() async {
 
@@ -694,6 +733,11 @@ class _PaymentOptionsState extends State<PaymentOptions> {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
+
+      setState(() {
+        _isloading2 = false;
+      });
+
       statuss = data["ShowQR"];
       var msz = data["msg"];
 
@@ -925,34 +969,50 @@ class _PaymentOptionsState extends State<PaymentOptions> {
         cashFreeUrl = data["url"];
         cashFreeSecret = data["xsecretkey"];
         cashFreeXclient = data["xclientid"];
+        cashFreeMin = data["minmium"].toString();
+        cashFreeMax = data["maximium"].toString();
 
         setState(() {
           _isloading2 = false;
         });
 
+        double cashFreeam = double.parse(widget.amount);
+        double cashfreemin1 = double.parse(cashFreeMin);
+        double cashfreemaxx1 = double.parse(cashFreeMax);
 
-        if(resp == "Success"){
-          setState(() {
-            MainButtonVisible = false;
-            CashFreeUpiOptions = true;
-            if (cashFreeType == "UPIAPP") {
-              UpiGrid = true;
-            } else {
-              UpiGrid = false;
-            }
-          });
+        if(cashFreeam >= cashfreemin1 && cashFreeam <= cashfreemaxx1){
+
+          if(resp == "Success"){
+            setState(() {
+              MainButtonVisible = false;
+              CashFreeUpiOptions = true;
+              if (cashFreeType == "UPIAPP") {
+                UpiGrid = true;
+              } else {
+                UpiGrid = false;
+              }
+            });
+
+          }else{
+
+            final snackBar2 = SnackBar(
+              backgroundColor: Colors.red[900],
+              content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            );
+
+            ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+          }
+
 
         }else{
 
-          final snackBar2 = SnackBar(
-            backgroundColor: Colors.red[900],
-            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          final snackBar = SnackBar(
+            content: Text('For UPI Amount Shold be between \u{20B9} ${cashfreemin1} To \u{20B9} ${cashfreemaxx1}  ',style: TextStyle(color: Colors.yellowAccent),),
           );
-
-          ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+          ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
         }
-
 
 
       } else {
@@ -1341,7 +1401,6 @@ class _PaymentOptionsState extends State<PaymentOptions> {
     // TODO: implement initState
     super.initState();
     getCurrentLocation();
-    chkUpistatus();
     detailss();
     remProfile();
     GETupiApp();
@@ -2025,7 +2084,7 @@ class _PaymentOptionsState extends State<PaymentOptions> {
                                 check3? gatewaytype("DC"):
                                 check5? gatewaytype("WA"):
                                 check4? gatewaytype("NB"):
-                                check?  selfupistatus == "Y" ? Upistatus(): cashfreeFisrt():
+                                check?  chkUpistatus():
                                 check6?internationcard():
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => RequestToDistributor(
                                   distributeramount: widget.amount,

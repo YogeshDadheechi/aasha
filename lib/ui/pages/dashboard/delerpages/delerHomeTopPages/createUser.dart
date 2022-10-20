@@ -129,7 +129,7 @@ class _CreateUserState extends State<CreateUser> {
     statelist();
   }
 
-  Future<void> checkaadhar(String aadharnum) async {
+  Future<bool> checkaadhar(String aadharnum) async {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
@@ -155,37 +155,24 @@ class _CreateUserState extends State<CreateUser> {
 
       var data = json.decode(response.body);
       var status = data["status"];
+      setState(() {
+        _isloading = false;
+      });
 
       if(status == true){
-
-        Registeruser(nameController.text,firmController.text,mobileController.text,emailController.text,
-            panController.text,aadharController.text,gstController.text,_myState,_mydis,pincodeController.text,
-            "123456",addressController.text);
-
+        return true;
       }else{
-
-        setState(() {
-          _isloading = false;
-        });
-
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text("Invalid Aadhar Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+        return false;
 
       }
 
 
     } else {
-
-
-      throw Exception('Failed to load data from internet');
+      return false;
     }
   }
 
-  Future<void> checkpannumr(String pannum) async {
+  Future<bool> checkpannumr(String pannum) async {
 
 
     final storage = new FlutterSecureStorage();
@@ -211,28 +198,22 @@ class _CreateUserState extends State<CreateUser> {
       var data = json.decode(response.body);
       var status = data["status"];
 
+      setState(() {
+        _isloading = false;
+      });
+
       if(status == true){
 
-        checkaadhar(aadharController.text);
+        return true;
 
       }else{
 
-        setState(() {
-          _isloading = false;
-        });
-
-        final snackBar2 = SnackBar(
-          backgroundColor: Colors.red[900],
-          content: Text("Invalid Pan Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
+       return false;
       }
 
 
     } else {
-      throw Exception('Failed to load data from internet');
+      return false;
     }
   }
 
@@ -287,13 +268,14 @@ class _CreateUserState extends State<CreateUser> {
     print(response);
 
     if (response.statusCode == 200) {
-      _isloading = false;
+      setState(() {
+        _isloading = false;
+      });
       var dataa = json.decode(response.body);
       status = dataa["status"];
       msz = dataa["Message"];
 
       if(status == "Success"){
-        _isloading = false;
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.7),
           context: context,
@@ -329,7 +311,9 @@ class _CreateUserState extends State<CreateUser> {
       }
 
     } else {
-      _isloading = false;
+      setState(() {
+        _isloading = false;
+      });
       throw Exception('Failed');
     }
 
@@ -500,86 +484,110 @@ class _CreateUserState extends State<CreateUser> {
                                 backgroundColor:SecondaryColor ,
                                 shadowColor:Colors.transparent,
                               ),
-                              onPressed:(){
+                              onPressed:()async{
 
                                 int mobilenum = mobileController.text.length;
                                 int pancard =   panController.text.length;
                                 int aadhrcrd =  aadharController.text.length;
                                 int pincodeee =  pincodeController.text.length;
 
+                                var isaadhar = aadharController.text !="" && aadharController.text !=null;
+                                var ispan = panController.text !="" && panController.text !=null;
 
-                                if(nameController.text == ""){
+                                  if(nameController.text == ""){
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter User Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text("Enter User Name" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                }else if(firmController.text == ""){
+                                  }else if(firmController.text == ""){
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text(getTranslated(context, 'Enter Firm Name') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text(getTranslated(context, 'Enter Firm Name') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                }else if(mobilenum < 10){
+                                  }else if(mobilenum < 10){
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Your Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text("Enter Your Valid Mobile Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                }else if(pancard < 10){
+                                  }else if(pincodeee < 4){
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Valid Pancard Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text("Enter Valid Pincode Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                }else if(aadhrcrd < 12){
+                                  }else if(addressController.text == ""){
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Valid Aadhar Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    final snackBar2 = SnackBar(
+                                      backgroundColor: Colors.red[900],
+                                      content: Text("Enter Your Address" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                    );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                }else if(pincodeee < 4){
+                                  }else {
+                                    setState(() {
+                                      _isloading = true;
+                                    });
+                                    bool pancurret = true;
+                                    bool aadharcurrect = true;
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Valid Pincode Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                    if (!isaadhar && !ispan) {
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+                                    } else if (isaadhar && ispan) {
+                                       pancurret = await checkpannumr(
+                                          panController.text);
+                                       aadharcurrect = await checkaadhar(
+                                          aadharController.text);
+                                    } else {
+                                      if (isaadhar) {
+                                         aadharcurrect = await checkaadhar(
+                                            aadharController.text);
+                                      }
+                                      else {
+                                         pancurret = await checkpannumr(
+                                            panController.text);
+                                      }
+                                    }
 
-                                }else if(addressController.text == ""){
+                                    if (aadharcurrect && pancurret) {
+                                      Registeruser(nameController.text, firmController.text, mobileController.text, emailController.text,
+                                          panController.text, aadharController.text, gstController.text,
+                                          _myState, _mydis, pincodeController.text, "123456", addressController.text);
+                                    }
+                                    else {
+                                      if(!pancurret) {
+                                        final snackBar2 = SnackBar(
+                                           backgroundColor: Colors.red[900],
+                                          content: Text("Invalid Pan Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                            );
+                                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                  final snackBar2 = SnackBar(
-                                    backgroundColor: Colors.red[900],
-                                    content: Text("Enter Your Address" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                                  );
+                                      }
+                                      else {
+                                        final snackBar2 = SnackBar(
+                                          backgroundColor: Colors.red[900],
+                                          content: Text("Invalid Aadhar Card Number" + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                                        );
+                                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
-                                  ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-                                }else {
-
-                                  setState(() {
-                                    _isloading = true;
-                                  });
-
-                                  checkpannumr(panController.text);
-
-                                }
+                                      }
+                                    }
+                                  }
 
                               },
                               child: _isloading ? Center(child: SizedBox(height: 20, child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),

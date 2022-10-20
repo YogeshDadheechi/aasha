@@ -85,8 +85,7 @@ class _DealerTabState extends State<DealerTab> {
                       children: [
 
                         Container(
-                          child: Text(
-                            getTranslated(context, 'Recent Transaction'),
+                          child: Text("Recent Transaction",
                             style: TextStyle(
                               color: TextColor,
                                 fontSize: 18,

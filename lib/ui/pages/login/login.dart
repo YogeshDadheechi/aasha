@@ -157,7 +157,14 @@ class _State extends State<LoginPage> {
 
 
     } else {
-      throw Exception('Service Failed');
+      setState(() {
+        _isloading = false;
+      });
+      final serviceError = SnackBar(
+        backgroundColor: Colors.red[900],
+        content: Text("Internal Server Error 500 !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+      );
+      ScaffoldMessenger.of(context).showSnackBar(serviceError);
     }
   }
 

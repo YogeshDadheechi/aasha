@@ -4,6 +4,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/HomePage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/OtherLinks.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/addMoney.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/retailerDayBook.dart';
@@ -751,8 +752,7 @@ class _AccountState extends State<Account> {
                             SizedBox(
                               height: 5,
                             ),
-                            Text(
-                              getTranslated(context, 'Rewards'),
+                            Text("Other Links",
                               style: style,
                               textAlign: TextAlign.center,
                             ),
@@ -778,13 +778,13 @@ class _AccountState extends State<Account> {
                   check8? Navigator.push(context, MaterialPageRoute(builder: (_) => ManageAccounts())):
                   check9? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerPurchaseOrderReport())):
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerDisputList())):
-                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
+                  check11? Navigator.push(context, MaterialPageRoute(builder: (_) => OtherLinkPage())):
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => RetailerDayBook())
                   );
                 },
-                btnText: check11 ? getTranslated(context, 'Rewards') : check1 ? getTranslated(context, 'Day Ledger') : check2 ? getTranslated(context, 'Day Earning') : check3 ? getTranslated(context, 'Added Money') : check4 ? getTranslated(context, 'Fund Receive Report') : check5 ? getTranslated(context, 'R To R Report') : check6 ? getTranslated(context, 'R to R Fund transfer') : check7 ? getTranslated(context, 'Operator Commission') : check8 ? getTranslated(context, 'Manage Bank Account')  : check9 ? getTranslated(context, 'Purchase order Report') : check10 ? getTranslated(context, 'Dispute Report')  :getTranslated(context, 'Day Book'),
+                btnText: check11 ? "Other Links" : check1 ? getTranslated(context, 'Day Ledger') : check2 ? getTranslated(context, 'Day Earning') : check3 ? getTranslated(context, 'Added Money') : check4 ? getTranslated(context, 'Fund Receive Report') : check5 ? getTranslated(context, 'R To R Report') : check6 ? getTranslated(context, 'R to R Fund transfer') : check7 ? getTranslated(context, 'Operator Commission') : check8 ? getTranslated(context, 'Manage Bank Account')  : check9 ? getTranslated(context, 'Purchase order Report') : check10 ? getTranslated(context, 'Dispute Report')  :getTranslated(context, 'Day Book'),
                 color: SecondaryColor,
               ),
             ),

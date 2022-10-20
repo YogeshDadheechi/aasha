@@ -63,6 +63,9 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   DateTime selectedDate = DateTime.now();
   DateTime selectedDate2 = DateTime.now();
 
+
+  var currentdate = DateTime.now();
+
   TextEditingController _rechanumber = TextEditingController();
 
 
@@ -78,6 +81,8 @@ class _ImpshistorypageState extends State<Impshistorypage> {
   bool onTap15 = false;
   String transidmore;
   List dataMore = [];
+
+  DateTime currentTime = DateTime.now();
 
   Future<void> moreDetailsCheck(String moreOne) async {
     final storage = new FlutterSecureStorage();
@@ -685,8 +690,6 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     }
   }
 
-
-
   Future<void> checksendernumber(String number) async {
 
     final storage = new FlutterSecureStorage();
@@ -859,8 +862,6 @@ class _ImpshistorypageState extends State<Impshistorypage> {
       throw Exception('Failed');
     }
   }
-
-
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime picked = await showDatePicker(
@@ -1397,7 +1398,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                         borderRadius: BorderRadius.circular(5)
                                     ),
                                     child: Center(
-                                        child: items2[index]["Status"] == "SUCCESS" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items2[index]["Status"] == "Pending" ? Text("Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g ",style: TextStyle(fontSize: 8,color: Colors.white)): items2[index]["Status"] == "FAILED" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text("T r a n s a c t i o n    A m o u n t    S u c c e s s f u l l y    R e f u n d e d",style: TextStyle(fontSize: 8,color: Colors.white),)),
+                                        child: items2[index]["Status"] == "SUCCESS" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items2[index]["Status"] =="Pending" ? Text(currentdate.difference(DateTime.parse(items[index]["M_Date"])).inMinutes  <= 2 ?"Y o u r   T r a n s a c t i o n   i n  P r o c e s s ":"Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g",style: TextStyle(fontSize: 8,color: Colors.white)): items2[index]["Status"] == "FAILED" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text("T r a n s a c t i o n    A m o u n t    S u c c e s s f u l l y    R e f u n d e d",style: TextStyle(fontSize: 8,color: Colors.white),)),
                                   ),
                                   SizedBox(
                                     height: 3,
@@ -1692,7 +1693,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                   String rempre = items[index]["REM_Remain_Pre"].toString();
                                                   String rempost = items[index]["REM_Remain_Post"].toString();
                                                   String remname = items[index]["RetailerName"].toString();
-                                                  String charge = items[index]["Income"].toString();
+                                                  String charge = items[index]["charge"].toString();
+                                                  String pemail = items[index]["Email"].toString();
+                                                  String pmobile = items[index]["Mobile"].toString();
+                                                  String pfirm = items[index]["Frmname"].toString();
+
 
                                                   Navigator.push(
                                                       context,
@@ -1700,7 +1705,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                           builder: (context) => PrintImpsdata(Number: number,status: status,
                                                             date: date,trnsid: trnsid,amount: amount,txntype: txntype,
                                                             accno: accnum,ifsc: ifscc,bnkname: bnkname,Rempre: rempre,
-                                                            Rempost: rempost,Remname: remname,Charge: charge,)));
+                                                            Rempost: rempost,Remname: remname,Charge: charge,firm: pfirm,email: pemail,mobile: pmobile,)));
                                                 },
                                                 child: Row(
                                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -2432,7 +2437,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                           borderRadius: BorderRadius.circular(5)
                                                       ),
                                                       child: Center(
-                                                          child: items[index]["Status"] == "SUCCESS" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items[index]["Status"] == "Pending" ? Text("Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g ",style: TextStyle(fontSize: 8,color: Colors.white)): items[index]["Status"] == "FAILED" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text("T r a n s a c t i o n    A m o u n t    S u c c e s s f u l l y    R e f u n d e d",style: TextStyle(fontSize: 8,color: Colors.white),)),
+                                                          child: items[index]["Status"] == "SUCCESS" ? Text("T r a n s a c t i o n     A m o u n t    P a i d    S u c c e s s f u l l y",style: TextStyle(fontSize: 8,color: Colors.white)) : items[index]["Status"] == "Pending" ? Text(currentdate.difference(DateTime.parse(items[index]["M_Date"])).inMinutes  <= 2 ?"Y o u r   T r a n s a c t i o n   i n   P r o c e s s ":"Y o u r   T r a n s a c t i o n   i n  Q u e u e   o r   P e n d i n g",style: TextStyle(fontSize: 8,color: Colors.white)): items[index]["Status"] == "FAILED" ? Text("Y  o  u r    T r a n s a c t i o n    i  s    F  a  i  l  e  d ",style: TextStyle(fontSize: 8,color: Colors.white)) :Text("T r a n s a c t i o n    A m o u n t    S u c c e s s f u l l y    R e f u n d e d",style: TextStyle(fontSize: 8,color: Colors.white),)),
                                                     ),
                                                   ],
                                                 ),
@@ -2836,7 +2841,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                             String rempre = items[index]["REM_Remain_Pre"].toString();
                                                             String rempost = items[index]["REM_Remain_Post"].toString();
                                                             String remname = items[index]["RetailerName"].toString();
-                                                            String charge = items[index]["Income"].toString();
+                                                            String charge = items[index]["charge"].toString();
+                                                            String pemail = items[index]["Email"].toString();
+                                                            String pmobile = items[index]["Mobile"].toString();
+                                                            String pfirm = items[index]["Frmname"].toString();
+
 
                                                             Navigator.push(
                                                                 context,
@@ -2844,7 +2853,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
                                                                     builder: (context) => PrintImpsdata(Number: number,status: status,
                                                                       date: date,trnsid: trnsid,amount: amount,txntype: txntype,
                                                                       accno: accnum,ifsc: ifscc,bnkname: bnkname,Rempre: rempre,
-                                                                      Rempost: rempost,Remname: remname,Charge: charge,)));
+                                                                      Rempost: rempost,Remname: remname,Charge: charge,firm: pfirm,mobile: pmobile,email: pemail,)));
                                                           },
                                                           child: Column(
                                                             children: [

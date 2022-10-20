@@ -68,7 +68,7 @@ class _AepsmainState extends State<Aepsmain> {
   bool aeps2Visible = false;
   String fTypee2;
 
- /* Future<void> checkAepsOutlet() async {
+  /*Future<void> checkAepsOutlet() async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
@@ -1878,7 +1878,7 @@ class _AepsmainState extends State<Aepsmain> {
                         ),
                       ),
                     ),
-                 /*   GestureDetector(
+                   /* GestureDetector(
                       onTap: (){
                         setState(() {
                           aepsType = "AEPSService2";
@@ -2264,7 +2264,7 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 SizedBox(height: 10,),
-              /*  Visibility(
+             /*   Visibility(
                   visible: aeps2Visible,
                   child: Container(
                       child: Column(

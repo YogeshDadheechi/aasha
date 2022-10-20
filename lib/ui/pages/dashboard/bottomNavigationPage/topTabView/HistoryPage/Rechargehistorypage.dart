@@ -980,11 +980,15 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                       String number = items2[index]["Recharge_number"].toString();
                                                       String trnsid = items2[index]["Idno"].toString();
                                                       String optid = items2[index]["Operatorid"].toString();
+                                                     /* String pfirm = items2[index]["frm_name"].toString();
+                                                      String pemail = items2[index]["Email"].toString();
+                                                      String pmobile = items2[index]["Mobile"].toString();*/
 
                                                       Navigator.push(
                                                           context,
                                                           MaterialPageRoute(
-                                                              builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,)));
+                                                              builder: (context) => Printdata(Number: number,operator: optar,status: status,date: date,trnsid: trnsid,amount: amount,optid: optid,
+                                                             )));
                                                     },
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.center,

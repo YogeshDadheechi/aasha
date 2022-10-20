@@ -380,7 +380,6 @@ class _ProfileState extends State<Profile> {
 
 
     setState(() {
-
       dialogName = "Upload aadhar Back Pic";
       uploadAadhardialog();
 
@@ -434,9 +433,9 @@ class _ProfileState extends State<Profile> {
 
     setState(() {
 
-
       uploadAadhar(aadharFront,aadharBack,userid1,roll1);
       Navigator.of(context).pop();
+
 
 
     });
@@ -1180,6 +1179,7 @@ class _ProfileState extends State<Profile> {
                               }else{
 
                                 _pickImageFromGallery();
+                                Navigator.pop(context);
                               }
 
                             });
@@ -1222,6 +1222,7 @@ class _ProfileState extends State<Profile> {
                               }else{
 
                                 _pickImageFromCamera();
+                                Navigator.pop(context);
                               }
 
 

@@ -38,7 +38,7 @@ class _permissionsState extends State<permissions> {
   }
 
   _launchURL1() async {
-    const url = 'https://test.vastwebindia.com/Home/DownloadAPK';
+    const url = 'http://test.vastwebindia.com/Home/DownloadAPK';
     if (await canLaunch(url)) {
       await launch(url);
     } else {

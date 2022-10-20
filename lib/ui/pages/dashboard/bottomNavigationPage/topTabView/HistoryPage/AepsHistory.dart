@@ -964,6 +964,9 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                 /*String rempre = items[index]["REM_Remain_Pre"].toString();*/
                                                 String currentrem = items[index]["current_remain"].toString();
                                                 String remname = items[index]["RetailerName"].toString();
+                                                String pfirm = items[index]["Frmname"].toString();
+                                                String pemail = items[index]["Email"].toString();
+                                                String pmobile = items[index]["Mobile"].toString();
 
                                                 Navigator.push(
                                                     context,
@@ -971,7 +974,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                                                         builder: (context) => Printaepsdata(Number: number,status: status,
                                                           date: date,trnsid: trnsid,amount: amount,txntype: txntype,
                                                           accno: accnum,aadharnum: aadhar,bnkname: bnkname,Remname: remname,
-                                                          Currentrem: currentrem,)));
+                                                          Currentrem: currentrem,firm: pfirm,email: pemail,mobile: pmobile,)));
 
                                               },
                                               child: Column(

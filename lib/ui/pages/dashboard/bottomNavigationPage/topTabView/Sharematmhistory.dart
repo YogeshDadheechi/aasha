@@ -1,16 +1,21 @@
 // ignore_for_file: public_member_api_docs
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:http/http.dart' as http;
 
 
 
 class Printmatmdata extends StatefulWidget {
-  const Printmatmdata({Key key, this.amount, this.status, this.txntype, this.trnsid, this.date, this.accno, this.cardnum, this.paymode}) : super(key: key);
+  const Printmatmdata({Key key, this.amount, this.status, this.txntype, this.trnsid, this.date, this.accno, this.cardnum, this.paymode, this.firm, this.email, this.mobile}) : super(key: key);
   final String amount;
   final String status;
   final String txntype;
@@ -19,6 +24,9 @@ class Printmatmdata extends StatefulWidget {
   final String accno;
   final String cardnum;
   final String paymode;
+  final String firm;
+  final String email;
+  final String mobile;
 
 
 
@@ -28,7 +36,87 @@ class Printmatmdata extends StatefulWidget {
 
 class _PrintmatmdataState extends State<Printmatmdata> {
 
+  @override
+  void initState(){
+    super.initState();
+    slipStatus();
+  }
 
+  String impsConvience, impsEmail,impsMobile,impsCustomer,impsWeb;
+  String admincustomer, adminweb;
+  bool isConvience = true;
+  bool isMobile = true;
+  bool isEmail = true;
+  bool isCustomer = true;
+  bool isWeb = true;
+  String RetailerEmail, RetailerMobile, RetailerFirm;
+
+  Future<void> slipStatus ()async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url =  Uri.http("api.vastwebindia.com", "Common/api/data/HideShowrechargeSlip");
+    final Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.greenAccent,
+          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if(response.statusCode == 200){
+      var data =   json.decode(response.body);
+      var nicklist = data["Hide_showslip_Slip"];
+      var adminlist = data["adminlist"];
+      impsConvience = nicklist[0]["status"].toString();
+      impsMobile = nicklist[1]["status"].toString();
+      impsEmail = nicklist[2]["status"].toString();
+      impsCustomer = nicklist[3]["status"].toString();
+      impsWeb = nicklist[4]["status"].toString();
+      adminweb = adminlist[0]["WebsiteUrl"].toString();
+      admincustomer = adminlist[0]["mobile1"].toString();
+      RetailerEmail = data["retailer_Email"].toString();
+      RetailerMobile = data["retailer_mobile"].toString();
+      RetailerFirm = data["retailer_frmname"].toString();
+
+      if(impsConvience == "Y"){
+        setState(() {
+          isConvience = false;
+        });
+      }else if(impsEmail == "Y"){
+        setState(() {
+          isEmail = false;
+        });
+      }else if (impsMobile == "Y"){
+        setState(() {
+          isMobile = false;
+        });
+      }else if(impsCustomer == "Y"){
+        setState(() {
+          isCustomer = false;
+        });
+      } else if (impsWeb == "Y"){
+        setState(() {
+          isWeb = false;
+        });
+      }else{
+
+      }
+
+    }
+
+
+  }
 
 
 
@@ -66,7 +154,7 @@ class _PrintmatmdataState extends State<Printmatmdata> {
               pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
-                  height: 10
+                  height: 5
               ),
 
               pw.Container(
@@ -76,11 +164,11 @@ class _PrintmatmdataState extends State<Printmatmdata> {
 
                         pw.Center(
                             child: pw.Container(
-                                child: pw.Text("M-ATM HISTORY",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 30))
+                                child: pw.Text("M-ATM HISTORY",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20))
                             )
                         ),
                         pw.SizedBox(
-                            height: 10
+                            height: 5
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -98,10 +186,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               ]
                           ),
                         ),
-
-                        pw.SizedBox(
-                            height: 10
-                        ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(
@@ -114,12 +198,11 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               children: [
 
                                 pw.Text("Bank RRN: ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
-                                pw.Text(widget.accno,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Expanded(
+                                  child: pw.Text(widget.accno,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                )
                               ]
                           ),
-                        ),
-                        pw.SizedBox(
-                            height: 10
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -137,10 +220,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               ]
                           ),
                         ),
-
-                        pw.SizedBox(
-                            height: 10
-                        ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(
@@ -157,9 +236,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               ]
                           ),
                         ),
-                        pw.SizedBox(
-                            height: 10
-                        ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(
@@ -175,9 +251,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                                 pw.Text(widget.amount,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
                               ]
                           ),
-                        ),
-                        pw.SizedBox(
-                            height: 10
                         ),
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
@@ -197,11 +270,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               ]
                           ),
                         ),
-
-                        pw.SizedBox(
-                            height: 10
-                        ),
-
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(
@@ -218,12 +286,6 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               ]
                           ),
                         ),
-
-
-                        pw.SizedBox(
-                            height: 10
-                        ),
-
                         pw.Container(
                           padding: pw.EdgeInsets.all(5),
                           decoration: pw.BoxDecoration(
@@ -235,8 +297,106 @@ class _PrintmatmdataState extends State<Printmatmdata> {
                               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                               children: [
 
-                                pw.Text("Date : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text("Transaction Date : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
                                 pw.Text(widget.date,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Row(
+                              mainAxisAlignment: pw.MainAxisAlignment.center,
+                              children: [
+                                pw.Text("Retail Partner Information  : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                              ]
+                          ),
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          decoration: pw.BoxDecoration(
+                              border: pw.Border.all(
+                                  width: 2
+                              )
+                          ),
+                          child:  pw.Column(
+                              children: [
+                                pw.Row(
+                                    mainAxisAlignment: pw.MainAxisAlignment.start,
+                                    children: [
+                                      pw.Text("Firm Name : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                      pw.Text(RetailerFirm,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                    ]
+                                ),
+                                pw.Row(
+                                    children: [
+                                      if(isEmail)
+                                        pw.Expanded(
+                                            child: pw.Container(
+                                              child: pw.Row(
+                                                  mainAxisAlignment: pw.MainAxisAlignment.start,
+                                                  children: [
+                                                    pw.Text("Email : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                                    pw.Text(RetailerEmail,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                                  ]
+                                              ),
+                                            )
+                                        )
+                                    ]
+                                ),
+                                pw.Row(
+                                    children: [
+                                      if(isMobile)
+                                        pw.Expanded(
+                                            child:  pw.Container(
+                                                child: pw.Row(
+                                                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                                                    children: [
+                                                      pw.Text("Mobile No. : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                                      pw.Text(RetailerMobile,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                                    ]
+                                                )
+                                            )
+                                        )
+                                    ]
+                                )
+
+                              ]
+                          ),
+                        ),
+                        pw.Container(
+                          padding: pw.EdgeInsets.all(5),
+                          child:  pw.Column(
+                              children: [
+                                pw.Row(
+                                    children: [
+                                      if(isCustomer)
+                                        pw.Row(
+                                            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              pw.Text("Customer care : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                              pw.Text(admincustomer.toString(),style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                            ]
+                                        ),
+                                    ]
+                                ),
+                                pw.Row(
+                                    children: [
+                                      if(isWeb)
+                                        pw.Row(
+                                            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              pw.Text("Website : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                              pw.Text(adminweb,style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                            ]
+                                        ),
+                                    ]
+                                )
+
                               ]
                           ),
                         ),

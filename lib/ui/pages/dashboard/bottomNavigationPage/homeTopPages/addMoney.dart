@@ -13,6 +13,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/Doatedborder.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/paymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../dashboard.dart';
@@ -129,6 +130,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
   double upicharge1, upinet1;
   var upi1;
   double upinet2;
+  String chargePresent,chargerupee;
 
   bool ccsts = true;
   bool dcsts = true;
@@ -229,12 +231,54 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
   }
 
+  Future<void> showselfUpiCharge() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+
+    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    final http.Response response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+      setState(() {
+
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(getTranslated(context, 'Data Not Found') + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      chargePresent = data["Charge %"].toString();
+      chargerupee = data["Min Charge Rs"].toString();
+      print(data);
+
+
+    } else {
+      throw Exception('Failed');
+    }
+  }
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     userdetails();
     showcharges();
+    showselfUpiCharge();
   }
 
   Future<void> paymentgatewaycharge(String ammount2) async {
@@ -482,8 +526,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                       SizedBox(
                         height: 5,),
                       ChargeInfoText(
-                        text:upistatus == true ? "UPI (VPA)" : "UPI (Self)",
-                        text3:getwayupi == null ? DoteLoader():Text("% "+getwayupi.toString()),
+                        text:upistatus == true ? " Self UPI (Gateway)" : "UPI (Self)",
+                        text3:getwayupi == null ? DoteLoader():Text("% " + getwayupi.toString()),
                       ),
                       SizedBox(
                         height: 3,),
@@ -492,11 +536,11 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                         height: 1,
                         child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
                       ),
-                     /* SizedBox(
+                      SizedBox(
                         height: 3,),
                       ChargeInfoText(
-                        text:"UPI (QR Code)",
-                        text3:upi == null ? DoteLoader():Text("% "+upi.toString()),
+                        text:"UPI Charge in (%)",
+                        text3:chargePresent == null ? DoteLoader():Text("% "+chargePresent.toString()),
                       ),
                       SizedBox(
                         height: 3,),
@@ -504,7 +548,20 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                         width: MediaQuery.of(context).size.width,
                         height: 1,
                         child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
-                      ),*/
+                      ),
+                      SizedBox(
+                        height: 3,),
+                      ChargeInfoText(
+                        text:"UPI Charge in \u{20B9}",
+                        text3:chargerupee == null ? DoteLoader():Text("\u{20B9} " + chargerupee.toString()),
+                      ),
+                      SizedBox(
+                        height: 3,),
+                      Container(
+                        width: MediaQuery.of(context).size.width,
+                        height: 1,
+                        child: DashedRect(color:SecondaryColor.withOpacity(0.1), strokeWidth: 2.0, gap: 3.0,),
+                      ),
                       Visibility(
                           visible: ccsts,
                           child: Column(

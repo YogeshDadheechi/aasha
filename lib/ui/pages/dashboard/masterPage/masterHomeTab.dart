@@ -38,8 +38,7 @@ class _MasterHomTabState extends State<MasterHomTab> {
                     children: [
 
                       Container(
-                        child: Text(
-                          getTranslated(context, 'Recent Transaction'),
+                        child: Text("Recent Transaction",
                           style: TextStyle(
                               color: TextColor,
                               fontSize: 18,
@@ -55,12 +54,7 @@ class _MasterHomTabState extends State<MasterHomTab> {
 
 
           Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _widgetOptions.elementAt(selectedIndex),
-              ],
-            ),
+            child: _widgetOptions.elementAt(selectedIndex),
           )
         ],
       ),

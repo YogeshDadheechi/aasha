@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'dart:developer';
 
@@ -23,6 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 import 'mobileRecharge.dart';
 
@@ -80,7 +82,7 @@ class EducationState extends State<EducationPage> {
   String accnumhint2 = "Agency Code";
   String disid,stateid;
   String Educationoptcode,duedate,rechargeamnt,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid, lat, imei,long, city, address, postcode,status;
 
 
 
@@ -88,7 +90,7 @@ class EducationState extends State<EducationPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/EducationStatelist");
+    var url1 = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/EducationStatelist");
     final http.Response response = await http.get(
       url1,
       headers: {
@@ -106,8 +108,12 @@ class EducationState extends State<EducationPage> {
       setState(() {
         statelistt = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -115,7 +121,7 @@ class EducationState extends State<EducationPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/EducationCitybasedstate", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/EducationCitybasedstate", {
       "stateids": id,
     });
     final http.Response response = await http.get(
@@ -137,8 +143,12 @@ class EducationState extends State<EducationPage> {
       });
 
       citydialog();
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -150,7 +160,7 @@ class EducationState extends State<EducationPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/GetALLEduInsitutelist", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/GetALLEduInsitutelist", {
       "stateid": state,
       "cityid": dist,
 
@@ -177,10 +187,12 @@ class EducationState extends State<EducationPage> {
       });
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -198,7 +210,7 @@ class EducationState extends State<EducationPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -209,7 +221,7 @@ class EducationState extends State<EducationPage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -298,7 +310,7 @@ class EducationState extends State<EducationPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -378,7 +390,7 @@ class EducationState extends State<EducationPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -1478,6 +1490,8 @@ class EducationState extends State<EducationPage> {
 
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;
+                        imei = androidDeviceInfo.androidId;
+
 
                         lat = prefs.getString('lat2');
                         long = prefs.getString('long2');

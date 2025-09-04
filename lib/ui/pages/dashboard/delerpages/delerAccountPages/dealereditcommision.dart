@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../login/login.dart';
 
 class Dealereditcommisonslab extends StatefulWidget {
   const Dealereditcommisonslab({Key key}) : super(key: key);
@@ -39,7 +42,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
     var a = await storage.read(key: "accessToken");
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_common_commision");
+    new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_common_commision");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -63,7 +66,11 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
         optlistitem;
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -167,7 +174,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_common_commision_update");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_common_commision_update");
 
     Map map = {
       "common": dataitem,
@@ -216,7 +223,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":"null",
       "ddlUserId":"null",
@@ -265,7 +272,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":dealerid,
       "ddlUserId":"null",
@@ -320,7 +327,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
     var role = await storage.read(key: "role");
     //var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":"null",
       "ddlUserId":"null",
@@ -381,7 +388,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
     var role = await storage.read(key: "role");
     //var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":userid,
       "ddlUserId":"null",
@@ -445,7 +452,7 @@ class _DealereditcommisonslabState extends State<Dealereditcommisonslab> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {

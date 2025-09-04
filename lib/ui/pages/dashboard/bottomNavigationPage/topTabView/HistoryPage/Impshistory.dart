@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:typed_data';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -12,6 +13,7 @@ import 'dart:convert';
 
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Shareimpshistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/numberRegister.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/payDmt.dart';
@@ -19,6 +21,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+
+import '../../../../login/login.dart';
 
 
 class Impshistorypage extends StatefulWidget {
@@ -90,7 +94,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Retailer/api/data/Dmt_more_detail",{
+        "api.ganeshpay.in", "/Retailer/api/data/Dmt_more_detail",{
           "trans_id":"1234",
     });
 
@@ -364,6 +368,12 @@ class _ImpshistorypageState extends State<Impshistorypage> {
 
       }
 
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -372,7 +382,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     var token = await storage.read(key: "accessToken");
     final prefs = await SharedPreferences.getInstance();
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Dmt_more_Statuschk",{
+    var url1 = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Dmt_more_Statuschk",{
       "trans_id":moreOne2,
     });
 
@@ -432,6 +442,12 @@ class _ImpshistorypageState extends State<Impshistorypage> {
 
 
 
+    }else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -441,7 +457,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Retailer/api/data/Dmt_status_check_all");
+        "api.ganeshpay.in", "/Retailer/api/data/Dmt_status_check_all");
 
     final http.Response response = await http.get(
       url1,
@@ -465,6 +481,12 @@ class _ImpshistorypageState extends State<Impshistorypage> {
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Impshistorypage()));
       });
 
+    }else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -474,7 +496,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     var token = await storage.read(key: "accessToken");
     final prefs = await SharedPreferences.getInstance();
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -562,7 +584,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
           ),);
       }
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -575,7 +601,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -641,7 +667,11 @@ class _ImpshistorypageState extends State<Impshistorypage> {
 
         Navigator.pop(context);
       }
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -653,7 +683,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/data/imps_Generate_Unique_ID");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -696,7 +726,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     var token = await storage.read(key: "accessToken");
     final prefs = await SharedPreferences.getInstance();
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -778,7 +808,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/AddNewRecipient", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/AddNewRecipient", {
       "Name": name,
       "AccountNo": accno,
       "IFSC":ifsc,
@@ -978,7 +1008,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneIMPSReport", {
+      new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneIMPSReport", {
         "pageindex": pgrind,
         "pagesize": "500",
         "role": role,
@@ -1074,7 +1104,7 @@ class _ImpshistorypageState extends State<Impshistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneIMPSReport", {
+      new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneIMPSReport", {
         "pageindex": "1",
         "pagesize": "500",
         "role": "Retailer",

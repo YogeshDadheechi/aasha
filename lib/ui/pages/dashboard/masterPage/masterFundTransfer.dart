@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,8 @@ import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart'as encrypt;
+
+import '../../login/login.dart';
 
 class MasterFundTransfer extends StatefulWidget {
   const MasterFundTransfer({Key key}) : super(key: key);
@@ -455,7 +458,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/ShowMasterBankList");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/ShowMasterBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -494,7 +497,11 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -510,7 +517,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/FundTransfer");
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/FundTransfer");
 
     Map map = {
       "hdMDDLM": userId2,
@@ -605,11 +612,13 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
           },
         );
       }
-    } else {
-
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -825,7 +834,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/distibutorlist",{
       "masterid" :master,
     });
     final http.Response response = await http.get(
@@ -859,10 +868,13 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
 
   }
 
@@ -873,7 +885,7 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/MD_to_DLM_Generate_Unique_ID");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/MD_to_DLM_Generate_Unique_ID");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -907,7 +919,11 @@ class _MasterFundTransferState extends State<MasterFundTransfer> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

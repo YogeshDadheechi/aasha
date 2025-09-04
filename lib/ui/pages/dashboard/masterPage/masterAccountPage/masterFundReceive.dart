@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import '../../../login/login.dart';
 import '../../dashboard.dart';
 import 'package:http/http.dart'as http;
 
@@ -153,7 +155,7 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/master/BalanceReceive",{
+    new Uri.http("api.ganeshpay.in", "/api/master/BalanceReceive",{
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
     });
@@ -188,7 +190,11 @@ class _MasterFundReceiveState extends State<MasterFundReceive> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

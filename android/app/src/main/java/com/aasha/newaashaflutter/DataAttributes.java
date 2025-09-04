@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 public class DataAttributes {
     // declare xml attributes of aadhar card QR code xml response

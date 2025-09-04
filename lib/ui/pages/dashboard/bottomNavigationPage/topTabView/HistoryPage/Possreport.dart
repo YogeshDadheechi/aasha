@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 class Possreport extends StatefulWidget {
@@ -149,7 +151,7 @@ class _PossreportState extends State<Possreport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/MPOS/api/mPos/pos_ledger_report_rem",{
+    new Uri.http("api.ganeshpay.in", "/MPOS/api/mPos/pos_ledger_report_rem",{
       "fromdate":frmDate,
       "todate":toDate,
 
@@ -183,7 +185,11 @@ class _PossreportState extends State<Possreport> {
         posreport = reposrtt;
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

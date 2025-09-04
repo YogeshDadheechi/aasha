@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -32,9 +33,10 @@ class MatmMainPage extends StatefulWidget {
 
 class _MatmMainPageState extends State<MatmMainPage> {
 
+
   bool _validate = false;
   bool _isloading = false;
-  var trnsidd = "";
+  var trnsidd = "" ;
   var loginid = "";
   var password = "";
   bool isnewlog;
@@ -42,7 +44,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
   bool ispurchase = false;
   bool chkbalance = false;
   TextEditingController amount = TextEditingController();
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message,res;
   Position _currentPosition;
   String _currentAddress = "";
   bool btnclick = true;
@@ -52,7 +54,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ApiPassword");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -70,14 +72,17 @@ class _MatmMainPageState extends State<MatmMainPage> {
       loginid = data["LoginId"];
       password = data["Password"];
 
-
       setState(() {
         isnewlog;
       });
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -87,7 +92,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Apitransitions", {
+      var uri = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/Apitransitions", {
         "Transtionid": trnsid,
         "Amount": amount.text,
         "IPaddressss": ipadd,
@@ -155,8 +160,8 @@ class _MatmMainPageState extends State<MatmMainPage> {
              chkbalance = false;
             btnclick = true;
           });
-
-
+          print(trnsid);
+          print(trnsidd);
           _credoLpogin(false);
           /*Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => CredoPay()));
 
@@ -183,9 +188,13 @@ class _MatmMainPageState extends State<MatmMainPage> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -205,6 +214,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
       final String result = await platform.invokeMethod('payAmount', {'isChangePassword' : isChangedPassword,'loginid' : loginid,'password' : password,'newlogin' : isnewlog,'amount' : amount.text,'uniqid' : trnsidd,'ispurchase' : ispurchase,'ismicroatm' : ismicroatm,'chkblnce' : chkbalance});
 
       print(result);
+      res = result;
 
     } on PlatformException catch (e) {
       _message = "Can't do native stuff ${e.message}.";
@@ -253,6 +263,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
     super.initState();
     getloctation();
     vm30activiation();
+    _credoLpogin(false);
     getlocationcall();
   }
 
@@ -374,6 +385,7 @@ class _MatmMainPageState extends State<MatmMainPage> {
                     },
                   ),
                 ),
+                //Text(res.toString()),
                 SizedBox(
                   height: 20,
                 ),
@@ -401,12 +413,12 @@ class _MatmMainPageState extends State<MatmMainPage> {
                             padding: EdgeInsets.all(15),
                             backgroundColor:SecondaryColor,
                             shadowColor:Colors.transparent,),
-                            onPressed:btnclick == false ? null :()async{
+                          /*  onPressed:btnclick == false ? null :()async{
 
                             int amnt = int.parse(amount.text);
                             print(amnt);
 
-                            if(amount.text == "" || amnt <= 200 || amnt >10001){
+                            if(amount.text == "" || amnt <= 20 || amnt >10001){
 
                               setState(() {
                                 _validate = true;
@@ -431,9 +443,28 @@ class _MatmMainPageState extends State<MatmMainPage> {
                                 _isloading = true;
                                 btnclick = false;
                               });
-
                               Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", "lat", "long", modelname, "city", "postcode", netname, "address");
                             }
+
+                          },*/
+                          onPressed: () async {
+                            var uuid = Uuid();
+                            trnsidd = uuid.v1().substring(0, 16);
+                            final prefs = await SharedPreferences.getInstance();
+
+                            DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                            AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                            modelname = androidDeviceInfo.model;
+                            androidid = androidDeviceInfo.androidId;
+                            netname = prefs.getString('conntype');
+                            ipadd = prefs.getString('ipaddress');
+
+                            setState(() {
+                              _isloading = true;
+                              btnclick = false;
+                            });
+                            Apitransitionsencrypt(trnsidd, amount.text, ipadd, "microatm", "lat", "long", modelname, "city", "postcode", netname, "address");
+
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -583,3 +614,6 @@ class _MatmMainPageState extends State<MatmMainPage> {
   }
 
 }
+
+
+

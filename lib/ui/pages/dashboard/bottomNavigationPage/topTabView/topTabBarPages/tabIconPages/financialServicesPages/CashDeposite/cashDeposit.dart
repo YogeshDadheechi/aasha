@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
@@ -19,6 +20,8 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../../../../../login/login.dart';
 
 class CashDeposit extends StatefulWidget {
   const CashDeposit({Key key}) : super(key: key);
@@ -253,7 +256,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/CashDepositCheck");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/CashDepositCheck");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -276,7 +279,11 @@ class _CashDepositState extends State<CashDeposit> {
       }
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -290,7 +297,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/fetchCashDepositBanks");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/fetchCashDepositBanks");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -313,7 +320,11 @@ class _CashDepositState extends State<CashDeposit> {
       });
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -327,7 +338,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/GenrateOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/GenrateOtp",{
       "lat": latitude,
       "lon": longitude,
       "mobile": mobile,
@@ -363,10 +374,13 @@ class _CashDepositState extends State<CashDeposit> {
       });
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
 
   }
 
@@ -376,7 +390,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Verifyotp", {
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Verifyotp", {
       "lat": latitude,
       "lon": longitude,
       "mobile": mobile,
@@ -444,10 +458,13 @@ class _CashDepositState extends State<CashDeposit> {
 
 
 
-    }else {
+    }else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
   Future<void> makePayment( String amount2,String lat3,String long3,String mobile3,String iin3,String account3,String fing3, String otp3,String cdpk2,String bank3,String benname3,String device3,String key1,String vi1) async  {
@@ -457,7 +474,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/CashDepositWithotp",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/CashDepositWithotp",{
       "lat": lat3,
       "lon": long3,
       "mobile": mobile3,
@@ -537,8 +554,11 @@ class _CashDepositState extends State<CashDeposit> {
 
 
 
-    } else {
-
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
       throw Exception('Failed to load themes');
     }
@@ -553,7 +573,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/PaytmWalletGenrateOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/PaytmWalletGenrateOtp",{
       "mobile":mobile,
       "amount":amount
     });
@@ -593,7 +613,11 @@ class _CashDepositState extends State<CashDeposit> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -607,7 +631,7 @@ class _CashDepositState extends State<CashDeposit> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Verifyotp_PaytmWallet",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Verifyotp_PaytmWallet",{
       "otp":mobile,
       "mobile":mobile,
       "amount":amount,
@@ -669,7 +693,11 @@ class _CashDepositState extends State<CashDeposit> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

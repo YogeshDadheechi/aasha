@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -6,6 +7,8 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+
+import '../../../../login/login.dart';
 
 
 class Mposhistorypage extends StatefulWidget {
@@ -164,7 +167,7 @@ class _MposhistorypageState extends State<Mposhistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/MPOS/api/mPos/History", {
+      new Uri.http("api.ganeshpay.in", "/MPOS/api/mPos/History", {
         "txt_frm_date": fromdate,
         "txt_to_date": todate,
         "Type": status,
@@ -232,9 +235,13 @@ class _MposhistorypageState extends State<Mposhistorypage> {
         });
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 

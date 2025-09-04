@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -37,7 +38,7 @@ class _OTPTESTMOBILEState extends State<OTPTESTMOBILE> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserMobileEmailOTP", {
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryfyUserMobileEmailOTP", {
       "hdmobileotp": mobileotp,
       "hdemailotp": "",
     });
@@ -102,7 +103,7 @@ class _OTPTESTMOBILEState extends State<OTPTESTMOBILE> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
       headers: {

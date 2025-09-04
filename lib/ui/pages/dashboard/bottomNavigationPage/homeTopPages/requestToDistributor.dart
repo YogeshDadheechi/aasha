@@ -1,3 +1,4 @@
+// @dart=2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
@@ -55,10 +56,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
   TextEditingController depositslipcontroller = TextEditingController();
   TextEditingController transactioncontroller = TextEditingController();
   TextEditingController walletbankController = TextEditingController();
-
-
   int _ratingController;
-
   bool paymentOptions = false;
   bool paymentslip = false;
   bool paymentcollection = true;
@@ -70,10 +68,8 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
   bool paymentbank1 = false;
   bool paymenttrasaction = false;
   bool paymentwalletbank = false;
-
   bool _isloading = false;
   bool btnclick = true;
-
   String roll = "Distributor";
   String roll1 = "Retailer";
 
@@ -81,9 +77,8 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
 
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
-
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AdminDealerBankList");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AdminDealerBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -91,44 +86,17 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
         'Authorization': 'Bearer $token',
       },
     );
-
     print(response);
-
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var data1 = dataa["ALLBankwalletlist"];
-      var keyy = dataa["kkkk"];
-      var vii = dataa["vvvv"];
-
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter11 = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-
-      final decrypted12 = encrypter11.decrypt(encrypt.Encrypted.fromBase64(data1), iv: iv);
-
-
-
-
-      var dataa1 = json.decode(decrypted12);
-
-      var databind = dataa1["bindALLWallet"];
+      var databind = dataa["bindALLWallet"];
       var databind1 = databind["channel"];
-      var adminacc = databind1["Adminbanklist"];
-      var adminwallet = databind1["Adminwalletlist"];
-      var distributerwallet = databind1["dealerbanklist"];
-      var distributerbank = databind1["DealerWalletlist"];
+      var distributerbank = databind1["dealerbanklist"];
+      var distributerwallet = databind1["DealerWalletlist"];
 
       setState(() {
         dealerBankname = distributerbank;
         dealerwallet = distributerwallet;
-
-
       });
 
 
@@ -136,9 +104,6 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
     } else {
       throw Exception('Failed to load themes');
     }
-
-
-
 
   }
 
@@ -155,7 +120,7 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,
@@ -649,11 +614,17 @@ class _RequestToDistributorState extends State<RequestToDistributor> {
                       ConstrainedBox(
                           constraints: BoxConstraints.tightFor(
                             width: 100, height: 100,),
-                          child:FlatButton(
-                            shape: CircleBorder(
+                          child:TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                              shape: MaterialStateProperty.all(CircleBorder(
+                                  side: BorderSide(
+                                      width:1,color: Colors.green)),)
+                            ),
+                           /* shape: CircleBorder(
                                 side: BorderSide(
                                     width:1,color: Colors.green)),
-                            color: Colors.transparent,
+                            color: Colors.transparent,*/
                             onPressed: (){
 
                             },

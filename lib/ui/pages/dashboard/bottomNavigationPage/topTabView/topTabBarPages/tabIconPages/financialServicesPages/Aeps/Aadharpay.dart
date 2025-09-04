@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -36,7 +37,9 @@ import 'package:uuid/uuid.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
 import 'dart:ui' as ui;
+import '../../../../../../../login/login.dart';
 import 'Ministatement.dart';
+import '_2FA_Varification.dart';
 import 'aepscheckbalance.dart';
 import 'dart:io' as Io;
 
@@ -66,60 +69,44 @@ class _AadharpayState extends State<Aadharpay> {
   String remamount = "";
   var uniquid;
   bool aeps2Visible = false;
-
-  /*Future<void> checkAepsOutlet() async {
-
-    final storage = new FlutterSecureStorage();
+  Timer _timer; // Declare a Timer variable
+  bool show=false;
+  void aepsstatuscheck() async {
+    final storage = FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/checkRetailerOutlet");
-    final http.Response response = await http.post(
-      url,
+    var url = Uri.http("api.ganeshpay.in", "/AEPS/api/data/CheckEkyc");
+    final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
-
-    });
-
+    );
     print(response);
-
     if (response.statusCode == 200) {
-
       var dataa = json.decode(response.body);
-      var status = dataa["status"];
-
-      if(status == true){
-
-      }else{
-
-        CoolAlert.show(
-          backgroundColor: PrimaryColor.withOpacity(0.7),
-          context: context,
-          type: CoolAlertType.info,
-          text: "You Are Not Register With This Service",
-          title: "AEPS2",
-          confirmBtnText: 'Register Now',
-          confirmBtnColor: Colors.green,
-          onConfirmBtnTap: (){
-            setState(() {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AEPS2StatusCheck()));
-            });
-
-          },
+      print(dataa);
+      var status = dataa["Status"];
+      var msz = dataa["Message"];
+      if(status == true) {
+      } else if(msz == "2FAREQUIRED") {
+        setState(() {
+          show = true;
+        });
+      } else {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
-
-
-
+    } else if (response.statusCode == 401) {
+      final storage = FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
     } else {
       throw Exception('Failed to load themes');
     }
-
-
-  }*/
+  }
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -210,6 +197,9 @@ class _AadharpayState extends State<Aadharpay> {
     String response = "";
     try {
       final result = await platform.invokeMethod('deviceconnect');
+
+      debugPrint('devicccccce:$result');
+
       response = result.toString();
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
@@ -236,12 +226,29 @@ class _AadharpayState extends State<Aadharpay> {
         deviconn = false;
         devicename = "MORPHO";
 
-      }else{
+      }
+      else if(response == "com.mantra.mfs110.rdservice"){
 
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "mfs110";
+
+      }else if(response == 'com.acpl.registersdk_l1'){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "Startek l1";
+
+      }else{
         _responseFromNativeCode = "Device is Not Connected";
         lodervisi = false;
         deviconn = true;
       }
+
+
+
 
     });
   }
@@ -251,7 +258,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/Aadharpay");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/Aadharpay");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -326,7 +333,6 @@ class _AadharpayState extends State<Aadharpay> {
     print(response);
 
     if (response.statusCode == 200) {
-
       setState(() {
         _isloading = false;
       });
@@ -350,7 +356,9 @@ class _AadharpayState extends State<Aadharpay> {
         });
 
       }else{
-
+        setState(() {
+          show=false;
+        });
         setState(() {
           _isloading = false;
           aeps2Visible = true;
@@ -382,7 +390,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/aadharpay2");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/aadharpay2");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -457,7 +465,8 @@ class _AadharpayState extends State<Aadharpay> {
     print(response);
 
     if (response.statusCode == 200) {
-
+      setState(() {
+      });
       setState(() {
         _isloading = false;
       });
@@ -481,7 +490,8 @@ class _AadharpayState extends State<Aadharpay> {
         });
 
       }else{
-
+        setState(() {
+        });
         setState(() {
           _isloading = false;
           aeps2Visible = true;
@@ -512,7 +522,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/CheckAepsvideo", {
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/CheckAepsvideo", {
       "transamount": trnamnt,
       "agentid": agentid,
     });
@@ -570,8 +580,12 @@ class _AadharpayState extends State<Aadharpay> {
       }
 
 
-    } else {
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -629,7 +643,7 @@ class _AadharpayState extends State<Aadharpay> {
   Future<void> uploadVideo(String agentid, String video) async {
 
 
-    var url = new Uri.https("test.vastwebindia.com", "/api/user/Videolink");
+    var url = new Uri.https("www.universalrecharge.co.in", "/api/user/Videolink");
 
     Map map = {
       "Videolink": video,
@@ -701,9 +715,12 @@ class _AadharpayState extends State<Aadharpay> {
           );
 
         }
-      } else {
-
-        throw Exception('Failed');
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
@@ -720,7 +737,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/AepsStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -774,10 +791,12 @@ class _AadharpayState extends State<Aadharpay> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -785,7 +804,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/VideoStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/VideoStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -812,15 +831,12 @@ class _AadharpayState extends State<Aadharpay> {
       var data = json.decode(response.body);
       var status = data["Status"];
 
-
-
       if(status == true){
 
 
 
 
       }else{
-
 
         var aadharnum = data["Aadhar"];
         var agentid = data["txnid"];
@@ -835,10 +851,12 @@ class _AadharpayState extends State<Aadharpay> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -1082,6 +1100,11 @@ class _AadharpayState extends State<Aadharpay> {
   @override
   void initState() {
     super.initState();
+
+    _timer = Timer.periodic(Duration(seconds:5), (Timer timer) {
+      print("aepsstatuscheck");
+      aepsstatuscheck();
+    });
     getloctation();
     getlocationcall();
     checkaepstrnstatus();
@@ -1121,7 +1144,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -1145,7 +1168,6 @@ class _AadharpayState extends State<Aadharpay> {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
       var bnklist = dataa["ADDINFO"]["data"];
-
       setState(() {
         banklist = bnklist;
       });
@@ -1153,10 +1175,14 @@ class _AadharpayState extends State<Aadharpay> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
   TextEditingController amountcont = TextEditingController();
@@ -1266,7 +1292,7 @@ class _AadharpayState extends State<Aadharpay> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -1317,10 +1343,12 @@ class _AadharpayState extends State<Aadharpay> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -1329,7 +1357,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AadharpayGenrateOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AadharpayGenrateOtp",{
 
       "amount":amount,
       "usermobile":mobi
@@ -1387,7 +1415,7 @@ class _AadharpayState extends State<Aadharpay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
       "mobile":num
     });
     final http.Response response = await http.get(url,
@@ -1413,6 +1441,7 @@ class _AadharpayState extends State<Aadharpay> {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
       var result = dataa["RESULT"];
+
 
       setState(() {
         consumername.text = result;
@@ -1729,12 +1758,12 @@ class _AadharpayState extends State<Aadharpay> {
 
                                   final imagePicker = ImagePicker();
                                   final pickedFile = await imagePicker.getImage(
-                                  source: ImageSource.gallery,
+                                    source: ImageSource.gallery,
                                   );
                                   if (pickedFile != null) {
-                                  setState(() {
-                                  imagePaths.add(pickedFile.path);
-                                  });
+                                    setState(() {
+                                      imagePaths.add(pickedFile.path);
+                                    });
                                   }
 
                                   _onShareData(context);
@@ -1791,6 +1820,41 @@ class _AadharpayState extends State<Aadharpay> {
                               )
                             ],
                           ),
+                          Text('Note :If you have to do the transaction again, please do 2f. press here',style: TextStyle(color: Colors.red,fontSize: 12),),
+
+                          GestureDetector(
+                            onTap: (){ setState(() {
+                              show=false;  _timer?.cancel();
+                            });
+
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => twoFAVerify()));
+
+                            },
+                            child: Container(
+                                width: 100,
+                                margin: EdgeInsets.only(right: 0),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Row(
+                                  children: [
+
+                                    Icon(Icons.fingerprint,color: TextColor,size: 16,),
+                                    SizedBox(
+                                      width: 4,
+                                    ),
+                                    Text('Go To 2Fa',style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                  ],
+                                )
+                            ),
+                          ),
+
                         ],
                       ),
                     ),
@@ -1894,7 +1958,7 @@ class _AadharpayState extends State<Aadharpay> {
                   height: 2,
                 ),
 
-                Row(
+                /*Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     GestureDetector(
@@ -1937,7 +2001,7 @@ class _AadharpayState extends State<Aadharpay> {
                         ),
                       ),
                     ),
-                  /*  GestureDetector(
+                  *//*  GestureDetector(
                       onTap: (){
                         setState(() {
                           aepsType = "AEPSService2";
@@ -1977,10 +2041,10 @@ class _AadharpayState extends State<Aadharpay> {
                           ],
                         ),
                       ),
-                    ),*/
+                    ),*//*
                   ],
                 ),
-                SizedBox(height: 2,),
+                SizedBox(height: 2,),*/
                 Container(
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Aadhar Number'),
@@ -2101,21 +2165,21 @@ class _AadharpayState extends State<Aadharpay> {
                 Visibility(
                   visible: otpservisi,
                   child:  Container(
-                  child: InputTextField(
-                   label: getTranslated(context, 'Enter OTP'),
-                   errorText:  _otpcont ? '' : null,
-                   obscureText: false,
-                   keyBordType: TextInputType.number,
-                   controller: otpcontroller,
-                   labelStyle: TextStyle(
-                     color: PrimaryColor,
-                   ),
-                   borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-                   onChange: (String val){
+                    child: InputTextField(
+                      label: getTranslated(context, 'Enter OTP'),
+                      errorText:  _otpcont ? '' : null,
+                      obscureText: false,
+                      keyBordType: TextInputType.number,
+                      controller: otpcontroller,
+                      labelStyle: TextStyle(
+                        color: PrimaryColor,
+                      ),
+                      borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                      onChange: (String val){
 
-                   },
-                 ),
-               ),),
+                      },
+                    ),
+                  ),),
                 SizedBox(height: 5,),
                 Container(
 
@@ -2408,13 +2472,13 @@ class _AadharpayState extends State<Aadharpay> {
                         children: [
                           GestureDetector(
                             onTap: (){
-                                Navigator.push(
+                              Navigator.push(
                                 context,
                                 PageRouteBuilder(
-                                pageBuilder: (context, animation1, animation2) =>Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-                                transitionDuration: Duration(seconds: 0),
+                                  pageBuilder: (context, animation1, animation2) =>Ministatement(name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
                                 ),);
-                                },
+                            },
 
                             child: Container(
                                 margin: EdgeInsets.only(right: 1),
@@ -2444,7 +2508,7 @@ class _AadharpayState extends State<Aadharpay> {
 
                             },
                             child: Container(
-                              width: 100,
+                                width: 100,
                                 margin: EdgeInsets.only(right: 10),
                                 padding: EdgeInsets.only(left: 8,right: 8,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -2464,7 +2528,7 @@ class _AadharpayState extends State<Aadharpay> {
                   ),
                 ),
                 SizedBox(height: 10,),
-             /*   Visibility(
+                /*   Visibility(
                   visible: aeps2Visible,
                   child: Container(
                     child: Column(
@@ -2539,7 +2603,38 @@ class _AadharpayState extends State<Aadharpay> {
                   ),
                 )*/
 
-
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Visibility(
+                        visible: show,
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              show=false;  _timer?.cancel();
+                            });
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => twoFAVerify()),
+                            );
+                          },
+                          child: BlinkingBorderContainer(
+                            child: Container(
+                              width: 300,
+                              padding: EdgeInsets.all(20.0),
+                              child: Text(
+                                "Note :If you have to do the transaction again, please do 2f. press here",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.black, fontSize: 20),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
 
               ],
             ),
@@ -2550,7 +2645,7 @@ class _AadharpayState extends State<Aadharpay> {
 
   }
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -2607,8 +2702,8 @@ class CustomerInfo extends StatelessWidget {
                   child: Text(firstText)),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16,),
-                      textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
+                    style: TextStyle(fontSize: 16,),
+                    textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
             ],
           ),
         ),
@@ -2620,3 +2715,51 @@ class CustomerInfo extends StatelessWidget {
     );
   }
 }
+
+class BlinkingBorderContainer extends StatefulWidget {
+  final Widget child;
+
+  BlinkingBorderContainer({ this.child});
+
+  @override
+  _BlinkingBorderContainerState createState() => _BlinkingBorderContainerState();
+}
+
+class _BlinkingBorderContainerState extends State<BlinkingBorderContainer> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 500),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          child: widget.child,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.blue.withOpacity(_controller.value),
+              width: 3.0,
+            ),
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        );
+      },
+    );
+  }
+}
+

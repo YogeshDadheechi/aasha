@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -64,7 +65,7 @@ class _CreateUserState extends State<CreateUser> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -82,8 +83,12 @@ class _CreateUserState extends State<CreateUser> {
         statesList = dataa;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -94,7 +99,7 @@ class _CreateUserState extends State<CreateUser> {
 
     String token = "";
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -114,8 +119,12 @@ class _CreateUserState extends State<CreateUser> {
         districtlist = dataa;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -136,7 +145,7 @@ class _CreateUserState extends State<CreateUser> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -178,7 +187,7 @@ class _CreateUserState extends State<CreateUser> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -228,7 +237,7 @@ class _CreateUserState extends State<CreateUser> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Retailer_create");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Retailer_create");
     Map map = {
       "Name": name2,
       "firmName": firmname2,

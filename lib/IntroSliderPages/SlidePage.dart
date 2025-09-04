@@ -28,14 +28,14 @@ class _SlidePageState extends State<SlidePage> {
   String desc2 = "The user has a single digital wallet on this platform. User can use their digital wallet to pay for many services, digital wallet is very easy to use.";
   String desc3 = "We are using the BBPS platform for recharge and utility services and provide the best commission to users. Our financial and travel services are easy to use.";
   String desc4 = "Our government provides some platform for digitization, we are using the platform for better future of users. mPOS and micro ATM are very important for your business.";
-  Uint8List image1,image2,image3,image4;
-  String imgee;
+   Uint8List image1,image2,image3,image4;
+   String imgee;
 
   Future<void> imageslider() async {
 
 
     String token = "";
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/appdataslider");
     final http.Response response = await http.get(
       url,
       headers: {

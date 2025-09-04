@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -50,7 +51,7 @@ class _PinForgetState extends State<PinForget> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Reset_TransPinFromRetailer", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Reset_TransPinFromRetailer", {
       "txtemail": email1,
 
 
@@ -130,7 +131,7 @@ class _PinForgetState extends State<PinForget> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/api/data/Reset_TransPinFromdealer", {
+    var uri = new Uri.http("api.ganeshpay.in", "/api/data/Reset_TransPinFromdealer", {
       "txtemail": email1,
 
 

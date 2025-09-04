@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -108,7 +109,7 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Retailerrequestdata",
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Retailerrequestdata",
         {
           "name": username7,
           "email": useremail7,
@@ -177,7 +178,7 @@ class _CollectuserInfoState extends State<CollectuserInfo> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/v1.1/data/Rem_profile");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/v1.1/data/Rem_profile");
     final http.Response response = await http.get(
       url,
       headers: {

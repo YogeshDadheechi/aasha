@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -10,8 +11,6 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/login/login.dart';
 import 'dashboard.dart';
-
-
 class pancardverf extends StatefulWidget {
   final String aadharcard,pancard,verifytype;
   const pancardverf({Key key, this.aadharcard, this.pancard, this.verifytype}) : super(key: key);
@@ -33,7 +32,7 @@ class _pancardverfState extends State<pancardverf> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/PanVerification",{
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/PanVerification",{
       "pancard":aadharnumer.text
     });
     final http.Response response = await http.get(

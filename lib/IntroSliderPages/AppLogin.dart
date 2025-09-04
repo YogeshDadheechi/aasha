@@ -42,7 +42,7 @@ class _AppLoginButtonState extends State<AppLoginButton> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Version 1.0.0",
+                Text("Version 1.0.3",
                   style: TextStyle(color: TextColor,fontSize: 10),),
                 /*TextButtons(
                   onPressed:  () {

@@ -4,7 +4,7 @@ class AppName extends StatelessWidget {
   final Color color;
   final String adminfn;
   const AppName({
-    Key key, this.color, this.adminfn,
+    Key key,  this.color, this.adminfn,
   }) : super(key: key);
   @override
   Widget build(BuildContext context) {

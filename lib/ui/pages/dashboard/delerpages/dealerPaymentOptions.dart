@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -20,6 +21,8 @@ import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+
+import '../../login/login.dart';
 
 class DealerPaymentOption extends StatefulWidget {
   final String amount;
@@ -91,7 +94,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/PayBYUPICHECKSTATUS");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -133,8 +136,12 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -144,7 +151,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/PayBYUPICHECKSTATUS");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -172,8 +179,12 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
         selfupistatus = data["Status"];
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -182,7 +193,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -254,7 +265,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPITRANSFERChekStatuss");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPITRANSFERChekStatuss");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -309,7 +320,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
     var token = await storage.read(key: "accessToken");
 
     try{
-      var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/GatewayAuth", {
+      var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/GatewayAuth", {
         "type": type,
       });
       final http.Response response = await http.post(
@@ -442,7 +453,7 @@ class _DealerPaymentOptionState extends State<DealerPaymentOption> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/sendgateway_request", {
+      var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/sendgateway_request", {
         "txtamt": amount,
         "txnid":uniqid,
         "ddltypes": type,

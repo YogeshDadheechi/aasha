@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -29,6 +30,7 @@ import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:uuid/uuid.dart';
 import 'dart:io' as Io;
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
@@ -68,14 +70,15 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
   TextEditingController pancard = TextEditingController();
   TextEditingController transpin = TextEditingController();
 
-  Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
+  Future<void> sendmoneyapi(String namee,String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
 
     Map map = {
       "umm": userid,
+      "name":namee,
       "snn": num,
       "fggg": ifsc,
       "eee": benefiid,
@@ -139,7 +142,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                           }, child: Text("History",style: TextStyle(color: TextColor),)))
                 ],
               ),
-            ),
+            ),//7823820366
           );
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
         });
@@ -169,9 +172,13 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
             pageBuilder: (context, animation1, animation2) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,),
             transitionDuration: Duration(seconds: 0),
           ),);
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -185,7 +192,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
 
     Map map = {
 
@@ -253,16 +260,19 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       statuss = detsils[0]["Status"];
       bnkrrid = detsils[0]["bankrefid"];
       /* txnidd = detsils[0]["txnids"];*/
-
       Navigator.pushReplacement(
         context,
         PageRouteBuilder(
           pageBuilder: (context, animation1, animation2) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "UPI",date: dateortime,mode: "UPI ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,),
           transitionDuration: Duration(seconds: 0),
         ),);
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
 
 
@@ -276,7 +286,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -316,10 +326,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -331,7 +343,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -371,10 +383,12 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load data from internet ');
     }
   }
 
@@ -606,32 +620,32 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
 
                             Expanded(
                                 child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Radio(
-                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  value: 3,
-                                  fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
-                                  groupValue: id,
-                                  onChanged: (val) {
-                                    setState(() {
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      value: 3,
+                                      fillColor: MaterialStateColor.resolveWith((states) => Colors.white),
+                                      groupValue: id,
+                                      onChanged: (val) {
+                                        setState(() {
 
-                                      aasharvis = false;
-                                      panvisi = false;
-                                      idpr = false;
-                                      id = 3;
-                                      adhrrr = "false";
-                                      pancc = "false";
+                                          aasharvis = false;
+                                          panvisi = false;
+                                          idpr = false;
+                                          id = 3;
+                                          adhrrr = "false";
+                                          pancc = "false";
 
-                                    });
-                                  },
-                                ),
-                                Text(getTranslated(context, 'none'),
-                                  style: new TextStyle(fontSize: 12,color: TextColor),
-                                )
-                              ],
-                            ))
+                                        });
+                                      },
+                                    ),
+                                    Text(getTranslated(context, 'none'),
+                                      style: new TextStyle(fontSize: 12,color: TextColor),
+                                    )
+                                  ],
+                                ))
                           ],
                         )
                     ),
@@ -795,7 +809,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                       child: InputTextField(
                         label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
-                        inputFormatter: [ FilteringTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
                         maxLength: 10,
                         obscureText: false,
@@ -1001,7 +1015,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
                               _validate = false;
                               btnclick = false;
                             });
-                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
+                            sendmoneydetails(widget.name,sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "UPI", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
 
                           }
 
@@ -1029,7 +1043,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     );
   }
 
-  void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
+  void sendmoneydetails(String name,String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
@@ -1066,6 +1080,7 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     final encrypted15 =encrypter.encrypt(city, iv: iv);
     final encrypted16 =encrypter.encrypt(postcode, iv: iv);
     final encrypted17 =encrypter.encrypt(intype, iv: iv);
+    final encrypted18 =encrypter.encrypt(name, iv: iv);
 
 
     String useridd = encrypted1.base64;
@@ -1085,8 +1100,9 @@ class _UpimoneytransferState extends State<Upimoneytransfer> {
     String cityyyy = encrypted15.base64;
     String postall = encrypted16.base64;
     String intttyp = encrypted17.base64;
+    String namee = encrypted18.base64;
 
-    sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
+    sendmoneyapi(namee,useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
 
   }
 

@@ -1,7 +1,12 @@
-import 'package:custom_switch/custom_switch.dart';
+//@dart =2.9
+import 'dart:convert';
+
+//import 'package:custom_switch/custom_switch.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -29,12 +34,11 @@ import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/dashboard/drawerPages/complaintPage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sticky_headers/sticky_headers.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MyDrawer extends StatefulWidget {
-  final String firmname;
+  final String firmname ,demouser;
 
-  const MyDrawer({Key key, this.firmname}) : super(key: key);
+  const MyDrawer({Key key, this.firmname ,this.demouser}) : super(key: key);
 
   @override
   _MyDrawerState createState() => _MyDrawerState();
@@ -47,13 +51,96 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
 
   String referlcode = "";
   String dpPicture = "";
-
-
+  var Demo_User;
+  bool demohint = false;
   bool _canCheckBiometrics;
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
   final LocalAuthentication auth = LocalAuthentication();
+
+
+/*  Future<void> userdetails() async {
+    String demo_user;
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.starrecharge.co.in", "/Common/api/inform/Get_User_Information");
+
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data = dataa["data"];
+      var keyy = data["kkkk"];
+      var vii = data["vvvv"];
+      //demo_user = data["Demo_User"].toString();
+      var demo_user = data["Demo_User"].toString();
+      var firmnamee = data["frmanems"];
+      var remainbal = data["remainbal"];
+      var photoo = data["photoss"];
+      var adminfirmnam = data["adminfarmname"];
+      var passcode = data["passcodests"]["Status"];
+
+
+      if(demo_user == "true"){
+
+        setState((){
+          demohint = true;
+
+        });
+
+      }
+
+      if(adminfirmnam == null){
+
+        setState(() {
+
+        });
+
+      }else{
+
+
+      }
+
+      if(photoo == null){
+        photoo = "";
+      }else{
+
+      }
+
+
+
+
+
+
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
+    }
+
+    setState(() {
+
+    });
+    setState(() {
+
+    });
+  }*/
 
 
   Future<void> _authenticateWithBiometrics() async {
@@ -110,11 +197,93 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
 
     }else{
 
-     Navigator.of(context).pop();
+      Navigator.of(context).pop();
     }
 
     setState(() {
       _authorized = message;
+    });
+  }
+
+  Future<void> userdetails() async {
+    String demo_user;
+
+    final prefs = await SharedPreferences.getInstance();
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
+
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 15), onTimeout: (){
+
+    });
+
+    print(response);
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      var data = dataa["data"];
+      var keyy = data["kkkk"];
+      var vii = data["vvvv"];
+      //demo_user = data["Demo_User"].toString();
+      var demo_user = data["Demo_User"].toString();
+      var firmnamee = data["frmanems"];
+      var remainbal = data["remainbal"];
+      var photoo = data["photoss"];
+      var adminfirmnam = data["adminfarmname"];
+      var passcode = data["passcodests"]["Status"];
+
+
+      if(demo_user == "true"){
+
+        setState((){
+          demohint = true;
+
+        });
+
+      }
+
+      if(adminfirmnam == null){
+
+        setState(() {
+
+        });
+
+      }else{
+
+
+      }
+
+      if(photoo == null){
+        photoo = "";
+      }else{
+
+      }
+
+
+
+
+
+
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
+    }
+
+    setState(() {
+
+    });
+    setState(() {
+
     });
   }
 
@@ -157,7 +326,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
         tts.setLanguage('en');
         var flutterStorage = FlutterStorageHelper();
         flutterStorage.addNewItem('voicestatus', "English");
-       /* flutterStorage.addNewItem("voicelang", "english");*/
+        /* flutterStorage.addNewItem("voicelang", "english");*/
         var reusult = tts.speak("Voice Notification ON").toString();
         voiceEnglish = true;
         voiceOnOff = false;
@@ -175,7 +344,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
         tts.setLanguage('hi-IN');
         var flutterStorage = FlutterStorageHelper();
         flutterStorage.addNewItem('voicestatus', "Hindi");
-      /*  flutterStorage.addNewItem("voicelang", "Hindi");*/
+        /*  flutterStorage.addNewItem("voicelang", "Hindi");*/
         var reusult = tts.speak("Voice Notification ON").toString();
         voiceEnglish = false;
         voiceHindi = true;
@@ -201,7 +370,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
 
 
   /*_launchURL() async {
-    const url = 'https://test.vastwebindia.com/Home/privacy';
+    const url = 'https://www.ganeshpay.in/Home/privacy';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
@@ -210,7 +379,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
   }*/
 
   /*_launchURL1() async {
-    const url = 'https://test.vastwebindia.com/Home/termsconditions';
+    const url = 'https://www.ganeshpay.in/Home/termsconditions';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
@@ -225,12 +394,13 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
     checkVoiceStatus();
     refrcode();
     dpPhoto();
+    userdetails();
   }
 
-    /*@override
+  /*@override
     void didChangeAppLifecycleState(AppLifecycleState state) {
       print('state = $state');
-      tts.speak("aasha digital india Private Limited");
+      tts.speak("Star Recharge Private Limited");
     }*/
 
 
@@ -307,7 +477,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
     });
 
     return Container(
-      width: 250,
+      width: 290,
       child: Drawer(
         child: SingleChildScrollView(
           child: Container(
@@ -387,7 +557,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                                               width: 50,
                                               fit: BoxFit.cover,
                                               color: TextColor,
-                                              image: NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",),
+                                              image: NetworkImage("https://th.bing.com/th/id/R.7f70ccdaea42a3ea7f34f470040c1b29?rik=XpAJhC2Net1BXg&pid=ImgRaw&r=0",),
                                             ),
                                           ),
 
@@ -399,8 +569,8 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                                         height: 50,
                                         width: 50,
                                         fit: BoxFit.cover,
-                                        image: NetworkImage(
-                                            "https://test.vastwebindia.com/" + dpPicture,scale: 1),
+                                        image: AssetImage(
+                                            "assets/aashalogo.png" ),
                                       ),
                                     ),
 
@@ -423,7 +593,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Digital India",
+                                              "",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,
@@ -497,8 +667,8 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                                             color: Colors.green,
                                             borderRadius: BorderRadius.circular(30),
                                             border: Border.all(
-                                              color: Colors.white,
-                                              width: .5
+                                                color: Colors.white,
+                                                width: .5
                                             )
                                         ),
                                         child: Text("ON",style: TextStyle(color: Colors.white),textAlign: TextAlign.center,),
@@ -661,7 +831,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                             ),
                           ),
                         ),
-                       /* Divider(height: 1,),
+                        /* Divider(height: 1,),
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => BankHolidays()));
@@ -730,7 +900,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => CompanyInformation()));
-                            },
+                          },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -814,7 +984,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                         TextButton(
                           onPressed: (){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => AppSettings()));
-                            },
+                          },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -835,7 +1005,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                         TextButton(
                           onPressed:(){
                             Navigator.push(context, MaterialPageRoute(builder: (_) => LoginInformation()));
-                            },
+                          },
                           child: Container(
                             margin: EdgeInsets.only(left: 8),
                             child: Row(
@@ -880,18 +1050,18 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                           ),
                         ),
                         DottedLine(
-                  direction: Axis.horizontal,
-                    lineLength: double.infinity,
-                    lineThickness: 1.0,
-                    dashLength: 4.0,
-                    dashColor: SecondaryColor,
-                    dashGradient: [SecondaryColor, SecondaryColor],
-                    dashRadius: 0.0,
-                    dashGapLength: 1.0,
-                    dashGapColor: Colors.transparent,
-                    dashGapGradient: [Colors.transparent, Colors.transparent],
-                    dashGapRadius: 0.0,
-                  ),
+                          direction: Axis.horizontal,
+                          lineLength: double.infinity,
+                          lineThickness: 1.0,
+                          dashLength: 4.0,
+                          dashColor: SecondaryColor,
+                          dashGradient: [SecondaryColor, SecondaryColor],
+                          dashRadius: 0.0,
+                          dashGapLength: 1.0,
+                          dashGapColor: Colors.transparent,
+                          dashGapGradient: [Colors.transparent, Colors.transparent],
+                          dashGapRadius: 0.0,
+                        ),
                         Container(
                           padding: EdgeInsets.all(5),
                           child: Row(
@@ -899,7 +1069,7 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                             children: [
                               Container(
                                 padding: EdgeInsets.all(5),
-                                child: Text("Version - "+ "1.0.0",style: TextStyle(fontSize: 10),),
+                                child: Text("Version - "+ "1.0.3",style: TextStyle(fontSize: 10),),
                               ),
                               GestureDetector(
                                 onTap: (){
@@ -907,9 +1077,9 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                                 },
                                 child: Container(
                                   child: Text("Privacy Policy",
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 10),
-                                ),
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.left,style: TextStyle(color: PrimaryColor,fontSize: 10),
+                                  ),
                                 ),
                               ),
                               GestureDetector(
@@ -926,12 +1096,19 @@ class _MyDrawerState extends State<MyDrawer>with WidgetsBindingObserver {
                               ),
                             ],
                           ),
-                        )
+                        ),
+
+                        Visibility(
+                            visible: demohint,
+                            child: Text("Developed by Vast Web India Pvt.Ltd"))
+
                       ],
                     ),
                   ),
                 ),
+
               ],
+
             ),
           ),
         ),

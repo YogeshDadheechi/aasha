@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 import java.security.MessageDigest;
 import java.security.Security;

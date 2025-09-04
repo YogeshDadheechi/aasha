@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../login/login.dart';
 
 class MasterToken extends StatefulWidget {
   const MasterToken({Key key}) : super(key: key);
@@ -34,7 +37,7 @@ class _MasterTokenState extends State<MasterToken> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -66,7 +69,11 @@ class _MasterTokenState extends State<MasterToken> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -77,7 +84,7 @@ class _MasterTokenState extends State<MasterToken> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/addJoiningToken_dlm",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/addJoiningToken_dlm",{
       "ddlDealer":dealer1,
       "tokenCount":delTok,
     });
@@ -143,9 +150,12 @@ class _MasterTokenState extends State<MasterToken> {
           },
         );
       }
-    } else {
-
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -329,7 +339,7 @@ class _MasterTokenState extends State<MasterToken> {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/distibutorlist",{
       "masterid" :master,
     });
     final http.Response response = await http.get(
@@ -353,7 +363,11 @@ class _MasterTokenState extends State<MasterToken> {
       var dataa1 = json.decode(response.body);
       setState(() {
         dealer = dataa1;});
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -390,7 +404,7 @@ class _MasterTokenState extends State<MasterToken> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/Remain_dealer_token_report");
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/Remain_dealer_token_report");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',

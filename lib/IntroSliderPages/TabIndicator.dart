@@ -4,7 +4,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 class TabIndicator extends AnimatedWidget {
 
   final PageController controller;
-  const TabIndicator({this.controller}) : super(listenable: controller);
+  const TabIndicator({ this.controller}) : super(listenable: controller);
 
   @override
   Widget build(BuildContext context) {

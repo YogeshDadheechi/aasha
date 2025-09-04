@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -9,6 +10,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../../dashboard.dart';
@@ -58,7 +60,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rem_get_all_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Rem_get_all_Information");
 
     final http.Response response = await http.get(
       url,
@@ -94,7 +96,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
       var regimg = data["Registractioncertificatepath"];
 
 
-      var bytes = utf8.encode("https://test.vastwebindia.com/" + panimg);
+      var bytes = utf8.encode("https://www.ganeshpay.in/" + panimg);
       var base64Str = base64.encode(bytes);
       print("reee : $base64Str");
 
@@ -159,8 +161,12 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
       networkImageToBase64();
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -168,7 +174,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/IRCTCTC_REPORST");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/IRCTCTC_REPORST");
 
     final http.Response response = await http.get(
       url,
@@ -204,8 +210,12 @@ class _IrctcRailwayState extends State<IrctcRailway> {
       });
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -213,7 +223,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Status_IRCTC_CHECK",{
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Status_IRCTC_CHECK",{
       "idno":idno
     });
 
@@ -232,8 +242,12 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -244,7 +258,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/InsertIrctcInformation");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/InsertIrctcInformation");
 
     Map map = {
       "txtirctcsecondmobileno": Secmob,
@@ -314,14 +328,18 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
 
 
-    } else {
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
   Future<String> networkImageToBase64() async {
 
-    var url = new Uri.http("test.vastwebindia.com", "$checkPanPath1");
+    var url = new Uri.http("www.ganeshpay.in", "$checkPanPath1");
     http.Response response = await http.get(url);
     final bytes = response.bodyBytes;
 
@@ -341,7 +359,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
 
   Future<String> networkImageToBase642() async {
 
-    var url = new Uri.http("test.vastwebindia.com", "$checkregicer");
+    var url = new Uri.http("www.ganeshpay.in", "$checkregicer");
     http.Response response = await http.get(url);
     final bytes = response.bodyBytes;
 
@@ -428,7 +446,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkPanPath1),)
+                        image: NetworkImage("https://www.ganeshpay.in/" + checkPanPath1),)
 
                     ),
 
@@ -501,8 +519,7 @@ class _IrctcRailwayState extends State<IrctcRailway> {
                           width: 290,
                           height: 200,
                           fit: BoxFit.fill,
-                          image: NetworkImage("https://test.vastwebindia.com/" + checkregicer),)
-
+                          image: NetworkImage("https://www.ganeshpay.in/" + checkregicer),)
                     ),
 
                   ],

@@ -1,3 +1,4 @@
+/*
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class _QrwithamntState extends State<Qrwithamnt> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Transfer",{
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/dam;;;bhta/UPI_Transfer",{
       "amountqr":amntaq
     });
     final http.Response response = await http.get(
@@ -239,3 +240,4 @@ class _QrwithamntState extends State<Qrwithamnt> {
     );
   }
 }
+*/

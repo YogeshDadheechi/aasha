@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -12,6 +13,8 @@ import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart'as http;
+
+import '../../login/login.dart';
 
 
 class PinChange extends StatefulWidget {
@@ -85,7 +88,7 @@ class _ChangePinState extends State<ChangePin> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/changepin", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/changepin", {
       "OldPIN": oldPin1,
       "NewPIN": newPin1,
 
@@ -146,11 +149,13 @@ class _ChangePinState extends State<ChangePin> {
     }
 
 
-    else {
+    else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-
-      throw Exception('Failed to load data from internet');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -163,7 +168,7 @@ class _ChangePinState extends State<ChangePin> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/api/data/Transectionpinchange", {
+    var uri = new Uri.http("api.ganeshpay.in", "/api/data/Transectionpinchange", {
       "oldpin": oldPin1,
       "newpin": newPin1,
 
@@ -226,11 +231,13 @@ class _ChangePinState extends State<ChangePin> {
     }
 
 
-    else {
+    else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-
-      throw Exception('Failed to load data from internet');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -267,7 +274,7 @@ class _ChangePinState extends State<ChangePin> {
                     InputTextField(
 
                       controller: oldPin,
-                      label: getTranslated(context, 'Old Pin'),
+                      label: 'Enter  Old Pin',
                       obscureText: false,
                       labelStyle: TextStyle(
                         color: PrimaryColor,
@@ -281,7 +288,7 @@ class _ChangePinState extends State<ChangePin> {
                     ),
                     InputTextField(
                       controller: newPin,
-                      label:getTranslated(context, 'New Pin'),
+                      label: ' Enter New Pin',
                       obscureText: false,
                       errorText: _validate  ? "false": null,
                       labelStyle: TextStyle(
@@ -312,7 +319,7 @@ class _ChangePinState extends State<ChangePin> {
                     ),
                     InputTextField(
                       controller: confirmPin,
-                      label: getTranslated(context, 'Confirm Pin'),
+                      label:  'Enter  Confirm Pin',
                       errorText: _validate  ? "false": null,
                       obscureText: false,
                       labelStyle: TextStyle(

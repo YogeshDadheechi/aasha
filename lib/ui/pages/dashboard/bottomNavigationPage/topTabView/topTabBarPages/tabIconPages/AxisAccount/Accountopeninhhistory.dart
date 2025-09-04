@@ -1,3 +1,5 @@
+
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -11,6 +13,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../../../../login/login.dart';
 
 
 class Accopenhistory extends StatefulWidget {
@@ -157,7 +161,7 @@ class _AccopenhistoryState extends State<Accopenhistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningReport", {
+      new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AccountOpeningReport", {
         "search": "",
         "from": fromdate,
         "to": todate
@@ -188,9 +192,13 @@ class _AccopenhistoryState extends State<Accopenhistory> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -210,7 +218,7 @@ class _AccopenhistoryState extends State<Accopenhistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningStatusCheck", {
+      new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AccountOpeningStatusCheck", {
         "uniqueid": uniqid,
       });
       final http.Response response = await http.get(

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -22,12 +23,9 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/AepsHistory.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/Aeps2StatusCheck.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/AepsmainPage2.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share/share.dart';
@@ -41,6 +39,9 @@ import 'dart:io' as Io;
 import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../../../../login/login.dart';
+import '_2FA_Varification.dart';
+
 class Aepsmain extends StatefulWidget {
   final String name,number,aadhrnum;
   const Aepsmain({Key key, this.name, this.number, this.aadhrnum}) : super(key: key);
@@ -51,6 +52,7 @@ class Aepsmain extends StatefulWidget {
 
 class _AepsmainState extends State<Aepsmain> {
 
+  bool show=false;
   UsbPort _port;
   String _status = "Idle";
   List<Widget> _ports = [];
@@ -67,60 +69,56 @@ class _AepsmainState extends State<Aepsmain> {
   var uniquid;
   bool aeps2Visible = false;
   String fTypee2;
+  @override
 
-  /*Future<void> checkAepsOutlet() async {
 
-    final storage = new FlutterSecureStorage();
+
+  void aepsstatuscheck() async {
+    final storage = FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/checkRetailerOutlet");
-    final http.Response response = await http.post(
-      url,
+    var url = Uri.http("api.ganeshpay.in", "/AEPS/api/data/CheckEkyc");
+    final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
-
-    });
-
+    );
     print(response);
 
     if (response.statusCode == 200) {
-
       var dataa = json.decode(response.body);
-      var status = dataa["status"];
+      print(dataa);
+      var status = dataa["Status"];
+      var msz = dataa["Message"];
+      if(status == true) {
+        // Handle success case
+      } else if(msz == "2FAREQUIRED") {
+        setState(() {
+          show=true;
+        });
 
-      if(status == true){
+      } else {
 
-      }else{
+        setState(() {
+          show=false;
+        });
 
-        CoolAlert.show(
-          backgroundColor: PrimaryColor.withOpacity(0.7),
-          context: context,
-          type: CoolAlertType.info,
-          text: "You Are Not Register With This Service",
-          title: "AEPS2",
-          confirmBtnText: 'Register Now',
-          confirmBtnColor: Colors.green,
-          onConfirmBtnTap: (){
-            setState(() {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AEPS2StatusCheck()));
-            });
-
-          },
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
         );
-
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       }
-
-
-
+    } else if (response.statusCode == 401) {
+      final storage = FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
     } else {
       throw Exception('Failed to load themes');
     }
+  }
 
 
-  }*/
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -212,6 +210,9 @@ class _AepsmainState extends State<Aepsmain> {
     String response = "";
     try {
       final result = await platform.invokeMethod('deviceconnect');
+
+      debugPrint('devicccccce:$result');
+
       response = result.toString();
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
@@ -231,7 +232,6 @@ class _AepsmainState extends State<Aepsmain> {
         lodervisi = false;
         deviconn = false;
         devicename = "STARTEK";
-
       }else if(response == "com.scl.rdservice"){
 
         _responseFromNativeCode = "Device is Connected";
@@ -239,12 +239,29 @@ class _AepsmainState extends State<Aepsmain> {
         deviconn = false;
         devicename = "MORPHO";
 
-      }else{
+      }
+      else if(response == "com.mantra.mfs110.rdservice"){
 
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "mfs110";
+
+      }else if(response == 'com.acpl.registersdk_l1'){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "Startek l1";
+
+      }else{
         _responseFromNativeCode = "Device is Not Connected";
         lodervisi = false;
         deviconn = true;
       }
+
+
+
 
     });
   }
@@ -254,7 +271,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/cashWithdrawal");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/cashWithdrawal");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -324,8 +341,12 @@ class _AepsmainState extends State<Aepsmain> {
 
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
+      _timer?.cancel();
       setState(() {
         _isloading = false;
       });
@@ -350,6 +371,38 @@ class _AepsmainState extends State<Aepsmain> {
 
       }else{
 
+        if(addinfo=='Please do transactional 2fa before initiating transaction'){
+
+          showCupertinoDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return CupertinoAlertDialog(
+                title: Text('Alert'),
+                content: Text(addinfo),
+                actions: <Widget>[
+                  CupertinoDialogAction(
+                    child: Text("Go to 2Fa"),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => twoFAVerify()),
+                      );
+                    },
+                  ),
+                  CupertinoDialogAction(
+                    child: Text("Cancel"),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              );
+            },
+          );
+        }
+
         setState(() {
           _isloading = false;
           aeps2Visible = true;
@@ -367,12 +420,16 @@ class _AepsmainState extends State<Aepsmain> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      _timer?.cancel();
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -381,7 +438,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/cashWithdrawal2");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/cashWithdrawal2");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -451,7 +508,10 @@ class _AepsmainState extends State<Aepsmain> {
 
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
       setState(() {
         _isloading = false;
@@ -494,12 +554,15 @@ class _AepsmainState extends State<Aepsmain> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -526,7 +589,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -549,7 +612,10 @@ class _AepsmainState extends State<Aepsmain> {
     });
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
@@ -589,7 +655,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/CheckAepsvideo", {
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/CheckAepsvideo", {
       "transamount": trnamnt,
       "agentid": agentid,
     });
@@ -615,7 +681,10 @@ class _AepsmainState extends State<Aepsmain> {
     debugPrint('responscode:${response.statusCode}');
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
@@ -670,13 +739,13 @@ class _AepsmainState extends State<Aepsmain> {
 
     }
 
-       if(pendingvideosts == false){
+    if(pendingvideosts == false){
 
-         setState(() {
-           _isloading = true;
-         });
+      setState(() {
+        _isloading = true;
+      });
 
-       }
+    }
 
 
     MediaInfo mediaInfo = await VideoCompress.compressVideo(
@@ -711,7 +780,7 @@ class _AepsmainState extends State<Aepsmain> {
   Future<void> uploadVideo(String agentid, String video) async {
 
 
-    var url = new Uri.https("test.vastwebindia.com", "/api/user/Videolink");
+    var url = new Uri.https("www.universalrecharge.co.in", "/api/user/Videolink");
 
     Map map = {
       "Videolink": video,
@@ -732,7 +801,7 @@ class _AepsmainState extends State<Aepsmain> {
           body: body).timeout(Duration(seconds: 15), onTimeout: () {
 
         setState(() {
-            _isloading = false;
+          _isloading = false;
 
           final snackBar2 = SnackBar(
             backgroundColor: Colors.red[900],
@@ -747,7 +816,9 @@ class _AepsmainState extends State<Aepsmain> {
 
       debugPrint('responscode2:${response.statusCode}');
       print(response);
-
+      setState(() {
+        show=false;
+      });
       if (response.statusCode == 200) {
         var dataa = json.decode(response.body);
         var sts = dataa["status"].toString();
@@ -794,9 +865,12 @@ class _AepsmainState extends State<Aepsmain> {
           );
 
         }
-      } else {
-
-        throw Exception('Failed');
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
@@ -811,7 +885,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/AepsStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -865,10 +939,12 @@ class _AepsmainState extends State<Aepsmain> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -876,7 +952,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/VideoStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/VideoStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -897,7 +973,6 @@ class _AepsmainState extends State<Aepsmain> {
     });
 
     print(response);
-
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
@@ -956,34 +1031,39 @@ class _AepsmainState extends State<Aepsmain> {
 
   }
 
+  Timer _timer; // Declare a Timer variable
 
   @override
+
   void initState() {
     super.initState();
+
+    _timer = Timer.periodic(Duration(seconds:5), (Timer timer) {
+      aepsstatuscheck();
+    });
     checkaepstrnstatus();
     funt();
     getloctation();
     getlocationcall();
     aepsbank();
-    //getCurrentLocation();
     datee = DateFormat('EEE d MMM kk:mm:ss').format(now);
     UsbSerial.usbEventStream.listen((UsbEvent event) {
       _getPorts();
     });
     _getPorts();
-
   }
-
   @override
   void dispose() {
+    _timer?.cancel();
+
     super.dispose();
     _connectTo(null);
   }
 
   Future<void> getlocationcall ()async{
 
-   await getCurrentLocation();
-   return getCurrentLocation();
+    await getCurrentLocation();
+    return getCurrentLocation();
   }
 
   void funt(){
@@ -998,11 +1078,9 @@ class _AepsmainState extends State<Aepsmain> {
   String rdServices,MyDevice;
 
   Future<void> aepsbank() async {
-
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -1062,185 +1140,212 @@ class _AepsmainState extends State<Aepsmain> {
         context: context,
         builder: (BuildContext context) {
           return RepaintBoundary(
-            key: previewContainer,
-            child: Container(
-              color: Colors.black.withOpacity(0.8),
-              alignment: Alignment.topLeft,
-              child: AlertDialog(
-                insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
-                /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
-                buttonPadding: EdgeInsets.all(0),
-                titlePadding: EdgeInsets.all(0),
-                contentPadding: EdgeInsets.only(left: 10, right: 10),
-                title: Column(
-                  children: [
-                    Container(
-                      color: PrimaryColor,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              padding: EdgeInsets.only(
-                                  top: 15, bottom: 15, left: 10, right: 10),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.check_circle,color: Colors.green,),
-                                  SizedBox(
-                                    width: 4,
-                                  ),
-                                  Text(
-                                    'Cash Withdrawal Receipt'.toUpperCase(),
-                                    style:
-                                    TextStyle(color: TextColor, fontSize: 18),
-                                  ),
-                                ],
+              key: previewContainer,
+              child: Container(
+                color: Colors.black.withOpacity(0.8),
+                alignment: Alignment.topLeft,
+                child: AlertDialog(
+                  insetPadding: EdgeInsets.only(right: 10, left: 10,top: 30,bottom: 30),
+                  /*insetPadding: EdgeInsets.only(right: 122, left: 0,top: 38,),*/
+                  buttonPadding: EdgeInsets.all(0),
+                  titlePadding: EdgeInsets.all(0),
+                  contentPadding: EdgeInsets.only(left: 10, right: 10),
+                  title: Column(
+                    children: [
+                      Container(
+                        color: PrimaryColor,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: EdgeInsets.only(
+                                    top: 15, bottom: 15, left: 10, right: 10),
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.check_circle,color: Colors.green,),
+                                    SizedBox(
+                                      width: 4,
+                                    ),
+                                    Text(
+                                      'Cash Withdrawal Receipt'.toUpperCase(),
+                                      style:
+                                      TextStyle(color: TextColor, fontSize: 18),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
 
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  content: Container(
+                    height: 300,
+                    margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0XFFe8e8e8),
+                            blurRadius: .5,
+                            spreadRadius: 1,
+                            offset:
+                            Offset(.0, .0), // shadow direction: bottom right
+                          )
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                content: Container(
-                  height: 230,
-                  margin: EdgeInsets.only(left: 0, right: 0, top: 10,bottom: 10),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0XFFe8e8e8),
-                          blurRadius: .5,
-                          spreadRadius: 1,
-                          offset:
-                          Offset(.0, .0), // shadow direction: bottom right
-                        )
-                      ],
-                    ),
-                    child: Container(
-                      color: TextColor,
-                      padding: EdgeInsets.only(
-                          top: 10, bottom: 0, left: 5, right: 5),
-                      child: Column(
-                        children: [
-                          CustomerInfo(
-                            firstText:getTranslated(context, 'Transaction Status'),
-                            secondText: trnstatus,
-                          ),
-                          CustomerInfo(
-                            firstText: getTranslated(context, 'Bank RRN'),
-                            secondText: trnbnkrrn,
-                          ),
-                          CustomerInfo(
-                            firstText:getTranslated(context, 'Date & Time'),
-                            secondText: datee,
-                          ),
-                          CustomerInfo(
-                              firstText:getTranslated(context, 'Amount'),
-                              secondText: "\u{20B9} $trnsamount"
-                          ),
-                          CustomerInfo(
-                            firstText:getTranslated(context, 'Remain Amount'),
-                            secondText: "\u{20B9} $remamount",
-                          ),
-                          CustomerInfo(
-                            firstText:getTranslated(context, 'Bank Name'),
-                            secondText: bankname,
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              GestureDetector(
-                                onTap: ()async{
+                      child: Container(
+                        color: TextColor,
+                        padding: EdgeInsets.only(
+                            top: 10, bottom: 0, left: 5, right: 5),
+                        child: Column(
+                          children: [
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Transaction Status'),
+                              secondText: trnstatus,
+                            ),
+                            CustomerInfo(
+                              firstText: getTranslated(context, 'Bank RRN'),
+                              secondText: trnbnkrrn,
+                            ),
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Date & Time'),
+                              secondText: datee,
+                            ),
+                            CustomerInfo(
+                                firstText:getTranslated(context, 'Amount'),
+                                secondText: "\u{20B9} $trnsamount"
+                            ),
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Remain Amount'),
+                              secondText: "\u{20B9} $remamount",
+                            ),
+                            CustomerInfo(
+                              firstText:getTranslated(context, 'Bank Name'),
+                              secondText: bankname,
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: ()async{
+                                    RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
+                                    ui.Image image = await boundary.toImage();
+                                    final directory = (await getApplicationDocumentsDirectory()).path;
+                                    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+                                    Uint8List pngBytes = byteData.buffer.asUint8List();
+                                    print(pngBytes);
+                                    File imgFile =new File('$directory/ddd.png');
+                                    imgFile.writeAsBytes(pngBytes);
 
-                                  RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
-                                  ui.Image image = await boundary.toImage();
-                                  final directory = (await getApplicationDocumentsDirectory()).path;
-                                  ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-                                  Uint8List pngBytes = byteData.buffer.asUint8List();
-                                  print(pngBytes);
-                                  File imgFile =new File('$directory/ddd.png');
-                                  imgFile.writeAsBytes(pngBytes);
+                                    final result = await ImageGallerySaver.saveImage(pngBytes);
 
-                                  final result = await ImageGallerySaver.saveImage(pngBytes);
-
-                                  final imagePicker = ImagePicker();
-                                  final pickedFile = await imagePicker.getImage(
-                                  source: ImageSource.gallery,
-                                  );
-                                  if (pickedFile != null) {
-                                  setState(() {
-                                  imagePaths.add(pickedFile.path);
-                                  });
-                                  }
-
-                                  _onShareData(context);
-
-                                },
-                                child: Container(
-                                    margin: EdgeInsets.only(right: 1),
-                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        border: Border.all(
-                                            color: PrimaryColor
-                                        ),
-                                        color: PrimaryColor
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Icon(Icons.share,color: TextColor,size: 16,),
-                                        SizedBox(
-                                          width: 4,
-                                        ),
-                                        Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: TextColor,fontSize: 12),),
-                                      ],
-                                    )
+                                    final imagePicker = ImagePicker();
+                                    final pickedFile = await imagePicker.getImage(
+                                      source: ImageSource.gallery,
+                                    );
+                                    if (pickedFile != null) {
+                                      setState(() {
+                                        imagePaths.add(pickedFile.path);
+                                      });
+                                    }
+                                    _onShareData(context);
+                                  },
+                                  child: Container(
+                                      margin: EdgeInsets.only(right: 1),
+                                      padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                              color: PrimaryColor
+                                          ),
+                                          color: PrimaryColor
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.share,color: TextColor,size: 16,),
+                                          SizedBox(
+                                            width: 4,
+                                          ),
+                                          Text(getTranslated(context, 'Share Receipt'),style: TextStyle(color: TextColor,fontSize: 12),),
+                                        ],
+                                      )
+                                  ),
                                 ),
+                                GestureDetector(
+                                  onTap: (){
+                                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
+                                  },
+                                  child: Container(
+                                      margin: EdgeInsets.only(right: 0),
+                                      padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                              color: PrimaryColor
+                                          ),
+                                          color: PrimaryColor
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.clear,color: TextColor,size: 16,),
+                                          SizedBox(
+                                            width: 4,
+                                          ),
+                                          Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                        ],
+                                      )
+                                  ),
+                                )
+                              ],
+                            ),
+                            Text('Note :If you have to do the transaction again, please do 2f. press here',style: TextStyle(color: Colors.red,fontSize: 12),),
+                            GestureDetector(
+                              onTap: (){
+                                setState(() {
+                                  show=false;
+                                });
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => twoFAVerify()));
+                              },
+                              child: Container(
+                                  width: 100,
+                                  margin: EdgeInsets.only(right: 0),
+                                  padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                          color: PrimaryColor
+                                      ),
+                                      color: PrimaryColor
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.fingerprint,color: TextColor,size: 16,),
+                                      SizedBox(
+                                        width: 4,
+                                      ),
+                                      Text('Go To 2Fa',style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                    ],
+                                  )
                               ),
+                            ),
 
-                              GestureDetector(
-                                onTap: (){
 
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
 
-                                },
-                                child: Container(
-                                    margin: EdgeInsets.only(right: 0),
-                                    padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        border: Border.all(
-                                            color: PrimaryColor
-                                        ),
-                                        color: PrimaryColor
-                                    ),
-                                    child: Row(
-                                      children: [
-
-                                        Icon(Icons.clear,color: TextColor,size: 16,),
-                                        SizedBox(
-                                          width: 4,
-                                        ),
-                                        Text(getTranslated(context, 'Close'),style: TextStyle(color: TextColor,fontSize: 12)),
-
-                                      ],
-                                    )
-                                ),
-                              )
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            )
+              )
           );
         });
   }
@@ -1315,8 +1420,8 @@ class _AepsmainState extends State<Aepsmain> {
                                       Container(
                                           margin: EdgeInsets.only(top: 10,bottom: 10),
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.circular(40)
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.circular(40)
                                           ),
                                           child: Icon(Icons.notification_important,size: 50,)),
                                       Expanded(
@@ -1388,30 +1493,30 @@ class _AepsmainState extends State<Aepsmain> {
                                       });
 
                                       Navigator.of(context).pop();
-                                       progressdialog();
+                                      progressdialog();
                                       _pickVideoFromCamera(agentid);
                                       //Navigator.of(context).pop();
 
                                     },
                                     child: Container(
-                                        margin: EdgeInsets.only(right: 1),
-                                        padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(3),
-                                            border: Border.all(
-                                                color: PrimaryColor
-                                            ),
-                                            color: PrimaryColor
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(Icons.video_call,color: Colors.yellow,),
-                                            SizedBox(
-                                              width: 5,
-                                            ),
-                                            Text("Now Video Upload",style: TextStyle(color: Colors.yellow,fontSize: 12,),),
-                                          ],
-                                        ),
+                                      margin: EdgeInsets.only(right: 1),
+                                      padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(3),
+                                          border: Border.all(
+                                              color: PrimaryColor
+                                          ),
+                                          color: PrimaryColor
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.video_call,color: Colors.yellow,),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text("Now Video Upload",style: TextStyle(color: Colors.yellow,fontSize: 12,),),
+                                        ],
+                                      ),
                                     ),
                                   ),
 
@@ -1538,7 +1643,7 @@ class _AepsmainState extends State<Aepsmain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
       "mobile":num
     });
     final http.Response response = await http.get(url,
@@ -1560,7 +1665,10 @@ class _AepsmainState extends State<Aepsmain> {
     });
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
       var result = dataa["RESULT"];
@@ -1835,93 +1943,7 @@ class _AepsmainState extends State<Aepsmain> {
                     ),
                   ),),
                 SizedBox(height: 2,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    GestureDetector(
-                      onTap: (){
-                        setState(() {
-                          aepsType = "AEPSService1";
-                          viewVisible = true;
-                          viewVisible1 = false;
 
-                        });
-                      },
-                      child: Container(
-                        padding: EdgeInsets.only(
-                          top: viewVisible ? 7 : 6,
-                          bottom: viewVisible ? 8 : 6,
-                          right: viewVisible ? 20 : 8,
-                          left: viewVisible ? 20 : 8,
-                        ),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
-                            borderRadius: BorderRadius.all(Radius.circular(50))),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(viewVisible ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible ? 19 : 0,),
-                            SizedBox(
-                              width: viewVisible ? 5 : 0,
-                            ),
-                            Container(
-                              child: Text("AEPS 1",
-                                style: TextStyle(
-                                    fontWeight: viewVisible
-                                        ? FontWeight.bold
-                                        : viewVisible1
-                                        ? FontWeight.normal
-                                        : FontWeight.normal),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                   /* GestureDetector(
-                      onTap: (){
-                        setState(() {
-                          aepsType = "AEPSService2";
-                          viewVisible = false;
-                          viewVisible1 = true;
-                          checkAepsOutlet();
-
-                        });
-                      },
-                      child: Container(
-                        padding: EdgeInsets.only(
-                          top: viewVisible1 ? 7 : 6,
-                          bottom: viewVisible1 ? 8 : 6,
-                          right: viewVisible1 ? 20 : 8,
-                          left: viewVisible1 ? 20 : 8,
-                        ),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(border: Border.all(color: SecondaryColor,),
-                            borderRadius: BorderRadius.all(Radius.circular(50))),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(viewVisible1 ? Icons.check_circle : Icons.check_circle,color:SecondaryColor, size: viewVisible1 ? 19 : 0,),
-                            SizedBox(
-                              width: viewVisible1 ? 5 : 0,
-                            ),
-                            Container(
-                              child: Text("AEPS 2",
-                                style: TextStyle(
-                                    fontWeight: viewVisible1
-                                        ? FontWeight.bold
-                                        : viewVisible
-                                        ? FontWeight.normal
-                                        : FontWeight.normal),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),*/
-                  ],
-                ),
-                SizedBox(height: 2,),
                 Container(
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Aadhar Number'),
@@ -2179,11 +2201,11 @@ class _AepsmainState extends State<Aepsmain> {
                         child: GestureDetector(
                           onTap: (){
                             Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
-                                  transitionDuration: Duration(seconds: 0),
-                                ),
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),
                             );
                           },
                           child: Container(
@@ -2206,16 +2228,16 @@ class _AepsmainState extends State<Aepsmain> {
                           GestureDetector(
                             onTap: (){
                               Navigator.push(
-                                  context,
-                                  PageRouteBuilder(
-                                    pageBuilder: (context, animation1, animation2) => Ministatement(
-                                      name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-                                    transitionDuration: Duration(seconds: 0),
-                                  ),
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Ministatement(
+                                    name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),
                               );
                             },
                             child: Container(
-                              width: 105,
+                                width: 105,
                                 margin: EdgeInsets.only(right: 1),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -2235,16 +2257,16 @@ class _AepsmainState extends State<Aepsmain> {
                             onTap: (){
 
                               Navigator.push(
-                                  context,
-                                  PageRouteBuilder(
-                                    pageBuilder: (context, animation1, animation2) => Aepscheckbalance(
-                                      name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-                                    transitionDuration: Duration(seconds: 0),
-                                  ),
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aepscheckbalance(
+                                    name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),
                               );
                             },
                             child: Container(
-                              width: 120,
+                                width: 120,
                                 margin: EdgeInsets.only(right: 10),
                                 padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
                                 decoration: BoxDecoration(
@@ -2264,7 +2286,10 @@ class _AepsmainState extends State<Aepsmain> {
                   ),
                 ),
                 SizedBox(height: 10,),
-             /*   Visibility(
+
+
+
+                /*   Visibility(
                   visible: aeps2Visible,
                   child: Container(
                       child: Column(
@@ -2337,6 +2362,38 @@ class _AepsmainState extends State<Aepsmain> {
 
                   ),
                 )*/
+                SizedBox(
+                  height: 20,
+                ),
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Visibility(
+                        visible: show,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => twoFAVerify()),
+                            );
+                          },
+                          child: BlinkingBorderContainer(
+                            child: Container(
+                              width: 300,
+                              padding: EdgeInsets.all(20.0),
+                              child: Text(
+                                "Note :If you have to do the transaction again, please do 2f. press here",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.black, fontSize: 20),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -2345,7 +2402,7 @@ class _AepsmainState extends State<Aepsmain> {
     );
   }
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -2402,8 +2459,8 @@ class CustomerInfo extends StatelessWidget {
                   child: Text(firstText)),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16,),
-                      textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
+                    style: TextStyle(fontSize: 16,),
+                    textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
             ],
           ),
         ),
@@ -2413,6 +2470,52 @@ class CustomerInfo extends StatelessWidget {
           color: PrimaryColor.withOpacity(0.1),
         )
       ],
+    );
+  }
+}
+class BlinkingBorderContainer extends StatefulWidget {
+  final Widget child;
+
+  BlinkingBorderContainer({ this.child});
+
+  @override
+  _BlinkingBorderContainerState createState() => _BlinkingBorderContainerState();
+}
+
+class _BlinkingBorderContainerState extends State<BlinkingBorderContainer> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 500),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          child: widget.child,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.blue.withOpacity(_controller.value),
+              width: 3.0,
+            ),
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        );
+      },
     );
   }
 }

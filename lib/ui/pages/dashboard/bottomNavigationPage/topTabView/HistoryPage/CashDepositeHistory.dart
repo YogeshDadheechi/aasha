@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -7,6 +8,8 @@ import 'dart:convert';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+
+import '../../../../login/login.dart';
 
 
 class CashDepositeHistoryPage extends StatefulWidget {
@@ -165,7 +168,7 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/api/data/CashDepositHistory", {
+      new Uri.http("api.ganeshpay.in", "/api/data/CashDepositHistory", {
         "from": fromdate,
         "to": todate,
         "status": status,
@@ -228,8 +231,12 @@ class _CashDepositeHistoryPageState extends State<CashDepositeHistoryPage> {
         });
 
 
-      } else {
-        throw Exception('Failed');
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 

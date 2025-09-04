@@ -1,4 +1,5 @@
- import 'dart:convert';
+//@dart = 2.9
+import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
@@ -21,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 import 'mobileRecharge.dart';
 
@@ -32,7 +34,7 @@ class insurancePage extends StatefulWidget {
 }
 
 class insurancestate extends State<insurancePage> {
-
+  DateTime selectedDate = DateTime.now();
   bool textButton1 = false;
   bool custominfolay1 = false;
   bool nodatalay = false;
@@ -68,13 +70,71 @@ class insurancestate extends State<insurancePage> {
   String accnumhint = "Agency Code";
   String accnumhint2 = "Agency Code";
   String insuranceoptcode,duedate,rechargeamnt,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid, imei,lat, long, city, address, postcode,status;
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime picked = await showDatePicker(
+        context: context,
+        initialDate: selectedDate,
+        builder: (context, child) {
+          return Theme(
+              data: ThemeData.light().copyWith(
+                primaryColor:SecondaryColor,
+                accentColor: SecondaryColor,
+                colorScheme: ColorScheme.light(
+                  primary:SecondaryColor,
+                  onSurface: Colors.white,
+                  surface: Colors.white,
+
+                ),
+                inputDecorationTheme: InputDecorationTheme(
+                  border: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: TextColor)
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                      borderSide:BorderSide(width: 1,color: TextColor)
+                  ),
+                  hintStyle: TextStyle(
+                    color: TextColor,
+                  ),
+                ),
+                textTheme: TextTheme(
+
+                ),
+                hintColor:SecondaryColor ,
+                buttonTheme: ButtonThemeData(
+                  textTheme: ButtonTextTheme.primary,
+                ),
+                dialogBackgroundColor:PrimaryColor,
+              ),
+              // This will change to dark theme.
+              child:Container(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 50.0),
+                  child: Container(
+                    child: child,
+                  ),
+                ),
+              )
+          );
+        },
+        firstDate: DateTime(1980),
+        lastDate: DateTime(2050));
+    if (picked != null && picked != selectedDate)
+      setState(() {
+        selectedDate = picked;
+      });
+  }
+
+
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+
+
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -94,8 +154,12 @@ class insurancestate extends State<insurancePage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -105,25 +169,27 @@ class insurancestate extends State<insurancePage> {
   final TextEditingController agencycode = TextEditingController();
   final TextEditingController agencycode2= TextEditingController();
 
-  Future<void> insurancerechtask(String id, String num, String opt, String amnt, String lat,String long, String city,String address, String pin,String intype,String ipadd,String model,String key, String iv) async {
+  Future<void> insurancerechtask(String id, String num, String opt, String amnt, String lat,String long,
+
+      String city,String address, String pin,String intype,String ipadd,String model,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
         "amn": amnt,
-        "pc": agencycode.text,
-        "bu": agencycode2.text,
+        "pc": selectedDate,
+        "bu": agencycode.text,
         "acno": "",
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -189,11 +255,13 @@ class insurancestate extends State<insurancePage> {
           );
         }
 
-
-
-      } else {
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -211,7 +279,7 @@ class insurancestate extends State<insurancePage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -234,7 +302,6 @@ class insurancestate extends State<insurancePage> {
       });
 
     });
-
     print(response);
 
     if (response.statusCode == 200) {
@@ -274,16 +341,19 @@ class insurancestate extends State<insurancePage> {
           custominfolay1 = false;
         });
 
+
       }
 
 
 
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -291,7 +361,7 @@ class insurancestate extends State<insurancePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -308,7 +378,7 @@ class insurancestate extends State<insurancePage> {
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
 
-       status = data["RESULT"];
+      status = data["RESULT"];
 
       setState(() {
         status;
@@ -656,7 +726,8 @@ class insurancestate extends State<insurancePage> {
                       child: InputTextField(
                         inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[0-9/]")),],
                         controller: agencycode,
-                        keyBordType: TextInputType.datetime,
+                        hint: selectedDate==null ? 'pick a date' :"${selectedDate.toLocal()}".split(' ')[0],
+                        iButton: InkWell(onTap: (){_selectDate(context);},child: Icon(Icons.calendar_month,color:SecondaryColor,size: 40,)),
                         label: accnumhint,
                         maxLength: accmaxlength,
                         obscureText: false,
@@ -684,7 +755,6 @@ class insurancestate extends State<insurancePage> {
                           color: PrimaryColor,
                         ),
                         borderSide: BorderSide(width: 2, style: BorderStyle.solid),
-
                       ),
                     ),
                   ),
@@ -696,7 +766,7 @@ class insurancestate extends State<insurancePage> {
                     child: InputTextField(
                         controller: consumernumber,
                         checkenable: numberenable,
-                        keyBordType: TextInputType.number,
+                        //keyBordType: TextInputType.number,
                         maxLength: maxlen,
                         label: firsttexthint,
                         iButton: Visibility(
@@ -816,6 +886,18 @@ class insurancestate extends State<insurancePage> {
 
                         DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                         AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                        modelname = androidDeviceInfo.model;
+                        androidid = androidDeviceInfo.androidId;
+                        imei = androidDeviceInfo.androidId;
+
+
+                        netname = prefs.getString('conntype');
+                        ipadd = prefs.getString('ipaddress');
+                        //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                        //AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+//
+                        imei = androidDeviceInfo.androidId;
 
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;

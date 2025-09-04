@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 import android.content.Context;
 

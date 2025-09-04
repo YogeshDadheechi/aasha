@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -58,7 +59,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/AntiVirus_Security",{
+    new Uri.http("api.ganeshpay.in", "/api/data/AntiVirus_Security",{
 
     });
     final http.Response response = await http.get(
@@ -118,7 +119,7 @@ class _AntiVirusSecurityState extends State<AntiVirusSecurity> {
     var a = await storage.read(key: "accessToken");
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/api/data/AntiVirus_Secu_Purcharse", {
+    var uri = new Uri.http("api.ganeshpay.in", "/api/data/AntiVirus_Secu_Purcharse", {
       "sspcode":sspCode,
       "offerprice": offerPrice,
       "planname": planeName,

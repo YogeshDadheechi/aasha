@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 import io.flutter.app.FlutterApplication
 import io.flutter.plugin.common.PluginRegistry
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback

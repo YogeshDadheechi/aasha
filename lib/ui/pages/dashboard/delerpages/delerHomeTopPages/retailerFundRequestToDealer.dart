@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -18,6 +19,8 @@ import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../login/login.dart';
 
 
 
@@ -270,7 +273,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/DealerRetailerRequestRecivedReports", {
+    new Uri.http("api.ganeshpay.in", "/api/data/DealerRetailerRequestRecivedReports", {
       "txt_frm_date":from,
       "txt_to_date" :to,
     });
@@ -296,7 +299,11 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
       setState(() {
         requestList = message;
       });
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -308,7 +315,7 @@ class _FundRequestToDealerState extends State<FundRequestToDealer> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/update_purchase_dlm_to_rem", {
+    new Uri.http("api.ganeshpay.in", "/api/data/update_purchase_dlm_to_rem", {
       "hdidno":idno,
       "hdtype" :type,
       "txtcommentwrite":comment,

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -9,6 +10,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import '../../../../login/login.dart';
 import '../Sharepghistory.dart';
 
 
@@ -153,7 +155,7 @@ class _pghistorypageState extends State<pghistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/PaymentGateway/api/data/ShowGetewayreports", {
+      new Uri.http("api.ganeshpay.in", "/PaymentGateway/api/data/ShowGetewayreports", {
         "ddlstatus": "ALL",
         "txt_frm_date": fromdate,
         "txt_to_date": todate
@@ -189,9 +191,13 @@ class _pghistorypageState extends State<pghistorypage> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 

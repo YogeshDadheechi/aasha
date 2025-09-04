@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs
-
+//@dart=2.9
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -65,7 +65,7 @@ class _PrintCashDepositdataState extends State<PrintCashDepositdata> {
                 child: pw.Image(img),
               ),
 
-              pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
+              pw.Text("Ganesh Pay",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
                   height: 10

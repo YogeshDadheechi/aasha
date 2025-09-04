@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class _MasterInfoState extends State<MasterInfo> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/Data/MasterInfo");
+    var url = new Uri.http("api.ganeshpay.in", "/api/Data/MasterInfo");
     final http.Response response = await http.get(
       url,
       headers: {

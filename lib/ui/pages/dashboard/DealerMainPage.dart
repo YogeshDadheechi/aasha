@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -57,7 +58,7 @@ class _DashboardState extends State<DealermaninDashboard> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -128,7 +129,11 @@ class _DashboardState extends State<DealermaninDashboard> {
        prefs.setString('dealerDpPhoto', photo);
 
 
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -153,7 +158,7 @@ class _DashboardState extends State<DealermaninDashboard> {
     if(selectedDate.isAfter(parsedDate) || selectedDate == parsedDate){
 
       final storage = new FlutterSecureStorage();
-      storage.deleteAll();
+     // storage.deleteAll();
 
       CoolAlert.show(
         backgroundColor: PrimaryColor.withOpacity(0.6),
@@ -188,7 +193,7 @@ class _DashboardState extends State<DealermaninDashboard> {
     var a = await storage.read(key: "accessToken");
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Dealer_CallAutofundtransfer",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Dealer_CallAutofundtransfer",{
       "userid":retailerId,
     });
     final http.Response response = await http.post(
@@ -206,10 +211,13 @@ class _DashboardState extends State<DealermaninDashboard> {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
 
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
 
   }
 
@@ -278,7 +286,7 @@ class _DashboardState extends State<DealermaninDashboard> {
                 icon: Icon(Icons.menu_open_rounded,color: TextColor,size: 30,),
                 onPressed: () => _scaffoldKey.currentState.openDrawer(),
               ),
-              /*title: Text("Aasha Digital India",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
+              /*title: Text("Ganesh Pay",style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),*/
               title: Transform.translate(
                   offset: Offset(-30.0, 0.0),
                   child: Column(
@@ -432,7 +440,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/remaindealer");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/remaindealer");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',

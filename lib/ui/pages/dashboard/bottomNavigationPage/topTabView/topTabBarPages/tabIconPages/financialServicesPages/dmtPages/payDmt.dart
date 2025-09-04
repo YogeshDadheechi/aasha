@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -27,12 +28,15 @@ import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:uuid/uuid.dart';
 import 'dart:io' as Io;
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
 class DmtPay extends StatefulWidget {
   final String bankname,accnum,ifscc,remid,mode,name,uniqueid,kycsts;
-  const DmtPay({Key key, this.bankname, this.accnum, this.ifscc, this.remid, this.mode, this.name, this.uniqueid, this.kycsts}) : super(key: key);
+  const DmtPay({Key key, this.bankname, this.accnum,
+    this.ifscc, this.remid, this.mode, this.name,
+    this.uniqueid, this.kycsts}) : super(key: key);
 
   @override
   _DmtPayState createState() => _DmtPayState();
@@ -74,13 +78,14 @@ class _DmtPayState extends State<DmtPay> {
   bool _isAuthenticating = false;
 
 
-  Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
+  Future<void> sendmoneyapi(String namee,String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
     Map map = {
       "umm": userid,
+      "name":namee,
       "snn": num,
       "fggg": ifsc,
       "eee": benefiid,
@@ -171,9 +176,13 @@ class _DmtPayState extends State<DmtPay> {
 
         Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -187,7 +196,7 @@ class _DmtPayState extends State<DmtPay> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
 
     Map map = {
       "umm": userid,
@@ -260,32 +269,36 @@ class _DmtPayState extends State<DmtPay> {
       });
     });
 
-      print(response);
+    print(response);
 
-      if (response.statusCode == 200) {
+    if (response.statusCode == 200) {
 
-        setState(() {
-          _isloading = false;
-          btnclick = true;
-        });
-
-        var data = json.decode(response.body);
-        acccno = data["Accountno"];
-        ifscodee = data["Ifsccode"];
-        amountt = data["TotalAmount"].toString();
-        bnknamee = data["BankName"];
-        dateortime = data["Time"];
-        var detsils = data["data"];
-        statuss = detsils[0]["Status"];
-        bnkrrid = detsils[0]["bankrefid"];
-       /* txnidd = detsils[0]["txnids"];*/
-
-        Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-
-      } else {
+      setState(() {
         _isloading = false;
-        throw Exception('Failed');
-      }
+        btnclick = true;
+      });
+
+      var data = json.decode(response.body);
+      acccno = data["Accountno"];
+      ifscodee = data["Ifsccode"];
+      amountt = data["TotalAmount"].toString();
+      bnknamee = data["BankName"];
+      dateortime = data["Time"];
+      var detsils = data["data"];
+      statuss = detsils[0]["Status"];
+      bnkrrid = detsils[0]["bankrefid"];
+      /* txnidd = detsils[0]["txnids"];*/
+
+      Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
+
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      _isloading  = false;
+      throw Exception('Failed to load themes');
+    }
 
 
   }
@@ -298,7 +311,7 @@ class _DmtPayState extends State<DmtPay> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -338,10 +351,12 @@ class _DmtPayState extends State<DmtPay> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -353,7 +368,7 @@ class _DmtPayState extends State<DmtPay> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -425,27 +440,27 @@ class _DmtPayState extends State<DmtPay> {
 
     PickedFile pickedFile = await uploadimage.getImage(source: ImageSource.camera, imageQuality: 50);
 
-   try{
+    try{
 
-     final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
-     imagepath = base64Encode(bytes1);
+      final bytes1 = Io.File(pickedFile.path).readAsBytesSync();
+      imagepath = base64Encode(bytes1);
 
-     sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
+      sendmoneydetails2(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
 
 
-   }catch(e){
+    }catch(e){
 
-     setState(() {
-       _isloading = false;
-     });
+      setState(() {
+        _isloading = false;
+      });
 
-     final snackBar2 = SnackBar(
-       backgroundColor: Colors.red[900],
-       content: Text("Please Upload Your Selfie !!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-     );
+      final snackBar2 = SnackBar(
+        backgroundColor: Colors.red[900],
+        content: Text("Please Upload Your Selfie !!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+      );
 
-     ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-   }
+      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+    }
 
 
 
@@ -744,7 +759,7 @@ class _DmtPayState extends State<DmtPay> {
               ),
               Column(
                 children: [
-                  
+
                   SizedBox(height: 10,),
                   Container(
                     child: InputTextField(
@@ -900,7 +915,7 @@ class _DmtPayState extends State<DmtPay> {
                       child: InputTextField(
                         label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
-                        inputFormatter: [ FilteringTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
                         maxLength: 10,
                         obscureText: false,
@@ -1084,7 +1099,7 @@ class _DmtPayState extends State<DmtPay> {
                             }
                           } else{
 
-                           /* setState(() {
+                            /* setState(() {
                               _isloading = true;
                               _validate = false;
                               btnclick = false;
@@ -1107,7 +1122,7 @@ class _DmtPayState extends State<DmtPay> {
                               btnclick = false;
                             });
 
-                            sendmoneydetails(sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
+                            sendmoneydetails(widget.name,sendnum, widget.ifscc, "123456", amount.text, transpin.text, widget.accnum, widget.mode, androidid, widget.bankname, ipadd, "lat", "long", modelname, "address", "city", "postcode", netname);
 
                           }
 
@@ -1136,7 +1151,9 @@ class _DmtPayState extends State<DmtPay> {
     );
   }
 
-  void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
+  void sendmoneydetails(String name,String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,
+      String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,
+      String city, String postcode,String intype) async{
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
@@ -1173,6 +1190,7 @@ class _DmtPayState extends State<DmtPay> {
     final encrypted15 =encrypter.encrypt(city, iv: iv);
     final encrypted16 =encrypter.encrypt(postcode, iv: iv);
     final encrypted17 =encrypter.encrypt(intype, iv: iv);
+    final encrypted18 =encrypter.encrypt(name, iv: iv);
 
 
 
@@ -1193,9 +1211,10 @@ class _DmtPayState extends State<DmtPay> {
     String cityyyy = encrypted15.base64;
     String postall = encrypted16.base64;
     String intttyp = encrypted17.base64;
+    String namee = encrypted18.base64;
 
 
-    sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
+    sendmoneyapi(namee,useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
 
   }
 
@@ -1264,7 +1283,7 @@ class _DmtPayState extends State<DmtPay> {
   }
 
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {

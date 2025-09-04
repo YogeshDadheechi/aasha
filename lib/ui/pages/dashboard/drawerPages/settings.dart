@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:myapp/ui/pages/dashboard/drawerPages/pinChange.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
 
+import '../../login/login.dart';
 import 'forgotPin.dart';
 
 class AppSettings extends StatefulWidget {
@@ -133,7 +135,7 @@ class _AppSettingsState extends State<AppSettings> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/TwoFactorStatus");
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/TwoFactorStatus");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -191,8 +193,11 @@ class _AppSettingsState extends State<AppSettings> {
 
 
 
-    } else {
-
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       loading = false;
       throw Exception('Failed to load themes');
     }
@@ -204,7 +209,7 @@ class _AppSettingsState extends State<AppSettings> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Account/TwoFactorAuthentication",{
+    new Uri.http("api.ganeshpay.in", "/api/Account/TwoFactorAuthentication",{
       "status":stf,
       "passcodetype":pass,
     });
@@ -245,7 +250,12 @@ class _AppSettingsState extends State<AppSettings> {
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+     // loading = false;
       throw Exception('Failed to load themes');
     }
   }
@@ -257,7 +267,7 @@ class _AppSettingsState extends State<AppSettings> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/checkuser_Loginstatus");
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/checkuser_Loginstatus");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -356,7 +366,12 @@ class _AppSettingsState extends State<AppSettings> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      loading = false;
       throw Exception('Failed to load themes');
     }
   }

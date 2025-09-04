@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -36,7 +37,7 @@ class _HoldAndCreditPageState extends State<HoldAndCreditPage> {
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem", {
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Show_ALL_balanceremRem", {
 
 
     });
@@ -279,7 +280,7 @@ class _HoldAndCreditListState extends State<HoldAndCreditList> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Micro_Atm_hold_Rem_Report", {
+    var uri = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/Micro_Atm_hold_Rem_Report", {
     });
 
 

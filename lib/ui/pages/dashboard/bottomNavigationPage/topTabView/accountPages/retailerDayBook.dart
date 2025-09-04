@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -18,6 +19,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share/share.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../../login/login.dart';
 
 class RetailerDayBook extends StatefulWidget {
   const RetailerDayBook({Key key}) : super(key: key);
@@ -157,7 +160,7 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Retailerdaybook",{
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Retailerdaybook",{
       "from":frmDate,
       "to":toDate,
 
@@ -196,7 +199,11 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
 
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -300,14 +307,23 @@ class _RetailerDayBookState extends State<RetailerDayBook> {
                     child: Container(
                       width: 70,
                       padding: EdgeInsets.only(top: 5,bottom: 5,right: 5),
-                      child: FlatButton(
-                        color: TextColor,
+                      child: TextButton(
+                        
+                        style: ButtonStyle(
+                          backgroundColor:MaterialStateProperty.all(TextColor),
+                          shape: MaterialStateProperty.all(RoundedRectangleBorder(side: BorderSide(
+                          color: TextColor,
+                          width: 1,
+                          style: BorderStyle.solid
+                          ),borderRadius: new BorderRadius.circular(2),),)
+                        ),
+          /*              color: TextColor,
                         shape:RoundedRectangleBorder(side: BorderSide(
                             color: TextColor,
                             width: 1,
                             style: BorderStyle.solid
                         ),borderRadius: new BorderRadius.circular(2),),
-                        padding: EdgeInsets.only(left: 0,right: 0,),
+                        padding: EdgeInsets.only(left: 0,right: 0,),*/
                         onPressed: () async{
 
                           RenderRepaintBoundary boundary = previewContainer.currentContext.findRenderObject();
@@ -1002,14 +1018,23 @@ class _AppBarWidgetTwoSideState extends State<AppBarWidgetTwoSide> {
                   child: Container(
                     width: 70,
                     padding: EdgeInsets.only(top: 5,bottom: 5,right: 5),
-                    child: FlatButton(
-                      color: TextColor,
+                    child: TextButton(
+                      style: ButtonStyle(
+                        backgroundColor: MaterialStateProperty.all(TextColor),
+                        shape: MaterialStateProperty.all(RoundedRectangleBorder(side: BorderSide(
+                            color: TextColor,
+                            width: 1,
+                            style: BorderStyle.solid
+                        ),borderRadius: new BorderRadius.circular(2),),)
+                            
+                      ),
+         /*             color: TextColor,
                       shape:RoundedRectangleBorder(side: BorderSide(
                           color: TextColor,
                           width: 1,
                           style: BorderStyle.solid
                       ),borderRadius: new BorderRadius.circular(2),),
-                      padding: EdgeInsets.only(left: 0,right: 0,),
+                      padding: EdgeInsets.only(left: 0,right: 0,),*/
                       onPressed: () async{
 
 

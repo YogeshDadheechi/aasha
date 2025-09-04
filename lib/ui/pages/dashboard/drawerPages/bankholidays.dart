@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -30,7 +31,7 @@ class _BankHolidaysState extends State<BankHolidays> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Holidaysetting");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Holidaysetting");
     final http.Response response = await http.get(
       url,
       headers: {

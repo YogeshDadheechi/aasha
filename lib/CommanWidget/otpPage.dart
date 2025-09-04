@@ -1,4 +1,6 @@
-import 'dart:convert';
+
+//@dart=2.9
+ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -65,7 +67,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
 
   Future<void> _executeLogin(String user1,String pass1,String otp1,BuildContext ctx) async {
-    var url = new Uri.http("api.vastwebindia.com", "/token");
+    var url = new Uri.http("api.ganeshpay.in", "/token");
     print(url);
 
     Map body = {
@@ -209,7 +211,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
 
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -375,7 +377,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -570,7 +572,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
         "Latitude": "No location get",
@@ -769,7 +771,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+        "api.ganeshpay.in", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -808,7 +810,7 @@ class _VerifyPhoneState extends State<VerifyPhone> {
   Future<void> OTPCheck(String user4,String pass4,String key4,String vii4) async {
     String token = "";
 
-    var uri = new Uri.http("api.vastwebindia.com", "/api/Account/getOtp",
+    var uri = new Uri.http("api.ganeshpay.in", "/api/Account/getOtp",
         {
           "userid": user4,
           "pwd": pass4,

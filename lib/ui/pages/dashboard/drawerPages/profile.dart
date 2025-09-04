@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
@@ -119,7 +120,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/v1.1/data/Rem_profile");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/v1.1/data/Rem_profile");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -140,7 +141,6 @@ class _ProfileState extends State<Profile> {
     });
 
     print(response);
-
     if (response.statusCode == 200) {
       var dataa1 = json.decode(response.body);
       var result = dataa1["data"];
@@ -262,7 +262,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/UpdateRetailerProfile");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/UpdateRetailerProfile");
 
     Map map = {
       "Name" : name3,
@@ -546,7 +546,7 @@ class _ProfileState extends State<Profile> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -587,7 +587,7 @@ class _ProfileState extends State<Profile> {
 
     String token = "";
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -632,7 +632,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "AadharcardFront" : front,
       "AadharcardBack" : back,
@@ -714,7 +714,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "PancardFront" : pan1,
       "txtretailerid" : id,
@@ -795,7 +795,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "Registrationcertificatepath" : pan1,
       "txtretailerid" : id,
@@ -877,7 +877,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "ShopeWithSelfie" : selfie,
       "txtretailerid" : id,
@@ -958,7 +958,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "Serviceaggreementpath" : pan1,
       "txtretailerid" : id,
@@ -1040,7 +1040,7 @@ class _ProfileState extends State<Profile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadUserImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadUserImages");
     Map map = {
       "ProfileImagess" : image,
       "txtretailerid" : id,
@@ -1329,7 +1329,7 @@ class _ProfileState extends State<Profile> {
                                 width: 290,
                                 height: 170,
                                 fit: BoxFit.fill,
-                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharFrontPath1),
+                                image: NetworkImage("https://www.ganeshpay.in/" + checkAadharFrontPath1),
                               ),
                             ),
 
@@ -1366,7 +1366,7 @@ class _ProfileState extends State<Profile> {
                                 width: 290,
                                 height: 170,
                                 fit: BoxFit.fill,
-                                image: NetworkImage("https://test.vastwebindia.com/" + checkAadharbackpath1),
+                                image: NetworkImage("https://www.ganeshpay.in/" + checkAadharbackpath1),
                               ),
                             ),
                           ),
@@ -1567,25 +1567,25 @@ class _ProfileState extends State<Profile> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkPanPath1),
+                        image: NetworkImage("https://www.ganeshpay.in/" + checkPanPath1),
                       )
                           : viewType == getTranslated(context, 'Selfie View') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkSelfieShop1),
+                        image: NetworkImage("https://www.ganeshpay.in/" + checkSelfieShop1),
                       )
                           : viewType == getTranslated(context, 'View Gst pic') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkRegisterPath1),
+                        image: NetworkImage("https://www.ganeshpay.in/" + checkRegisterPath1),
                       )
                           : viewType == getTranslated(context, 'View Service Agreement') ? Image(
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + checkServiceAgrementPath1),
+                        image: NetworkImage("https://www.ganeshpay.in/" + checkServiceAgrementPath1),
                       )
                           : Image(
                         width: 290,
@@ -2020,7 +2020,7 @@ class _ProfileState extends State<Profile> {
   String state = "Select State";
   String district = "Select District";
 
-  String url ="https://test.vastwebindia.com/";
+  String url ="https://www.ganeshpay.in/";
 
   @override
   void dispose() {
@@ -2231,7 +2231,7 @@ class _ProfileState extends State<Profile> {
                                               height: 80,
                                               width: 80,
                                               fit: BoxFit.cover,
-                                              image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
+                                              image: NetworkImage("https://www.ganeshpay.in/" + retailerPhoto1),
                                             ),
                                           ),
                                           Positioned(

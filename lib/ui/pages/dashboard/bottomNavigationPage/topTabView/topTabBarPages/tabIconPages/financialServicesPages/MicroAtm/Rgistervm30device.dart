@@ -1,3 +1,5 @@
+
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -12,6 +14,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+
+import '../../../../../../../login/login.dart';
 
 
 class registervm30 extends StatefulWidget {
@@ -33,7 +37,7 @@ class _registervm30State extends State<registervm30> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/SubmitSnNo",{
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/SubmitSnNo",{
       "DeviceSnNo":serialno
     });
     final http.Response response = await http.post(
@@ -80,8 +84,12 @@ class _registervm30State extends State<registervm30> {
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -19,8 +20,10 @@ import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 import 'mobileRecharge.dart';
 
@@ -72,13 +75,13 @@ class Creditcardstate extends State<CreditcardPage> {
   String accnumhint = "Agency Code";
   String accnumhint2 = "Agency Code";
   String Creditcardoptcode,duedate,rechargeamnt,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid, imei,lat, long, city, address, postcode,status;
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -109,8 +112,12 @@ class Creditcardstate extends State<CreditcardPage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -127,7 +134,7 @@ class Creditcardstate extends State<CreditcardPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -138,7 +145,7 @@ class Creditcardstate extends State<CreditcardPage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -207,9 +214,13 @@ class Creditcardstate extends State<CreditcardPage> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -227,7 +238,7 @@ class Creditcardstate extends State<CreditcardPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -296,10 +307,12 @@ class Creditcardstate extends State<CreditcardPage> {
 
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -307,7 +320,7 @@ class Creditcardstate extends State<CreditcardPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -440,7 +453,23 @@ class Creditcardstate extends State<CreditcardPage> {
                                             backgroundColor:MaterialStateProperty.all(Colors.transparent) ,
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
-                                          onPressed: (){
+                                          onPressed: () async {
+                                            final prefs = await SharedPreferences.getInstance();
+                                            var dd = IpHelper().getCurrentLocation();
+                                            var hu = IpHelper().getconnectivity();
+                                            var hdddu = IpHelper().getLocalIpAddress();
+
+                                            DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                            AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                                            modelname = androidDeviceInfo.model;
+                                            androidid = androidDeviceInfo.androidId;
+
+                                            netname = prefs.getString('conntype');
+                                            ipadd = prefs.getString('ipaddress');
+                                            //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                            //AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+//
+                                            imei = androidDeviceInfo.androidId;
 
 
                                             setState(() {

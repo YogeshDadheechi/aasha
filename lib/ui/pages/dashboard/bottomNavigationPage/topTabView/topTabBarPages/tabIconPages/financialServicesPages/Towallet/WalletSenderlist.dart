@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -14,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers.dart';
 
+import '../../../../../../../login/login.dart';
 import 'Addnewwalletid.dart';
 import 'WalletSender.dart';
 import 'Walletsendmoney.dart';
@@ -47,7 +49,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/WALLET/api/WALLET/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/WALLET/api/WALLET/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -104,10 +106,12 @@ class _walletsenderlistState extends State<walletsenderlist> {
       }
 
 
-    } else {
-
-
-
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -132,7 +136,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -187,7 +191,11 @@ class _walletsenderlistState extends State<walletsenderlist> {
           MaterialPageRoute(builder: (context) => NumberRegister()),
         );
       }
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -196,7 +204,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/WALLET/api/WALLET/DeleteBeneficiary", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/WALLET/api/WALLET/DeleteBeneficiary", {
       "idno": idno,
     });
 
@@ -241,7 +249,11 @@ class _walletsenderlistState extends State<walletsenderlist> {
       }
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -254,7 +266,7 @@ class _walletsenderlistState extends State<walletsenderlist> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/data/imps_Generate_Unique_ID");
     final http.Response response = await http.get(
       uri,
       headers: {

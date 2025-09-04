@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -35,8 +36,10 @@ import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 import 'dart:ui' as ui;
+import '../../../../../../../login/login.dart';
 import 'Aepsmainpage.dart';
 import 'Ministatement.dart';
+import '_2FA_Varification.dart';
 
 class Aepscheckbalance extends StatefulWidget {
   final  String name,number,aadhrnum;
@@ -62,17 +65,18 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
   String trnbnkrrn = "";
   String trnsdatee = "";
   String fTypee2;
-  
+
+
   var uniquid;
 
   bool aeps2Visible = false;
 
- /* Future<void> checkAepsOutlet() async {
+  /* Future<void> checkAepsOutlet() async {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/checkRetailerOutlet");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/checkRetailerOutlet");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -120,6 +124,48 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
 
   }*/
+  Timer _timer; // Declare a Timer variable
+
+  bool show=false;
+
+  void aepsstatuscheck() async {
+    final storage = FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var url = Uri.http("api.ganeshpay.in", "/AEPS/api/data/CheckEkyc");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+    print(response);
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["Status"];
+      var msz = dataa["Message"];
+      if(status == true) {
+        // Handle success case
+      } else if(msz == "2FAREQUIRED") {
+        setState(() {
+          show=true;
+        });
+      } else {
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+    } else if (response.statusCode == 401) {
+      final storage = FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -196,7 +242,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   void scnatime(){
 
-
     Future.delayed(const Duration(milliseconds: 10),(){
 
       setState(() {
@@ -207,14 +252,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
   static const platform = const MethodChannel('com.aasha/credoPay');
   String _responseFromNativeCode = 'Waiting for Response...';
-
   Future<void> responseFromNativeCode() async  {
     String response = "";
     try {
       final result = await platform.invokeMethod('deviceconnect');
-      debugPrint('checkreee:$result');
+
+      debugPrint('devicccccce:$result');
+
       response = result.toString();
-    }  catch (e) {
+    } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
     }
     setState(() {
@@ -239,12 +285,29 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
         deviconn = false;
         devicename = "MORPHO";
 
-      }else{
+      }
+      else if(response == "com.mantra.mfs110.rdservice"){
 
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "mfs110";
+
+      }else if(response == 'com.acpl.registersdk_l1'){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "Startek l1";
+
+      }else{
         _responseFromNativeCode = "Device is Not Connected";
-        lodervisi = true;
+        lodervisi = false;
         deviconn = true;
       }
+
+
+
 
     });
   }
@@ -254,7 +317,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/balanceEnquiry");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/balanceEnquiry");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -327,12 +390,15 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -341,7 +407,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/balanceEnquiry2");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/balanceEnquiry2");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -419,18 +485,25 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
   @override
   void initState() {
     super.initState();
+
+    _timer = Timer.periodic(Duration(seconds:5), (Timer timer) {
+      aepsstatuscheck();
+    });
     getlocationcall();
     funt();
     aepsbank();
@@ -465,7 +538,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -484,12 +557,13 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       });
 
 
-
-
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
   Future<void> aepsnamenum(String num) async {
@@ -497,7 +571,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
       "mobile":num
     });
     final http.Response response = await http.get(url,
@@ -517,10 +591,13 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
         consumername.text = result;
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
   TextEditingController amountcont = TextEditingController();
@@ -790,6 +867,38 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                               )
                             ],
                           ),
+                          Text('Note :If you have to do the transaction again, please do 2f. press here',style: TextStyle(color: Colors.red,fontSize: 12),),
+
+                          GestureDetector(
+                            onTap: (){
+
+                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => twoFAVerify()));
+
+                            },
+                            child: Container(
+                                width: 100,
+                                margin: EdgeInsets.only(right: 0),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Row(
+                                  children: [
+
+                                    Icon(Icons.fingerprint,color: TextColor,size: 16,),
+                                    SizedBox(
+                                      width: 4,
+                                    ),
+                                    Text('Go To 2Fa',style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                  ],
+                                )
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -982,7 +1091,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -1007,7 +1116,9 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
     print(response);
 
     if (response.statusCode == 200) {
-
+      setState(() {
+        show=false;
+      });
       var data = json.decode(response.body);
       debugPrint("dateee:$data");
       var status = data["status"];
@@ -1015,11 +1126,12 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
       if(status == true){
 
         final prefs = await SharedPreferences.getInstance();
-         fTypee2 = prefs.getString('aepscode');
-
+        fTypee2 = prefs.getString('aepscode');
         responseFromNativeCode2();
       }else{
-
+        setState(() {
+          show=false;
+        });
         setState(() {
           _isloading = false;
         });
@@ -1086,7 +1198,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
           child: SafeArea(
             child: Column(
               children: [
-
                 SizedBox(height: 5,),
                 Visibility(
                   visible: lodervisi,
@@ -1111,7 +1222,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           child: Column(
                             children: [
                               Text(getTranslated(context, 'Device Connection in Progress'),style: TextStyle(fontSize: 16,color: PrimaryColor),),
-
                             ],
                           ),
                         ),
@@ -1123,7 +1233,6 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           child: LinearProgressIndicator(
                             color: SecondaryColor,
                             backgroundColor: PrimaryColor.withOpacity(0.4),
-
                           ),
                         ),
                       ),
@@ -1157,13 +1266,12 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                           ),
                           Icon(Icons.check_circle,color: Colors.green,),
 
-
                         ],
                       ),
                     ),
                   ),),
                 SizedBox(height: 2,),
-               Row(
+                /*Row(
                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                  children: [
                    GestureDetector(
@@ -1206,7 +1314,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                        ),
                      ),
                    ),
-                  /* GestureDetector(
+                  *//* GestureDetector(
                      onTap: (){
                        setState(() {
                          aepsType = "AEPSService2";
@@ -1246,10 +1354,10 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                          ],
                        ),
                      ),
-                   ),*/
+                   ),*//*
                  ],
                ),
-                SizedBox(height: 2,),
+                SizedBox(height: 2,),*/
                 Container(
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Aadhar Number'),
@@ -1352,99 +1460,99 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                   ),
                 ),
                 MainButtonSecodn(
-                    onPressed:() async{
+                  onPressed:() async{
 
-                      FocusScopeNode currentFocus = FocusScope.of(context);
-                      currentFocus.unfocus();
+                    FocusScopeNode currentFocus = FocusScope.of(context);
+                    currentFocus.unfocus();
 
-                      int aadhrnum = aadharnum.text.length;
-                      int mobile = mobilenum.text.length;
+                    int aadhrnum = aadharnum.text.length;
+                    int mobile = mobilenum.text.length;
 
-                      if(aadhrnum < 12) {
+                    if(aadhrnum < 12) {
 
-                        setState(() {
-                          _validate = true;
-                        });
+                      setState(() {
+                        _validate = true;
+                      });
 
-                        final snackBar = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text(getTranslated(context, 'Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
+                      final snackBar = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text(getTranslated(context, 'Enter Valid Aadhar Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
 
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
-                      }else if(mobile < 10){
+                    }else if(mobile < 10){
 
-                        setState(() {
-                          _validate2 = true;
-                        });
+                      setState(() {
+                        _validate2 = true;
+                      });
 
-                        final snackBar1 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
+                      final snackBar1 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text(getTranslated(context, 'Enter Valid Mobile Number'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
 
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar1);
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar1);
 
-                      }else if(consumername.text == ""){
+                    }else if(consumername.text == ""){
 
-                        setState(() {
-                          _validate3 = true;
-                        });
+                      setState(() {
+                        _validate3 = true;
+                      });
 
-                        final snackBar2 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text(getTranslated(context, 'Enter Name'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
+                      final snackBar2 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text(getTranslated(context, 'Enter Name'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
 
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
-
-                      }else if(bankname == "Select Your Bank"){
-
-                        final snackBar3 = SnackBar(
-                          backgroundColor: Colors.red[900],
-                          content: Text(getTranslated(context, 'Select Your Bank'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
-                        );
-
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar3);
-
-                      }else {
-
-                        setState(() {
-                          _isloading = true;
-                          showdetatis = false;
-                        });
-
-                        var uuid = Uuid();
-                        uniquid = uuid.v1().substring(0,16);
-
-                        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                        AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
-
-                        imei = androidDeviceInfo.androidId;
-
-                        //print(aepsType);
-
-                        checkaadhar(aadharnum.text);
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
 
 
-                      }
+                    }else if(bankname == "Select Your Bank"){
+
+                      final snackBar3 = SnackBar(
+                        backgroundColor: Colors.red[900],
+                        content: Text(getTranslated(context, 'Select Your Bank'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+                      );
+
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar3);
+
+                    }else {
+
+                      setState(() {
+                        _isloading = true;
+                        showdetatis = false;
+                      });
+
+                      var uuid = Uuid();
+                      uniquid = uuid.v1().substring(0,16);
+
+                      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                      AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                      imei = androidDeviceInfo.androidId;
+
+                      //print(aepsType);
+
+                      checkaadhar(aadharnum.text);
 
 
-                    },
-                    color: SecondaryColor,
-                    btnText:Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                            child: _isloading ? Center(child: SizedBox(
-                              height: 20,
-                              child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                            ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
-                        ),
-                      ],
-                    ),
+                    }
+
+
+                  },
+                  color: SecondaryColor,
+                  btnText:Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                          child: _isloading ? Center(child: SizedBox(
+                            height: 20,
+                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
+                          ),) : Text(getTranslated(context, 'Check Balance'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),)
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(height: 10,),
                 Container(
@@ -1550,7 +1658,7 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
                 ),
                 SizedBox(height: 10,),
 
-              /*  Visibility(
+                /*  Visibility(
                   visible: aeps2Visible,
                   child: Container(
                       child: Column(
@@ -1624,6 +1732,38 @@ class _AepscheckbalanceState extends State<Aepscheckbalance> {
 
                   ),
                 )*/
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Visibility(
+                        visible: show,
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              show=false;   _timer?.cancel();
+                            });
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => twoFAVerify()),
+                            );
+                          },
+                          child: BlinkingBorderContainer(
+                            child: Container(
+                              width: 300,
+                              padding: EdgeInsets.all(20.0),
+                              child: Text(
+                                "Note :If you have to do the transaction again, please do 2fa first ! press here",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.black, fontSize: 20),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
 
               ],
             ),
@@ -1697,8 +1837,8 @@ class CustomerInfo extends StatelessWidget {
                   child: Text(firstText)),
               Expanded(
                   child: Text(secondText,
-                      style: TextStyle(fontSize: 16,),
-                      textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
+                    style: TextStyle(fontSize: 16,),
+                    textAlign: TextAlign.right,overflow: TextOverflow.ellipsis,))
             ],
           ),
         ),
@@ -1708,6 +1848,54 @@ class CustomerInfo extends StatelessWidget {
           color: PrimaryColor.withOpacity(0.1),
         )
       ],
+    );
+  }
+}
+
+
+class BlinkingBorderContainer extends StatefulWidget {
+  final Widget child;
+
+  BlinkingBorderContainer({ this.child});
+
+  @override
+  _BlinkingBorderContainerState createState() => _BlinkingBorderContainerState();
+}
+
+class _BlinkingBorderContainerState extends State<BlinkingBorderContainer> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 500),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          child: widget.child,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.blue.withOpacity(_controller.value),
+              width: 3.0,
+            ),
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        );
+      },
     );
   }
 }

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/material.dart';
 import 'package:marquee_widget/marquee_widget.dart';
 import 'package:myapp/ThemeColor/Color.dart';

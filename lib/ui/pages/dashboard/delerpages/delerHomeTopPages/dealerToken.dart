@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -17,6 +18,8 @@ import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/purchaseTo
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+
+import '../../../login/login.dart';
 
 
 class DealerToken extends StatefulWidget {
@@ -40,7 +43,7 @@ class _DealerTokenState extends State<DealerToken> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -73,7 +76,11 @@ class _DealerTokenState extends State<DealerToken> {
 
        });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -88,7 +95,7 @@ class _DealerTokenState extends State<DealerToken> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/Dealer/token_Purchase_Dealer",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/Dealer/token_Purchase_Dealer",{
       "tokenCount":delTok,
     });
 

@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,8 @@ import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../../login/login.dart';
 
 
 class RToRFundReport extends StatefulWidget {
@@ -152,7 +155,7 @@ class _RToRFundReportState extends State<RToRFundReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/rem_rem_fund_transfer_report", {
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/rem_rem_fund_transfer_report", {
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
       "RetailerId1":id,
@@ -190,7 +193,11 @@ class _RToRFundReportState extends State<RToRFundReport> {
 
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -9,6 +10,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../login/login.dart';
 
 class MasterAddWalletAddBank extends StatefulWidget {
   const MasterAddWalletAddBank({Key key}) : super(key: key);
@@ -56,7 +59,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/master_BankInfo");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/master_BankInfo");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -87,7 +90,11 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
         dealerAccountList = bankAccount;
         dealerWalletList = bankWallet;
       });
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -105,7 +112,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
     String token = a;
     var url =
-        new Uri.http("api.vastwebindia.com", "/api/data/Add_Master_Bank", {
+        new Uri.http("api.ganeshpay.in", "/api/data/Add_Master_Bank", {
       "Banknm": bankName,
       "BranchName": branch,
       "ifsccode": ifscCode,
@@ -167,7 +174,11 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
           },
         );
       }
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -182,7 +193,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
     String token = a;
     var url =
-        new Uri.http("api.vastwebindia.com", "/api/data/Add_Master_Wallet", {
+        new Uri.http("api.ganeshpay.in", "/api/data/Add_Master_Wallet", {
       "walletnm": walletname,
       "walletno": walletno,
       "walletholdername": walletHolder,
@@ -255,7 +266,7 @@ class _MasterAddWalletAddBankState extends State<MasterAddWalletAddBank> {
 
     String token = a;
     var url =
-        new Uri.http("api.vastwebindia.com", "/api/data/Delet_master_bank", {
+        new Uri.http("api.ganeshpay.in", "/api/data/Delet_master_bank", {
       "id": delete,
     });
     final http.Response response = await http.delete(

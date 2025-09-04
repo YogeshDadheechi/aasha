@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -15,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers.dart';
 
+import '../../../../../../../login/login.dart';
 import 'Addupiid.dart';
 import 'Upimoneytransfer.dart';
 
@@ -47,7 +49,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/UPI/api/UPI/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/UPI/api/UPI/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -117,10 +119,12 @@ class _UpisenderlistState extends State<Upisenderlist> {
       }
 
 
-    } else {
-
-
-
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -145,7 +149,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -204,7 +208,11 @@ class _UpisenderlistState extends State<Upisenderlist> {
           ),);
 
       }
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -213,7 +221,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/UPI/api/UPI/DeleteBeneficiary", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/UPI/api/UPI/DeleteBeneficiary", {
       "idno": idno,
     });
 
@@ -258,7 +266,11 @@ class _UpisenderlistState extends State<Upisenderlist> {
       }
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -270,7 +282,7 @@ class _UpisenderlistState extends State<Upisenderlist> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/data/imps_Generate_Unique_ID");
     final http.Response response = await http.get(
       uri,
       headers: {

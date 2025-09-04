@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 import 'dart:io';
 import 'package:cool_alert/cool_alert.dart';
@@ -67,7 +68,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/ResendPASSCODEPASSWORD");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/ResendPASSCODEPASSWORD");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -98,7 +99,7 @@ class _VerifyPassCodeState extends State<VerifyPassCode> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/CHECKPASSCODEPASSWORD", {
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/CHECKPASSCODEPASSWORD", {
       "Passscodes" :pass,
     });
 

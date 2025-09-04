@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,6 +25,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import '../../../../../../ThemeColor/Color.dart';
 import '../../../Aadharorpanverfication.dart';
 import '../../HomePage.dart';
+import '../../homeTopPages/lic.dart';
 import 'tabIconPages/RechargesPages/electricityPage.dart';
 import 'tabIconPages/RechargesPages/gasCylinderPage.dart';
 import 'tabIconPages/RechargesPages/mobileRecharge.dart';
@@ -84,7 +86,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
     image17 = Image.asset('assets/pngImages/Society.png', width: 32,);
     image18 = Image.asset('assets/pngImages/creditCard.png', width: 32,);
     image19 = Image.asset('assets/pngImages/subscribe.png', width: 32,);
-    image20 = Image.asset('assets/pngImages/clubsCocieties.png', width: 32,);
+    image20 = Image.asset('assets/pngImages/licclogo.jpg', width: 32,);
   }
 
   @override
@@ -313,6 +315,8 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => EducationPage()));
+
                           },
                           icon:image10,
                           colors: Colors.white,
@@ -336,6 +340,18 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                       Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => lic()));
+                          },
+                          icon:image20,
+                          colors: Colors.white,
+                          text: "L I C",
+                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                        ),
+                      ),
+
+                      /*Expanded(
+                        child: IconButtonInk1(
+                          onPressed: () {
 
                           },
                           icon:image10,
@@ -343,7 +359,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           text:getTranslated(context, 'Education Fee'),
                           textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
-                      ),
+                      ),*/
                     ],
                   ),
                   SizedBox(
@@ -386,6 +402,7 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           textStyle:
                           TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
+
                       ),
                       Expanded(
                         child: IconButtonInk1(
@@ -398,58 +415,64 @@ class _RechargeAndBillState extends State<RechargeAndBill> {
                           textStyle:
                           TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
+
                       ),
                     ],
                   ),
+
+
                   SizedBox(
                     height: 5,
                   ),
+
+
                   Row(
                     children: [
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: () {
-                            Navigator.push(context,MaterialPageRoute(builder: (context) => HousingPage()));
-                          },
-                          icon:image17,
-                          colors: Colors.white,
-                          text:getTranslated(context, 'Housing So'),
-                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
-                        ),
+                      SizedBox(
+                        width: 18,
                       ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => CreditcardPage()));
-                          },
-                          icon:image18,
-                          colors: Colors.white,
-                          text:getTranslated(context, 'Credit Card'),
-                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
-                        ),
+
+                      IconButtonInk1(
+                        onPressed: () {
+                          Navigator.push(context,MaterialPageRoute(builder: (context) => HousingPage()));
+                        },
+                        icon:image17,
+                        colors: Colors.white,
+                        text:getTranslated(context, 'Housing So'),
+                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                       ),
-                      Expanded(
-                        child: IconButtonInk1(
-                          onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionPage()));
-                          },
-                          icon:image19,
-                          colors: Colors.white,
-                          text:getTranslated(context, 'Subscription'),
-                          textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
-                        ),
+                      SizedBox(width: 30,),
+                      IconButtonInk1(
+                        onPressed: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => CreditcardPage()));
+                        },
+                        icon:image18,
+                        colors: Colors.white,
+                        text:getTranslated(context, 'Credit Card'),
+                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                       ),
-                      Expanded(
+                      SizedBox(width: 30,),
+
+                      IconButtonInk1(
+                        onPressed: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionPage()));
+                        },
+                        icon:image19,
+                        colors: Colors.white,
+                        text:getTranslated(context, 'Subscription'),
+                        textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
+                      ),
+                      /*Expanded(
                         child: IconButtonInk1(
                           onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => ClubPage()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => lic()));
                           },
                           icon:image20,
                           colors: Colors.white,
-                          text:getTranslated(context, 'Clubs & Ass'),
+                          text: "L I C",
                           textStyle: TextStyle(fontSize: 10, color: DashboardCardTextColor),
                         ),
-                      ),
+                      ),*/
                     ],
                   ),
                 ],

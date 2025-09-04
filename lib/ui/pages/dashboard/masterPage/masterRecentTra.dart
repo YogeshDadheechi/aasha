@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:http/http.dart'as http;
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
+import '../../login/login.dart';
 import '../dashboard.dart';
 
 class MasterRecentTra extends StatefulWidget {
@@ -29,7 +31,7 @@ class _MasterRecentTraState extends State<MasterRecentTra> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/_Recent_Master_Transaction",
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/_Recent_Master_Transaction",
         {
           "topentry" : "10",
 
@@ -54,7 +56,11 @@ class _MasterRecentTraState extends State<MasterRecentTra> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

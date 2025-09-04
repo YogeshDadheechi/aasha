@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'dart:math';
 import 'package:device_info/device_info.dart';
@@ -23,6 +24,7 @@ import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../login/login.dart';
 import 'masterMainPage.dart';
 
 class MasterUpiMainPage extends StatefulWidget {
@@ -62,7 +64,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -115,8 +117,12 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
       }
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -161,7 +167,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Insert_TXN", {
+      var uri = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Insert_TXN", {
         "type":"master",
         "amount": amnt,
         "refid":trnsid,
@@ -217,8 +223,12 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
 
 
-      } else {
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
@@ -236,7 +246,7 @@ class _MasterUpiMainPageState extends State<MasterUpiMainPage> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_MasterUpdate_TXN", {
+      var uri = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_MasterUpdate_TXN", {
         "refid": refid,
         "status":status,
         "bankrrn": bankrrn,

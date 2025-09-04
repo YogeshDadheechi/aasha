@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../../login/login.dart';
 import 'WalletSenderlist.dart';
 
 class Addnewwallet extends StatefulWidget {
@@ -50,7 +52,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/WALLET/api/WALLET/RegisterBeneficiary", {
+    var url = new Uri.http("api.ganeshpay.in", "/WALLET/api/WALLET/RegisterBeneficiary", {
       "senderno": sendnum,
       "account": upiid,
       "benname":name,
@@ -118,8 +120,12 @@ class _AddnewwalletState extends State<Addnewwallet> {
         );
       }
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -128,7 +134,7 @@ class _AddnewwalletState extends State<Addnewwallet> {
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/mmmn2", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/mmmn2", {
       "mb": number,
       "iff": ifsc,
       "cd":"",
@@ -250,8 +256,12 @@ class _AddnewwalletState extends State<Addnewwallet> {
 
       }
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

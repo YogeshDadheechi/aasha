@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -138,7 +139,7 @@ class _MasterPurchaseOrderState extends State<MasterPurchaseOrder> {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Wallet_ALL_Charges_Show");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/Wallet_ALL_Charges_Show");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -624,7 +625,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -692,7 +693,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/common/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.ganeshpay.in", "/common/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {

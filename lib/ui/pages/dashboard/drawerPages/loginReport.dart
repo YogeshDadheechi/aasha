@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 import 'dart:core';
 
@@ -157,7 +158,7 @@ class _LoginInformationState extends State<LoginInformation> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/LoginDetails", {
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/LoginDetails", {
       "txt_frm_date": frmDate,
       "txt_to_date": toDate,
       "ddltop": spStatus,
@@ -202,7 +203,7 @@ class _LoginInformationState extends State<LoginInformation> {
 
     String token = a;
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Retailer/api/data/LoginDetailsRetailer", {
+        "api.ganeshpay.in", "/Retailer/api/data/LoginDetailsRetailer", {
       "txt_frm_date": frmDate,
       "txt_to_date": toDate,
       "ddltop": spStatus,
@@ -240,15 +241,13 @@ class _LoginInformationState extends State<LoginInformation> {
     }
   }
 
-
-
   Future<void> masterLoginInfo(String frmDate, String toDate,
       String spStatus) async {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/LoginDetailsMaster", {
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/LoginDetailsMaster", {
       "txt_frm_date": frmDate,
       "txt_to_date": toDate,
       "ddltop": spStatus,

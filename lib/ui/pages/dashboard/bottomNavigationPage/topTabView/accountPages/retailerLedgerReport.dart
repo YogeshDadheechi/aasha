@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/holdA
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../../login/login.dart';
 
 class RetailerLedgerReport extends StatefulWidget {
   const RetailerLedgerReport({Key key}) : super(key: key);
@@ -145,7 +148,7 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/LedgerReport",{
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/LedgerReport",{
       "from":frmDate,
       "to":toDate,
     });
@@ -181,7 +184,11 @@ class _RetailerLedgerReportState extends State<RetailerLedgerReport> {
 
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

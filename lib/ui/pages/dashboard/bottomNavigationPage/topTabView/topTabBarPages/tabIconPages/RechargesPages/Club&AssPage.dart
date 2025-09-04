@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 
 class ClubPage extends StatefulWidget {
@@ -75,7 +77,7 @@ class ClubState extends State<ClubPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -106,8 +108,12 @@ class ClubState extends State<ClubPage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -124,7 +130,7 @@ class ClubState extends State<ClubPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -209,9 +215,13 @@ class ClubState extends State<ClubPage> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -229,7 +239,7 @@ class ClubState extends State<ClubPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -303,10 +313,12 @@ class ClubState extends State<ClubPage> {
 
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -314,7 +326,7 @@ class ClubState extends State<ClubPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -346,8 +358,12 @@ class ClubState extends State<ClubPage> {
       setState(() {
         status;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

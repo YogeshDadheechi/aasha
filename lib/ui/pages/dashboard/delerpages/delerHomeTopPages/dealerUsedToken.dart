@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+
+import '../../../login/login.dart';
 
 class DealerUsedToken extends StatefulWidget {
   const DealerUsedToken({Key key}) : super(key: key);
@@ -33,7 +36,7 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/UsedTokens",{
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/UsedTokens",{
     });
     final http.Response response = await http.get(
       url,
@@ -67,7 +70,11 @@ class _DealerUsedTokenState extends State<DealerUsedToken> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

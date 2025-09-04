@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers.dart';
+
+import '../../../login/login.dart';
 
 class DealerAepsReport extends StatefulWidget {
   const DealerAepsReport({Key key}) : super(key: key);
@@ -165,7 +168,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -186,7 +189,11 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -390,7 +397,7 @@ class _DealerAepsReportState extends State<DealerAepsReport> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dealer_Rem_AepsReport",
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/dealer_Rem_AepsReport",
         {
 
           "txt_frm_date" : from1,

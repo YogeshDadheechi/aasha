@@ -1,6 +1,7 @@
+//@dart=2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
-import 'package:custom_switch/custom_switch.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,9 +10,12 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/login/DealertoRetailerVideoKyc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io' as Io;
+
+import '../../../login/videoKyc.dart';
 
 class RetailerList extends StatefulWidget {
   const RetailerList({Key key}) : super(key: key);
@@ -323,7 +327,6 @@ class _RetailerListState extends State<RetailerList> {
   }
 
 
-
   final panGalleryPicker = ImagePicker();
   _pickImageFromGallery3() async {
     PickedFile pickedFile = await panGalleryPicker.getImage(source: ImageSource.gallery, imageQuality: 50,);
@@ -463,8 +466,7 @@ class _RetailerListState extends State<RetailerList> {
     });
   }
 
-
-
+  
   Future<void> uploadAadhar(String front, String back ,String id) async {
 
     final storage = new FlutterSecureStorage();
@@ -472,7 +474,7 @@ class _RetailerListState extends State<RetailerList> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadRetailerDocumentsByDealer");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadRetailerDocumentsByDealer");
     Map map = {
       "AadharcardFront" : front,
       "AadharcardBack" : back,
@@ -551,7 +553,7 @@ class _RetailerListState extends State<RetailerList> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadRetailerDocumentsByDealer");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadRetailerDocumentsByDealer");
     Map map = {
       "PancardFront" : pan1,
       "txtretailerid" : id,
@@ -628,7 +630,7 @@ class _RetailerListState extends State<RetailerList> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadRetailerDocumentsByDealer");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadRetailerDocumentsByDealer");
     Map map = {
       "ShopeWithSelfie" : selfie,
       "txtretailerid" : id,
@@ -707,7 +709,7 @@ class _RetailerListState extends State<RetailerList> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/retailer_list", {});
+    new Uri.http("api.ganeshpay.in", "/api/data/retailer_list", {});
     final http.Response response = await http.post(
       url,
       headers: {
@@ -747,7 +749,7 @@ class _RetailerListState extends State<RetailerList> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/SetRetailerStatus", {
+    new Uri.http("api.ganeshpay.in", "/api/data/SetRetailerStatus", {
       "RetailerID" : userid,
       "Status" : userStatus,
     });
@@ -951,7 +953,7 @@ class _RetailerListState extends State<RetailerList> {
                                                             child: Image(
                                                               fit: BoxFit.cover,
                                                               image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                                  : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                                  : NetworkImage("https://www.ganeshpay.in/" + retailerlist[index]["Photo"]),
                                                               width: 20,
                                                             ),
                                                           ),
@@ -1256,7 +1258,7 @@ class _RetailerListState extends State<RetailerList> {
                                 ),
                                 Container(
                                   height: 25,
-                                  child:  CustomSwitch(
+                                  child:  CupertinoSwitch(
                                     activeColor: Colors.green,
                                     value: retailerlist[index]["Status"] == "Y" ? true : false,
                                     onChanged: (value) {
@@ -1718,6 +1720,57 @@ class _RetailerListState extends State<RetailerList> {
                                     SizedBox(
                                       width: 3,
                                     ),
+
+                                    Visibility(
+                                      visible: retailerlist[index]["aadharsts"].toString() == "Y" && retailerlist[index]["PSAStatus"].toString() == "Y" && retailerlist[index]["ShopwithSalfieStatus"].toString() == "Y" && retailerlist[index]["videokycstatus"].toString() == "N" &&  retailerlist[index]["videokycpath"].toString() == "null"?true:false,
+                                      child: Expanded(
+                                        child: Container(
+                                          width: 55,
+                                          alignment: Alignment.center,
+                                          padding: EdgeInsets.all(2),
+                                          decoration: BoxDecoration(
+                                            color: TextColor,
+                                            border: Border.all(
+                                              color: PrimaryColor.withOpacity(0.3),
+                                            ),),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            children: [
+                                              Text("Video Kyc",style: TextStyle(fontSize: 8,),textAlign: TextAlign.start,overflow: TextOverflow.ellipsis,),
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+
+                                                  Container(
+                                                    height: 20,
+                                                    width: 35,
+                                                    margin: EdgeInsets.only(top: 2),
+                                                    child: FlatButton(
+                                                      color: SecondaryColor.withOpacity(0.4),
+                                                      shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
+                                                      padding: EdgeInsets.all(0),
+                                                      onPressed: () {
+
+
+                                                        userid1 = retailerlist[index]["UserID"].toString();
+
+                                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DealerToRetailerVideoKyc(userID: userid1,)));
+
+                                                      },
+                                                      child:Text(getTranslated(context, 'Upload'),style: TextStyle(fontSize: 10,),),
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+
                                   ],
                                 ),
                               )
@@ -1780,7 +1833,7 @@ class _RetailerListState extends State<RetailerList> {
                                                       child: Image(
                                                         fit: BoxFit.cover,
                                                         image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                            : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                            : NetworkImage("https://www.ganeshpay.in/" + retailerlist[index]["Photo"]),
                                                         width: 20,
                                                       ),
                                                     ),
@@ -2541,7 +2594,7 @@ class _RetailerListState extends State<RetailerList> {
                                                       child: Image(
                                                         fit: BoxFit.cover,
                                                         image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                            : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                            : NetworkImage("https://www.ganeshpay.in/" + retailerlist[index]["Photo"]),
                                                         width: 20,
                                                       ),
                                                     ),
@@ -3303,7 +3356,7 @@ class _RetailerListState extends State<RetailerList> {
                                                       child: Image(
                                                         fit: BoxFit.cover,
                                                         image: retailerlist[index]["Photo"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",scale: 0.5)
-                                                            : NetworkImage("https://test.vastwebindia.com/" + retailerlist[index]["Photo"]),
+                                                            : NetworkImage("https://www.ganeshpay.in/" + retailerlist[index]["Photo"]),
                                                         width: 20,
                                                       ),
                                                     ),

@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 class DealerFundReceive extends StatefulWidget {
   const DealerFundReceive({Key key}) : super(key: key);
@@ -155,7 +158,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/ReceiveFund_by_master",{
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/ReceiveFund_by_master",{
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
     });
@@ -192,7 +195,11 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -203,7 +210,7 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/ReceiveFund_by_admin",{
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/ReceiveFund_by_admin",{
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
     });
@@ -241,7 +248,11 @@ class _DealerFundReceiveState extends State<DealerFundReceive> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

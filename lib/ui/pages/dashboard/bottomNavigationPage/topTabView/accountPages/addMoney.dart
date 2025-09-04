@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
@@ -9,6 +10,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../../login/login.dart';
 
 class RetailerAddMoney extends StatefulWidget {
   const RetailerAddMoney({Key key}) : super(key: key);
@@ -144,7 +147,7 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/UPI/api/data/Get_UPI_Transfer_History",{
+    new Uri.http("api.ganeshpay.in", "/UPI/api/data/Get_UPI_Transfer_History",{
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
 
@@ -180,7 +183,11 @@ class _RetailerAddMoneyState extends State<RetailerAddMoney> {
 
       });
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

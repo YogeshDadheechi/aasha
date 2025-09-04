@@ -9,6 +9,7 @@ import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerAep
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMicroAtmRentalReport.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerHistorypages/dealerMpossHistory.dart';
 import 'dealerHistorypages/dealerMoneyTransferHistory.dart';
+import 'dealerHistorypages/dealerNewPanHistory.dart';
 import 'dealerHistorypages/dealerPanHistory.dart';
 import 'dealerHistorypages/dealerRechargeHistory.dart';
 
@@ -190,290 +191,292 @@ class _DealerHistoryState extends State<DealerHistory> {
         child: Container(
           color: TextColor,
           child: Container(
-            color: TextColor,
-                child: Column(
-                  children: [
-                    Container(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+              color: TextColor,
+              child: Column(
+                children: [
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+
+                            Container(
+                              margin: EdgeInsets.only(top: 20,left: 10,right: 10),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap();
+                                                },
+                                                color1: check ? Colors.white: Colors.transparent,
+                                                color2:check ? Colors.green: Colors.black38,
+                                                color3: check ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Recharge Utility'),style: style,),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap1();
+                                                },
+                                                color1: check1 ? Colors.white: Colors.transparent,
+                                                color2:check1 ? Colors.green: Colors.black38,
+                                                color3: check1 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/Aeps.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Aeps & Aadhar'),style: style,),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap2();
+                                                },
+                                                color1: check2 ? Colors.white: Colors.transparent,
+                                                color2:check2 ? Colors.green: Colors.black38,
+                                                color3: check2 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Money Transfer'),style: style,),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 20,),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap3();
+                                                },
+                                                color1: check3 ? Colors.white: Colors.transparent,
+                                                color2:check3 ? Colors.green: Colors.black38,
+                                                color3: check3 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/UPI.png',),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Add Money') ,style: style,),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap6();
+                                                },
+                                                color1: check6 ? Colors.white: Colors.transparent,
+                                                color2:check6 ? Colors.green: Colors.black38,
+                                                color3: check6 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Pos ATM'),textAlign: TextAlign.center,style: style,),
+                                          ],
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  //onTap5();
+
+                                                  showDialog(context: context, builder: (_) => ImageDialog5());
+                                                },
+                                                color1: check5 ? Colors.white: Colors.transparent,
+                                                color2:check5 ? Colors.green: Colors.black38,
+                                                color3: check5 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'pancard'),style: style,),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 20,),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap4();
+                                                },
+                                                color1: check4 ? Colors.white: Colors.transparent,
+                                                color2:check4 ? Colors.green: Colors.black38,
+                                                color3: check4 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/bus.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Travel'),style: style,),
+                                          ],
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap7();
+                                                },
+                                                color1: check7 ? Colors.white: Colors.transparent,
+                                                color2:check7 ? Colors.green: Colors.black38,
+                                                color3: check7 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'Security'),style: style,textAlign: TextAlign.center,),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 60,
+                                              width: 60,
+                                              child: PaymentsButtons(
+                                                onPressed: (){
+                                                  onTap8();
+                                                },
+                                                color1: check8 ? Colors.white: Colors.transparent,
+                                                color2:check8 ? Colors.green: Colors.black38,
+                                                color3: check8 ? Colors.green:Colors.transparent,
+                                                widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
+                                              ),
+                                            ),
+                                            SizedBox(height: 5,),
+                                            Text(getTranslated(context, 'MicroATM Rental Report'),style: style,textAlign: TextAlign.center,),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 15),
+                          child: MainButton(
+                            onPressed: (){
+                              check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
+                              check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAepsReport())):
+                              check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
+                              check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
+                              check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
+                              check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMicroAtmRentalReport())):
+                              check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerToDealerUpiHistory())):
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
+
+                              )));
+
+                            },
+                            btnText: check ? getTranslated(context, 'Recharge Utility History'):
+                            check1 ? getTranslated(context, 'Aeps Aadhar History'):
+                            check2 ? getTranslated(context, 'Money Transfer History'):
+                            check3 ? "Add Money History":
+                            check4 ? getTranslated(context, 'Travel History'):
+                            check5 ? getTranslated(context, 'Pan Card History'):
+                            check6 ? getTranslated(context, 'Pos ATM History'):
+                            check7 ? getTranslated(context, 'Security History'):
+                            check8 ? getTranslated(context, 'MicroATM Rental Report'): getTranslated(context, 'Recharge History'),
+                            color: SecondaryColor,
+                          ),
+                        ),
+                        Container(
+                          height: 20,
+                          child: Row(
                             children: [
 
-                              Container(
-                                margin: EdgeInsets.only(top: 20,left: 10,right: 10),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap();
-                                                  },
-                                                  color1: check ? Colors.white: Colors.transparent,
-                                                  color2:check ? Colors.green: Colors.black38,
-                                                  color3: check ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/mobile-phone.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Recharge Utility'),style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap1();
-                                                  },
-                                                  color1: check1 ? Colors.white: Colors.transparent,
-                                                  color2:check1 ? Colors.green: Colors.black38,
-                                                  color3: check1 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Aeps.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Aeps & Aadhar'),style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap2();
-                                                  },
-                                                  color1: check2 ? Colors.white: Colors.transparent,
-                                                  color2:check2 ? Colors.green: Colors.black38,
-                                                  color3: check2 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/money-transfer.png',height: 38,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Money Transfer'),style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 20,),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap3();
-                                                  },
-                                                  color1: check3 ? Colors.white: Colors.transparent,
-                                                  color2:check3 ? Colors.green: Colors.black38,
-                                                  color3: check3 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/UPI.png',),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Add Money') ,style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap6();
-                                                  },
-                                                  color1: check6 ? Colors.white: Colors.transparent,
-                                                  color2:check6 ? Colors.green: Colors.black38,
-                                                  color3: check6 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/atm-machine.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Pos ATM'),textAlign: TextAlign.center,style: style,),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap5();
-                                                  },
-                                                  color1: check5 ? Colors.white: Colors.transparent,
-                                                  color2:check5 ? Colors.green: Colors.black38,
-                                                  color3: check5 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/creditCard.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'pancard'),style: style,),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 20,),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap4();
-                                                  },
-                                                  color1: check4 ? Colors.white: Colors.transparent,
-                                                  color2:check4 ? Colors.green: Colors.black38,
-                                                  color3: check4 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/bus.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Travel'),style: style,),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap7();
-                                                  },
-                                                  color1: check7 ? Colors.white: Colors.transparent,
-                                                  color2:check7 ? Colors.green: Colors.black38,
-                                                  color3: check7 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/Distributor.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'Security'),style: style,textAlign: TextAlign.center,),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 60,
-                                                width: 60,
-                                                child: PaymentsButtons(
-                                                  onPressed: (){
-                                                    onTap8();
-                                                  },
-                                                  color1: check8 ? Colors.white: Colors.transparent,
-                                                  color2:check8 ? Colors.green: Colors.black38,
-                                                  color3: check8 ? Colors.green:Colors.transparent,
-                                                  widget: Image.asset('assets/pngImages/wallets.png',height: 35,),
-                                                ),
-                                              ),
-                                              SizedBox(height: 5,),
-                                              Text(getTranslated(context, 'MicroATM Rental Report'),style: style,textAlign: TextAlign.center,),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
                             ],
                           ),
-                          Container(
-                            margin: EdgeInsets.only(top: 15),
-                            child: MainButton(
-                              onPressed: (){
-                                check? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerRechargeHistory())):
-                                check1? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerAepsReport())):
-                                check2? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMoneyTransferReport())):
-                                check6? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMpossReport())):
-                                check5? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerPanReport())):
-                                check8? Navigator.push(context, MaterialPageRoute(builder: (_) => DealerMicroAtmRentalReport())):
-                                check3? Navigator.push(context, MaterialPageRoute(builder: (_) => RetailerToDealerUpiHistory())):
-                                Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon(
-
-                                )));
-
-                              },
-                              btnText: check ? getTranslated(context, 'Recharge Utility History'):
-                              check1 ? getTranslated(context, 'Aeps Aadhar History'):
-                              check2 ? getTranslated(context, 'Money Transfer History'):
-                              check3 ? "Add Money History":
-                              check4 ? getTranslated(context, 'Travel History'):
-                              check5 ? getTranslated(context, 'Pan Card History'):
-                              check6 ? getTranslated(context, 'Pos ATM History'):
-                              check7 ? getTranslated(context, 'Security History'):
-                              check8 ? getTranslated(context, 'MicroATM Rental Report'): getTranslated(context, 'Recharge History'),
-                              color: SecondaryColor,
-                            ),
-                          ),
-                          Container(
-                            height: 20,
-                            child: Row(
-                              children: [
-
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                )
+                  ),
+                ],
+              )
           ),
         ),
       ),
@@ -521,6 +524,71 @@ class PaymentsButtons extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+class ImageDialog5 extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      backgroundColor: Colors.white,
+      child: Container(
+        // margin: EdgeInsets.only(left: 10,right: 10),
+        width: 300,
+        height: 190,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: double.infinity,
+              height: 100,
+              color: Colors.black,
+              child: Center(child: Text("Select Your Pancard Hitory",style: TextStyle (color:Colors.white,fontSize: 20),)),
+
+            ),
+            SizedBox(height: 20,),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Container(
+                  alignment: Alignment.bottomRight,
+                  child: SizedBox(
+                    width: 130,
+                    child: RaisedButton(
+                      elevation: 0,
+                      color: SecondaryColor,
+                      onPressed: (){
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) =>  DealerPanReport(), ));
+
+                      },
+                      child: Text("Old"),
+                    ),
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.bottomRight,
+                  child: SizedBox(
+                    width: 130,
+                    child: RaisedButton(
+                      elevation: 0,
+                      color: SecondaryColor,
+                      onPressed: (){
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) =>  DealerNewPanReport(), ));
+                      },
+                      child: Text("NEW"),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

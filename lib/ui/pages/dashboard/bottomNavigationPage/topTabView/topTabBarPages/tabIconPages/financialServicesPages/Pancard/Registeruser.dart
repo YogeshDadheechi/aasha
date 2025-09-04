@@ -1,3 +1,5 @@
+
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +9,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:http/http.dart' as http;
+import '../../../../../../../login/login.dart';
 import 'RegisteruserForm.dart';
 
 
@@ -33,7 +36,7 @@ class _RegisterpancardState extends State<Registerpancard> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/PAN/api/PAN/PSALiveCheckStatus");
+    var url = new Uri.http("api.ganeshpay.in", "/PAN/api/PAN/PSALiveCheckStatus");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -56,8 +59,12 @@ class _RegisterpancardState extends State<Registerpancard> {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

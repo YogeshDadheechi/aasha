@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -22,6 +23,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:http/http.dart'as http;
+
+import '../../../../login/login.dart';
 
 
 
@@ -124,7 +127,7 @@ class _RToRFundState extends State<RToRFund> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/rem_rem_fund_transfer", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/rem_rem_fund_transfer", {
       "RetailerId":retailer2,
       "txtbal": amount1,
       "comment": comment2,
@@ -211,11 +214,13 @@ class _RToRFundState extends State<RToRFund> {
     }
 
 
-    else {
+    else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-
-      throw Exception('Failed to load data from internet');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -227,7 +232,7 @@ class _RToRFundState extends State<RToRFund> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/rem_rem_Information", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/rem_rem_Information", {
       "rememail":retailer,
 
 
@@ -276,9 +281,12 @@ class _RToRFundState extends State<RToRFund> {
 
 
     }
-    else {
-
-      throw Exception('Failed to load data from internet');
+    else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

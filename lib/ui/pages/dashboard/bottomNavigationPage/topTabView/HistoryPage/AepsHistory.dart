@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -10,6 +11,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Shareaepshistory.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+
+import '../../../../login/login.dart';
 
 
 class Aepshistorypage extends StatefulWidget {
@@ -167,7 +170,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/AEPS/api/data/Retailer_Aeps_Report", {
+      new Uri.http("api.ganeshpay.in", "/AEPS/api/data/Retailer_Aeps_Report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "userid": retailerid,
@@ -236,9 +239,13 @@ class _AepshistorypageState extends State<Aepshistorypage> {
         });
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -705,7 +712,7 @@ class _AepshistorypageState extends State<Aepshistorypage> {
                             return  originalItems.length > 20 ? Container(
                               margin: EdgeInsets.only(top: 20),
                               color:SecondaryColor,
-                              child: FlatButton(
+                              child: TextButton(
                                 child: Text(getTranslated(context, 'Load More'),style: TextStyle(color: TextColor),),
                                 onPressed: () {
                                   setState(() {

@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs
-
+//@dart=2.9
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -59,7 +59,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url =  Uri.http("api.vastwebindia.com", "Common/api/data/HideShowrechargeSlip");
+    var url =  Uri.http("api.ganeshpay.in", "Common/api/data/HideShowrechargeSlip");
     final Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -129,9 +129,12 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(title: Text("Transaction Detail")),
-        body: PdfPreview(
-          build: (format) => _generatePdf(format),
-        ),
+        body: Container(
+          child: PdfPreview(
+            canChangePageFormat: true,
+            build: (format) => _generatePdf(format),
+          ),
+        )
       ),
     );
   }
@@ -153,7 +156,7 @@ class _PrintImpsdataState extends State<PrintImpsdata> {
                 child: pw.Image(img),
               ),
 
-              pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
+              pw.Text("Ganesh Pay",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
                   height: 2

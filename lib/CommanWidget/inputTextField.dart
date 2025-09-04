@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class InputTextField extends StatefulWidget {
     this.controller,
     this.validator,
     // ignore: deprecated_member_use
-    FlatButton suffixIcon,
+    TextButton suffixIcon,
     TextStyle suffixStyle,
     this.onSaved,
     this.labelStyle,

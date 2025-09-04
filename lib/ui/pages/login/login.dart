@@ -1,14 +1,15 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+
 
 import 'package:cool_alert/cool_alert.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:location/location.dart';
 import 'package:myapp/CommanWidget/app_logo.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
@@ -33,6 +34,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:device_info/device_info.dart';
 import 'package:uuid/uuid.dart';
+import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 class LoginPage extends StatefulWidget {
@@ -43,7 +45,8 @@ class LoginPage extends StatefulWidget {
 class _State extends State<LoginPage> {
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String netname, ipadd, modelname, androidid, imei, lat, uniquid, long, city,
+      address, postcode;
   var role;
 
   String passType;
@@ -54,15 +57,16 @@ class _State extends State<LoginPage> {
 
   // ignore: unused_element, non_constant_identifier_names
 
-  Future<void> OTPCheck(String email, String pass , String Key,String vii) async {
+  Future<void> OTPCheck(String email, String pass, String Key,
+      String vii) async {
     String token = "";
 
-    var uri = new Uri.http("api.vastwebindia.com", "/api/Account/getOtp",
+    var uri = new Uri.http("api.ganeshpay.in", "/api/Account/getOtp",
         {
           "userid": email,
           "pwd": pass,
-          "valuess1":Key,
-          "valuesss2" :vii,
+          "valuess1": Key,
+          "valuesss2": vii,
         });
     final http.Response response = await http.get(
       uri,
@@ -71,15 +75,13 @@ class _State extends State<LoginPage> {
         'Authorization': 'Bearer $token',
       },
       // ignore: missing_return
-    ).timeout(Duration(seconds: 30), onTimeout: (){
+    ).timeout(Duration(seconds: 30), onTimeout: () {
       setState(() {
         _isloading = false;
-
       });
       // ignore: unnecessary_statements
       SnackBar;
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
     });
 
     print(response);
@@ -91,23 +93,20 @@ class _State extends State<LoginPage> {
 
       if (status == "FAILED") {
         if (message == "2FA is disabled") {
-
           //_executeLogin(email, pass, context);
 
           _executeLoginEncrypt(nameController.text, passwordController.text);
-
-
         } else {
           setState(() {
             _isloading = false;
-
           });
 
           setState(() {
-
             final wrongpass22 = SnackBar(
               backgroundColor: Colors.red[900],
-              content: Text(message,style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+              content: Text(
+                  message, style: TextStyle(color: Colors.yellowAccent),
+                  textAlign: TextAlign.center),
             );
             ScaffoldMessenger.of(context).showSnackBar(wrongpass22);
           });
@@ -128,18 +127,15 @@ class _State extends State<LoginPage> {
 
               });*/
         }
-      } else if(status == "SUCCESS"){
-
+      } else if (status == "SUCCESS") {
         _isloading = false;
         Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => VerifyPhone(
-          email: nameController.text,pass: passwordController.text,)));
-      }else{
-
-
+            context, MaterialPageRoute(builder: (context) =>
+            VerifyPhone(
+              email: nameController.text, pass: passwordController.text,)));
+      } else {
         setState(() {
           _isloading = false;
-
         });
 
         CoolAlert.show(
@@ -150,26 +146,62 @@ class _State extends State<LoginPage> {
           title: getTranslated(context, 'Warning'),
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
-          onConfirmBtnTap: (){
-            Navigator.of(context).pop();},
+          onConfirmBtnTap: () {
+            Navigator.of(context).pop();
+          },
         );
       }
-
-
     } else {
       setState(() {
         _isloading = false;
       });
       final serviceError = SnackBar(
         backgroundColor: Colors.red[900],
-        content: Text("Internal Server Error 500 !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        content: Text("Internal Server Error 500 !!!",
+            style: TextStyle(color: Colors.yellowAccent),
+            textAlign: TextAlign.center),
       );
       ScaffoldMessenger.of(context).showSnackBar(serviceError);
     }
   }
 
-  Future<void> _executeLogin(String username, String password, BuildContext ctx) async {
-    var url = new Uri.http("api.vastwebindia.com", "/token");
+
+
+  bool _serviceEnabled;
+  PermissionStatus _permissionGranted;
+
+  LocationData _userLocation;
+
+  // This function will get user location
+/*  Future<void> _getUserLocation() async {
+Location location = Location();
+    // Check if location service is enable
+    _serviceEnabled = await location.serviceEnabled();
+    if (!_serviceEnabled) {
+      _serviceEnabled = await location.requestService();
+      if (!_serviceEnabled) {
+        return;
+      }
+    }
+
+    // Check if permission is granted
+    _permissionGranted = await location.hasPermission();
+    if (_permissionGranted == PermissionStatus.denied) {
+      _permissionGranted = await location.requestPermission();
+      if (_permissionGranted != PermissionStatus.granted) {
+        return;
+      }
+    }
+
+    final locationData = await location.getLocation();
+    setState(() {
+      _userLocation = locationData;
+      print(_userLocation);
+    });
+  }*/
+  Future<void> _executeLogin(String username, String password,
+      BuildContext ctx) async {
+    var url = new Uri.http("api.ganeshpay.in", "/token");
     print(url);
 
     Map body = {
@@ -180,8 +212,12 @@ class _State extends State<LoginPage> {
 
     http.Response response = await http.post(
       url,
-      headers: {"Accept": "*/*", "Authorization": 'bearer'+ accessToken,"value1": keyencoded1,
-      "value2": viencoded1 },
+      headers: {
+        "Accept": "*/*",
+        "Authorization": 'bearer' + accessToken,
+        "value1": keyencoded1,
+        "value2": viencoded1
+      },
       body: body,
     );
 
@@ -200,8 +236,7 @@ class _State extends State<LoginPage> {
 
 
         authtask();
-      }else{
-
+      } else {
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.6),
           context: context,
@@ -210,11 +245,10 @@ class _State extends State<LoginPage> {
           title: getTranslated(context, 'Warning'),
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
-          onConfirmBtnTap: (){
-            Navigator.of(context).pop();},
+          onConfirmBtnTap: () {
+            Navigator.of(context).pop();
+          },
         );
-
-
       }
     } catch (e) {
       print(e);
@@ -228,8 +262,9 @@ class _State extends State<LoginPage> {
         title: getTranslated(context, 'Warning'),
         confirmBtnText: 'OK',
         confirmBtnColor: Colors.red,
-        onConfirmBtnTap: (){
-          Navigator.of(context).pop();},
+        onConfirmBtnTap: () {
+          Navigator.of(context).pop();
+        },
       );
     }
   }
@@ -240,10 +275,9 @@ class _State extends State<LoginPage> {
     var token = await storage.read(key: "accessToken");
     role = await storage.read(key: "role");
 
-    try{
-
+    try {
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -253,7 +287,7 @@ class _State extends State<LoginPage> {
         "Address": address,
         "City": city,
         "PostalCode": postcode,
-        "InternetTYPE":netname
+        "InternetTYPE": netname
       });
       final http.Response response = await http.get(
         uri,
@@ -262,13 +296,12 @@ class _State extends State<LoginPage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 30), onTimeout: (){
+      ).timeout(Duration(seconds: 30), onTimeout: () {
         setState(() {
           _isloading = false;
         });
         SnackBar;
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
       });
 
       print(response);
@@ -278,78 +311,66 @@ class _State extends State<LoginPage> {
         String status = data["status"].toString();
 
         if (status == "SUCCESS") {
-
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
           var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
-          if(loginsts == "Y"){
-
-            if(message == "BOXOPEN"){
-
+          if (loginsts == "Y") {
+            if (message == "BOXOPEN") {
               Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
-
-
+                  context, MaterialPageRoute(builder: (context) =>
+                  VerifyPassCode(typePasscode: passType,)));
             }
 
             if (message == "BOXNOTOPEN") {
               _isloading = false;
 
-              if(role == "Retailer"){
+              if (role == "Retailer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((
+                    value) => Text("value"));
 
-                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
-
-                if(verifymailmob == "true"){
-
+                if (verifymailmob == "true") {
                   verifyusers();
-
-                }else{
-
+                } else {
                   var kycvideostatus = data["message"]["VIDEOKYC"];
                   var referalcode = data["message"]["SELFREFFERALCODE"];
                   prefs.setString('referlcode', referalcode);
                   prefs.setString('kyvvideostatus', kycvideostatus);
 
-                  if(kycvideostatus =="VideoKYCNOTDONE"){
-
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
+                  if (kycvideostatus == "VideoKYCNOTDONE") {
+                    Navigator.pushReplacement(context,
+                        MaterialPageRoute(builder: (context) => VideoKyc()));
                   } else {
                     Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => Dashboard()));
                   }
                 }
-
-              }else if (role == "Dealer"){
-
-                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
-
-                Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
-              }else{
-
-                _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
+              } else if (role == "Dealer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((
+                    value) => Text("value"));
 
                 Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+                    context, MaterialPageRoute(
+                    builder: (context) => DealermaninDashboard()));
+              } else {
+                _firebaseMessaging.subscribeToTopic("vastweb-master").then((
+                    value) => Text("value"));
 
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(
+                    builder: (context) => MasterManinDashboard()));
               }
-
             } else {
 
             }
-
-          }else{
-
+          } else {
             final storage = new FlutterSecureStorage();
             storage.deleteAll();
 
             setState(() {
               _isloading = false;
-
             });
 
 
@@ -361,17 +382,14 @@ class _State extends State<LoginPage> {
               title: getTranslated(context, 'Warning'),
               confirmBtnText: 'OK',
               confirmBtnColor: Colors.red,
-              onConfirmBtnTap: (){
-                Navigator.of(context).pop();},
+              onConfirmBtnTap: () {
+                Navigator.of(context).pop();
+              },
             );
           }
-
-
         } else {
-
-
           return getloctation();
-         /* CoolAlert.show(
+          /* CoolAlert.show(
             backgroundColor: PrimaryColor.withOpacity(0.7),
             context: context,
             type: CoolAlertType.info,
@@ -391,14 +409,10 @@ class _State extends State<LoginPage> {
         _isloading = false;
         throw Exception('Failed');
       }
-
-
-    }catch(e){
-
+    } catch (e) {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
     }
-
   }
 
   Future<void> authtask2() async {
@@ -408,10 +422,9 @@ class _State extends State<LoginPage> {
     role = await storage.read(key: "role");
 
 
-    try{
-
+    try {
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -421,7 +434,7 @@ class _State extends State<LoginPage> {
         "Address": address,
         "City": city,
         "PostalCode": postcode,
-        "InternetTYPE":netname
+        "InternetTYPE": netname
       });
       final http.Response response = await http.get(
         uri,
@@ -430,25 +443,23 @@ class _State extends State<LoginPage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 30), onTimeout: (){
+      ).timeout(Duration(seconds: 30), onTimeout: () {
         setState(() {
           _isloading = false;
-
         });
         // ignore: unnecessary_statements
         SnackBar;
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-      }).timeout(Duration(seconds: 15), onTimeout: (){
+      }).timeout(Duration(seconds: 15), onTimeout: () {
         setState(() {
-
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+            content: Text(getTranslated(context, 'Data Not Found'),
+                style: TextStyle(color: Colors.black),
+                textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
         });
       });
 
@@ -462,47 +473,39 @@ class _State extends State<LoginPage> {
         String status = data["status"].toString();
 
 
-
         if (status == "SUCCESS") {
-
           var message = data["message"]["Status"];
           var loginsts = data["message"]["APPLOGINSTATUS"];
           passType = data["message"]["BOXTYPE"];
           var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
 
-          if(loginsts == "Y"){
-
-            if(message == "BOXOPEN"){
-
+          if (loginsts == "Y") {
+            if (message == "BOXOPEN") {
               Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+                  context, MaterialPageRoute(builder: (context) =>
+                  VerifyPassCode(typePasscode: passType,)));
             }
 
             if (message == "BOXNOTOPEN") {
               _isloading = false;
 
-              if(role == "Retailer"){
+              if (role == "Retailer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((
+                    value) => Text("value"));
 
-                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
-
-                if(verifymailmob == "true"){
-
+                if (verifymailmob == "true") {
                   verifyusers();
-
-                }else{
-
+                } else {
                   var kycvideostatus = data["message"]["VIDEOKYC"];
                   var referalcode = data["message"]["SELFREFFERALCODE"];
                   prefs.setString('referlcode', referalcode);
                   prefs.setString('kyvvideostatus', kycvideostatus);
 
-                  if(kycvideostatus =="VideoKYCNOTDONE"){
-
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
-                  } else if(kycvideostatus == "VideoKYCPENDING"){
-
+                  if (kycvideostatus == "VideoKYCNOTDONE") {
+                    Navigator.pushReplacement(context,
+                        MaterialPageRoute(builder: (context) => VideoKyc()));
+                  } else if (kycvideostatus == "VideoKYCPENDING") {
                     CoolAlert.show(
                       backgroundColor: PrimaryColor.withOpacity(0.6),
                       context: context,
@@ -511,53 +514,45 @@ class _State extends State<LoginPage> {
                       title: "Pending",
                       confirmBtnText: 'OK',
                       confirmBtnColor: Colors.yellow[700],
-                      onConfirmBtnTap: (){
+                      onConfirmBtnTap: () {
                         setState(() {
                           _isloading = false;
                         });
                         final storage = new FlutterSecureStorage();
                         storage.deleteAll();
                         Navigator.of(context).pop();
-
                       },
                     );
-
-
-                  }else {
+                  } else {
                     Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => Dashboard()));
                   }
-
-
                 }
-              }else if (role == "Dealer"){
-
-                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
-
-                Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
-              }else{
-
-                _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
+              } else if (role == "Dealer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((
+                    value) => Text("value"));
 
                 Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
+                    context, MaterialPageRoute(
+                    builder: (context) => DealermaninDashboard()));
+              } else {
+                _firebaseMessaging.subscribeToTopic("vastweb-master").then((
+                    value) => Text("value"));
 
+                Navigator.pushReplacement(
+                    context, MaterialPageRoute(
+                    builder: (context) => MasterManinDashboard()));
               }
-
             } else {
 
             }
-
-          }else{
-
+          } else {
             final storage = new FlutterSecureStorage();
             storage.deleteAll();
 
             setState(() {
               _isloading = false;
-
             });
 
 
@@ -569,29 +564,22 @@ class _State extends State<LoginPage> {
               title: getTranslated(context, 'Warning'),
               confirmBtnText: 'OK',
               confirmBtnColor: Colors.red,
-              onConfirmBtnTap: (){
-                Navigator.of(context).pop();},
+              onConfirmBtnTap: () {
+                Navigator.of(context).pop();
+              },
             );
           }
-
-
         } else {
-
-         authtask3();
+          authtask3();
         }
-
       } else {
         _isloading = false;
         throw Exception('Failed');
       }
-
-
-    }catch(e){
-
+    } catch (e) {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
     }
-
   }
 
   Future<void> authtask3() async {
@@ -601,10 +589,9 @@ class _State extends State<LoginPage> {
     role = await storage.read(key: "role");
 
 
-    try{
-
+    try {
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": fcmtoken,
         "ImeiNo": androidid,
         "Latitude": "No location get",
@@ -614,7 +601,7 @@ class _State extends State<LoginPage> {
         "Address": "No location get",
         "City": "No location get",
         "PostalCode": "Nogetloc",
-        "InternetTYPE":netname
+        "InternetTYPE": netname
       });
       final http.Response response = await http.get(
         uri,
@@ -623,20 +610,20 @@ class _State extends State<LoginPage> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 30), onTimeout: (){
+      ).timeout(Duration(seconds: 30), onTimeout: () {
         setState(() {
           _isloading = false;
-
         });
         // ignore: unnecessary_statements
         SnackBar;
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
-
-      }).timeout(Duration(seconds: 15), onTimeout: (){
+      }).timeout(Duration(seconds: 15), onTimeout: () {
         setState(() {
           final snackBar2 = SnackBar(
             backgroundColor: Colors.greenAccent,
-            content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+            content: Text(getTranslated(context, 'Data Not Found'),
+                style: TextStyle(color: Colors.black),
+                textAlign: TextAlign.center),
           );
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
         });
@@ -655,36 +642,32 @@ class _State extends State<LoginPage> {
           passType = data["message"]["BOXTYPE"];
           var verifymailmob = data["message"]["VEREmailPhone"].toString();
 
-          if(loginsts == "Y"){
-            if(message == "BOXOPEN"){
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VerifyPassCode(typePasscode: passType,)));
+          if (loginsts == "Y") {
+            if (message == "BOXOPEN") {
+              Navigator.pushReplacement(context, MaterialPageRoute(
+                  builder: (context) =>
+                      VerifyPassCode(typePasscode: passType,)));
             }
 
             if (message == "BOXNOTOPEN") {
-
               _isloading = false;
 
-              if(role == "Retailer"){
+              if (role == "Retailer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((
+                    value) => Text("value"));
 
-                _firebaseMessaging.subscribeToTopic("vastweb-retailer").then((value) => Text("value"));
-
-                if(verifymailmob == "true"){
-
+                if (verifymailmob == "true") {
                   verifyusers();
-
-                }else{
-
+                } else {
                   var kycvideostatus = data["message"]["VIDEOKYC"];
                   var referalcode = data["message"]["SELFREFFERALCODE"];
                   prefs.setString('referlcode', referalcode);
                   prefs.setString('kyvvideostatus', kycvideostatus);
 
-                  if(kycvideostatus =="VideoKYCNOTDONE"){
-
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => VideoKyc()));
-
-                  } else if(kycvideostatus == "VideoKYCPENDING"){
-
+                  if (kycvideostatus == "VideoKYCNOTDONE") {
+                    Navigator.pushReplacement(context,
+                        MaterialPageRoute(builder: (context) => VideoKyc()));
+                  } else if (kycvideostatus == "VideoKYCPENDING") {
                     CoolAlert.show(
                       backgroundColor: PrimaryColor.withOpacity(0.6),
                       context: context,
@@ -693,56 +676,45 @@ class _State extends State<LoginPage> {
                       title: "Pending",
                       confirmBtnText: 'OK',
                       confirmBtnColor: Colors.yellow[700],
-                      onConfirmBtnTap: (){
+                      onConfirmBtnTap: () {
                         setState(() {
                           _isloading = false;
                         });
                         final storage = new FlutterSecureStorage();
                         storage.deleteAll();
                         Navigator.of(context).pop();
-
                       },
                     );
-
-
-                  }else {
+                  } else {
                     Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => Dashboard()));
                   }
-
-
                 }
-
-
-
-              }else if (role == "Dealer"){
-
-                 _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((value) => Text("value"));
+              } else if (role == "Dealer") {
+                _firebaseMessaging.subscribeToTopic("vastweb-dealer").then((
+                    value) => Text("value"));
 
                 Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => DealermaninDashboard()));
-              }else{
-
-                 _firebaseMessaging.subscribeToTopic("vastweb-master").then((value) => Text("value"));
+                    context, MaterialPageRoute(
+                    builder: (context) => DealermaninDashboard()));
+              } else {
+                _firebaseMessaging.subscribeToTopic("vastweb-master").then((
+                    value) => Text("value"));
 
                 Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (context) => MasterManinDashboard()));
-
+                    context, MaterialPageRoute(
+                    builder: (context) => MasterManinDashboard()));
               }
-
             } else {
 
             }
-
-          }else{
-
+          } else {
             final storage = new FlutterSecureStorage();
             storage.deleteAll();
 
             setState(() {
               _isloading = false;
-
             });
 
 
@@ -754,14 +726,12 @@ class _State extends State<LoginPage> {
               title: getTranslated(context, 'Warning'),
               confirmBtnText: 'OK',
               confirmBtnColor: Colors.red,
-              onConfirmBtnTap: (){
-                Navigator.of(context).pop();},
+              onConfirmBtnTap: () {
+                Navigator.of(context).pop();
+              },
             );
           }
-
-
         } else {
-
           String message = data["message"];
           final storage = new FlutterSecureStorage();
           storage.deleteAll();
@@ -779,23 +749,19 @@ class _State extends State<LoginPage> {
             title: getTranslated(context, 'Warning'),
             confirmBtnText: 'OK',
             confirmBtnColor: Colors.red,
-            onConfirmBtnTap: (){
-              Navigator.of(context).pop();},
+            onConfirmBtnTap: () {
+              Navigator.of(context).pop();
+            },
           );
         }
-
       } else {
         _isloading = false;
         throw Exception('Failed');
       }
-
-
-    }catch(e){
-
+    } catch (e) {
       final storage = new FlutterSecureStorage();
       storage.deleteAll();
     }
-
   }
 
   Future<void> verifyusers() async {
@@ -803,23 +769,23 @@ class _State extends State<LoginPage> {
     var token = await storage.read(key: "accessToken");
 
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+        "api.ganeshpay.in", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       },
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 15), onTimeout: () {
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),
+              style: TextStyle(color: Colors.yellowAccent),
+              textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
@@ -829,34 +795,29 @@ class _State extends State<LoginPage> {
       var dataa = json.decode(response.body);
       var status = dataa["status"];
 
-      if(status == "MOBILE"){
+      if (status == "MOBILE") {
         setState(() {
           Navigator.pushReplacement(
-              context, MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
+              context,
+              MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
         });
-
-      }else if(status == "EMAIL"){
+      } else if (status == "EMAIL") {
         setState(() {
           Navigator.pushReplacement(
               context, MaterialPageRoute(builder: (context) => OTPTESTEMAIL()));
         });
-
-      }else if(status == "OTP"){
+      } else if (status == "OTP") {
         setState(() {
           Navigator.pushReplacement(
               context, MaterialPageRoute(builder: (context) => OTPTEST()));
         });
-      }else{
+      } else {
         setState(() {
           Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => Dashboard()));
         });
-
       }
-
-
-
     } else {
       throw Exception('Failed');
     }
@@ -879,6 +840,7 @@ class _State extends State<LoginPage> {
       _isVisible = !_isVisible;
     });
   }
+
   // ignore: unused_field
   String _password;
   SharedPreferences logindata;
@@ -892,18 +854,21 @@ class _State extends State<LoginPage> {
 
   final snackBar = SnackBar(
     backgroundColor: Colors.red[900],
-    content: Text('Connection Problem!! Please try Again',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center,),
+    content: Text('Connection Problem!! Please try Again',
+      style: TextStyle(color: Colors.yellowAccent),
+      textAlign: TextAlign.center,),
   );
 
   final wrongpass = SnackBar(
     backgroundColor: Colors.red[900],
-    content: Text('Invalid User Id or Password !!!',style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+    content: Text('Invalid User Id or Password !!!',
+        style: TextStyle(color: Colors.yellowAccent),
+        textAlign: TextAlign.center),
   );
 
   DateTime backbuttonpressedTime;
 
   Future<bool> _onbackpress() async {
-
     DateTime currentTime = DateTime.now();
 
     //Statement 1 Or statement2
@@ -913,22 +878,23 @@ class _State extends State<LoginPage> {
     if (backButton) {
       backbuttonpressedTime = currentTime;
       // ignore: unnecessary_statements
-      SnackBar;ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      SnackBar;
+      ScaffoldMessenger.of(context).showSnackBar(snackBar2);
       return Future.value(false);
     }
-     SystemNavigator.pop();
+    SystemNavigator.pop();
   }
 
   TextEditingController inputController = TextEditingController();
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
-  void rremember()async{
-
-    _firebaseMessaging.getToken().then((token){
+  void rremember() async {
+    _firebaseMessaging.getToken().then((token) {
       fcmtoken = token;
       print("token - $fcmtoken");
 
-      _firebaseMessaging.subscribeToTopic("vastweb").then((value) => Text("value"));
+      _firebaseMessaging.subscribeToTopic("vastweb").then((value) =>
+          Text("value"));
     });
 
 
@@ -939,57 +905,54 @@ class _State extends State<LoginPage> {
 
     setState(() {
       nameController.text = eml;
-      passwordController.text =pss;
+      passwordController.text = pss;
     });
 
-    if(remval == "true"){
-
+    if (remval == "true") {
       setState(() {
         showvalue = true;
       });
-    }else{
-
+    } else {
       setState(() {
         showvalue = false;
       });
-
     }
 
     prefs.setString('emailidd', "");
     prefs.setString('passwordd', "");
-
-
-
   }
 
-  void forgotPassworddialoge(){
+  void forgotPassworddialoge() {
     showDialog(
         barrierDismissible: false,
         context: context,
         useSafeArea: true,
         builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setStatee){
+          return StatefulBuilder(builder: (context, setStatee) {
             return Container(
               color: Colors.black.withOpacity(0.8),
               child: AlertDialog(
                   buttonPadding: EdgeInsets.all(0),
                   titlePadding: EdgeInsets.all(0),
-                  contentPadding: EdgeInsets.only(left: 5,right: 5),
+                  contentPadding: EdgeInsets.only(left: 5, right: 5),
                   title: Container(
                     child: Column(
-                      children:  [
+                      children: [
                         Container(
-                          color:PrimaryColor,
+                          color: PrimaryColor,
                           padding: EdgeInsets.only(top: 8,),
                           child: Container(
-                            margin: EdgeInsets.only(bottom: 8,left: 8,right: 8),
+                            margin: EdgeInsets.only(
+                                bottom: 8, left: 8, right: 8),
                             color: PrimaryColor,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Expanded(
-                                  child: Text(getTranslated(context, 'Forgot Password'),
-                                    style: TextStyle(color: TextColor,fontSize: 20),
+                                  child: Text(
+                                    getTranslated(context, 'Forgot Password'),
+                                    style: TextStyle(
+                                        color: TextColor, fontSize: 20),
                                     textAlign: TextAlign.left,
                                   ),
                                 ),
@@ -1013,8 +976,10 @@ class _State extends State<LoginPage> {
                           SizedBox(height: 10,),
                           InputTextField(
                             controller: inputController,
-                            hint: getTranslated(context, 'Enter EmailMobile No'),
-                            label: getTranslated(context, 'Enter EmailMobile No'),
+                            hint: getTranslated(
+                                context, 'Enter EmailMobile No'),
+                            label: getTranslated(
+                                context, 'Enter EmailMobile No'),
                             obscureText: false,
                           ),
                           Align(
@@ -1023,7 +988,7 @@ class _State extends State<LoginPage> {
                               alignment: Alignment.centerRight,
                               width: 120,
                               child: MainButtonSecodn(
-                                  onPressed:() async{
+                                  onPressed: () async {
                                     setState(() {
                                       _isloading = true;
                                       forgotPassword(inputController.text);
@@ -1031,15 +996,24 @@ class _State extends State<LoginPage> {
                                     });
                                   },
                                   color: SecondaryColor,
-                                  btnText:Row(
+                                  btnText: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Expanded(
-                                          child: _isloading2 ? Center(child: Container(
-                                            height: 10,
-                                            width: 40,
-                                            child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                          ),) : Text(getTranslated(context, 'Submit'),textAlign: TextAlign.center,style: TextStyle(color: TextColor),overflow: TextOverflow.ellipsis,maxLines: 1,)
+                                          child: _isloading2 ? Center(
+                                            child: Container(
+                                              height: 10,
+                                              width: 40,
+                                              child: LinearProgressIndicator(
+                                                backgroundColor: PrimaryColor,
+                                                valueColor: AlwaysStoppedAnimation<
+                                                    Color>(Colors.white),),
+                                            ),) : Text(
+                                            getTranslated(context, 'Submit'),
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(color: TextColor),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,)
                                       ),
                                     ],
                                   )
@@ -1054,7 +1028,6 @@ class _State extends State<LoginPage> {
             );
           });
         });
-
   }
 
   Timer timer;
@@ -1064,19 +1037,24 @@ class _State extends State<LoginPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    getCurrentLocation();
-    _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) => Text("value"));
-    _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) => Text("value"));
-    _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) => Text("value"));
-    _firebaseMessaging.unsubscribeFromTopic("vastweb").then((value) => Text("value"));
+    //  getCurrentLocation();
+    _firebaseMessaging.unsubscribeFromTopic("vastweb-retailer").then((value) =>
+        Text("value"));
+    _firebaseMessaging.unsubscribeFromTopic("vastweb-dealer").then((value) =>
+        Text("value"));
+    _firebaseMessaging.unsubscribeFromTopic("vastweb-master").then((value) =>
+        Text("value"));
+    _firebaseMessaging.unsubscribeFromTopic("vastweb").then((value) =>
+        Text("value"));
     rremember();
+    _getUserLocation();
   }
 
-  Future<void>forgotPassword(String email) async {
-
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/ForgotPassword");
+  Future<void> forgotPassword(String email) async {
+    var url = new Uri.http(
+        "api.ganeshpay.in", "/api/Account/ForgotPassword");
     Map map = {
-      "Email":email,
+      "Email": email,
     };
     String body = json.encode(map);
 
@@ -1087,23 +1065,22 @@ class _State extends State<LoginPage> {
         "Accept": "application/json",
       },
       body: body,
-    ).timeout(Duration(seconds: 15), onTimeout: (){
+    ).timeout(Duration(seconds: 15), onTimeout: () {
       setState(() {
-
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
-          content: Text(getTranslated(context, 'Data Not Found'),style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+          content: Text(getTranslated(context, 'Data Not Found'),
+              style: TextStyle(color: Colors.yellowAccent),
+              textAlign: TextAlign.center),
         );
 
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-
       });
     });
 
     print(response);
 
     if (response.statusCode == 200) {
-
       setState(() {
         _isloading = false;
       });
@@ -1112,8 +1089,6 @@ class _State extends State<LoginPage> {
       var msz3 = dataa["Message"];
 
       if (status3 == "Success") {
-
-
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.7),
           context: context,
@@ -1122,13 +1097,13 @@ class _State extends State<LoginPage> {
           title: getTranslated(context, 'Success'),
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.green,
-          onConfirmBtnTap: (){
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage()));},
+          onConfirmBtnTap: () {
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (context) => LoginPage()));
+          },
 
         );
-
       } else {
-
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.6),
           context: context,
@@ -1137,21 +1112,19 @@ class _State extends State<LoginPage> {
           title: getTranslated(context, 'Failed'),
           confirmBtnText: 'OK',
           confirmBtnColor: Colors.red,
-          onConfirmBtnTap: (){
-            Navigator.of(context).pop();},
+          onConfirmBtnTap: () {
+            Navigator.of(context).pop();
+          },
         );
       }
-
     } else {
       throw Exception('Failed to load themes');
     }
-
   }
 
   static const platform = const MethodChannel('com.aasha/credoPay');
 
   Future<void> getloctation() async {
-
     setState(() {
       _isloading = true;
     });
@@ -1168,15 +1141,11 @@ class _State extends State<LoginPage> {
         postcode = result['5'].toString();
       });
 
-     return authtask2();
-
-
+      return authtask2();
     } on PlatformException catch (e) {
-
       print(e);
       return authtask3();
     }
-
   }
 
 
@@ -1184,17 +1153,17 @@ class _State extends State<LoginPage> {
     content: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('Double Click to exit app',textAlign: TextAlign.center,style: TextStyle(color: Colors.yellowAccent),),
+        Text('Double Click to exit app', textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.yellowAccent),),
       ],
     ),
   );
   bool _validate = false;
   bool _validate1 = false;
   final _formKey = GlobalKey<FormState>();
+
   @override
-
   Widget build(BuildContext context) {
-
     return WillPopScope(
       onWillPop: _onbackpress,
       child: Scaffold(
@@ -1205,7 +1174,10 @@ class _State extends State<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
-                  height: MediaQuery.of(context).size.width * .40,
+                  height: MediaQuery
+                      .of(context)
+                      .size
+                      .width * .40,
                   decoration: BoxDecoration(color: PrimaryColor),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -1225,7 +1197,7 @@ class _State extends State<LoginPage> {
                             Container(
                               width: 250,
                               child: Text(
-                                "Aasha Digital India",
+                                "Ganesh Pay",
                                 style: TextStyle(
                                     height: 1.5,
                                     color: TextColor,
@@ -1240,7 +1212,7 @@ class _State extends State<LoginPage> {
                               child: Text(
                                 getTranslated(context, 'notshareidpass'),
                                 style: TextStyle(
-                                    color:SecondaryColor,
+                                    color: SecondaryColor,
                                     fontWeight: FontWeight.w400,
                                     fontSize: 11),
                                 overflow: TextOverflow.clip,
@@ -1261,13 +1233,14 @@ class _State extends State<LoginPage> {
                           Container(
                               child: InputTextField(
                                 controller: nameController,
-                                label: getTranslated(context, 'useremailmobile'),
+                                label: getTranslated(
+                                    context, 'useremailmobile'),
                                 labelStyle: TextStyle(
-                                  color:PrimaryColor,),
+                                  color: PrimaryColor,),
                                 borderSide: BorderSide(width: 2,),
                                 obscureText: _obscureText2,
-                                errorText:  _validate ? '' : null,
-                                onChange: (String val){
+                                errorText: _validate ? '' : null,
+                                onChange: (String val) {
 
                                 },
                               )
@@ -1275,12 +1248,13 @@ class _State extends State<LoginPage> {
                           Container(
                             child: InputTextField(
                               controller: passwordController,
-                              label:getTranslated(context, 'Password'),
-                              labelStyle:TextStyle(
+                              label: getTranslated(context, 'Password'),
+                              labelStyle: TextStyle(
                                 color: PrimaryColor,),
-                              borderSide: BorderSide(width: 2,color: PrimaryColor),
-                              errorText:  _validate1 ? '' : null,
-                              onChange: (String val){
+                              borderSide: BorderSide(
+                                  width: 2, color: PrimaryColor),
+                              errorText: _validate1 ? '' : null,
+                              onChange: (String val) {
 
                               },
                               iButton: IconButton(
@@ -1289,8 +1263,11 @@ class _State extends State<LoginPage> {
                                   },
                                   icon: Icon(_obscureText
                                       ? Icons.visibility_off
-                                      : Icons.visibility,color:_obscureText ? PrimaryColor: SecondaryColor,)),
-                              suffixStyle: const TextStyle(color: SecondaryColor),
+                                      : Icons.visibility, color: _obscureText
+                                      ? PrimaryColor
+                                      : SecondaryColor,)),
+                              suffixStyle: const TextStyle(
+                                  color: SecondaryColor),
                               onSaved: (val) => _password = val,
                               obscureText: _obscureText,
                             ),
@@ -1299,32 +1276,35 @@ class _State extends State<LoginPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               GestureDetector(
-                                onTap: ()async{
-                                  final prefs = await SharedPreferences.getInstance();
+                                onTap: () async {
+                                  final prefs = await SharedPreferences
+                                      .getInstance();
 
-                                  if(showvalue == true){
-
+                                  if (showvalue == true) {
                                     setState(() {
                                       showvalue = false;
                                       prefs.setString('emailidd', "");
                                       prefs.setString('passwordd', "");
                                     });
-                                  }else{
-
+                                  } else {
                                     setState(() {
                                       showvalue = true;
-                                      prefs.setString('emailidd', nameController.text);
-                                      prefs.setString('passwordd', passwordController.text);
+                                      prefs.setString(
+                                          'emailidd', nameController.text);
+                                      prefs.setString(
+                                          'passwordd', passwordController.text);
                                     });
                                   }
                                 },
                                 child: Row(
                                   children: [
                                     Checkbox(
-                                      visualDensity:VisualDensity(horizontal: 0),
+                                      visualDensity: VisualDensity(
+                                          horizontal: 0),
                                       activeColor: SecondaryColor,
                                       value: this.showvalue,
-                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      materialTapTargetSize: MaterialTapTargetSize
+                                          .shrinkWrap,
                                       onChanged: (bool value) async {
                                         setState(() {
                                           this.showvalue = value;
@@ -1333,10 +1313,12 @@ class _State extends State<LoginPage> {
                                     ),
                                     Container(
                                       width: 130,
-                                      child: Text(getTranslated(context, 'Remember Password'),style: TextStyle(
+                                      child: Text(getTranslated(
+                                          context, 'Remember Password'),
+                                        style: TextStyle(
                                           color: SecondaryColor,
                                           fontSize: 14,
-                                      ),
+                                        ),
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
@@ -1344,29 +1326,30 @@ class _State extends State<LoginPage> {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.only(left: 10,right: 10),
-                                child: TextButton(
-                                  clipBehavior: Clip.none,
-                                  autofocus: true,
-                                  onPressed:forgotPassworddialoge,
-                                  child: Container(
-                                    width: 140,
-                                    child: Text(
-                                        getTranslated(context, 'Forgot Password'),
-                                        style: TextStyle(
-                                          color: SecondaryColor,
-                                          fontSize: 16,
-                                        ),
-                                        overflow: TextOverflow.ellipsis
+                                  margin: EdgeInsets.only(left: 10, right: 10),
+                                  child: TextButton(
+                                    clipBehavior: Clip.none,
+                                    autofocus: true,
+                                    onPressed: forgotPassworddialoge,
+                                    child: Container(
+                                      width: 140,
+                                      child: Text(
+                                          getTranslated(
+                                              context, 'Forgot Password'),
+                                          style: TextStyle(
+                                            color: SecondaryColor,
+                                            fontSize: 16,
+                                          ),
+                                          overflow: TextOverflow.ellipsis
 
+                                      ),
                                     ),
-                                  ),
-                                  style:TextButton.styleFrom(
-                                    padding: EdgeInsets.all(0),
-                                    primary: Colors.white,
-                                    backgroundColor: Colors.transparent,
-                                  ),
-                                )
+                                    style: TextButton.styleFrom(
+                                      padding: EdgeInsets.all(0),
+                                      primary: Colors.white,
+                                      backgroundColor: Colors.transparent,
+                                    ),
+                                  )
                               ),
                             ],
                           ),
@@ -1376,79 +1359,102 @@ class _State extends State<LoginPage> {
                               Expanded(
                                 child: Container(
                                     height: 50,
-                                    margin: EdgeInsets.only(left: 10, right: 10),
+                                    margin: EdgeInsets.only(
+                                        left: 10, right: 10),
                                     child: OutlinedButton(
                                       style: OutlinedButton.styleFrom(
                                         padding: EdgeInsets.all(0),
                                         backgroundColor: SecondaryColor,
                                         shadowColor: Colors.transparent,
                                       ),
-                                      onPressed:nameController.text == null ? (){}: () async {
-
-                                        if(nameController.text == "" || nameController.text == "0") {
+                                      onPressed: nameController.text == null
+                                          ? () {}
+                                          : () async {
+                                        if (nameController.text == "" ||
+                                            nameController.text == "0") {
                                           setState(() {
                                             _validate = true;
                                           });
-                                        }else{
+                                        } else {
                                           setState(() {
                                             _validate = false;
                                           });
                                         }
-                                        if(passwordController.text == "" || passwordController.text == "0") {
+                                        if (passwordController.text == "" ||
+                                            passwordController.text == "0") {
                                           setState(() {
                                             _validate1 = true;
                                           });
-                                        }else{
+                                        } else {
                                           setState(() {
                                             _validate1 = false;
                                           });
                                         }
                                         if (_formKey.currentState.validate()) {
-
                                           setState(() {
                                             _isloading = true;
                                           });
 
-                                          _getAddressFromLatLng();
+                                          //_getAddressFromLatLng();
 
-                                          final prefs = await SharedPreferences.getInstance();
-                                          var dd= IpHelper().getCurrentLocation();
-                                          var hu= IpHelper().getconnectivity();
-                                          var hdddu= IpHelper().getLocalIpAddress();
-
+                                          final prefs = await SharedPreferences
+                                              .getInstance();
+                                          var dd = IpHelper()
+                                              .getCurrentLocation();
+                                          var hu = IpHelper().getconnectivity();
+                                          var hdddu = IpHelper()
+                                              .getLocalIpAddress();
                                           DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-                                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                                          AndroidDeviceInfo androidDeviceInfo = await deviceInfo
+                                              .androidInfo;
 
                                           modelname = androidDeviceInfo.model;
-                                          androidid = androidDeviceInfo.androidId;
+                                          androidid =
+                                              androidDeviceInfo.androidId;
+                                          imei = androidDeviceInfo.androidId;
                                           netname = prefs.getString('conntype');
                                           ipadd = prefs.getString('ipaddress');
+
+                                          // var uuid = Uuid();
+                                          // uniquid = uuid.v1().substring(0,16);
+
+                                          //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                          //AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                                          //  String  identifier =await UniqueIdentifier.serial;
+
 
                                           String remmmva = showvalue.toString();
 
                                           setState(() {
-                                            if(remmmva == "true"){
-
-                                              prefs.setString('emailidd', nameController.text);
-                                              prefs.setString('passwordd', passwordController.text);
+                                            if (remmmva == "true") {
+                                              prefs.setString('emailidd',
+                                                  nameController.text);
+                                              prefs.setString('passwordd',
+                                                  passwordController.text);
                                               prefs.setString('remem', remmmva);
-
-                                            }else{
+                                            } else {
                                               setState(() {
-                                                prefs.setString('remem', remmmva);
+                                                prefs.setString(
+                                                    'remem', remmmva);
                                               });
                                             }
                                           });
 
-                                          OTPCheckEncrypt(nameController.text, passwordController.text);
+                                          OTPCheckEncrypt(nameController.text,
+                                              passwordController.text);
                                         }
-
                                       },
-                                      child: _isloading ? Center(child: SizedBox(
-                                           height: 20,
-                                           child: LinearProgressIndicator(backgroundColor: PrimaryColor,valueColor: AlwaysStoppedAnimation<Color>(Colors.white),),
-                                      ),) :Text(getTranslated(context, 'Login'),
-                                           style: TextStyle(
+                                      child: _isloading ? Center(
+                                        child: SizedBox(
+                                          height: 20,
+                                          child: LinearProgressIndicator(
+                                            backgroundColor: PrimaryColor,
+                                            valueColor: AlwaysStoppedAnimation<
+                                                Color>(Colors.white),),
+                                        ),) : Text(
+                                          getTranslated(context, 'Login'),
+                                          style: TextStyle(
                                             color: TextColor,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 18,
@@ -1459,24 +1465,29 @@ class _State extends State<LoginPage> {
                             ],
                           ),
                           Container(
-                              margin: EdgeInsets.only(left: 10,right: 10),
+                              margin: EdgeInsets.only(left: 10, right: 10),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment
+                                    .spaceBetween,
                                 children: <Widget>[
                                   BackButton(
-                                    onPressed: (){
+                                    onPressed: () {
                                       Navigator.of(context).pop(true);
                                     },
                                     color: SecondaryColor,
                                   ),
                                   TextButtons(
-                                    onPressed:(){
+                                    onPressed: () {
                                       Navigator.pushReplacement(
                                           context,
-                                          MaterialPageRoute(builder: (context) => JoinPage()));
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  JoinPage()));
                                     },
-                                    buttonText: getTranslated(context, 'Sign Up'),
-                                    textButtonText:getTranslated(context, 'notaccount'),
+                                    buttonText: getTranslated(
+                                        context, 'Sign Up'),
+                                    textButtonText: getTranslated(
+                                        context, 'notaccount'),
                                     textButtonStyle: TextStyle(
                                       color: PrimaryColor,
                                       fontSize: 14,
@@ -1491,8 +1502,7 @@ class _State extends State<LoginPage> {
             ),
           ),
         ),
-      ), );
-
+      ),);
   }
 
   void OTPCheckEncrypt(String name, String pass) async {
@@ -1518,8 +1528,7 @@ class _State extends State<LoginPage> {
     String username = encrypted1.base64;
     String userpass = encrypted2.base64;
 
-    OTPCheck(username, userpass,keyencoded,viencoded);
-
+    OTPCheck(username, userpass, keyencoded, viencoded);
   }
 
 
@@ -1531,10 +1540,10 @@ class _State extends State<LoginPage> {
     String keySTR = keyst.toString(); //16 byte
     String ivSTR = ivstr.toString(); //16 byte
 
-     keyencoded1 = base64.encode(utf8.encode(keySTR));
-     print(keyencoded1);
-     viencoded1= base64.encode(utf8.encode(ivSTR));
-     print(viencoded1);
+    keyencoded1 = base64.encode(utf8.encode(keySTR));
+    print(keyencoded1);
+    viencoded1 = base64.encode(utf8.encode(ivSTR));
+    print(viencoded1);
 
     final key = encrypt.Key.fromUtf8(keySTR);
     final iv = encrypt.IV.fromUtf8(ivSTR);
@@ -1550,13 +1559,13 @@ class _State extends State<LoginPage> {
     String userpass1 = encrypted2.base64;
     print(userpass1);
 
-    _executeLogin(username1, userpass1,context);
-
+    _executeLogin(username1, userpass1, context);
   }
 
 
+/*
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
       setState(() {
@@ -1568,8 +1577,9 @@ class _State extends State<LoginPage> {
       print(e);
     });
   }
+*/
 
-  _getAddressFromLatLng() async {
+  /*_getAddressFromLatLng() async {
     try {
       List<Placemark> p = await placemarkFromCoordinates(
           _currentPosition.latitude, _currentPosition.longitude);
@@ -1583,11 +1593,46 @@ class _State extends State<LoginPage> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
-
     } catch (e) {
       print(e);
     }
+  }*/
+
+  bool serviceEnabled;
+  PermissionStatus permissionGranted;
+
+  LocationData userLocation;
+
+  // This function will get user location
+  Future<void> _getUserLocation() async {
+    Location location = Location();
+
+    // Check if location service is enable
+    _serviceEnabled = await location.serviceEnabled();
+    if (!_serviceEnabled) {
+      _serviceEnabled = await location.requestService();
+      if (!_serviceEnabled) {
+        return;
+      }
+    }
+
+    // Check if permission is granted
+    _permissionGranted = await location.hasPermission();
+    if (_permissionGranted == PermissionStatus.denied) {
+      _permissionGranted = await location.requestPermission();
+      if (_permissionGranted != PermissionStatus.granted) {
+        return;
+      }
+    }
+
+    final locationData = await location.getLocation();
+    setState(() {
+      _userLocation = locationData;
+      print(_userLocation);
+      lat =  _userLocation?.latitude.toString();
+      long = _userLocation?.longitude.toString();
+    });
   }
+
 
 }

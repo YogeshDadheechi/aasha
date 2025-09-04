@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -21,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 
 class HousingPage extends StatefulWidget {
@@ -71,13 +73,13 @@ class HousingState extends State<HousingPage> {
   String accnumhint = "Agency Code";
   String accnumhint2 = "Agency Code";
   String Housingoptcode,duedate,rechargeamnt,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid, lat, imei,long, city, address, postcode,status;
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -108,8 +110,12 @@ class HousingState extends State<HousingPage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -126,7 +132,7 @@ class HousingState extends State<HousingPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -137,7 +143,7 @@ class HousingState extends State<HousingPage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -234,7 +240,7 @@ class HousingState extends State<HousingPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -303,10 +309,12 @@ class HousingState extends State<HousingPage> {
 
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -314,7 +322,7 @@ class HousingState extends State<HousingPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -1016,6 +1024,8 @@ class HousingState extends State<HousingPage> {
                         AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
 
                         modelname = androidDeviceInfo.model;
+                        imei = androidDeviceInfo.androidId;
+
                         androidid = androidDeviceInfo.androidId;
 
                         lat = prefs.getString('lat2');

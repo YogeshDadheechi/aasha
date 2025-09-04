@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
@@ -10,6 +11,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers.dart';
+
+import '../../../login/login.dart';
 
 class RetailerToDealerUpiHistory extends StatefulWidget {
   const RetailerToDealerUpiHistory({Key key}) : super(key: key);
@@ -175,7 +178,7 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/UPI_Manual_Pending_To_Success",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/UPI_Manual_Pending_To_Success",{
       "hideupiidres":idno11,
       "hideupiidrestypes":Statustype,
       "txtBankRRN" : bankrrn1,
@@ -232,7 +235,11 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -245,7 +252,7 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -470,7 +477,7 @@ class _RetailerToDealerUpiHistoryState extends State<RetailerToDealerUpiHistory>
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Get_UPI_DealerTransfer_History",
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Get_UPI_DealerTransfer_History",
         {
 
           "txt_frm_date" : from1,

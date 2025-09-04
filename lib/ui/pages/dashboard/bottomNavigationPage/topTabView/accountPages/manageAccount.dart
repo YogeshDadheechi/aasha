@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -148,14 +149,22 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         child: Container(
                           alignment: Alignment.centerRight,
                           height: 30,
-                          child: FlatButton(
-                            color: TextColor,
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: MaterialStateProperty.all(TextColor),
+                              shape: MaterialStateProperty.all(RoundedRectangleBorder(side: BorderSide(
+                                  color: SecondaryColor.withOpacity(0.8),
+                                  width: 2,
+                                  style: BorderStyle.solid
+                              ),borderRadius: new BorderRadius.circular(0),),)
+                            ),
+                   /*         color: TextColor,
                             shape:RoundedRectangleBorder(side: BorderSide(
                                 color: SecondaryColor.withOpacity(0.8),
                                 width: 2,
                                 style: BorderStyle.solid
                             ),borderRadius: new BorderRadius.circular(0),),
-                            padding: EdgeInsets.only(left: 5,right: 5,),
+                            padding: EdgeInsets.only(left: 5,right: 5,),*/
                             onPressed: () {
                               setState(() {
 
@@ -187,14 +196,22 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         child: Container(
                           alignment: Alignment.centerRight,
                           height: 30,
-                          child: FlatButton(
-                            color: TextColor,
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: MaterialStateProperty.all(TextColor),
+                              shape: MaterialStateProperty.all(RoundedRectangleBorder(side: BorderSide(
+                                  color: SecondaryColor.withOpacity(0.8),
+                                  width: 2,
+                                  style: BorderStyle.solid
+                              ),borderRadius: new BorderRadius.circular(0),),)
+                            ),
+                 /*           color: TextColor,
                             shape:RoundedRectangleBorder(side: BorderSide(
                                 color: SecondaryColor.withOpacity(0.8),
                                 width: 2,
                                 style: BorderStyle.solid
                             ),borderRadius: new BorderRadius.circular(0),),
-                            padding: EdgeInsets.only(left: 5,right: 5,),
+                            padding: EdgeInsets.only(left: 5,right: 5,),*/
                             onPressed: () {
                               setState(() {
 
@@ -260,11 +277,16 @@ class _ManageAccountsState extends State<ManageAccounts> {
                       alignment: Alignment.center,
                       height: 25,
                       width: 25,
-                      child: FlatButton(
-                        color: PrimaryColor.withOpacity(0.8),
+                      child: TextButton(
+                        style: ButtonStyle(
+                          shape:  MaterialStateProperty.all(RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
+                            borderRadius: new BorderRadius.circular(50),),
+                            ) 
+                        ),
+                    /*    color: PrimaryColor.withOpacity(0.8),
                         shape:RoundedRectangleBorder(side: BorderSide(color: PrimaryColor, width: 1, style: BorderStyle.solid),
                           borderRadius: new BorderRadius.circular(50),),
-                        padding: EdgeInsets.all(0),
+                        padding: EdgeInsets.all(0),*/
                         onPressed: () => Navigator.of(context).pop(),
                         child:Icon(Icons.clear,color: TextColor,size: 22,),
                       ),
@@ -289,7 +311,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
                         width: 290,
                         height: 200,
                         fit: BoxFit.fill,
-                        image: NetworkImage("https://test.vastwebindia.com/" + cancelCheckPath1),
+                        image: NetworkImage("https://www.ganeshpay.in/" + cancelCheckPath1),
                       )
                     ),
 
@@ -355,7 +377,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/Uploadcancelledcheque");
+    new Uri.https("www.ganeshpay.in", "/api/user/Uploadcancelledcheque");
     Map map = {
       "cancelledcheque" : check,
       "cancellchecque_idno" : id,
@@ -437,7 +459,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -492,7 +514,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/UpdateRetailerBank");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/UpdateRetailerBank");
 
     Map map = {
       "txtid3": idno,
@@ -611,7 +633,7 @@ class _ManageAccountsState extends State<ManageAccounts> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/Data/ShowBankinfo");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/Data/ShowBankinfo");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -896,10 +918,14 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                           height: 26,
                                           width: 45,
                                           margin: EdgeInsets.only(top: 2),
-                                          child: FlatButton(
-                                            color: SecondaryColor,
+                                          child: TextButton(
+                                            style: ButtonStyle(
+                                              backgroundColor: MaterialStateProperty.all(SecondaryColor),
+                                              shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),)
+                                            ),
+                                           /* color: SecondaryColor,
                                             shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                            padding: EdgeInsets.all(0),
+                                            padding: EdgeInsets.all(0),*/
                                             onPressed: () {
                                               setState(() {
                                                 addbtn = false;
@@ -1118,10 +1144,17 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                                       height: 20,
                                                                       width: 45,
                                                                       margin: EdgeInsets.only(top: 2),
-                                                                      child: FlatButton(
-                                                                        color: SecondaryColor.withOpacity(0.4),
+                                                                      child: TextButton(
+                                                                        
+                                                                        style: ButtonStyle(
+                                                                          shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),),
+                                                                          
+                                                                          backgroundColor: MaterialStateProperty.all(SecondaryColor.withOpacity(0.4))
+                                                                        ),
+                                                                  /*      color: SecondaryColor.withOpacity(0.4),
                                                                         shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                                                        padding: EdgeInsets.all(0),
+                                                                        padding: EdgeInsets.all(0),*/
+                                                                        
                                                                         onPressed: () {
                                                                           setState(() {
 
@@ -1279,10 +1312,16 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                               strokeWidth: 2,
                                             ),
                                           ),
-                                          replacement: FlatButton(
-                                            color: SecondaryColor,
+                                          replacement: TextButton(
+                                            
+                                            style: ButtonStyle(
+                                              backgroundColor: MaterialStateProperty.all(SecondaryColor),
+                                              shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),)
+                                                  
+                                            ),
+                                          /*  color: SecondaryColor,
                                             shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                            padding: EdgeInsets.all(0),
+                                            padding: EdgeInsets.all(0),*/
                                             onPressed: () {
                                               setState(() async {
 
@@ -1670,10 +1709,16 @@ class _ManageAccountsState extends State<ManageAccounts> {
                                                 strokeWidth: 2,
                                               ),
                                             ),
-                                            replacement: FlatButton(
-                                              color: SecondaryColor,
+                                            replacement: TextButton(
+                                              
+                                              
+                                              style: ButtonStyle(
+                                                backgroundColor: MaterialStateProperty.all(SecondaryColor),
+                                                shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),)
+                                              ),
+                                          /*    color: SecondaryColor,
                                               shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(0.3),),
-                                              padding: EdgeInsets.all(0),
+                                              padding: EdgeInsets.all(0),*/
                                               onPressed: () {
 
                                                 setState(() async {

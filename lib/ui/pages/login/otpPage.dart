@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -28,7 +29,7 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryfyUserEmailOTP", {
       "hdmobileotp": mobileotp,
       "hdemailotp	": emailotp,
     });
@@ -105,7 +106,7 @@ class _LoginPagetoOtpState extends State<LoginPagetoOtp> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
       headers: {

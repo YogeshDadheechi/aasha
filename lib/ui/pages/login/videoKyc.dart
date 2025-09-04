@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 import 'dart:io';
 import 'dart:io' as Io;
@@ -21,8 +22,6 @@ import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:http/http.dart' as http;
-
-
 
 
 
@@ -92,7 +91,7 @@ class _VideoKycState extends State<VideoKyc> {
   _pickVideoFromCamera() async {
 
     PickedFile pickedFile = await picker.getVideo(
-        source: ImageSource.camera, maxDuration: Duration(seconds: 25));
+        source: ImageSource.camera, maxDuration: Duration(seconds: 20));
 
     try{
       _cameraVideo = File(pickedFile.path);
@@ -109,9 +108,6 @@ class _VideoKycState extends State<VideoKyc> {
         _isloading = false;
       });
     }
-
-
-
 
     MediaInfo mediaInfo = await VideoCompress.compressVideo(
       pickedFile.path,
@@ -213,7 +209,7 @@ class _VideoKycState extends State<VideoKyc> {
   Future<void> uploadVideo(String user, String roll, String video) async {
 
 
-    var url = new Uri.http("test.vastwebindia.com", "/api/user/UploadKYCVIDEO");
+    var url = new Uri.http("www.ganeshpay.in", "/api/user/UploadKYCVIDEO");
 
     Map map = {
       "userids": user,
@@ -294,7 +290,7 @@ class _VideoKycState extends State<VideoKyc> {
   Future<void> uploadVideo2(String user, String roll, String video) async {
 
 
-    var url = new Uri.https("test.vastwebindia.com", "/api/user/UploadKYCVIDEO");
+    var url = new Uri.https("www.ganeshpay.in", "/api/user/UploadKYCVIDEO");
 
     Map map = {
       "userids": user,
@@ -380,7 +376,7 @@ class _VideoKycState extends State<VideoKyc> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Show_Video_KYC_Content");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/Show_Video_KYC_Content");
     final http.Response response = await http.get(
       url,
       headers: {

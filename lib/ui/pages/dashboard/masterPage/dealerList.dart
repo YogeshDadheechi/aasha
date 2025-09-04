@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _DealerListState extends State<DealerList> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist", {
+    new Uri.http("api.ganeshpay.in", "/api/master/distibutorlist", {
       "masterid" :master,
 
     });
@@ -105,7 +106,7 @@ class _DealerListState extends State<DealerList> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/master/distibutorofremlist", {
+    new Uri.http("api.ganeshpay.in", "/api/master/distibutorofremlist", {
       "dlmid" :dealer1,
     });
     final http.Response response = await http.get(
@@ -161,7 +162,7 @@ class _DealerListState extends State<DealerList> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -207,7 +208,7 @@ class _DealerListState extends State<DealerList> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dlm_to_Rem_Generate_Unique_ID");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/dlm_to_Rem_Generate_Unique_ID");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -587,7 +588,7 @@ class _DealerListState extends State<DealerList> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
+                                                              : NetworkImage("https://www.ganeshpay.in/" + dealerlist[index]["Photo"])),
                                                     ),
                                                   ),
                                                   Positioned(
@@ -1180,7 +1181,7 @@ class _DealerListState extends State<DealerList> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: dealerlist[index]["Photo"] == null ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              : NetworkImage("https://test.vastwebindia.com/" + dealerlist[index]["Photo"])),
+                                                              : NetworkImage("https://www.ganeshpay.in/" + dealerlist[index]["Photo"])),
                                                     ),
                                                   ),
                                                   Positioned(

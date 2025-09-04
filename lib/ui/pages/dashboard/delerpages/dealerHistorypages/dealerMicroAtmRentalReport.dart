@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
+
+import '../../../login/login.dart';
 
 class DealerMicroAtmRentalReport extends StatefulWidget {
   const DealerMicroAtmRentalReport({Key key}) : super(key: key);
@@ -146,7 +149,7 @@ class _DealerMicroAtmRentalReportState extends State<DealerMicroAtmRentalReport>
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Common/api/Data/Microatm_rental_report",{
+    new Uri.http("api.ganeshpay.in", "/Common/api/Data/Microatm_rental_report",{
       "txt_frm_date":frmDate,
       "txt_to_date":toDate,
       "userrole":user,
@@ -183,7 +186,11 @@ class _DealerMicroAtmRentalReportState extends State<DealerMicroAtmRentalReport>
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

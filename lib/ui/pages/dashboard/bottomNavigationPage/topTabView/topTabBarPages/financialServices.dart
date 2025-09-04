@@ -13,6 +13,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/AepsEkycScan.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Aepsmainpage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/Ministatement.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/_2FA_Varification.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps/aepscheckbalance.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/AxisAccount/Axis%20Bank%20Account%20Opening.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Aeps2/Aadharpay2.dart';
@@ -30,6 +31,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/PancardPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/UpiPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/Registeruser.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/panamountsubmit.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Towallet/WalletSender.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/Upisender.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/moneyTransfer.dart';
@@ -38,10 +40,13 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../../pancardpagepurchase.dart';
+import '../../../../login/login.dart';
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+
 
 class FinancialServices extends StatefulWidget {
   @override
@@ -84,6 +89,14 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
       ),
     ),
   ]);
+  _launchURL1() async {
+    const url = 'https://www.airtel.in/bank/products/cash-management';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
 
   Image image1;
   Image image2;
@@ -116,7 +129,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/PAN/api/PAN/PancardStatusCheck");
+    var url = new Uri.http("api.ganeshpay.in", "/PAN/api/PAN/PancardStatusCheck");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -147,8 +160,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
 
       }else if(status == "Registered"){
-
-        Navigator.push(context, MaterialPageRoute(builder: (_) => Pancardpage(psaid: msz,)));
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>panamount( psaid: msz,)));
 
       }else if(status == "NOTRegistered") {
 
@@ -180,7 +192,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/MerchantCreateToSubmit");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/MerchantCreateToSubmit");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -233,7 +245,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
         Navigator.push(context, MaterialPageRoute(builder: (_) => ServicepurchasePage(typename: "VM30",)));
 
-      }else{
+      }else    {
 
         setState(() {
           final snackBar2 = SnackBar(
@@ -248,8 +260,12 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -258,7 +274,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ApiPassword");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -311,8 +327,12 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -321,7 +341,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ActiveMicroATM");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ActiveMicroATM");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -356,8 +376,12 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
       }
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -366,7 +390,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/CheckEkyc");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/CheckEkyc");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -402,7 +426,10 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
 */
 
 
-      }else{
+      }else   if(msz=="2FAREQUIRED"){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>twoFAVerify()));
+
+      } else{
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.red[900],
@@ -414,7 +441,11 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -425,7 +456,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/DMTStatusCheck");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/DMTStatusCheck");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -472,7 +503,11 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -483,7 +518,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatusCheck");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/AepsStatusCheck");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -561,7 +596,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AccountOpeningStatus");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AccountOpeningStatus");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -611,7 +646,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/ActivateAccountOpening");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/ActivateAccountOpening");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -662,7 +697,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/generate_fino_url");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/generate_fino_url");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -706,8 +741,6 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
     }
 
   }
-
-
 
 
   @override
@@ -1073,7 +1106,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                           child:IconButtonInk1(
                             onPressed: () async {
                               setState(() {
-                                CoolAlert.show(
+                                /*CoolAlert.show(
                                   backgroundColor: PrimaryColor.withOpacity(0.7),
                                   context: context,
                                   type: CoolAlertType.info,
@@ -1084,7 +1117,7 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                                   onConfirmBtnTap: (){
                                     Navigator.pop(context);
                                   },
-                                );
+                                );*/
                               });
                             },
                             icon:image16,
@@ -1113,6 +1146,8 @@ class _FinancialServicesState extends State<FinancialServices> with SingleTicker
                           child:IconButtonInk1(
                             onPressed: () async {
                               pancardstatus();
+
+                              //      Navigator.push(context, MaterialPageRoute(builder: (context)=>panamountpage()));
                             },
                             icon:image13,
                             colors: Colors.white,

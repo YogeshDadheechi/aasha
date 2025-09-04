@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -38,7 +39,7 @@ class _AepsekycState extends State<Aepsekyc> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/Ekycsendotp");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/Ekycsendotp");
     Map map = {
       "latitude": late,
       "longitude": long,
@@ -103,7 +104,7 @@ class _AepsekycState extends State<Aepsekyc> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/EkycVerifyOtp");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/EkycVerifyOtp");
     Map map = {
       "latitude": late,
       "longitude": long,

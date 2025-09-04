@@ -1,3 +1,5 @@
+
+//@dart=2.9
 import 'dart:convert';
 import 'dart:io';
 
@@ -38,13 +40,95 @@ class _permissionsState extends State<permissions> {
   }
 
   _launchURL1() async {
-    const url = 'http://test.vastwebindia.com/Home/DownloadAPK';
+    const url = 'http://www.ganeshpay.in/Home/DownloadAPK';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
       throw 'Could not launch $url';
     }
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   Position _currentPosition;
 
@@ -58,7 +142,7 @@ class _permissionsState extends State<permissions> {
 
     if (await Permission.storage.request().isGranted) {
 
-     getcontacts();
+      getcontacts();
 
     } else if (await Permission.storage.request().isPermanentlyDenied) {
 
@@ -489,9 +573,9 @@ class _permissionsState extends State<permissions> {
   Future<void> checkversion() async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Check_Android_Current_Version",
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/Check_Android_Current_Version",
         {
-          "vs_no":"1.0.0"
+          "vs_no":"6"
         });
     final http.Response response = await http.get(
       url,
@@ -514,16 +598,14 @@ class _permissionsState extends State<permissions> {
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('aepscode', fTypee1);
 
-
-
-
       if(status == "Success"){
+
 
         getlocation();
 
       }else{
 
-        if(currentVersion == "1.0.0"){
+        if(currentVersion == "5"){
 
           getlocation();
 

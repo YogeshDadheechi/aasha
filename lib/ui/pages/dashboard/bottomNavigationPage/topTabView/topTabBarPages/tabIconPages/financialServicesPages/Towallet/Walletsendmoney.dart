@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -27,6 +28,7 @@ import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:uuid/uuid.dart';
 import 'dart:io' as Io;
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
@@ -66,13 +68,14 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
   TextEditingController pancard = TextEditingController();
   TextEditingController transpin = TextEditingController();
 
-  Future<void> sendmoneyapi(String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
+  Future<void> sendmoneyapi(String namee,String userid, String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype,String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
     Map map = {
       "umm": userid,
+      "name": namee,
       "snn": num,
       "fggg": ifsc,
       "eee": benefiid,
@@ -139,11 +142,14 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
         Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "WALLET",date: dateortime,mode: "Wallet ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
-
 
     }catch(e){
 
@@ -155,7 +161,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
 
     Map map = {
 
@@ -225,9 +231,13 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       /* txnidd = detsils[0]["txnids"];*/
 
       Navigator.push(context, MaterialPageRoute(builder: (context) => Upiresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: "WALLET",date: dateortime,mode: "Wallet ID",amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
 
 
@@ -241,7 +251,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -281,10 +291,12 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -296,7 +308,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -336,10 +348,12 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -757,7 +771,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                       child: InputTextField(
                         label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
-                        inputFormatter: [ FilteringTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
                         maxLength: 10,
                         obscureText: false,
@@ -964,7 +978,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
                               _validate = false;
                               btnclick = false;
                             });
-                            sendmoneydetails(sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
+                            sendmoneydetails(widget.name,sendnum, "null", "123456", amount.text, transpin.text, widget.accnum, "WALLET", androidid, "null", ipadd, lat, long, modelname, address, city, postcode, netname);
                           }
 
                         }
@@ -991,7 +1005,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
     );
   }
 
-  void sendmoneydetails(String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
+  void sendmoneydetails(String name,String num, String ifsc, String benefiid,String amunt,String dmtpin,String accno,String mode,String devicid,String bnkname, String ipaddr, String lat,String long, String model,String address,String city, String postcode,String intype) async{
 
 
     final storage = new FlutterSecureStorage();
@@ -1030,6 +1044,7 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
     final encrypted15 =encrypter.encrypt(city, iv: iv);
     final encrypted16 =encrypter.encrypt(postcode, iv: iv);
     final encrypted17 =encrypter.encrypt(intype, iv: iv);
+    final encrypted18 =encrypter.encrypt(name, iv: iv);
 
 
 
@@ -1050,9 +1065,10 @@ class _WalletmoneytransferState extends State<Walletmoneytransfer> {
     String cityyyy = encrypted15.base64;
     String postall = encrypted16.base64;
     String intttyp = encrypted17.base64;
+    String namee = encrypted17.base64;
 
 
-    sendmoneyapi(useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
+    sendmoneyapi(namee,useridd, numberr, ifscc, benefiiddd, amunt, dmtpinnn, accnooo, modeee, deviceiddd, bnknameee, ipadddrrr, lattt, longgg, modellll, adresss, cityyyy, postall, intttyp, keyencoded, viencoded);
 
   }
 

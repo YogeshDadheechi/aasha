@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+
+import '../../login/login.dart';
 
 class MasterPurchaseToken extends StatefulWidget {
   const MasterPurchaseToken({Key key}) : super(key: key);
@@ -28,7 +31,7 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/Remain_dealer_token_report");
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/Remain_dealer_token_report");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -59,7 +62,11 @@ class _MasterPurchaseTokenState extends State<MasterPurchaseToken> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

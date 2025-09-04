@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import '../../../login/login.dart';
 import '../../dashboard.dart';
 
 class MasterIncomeReport extends StatefulWidget {
@@ -147,7 +149,7 @@ class _MasterIncomeReportState extends State<MasterIncomeReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/master/ShowActualIncome",{
+    new Uri.http("api.ganeshpay.in", "/api/master/ShowActualIncome",{
       "from":frmDate,
 
     });
@@ -184,7 +186,11 @@ class _MasterIncomeReportState extends State<MasterIncomeReport> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -9,10 +10,13 @@ import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+
+import '../../drawerPages/settings.dart';
 
 class FundTransferRetailer extends StatefulWidget {
   const FundTransferRetailer({Key key}) : super(key: key);
@@ -88,7 +92,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/CheckOTPChargebackonoff");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/CheckOTPChargebackonoff");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -116,8 +120,12 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
         chargebackSts = data["status"];
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -500,7 +508,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/DealerBankList");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/DealerBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -553,7 +561,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/ChargebackSendOTP",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/ChargebackSendOTP",{
       "retailermobile": retailerid
     });
     final http.Response response = await http.post(
@@ -609,7 +617,11 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -623,7 +635,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/CheckOTPChargeback",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/CheckOTPChargeback",{
       "otps": otp
     });
     final http.Response response = await http.post(
@@ -674,7 +686,11 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -691,7 +707,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
      var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/jlklkj");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/jlklkj");
 
     Map map = {
       "hdMDDLM": userId2,
@@ -772,7 +788,22 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                     builder: (context) => DealermaninDashboard()));
           },
         );
-      } else {
+      } else if(status=="Failed"){
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'Change pin',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>AppSettings()));
+          },
+        );
+
+      }else{
         CoolAlert.show(
           backgroundColor: PrimaryColor.withOpacity(0.6),
           context: context,
@@ -789,11 +820,13 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
           },
         );
       }
-    } else {
-
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -809,7 +842,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
   String newAmount = "";
   bool inputVisible = true;
   bool textVisible = false;
-
   void retailerListdialog(){
     showDialog(
         barrierDismissible: false,
@@ -851,7 +883,6 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
                         child: TextField(
                           onChanged: (value) {
                             setStatee(() {
-
                             });
                           },
                           controller: _textController,
@@ -1103,7 +1134,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -1149,7 +1180,7 @@ class _FundTransferRetailerState extends State<FundTransferRetailer> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dlm_to_Rem_Generate_Unique_ID");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/dlm_to_Rem_Generate_Unique_ID");
     final http.Response response = await http.get(
       url,
       headers: {

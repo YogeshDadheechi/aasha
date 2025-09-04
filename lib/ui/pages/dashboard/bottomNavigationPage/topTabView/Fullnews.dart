@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui';
@@ -27,7 +28,7 @@ class _fullfromnewsState extends State<fullfromnews> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -57,7 +58,7 @@ class _fullfromnewsState extends State<fullfromnews> {
   Future<void> imageslider() async {
 
     String token = "";
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/appdataslider");
     final http.Response response = await http.get(
       url,
       headers: {

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -11,6 +12,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/UPI/upisenderlist.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 import 'package:http/http.dart' as http;
 
@@ -38,7 +40,7 @@ class _UpisenderPageState extends State<UpisenderPage> {
     var token = await storage.read(key: "accessToken");
     final prefs = await SharedPreferences.getInstance();
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -103,7 +105,11 @@ class _UpisenderPageState extends State<UpisenderPage> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

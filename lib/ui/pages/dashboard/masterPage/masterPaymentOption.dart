@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -16,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+import '../../login/login.dart';
 import 'masterRequestToAdmin.dart';
 
 class MasterPaymentOption extends StatefulWidget {
@@ -65,7 +67,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/PayBYUPICHECKSTATUS");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -107,8 +109,12 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -118,7 +124,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/PayBYUPICHECKSTATUS");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -146,8 +152,12 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
         selfupistatus = data["Status"];
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -156,7 +166,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -218,8 +228,12 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
 
       }
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -233,7 +247,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
     var token = await storage.read(key: "accessToken");
 
     try{
-      var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/GatewayAuth", {
+      var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/GatewayAuth", {
         "type": type,
       });
       final http.Response response = await http.post(
@@ -366,7 +380,7 @@ class _MasterPaymentOptionState extends State<MasterPaymentOption> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/sendgateway_request", {
+      var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/sendgateway_request", {
         "txtamt": amount,
         "txnid":uniqid,
         "ddltypes": type,

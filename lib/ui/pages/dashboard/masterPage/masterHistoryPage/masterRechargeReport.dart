@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 
 class MasterRechargeReport extends StatefulWidget {
@@ -169,7 +172,7 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/api/data/Master_rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/api/data/Master_rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -241,9 +244,13 @@ class _MasterRechargeReportState extends State<MasterRechargeReport> {
         });
 
 
-      } else {
-        _isloading = false;
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        _isloading =false;
+        throw Exception('Failed to load themes');
       }
 
 

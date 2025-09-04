@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -21,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 class Purchasemainpage extends StatefulWidget {
@@ -51,7 +53,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ApiPassword");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -75,8 +77,12 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
       });
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -87,7 +93,7 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/Apitransitions", {
+      new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/Apitransitions", {
         "Transtionid": trnsid,
         "Amount": amount.text,
         "IPaddressss": ipadd,
@@ -180,11 +186,14 @@ class _PurchasemainpageState extends State<Purchasemainpage> {
 
 
 
-      } else {
-        _isloading = false;
-        throw Exception('Failed');
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+    _isloading = false;
+        throw Exception('Failed to load themes');
       }
-
 
     }catch(e){
 

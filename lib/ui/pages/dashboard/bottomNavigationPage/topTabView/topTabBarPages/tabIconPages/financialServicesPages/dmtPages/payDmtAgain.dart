@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -27,6 +28,7 @@ import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:uuid/uuid.dart';
 import 'dart:io' as Io;
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
@@ -86,7 +88,7 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
     Map map = {
       "umm": userid,
       "snn": num,
@@ -179,9 +181,13 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
 
         Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -195,7 +201,7 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/yyyy2");
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/yyyy2");
 
     Map map = {
       "umm": userid,
@@ -290,11 +296,14 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
 
       Navigator.push(context, MaterialPageRoute(builder: (context) => paymentresponse(bankname: bnknamee,accnum:acccno ,bankrrn: bnkrrid,status: statuss,ifsc: ifscodee,date: dateortime,mode: widget.mode,amount: amountt,sservicefee: servicefee.text,name: widget.name,)),);
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
-
 
   }
 
@@ -306,7 +315,7 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -346,10 +355,12 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -361,7 +372,7 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -909,7 +920,7 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
                       child: InputTextField(
                         label: getTranslated(context, 'Enter Pan Number'),
                         checkenable: panc,
-                        inputFormatter: [ FilteringTextInputFormatter(RegExp("[a-z A-Z 0-9]")),],
+                        inputFormatter: [ FilteringTextInputFormatter.allow(RegExp("[a-z A-Z 0-9]")),],
                         controller: pancard,
                         maxLength: 10,
                         obscureText: false,
@@ -986,7 +997,6 @@ class _DmatPayAgainState extends State<DmatPayAgain> {
                         setState(() {
                           _validate = false;
                         });
-
                         double amnt = double.parse(amount.text);
                         String enteramnt = amount.text;
                         String reenteramntt = reamount.text;

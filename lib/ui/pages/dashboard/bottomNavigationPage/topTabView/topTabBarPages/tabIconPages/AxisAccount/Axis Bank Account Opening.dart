@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -12,6 +13,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../../login/login.dart';
 import '../../../../../dashboard.dart';
 
 
@@ -90,7 +92,7 @@ class _AxisAccountOpeningState extends State<AxisAccountOpening> with SingleTick
 
     String body = json.encode(map);
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/RegisterSavingAccount");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/RegisterSavingAccount");
 
     final http.Response response = await http.post(url,
       headers: {
@@ -129,10 +131,13 @@ class _AxisAccountOpeningState extends State<AxisAccountOpening> with SingleTick
 
       }
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
   bool _isloading = false;

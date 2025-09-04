@@ -1,4 +1,4 @@
-
+//@dart =2.9
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -62,7 +62,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -116,7 +116,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   Future<void> distrilist(String code) async {
     String token = "";
     var url1 =
-        new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+        new Uri.http("api.ganeshpay.in", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -168,7 +168,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   }
   // ignore: non_constant_identifier_names
   Future<void> Registeruser(String name, String number, String email, String state, String dis, String pincode, String pass, String key, String vi, String usercmp) async {
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/Register");
+    var url = new Uri.http("api.ganeshpay.in", "/api/Account/Register");
     Map map = {
       "Email": email,
       "Password": pass,
@@ -276,7 +276,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/PancardCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/PancardCardValidationCheck", {
       "pannumber": pannum,
     });
     final http.Response response = await http.get(
@@ -830,7 +830,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   Future<void> checkSignUpToken() async {
 
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/dealertokenavailability",);
+        "api.ganeshpay.in", "/Common/api/data/dealertokenavailability",);
     final http.Response response = await http.get(
       url,
       headers: {
@@ -881,7 +881,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   Future<void> checkEmailStatus() async {
 
     var url = new Uri.http(
-      "api.vastwebindia.com", "/Common/api/data/Checkmailverifysts",);
+      "api.ganeshpay.in", "/Common/api/data/Checkmailverifysts",);
     final http.Response response = await http.post(
       url,
       headers: {
@@ -915,7 +915,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   Future<void> MobileNumberCheck(String emailId ,String mobileNumber) async {
 
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_mailandphone",{
+        "api.ganeshpay.in", "/Common/api/data/VeryFY_mailandphone",{
       "email" :  emailId,
       "mobile" : mobileNumber,
 
@@ -973,7 +973,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
   Future<void> MobileNumberOtpVerify(String mobileotp, String emailotp,String mobileNumber,String email) async {
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryfyUserEmailOTP", {
       "hdmobileotp": mobileotp,
       "hdemailotp": emailotp,
       "mobile": mobileNumber,
@@ -1043,7 +1043,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
   Future<void> EmailIdCheck(String emailId , String mobileNumber) async {
 
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Common/api/data/VeryFY_mailandphone",{
+        "api.ganeshpay.in", "/Common/api/data/VeryFY_mailandphone",{
       "email" :  emailId,
       "mobile" : mobileNumber,
 
@@ -1102,7 +1102,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
 
   Future<void> EmailIdOtpVerify(String mobileotp, String emailotp,String mobileNumber,String email) async {
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryfyUserEmailOTP", {
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryfyUserEmailOTP", {
       "hdmobileotp": mobileotp,
       "hdemailotp": emailotp,
       "mobile": mobileNumber,
@@ -1249,7 +1249,7 @@ class _State extends State<JoinPage> with SingleTickerProviderStateMixin{
                               Container(
                                 width: 250,
                                 child: Text(
-                                  "Aasha Digital India",
+                                  "Ganesh Pay",
                                   style: TextStyle(
                                       height: 1.5,
                                       color: TextColor,

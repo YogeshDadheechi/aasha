@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -25,6 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'mobileRecharge.dart';
 
 class DthRechargePage extends StatefulWidget {
@@ -64,7 +66,65 @@ class _DthRechargePageState extends State<DthRechargePage> {
   var userid;
   bool isExpand=false;
 
+  /*Future<void> heavyRequest(String optName,String optNumber) async {
+    final storage = new FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
 
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/DTH_Heavy_request", {
+      "optname": optName,
+      "mobileno":optNumber,
+    });
+    final http.Response response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(const Duration(seconds: 10), onTimeout: () {});
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      String data = json.decode(response.body);
+      String alfa = data.replaceAll('"', '');
+
+      if (alfa == "OK") {
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: "Heavy Request Success!!",
+          title: "OK",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: () => Navigator.of(context).pop(),
+
+        );
+      } else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: "Heavy Request Failed!!",
+          title: "NOT OK",
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            Navigator.of(context).pop();},
+        );
+      }
+
+
+
+
+      setState(() {
+
+      });
+    } else {
+      throw Exception('Failed');
+    }
+  }*/
 
   void retid() async{
 
@@ -80,7 +140,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -129,9 +189,13 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
         }
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -149,14 +213,14 @@ class _DthRechargePageState extends State<DthRechargePage> {
   Position _currentPosition;
   List operatorlisr = [];
   String dthoperator = "Select DTH Operator";
-  String dthoptcode,duedate,rechargeamnt,customername,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String dthoptcode,duedate,rechargeamnt,customername,customerstatus,status1,balance1,balance2,balance,monthlyrecharge,lastRechargeAmount,RMN,lastrechargedate,packages;
+  String netname, ipadd, modelname, androidid, imei,lat, long, city, address, postcode;
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -176,8 +240,12 @@ class _DthRechargePageState extends State<DthRechargePage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -189,7 +257,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/BestOfferPlan", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/BestOfferMPlan", {
       "optname": operator,
       "mobileno": number,
 
@@ -207,15 +275,22 @@ class _DthRechargePageState extends State<DthRechargePage> {
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
-      var status = data["status"];
+      var status = data["Response"]["status"];
 
-      if(status == "SUCCESS"){
+      if(status ==1){
+        var response=data["Response"];
+        //lastrechargedate = response["NextRechargeDate"].toString();
+        //packages=response["packages"].toString();
+        RMN=response["records"][0]["planname"].toString();
+        //lastRechargeAmount=response["lastRechargeAmount"].toString();
+        monthlyrecharge=response["records"][0]["MonthlyRecharge"].toString();
+        rechargeamnt = response["records"][0]["NextRechargeDate"].toString();
+        customername = response["records"][0]["customerName"].toString();
+        customerstatus = response["records"][0]["status"].toString();
+        balance = response["records"][0]["Balance"].toString();
+        balance1 = response["records"][0]["lastrechargeamount"].toString();
+        balance2 = response["records"][0]["lastrechargedate"].toString();
 
-        duedate = data["rechargedueDate"].toString();
-        rechargeamnt = data["monthlyRecharge"].toString();
-        customername = data["customerName"].toString();
-        customerstatus = data["customerStatus"].toString();
-        balance = data["balance"].toString();
 
         setState(() {
           duedate;
@@ -237,10 +312,12 @@ class _DthRechargePageState extends State<DthRechargePage> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -255,7 +332,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -266,7 +343,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -376,7 +453,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
   TextEditingController _textController = TextEditingController();
   ScrollController listSlide = ScrollController();
 
-   void dthoperatordialog(){
+  void dthoperatordialog(){
     showDialog(
         barrierDismissible: false,
         context: context,
@@ -553,8 +630,8 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
-   @override
-   void initState() {
+  @override
+  void initState() {
     // TODO: implement initState
     super.initState();
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
@@ -564,8 +641,8 @@ class _DthRechargePageState extends State<DthRechargePage> {
     operatorlist("DTH");
   }
 
-   @override
-   Widget build(BuildContext context) {
+  @override
+  Widget build(BuildContext context) {
     return AppBarWidget(
         title: CenterAppbarTitleImage(
           svgImage: 'assets/pngImages/DTH.png',
@@ -746,6 +823,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
                                   modelname = androidDeviceInfo.model;
                                   androidid = androidDeviceInfo.androidId;
+                                  imei = androidDeviceInfo.androidId;
 
                                   netname = prefs.getString('conntype');
                                   ipadd = prefs.getString('ipaddress');
@@ -1203,18 +1281,42 @@ class _DthRechargePageState extends State<DthRechargePage> {
                                   firstText:getTranslated(context, 'Customer  Name'),
                                   secondText: customername,
                                 ),
+                                /*CustomerInfo(
+                                  firstText:"Package",
+                                  secondText: packages,
+                                ),*/
+                                CustomerInfo(
+                                  firstText:"planname",
+                                  secondText: RMN,
+                                ),
+                               /* CustomerInfo(
+                                  firstText:"LastRchargeAmount",
+                                  secondText:" \u{20B9}$lastRechargeAmount",
+                                ),*/
+                                CustomerInfo(
+                                  firstText:"Monthly Recharge",
+                                  secondText: "\u{20B9}$monthlyrecharge",
+                                ),
                                 CustomerInfo(
                                   firstText:getTranslated(context, 'Balance'),
                                   secondText: "\u{20B9}$balance",
                                 ),
                                 CustomerInfo(
-                                  firstText:getTranslated(context, 'Bill Amount'),
-                                  secondText: "\u{20B9}$rechargeamnt",
+                                  firstText:"Lastrecharge Amount",
+                                  secondText: "\u{20B9}$balance1",
                                 ),
                                 CustomerInfo(
-                                  firstText:getTranslated(context, 'Due Date'),
-                                  secondText: duedate,
+                                  firstText:"LastRecharge Date",
+                                  secondText: "\u{20B9}$balance2",
                                 ),
+                                CustomerInfo(
+                                  firstText:"nextRechargeDate",
+                                  secondText:rechargeamnt,
+                                ),
+                               /* CustomerInfo(
+                                  firstText:"lastrechargedate",
+                                  secondText: lastrechargedate,
+                                ),*/
                                 CustomerInfo(
                                   firstText:getTranslated(context, 'Customer Status'),
                                   secondText: customerstatus,
@@ -1230,12 +1332,49 @@ class _DthRechargePageState extends State<DthRechargePage> {
                       child: Container(
                         margin: EdgeInsets.only(left: 10, right: 10, top: 20),
                         child: Center(
-                          child: Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
+                          child: status1=="Failed"?Text("TataSky customer info down",style: TextStyle(fontWeight: FontWeight.bold),):Text(getTranslated(context, 'No Data Found'),style: TextStyle(fontWeight: FontWeight.bold),),
 
                         ),
                       ),
-                    )
+                    ),
+                    SizedBox(height: 25,),
+                    /*Visibility(
+                      //visible: items[index]["operator_type"] == "DTH" && items[index]["Status"] == "SUCCESS"?true:false,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 7),
+                        child: GestureDetector(
+                          onTap: (){
 
+                            // String opeStatus = items[index]["Status"];
+                            //if(opeStatus == "SUCCESS"){
+
+                            String opeConsumer = dthoperator;
+                            String opeNumber = consumernumber.text;
+                            heavyRequest(opeConsumer, opeNumber);
+
+                            // }
+
+                          },
+                          child: Column(
+                            children: [
+                              Container(
+                                  height: 32,
+                                  width: 40,
+                                  padding: EdgeInsets.only(left: 0.5,right: 0.5,top: 2,bottom: 2),
+                                  decoration: BoxDecoration(
+                                      color: SecondaryColor,
+                                      border: Border.all(
+                                          width: 0.5,
+                                          color: Colors.deepPurple
+                                      )
+                                  ),
+                                  child: Text("Heavy Request",style: TextStyle(color: Colors.white,fontSize: 8),textAlign: TextAlign.center,)
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),*/
                   ],
                 ),
               ),
@@ -1245,7 +1384,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
     );
   }
 
-   void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
+  void dthrechdetails(String number, String operator, String amnt, String lat,String long, String city, String address,String pascode, String contype, String ipadd, String andid) async{
 
     final storage = new FlutterSecureStorage();
     var userid = await storage.read(key: "userId");
@@ -1298,7 +1437,7 @@ class _DthRechargePageState extends State<DthRechargePage> {
 
   }
 
-   getCurrentLocation() {
+  getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
 
@@ -1350,13 +1489,13 @@ class CenterAppbarTitle extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: 25,
-              width: 25,
-              child: Image.asset(
-                svgImage,
-                width:20,
-                color: TextColor,
-              )
+                height: 25,
+                width: 25,
+                child: Image.asset(
+                  svgImage,
+                  width:20,
+                  color: TextColor,
+                )
             ),
             SizedBox(width: 3,),
             Column(

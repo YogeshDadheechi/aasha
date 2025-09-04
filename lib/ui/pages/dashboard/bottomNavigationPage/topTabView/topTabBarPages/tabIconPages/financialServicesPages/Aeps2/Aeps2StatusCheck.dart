@@ -1,3 +1,5 @@
+
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -29,7 +31,7 @@ class _AEPS2StatusCheckState extends State<AEPS2StatusCheck> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/sendOtpForOutlet");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/sendOtpForOutlet");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -76,7 +78,7 @@ class _AEPS2StatusCheckState extends State<AEPS2StatusCheck> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/Aeps2VerifyOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/Aeps2VerifyOtp",{
       "otp":otp1,
       "otpReferenceID":otpReff1,
       "hash":hashId1,
@@ -197,7 +199,6 @@ class _AEPS2StatusCheckState extends State<AEPS2StatusCheck> {
                 SizedBox(
                   height: 15,
                 ),
-
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

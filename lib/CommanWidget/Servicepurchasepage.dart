@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/ServiceCharge",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/ServiceCharge",{
 
       "Service":type,
     });
@@ -73,7 +74,7 @@ class _ServicepurchasePageState extends State<ServicepurchasePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/ServicePurchase",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/ServicePurchase",{
 
       "Service":type,
     });

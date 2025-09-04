@@ -1,3 +1,5 @@
+
+//@dart = 2.9
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:animated_text_kit/animated_text_kit.dart';
@@ -177,7 +179,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -265,7 +267,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/dispute",{
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/dispute",{
       "id":id,
       "comment":comment,
 
@@ -308,7 +310,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/DTH_Heavy_request", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/DTH_Heavy_request", {
       "optname": optName,
       "mobileno":optNumber,
     });
@@ -557,7 +559,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/rem_rch_report", {
         "pageindex": "1",
         "pagesize": "500",
         "retailerid": userid,
@@ -1035,6 +1037,7 @@ class _RechargehistoryState extends State<Rechargehistory> {
 
     frmDate = "${selectedDate2.toLocal()}".split(' ')[0];
     toDate = "${selectedDate.toLocal()}".split(' ')[0];
+    print(frmDate);
 
     retid();
 
@@ -1555,7 +1558,9 @@ class _RechargehistoryState extends State<Rechargehistory> {
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                                   children: [
-                                                                    Text(items[index]["Status"].toString().toUpperCase(),style: TextStyle(fontSize: 10,fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis),
+                                                                    Text(items[index]["Status"].toString().toUpperCase(),style: TextStyle(fontSize: 10,
+
+                                                                        fontWeight: FontWeight.bold),overflow: TextOverflow.ellipsis),
                                                                     Text(" \u{20B9} " + items[index]["Recharge_amount"].toString(),textAlign: TextAlign.right,)
                                                                   ],
                                                                 ),

@@ -1,9 +1,8 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 import in.credopay.payment.sdk.Utils;
-import io.flutter.embedding.android.FlutterActivity;
+
 import android.location.Geocoder;
-import android.location.Address;
 
 import android.location.Location;
 import android.location.LocationManager;
@@ -13,7 +12,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
-import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.android.FlutterFragmentActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugins.GeneratedPluginRegistrant;
@@ -21,16 +19,11 @@ import io.flutter.plugin.common.MethodChannel;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.os.PowerManager;
-import android.os.Build.VERSION;
-import android.os.Build.VERSION_CODES;
-import android.os.Bundle;
+import android.net.Uri;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Base64;
@@ -57,7 +50,6 @@ import com.payu.ui.model.listeners.PayUCheckoutProListener;
 import com.payu.ui.model.listeners.PayUHashGenerationListener;
 
 import org.bouncycastle.crypto.InvalidCipherTextException;
-import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -73,10 +65,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Random;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -84,7 +74,6 @@ import javax.crypto.spec.SecretKeySpec;
 import java.util.Locale;
 
 import in.credopay.payment.sdk.CredopayPaymentConstants;
-import in.credopay.payment.sdk.LoginActivity;
 import in.credopay.payment.sdk.PaymentActivity;
 
 import android.os.Environment;
@@ -164,6 +153,9 @@ public class MainActivity extends FlutterFragmentActivity {
 
                         }
 
+
+                    }else if(call.method.equals("phonepepay")){
+                        makePayment( call.argument("intentUrl"),call.argument("targetApp"));
                     }else if (call.method.equals("aadhar")){
 
                         aadharscan();
@@ -181,7 +173,6 @@ public class MainActivity extends FlutterFragmentActivity {
                         mobileNo = call.argument("namee").toString();
                         bnkname = call.argument("banknam").toString();
                         bnkidd = call.argument("bankid").toString();
-
                         lat = call.argument("lat").toString();
                         longg = call.argument("long").toString();
                         address = call.argument("address").toString();
@@ -189,7 +180,7 @@ public class MainActivity extends FlutterFragmentActivity {
                         otp = call.argument("otp").toString();
                         date1 = call.argument("date").toString();
 
-                        scaninger();
+                        scaninger(fType);
 
                     }else if (call.method.equals("ekycscandevice")){
 
@@ -199,15 +190,29 @@ public class MainActivity extends FlutterFragmentActivity {
                         mobileNo = call.argument("namee").toString();
                         bnkname = call.argument("banknam").toString();
                         bnkidd = call.argument("bankid").toString();
-
                         lat = call.argument("lat").toString();
                         longg = call.argument("long").toString();
                         address = call.argument("address").toString();
                         imeii = call.argument("imei").toString();
                         otp = call.argument("otp").toString();
                         date1 = call.argument("date").toString();
+                        ekycscaninger(fType);
 
-                        ekycscaninger();
+                    }else  if (call.method.equals("ekycscandevice2fa")){
+
+                        fType = call.argument("fTypee").toString();
+                        aadhanum = call.argument("aaadharnum").toString();
+                        consuname = call.argument("mobilnum").toString();
+                        mobileNo = call.argument("namee").toString();
+                        bnkname = call.argument("banknam").toString();
+                        bnkidd = call.argument("bankid").toString();
+                        lat = call.argument("lat").toString();
+                        longg = call.argument("long").toString();
+                        address = call.argument("address").toString();
+                        imeii = call.argument("imei").toString();
+                        otp = call.argument("otp").toString();
+                        date1 = call.argument("date").toString();
+                        ekycscandevice2Fa(fType);
 
                     }else if (call.method.equals("paygatway")){
 
@@ -218,12 +223,10 @@ public class MainActivity extends FlutterFragmentActivity {
                         surl = call.argument("pysurl").toString();
                         furl = call.argument("pyfurl").toString();
                         payamount = call.argument("pyamount").toString();
-
                         payname = call.argument("pyname").toString();
                         paymobile = call.argument("pymobile").toString();
                         payemail = call.argument("pyemail").toString();
                         pytxnid = call.argument("txnid").toString();
-
                         startPayment(view);
                         //pay(upiamnt,upiid);
 
@@ -244,16 +247,19 @@ public class MainActivity extends FlutterFragmentActivity {
         if (!amount.isEmpty() && !amount.equals("0") && amount != "") {
             Intent intent = new Intent(MainActivity.this, PaymentActivity.class);
             intent.putExtra("TRANSACTION_TYPE", isPurchase ? CredopayPaymentConstants.PURCHASE :  ismicrostm ? CredopayPaymentConstants.MICROATM : CredopayPaymentConstants.CASH_AT_POS);
-            intent.putExtra("DEBUG_MODE", true);
+            intent.putExtra("DEBUG_MODE", false);
             intent.putExtra("CUSTOM_FIELD1", uniqueid);
             intent.putExtra("PRODUCTION", true);
             intent.putExtra("AMOUNT", Integer.valueOf(amount + "00"));
             intent.putExtra("LOGIN_ID", loginId);
+            intent.putExtra("CRN_U", uniqueid);
+
             if (isChangePassword) {
                 intent.putExtra("LOGIN_PASSWORD", "VwiCredo@123");
             } else {
                 intent.putExtra("LOGIN_PASSWORD", isNewLogin ? password : "VwiCredo@123");
             }
+
             intent.putExtra("LOGO", Utils.getVariableImage(ContextCompat.getDrawable(getApplicationContext(), R.drawable.aashalogo)));
             startActivityForResult(intent, 1);
         } else {
@@ -262,13 +268,13 @@ public class MainActivity extends FlutterFragmentActivity {
     }
 
     public void checkbalance(){
-
         Intent intent = new Intent(MainActivity.this, PaymentActivity.class);
         intent.putExtra("TRANSACTION_TYPE",CredopayPaymentConstants.BALANCE_ENQUIRY);
-        intent.putExtra("DEBUG_MODE", true);
+        intent.putExtra("DEBUG_MODE", false);
         intent.putExtra("PRODUCTION", true);
-        intent.putExtra("AMOUNT", 1000);
+        intent.putExtra("AMOUNT", 000);
         intent.putExtra("LOGIN_ID",loginId);
+        intent.putExtra("CRN_U", uniqueid);
         intent.putExtra("LOGIN_PASSWORD", isNewLogin ? password : "VwiCredo@123");
         intent.putExtra("LOGO", Utils.getVariableImage(ContextCompat.getDrawable(getApplicationContext(), R.drawable.aashalogo)));
         startActivityForResult(intent, 1);
@@ -311,6 +317,8 @@ public class MainActivity extends FlutterFragmentActivity {
                     Toast.makeText(this, "ERROR WHILE LOGGING IN", Toast.LENGTH_LONG).show();
                     break;
             }
+        }else if(resultCode == 777){
+            // Make get the status call
         }else if (requestCode == 49374){
 
             IntentResult scanningResult = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
@@ -384,7 +392,6 @@ public class MainActivity extends FlutterFragmentActivity {
                             //String pidDataXML="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><PidData>   <DeviceInfo dc=\"380d4e3a-d31e-459d-8734-3d73f083559d\" dpId=\"Morpho.SmartChip\" mc=\"MIIEBzCCAu+gAwIBAgIGAWer2Q/yMA0GCSqGSIb3DQEBCwUAMIGjMSEwHwYDVQQDExhEUyBTTUFSVCBDSElQIFBWVCBMVEQgMTIxHjAcBgNVBDMTFUQgMjE2IFNlY3RvciA2MyBOb2lkYTEOMAwGA1UECRMFTm9pZGExFjAUBgNVBAgTDVVUVEFSIFBSQURFU0gxDDAKBgNVBAsTA0RTQTEbMBkGA1UEChMSU01BUlQgQ0hJUCBQVlQgTFREMQswCQYDVQQGEwJJTjAeFw0xODEyMTQwODMzMDhaFw0xOTAxMTMwODMzMDhaMIHFMTcwNQYDVQQDDC5yZF9kZXZpY2VfMzgwZDRlM2EtZDMxZS00NTlkLTg3MzQtM2Q3M2YwODM1NTlkMQswCQYDVQQGEwJpbjEWMBQGA1UECBMNVXR0YXIgUHJhZGVzaDEOMAwGA1UEBxMFTm9pZGExMTAvBgkqhkiG9w0BCQEWInBhbmthai5hZ2Fyd2FsQHNtYXJ0Y2hpcG9ubGluZS5jb20xDDAKBgNVBAsTA0RTQTEUMBIGA1UEChMLTUFSUEhPUkRQT0MwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCX4WLCXAbUKhr0Z/LNfAYLl7MikW7FJdQZ4UeVko4ZBDasu/fq5eu4syNv1aFjAUngV1WOvlIAx9YgJsV9CyX+qbw4w2kMjqZ0qGk1cEoJeG1o7/mkr16zXSZOMqWoDu0HRksLQUgwTMAx0v8coSj3Z6ndQXg7g+XZDiFxBSlaEqWwItEYiAZN9EWFCaLjQv425olUdafhCGNgnWlxCKg+hBpwCkhxNRoUxDxxsyg6+7+jOUbUPhA0J1YBYH4y5ElHq6jZ6amHQtqqyEtI1sKB+lRHepHtg0rAB7RhEeHsw/OVovPlU3OTSLUGLn7mftFhbnwNr8CNx6IVqKkFcaZdAgMBAAGjHTAbMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgGGMA0GCSqGSIb3DQEBCwUAA4IBAQA1rBkQKnAmFZUXF1MfMA9HdKuYECxVQ8rFHL1V0MEPIorLmKneYXiM+AlkFmOTfI/0v09CbA0YFzINGL4vpmLTgIj0q06q1TNblXgiN2ToCIZ3RnX4ZJEjwh87nLxBSYk9g4OONFQoP5pHpdeBrjJi6gwxYPH/ji6e0tVo1Uwh8ArTP3ZOCVDliY7GjrWy7V4NyPVcLgwe76M9YhhHog7Q61SUVg9nqg0cTIucjTSFLjgoKt1QvgAsISiShxxHaUAKGoGl5kczmi1x2wZ3YszHeWaRf5NlFS6GuYQapITiiWl8IZTZ+QIuWQLVTSB1hAV+9M664PtIsP7Os3dMYepT\" mi=\"MSO1300E2L0SW\" rdsId=\"SCPL.AND.001\" rdsVer=\"1.1.1\"/>   <Data type=\"X\">MjAxOC0xMi0xNFQxNDowNzowMiCP2CIVK2SlycheekTzxdFTl0VRhdvR06nTJYEdHqCbnN+6czW5BuAgtFb1OG3GXBxTRMIjeWZ2Kziu4yNc7BtAxGg3Chhr6tOUQvf6KYoFBZgGqHOLnqiZ9nKZeixKf8YF2ObbL0b6rdS28NmJizmYRjCFjl5Xbpy7JBXH59YUn+mQsNO3CFwCGu32O1KPn2k48EWJLUiUVcpM9l9MDEWJbqaBNJEomj7kFQgTJ6frtbarGwzp1bfaXypb5sRW+TWLmlysIImfYmSxjfjJ4w8VjDRJx+tmRVK/Lc0cKnVx5v5StgvU6E1UL43uZZnOgKeweWOsvKN+1KueKhUPOa6mo4L5sL2GstANNOf7iYAt2CPO0YC/9PrU1yxDAsGg1oX91bx5XqtGQvAq/mOGou1QckXHI8Y/5keKnTzeoe1OclNzjHlc5rEEokEzfRpzXw2pkCAjLPrhn2RL1qzbyIbyA9JpshaZ4f8o4ej17HIs8fsgz8MHUQ9dEGthRoKdpaFW5pPLHr762JbsYnMwXwPA/6Vm30pEDWghQ6iSlijkteerpKar9/BxhhyPus4OzUh8olup8jKvq57gQk+zm30B8zwh7+ByMhWkQpWI5BfEsWpdl6PylrsdUoeg3bWICGy9cBHf/kN7Wn9nPS99qXxp5YhaLdzCO7NAWxkm6eXhdHdAM8Oj+Yj83P4BS4n663j0Z/cKUgYJQIn93i/fuXDRhfiXgzynaH67jv9fv+BL81DHGTKw6JDXBHHB7yyzJRfdu891Nv6tqrU30wHM4pWSS6HxFCnPvnnRcjxGuLp3ZkSIWta3TWQGDpDOUPy4YfUFAjERLSCU3Sh+Hg/ub8B5/pogjJeY3H4+wagfoYh1Zg4pLfEsbCESiGZj+4+SPHY7aXOUmVKAErRQEIZVjsb3lOKdnt4PuHfQoM7T+Ac5+MZfIs0UYDKVUd7p5r296cDYFDRyMzdykH+TNCLT4/MaR78aJcSaOtCzsj0ln8peoLumUkxNYHy/u8AyDYv4X2UuqAjEa1LoyQuBLjaLQTGSP+152YrT5FGU0N4FcihZpQsi3x7dOUuCfmwdSKzNCyhzfhK30Rwf3AwiwKRXcGI8a6lVEb1sZpCePs0io3VTXB7VXUVlybjye+HCUJrW+83yJbxkfdlulUbF7TXhpLeF2eN1WrFB2cwmOKWoc7xHHGZPSmt+hZdJH4Ouqe5jSE0vxRP8WhPR3uyPCqyyRlqY7gVf1Q2tzG+JcCkA7OdIhsEy7UUsbVAC0XfOgD3sh0ufAZObQmTH7fAOLaNLDEX7iOBm</Data>   <Skey ci=\"20191230\">UmzkRsWxlcidNaXWHoDy5OEQ6PP6nUoyIwCR6WDQ4O7p29VwuOEI/pXP3Rzo7owVTgrFYfhKpix7BpGe+5s+TPHg0kBIHcCKthgoGs0YTY4sQRHM48MtoJ77JphO2McXyW6qp/fEakeFXqtHWoPYZIPCHK/AY9ZGHqxOVx6P1thmEZ5e6jpCA1o/pmfimEgK0pC0vOJu8iO1/CjtDOkqxzuAkKfxoWylTimkok/Hi4aAPMi6zSQggQiIfPU4egc197Vs9ZLXkQSw+j6ELGOezGS7nVWgOANTL5UChiZ502bViiTWnT2my9kt3iqY0kLZIX/oc9lzK/RM5uNxaqlQOQ==</Skey>   <Hmac>GtMT0xF7E6ACStP6um7cnJbLAz4d4ckpHXPxeVJIzl+rCzp5Nqw4bkhYvAf4YZzp</Hmac>   <Resp errCode=\"0\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"0\" nmPoints=\"44\" pCount=\"0\" pType=\"\" qScore=\"49\"/></PidData>\n";
                             Messge = data.getStringExtra("PID_DATA");
 
-
                           /*File tarjeta = Environment.getExternalStorageDirectory();
                         File logFile = new File(tarjeta.getAbsolutePath() + "/", "pidDataXML.txt");
                         if (!logFile.exists()) {
@@ -410,7 +417,7 @@ public class MainActivity extends FlutterFragmentActivity {
                             //String pidDataXML = dd;
                             if (pidDataXML != null) {
                                 try {
-                                    if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+                                    if  (MyDevice.equalsIgnoreCase("com.mantra.rdservice") || MyDevice.equalsIgnoreCase("com.mantra.mfs110.rdservice")){
 
                                         jsonObj = XML.toJSONObject(pidDataXML);
                                         //jsonObj=new JSONObject(dd);
@@ -418,7 +425,6 @@ public class MainActivity extends FlutterFragmentActivity {
                                         JSONObject jdata = jsonObject.getJSONObject("Data");
                                         PidDatatype = jdata.getString("type");
                                         Piddata = jdata.getString("content");
-
                                         JSONObject DeviceInfo = jsonObject.getJSONObject("DeviceInfo");
                                         dc = DeviceInfo.getString("dc");
                                         dpID = DeviceInfo.getString("dpId");
@@ -426,6 +432,18 @@ public class MainActivity extends FlutterFragmentActivity {
                                         mi = DeviceInfo.getString("mi");
                                         rdsID = DeviceInfo.getString("rdsId");
                                         rdsVer = DeviceInfo.getString("rdsVer");
+
+                                        JSONObject response = jsonObject.getJSONObject("Resp");
+                                        errCode = response.getString("errCode");
+
+                                        errInfo = response.getString("errInfo");
+                                        fCount = response.getString("fCount");
+                                        nmPoints = response.getString("nmPoints");
+                                        qScore = response.getString("qScore");
+
+                                        JSONObject Skey = jsonObject.getJSONObject("Skey");
+                                        ci = Skey.getString("ci");
+                                        sessionKey = Skey.getString("content");
 
                                         hmac = jsonObject.getString("Hmac");
 
@@ -446,25 +464,62 @@ public class MainActivity extends FlutterFragmentActivity {
 
                                         }
 
+
+
+
+                                    }
+                                    if  (MyDevice.equalsIgnoreCase("com.acpl.registersdk_l1")){
+
+                                        jsonObj = XML.toJSONObject(pidDataXML);
+                                        //jsonObj=new JSONObject(dd);
+                                        JSONObject jsonObject = jsonObj.getJSONObject("PidData");
+                                        JSONObject jdata = jsonObject.getJSONObject("Data");
+                                        PidDatatype = jdata.getString("type");
+                                        Piddata = jdata.getString("content");
+                                        JSONObject DeviceInfo = jsonObject.getJSONObject("DeviceInfo");
+                                        dc = DeviceInfo.getString("dc");
+                                        dpID = DeviceInfo.getString("dpId");
+                                        mc = DeviceInfo.getString("mc");
+                                        mi = DeviceInfo.getString("mi");
+                                        rdsID = DeviceInfo.getString("rdsId");
+                                        rdsVer = DeviceInfo.getString("rdsVer");
+
                                         JSONObject response = jsonObject.getJSONObject("Resp");
                                         errCode = response.getString("errCode");
 
                                         errInfo = response.getString("errInfo");
                                         fCount = response.getString("fCount");
-                                        //fType = response.getString("fType");
-                                        iCount = response.getString("iCount");
-                                        //iType = response.getString("iType");
                                         nmPoints = response.getString("nmPoints");
-                                        pCount = response.getString("pCount");
-                                        pType = response.getString("pType");
                                         qScore = response.getString("qScore");
 
                                         JSONObject Skey = jsonObject.getJSONObject("Skey");
                                         ci = Skey.getString("ci");
                                         sessionKey = Skey.getString("content");
 
+                                        hmac = jsonObject.getString("Hmac");
 
-                                    }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+                                        JSONObject addinfooo = DeviceInfo.getJSONObject("additional_info");
+
+                                        JSONArray jsonArray = addinfooo.getJSONArray("Param");
+
+                                        for (int d = 0; d < jsonArray.length(); d++) {
+
+                                            JSONObject param = jsonArray.getJSONObject(d);
+                                            String name = param.getString("name");
+
+                                            if (name.equalsIgnoreCase("srno")){
+
+                                                Devicesrno = param.getString("value");
+
+                                            }
+
+                                        }
+
+
+
+                                    }
+
+                                    else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
                                         jsonObj = XML.toJSONObject(pidDataXML);
                                         //jsonObj=new JSONObject(dd);
                                         JSONObject jsonObject = jsonObj.getJSONObject("PidData");
@@ -518,9 +573,9 @@ public class MainActivity extends FlutterFragmentActivity {
                                         ci = Skey.getString("ci");
                                         sessionKey = Skey.getString("content");
 
-                                    }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")){
-                                        jsonObj = XML.toJSONObject(pidDataXML);
-                                        //jsonObj=new JSONObject(dd);
+                                    }
+                                    else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")){
+                                        jsonObj = XML.toJSONObject(pidDataXML);//jsonObj=new JSONObject(dd);
                                         JSONObject jsonObject = jsonObj.getJSONObject("PidData");
                                         JSONObject jdata = jsonObject.getJSONObject("Data");
                                         PidDatatype = jdata.getString("type");
@@ -730,7 +785,7 @@ public class MainActivity extends FlutterFragmentActivity {
     /**********************************Aeps**************************************/
 
 
-    public void ekycscaninger(){
+    public void ekycscandevice2Fa(String fType){
 
         try {
 
@@ -743,21 +798,65 @@ public class MainActivity extends FlutterFragmentActivity {
 
             //String pidOptXML  = createPidOptXML();
 
-            if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+            if  (MyDevice.equalsIgnoreCase("com.mantra.rdservice") || MyDevice.equalsIgnoreCase("com.mantra.mfs110.rdservice")){
 
                 //================================================ Mantra Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
 
-            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+            }
+            else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk") || MyDevice.equalsIgnoreCase("com.acpl.registersdk_l1") ){
 
                 //================================================ Startek Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
                 //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
 
             }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
 
                 //============================================ Morpho Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
+
+                //==================================================== END =============================================================
+
+            }
+
+            intent1.setPackage(selectedPackage);
+
+            startActivityForResult(intent1,2);
+
+        } catch (Exception e) {
+            Log.d( "device not connect" /*e.getMessage()*/, "ALERT!!");
+        }
+
+    }
+    public void ekycscaninger(String fType){
+
+        try {
+
+            MyDevice=selectedPackage;
+
+            Log.d("MyDevice",MyDevice);
+            Log.d("selectedPackage",selectedPackage);
+
+            Intent intent1 = new Intent("in.gov.uidai.rdservice.fp.CAPTURE", null);
+
+            //String pidOptXML  = createPidOptXML();
+
+            if (MyDevice.equalsIgnoreCase("com.mantra.rdservice") || MyDevice.equalsIgnoreCase("com.mantra.mfs110.rdservice")){
+
+                //================================================ Mantra Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+
+            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk") || MyDevice.equalsIgnoreCase("com.acpl.registersdk_l1")){
+
+                //================================================ Startek Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
+
+            }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
+
+                //============================================ Morpho Pid Option =======================================================
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================
@@ -778,36 +877,36 @@ public class MainActivity extends FlutterFragmentActivity {
     public  void logfile(){
 
         File tarjeta = Environment.getExternalStorageDirectory();
-            File logFile = new File(tarjeta.getAbsolutePath()+"/", "response result22.txt");
-            if (!logFile.exists())
-            {
-                try
-                {
-                    logFile.createNewFile();
-                }
-                catch (IOException e)
-                {
-                    //TODO Auto-generated catch block
-                    e.printStackTrace();
-                }
-            }
+        File logFile = new File(tarjeta.getAbsolutePath()+"/", "response result22.txt");
+        if (!logFile.exists())
+        {
             try
             {
-                System.out.println("prinrrt done");
-                //BufferedWriter for performance, true to set append to file flag
-                BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
-                buf.append("sikandar");
-                buf.newLine();
-                buf.close();
+                logFile.createNewFile();
             }
             catch (IOException e)
             {
-                // TODO Auto-generated catch block
+                //TODO Auto-generated catch block
                 e.printStackTrace();
             }
+        }
+        try
+        {
+            System.out.println("prinrrt done");
+            //BufferedWriter for performance, true to set append to file flag
+            BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
+            buf.append("sikandar");
+            buf.newLine();
+            buf.close();
+        }
+        catch (IOException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
-    public void scaninger(){
+    public void scaninger(String fType){
 
         try {
 
@@ -820,21 +919,21 @@ public class MainActivity extends FlutterFragmentActivity {
 
             //String pidOptXML  = createPidOptXML();
 
-            if (MyDevice.equalsIgnoreCase("com.mantra.rdservice")){
+            if  (MyDevice.equalsIgnoreCase("com.mantra.rdservice") || MyDevice.equalsIgnoreCase("com.mantra.mfs110.rdservice")){
 
                 //================================================ Mantra Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\"0\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<?xml version=\"1.0\"?> <PidOptions ver=\"1.0\"> <Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" pCount=\"0\" pgCount=\"2\" format=\"0\"   pidVer=\"2.0\" timeout=\"10000\" pTimeout=\"20000\" posh=\"UNKNOWN\" env=\"P\" /> <CustOpts><Param name=\"mantrakey\" value=\"\" /></CustOpts> </PidOptions>");
 
-            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk")){
+            }else if (MyDevice.equalsIgnoreCase("com.acpl.registersdk") || MyDevice.equalsIgnoreCase("com.acpl.registersdk_l1")){
 
                 //================================================ Startek Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
+                intent1.putExtra("PID_OPTIONS","<PidOptions><Opts fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" otp=\"\" env=\"P\" wadh=\"\" posh=\"UNKNOWN\"/><Demo/> <CustOpts><Param name=\"\" value=\"\"/></CustOpts> </PidOptions>");
                 //Startek :<PidOptions><Opts fCount="1" fType="0" iCount="0" iType="" pCount="0" pType="" format="0" pidVer="2.0" timeout="20000" otp="" env="P" wadh="" posh="UNKNOWN"/><Demo/><CustOpts><Param name="" value=""/></CustOpts></PidOptions>
 
             }else if (MyDevice.equalsIgnoreCase("com.scl.rdservice")) {
 
                 //============================================ Morpho Pid Option =======================================================
-                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
+                intent1.putExtra("PID_OPTIONS", "<PidOptions ver=\"1.0\">\" + \"<Opts env=\"P\" fCount=\"1\" fType=\""+fType+"\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"20000\" wadh=\"\" posh=\"UNKNOWN\" />\" + \"<Demo></Demo>\" + \"<CustOpts>\" + \"<Param name=\"\" value=\"\" />\" + \"</CustOpts>\" + \"</PidOptions>");
                 //Morpho: <PidOptions ver="1.0">" + "<Opts env=\"P\" fCount=\"1\" fType=\"0\" iCount=\"0\" iType=\"\" pCount=\"0\" pType=\"\" format=\"0\" pidVer=\"2.0\" timeout=\"200\" wadh=\"\" posh=\"UNKNOWN\" />" + "<Demo></Demo>" + "<CustOpts>" + "<Param name=\"\" value=\"\" />" + "</CustOpts>" + "</PidOptions>
 
                 //==================================================== END =============================================================
@@ -867,7 +966,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
                 final String tmpPackName = ((ResolveInfo) rInfo).activityInfo.applicationInfo.packageName.trim();
 
-                if(tmpPackName.contains("com.mantra.rdservice")){
+                if(tmpPackName.contains("com.mantra.rdservice") || tmpPackName.contains("com.mantra.mfs110.rdservice")){
                     containsFm220Rd = true;
                     break;
                 }/*else if (tmpPackName.contains("com.scl.rdservice")){
@@ -915,9 +1014,7 @@ public class MainActivity extends FlutterFragmentActivity {
                 result.success(selectedPackage);
                 /*result.success(selectedPackage);*/
 
-
             } else {
-
                 //rdList.add(argPackName + ": NOTREADY");
                 //imageView.setImageResource(R.drawable.dislike);
             }
@@ -1049,9 +1146,22 @@ public class MainActivity extends FlutterFragmentActivity {
     }
 
 
-    /***********************************Payment Gatway*****************************************/
+    /***********************************Phonpe Gatway*****************************************/
+    private static int B2B_PG_REQUEST_CODE = 777;
 
-      private PayUPaymentParams preparePayUBizParams()  {
+    private void makePayment(String url, String targetApp) {
+        Intent intent = new Intent();
+        intent.setAction(Intent.ACTION_VIEW);
+        intent.setData(Uri.parse(url));
+        intent.setPackage(targetApp);
+        startActivityForResult(intent,B2B_PG_REQUEST_CODE);
+
+
+    }
+
+
+    /***********************************Payment Gatway*****************************************/
+    private PayUPaymentParams preparePayUBizParams()  {
 
         HashMap<String, Object> additionalParams = new HashMap<>();
         additionalParams.put(PayUCheckoutProConstants.CP_UDF1, "udf1");
@@ -1096,7 +1206,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return payUPaymentParams;
     }
 
-      public void startPayment(View view) {
+    public void startPayment(View view) {
         // Preventing multiple clicks, using threshold of 1 second
         if (SystemClock.elapsedRealtime() - mLastClickTime < 1000)
             return;
@@ -1105,7 +1215,7 @@ public class MainActivity extends FlutterFragmentActivity {
 
     }
 
-      private void initUiSdk(PayUPaymentParams payUPaymentParams) {
+    private void initUiSdk(PayUPaymentParams payUPaymentParams) {
 
         PayUCheckoutPro.open(
                 this,
@@ -1188,7 +1298,7 @@ public class MainActivity extends FlutterFragmentActivity {
         );
     }
 
-      private void showAlertDialog(Object response){
+    private void showAlertDialog(Object response){
         HashMap<String,Object> result = (HashMap<String, Object>) response;
         new AlertDialog.Builder(this)
                 .setCancelable(false)
@@ -1205,7 +1315,7 @@ public class MainActivity extends FlutterFragmentActivity {
                 }).show();
     }
 
-      private String calculateHmacSHA1Hash(String data, String key) {
+    private String calculateHmacSHA1Hash(String data, String key) {
         String HMAC_SHA1_ALGORITHM = "HmacSHA1";
         String result = null;
 
@@ -1223,7 +1333,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return result;
     }
 
-      private String calculateHash(String hashString) {
+    private String calculateHash(String hashString) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
             messageDigest.update(hashString.getBytes());
@@ -1235,7 +1345,7 @@ public class MainActivity extends FlutterFragmentActivity {
         }
     }
 
-       private PayUCheckoutProConfig getCheckoutProConfig() {
+    private PayUCheckoutProConfig getCheckoutProConfig() {
         PayUCheckoutProConfig checkoutProConfig = new PayUCheckoutProConfig();
         //checkoutProConfig.setPaymentModesOrder(getCheckoutOrderList());
         checkoutProConfig.setOfferDetails(getOfferDetailsList());
@@ -1256,7 +1366,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return checkoutProConfig;
     }
 
-       private String getHexString(byte[] array){
+    private String getHexString(byte[] array){
         StringBuilder hash = new StringBuilder();
         for (byte hashByte : array) {
             hash.append(Integer.toString((hashByte & 0xff) + 0x100, 16).substring(1));
@@ -1264,11 +1374,11 @@ public class MainActivity extends FlutterFragmentActivity {
         return hash.toString();
     }
 
-       private ArrayList<PayUOfferDetails> getOfferDetailsList() {
+    private ArrayList<PayUOfferDetails> getOfferDetailsList() {
         ArrayList<PayUOfferDetails> offerDetails = new ArrayList<>();
         PayUOfferDetails payUOfferDetails1 = new PayUOfferDetails();
         payUOfferDetails1.setOfferTitle("Instant discount of Rs.2");
-        payUOfferDetails1.setOfferDescription("Get Instant dicount of Rs.2 on all Credit and Debit card transactions");
+        payUOfferDetails1.setOfferDescription("Get Instant discount of Rs.2 on all Credit and Debit card transactions");
         payUOfferDetails1.setOfferKey("OfferKey@9227");
 
         ArrayList<PaymentType> offerPaymentTypes1 = new ArrayList<>();
@@ -1289,7 +1399,7 @@ public class MainActivity extends FlutterFragmentActivity {
         return offerDetails;
     }
 
-        private ArrayList<HashMap<String, String>> getEnforcePaymentList() {
+    private ArrayList<HashMap<String, String>> getEnforcePaymentList() {
         ArrayList<HashMap<String, String>> enforceList = new ArrayList();
         HashMap<String, String> map1 = new HashMap<>();
         //For Card

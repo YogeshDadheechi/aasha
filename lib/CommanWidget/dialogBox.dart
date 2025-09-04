@@ -1,4 +1,5 @@
-import 'dart:convert';
+// @dart=2.9
+
 import 'dart:ui';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
@@ -96,8 +97,10 @@ class _CustomDialogState extends State<CustomDialog> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // ignore: deprecated_member_use
-                    FlatButton(
-                      color: widget.color,
+                    TextButton(style: ButtonStyle(
+
+                    ),
+                     // color: widget.color,
                       onPressed: widget.onpress,
                       child: Text(widget.buttonText,style: TextStyle(color: TextColor,fontSize: 18),),
                     ),
@@ -357,16 +360,22 @@ class _CustomDialogWidgetState extends State<CustomDialogWidget> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             // ignore: deprecated_member_use
-                            FlatButton(
-                              color: widget.buttonColor1,
+                            TextButton(
+                              style: ButtonStyle(
+                                  backgroundColor: MaterialStateProperty.all(widget.buttonColor)
+                              ),
+                             // color: widget.buttonColor1,
                               onPressed: widget.onpress,
                               child: Text(widget.buttonText1,style: TextStyle(color: TextColor,fontSize: 18),),
                             ),
                             SizedBox(width: 10,),
                             // ignore: deprecated_member_use
                             Flexible(
-                              child: FlatButton(
-                                color: widget.buttonColor,
+                              child: TextButton(
+                                style: ButtonStyle(
+                                    backgroundColor: MaterialStateProperty.all(widget.buttonColor)
+                                ),
+                             //   color: widget.buttonColor,
                                 onPressed:widget.onpress2,
                                 child: Text(widget.buttonText,
                                   style: TextStyle(color: TextColor,fontSize: 18),
@@ -580,8 +589,11 @@ class _CustomDialogState2 extends State<CustomDialog2> {
                         Align(
                           alignment: Alignment.center,
                           // ignore: deprecated_member_use
-                          child: FlatButton(
-                            color: SecondaryColor,
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: MaterialStateProperty.all(widget.color)
+                            ),
+
                             onPressed: (){},
                             child: Text("ok",style: TextStyle(color: TextColor,fontSize: 18),),
                           ),
@@ -713,8 +725,9 @@ class _updatedialogState extends State<updatedialog> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // ignore: deprecated_member_use
-                    FlatButton(
-                      color: widget.color,
+                    TextButton(style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(widget.color),
+                    ),
                       onPressed: widget.onpress,
                       child: Text(widget.buttonText,style: TextStyle(color: Colors.white,fontSize: 18),),
                     ),

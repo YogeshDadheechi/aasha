@@ -1,3 +1,4 @@
+// @dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -10,6 +11,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:myapp/ui/pages/login/join.dart';
 import 'package:http/http.dart' as http;
+
+import '../../login/login.dart';
 
 
 class MasterCreateUser extends StatefulWidget {
@@ -56,7 +59,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -74,10 +77,13 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
         statesList = dataa;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
-
 
   }
 
@@ -86,7 +92,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
     String token = "";
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -106,8 +112,12 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
         districtlist = dataa;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -132,7 +142,7 @@ class _MasterCreateUserState extends State<MasterCreateUser> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/createDealer");
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/createDealer");
     Map map = {
       "Dealerid":"",
       "Name": name2,

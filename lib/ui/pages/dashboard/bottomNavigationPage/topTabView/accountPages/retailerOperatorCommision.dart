@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -5,6 +6,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../../login/login.dart';
 
 class RetailerOperatorCommision extends StatefulWidget {
   const RetailerOperatorCommision({Key key}) : super(key: key);
@@ -42,7 +45,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/RetailerOpertorByCommission",{
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/RetailerOpertorByCommission",{
       "ddltype":operator,
 
     });
@@ -91,7 +94,11 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -102,7 +109,7 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/Retailer/api/data/RetailerOpertorByCommission",{
+    new Uri.http("api.ganeshpay.in", "/Retailer/api/data/RetailerOpertorByCommission",{
       "ddltype":"Header",
 
     });
@@ -125,7 +132,11 @@ class _RetailerOperatorCommisionState extends State<RetailerOperatorCommision> {
       });
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -8,6 +9,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart'as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import '../../../login/login.dart';
 import '../../dashboard.dart';
 
 class AddAccountAndWallet extends StatefulWidget {
@@ -58,7 +60,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/dealer_BankInfo");
+    new Uri.http("api.ganeshpay.in", "/api/data/dealer_BankInfo");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -93,7 +95,11 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -105,7 +111,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Bank",{
+    new Uri.http("api.ganeshpay.in", "/api/data/Add_dealer_Bank",{
       "Banknm" : bankName,
       "BranchName" : branch,
       "ifsccode" : ifscCode,
@@ -172,7 +178,11 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -184,7 +194,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Add_dealer_Wallet",{
+    new Uri.http("api.ganeshpay.in", "/api/data/Add_dealer_Wallet",{
       "walletnm" : walletname,
       "walletno" : walletno,
       "walletholdername" : walletHolder,
@@ -261,7 +271,7 @@ class _AddAccountAndWalletState extends State<AddAccountAndWallet> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Delet_dealer_bank",{
+    new Uri.http("api.ganeshpay.in", "/api/data/Delet_dealer_bank",{
       "id":delete,
 
     });

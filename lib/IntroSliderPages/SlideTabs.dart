@@ -4,10 +4,10 @@ import 'TabIndicator.dart';
 
 class BottomArea extends StatelessWidget {
   const BottomArea({
-    Key key,
-    @required this.controller,
-    @required this.currentPage,
-    @required this.numberOfPages,
+    Key  key,
+    @required  this.controller,
+    @required  this.currentPage,
+    @required  this.numberOfPages,
   }) : super(key: key);
 
   final PageController controller;

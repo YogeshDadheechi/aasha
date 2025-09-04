@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -17,6 +18,7 @@ import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../login/login.dart';
 import '../../../../../dashboard.dart';
 import 'dthRechargePage.dart';
 import 'package:http/http.dart' as http;
@@ -70,7 +72,7 @@ class _FASTagState extends State<FASTag> {
   String firsttexthint = "Number";
   String accnumhint = "Amount";
   var status;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String netname, ipadd, modelname, androidid, imei,lat, long, city, address, postcode;
 
   final TextEditingController fastconsumernumber = TextEditingController();
   final TextEditingController fastamount = TextEditingController();
@@ -80,7 +82,7 @@ class _FASTagState extends State<FASTag> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -111,8 +113,12 @@ class _FASTagState extends State<FASTag> {
       setState(() {
         fastoperatorlist = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -123,7 +129,7 @@ class _FASTagState extends State<FASTag> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -134,7 +140,7 @@ class _FASTagState extends State<FASTag> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -230,9 +236,13 @@ class _FASTagState extends State<FASTag> {
 
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -250,7 +260,7 @@ class _FASTagState extends State<FASTag> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": "",
@@ -346,7 +356,7 @@ class _FASTagState extends State<FASTag> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -855,6 +865,8 @@ class _FASTagState extends State<FASTag> {
 
                       modelname = androidDeviceInfo.model;
                       androidid = androidDeviceInfo.androidId;
+                      imei = androidDeviceInfo.androidId;
+
 
                       netname = prefs.getString('conntype');
                       ipadd = prefs.getString('ipaddress');

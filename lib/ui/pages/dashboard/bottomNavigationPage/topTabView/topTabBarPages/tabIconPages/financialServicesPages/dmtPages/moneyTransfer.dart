@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -9,6 +10,7 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 import 'numberRegister.dart';
 import 'registerSender.dart';
@@ -38,7 +40,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
     var token = await storage.read(key: "accessToken");
     final prefs = await SharedPreferences.getInstance();
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -106,7 +108,11 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
           ),);
       }
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

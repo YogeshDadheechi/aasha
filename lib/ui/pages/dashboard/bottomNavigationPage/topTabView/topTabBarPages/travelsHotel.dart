@@ -1,3 +1,5 @@
+//@dart=2.9
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -10,6 +12,7 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabB
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/antiVirusSecurity/antiVirusPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/travelsHotelPages/flightbooking/flightbookingpage.dart';
 import 'package:http/http.dart' as http;
+import 'package:myapp/ui/pages/login/login.dart';
 import '../../HomePage.dart';
 import 'RechargeAndBill.dart';
 
@@ -81,7 +84,7 @@ class _TravelsHotelState extends State<TravelsHotel> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rempermissionshow");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Rempermissionshow");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -112,10 +115,13 @@ class _TravelsHotelState extends State<TravelsHotel> {
       }
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
   }
 
 

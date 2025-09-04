@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -17,6 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:sticky_headers/sticky_headers.dart';
 
+import '../../../../../../../login/login.dart';
+import '../../../../../../demodmt.dart';
 import 'moneyTransfer.dart';
 
 class RegisterSenderPage extends StatefulWidget {
@@ -29,8 +32,6 @@ class RegisterSenderPage extends StatefulWidget {
 class _RegisterSenderPageState extends State<RegisterSenderPage> {
   bool editText = false;
   bool loader = false;
-
-
   String sendnum = "";
   String sendname = "";
   String consumelimit = "";
@@ -51,7 +52,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -95,7 +96,11 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
         Navigator.pop(context);
       }
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -145,7 +150,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
     final prefs = await SharedPreferences.getInstance();
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/GetBeneficiaryList", {
+        "api.ganeshpay.in", "/Money/api/Money/GetBeneficiaryList", {
       "sender_number": number,
     });
 
@@ -202,7 +207,11 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
             transitionDuration: Duration(seconds: 0),
           ),);
       }
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -211,7 +220,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
     var token = await storage.read(key: "accessToken");
 
     var url1 = new Uri.http(
-        "api.vastwebindia.com", "/Money/api/Money/DeleteReceipent", {
+        "api.ganeshpay.in", "/Money/api/Money/DeleteReceipent", {
       "mobile": number,
       "ifsc": ifsc,
       "code": "",
@@ -253,7 +262,11 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
                 builder: (context) => RegisterSenderPage()));
 
       } else {}
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -274,7 +287,7 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/data/imps_Generate_Unique_ID");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -294,19 +307,23 @@ class _RegisterSenderPageState extends State<RegisterSenderPage> {
 
       Navigator.push(context, MaterialPageRoute(builder: (context) =>
           DmtPay(
-            name: name,
-            bankname: bankname,
-            accnum: acc,
-            ifscc: ifsc,
-            remid: remid,
-            mode: mode,
-            uniqueid: unqid,
-            kycsts: kycstatus,
+            name      : name,
+            bankname  : bankname,
+            accnum     : acc,
+            ifscc     : ifsc,
+            remid     : remid,
+            mode       : mode,
+            uniqueid   : unqid,
+            kycsts    : kycstatus,
           ),
       ),);
 
-    } else {
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

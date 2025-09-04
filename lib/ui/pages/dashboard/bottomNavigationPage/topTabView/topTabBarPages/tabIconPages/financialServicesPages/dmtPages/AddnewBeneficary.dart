@@ -1,3 +1,4 @@
+
 import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/dmtPages/registerSender.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../../../../../login/login.dart';
 
 class Addnewbeneficiary extends StatefulWidget {
   const Addnewbeneficiary({Key key}) : super(key: key);
@@ -38,7 +41,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
   bool banklistttt = false;
   bool accnovis = false;
   bool verfybtnnn = false;
-  var unqid,androidid;
+  var unqid,androidid,imei;
   String orgifsc;
   bool _validate = false;
 
@@ -49,7 +52,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/MasterIfsc", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/MasterIfsc", {
       "AccountNo": accnum,
     });
     final http.Response response = await http.get(
@@ -82,8 +85,12 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
         sendnum = prefs.getString("sendnum");
         remmid = prefs.getString("remidd");
       });
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -91,7 +98,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/AddNewRecipient", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/AddNewRecipient", {
       "Name": name,
       "AccountNo": accno,
       "IFSC":ifsc,
@@ -167,8 +174,12 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
         );
       }
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -178,7 +189,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/GetBankDown", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/GetBankDown", {
       "bankname": bankname,
     });
     final http.Response response = await http.get(
@@ -231,8 +242,12 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
       }
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -241,10 +256,10 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/mmmn2", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/mmmn2", {
       "mb": number,
       "iff": ifsc,
-      "cd":"",
+      "cd":"$imei",
       "bno": accno,
       "mal": userid,
       "sk": uniqueid,
@@ -376,7 +391,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/mmmn2Again", {
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/mmmn2Again", {
       "mb": number,
       "iff": ifsc,
       "cd":"",
@@ -673,7 +688,7 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/data/imps_Generate_Unique_ID");
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/data/imps_Generate_Unique_ID");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -1011,6 +1026,17 @@ class _AddnewbeneficiaryState extends State<Addnewbeneficiary> {
 
                           DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
                           AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                          //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                         // AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+                         // modelname = androidDeviceInfo.model;
+                          androidid = androidDeviceInfo.androidId;
+
+                          //netname = prefs.getString('conntype');
+                          //ipadd = prefs.getString('ipaddress');
+                          //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                          //AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+//
+                        imei = androidDeviceInfo.androidId;
 
                           androidid = androidDeviceInfo.androidId;
 

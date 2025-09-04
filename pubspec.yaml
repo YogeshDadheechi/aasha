@@ -7,6 +7,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
+
 # followed by an optional build number separated by a +.
 # Both the version and the builder number may be overridden in flutter
 # build by specifying --build-name and --build-number, respectively.
@@ -15,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.0
+version: 1.0.3
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -32,22 +33,31 @@ dependencies:
   android_intent_plus: ^3.1.1+1
   http: ^0.13.5
   flutter_secure_storage: ^6.0.0
+  loading_animation_widget : any
   any_widget_marquee: ^1.0.2
   bottom_navy_bar: ^6.0.0
   geocoding: ^2.0.4
   geolocator: ^9.0.1
   shared_preferences: ^2.0.15
   encrypt: ^5.0.1
+  upi_payment_qrcode_generator: any
+  liquid_pull_to_refresh : any
   uuid: ^3.0.6
+  location: ^4.2.0
   device_info: ^2.0.3
   intro_slider: ^3.0.9
   carousel_pro: ^1.0.0
   flutter_svg: ^1.1.4-nullsafety
   connectivity: ^3.0.6
+  easy_upi_payment: ^0.1.5
+  device_information: ^0.0.4
+  flutter_autoupdate: ^1.0.0
   sms_autofill: ^2.2.0
   image_gallery_saver: ^1.7.1
   path_provider: ^2.0.11
   intl: ^0.17.0
+  motion_toast: ^2.6.5
+
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.5
@@ -55,8 +65,10 @@ dependencies:
   sticky_headers: ^0.3.0+2
   progress_indicators: ^1.0.0
   search_choices: ^2.1.1
+  flutter_bluetooth_serial: any
   permission_handler: ^10.0.0
   flutter_advanced_switch: ^3.0.1
+  bluetooth_print: any
   dependencies:
   flutter_chat_bubble: ^2.0.0
   image_downloader: ^0.31.0
@@ -66,6 +78,10 @@ dependencies:
   video_compress: ^3.1.1
   share: ^2.0.4
   safexpay: ^0.0.9
+  custom_timer: ^0.0.6
+
+  barcode_widget: ^2.0.2
+  flutter_qr_bar_scanner: ^3.0.2
   usb_serial: ^0.4.0
   marquee_widget: ^1.2.0
   firebase_messaging: ^12.0.3
@@ -83,6 +99,8 @@ dependencies:
   awesome_dialog: ^2.2.1
   fluttercontactpicker: ^4.7.0
   flutter_tts: ^3.5.1
+  jumping_dot: ^0.0.6
+  fluttertoast:
   flutter_background_service: ^2.1.3
   cashfree_pg: 2.0.12+32
   dotted_line: ^3.1.0
@@ -90,6 +108,7 @@ dependencies:
   flutter_html:
   flutter_localizations:
     sdk: flutter
+  device_imei: ^0.0.2
 
 
 dev_dependencies:

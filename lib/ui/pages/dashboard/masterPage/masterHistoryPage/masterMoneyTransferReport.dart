@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
+import '../../../login/login.dart';
 import '../../dashboard.dart';
 
 class MasterMoneyTransferReport extends StatefulWidget {
@@ -162,7 +164,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/master/distibutorlist",{
       "masterid" :master,
     });
     final http.Response response = await http.get(
@@ -196,7 +198,11 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -400,7 +406,7 @@ class _MasterMoneyTransferReportState extends State<MasterMoneyTransferReport> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Master_rem_MoneyTransferReport",
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Master_rem_MoneyTransferReport",
         {
           "pageindex" : page,
           "txt_frm_date" : from1,

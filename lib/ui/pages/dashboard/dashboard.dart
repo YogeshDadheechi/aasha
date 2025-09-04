@@ -1,6 +1,12 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:usb_serial/usb_serial.dart';
+import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:device_info/device_info.dart';
 import 'package:encrypt/encrypt.dart';
@@ -20,6 +26,7 @@ import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/drawer.dart';
 import 'package:myapp/CommanWidget/passcodePage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
+import 'package:myapp/qrtest.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dataConnectionLost.dart';
 import 'package:myapp/ui/pages/dashboard/pancardcheckver.dart';
@@ -31,8 +38,13 @@ import 'package:myapp/ui/pages/login/login.dart';
 import 'package:myapp/ui/pages/login/videoKyc.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:usb_serial/transaction.dart';
+import 'package:usb_serial/usb_serial.dart';
 import 'dart:convert' as convert;
 
+
+import '../../../CommanWidget/qr.dart';
+import '../../../CommanWidget/update/AutoUpdate.dart';
 import '../../../ThemeColor/Color.dart';
 import 'Aadharorpanverfication.dart';
 import 'bottomNavigationPage/Account.dart';
@@ -40,6 +52,7 @@ import 'bottomNavigationPage/History.dart';
 import 'bottomNavigationPage/HomePage.dart';
 import 'bottomNavigationPage/OtherServices.dart';
 import 'bottomNavigationPage/e_commerce.dart';
+import 'drawerPages/Notification.dart';
 
 class Dashboard extends StatefulWidget {
   @override
@@ -47,7 +60,41 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<LiquidPullToRefreshState> _refreshIndicatorKey =
+  GlobalKey<LiquidPullToRefreshState>();
 
+
+  static int refreshNum = 10; // number that changes when refreshed
+  Stream<int> counterStream =
+  Stream<int>.periodic(const Duration(seconds: 3), (x) => refreshNum);
+
+  ScrollController _scrollController;
+  bool lodervisi = true;
+  bool deviconn = false;
+  String devicename;
+  List<Widget> _ports = [];
+  UsbDevice _device;
+  List<Widget> _serialData = [];
+  UsbPort _port;
+  String _status = "Idle";
+
+  var captureResponse,cardnumberORUID;
+  StreamSubscription<String> _subscription;
+  Transaction<String> _transaction;
+  UsbDevice _device0;
+  String toDate,currentdate;
+  String trnstatus = "";
+  String trnsamount = "";
+  String trnbnkrrn = "";
+  String trnsdatee = "";
+  String fTypee2;
+
+
+
+  var uniquid;
+
+  bool aeps2Visible = false;
   String Message = "";
   var msz;
   String firmname = "";
@@ -60,7 +107,6 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   String posBalance  = "";
   String userId="";
   String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
-
   Future<void> userIdenty() async {
 
     final storage = new FlutterSecureStorage();
@@ -78,7 +124,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     var token = await storage.read(key: "accessToken");
     var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/AAdharPan_Status",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/Account/AAdharPan_Status",{
       "userid":userid
     });
     final http.Response response = await http.get(url,
@@ -90,6 +136,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     });
 
+    print(response);
     print(response);
 
     if (response.statusCode == 200) {
@@ -132,26 +179,13 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
 
 
-      /*if(aadhrstatus == "false"){
 
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
 
-      }else if(panstatus == "false"){
-
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => pancardverf(aadharcard: aadhar,pancard: pancrd,)));
-
-      }else if(aadhrstatus == "false" && panstatus == "false"){
-
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => aadhrpanverify(aadharcard: aadhar,pancard: pancrd,)));
-      }*/
-
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -163,7 +197,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     var a = await storage.read(key: "accessToken");
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Rem_CallAutofundtransfer",{
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Rem_CallAutofundtransfer",{
       "userid":retailerId,
     });
     final http.Response response = await http.post(
@@ -181,53 +215,19 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
 
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
-
 
   }
 
   DateTime parsedDate;
   DateTime selectedDate;
 
-  Future<String> SessionOut() async{
-
-    final storage = new FlutterSecureStorage();
-    var tokendate = await storage.read(key: "tokendate");
-    String token1 = tokendate;
-
-    parsedDate = HttpDate.parse(token1);
-
-    selectedDate = DateTime.now();
-
-    if(selectedDate.isAfter(parsedDate) || selectedDate == parsedDate){
-
-      final storage = new FlutterSecureStorage();
-      storage.deleteAll();
-
-      showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return WillPopScope(
-              onWillPop: () async => false,
-              child: CustomDialog(
-                buttonText:getTranslated(context, 'ok'),
-                color: Colors.red,
-                description: "Your Session Time Is Expire So Login Again",
-                title: getTranslated(context, 'Warning'),
-                icon: Icons.cancel,
-                onpress: (){
-                  Navigator.of(context).pop();
-                  SystemNavigator.pop();
-                },
-              ),
-            );
-          });
-    }else{
-
-    }
-  }
 
   Future<void> userdetails() async {
 
@@ -237,7 +237,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
 
     final http.Response response = await http.get(url,
       headers: {
@@ -301,7 +301,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
       allBalanceShow();
 
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -326,7 +330,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -351,7 +355,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         posBalance;
       });
 
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -387,9 +395,12 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   }
 
   int selectedPage = 0;
-  final _pageOptions = [Home(),  Account(),ECommerce(),OtherServices(),History()];
+  void getFCM() async{
+    String fcmToken = await FirebaseMessaging.instance.getToken();
 
-  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+  }
+
+  final _pageOptions = [Home(),  Account()/*,qrPage()*/,OtherServices(),History()];
 
   Future<void> authtask() async {
     final prefs = await SharedPreferences.getInstance();
@@ -408,7 +419,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Common/api/data/authenticate", {
+      new Uri.http("api.ganeshpay.in", "/Common/api/data/authenticate", {
         "Devicetoken": "fcmtoken",
         "ImeiNo": androidid,
         "Latitude": lat,
@@ -543,16 +554,19 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
           }
 
         }
-      } else {
-
-        throw Exception('Failed');
+      } else if (response.statusCode==000){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
     }catch(e){
 
-      final storage = new FlutterSecureStorage();
-      storage.deleteAll();
+      /* final storage = new FlutterSecureStorage();
+      storage.deleteAll();*/
     }
 
   }
@@ -561,7 +575,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/VeryFY_Profiles_users");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/VeryFY_Profiles_users");
     final http.Response response = await http.get(
       url,
       headers:{
@@ -592,29 +606,33 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         authtask();
 
       }else if(status == "MOBILE"){
-          setState(() {
-            Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
-          });
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTESTMOBILE()));
+        });
 
-        }else if(status == "EMAIL"){
-          setState(() {
-            Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => OTPTESTEMAIL()));
-          });
+      }else if(status == "EMAIL"){
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTESTEMAIL()));
+        });
 
-        }else{
-          setState(() {
-            Navigator.pushReplacement(
-                context, MaterialPageRoute(builder: (context) => OTPTEST()));
-          });
-        }
-
-
+      }else{
+        setState(() {
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => OTPTEST()));
+        });
+      }
 
 
-    } else {
-      throw Exception('Failed');
+
+
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -627,7 +645,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
     String androidid = androidDeviceInfo.androidId;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/CheckLogin",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/Account/CheckLogin",{
       "imeino":androidid
     });
     final http.Response response = await http.post(
@@ -688,7 +706,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         postcode = result['5'].toString();
       });
 
-     return authtask();
+      return authtask();
 
 
     } on PlatformException catch (e) {
@@ -702,6 +720,17 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   List<BiometricType> _availableBiometrics;
   String _authorized = 'Not Authorized';
   bool _isAuthenticating = false;
+
+  String wp = "https://wa.me/+919644753858/?text=";
+
+  Future<void> lunchWPChat() async {
+    if (await canLaunch(wp)) {
+      await launch(wp);
+    } else {
+      throw 'Could not launch $wp';
+    }
+  }
+
 
   Future<void> _authenticateWithBiometrics() async {
     bool authenticated = false;
@@ -741,22 +770,47 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     });
   }
   Position _currentPosition;
+  String _qrInfo = 'Scan a QR/Bar code';
+  bool camState = false;
+
+  qrCallback(String code) {
+    setState(() {
+      camState = false;
+      _qrInfo = code;
+    });
+  }
 
   @override
   void initState() {
     // TODO: implement initState
+
     super.initState();
     checkadharpanver();
     getCurrentLocation();
     getloctation();
     checklogin();
     userIdenty();
+    getFCM();
     userdetails();
-    SessionOut();
+    _scrollController = ScrollController();
+
+    _timer = Timer.periodic(Duration(milliseconds: 500), (timer) {
+      setState(() {
+        isBorderVisible = !isBorderVisible;
+      });
+    });
     timer = Timer.periodic(Duration(seconds: 20), (Timer t) => userIdenty());
-    timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
+    // timer1 = Timer.periodic(Duration(seconds: 10), (Timer t) => SessionOut());
     timer2 = Timer.periodic(Duration(seconds: 20), (Timer t) => userdetails());
     WidgetsBinding.instance.addObserver(this);
+    setState(() {
+      camState = true;
+    });
+    /*UsbSerial.usbEventStream.listen((UsbEvent event) {
+      _getPorts();
+    });
+
+    _getPorts();*/
   }
 
   @override
@@ -769,11 +823,11 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
     switch(state){
       case AppLifecycleState.paused:
-          print("pause");
-          break;
+        print("pause");
+        break;
       case AppLifecycleState.resumed:
-         checklogin();
-         break;
+        checklogin();
+        break;
     }
 
   }
@@ -783,6 +837,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     timer.cancel();
     super.dispose();
+    _timer.cancel();
   }
 
   AppLifecycleState _notification;
@@ -790,8 +845,8 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
 
   bool blTest = false;
   bool blTest1 = false;
-  Timer timer,timer1,timer2;
-
+  Timer timer,timer1,timer2,_timer ;
+  bool isBorderVisible = true;
   @override
   Widget build(BuildContext context) {
 
@@ -822,7 +877,7 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                 drawer: new MyDrawer(firmname: this.firmname),
                 appBar: AppBar(
                   backgroundColor:PrimaryColor,
-                  toolbarHeight: 39,
+                  toolbarHeight: 50,
                   shadowColor: Colors.transparent,
                   leading: IconButton(
                     alignment: Alignment.centerLeft,
@@ -838,12 +893,61 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                         children: [
                           Text(firmname, style: TextStyle(fontSize: 8,color: TextColor),),
                           SizedBox(height: 3,),
-                          Text(adminfirmname, style: TextStyle(fontSize: 12,color: TextColor),
+                          Text("Ganesh Pay"
+                            , style: TextStyle(fontSize: 12,color: TextColor),
                           ),
                         ],
                       )
                   ),
                   actions: <Widget>[
+                    Container(
+                      child: IconButton(
+                        onPressed: (){
+                          return Future<void>.delayed(const Duration(seconds: 3));
+                        },
+                        icon: Icon(Icons.refresh,color: Colors.yellow,size: 35,),
+                      ),
+                    ),/*
+                    InkWell(
+                      child: Icon(Icons.whatsapp_sharp,size: 35,),
+                      onTap: (){
+                        lunchWPChat();
+                      },
+                    ),*/
+                    SizedBox(width: 15,),
+                    Padding(
+                      padding: const EdgeInsets.all(5.0),
+                      child: InkWell(
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => qrPage()));
+                          },
+                          child: AnimatedContainer(
+                            height:50,
+                            width:50,
+                            duration: Duration(milliseconds: 500),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                              border: Border.all(
+                                color: isBorderVisible ? Colors.red:Color(0xFFFFD700),
+                                width: 3.0,
+                              ),
+                              shape: BoxShape.rectangle,
+                            ),
+                            child: Icon(
+                              Icons.qr_code_scanner,
+                              size: 30,
+                              color:Colors.white,
+                            ),
+                          )
+                      ),
+                    ),
+
+                    /*       TextButton(onPressed: (){
+
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>qrtest()));
+
+                    }, child:Text("QR") ),*/
+
                     Transform.translate(
                       offset: Offset(5.0, 0.0),
                       child: GestureDetector(
@@ -900,10 +1004,27 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                           ],
                         ),
                       ),
+
                     ),
+                    /*  InkWell(
+                      child: Text("mm"),
+                      onTap: (){
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>update()));
+                      },
+                    )*/
                   ],
                 ),
-                body: Container(child: _pageOptions[selectedPage]),
+                body:
+                RefreshIndicator(
+                    key: _refreshIndicatorKey,
+                    color: PrimaryColor,
+                    backgroundColor: TextColor,
+                    strokeWidth: 4.0,
+                    onRefresh: () async {
+                      return Future<void>.delayed(const Duration(seconds: 3));
+                    },
+                    child: Container(child: Container(child: _pageOptions[selectedPage]),)
+                ),
                 bottomNavigationBar: BottomNavyBar(
                   backgroundColor: SecondaryColor,
                   selectedIndex: selectedPage,
@@ -926,16 +1047,16 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
                       activeColor: TextColor,
                       textAlign: TextAlign.center,
                     ),
-                    BottomNavyBarItem(
-                      icon: Icon(Icons.shopping_cart),
-                      title: Text(getTranslated(context, 'E-commerce'),),
+                    /* BottomNavyBarItem(
+                      icon: Icon(Icons.qr_code),
+                      title: Text("QR Code Scan"),
                       inactiveColor: TextColor,
                       activeColor: TextColor,
                       textAlign: TextAlign.center,
-                    ),
+                    ),*/
                     BottomNavyBarItem(
-                      icon: Icon(Icons.wallet_giftcard),
-                      title:Text(getTranslated(context, 'Services'),),
+                      icon: Icon(Icons.notification_important_rounded),
+                      title:Text( 'Notifications'),
                       inactiveColor: TextColor,
                       activeColor: TextColor,
                       textAlign: TextAlign.center,
@@ -956,7 +1077,134 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
         ),
         onWillPop: _onbackpress);
   }
+  Future<bool> _connectTo(device) async {
+    _serialData.clear();
 
+    setState(() {
+      lodervisi = true;
+      deviconn = false;
+    });
+
+    if (_subscription != null) {
+      _subscription.cancel();
+      _subscription = null;
+    }
+
+    if (_transaction != null) {
+      _transaction.dispose();
+      _transaction = null;
+    }
+
+    if (_port != null) {
+      _port.close();
+      _port = null;
+    }
+
+    if (device == null) {
+      _device = null;
+      setState(() {
+        _status = "Disconnected";
+      });
+      return true;
+    }
+
+    _port = await device.create();
+    if (await (_port.open()) != true) {
+      setState(() {
+        _status = "Failed to open port";
+      });
+      return false;
+    }
+    _device = device;
+
+    await _port.setDTR(true);
+    await _port.setRTS(true);
+    await _port.setPortParameters(115200, UsbPort.DATABITS_8, UsbPort.STOPBITS_1, UsbPort.PARITY_NONE);
+
+    _transaction = Transaction.stringTerminated(_port.inputStream as Stream<Uint8List>, Uint8List.fromList([13, 10]));
+
+    _subscription = _transaction.stream.listen((String line) {
+      setState(() {
+        _serialData.add(Text(line));
+        if (_serialData.length > 20) {
+          _serialData.removeAt(0);
+        }
+      });
+    });
+
+    setState(() {
+      lodervisi = false;
+      deviconn = false;
+      _status = "Connected";
+    });
+    return true;
+  }
+  void _getPorts() async {
+    _ports = [];
+    List<UsbDevice> devices = await UsbSerial.listDevices();
+    if (!devices.contains(_device)) {
+      _connectTo(null);
+    }
+
+    scnatime();
+  }
+
+
+  void scnatime(){
+
+
+    Future.delayed(const Duration(milliseconds: 1),(){
+
+      setState(() {
+        responseFromNativeCode();
+      });
+    });
+  }
+
+  //static const platform = const MethodChannel('com.aasha/credoPay');
+  String _responseFromNativeCode = 'Waiting for Response...';
+
+  Future<void> responseFromNativeCode() async  {
+    String response = "";
+    try {
+      final result = await platform.invokeMethod('deviceconnect');
+      debugPrint('checkreee:$result');
+      response = result.toString();
+    }  catch (e) {
+      response = "Failed to Invoke: '${e.message}'.";
+    }
+    setState(() {
+
+      if(response == "com.mantra.rdservice"){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "MANTRA";
+
+      }else if(response == "com.acpl.registersdk"){
+
+        /*  _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "STARTEK";*/
+        print(response);
+      }else if(response == "com.scl.rdservice"){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "MORPHO";
+
+      }else{
+
+        _responseFromNativeCode = "Device is Not Connected";
+        lodervisi = true;
+        deviconn = true;
+      }
+
+    });
+  }
   getCurrentLocation() {
     Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
         .then((Position position) {
@@ -1014,7 +1262,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -1050,7 +1298,11 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
 
       balance = decrypted2.toString();
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -1157,7 +1409,7 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -1191,7 +1443,11 @@ class _AppBarWidget1State extends State<AppBarWidget1> {
 
 
       balance = decrypted2.toString();
-    } else {
+    } else if (response.statusCode==000){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -1302,7 +1558,7 @@ class _AppBarWidgetState3 extends State<AppBarWidget3> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -1481,3 +1737,7 @@ class DoteLoaderWhiteColor extends StatelessWidget {
     );
   }
 }
+
+
+
+

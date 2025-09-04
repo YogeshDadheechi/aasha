@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
@@ -8,6 +9,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 class DealerCreditReport extends StatefulWidget {
   const DealerCreditReport({Key key}) : super(key: key);
@@ -165,7 +168,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/ChkbalanceRetailerOutstandingAndMyCredit");
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/ChkbalanceRetailerOutstandingAndMyCredit");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -207,7 +210,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -218,7 +225,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/Show_Retailer_outstandingreport",{
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/Show_Retailer_outstandingreport",{
       "RetailerId":userid,
 
     });
@@ -275,7 +282,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -287,7 +298,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/CreditReportByMaster");
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/CreditReportByMaster");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -321,7 +332,11 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -332,7 +347,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/ShowCreditReportByAdmin");
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/ShowCreditReportByAdmin");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -688,7 +703,7 @@ class _DealerCreditReportState extends State<DealerCreditReport> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {

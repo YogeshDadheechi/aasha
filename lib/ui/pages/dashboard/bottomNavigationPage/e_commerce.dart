@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
@@ -28,7 +29,7 @@ class _ECommerceState extends State<ECommerce> {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.shopping_cart_rounded,size: 150,),
+            Icon(Icons.shopping_cart_rounded,size: 150,color: SecondaryColor,),
             SizedBox(
               height: 10,
             ),

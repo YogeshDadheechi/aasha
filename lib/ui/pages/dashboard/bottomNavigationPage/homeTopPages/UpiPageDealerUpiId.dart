@@ -1,6 +1,9 @@
+//@dart =2.9
 import 'dart:convert';
 import 'dart:math';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:device_info/device_info.dart';
+import 'package:easy_upi_payment/easy_upi_payment.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,11 +14,13 @@ import 'package:geolocator/geolocator.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
+import 'package:myapp/IntroSliderPages/SliderImageText.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+import 'package:myapp/ui/pages/dashboard/drawerPages/settings.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upi_pay/upi_pay.dart';
@@ -23,29 +28,51 @@ import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../IntroSliderPages/SliderImageText.dart';
+
 class UpipageDealerUpiId extends StatefulWidget {
-  UpipageDealerUpiId({Key key, this.upiid, this.minamnt, this.maxamnt, this.amount, this.dealeruserid}) : super(key: key);
-  final String upiid,minamnt,maxamnt,amount,dealeruserid;
+  UpipageDealerUpiId(
+      {Key key,
+        this.upiid,
+        this.minamnt,
+        this.maxamnt,
+        this.amount,
+        this.dealeruserid})
+      : super(key: key);
+  final String upiid, minamnt, maxamnt, amount, dealeruserid;
   @override
   _UpipageDealerUpiIdState createState() => _UpipageDealerUpiIdState();
 }
 
 class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
-
   bool visible = false;
+  bool visible1 = false;
   double amount;
   List blocAppList = [];
   List bloclist = [];
   List blockApps = [];
   var uniqid;
   bool _validate = false;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status,_message;
+  String netname,
+      ipadd,
+      modelname,
+      androidid,
+      lat,
+      long,
+      city,
+      address,
+      postcode,
+      status,
+      _message;
+
   Position _currentPosition;
   String _currentAddress = "";
   var name = "testingupii";
+  int amnt = 10000;
+  TextEditingController amntt = TextEditingController();
 
-  String userupiid,paytmid,phonepeid,gpid,whstid,amazonid;
-  String apprno,responsecode,txnref,launcherror,appname,txnidd;
+  String userupiid, paytmid, phonepeid, gpid, whstid, amazonid;
+  String apprno, responsecode, txnref, launcherror, appname, txnidd;
 
   TextStyle header = TextStyle(
     fontSize: 18,
@@ -56,15 +83,28 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     fontWeight: FontWeight.w400,
     fontSize: 14,
   );
-
+  bool noappfound = false;
   List<ApplicationMeta> _apps;
 
-  Future<void> upiuserdetails() async {
+  applistcheck(){
+    if(_apps != null ){
+      setState(() {
+        noappfound = false;
+        visible1 = false;
+      });
+    }else {
+      setState(() {
+        visible1 = true;
 
+      });
+    }
+  }
+
+  Future<void> upiuserdetails() async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -79,54 +119,39 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
       var data = json.decode(response.body);
       var upilist = data["DealerUpi_List"];
 
-
-      for(int i=0; i < upilist.length;i++){
-
+      for (int i = 0; i < upilist.length; i++) {
         String upiids = upilist[i]["DealerVPATYPE"];
 
-        if(upiids == "1"){
-
+        if (upiids == "1") {
           setState(() {
-            paytmid  = upilist[i]["DealerVPAID"];
+            paytmid = upilist[i]["DealerVPAID"];
           });
-
-        }else if(upiids == "2"){
-
+        } else if (upiids == "2") {
           setState(() {
-            phonepeid  = upilist[i]["DealerVPAID"];
+            phonepeid = upilist[i]["DealerVPAID"];
           });
-
-        }else if(upiids == "3"){
-
+        } else if (upiids == "3") {
           setState(() {
-            gpid  = upilist[i]["DealerVPAID"];
+            gpid = upilist[i]["DealerVPAID"];
           });
-
-        }else if(upiids == "4"){
-
+        } else if (upiids == "4") {
           setState(() {
-            amazonid  = upilist[i]["DealerVPAID"];
+            amazonid = upilist[i]["DealerVPAID"];
           });
-
-        }else if(upiids == "5"){
-
+        } else if (upiids == "5") {
           setState(() {
-            whstid  = upilist[i]["DealerVPAID"];
+            whstid = upilist[i]["DealerVPAID"];
           });
-
         }
       }
-
-
     } else {
       throw Exception('Failed');
     }
   }
 
-  void upiservice() async{
-
+  void upiservice() async {
     var uuid = Uuid();
-    uniqid = uuid.v1().substring(0,16);
+    uniqid = uuid.v1().substring(0, 16);
 
     final prefs = await SharedPreferences.getInstance();
 
@@ -141,7 +166,8 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     netname = prefs.getString('conntype');
     ipadd = prefs.getString('ipaddress');
 
-    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city, postcode, netname, address,widget.dealeruserid);
+    upitransaction(uniqid, widget.amount, ipadd, lat, long, modelname, city,
+        postcode, netname, address, widget.dealeruserid);
   }
 
   @override
@@ -157,16 +183,28 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     getCurrentLocation();
   }
 
-  Future<void> upitxn(String trnsid, String amnt, String ipadd, String lat,String long,
-      String model, String city, String pin,String intype,String address,String dealerid3,var key, var iv) async {
+  Future<void> upitxn(
+      String trnsid,
+      String amnt,
+      String ipadd,
+      String lat,
+      String long,
+      String model,
+      String city,
+      String pin,
+      String intype,
+      String address,
+      String dealerid3,
+      var key,
+      var iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    try{
-
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Insert_TXN", {
-        "type":"retailer",
-        "refid":trnsid,
+    try {
+      var uri =
+      new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Insert_TXN", {
+        "type": "retailer",
+        "refid": trnsid,
         "amount": amnt,
         "Devicetoken": model,
         "ip": ipadd,
@@ -175,12 +213,11 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
         "ModelNo": model,
         "City": city,
         "PostalCode": pin,
-        "InternetTYPE":intype,
-        "Addresss":address,
-        "Dealerid":dealerid3,
-        "value1":key,
-        "value2":iv,
-
+        "InternetTYPE": intype,
+        "Addresss": address,
+        "Dealerid": dealerid3,
+        "value1": key,
+        "value2": iv,
       });
       final http.Response response = await http.get(
         uri,
@@ -189,10 +226,8 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
-        setState(() {
-
-        });
+      ).timeout(Duration(seconds: 15), onTimeout: () {
+        setState(() {});
       });
 
       print(response);
@@ -201,55 +236,421 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
         var data = json.decode(response.body);
         var status = data["Status"];
         var msz = data["Message"];
-
-        if(status == true){
-
+        if (status == true) {
           setState(() {
+            viewVisible1 = true;
             visible = true;
+            applistcheck();
           });
-
-
-        } else{
-
+        } else {
           final snackBar2 = SnackBar(
             backgroundColor: Colors.red[900],
-            content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+            content: Text(msz + " !!!",
+                style: TextStyle(color: Colors.yellowAccent),
+                textAlign: TextAlign.center),
           );
 
           ScaffoldMessenger.of(context).showSnackBar(snackBar2);
         }
-
-
-
       } else {
         throw Exception('Failed');
       }
-
-
-    }catch(e){
-
+    } catch (e) {
       print(e);
     }
-
   }
+  Future<void> trxn() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    double doubleValue = double.parse(widget.amount);
 
-  Future<void> updateresponse(String refid, String status, String bankrrn,String approveno,
-      String responseCode1,String txnref1, String launcherror1,String appname1) async {
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: doubleValue,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+      // TODO: add your exception logic here
+    }
+  }//100
+  Future<void> Hundred() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 100.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+      // TODO: add your exception logic here
+    }
+  }//100
+  Future<void> Twoh() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 200.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//200
+
+  Future<void> fiveh() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 500.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//500
+
+  Future<void> onethsnd() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 1000.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//1000
+
+  Future<void> ten() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 10.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//10
+  Future<void> twnty() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 20.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//20
+
+  Future<void> fifty() async {
+    final prefs = await SharedPreferences.getInstance();
+    var name1 = prefs.getString("name");
+    try {
+      final res = await EasyUpiPaymentPlatform.instance
+          .startPayment(EasyUpiPaymentModel(
+          transactionId: uniqid.toString(),
+          transactionRefId: uniqid.toString(),
+          //  payeeVpa: "vishalvanjarivk@ybl",
+          payeeVpa: widget.upiid.toString(),
+          payeeName: name1.toString(),
+          //  payeeVpa: "vishal@vpa",
+          amount: 50.0,
+          description: 'UPI Payment trns',
+          payeeMerchantCode: "121212"));
+      print(res);
+      String tid = res.transactionId;
+      String amnt = res.amount.toString();
+      String sts = res.responseCode.toString();
+      String trxref = res.transactionRefId.toString();
+      String aproveref = res.approvalRefNo.toString();
+      updateresponse(
+          uniqid, sts, tid, apprno, sts, aproveref, launcherror, amnt);
+
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.success,
+          title: "Response Code $sts\n"
+              "Amount : $amnt\n"
+              "\n TXN id :$tid "
+              "");
+
+      print(sts);
+    } catch (e) {
+      CoolAlert.show(
+          context: context, type: CoolAlertType.error, title: "Trnx Failed");
+
+      EasyUpiPaymentException(
+        type: EasyUpiPaymentExceptionType.cancelledException,
+      );
+      print(e);
+
+      // TODO: add your exception logic here
+
+    }
+  }//50
+
+  Future<void> updateresponse(
+      String refid,
+      String status,
+      String bankrrn,
+      String approveno,
+      String responseCode1,
+      String txnref1,
+      String launcherror1,
+      String appname1) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    try{
-
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Update_TXN", {
+    try {
+      var uri =
+      new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Update_TXN", {
         "refid": refid,
-        "status":status,
+        "status": status,
         "bankrrn": bankrrn,
-        "approvalrefno":approveno,
-        "responsecode":responseCode1,
-        "txnref":txnref1,
-        "launcherror":launcherror1,
-        "appname":appname1,
-
+        "approvalrefno": approveno,
+        "responsecode": responseCode1,
+        "txnref": txnref1,
+        "launcherror": launcherror1,
+        "appname": appname1,
       });
       final http.Response response = await http.get(
         uri,
@@ -258,13 +659,11 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
           'Authorization': 'Bearer $token',
         },
         // ignore: missing_return
-      ).timeout(Duration(seconds: 15), onTimeout: (){
-        setState(() {
-        });
+      ).timeout(Duration(seconds: 15), onTimeout: () {
+        setState(() {});
       });
 
       print(response);
-
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
         var msz = data["Message"];
@@ -275,26 +674,22 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
 
         final snackBar2 = SnackBar(
           backgroundColor: Colors.greenAccent,
-          content: Text(msz,style: TextStyle(color: Colors.black),textAlign: TextAlign.center),
+          content: Text(msz,
+              style: TextStyle(color: Colors.black),
+              textAlign: TextAlign.center),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar2);
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Dashboard()));
-
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => Dashboard()));
       } else {
         throw Exception('Failed');
       }
-
-
-    }catch(e){
-
+    } catch (e) {
       print(e);
     }
-
   }
 
   Future<void> _onTap(ApplicationMeta app) async {
-
-
     print(app.upiApplication.appName);
 
     appname = app.upiApplication.appName;
@@ -307,45 +702,51 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     final prefs = await SharedPreferences.getInstance();
     name = prefs.getString("name");
 
-    if(app.upiApplication.appName == "Paytm"){
-
+    if (app.upiApplication.appName == "Paytm") {
       setState(() {
         userupiid = paytmid;
       });
-
-    }else if(app.upiApplication.appName == "PhonePe"){
-
+    } else if (app.upiApplication.appName == "PhonePe") {
       setState(() {
         userupiid = phonepeid;
       });
-
-    }else if(app.upiApplication.appName == "Amazon Pay"){
-
+    } else if (app.upiApplication.appName == "Amazon Pay") {
       setState(() {
         userupiid = amazonid;
       });
-
-    }else if(app.upiApplication.appName == "Google Pay"){
-
+    } else if (app.upiApplication.appName == "Google Pay") {
       setState(() {
         userupiid = gpid;
       });
-
-    }else if(app.upiApplication.appName == "WhatsApp"){
-
+    } else if (app.upiApplication.appName == "WhatsApp") {
       setState(() {
         userupiid = whstid;
       });
-
-    }else{
-
+    } else {
       setState(() {
         userupiid = widget.upiid;
       });
-
     }
+/*
+       final res = await EasyUpiPaymentPlatform.instance.startPayment(
 
-    final response = await UpiPay.initiateTransaction(
+      EasyUpiPaymentModel(
+       transactionId:  "55522262",
+        transactionRefId: "66666+5",
+        payeeVpa:userupiid,
+        payeeName: "vishal",
+        amount: 10.0,
+        description: 'UPI Payment trns',
+        payeeMerchantCode: "121212"
+      ),
+    );*/
+    /*  CoolAlertSuccessDialog(
+      color: Colors.transparent,
+      title: "$res",
+    );*/
+    // print("EasyUpiPaymentPlatform$res");
+
+/*    final response = await UpiPay.initiateTransaction(
       amount:widget.amount,
       app: app.upiApplication,
       receiverName: name,
@@ -353,8 +754,9 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
       transactionRef: uniqid,
       transactionNote: 'UPI Payment trns',
       // merchantCode: '7372',
-    );
+    );*/
 
+/*
 
     String statuss = response.status.toString();
     txnidd = response.txnId.toString();
@@ -363,44 +765,40 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
     txnref = response.txnRef.toString();
     responsecode = response.responseCode.toString();
 
-
-    if(statuss == "UpiTransactionStatus.success"){
-
+    if (statuss == "UpiTransactionStatus.success") {
       setState(() {
         statuss = "Success";
       });
-
-    }else if(statuss == "UpiTransactionStatus.failure"){
-
+    } else if (statuss == "UpiTransactionStatus.failure") {
       setState(() {
         statuss = "Failed";
       });
+    }*/
 
-    }
-
-    if(apprno == "null"){
-
-      updateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
-
-    }else{
-
-      updateresponse(uniqid,statuss,txnidd,apprno,responsecode,txnref,launcherror,appname);
-
-    }
-
+/*    if (apprno == "null") {
+      updateresponse(uniqid, statuss, txnidd, apprno, responsecode, txnref,
+          launcherror, appname);
+    } else {
+      updateresponse(uniqid, statuss, txnidd, apprno, responsecode, txnref,
+          launcherror, appname);
+    }*/
   }
 
   showLoaderDialog(BuildContext context) {
     AlertDialog alert = AlertDialog(
       content: new Row(
         children: [
-          CircularProgressIndicator(color: SecondaryColor,),
+          CircularProgressIndicator(
+            color: SecondaryColor,
+          ),
           Container(
               margin: EdgeInsets.only(left: 10), child: Text("Please Wait...")),
-        ],),
+        ],
+      ),
     );
 
-    showDialog(barrierDismissible: false,
+    showDialog(
+      barrierDismissible: false,
       context: context,
       builder: (BuildContext context) {
         return alert;
@@ -411,23 +809,30 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
   @override
   Widget build(BuildContext context) {
     final snackBar = SnackBar(
-      content: Text('Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}  ',style: TextStyle(color: Colors.yellowAccent),),
+      content: Text(
+        'Amount Shold be between \u{20B9} ${widget.minamnt} To \u{20B9} ${widget.maxamnt}  ',
+        style: TextStyle(color: Colors.yellowAccent),
+      ),
     );
     return Material(
       child: AppBarWidget(
         title: CenterAppbarTitle(
           svgImage: 'assets/pngImages/BBPS.png',
-          topText:getTranslated(context, 'Selected Info'),
-          selectedItemName:getTranslated(context, 'UPI'),
+          topText: getTranslated(context, 'Selected Info'),
+          selectedItemName: getTranslated(context, 'UPI'),
         ),
         body: SingleChildScrollView(
           child: Column(
             children: <Widget>[
               Container(
-                padding: EdgeInsets.only(top: 15,bottom: 15,),
+                padding: EdgeInsets.only(
+                  top: 15,
+                  bottom: 15,
+                ),
                 decoration: BoxDecoration(
-                  color:PrimaryColor.withOpacity(0.9),),
-                child:Row(
+                  color: PrimaryColor.withOpacity(0.9),
+                ),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -444,15 +849,24 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
                                   color: TextColor,
                                 ),
                                 shape: BoxShape.circle,
-                                color: TextColor
+                                color: TextColor),
+                            child: Image.asset(
+                              'assets/pngImages/UPI.png',
+                              width: 60,
                             ),
-                            child: Image.asset('assets/pngImages/UPI.png',width: 60,),
                           ),
-                          SizedBox(height: 8,),
-                          Text(getTranslated(context, 'UPI'),style: TextStyle(color: TextColor,fontSize: 18,),)
+                          SizedBox(
+                            height: 8,
+                          ),
+                          Text(
+                            getTranslated(context, 'UPI'),
+                            style: TextStyle(
+                              color: TextColor,
+                              fontSize: 18,
+                            ),
+                          ),
                         ],
                       ),
-
                     ),
                   ],
                 ),
@@ -460,11 +874,26 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
               SizedBox(
                 height: 20,
               ),
+
+
+
               Visibility(
-                visible: visible,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: _androidApps(),
+                  visible: noappfound,
+                  child: Text("No Apps !")),
+              Visibility(
+                visible: visible1 ==true,
+                child: Column(
+                  children: [
+                    TextButton(onPressed: (){
+                      trxn();
+                    },
+                        style: ButtonStyle(
+                            backgroundColor:
+                            MaterialStateProperty.all(SecondaryColor)),child: Text("Payable Amount : ₹${widget.amount}",style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: TextColor),)),
+                  ],
                 ),
               )
             ],
@@ -473,7 +902,6 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
       ),
     );
   }
-
   GridView _appsGrid(List<ApplicationMeta> apps) {
     apps.sort((a, b) => a.upiApplication
         .getAppName()
@@ -486,83 +914,92 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
       crossAxisSpacing: 4,
       // childAspectRatio: 1.6,
       physics: NeverScrollableScrollPhysics(),
-      children: apps.map((it) => Material(
-        key: ObjectKey(it.upiApplication),
-        child: InkWell(
-          onTap:() async {
-            await _onTap(it);
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              it.iconImage(48),
-              Container(
-                margin: EdgeInsets.only(top: 4),
-                alignment: Alignment.center,
-                child: Text(
-                  it.upiApplication.getAppName(),
-                  textAlign: TextAlign.center,
+      children: apps
+          .map(
+            (it) => Material(
+          key: ObjectKey(it.upiApplication),
+          child: InkWell(
+            onTap: () async {
+              _onTap(it);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                it.iconImage(48),
+                Container(
+                  margin: EdgeInsets.only(top: 4),
+                  alignment: Alignment.center,
+                  child: Text(
+                    it.upiApplication.getAppName(),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       )
           .toList(),
     );
   }
 
-  void upitransaction(String trnsid, String amnt, String ipadd, String lat,String long,
-      String model, String city, String pin,String intype,String address,String dealerid1) async{
+  void upitransaction(
+      String trnsid,
+      String amnt,
+      String ipadd,
+      String lat,
+      String long,
+      String model,
+      String city,
+      String pin,
+      String intype,
+      String address,
+      String dealerid1) async {
+    if (lat == null) {
+      getloctation();
+    } else {
+      var uuid = Uuid();
+      var keyst = uuid.v1().substring(0, 16);
+      var ivstr = uuid.v4().substring(0, 16);
 
-   if(lat == null){
-     getloctation();
-   }else{
-     var uuid = Uuid();
-     var keyst = uuid.v1().substring(0,16);
-     var ivstr = uuid.v4().substring(0,16);
+      String keySTR = keyst.toString(); //16 byte
+      String ivSTR = ivstr.toString(); //16 byte
 
-     String keySTR = keyst.toString(); //16 byte
-     String ivSTR =  ivstr.toString(); //16 byte
+      String keyencoded = base64.encode(utf8.encode(keySTR));
+      String viencoded = base64.encode(utf8.encode(ivSTR));
 
-     String keyencoded = base64.encode(utf8.encode(keySTR));
-     String viencoded = base64.encode(utf8.encode(ivSTR));
+      final key = encrypt.Key.fromUtf8(keySTR);
+      final iv = encrypt.IV.fromUtf8(ivSTR);
 
+      final encrypter = encrypt.Encrypter(
+          encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
 
-     final key = encrypt.Key.fromUtf8(keySTR);
-     final iv = encrypt.IV.fromUtf8(ivSTR);
+      final encrypted1 = encrypter.encrypt(trnsid, iv: iv);
+      final encrypted2 = encrypter.encrypt(ipadd, iv: iv);
+      final encrypted4 = encrypter.encrypt(lat, iv: iv);
+      final encrypted5 = encrypter.encrypt(long, iv: iv);
+      final encrypted6 = encrypter.encrypt(model, iv: iv);
+      final encrypted7 = encrypter.encrypt(city, iv: iv);
+      final encrypted8 = encrypter.encrypt(pin, iv: iv);
+      final encrypted9 = encrypter.encrypt(intype, iv: iv);
+      final encrypted10 = encrypter.encrypt(address, iv: iv);
+      final encrypted11 = encrypter.encrypt(dealerid1, iv: iv);
 
-     final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
+      String trnstpee = encrypted1.base64;
+      String ipadde = encrypted2.base64;
+      String latt = encrypted4.base64;
+      String longg = encrypted5.base64;
+      String modell = encrypted6.base64;
+      String city1 = encrypted7.base64;
+      String pinn = encrypted8.base64;
+      String inttypee = encrypted9.base64;
+      String addrsss = encrypted10.base64;
+      String dealerid2 = encrypted11.base64;
 
-     final encrypted1 =encrypter.encrypt(trnsid, iv: iv);
-     final encrypted2 =encrypter.encrypt(ipadd, iv: iv);
-     final encrypted4 =encrypter.encrypt(lat, iv: iv);
-     final encrypted5 =encrypter.encrypt(long, iv: iv);
-     final encrypted6 =encrypter.encrypt(model, iv: iv);
-     final encrypted7 =encrypter.encrypt(city, iv: iv);
-     final encrypted8 =encrypter.encrypt(pin, iv: iv);
-     final encrypted9 =encrypter.encrypt(intype, iv: iv);
-     final encrypted10 =encrypter.encrypt(address, iv: iv);
-     final encrypted11 =encrypter.encrypt(dealerid1, iv: iv);
-
-
-     String trnstpee = encrypted1.base64;
-     String ipadde = encrypted2.base64;
-     String latt = encrypted4.base64;
-     String longg = encrypted5.base64;
-     String modell = encrypted6.base64;
-     String city1 = encrypted7.base64;
-     String pinn = encrypted8.base64;
-     String inttypee = encrypted9.base64;
-     String addrsss = encrypted10.base64;
-     String dealerid2 = encrypted11.base64;
-
-
-     upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee, addrsss,dealerid2, keyencoded, viencoded);
-   }
-
+      upitxn(trnstpee, amnt, ipadde, latt, longg, modell, city1, pinn, inttypee,
+          addrsss, dealerid2, keyencoded, viencoded);
+    }
   }
 
   Widget _androidApps() {
@@ -580,12 +1017,12 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
             ),
             if (_apps != null) _appsGrid(_apps.map((e) => e).toList()),
           ],
-        )
-    );
+        ));
   }
 
   getCurrentLocation() {
-    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium).then((Position position) {
+    Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.medium)
+        .then((Position position) {
       setState(() {
         _currentPosition = position;
       });
@@ -598,7 +1035,8 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
 
   _getAddressFromLatLng() async {
     try {
-      List<Placemark> p = await placemarkFromCoordinates(_currentPosition.latitude, _currentPosition.longitude);
+      List<Placemark> p = await placemarkFromCoordinates(
+          _currentPosition.latitude, _currentPosition.longitude);
 
       Placemark place = p[0];
 
@@ -609,7 +1047,6 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
         city = place.locality;
         postcode = place.postalCode;
       });
-
     } catch (e) {
       print(e);
     }
@@ -618,7 +1055,6 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
   static const platform = const MethodChannel('com.aasha/credoPay');
 
   Future<dynamic> getloctation() async {
-
     try {
       final result = await platform.invokeMethod('getlocation');
 
@@ -631,16 +1067,10 @@ class _UpipageDealerUpiIdState extends State<UpipageDealerUpiId> {
         address = result['4'].toString();
         postcode = result['5'].toString();
       });
-
       return upiservice();
-
-
     } on PlatformException catch (e) {
-
       print(e);
       return upiservice();
     }
-
   }
-
 }

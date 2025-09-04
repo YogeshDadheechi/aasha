@@ -1,13 +1,16 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
-import 'package:custom_switch/custom_switch.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 
 class DealerAddUpiIdPage extends StatefulWidget {
@@ -56,7 +59,7 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -116,8 +119,12 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
       }*/
 
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -127,7 +134,7 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/DealerSendOtp");
+    new Uri.http("api.ganeshpay.in", "/api/data/DealerSendOtp");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -182,7 +189,7 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/DealerAddVpaID",{
+    new Uri.http("api.ganeshpay.in", "/api/data/DealerAddVpaID",{
       "upiid" : upiName,
       "paymenttype" : upiType,
       "otp" : otp1,
@@ -258,7 +265,7 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/deleteSelefUpiSelf",{
+    new Uri.http("api.ganeshpay.in", "/api/data/deleteSelefUpiSelf",{
       "upiid":delete,
 
     });
@@ -329,7 +336,7 @@ class _DealerAddUpiIdPageState extends State<DealerAddUpiIdPage> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/DealerActiveUpiSelf",{
+    new Uri.http("api.ganeshpay.in", "/api/data/DealerActiveUpiSelf",{
       "upiid":active,
 
     });

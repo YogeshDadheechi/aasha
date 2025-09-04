@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -36,7 +37,7 @@ class _PasswordChangeState extends State<PasswordChange> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/Account/ChangePassword");
+    var url = new Uri.http("api.ganeshpay.in", "/api/Account/ChangePassword");
     Map map = {
       "OldPassword":old1,
       "NewPassword":new1,
@@ -83,8 +84,20 @@ class _PasswordChangeState extends State<PasswordChange> {
           }
       );
 
+    } else if(response.statusCode==406){
+      CoolAlert.show(
+        backgroundColor: PrimaryColor.withOpacity(0.6),
+        context: context,
+        title: "Inocorrect Password",
+        type: CoolAlertType.error,
+        text: 'Existing password is incorrect\n'
+            'please enter correct password',
+        confirmBtnText: 'OK',
+        confirmBtnColor: Colors.red,
 
-    } else {
+      );
+
+    }else {
       _isloading = false;
 
       CoolAlert.show(

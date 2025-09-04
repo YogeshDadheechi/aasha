@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -261,7 +262,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
 
 
@@ -637,7 +638,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
 
 
@@ -1011,7 +1012,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
 
 

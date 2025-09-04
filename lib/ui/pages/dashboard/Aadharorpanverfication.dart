@@ -1,3 +1,5 @@
+//@dart = 2.9
+
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -41,7 +43,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AadharVerificationOtpSent",{
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AadharVerificationOtpSent",{
       "aadhar":aadharnumer.text
     });
     final http.Response response = await http.get(
@@ -90,7 +92,11 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -101,7 +107,7 @@ class _aadhrpanverifyState extends State<aadhrpanverify> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AadharVerificationOtpVerify",{
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AadharVerificationOtpVerify",{
       "client_id":clientid,
       "otp":otp,
       "txnid":txnid,

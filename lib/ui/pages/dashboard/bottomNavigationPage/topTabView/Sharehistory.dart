@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs
-
+//@dart=2.9
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -55,7 +55,7 @@ class _PrintdataState extends State<Printdata> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url =  Uri.http("api.vastwebindia.com", "Common/api/data/HideShowrechargeSlip");
+    var url =  Uri.http("api.ganeshpay.in", "Common/api/data/HideShowrechargeSlip");
     final Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -158,14 +158,13 @@ class _PrintdataState extends State<Printdata> {
         build: (context) {
           return pw.Column(
             children: [
-
               pw.SizedBox(
                 height: 100,
                 width: 100,
                 child: pw.Image(img),
               ),
 
-              pw.Text("Aasha Digital India",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
+              pw.Text("Ganesh Pay",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 18,fontStyle: pw.FontStyle.italic)),
 
               pw.SizedBox(
                   height: 10
@@ -331,7 +330,7 @@ class _PrintdataState extends State<Printdata> {
                           child:  pw.Row(
                               mainAxisAlignment: pw.MainAxisAlignment.center,
                               children: [
-                                pw.Text("Retail Partner Information  : ",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
+                                pw.Text("Retail Partner Information  :",style: pw.TextStyle(fontWeight: pw.FontWeight.bold,fontSize: 20)),
                               ]
                           ),
                         ),

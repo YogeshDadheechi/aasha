@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -156,7 +157,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image:masterDpPicture== "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png",): NetworkImage(
-                                            "https://test.vastwebindia.com/" + masterDpPicture,scale: 1),
+                                            "https://www.ganeshpay.in/" + masterDpPicture,scale: 1),
                                       ),
                                     ),
 
@@ -179,7 +180,7 @@ class _MyDrawerMasterState extends State<MyDrawerMaster> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Digital India",
+                                              "Ganesh Pay",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,

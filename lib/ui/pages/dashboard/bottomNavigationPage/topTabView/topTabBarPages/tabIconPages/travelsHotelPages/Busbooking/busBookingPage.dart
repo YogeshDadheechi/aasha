@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -184,7 +185,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                           children: [
                             TextFormField(
                               buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                              keyboardType: TextInputType.number,
+                              //keyboardType: TextInputType.text,
                               controller: fromcont,
                               decoration: InputDecoration(
                                 focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),
@@ -206,7 +207,7 @@ class _BusBookingState extends State<BusBooking>with SingleTickerProviderStateMi
                             SizedBox(height: 15,),
                             TextFormField(
                               buildCounter: (BuildContext context, {int currentLength, int maxLength, bool isFocused}) => null,
-                              keyboardType: TextInputType.number,
+                             // keyboardType: TextInputType.number,
                               controller: tocont,
                               decoration: InputDecoration(
                                 focusedBorder: OutlineInputBorder(borderSide: BorderSide(width: 1,color: PrimaryColor)),

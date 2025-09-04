@@ -6,14 +6,14 @@ import 'dart:convert';
 
 var status;
 var data;
-String images1 = "https://www.aashadigitalindia.co.in//Retailer_image//6588f74a-f633-4c90-a14d-ae282fe04242.jpg";
+String images1 = "https://www.ganeshpay.in//Retailer_image//6588f74a-f633-4c90-a14d-ae282fe04242.jpg";
 String images2 = "https://cdn.pixabay.com/photo/2019/02/15/11/04/book-3998252_960_720.jpg";
 
 Future<void> imageslider() async {
 
 
   String token = "";
-  var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/appdataslider");
+  var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/appdataslider");
   final http.Response response = await http.get(
     url,
     headers: {

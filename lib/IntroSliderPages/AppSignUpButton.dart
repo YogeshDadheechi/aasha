@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/material.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/login/join.dart';
@@ -9,7 +10,7 @@ class TextButtons extends StatelessWidget {
   final VoidCallback onPressed;
   final TextStyle textButtonStyle;
   const TextButtons({
-    Key key, this.textButtonText, this.buttonText, this.textButtonStyle, this.onPressed,
+     Key key,  this.textButtonText, this.buttonText, this.textButtonStyle,  this.onPressed,
   }) : super(key: key);
 
   @override

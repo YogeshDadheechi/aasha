@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -23,10 +24,12 @@ import 'dart:ui' as ui;
 
 import 'package:share/share.dart';
 
+import '../../../../../../../../../CommanWidget/qr.dart';
+
 
 class Upiresponse extends StatefulWidget {
-  final String bankname,accnum,ifsc,date,status,bankrrn,mode,amount,sservicefee,name;
-  const Upiresponse({Key key, this.bankname, this.accnum, this.ifsc, this.date, this.status, this.bankrrn, this.mode, this.amount, this.sservicefee, this.name}) : super(key: key);
+  final String bankname,accnum,ifsc,date,status,bankrrn,mode,amount,sservicefee,name,qrupi;
+  const Upiresponse({Key key, this.bankname, this.accnum, this.ifsc, this.date, this.status, this.bankrrn, this.mode, this.amount, this.sservicefee, this.name, this.qrupi}) : super(key: key);
 
   @override
   _UpiresponseState createState() => _UpiresponseState();
@@ -134,8 +137,7 @@ class _UpiresponseState extends State<Upiresponse> {
                                             textAlign: TextAlign.right,
                                             style: TextStyle(
                                                 fontSize: 16,
-                                                fontWeight: FontWeight.bold,
-                                                letterSpacing: 1,
+                                                fontWeight: FontWeight.bold,letterSpacing: 1,
                                                 color: PrimaryColor
                                             ),
                                             overflow: TextOverflow.ellipsis,
@@ -318,11 +320,14 @@ class _UpiresponseState extends State<Upiresponse> {
                                     Navigator.pushReplacement(
                                       context, MaterialPageRoute(builder: (context) => walletsenderlist()),);
 
-                                  }else{
+                                  }else if(widget.qrupi=="Scan QR Coder"){
 
                                     Navigator.pushReplacement(
-                                      context, MaterialPageRoute(builder: (context) => Upisenderlist()),);
+                                      context, MaterialPageRoute(builder: (context) => qrPage()),);
 
+                                  }else{
+                                    Navigator.pushReplacement(
+                                      context, MaterialPageRoute(builder: (context) => Upisenderlist()),);
                                   }
                                 },
                                 child: Text(getTranslated(context, 'Pay Again'),style: TextStyle(color: TextColor,fontSize: 14),),

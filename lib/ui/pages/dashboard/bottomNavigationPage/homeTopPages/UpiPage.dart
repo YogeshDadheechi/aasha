@@ -1,19 +1,15 @@
+//@dart =2.9
 import 'dart:convert';
 import 'dart:math';
 import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:myapp/CommanWidget/buttons.dart';
-import 'package:myapp/CommanWidget/dialogBox.dart';
-import 'package:myapp/CommanWidget/inputTextField.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
-import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/BroadbandPage.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/locations/IpHelper.dart';
@@ -68,7 +64,7 @@ class _UpimainpageState extends State<Upimainpage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Status");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Status");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -169,7 +165,7 @@ class _UpimainpageState extends State<Upimainpage> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Insert_TXN", {
+      var uri = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Insert_TXN", {
         "type":"retailer",
         "refid":trnsid,
         "amount": amnt,
@@ -244,7 +240,7 @@ class _UpimainpageState extends State<Upimainpage> {
 
     try{
 
-      var uri = new Uri.http("api.vastwebindia.com", "/UPI/api/data/UPI_Update_TXN", {
+      var uri = new Uri.http("api.ganeshpay.in", "/UPI/api/data/UPI_Update_TXN", {
         "refid": refid,
         "status":status,
         "bankrrn": bankrrn,
@@ -739,6 +735,7 @@ class _UpimainpageState extends State<Upimainpage> {
       print(e);
       return upiservice();
     }
+
 
   }
 

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:device_info/device_info.dart';
@@ -50,7 +51,7 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ApiPassword");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ApiPassword");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -74,8 +75,12 @@ class _CheckbalancePageState extends State<CheckbalancePage> {
       });
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

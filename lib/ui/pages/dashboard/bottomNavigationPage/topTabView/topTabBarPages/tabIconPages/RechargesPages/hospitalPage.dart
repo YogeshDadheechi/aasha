@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import 'dthRechargePage.dart';
 
 class HospitalPage extends StatefulWidget {
@@ -69,13 +71,13 @@ class HospitalPagestate extends State<HospitalPage> {
   String accnumhint = "Agency Code";
   String accnumhint2 = "Agency Code";
   String hospitaloptcode,duedate,rechargeamnt,customerstatus,balance;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid,imei, lat, long, city, address, postcode,status;
 
   Future<void> operatorlist(String name) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -95,8 +97,12 @@ class HospitalPagestate extends State<HospitalPage> {
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -113,7 +119,7 @@ class HospitalPagestate extends State<HospitalPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -124,7 +130,7 @@ class HospitalPagestate extends State<HospitalPage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -193,9 +199,13 @@ class HospitalPagestate extends State<HospitalPage> {
 
 
 
-      } else {
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -213,7 +223,7 @@ class HospitalPagestate extends State<HospitalPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -293,7 +303,7 @@ class HospitalPagestate extends State<HospitalPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -987,6 +997,8 @@ class HospitalPagestate extends State<HospitalPage> {
 
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;
+                        imei = androidDeviceInfo.androidId;
+
 
                         lat = prefs.getString('lat2');
                         long = prefs.getString('long2');

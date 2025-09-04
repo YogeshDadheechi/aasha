@@ -32,9 +32,12 @@ class alertdialog extends StatelessWidget {
                   SizedBox(
                     height: 20,
                   ),
-                  RaisedButton(
-                    color: Colors.deepOrangeAccent,
-                    textColor: Colors.black,
+                  OutlinedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(Colors.deepOrangeAccent)
+                    ),
+                 //   color: Colors.deepOrangeAccent,
+                  //  textColor: Colors.black,
                     onPressed: () {
                       Navigator.of(context).pop();
                     },

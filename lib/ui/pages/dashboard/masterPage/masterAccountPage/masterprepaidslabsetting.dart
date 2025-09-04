@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:http/http.dart' as http;
+
+import '../../../login/login.dart';
 
 class MasterPrepaidSlabSetting extends StatefulWidget {
   const MasterPrepaidSlabSetting({Key key}) : super(key: key);
@@ -39,7 +42,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     var a = await storage.read(key: "accessToken");
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_common_commision");
+    new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_common_commision");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -63,7 +66,11 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
         optlistitem;
       });
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -167,7 +174,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
 
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_common_commision_update");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_common_commision_update");
 
     Map map = {
       "common": dataitem,
@@ -198,9 +205,12 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
         });
 
 
-      } else {
-
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
@@ -215,7 +225,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":"null",
       "ddlUserId":"null",
@@ -251,9 +261,12 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
         });
 
 
-      } else {
-
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        throw Exception('Failed to load themes');
       }
 
 
@@ -268,7 +281,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":dealerid,
       "ddlUserId":"null",
@@ -323,7 +336,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     var role = await storage.read(key: "role");
     //var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":"null",
       "ddlUserId":"null",
@@ -384,7 +397,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
     var role = await storage.read(key: "role");
     //var userid = await storage.read(key: "userId");
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/Prepaid_dth_user_commision_update",{
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/Prepaid_dth_user_commision_update",{
       "role":"Dealer",
       "userid":userid,
       "ddlUserId":"null",
@@ -448,7 +461,7 @@ class _MasterPrepaidSlabSettingState extends State<MasterPrepaidSlabSetting> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/master/distibutorlist", {
+    new Uri.http("api.ganeshpay.in", "/api/master/distibutorlist", {
       "masterid" :master,
 
     });

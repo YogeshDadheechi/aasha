@@ -1,4 +1,6 @@
+//@dart =2.9
 import 'dart:convert';
+import 'dart:core';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -44,7 +46,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -143,7 +145,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Wallet_ALL_Charges_Show");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/Wallet_ALL_Charges_Show");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -237,7 +239,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/UPI/api/data/PayBYUPICHECKSTATUS");
+    var url = new Uri.http("api.ganeshpay.in", "/UPI/api/data/PayBYUPICHECKSTATUS");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -286,7 +288,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
     var token = await storage.read(key: "accessToken");
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/GetFinalChargeAmountWallet_ALL_Charges_Show", {
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/GetFinalChargeAmountWallet_ALL_Charges_Show", {
       "amount": ammount2,
     });
     final http.Response response = await http.get(
@@ -493,7 +495,7 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
 
 
                       },
-                      color: SecondaryColor,
+                      color: IconBackgroundSecondaryColor,
                       style: TextStyle(color: TextColor),
                     )
                 ),
@@ -773,7 +775,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -840,7 +842,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {

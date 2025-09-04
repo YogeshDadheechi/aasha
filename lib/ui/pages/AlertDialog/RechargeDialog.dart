@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
@@ -45,18 +46,22 @@ class Rechargedialog extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      RaisedButton(
-                        color: Colors.deepOrangeAccent,
-                        textColor: Colors.black,
+                      OutlinedButton(style: ButtonStyle(
+                        backgroundColor: MaterialStateProperty.all(Colors.black)
+                      ),
+
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
                         child: Text(getTranslated(context, 'Cancle')
                         ),
                       ),
-                      RaisedButton(
-                        color: Colors.deepOrangeAccent,
-                        textColor: Colors.black,
+                      OutlinedButton(
+                        style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all(Colors.black)
+                        ),
+                       /* color: Colors.deepOrangeAccent,
+                        textColor: Colors.black,*/
                         onPressed: () {
                           Navigator.of(context).pop();
                         },

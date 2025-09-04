@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 public class CaptureAePsModels {
     String merchantTransactionId, languageCode, latitude,  longitude;

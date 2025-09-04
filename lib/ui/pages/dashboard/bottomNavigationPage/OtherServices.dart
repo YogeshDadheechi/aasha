@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class _OtherServicesState extends State<OtherServices> {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.upcoming_rounded,size: 150,),
+            Icon(Icons.upcoming_rounded,size: 150, color: SecondaryColor),
             SizedBox(
               height: 10,
             ),

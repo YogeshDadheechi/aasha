@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -17,6 +18,7 @@ import 'package:progress_indicators/progress_indicators.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../login/login.dart';
 import '../../../../../dashboard.dart';
 import 'dthRechargePage.dart';
 import 'package:http/http.dart' as http;
@@ -60,7 +62,7 @@ class _LandLinePageState extends State<LandLinePage> {
 
   String firsttexthint = "Number";
   String accnumhint = "Account Number";
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode,status;
+  String netname, ipadd, modelname, androidid, lat,imei, long, city, address, postcode,status;
 
   final TextEditingController landconsumernumber = TextEditingController();
   final TextEditingController landamount = TextEditingController();
@@ -71,7 +73,7 @@ class _LandLinePageState extends State<LandLinePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -91,8 +93,12 @@ class _LandLinePageState extends State<LandLinePage> {
       setState(() {
         landoperatorlist = datalist;
       });
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -103,7 +109,7 @@ class _LandLinePageState extends State<LandLinePage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -114,7 +120,7 @@ class _LandLinePageState extends State<LandLinePage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -207,9 +213,13 @@ class _LandLinePageState extends State<LandLinePage> {
 
 
 
-      } else {
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -227,7 +237,7 @@ class _LandLinePageState extends State<LandLinePage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": "",
@@ -289,10 +299,12 @@ class _LandLinePageState extends State<LandLinePage> {
 
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -300,7 +312,7 @@ class _LandLinePageState extends State<LandLinePage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -749,6 +761,8 @@ class _LandLinePageState extends State<LandLinePage> {
 
                       modelname = androidDeviceInfo.model;
                       androidid = androidDeviceInfo.androidId;
+                      imei = androidDeviceInfo.androidId;
+
 
                       lat = prefs.getString('lat2');
                       long = prefs.getString('long2');

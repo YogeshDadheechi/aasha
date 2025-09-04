@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -8,6 +9,7 @@ import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/Sharematmhistory.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 
 
@@ -169,7 +171,7 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/MIcroAtmReport", {
+      new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/MIcroAtmReport", {
         "ddl_status": status,
         "txt_frm_date": fromdate,
         "txt_to_date": todate
@@ -230,9 +232,13 @@ class _MATMhistorypageState extends State<MATMhistorypage> {
         });
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 

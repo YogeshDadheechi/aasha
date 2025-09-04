@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:flutter/cupertino.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
+import 'package:myapp/ui/pages/login/login.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart' as http;
 
@@ -161,7 +163,7 @@ class _PancardHistoryState extends State<PancardHistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/PAN/api/PAN/TokenPurchaseReport", {
+      new Uri.http("api.ganeshpay.in", "/PAN/api/PAN/TokenPurchaseReport", {
         "pageindex": pgrind,
         "pagesize": "500",
         "ddl_status": status,
@@ -226,9 +228,13 @@ class _PancardHistoryState extends State<PancardHistory> {
         });
 
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 

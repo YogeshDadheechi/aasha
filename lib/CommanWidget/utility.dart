@@ -39,7 +39,7 @@ class Utility extends StatelessWidget {
                     Card(
                       child: Expanded(
                         // ignore: deprecated_member_use
-                        child: FlatButton(
+                        child: TextButton(
                           onPressed: (){
 
                           },

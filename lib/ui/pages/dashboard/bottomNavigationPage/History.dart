@@ -1,3 +1,5 @@
+import 'package:carousel_pro/carousel_pro.dart';
+import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
@@ -19,8 +21,10 @@ import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/History
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/PancardHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Possreport.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/Rechargehistorypage.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/pancardnew.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/HistoryPage/walletUnloadHistory.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/accountPages/manageAccount.dart';
+import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/financialServicesPages/Pancard/PancardPage.dart';
 import 'package:myapp/ui/pages/dashboard/comingSoonPage.dart';
 
 import 'homeTopPages/paymentOptions.dart';
@@ -29,6 +33,8 @@ class History extends StatefulWidget {
   @override
   _HistoryState createState() => _HistoryState();
 }
+
+
 
 bool check = true;
 bool check1 = false;
@@ -44,10 +50,51 @@ bool check10 = false;
 bool check11 = false;
 bool check12 = false;
 bool check13 = false;
+bool check14 = false;
 
 class _HistoryState extends State<History> {
+  bool  desert=false;
   @override
   Widget build(BuildContext context) {
+
+
+    /*   demir(){
+      return Container(
+        height: 50,
+        width: 50,
+        decoration: BoxDecoration(
+
+        ),
+
+        child: Column(
+          children: [
+            Container(
+
+            ),
+            Row(
+              children: [
+                TextButton(onPressed: (){
+
+                }, child: child),
+
+              ],
+            )
+
+          ],
+        ),
+
+
+
+
+
+      );
+
+
+
+
+    }*/
+
+
     void onTap() {
       setState(() {
         check = true;
@@ -64,6 +111,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -83,6 +131,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -102,6 +151,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -121,6 +171,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -140,6 +191,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -159,6 +211,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -178,6 +231,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -197,6 +251,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -216,6 +271,7 @@ class _HistoryState extends State<History> {
         check11 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -235,6 +291,7 @@ class _HistoryState extends State<History> {
         check1 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -254,6 +311,7 @@ class _HistoryState extends State<History> {
         check1 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
 
@@ -273,6 +331,7 @@ class _HistoryState extends State<History> {
         check1 = false;
         check12 = false;
         check13 = false;
+        check14 = false;
       });
     }
     void onTap12() async {
@@ -291,6 +350,7 @@ class _HistoryState extends State<History> {
         check1 = false;
         check12 = true;
         check13 = false;
+        check14 = false;
       });
     }
     void onTap13() async {
@@ -309,6 +369,26 @@ class _HistoryState extends State<History> {
         check1 = false;
         check12 = false;
         check13 = true;
+        check14 = false;
+      });
+    }
+    void onTap14() async {
+      setState(() {
+        check9 = false;
+        check10 = false;
+        check11 = false;
+        check8 = false;
+        check = false;
+        check2 = false;
+        check3 = false;
+        check4 = false;
+        check5 = false;
+        check6 = false;
+        check7 = false;
+        check1 = false;
+        check12 = false;
+        check14 = true;
+        check13 = false;
       });
     }
 
@@ -527,7 +607,10 @@ class _HistoryState extends State<History> {
                               width: 60,
                               child: PaymentsButtons(
                                   onPressed: () {
-                                    onTap5();
+
+                                    showDialog(context: context, builder: (_) => ImageDialog5());
+
+
                                   },
                                   color1: check5
                                       ? TextColor
@@ -961,6 +1044,7 @@ class _HistoryState extends State<History> {
                   check10? Navigator.push(context, MaterialPageRoute(builder: (_) => Possreport())):
                   check11? Navigator.push(context, MaterialPageRoute(builder: (_) => WalletUnloadReport())):
                   check12? Navigator.push(context, MaterialPageRoute(builder: (_) => FinoReportPage())):
+                  check14? Navigator.push(context, MaterialPageRoute(builder: (_) => NewPancard())):
                   check13? Navigator.push(context, MaterialPageRoute(builder: (_) => ComingSoon())):
                   Navigator.push(
                       context,
@@ -972,6 +1056,73 @@ class _HistoryState extends State<History> {
                 color: SecondaryColor,
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+}
+
+
+class ImageDialog5 extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      backgroundColor: Colors.white,
+      child: Container(
+        // margin: EdgeInsets.only(left: 10,right: 10),
+        width: 300,
+        height: 190,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: double.infinity,
+              height: 100,
+              color: Colors.black,
+              child: Center(child: Text("Select Your Pancard Hitory",style: TextStyle (color:Colors.white,fontSize: 20),)),
+
+            ),
+            SizedBox(height: 20,),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Container(
+                  alignment: Alignment.bottomRight,
+                  child: SizedBox(
+                    width: 130,
+                    child: RaisedButton(
+                      elevation: 0,
+                      color: SecondaryColor,
+                      onPressed: (){
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) => PancardHistory(), ));
+
+                      },
+                      child: Text("Old"),
+                    ),
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.bottomRight,
+                  child: SizedBox(
+                    width: 130,
+                    child: RaisedButton(
+                      elevation: 0,
+                      color: SecondaryColor,
+                      onPressed: (){
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) =>  NewPancard(), ));
+                      },
+                      child: Text("NEW"),
+                    ),
+                  ),
+                ),
+              ],
+            )
           ],
         ),
       ),

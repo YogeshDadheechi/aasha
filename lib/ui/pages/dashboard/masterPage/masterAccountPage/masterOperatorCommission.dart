@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:http/http.dart'as http;
 import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 
+import '../../../login/login.dart';
 import '../../dashboard.dart';
 import 'masterprepaidslabsetting.dart';
 
@@ -43,7 +45,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/MasterOpertorByCommission",{
+    new Uri.http("api.ganeshpay.in", "/api/data/MasterOpertorByCommission",{
       "ddltype":operator,
 
     });
@@ -101,7 +103,11 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -112,7 +118,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/allow_commission");
+    new Uri.http("api.ganeshpay.in", "/api/data/allow_commission");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -130,7 +136,11 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -141,7 +151,7 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/MasterOpertorByCommission",{
+    new Uri.http("api.ganeshpay.in", "/api/data/MasterOpertorByCommission",{
       "ddltype":"Header",
 
     });
@@ -164,7 +174,11 @@ class _MasterOperatorCommissionState extends State<MasterOperatorCommission> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

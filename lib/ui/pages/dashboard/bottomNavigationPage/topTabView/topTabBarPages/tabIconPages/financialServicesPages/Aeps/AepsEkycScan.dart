@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -21,6 +22,7 @@ import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
@@ -244,7 +246,7 @@ class _AepsekycscanState extends State<Aepsekycscan> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/EkycVerifyFinger");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/EkycVerifyFinger");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -326,12 +328,15 @@ class _AepsekycscanState extends State<Aepsekycscan> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 

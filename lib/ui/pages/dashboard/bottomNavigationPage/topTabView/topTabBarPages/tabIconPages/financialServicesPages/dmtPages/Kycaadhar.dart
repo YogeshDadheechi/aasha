@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -45,7 +46,7 @@ class _AadharkycState extends State<Aadharkyc> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -85,10 +86,12 @@ class _AadharkycState extends State<Aadharkyc> {
       }
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -97,7 +100,7 @@ class _AadharkycState extends State<Aadharkyc> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/aadharsendotp",{
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/aadharsendotp",{
       "aadhar":aadharnumer.text,
       "senderno":widget.sendernum,
     });
@@ -144,7 +147,11 @@ class _AadharkycState extends State<Aadharkyc> {
 
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -155,7 +162,7 @@ class _AadharkycState extends State<Aadharkyc> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Money/api/Money/Verifyotpaadhar",{
+    var url = new Uri.http("api.ganeshpay.in", "/Money/api/Money/Verifyotpaadhar",{
       "client_id":clientid,
       "otp":otp,
       "aadhar":aadharnumer.text,
@@ -214,7 +221,11 @@ class _AadharkycState extends State<Aadharkyc> {
       }
 
 
-    } else {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 

@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/cupertino.dart';
@@ -144,7 +145,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dealer_profile", {
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/dealer_profile", {
       "dlmid": dealerid,
     });
     final http.Response response = await http.get(
@@ -270,7 +271,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = a;
 
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/data/UpdateDealerProfile");
+    new Uri.http("api.ganeshpay.in", "/api/data/UpdateDealerProfile");
 
     Map map = {
       "Name": name3,
@@ -499,7 +500,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = "";
 
     var url =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -525,7 +526,7 @@ class _DealerProfileState extends State<DealerProfile> {
     String token = "";
 
     var url1 =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/districtList", {
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/districtList", {
       "stateid": code,
     });
     final http.Response response = await http.get(
@@ -555,7 +556,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url = new Uri.https(
-        "test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+        "www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "AadharcardFront": front,
       "AadharcardBack": back,
@@ -619,7 +620,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url = new Uri.https(
-        "test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+        "www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "PancardFront": pan1,
       "txtretailerid": id,
@@ -682,7 +683,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url = new Uri.https(
-        "test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+        "www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "Registrationcertificatepath": pan1,
       "txtretailerid": id,
@@ -745,7 +746,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url = new Uri.https(
-        "test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+        "www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "ShopeWithSelfie": selfie,
       "txtretailerid": id,
@@ -807,7 +808,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url = new Uri.https(
-        "test.vastwebindia.com", "/api/user/UploadDocumentsImages");
+        "www.ganeshpay.in", "/api/user/UploadDocumentsImages");
     Map map = {
       "Serviceaggreementpath": pan1,
       "txtretailerid": id,
@@ -870,7 +871,7 @@ class _DealerProfileState extends State<DealerProfile> {
 
     String token = a;
     var url =
-    new Uri.https("test.vastwebindia.com", "/api/user/UploadUserImages");
+    new Uri.https("www.ganeshpay.in", "/api/user/UploadUserImages");
     Map map = {
       "ProfileImagess": image,
       "txtretailerid": id,
@@ -1202,7 +1203,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 height: 170,
                                 fit: BoxFit.fill,
                                 image: NetworkImage(
-                                    "https://test.vastwebindia.com/" +
+                                    "https://www.ganeshpay.in/" +
                                         checkAadharFrontPath1),
                               ),
                             ),
@@ -1241,7 +1242,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                 height: 170,
                                 fit: BoxFit.fill,
                                 image: NetworkImage(
-                                    "https://test.vastwebindia.com/" +
+                                    "https://www.ganeshpay.in/" +
                                         checkAadharbackpath1),
                               ),
                             ),
@@ -1531,7 +1532,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "https://test.vastwebindia.com/" +
+                            "https://www.ganeshpay.in/" +
                                 checkPanPath1),
                       )
                           : viewType == getTranslated(context, 'Selfie View')
@@ -1540,7 +1541,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "https://test.vastwebindia.com/" +
+                            "https://www.ganeshpay.in/" +
                                 checkSelfieShop1),
                       )
                           : viewType == getTranslated(context, 'View Gst pic')
@@ -1549,7 +1550,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "https://test.vastwebindia.com/" +
+                            "https://www.ganeshpay.in/" +
                                 checkRegisterPath1),
                       )
                           : viewType == getTranslated(context, 'View Service Agreement')
@@ -1558,7 +1559,7 @@ class _DealerProfileState extends State<DealerProfile> {
                         height: 200,
                         fit: BoxFit.fill,
                         image: NetworkImage(
-                            "https://test.vastwebindia.com/" +
+                            "https://www.ganeshpay.in/" +
                                 checkServiceAgrementPath1),
                       )
                           : Image(
@@ -2221,7 +2222,7 @@ class _DealerProfileState extends State<DealerProfile> {
                                               height: 80,
                                               width: 80,
                                               fit: BoxFit.cover,
-                                              image: NetworkImage("https://test.vastwebindia.com/" + retailerPhoto1),
+                                              image: NetworkImage("https://www.ganeshpay.in/" + retailerPhoto1),
                                             ),
                                           ),
                                           Positioned(

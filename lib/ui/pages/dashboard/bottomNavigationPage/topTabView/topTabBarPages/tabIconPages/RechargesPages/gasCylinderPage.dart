@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:motion_toast/motion_toast.dart';
 import 'package:myapp/CommanWidget/buttons.dart';
 import 'package:myapp/CommanWidget/dialogBox.dart';
 import 'package:myapp/CommanWidget/inputTextField.dart';
@@ -20,6 +22,8 @@ import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../login/login.dart';
+import 'bharat gas.dart';
 import 'dthRechargePage.dart';
 
 class GasCylinderPage extends StatefulWidget {
@@ -35,10 +39,16 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
   get operatorlisr => null;
 
   bool landtextButton = false;
+  bool agncyvisi = false;
+  bool slctgasAg= false;
+
+  bool distrib = false;
   bool landtextButton2 = false;
   bool btndisable = false;
   bool connectionerror = false;
-
+  bool  mobilevalid= true;
+  bool movalid11 =false;
+  bool agencycodebox = false;
   bool textButton1 = false;
 
   bool gascustominfolay1 = false;
@@ -68,14 +78,17 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
   String firsttexthint = "Consumer No";
   String agencyhint = "Select your gas Agency";
   String accnumhint = "Agency code";
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String netname, ipadd, modelname, androidid, lat, imei, long, city, address, postcode;
   String districtname,state;
 
   final TextEditingController gasconsumernumber = TextEditingController();
   final TextEditingController gasamount = TextEditingController();
   final TextEditingController agencycode = TextEditingController();
+  final TextEditingController mobile = TextEditingController();
 
-  var keytyp,keytyp2;
+
+  var keytyp,
+      keytyp2;
   String key1,key2;
 
 
@@ -83,7 +96,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
     final http.Response response = await http.get(
@@ -113,20 +126,19 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     var token = await storage.read(key: "accessToken");
 
     try{
-
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
         "amn": amnt,
         "pc": agencycode.text,
-        "bu": "",
+        "bu": mobile.text,
         "acno": "",
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -221,9 +233,13 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
 
 
-      } else {
-        _isloading = false;
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        _isloading=false;
+        throw Exception('Failed to load themes');
       }
 
 
@@ -241,7 +257,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -311,9 +327,11 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
 
 
-    } else {
-
-
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load data from internet');
     }
   }
@@ -326,7 +344,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     final storage = new FlutterSecureStorage();
     String token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/StatelistBindapi");
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/StatelistBindapi");
     final http.Response response = await http.post(
       url,
 
@@ -346,8 +364,12 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
         statesList = data;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -359,7 +381,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     final storage = new FlutterSecureStorage();
     String token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/distlistbystateBindapi", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/distlistbystateBindapi", {
       "statename": name,
     });
     final http.Response response = await http.post(
@@ -382,8 +404,12 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
       disdialog();
 
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -397,7 +423,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/statedis_indanegascode_api", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/statedis_indanegascode_api", {
       "statename": state,
       "District": dist,
 
@@ -427,10 +453,12 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
       agencydialog();
 
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -442,11 +470,9 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/statedis_hpgascode_api", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/statedis_hpgascode_api", {
       "statename": state,
       "District": dist,
-
-
     });
     final http.Response response = await http.post(
       uri,
@@ -463,7 +489,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
       var data = json.decode(response.body);
       var resp = data["data"];
 
-
       setState(() {
 
         agencylist = resp;
@@ -472,10 +497,12 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
       agencydialog();
 
-    } else {
-
-
-      throw Exception('Failed to load data from internet');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -758,6 +785,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                             if(gasopt == "HP Gas"){
 
+
                                               hpagency(state, districtname);
 
                                             }else if(gasopt == "Indane Gas"){
@@ -796,14 +824,25 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                             districtname = districtlist[index];
 
-                                            if(gasopt == "HP Gas"){
+                                           setState((){
+                                             if(gasopt == "HP Gas"){
+                                               slctgasAg = true;
+                                               agencycodebox = false;
+                                               hpagency(state, districtname);
 
-                                              hpagency(state, districtname);
+                                             }else if(gasopt == "Indane Gas"){
+                                               slctgasAg = true;
+                                               agencycodebox= false;
 
-                                            }else if(gasopt == "Indane Gas"){
+                                               indianagency(state, districtname);
+                                             }else if(gasopt=="Bharat Gas"){
+                                               setState((){
 
-                                              indianagency(state, districtname);
-                                            }
+                                                 agencycodebox =true;
+                                               });
+
+                                             }
+                                           });
 
                                             _textController.clear();
                                             Navigator.of(context).pop();
@@ -1012,7 +1051,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                               return Container(
                               );
                             }
-
                           },
                         ),),
                     )
@@ -1126,8 +1164,16 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
-
                                             setState(() {
+                                              if(
+                                              gasopt=="Bharat Gas"
+                                              ){
+                                                slctgasAg= false;
+                                              }else if(gasopt=="HP Gas"){
+                                                slctgasAg= true;
+                                              }else if(gasopt == "Indane Gas"){
+                                                slctgasAg= true;
+                                              }
                                               gasamount.clear();
                                               gasconsumernumber.clear();
                                               gasnodatalay = false;
@@ -1135,8 +1181,12 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                               gascustominfolay1 = false;
                                               gasopt = gasoperatorlist[index]["Operatorname"];
                                               gascode  = gasoperatorlist[index]["OPtCode"];
-
                                               custparam = gasoperatorlist[index]["customerparams"];
+                                              setState(() {
+                                                if(gasopt== "Bharat Gas"){
+                                                  slctgasAg = false;
+                                                }
+                                              });
 
                                               if(custparam != null){
 
@@ -1218,6 +1268,22 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                                             padding: MaterialStateProperty.all(EdgeInsets.all(0)),
                                           ),
                                           onPressed: (){
+                                            setState((){  if(
+                                            gasopt=="Bharat Gas"
+                                            ){
+                                              //distrib = true;
+                                              slctgasAg= false;
+                                              agncyvisi = true;
+
+                                            }else if(gasopt=="HP Gas"){
+                                              distrib = false;
+                                              slctgasAg= true;
+                                            }else if(gasopt == "Indane Gas"){
+                                              slctgasAg= true;
+                                              distrib = false;
+                                              distrib = false;
+                                            }});
+
                                             setState(() {
                                               gasamount.clear();
                                               gasconsumernumber.clear();
@@ -1229,55 +1295,66 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                               custparam = gasoperatorlist[index]["customerparams"];
 
-                                             if(custparam != null){
+                                              if(custparam != null){
 
-                                               setState(() {
-                                                 firsttexthint = custparam[0]["paramName"];
-                                                 maxlength = custparam[0]["maxLength"];
-                                                 key1 = custparam[0]["dataType"];
+                                                setState(() {
+                                                  firsttexthint = custparam[0]["paramName"];
+                                                  maxlength = custparam[0]["maxLength"];
+                                                  key1 = custparam[0]["dataType"];
 
-                                                 if(key1 == "ALPHANUMERIC"){
 
-                                                   setState(() {
-                                                     keytyp = TextInputType.text;
-                                                   });
-                                                 }else{
+                                                  if(firsttexthint=="LPG ID"){
 
-                                                   setState(() {
-                                                     keytyp = TextInputType.number;
-                                                   });
-                                                 }
-                                               });
+                                                    setState(() {
+                                               //       distrib = true;
 
-                                               if(custparam.length == 2){
+                                                    });
+                                                  }else{
+                                                    //distrib = false;
+                                                  }
 
-                                                 setState(() {
-                                                   accnumhint = custparam[1]["paramName"];
-                                                   accmaxlength = custparam[1]["maxLength"];
-                                                   accntvisivility = true;
-                                                   key2 = custparam[0]["dataType"];
+                                                  if(key1 == "ALPHANUMERIC"){
 
-                                                   if(key2 == "ALPHANUMERIC"){
+                                                    setState(() {
+                                                      keytyp = TextInputType.text;
+                                                    });
+                                                  }else{
 
-                                                     setState(() {
-                                                       keytyp = TextInputType.text;
-                                                     });
-                                                   }else{
+                                                    setState(() {
+                                                      keytyp = TextInputType.number;
+                                                    });
+                                                  }
+                                                });
 
-                                                     setState(() {
-                                                       keytyp = TextInputType.number;
-                                                     });
-                                                   }
-                                                 });
+                                                if(custparam.length == 2){
 
-                                               }else{
+                                                  setState(() {
+                                                    accnumhint = custparam[1]["paramName"];
+                                                    accmaxlength = custparam[1]["maxLength"];
+                                                    accntvisivility = true;
+                                                    key2 = custparam[0]["dataType"];
 
-                                                 setState(() {
-                                                   accntvisivility = false;
-                                                 });
+                                                    if(key2 == "ALPHANUMERIC"){
 
-                                               }
-                                             }
+                                                      setState(() {
+                                                        keytyp = TextInputType.text;
+                                                      });
+                                                    }else{
+
+                                                      setState(() {
+                                                        keytyp = TextInputType.number;
+                                                      });
+                                                    }
+                                                  });
+
+                                                }else{
+
+                                                  setState(() {
+                                                    accntvisivility = false;
+                                                  });
+
+                                                }
+                                              }
 
                                               _textController.clear();
                                               Navigator.of(context).pop();
@@ -1345,6 +1422,7 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                         margin: EdgeInsets.only(left: 10,right: 10),
                         child: ElevatedButton(
                           onPressed:(){
+
                             gasoperatordialog();
                           },
                           clipBehavior: Clip.none,
@@ -1375,58 +1453,136 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                       SizedBox(
                         height: 20,
                       ),
-                      Container(
-                        margin: EdgeInsets.only(left: 10,right: 10),
-                        child: ElevatedButton(
-                          onPressed:accntvisivility == false ? null : statedialog,
-                          clipBehavior: Clip.none,
-                          autofocus: false,
-                          style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
-                              minimumSize: Size(0, 0),
-                              elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4)
+
+                      Visibility(
+                        visible: slctgasAg,
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10,right: 10),
+                          child: ElevatedButton(
+                            onPressed:accntvisivility == false ? null : statedialog,
+                            clipBehavior: Clip.none,
+                            autofocus: false,
+                            style: ElevatedButton.styleFrom(
+                                padding: EdgeInsets.only(top: 16,bottom: 16,left: 10,right: 10),
+                                minimumSize: Size(0, 0),
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(4)
+                                ),
+                                side: BorderSide(
+                                    color: PrimaryColor
+                                ),
+                                shadowColor: Colors.transparent,
+                                primary: Colors.transparent
+                            ),
+                            child: Container(
+                              child: Row(
+                                children: [
+                                  Expanded(child: Text(agencyhint,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
+                                  SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
+                                ],
                               ),
-                              side: BorderSide(
-                                  color: PrimaryColor
-                              ),
-                              shadowColor: Colors.transparent,
-                              primary: Colors.transparent
-                          ),
-                          child: Container(
-                            child: Row(
-                              children: [
-                                Expanded(child: Text(agencyhint,style: TextStyle(color: PrimaryColor,fontWeight: FontWeight.normal,fontSize: 18),overflow: TextOverflow.ellipsis,)),
-                                SizedBox(width: 20,child: Icon(Icons.arrow_drop_down,color: PrimaryColor,),)
-                              ],
                             ),
                           ),
                         ),
                       ),
 
+
+
+
                       Visibility(
                         visible: accntvisivility,
-                       child:  Container(
-                         margin: EdgeInsets.only(top: 10),
-                       child: InputTextField(
+                        child:  Container(
+                          margin: EdgeInsets.only(top: 10),
+                          child: InputTextField(
 
-                         checkenable: false,
-                         controller: agencycode,
-                         keyBordType: keytyp2,
-                         label: accnumhint,
-                         maxLength: accmaxlength,
-                         obscureText: false,
-                         labelStyle: TextStyle(
-                           color: PrimaryColor,
-                         ),
-                         borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                            checkenable: false,
+                            controller: agencycode,
+                            keyBordType: keytyp2,
+                            label: accnumhint,
+                            maxLength: accmaxlength,
+                            obscureText: false,
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
 
-                       ),
-                     ),),
+                          ),
+                        ),),
+                     /* Visibility(
+                        visible: distrib,
+                        child: Container(
+                          child: InputTextField(
+                            //controller: gasconsumernumber,
+                            maxLength: maxlength,
+                           // checkenable: numberenable,
+                            keyBordType: keytyp,
+                            label: "Distributor Code",
+                            obscureText: false,
+                           *//* iButton: Visibility(
+                              visible: textButton1,
+                              child: SizedBox(
+                                  height: 10,
+                                  width: 75,
+                                  child: Container(
+                                      margin: EdgeInsets.only(
+                                          top: 10, left: 10, right: 10, bottom: 10),
+                                      *//**//* color: SecondaryColor,*//**//*
+                                      child: TextButton(
+                                        style: ButtonStyle(
+                                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                                            RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.circular(4.0),
+                                              side: BorderSide(color: SecondaryColor),
+
+                                            ),
+                                          ),
+                                          padding: MaterialStateProperty.all(EdgeInsets.zero),
+                                          backgroundColor:MaterialStateProperty.all(SecondaryColor) ,
+                                        ),
+                                        child: Text(getTranslated(context, 'Info'),style: TextStyle(color: TextColor),),
+                                        onPressed: () {
+
+
+                                          setState(() {
+                                            FocusScopeNode currentFocus = FocusScope.of(context);
+                                            currentFocus.unfocus();
+                                            loader = true;
+                                            gascustominfolay1 = false;
+                                            gasnodatalay = false;
+
+                                          });
+                                          viewbill(gasconsumernumber.text,gascode,agencycode.text);
+                                        },
+                                      ))
+                              ),
+                            ),*//*
+                            labelStyle: TextStyle(
+                              color: PrimaryColor,
+                            ),
+                            borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+                            onChange: (String value){
+
+                              if(value.length > 4){
+
+                                setState(() {
+                                  textButton1 = true;
+                                });
+                              }else if(value.length == 0){
+
+                                setState(() {
+                                  textButton1 = false;
+                                });
+
+                              }
+
+                            },
+
+                          ),
+                        ),
+                      ),*/
                       Container(
                         child: InputTextField(
-
                           controller: gasconsumernumber,
                           maxLength: maxlength,
                           checkenable: numberenable,
@@ -1477,9 +1633,14 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                           borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                           onChange: (String value){
 
+                           /* if(value.length >0){
+                              distrib =true;
+                            }*/
+
                             if(value.length > 4){
 
                               setState(() {
+
                                 textButton1 = true;
                               });
                             }else if(value.length == 0){
@@ -1494,17 +1655,97 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                         ),
                       ),
+                      Visibility(
+                        visible:  agencycodebox,
+                        child: Container(
+                          child:Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: TextFormField(
+                              controller: agencycode,
+                              decoration: InputDecoration(
+                                labelText: "Agency Code"
+                              ),
+                            ),
+                          ) ,
+                        ),
+                      ),
                       Container(
                         child: InputTextField(
+                          //  key: _formKey,
 
-                          controller: gasamount ,
+                            controller: mobile ,
                             keyBordType: TextInputType.number,
-                            label: getTranslated(context, 'Enter Amount'),
+                            label: getTranslated(context, 'Enter Mobile No'),
                             obscureText: false,
                             labelStyle: TextStyle(
                               color: PrimaryColor,
                             ),
                             borderSide: BorderSide(width: 2, style: BorderStyle.solid),
+
+                            /*   onChange: (value){
+                            _formKey.currentState?.validate();
+                          },*/
+                            onChange: (String value) {
+
+                              if(mobile.text.length<10){
+                                setState((){
+                                  mobilevalid= true;
+                                  movalid11 =false;
+                                }
+                                );
+                                // MotionToast.info(description: Text("jkjjjj")).show(context);
+
+
+                              }else if(mobile.text.length==10){
+                                setState((){
+                                  mobilevalid = false;
+                                  movalid11 =false;
+                                  // entamt =true;
+                                });
+                              }else if(mobile.text.length>10){
+                                setState((){
+                                  movalid11 = true;
+                                  // entamt = false;
+                                  //  mobilevalid= true;
+                                });
+                              }
+                            }
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Visibility(
+                              visible: mobilevalid,
+                              child: Row(
+                                children: [
+                                  SizedBox(width: 7,),
+                                  Icon(Icons.info,color: Colors.red,size: 15,),  SizedBox(width: 7,),
+                                  Text("Please enter 10 digit Mobile number",style: TextStyle(color: Colors.red,fontSize: 10),),
+
+                                ],
+                              )),
+                          Visibility(visible: movalid11,
+                            child: Row(
+                              children: [
+                                SizedBox(width: 7,),
+                                Icon(Icons.info,color: Colors.red,size: 15,),  SizedBox(width: 7,),
+                                Text("Please enter Mobile number under 10 digit",style: TextStyle(color: Colors.red,fontSize: 10),),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                      Container(
+                        child: InputTextField(
+
+                          controller: gasamount ,
+                          keyBordType: TextInputType.number,
+                          label: getTranslated(context, 'Enter Amount'),
+                          obscureText: false,
+                          labelStyle: TextStyle(
+                            color: PrimaryColor,
+                          ),
+                          borderSide: BorderSide(width: 2, style: BorderStyle.solid),
                           onChange: (String value){
 
                             if(value.length > 0){
@@ -1525,6 +1766,132 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
                       ),
                       MainButtonSecodn(
                           onPressed:() async{
+                            if(gasopt=="Select LPG Gas Operator"){
+                              MotionToast.error(
+                                  title:  Text("Error"),
+                                  description:  Text("Please Select lpg gas operator")
+                              ).show(context);
+
+                            }else
+                            if(agencyhint =="Select your gas Agency"){
+                              MotionToast.error(
+                                  title:  Text("Error"),
+                                  description:  Text("Please Select your gas agency.")
+                              ).show(context);
+
+                            }else if(gasconsumernumber.text==""){
+                              MotionToast.error(
+                                  title:  Text("Error"),
+                                  description:  Text("Please enter cunsumer no.")
+                              ).show(context);
+
+                            }else if(mobile.text== ""){
+                              var i  = mobile.text.length;
+                              if(mobile.text.length<10){
+                                MotionToast.error(
+                                    title:  Text("Error"),
+                                    description:  Text("Please enter 10 digit mobile no")
+                                ).show(context);
+                              }else {
+                                MotionToast.error(
+                                    title:  Text("Error"),
+                                    description:  Text("Please enter Mobile no")
+                                ).show(context);
+
+                              }
+
+                              MotionToast.error(
+                                  title:  Text("Error"),
+                                  description:  Text("Please enter Mobile no")
+                              ).show(context);
+
+                            }else if(gasamount.text==""){
+                              MotionToast.error(
+                                  title:  Text("Error"),
+                                  description:  Text("Please enter amount.")
+                              ).show(context);
+
+                            }else{
+                              showDialog(
+                                  barrierDismissible: false,
+                                  context: context,
+                                  builder: (BuildContext
+                                  context) {
+                                    return CustomDialogWidget(
+                                      buttonText: getTranslated(context, 'Pay Now'),
+                                      description: firsttexthint,
+                                      description0: gasconsumernumber.text ,
+                                      description1: getTranslated(context, 'Operator Name'),
+
+                                      description01: gasopt ,textStyle: TextStyle(fontSize: 32.0,fontWeight: FontWeight.w800),
+                                      //description3: "Mobile No",
+                                      //  description03: mobilenumber.text,
+                                      description2:getTranslated(context, 'Recharge Amount'),
+                                      description02: gasamount.text,
+                                      title:
+                                      getTranslated(context, 'Please Verify Below Details'),
+                                      icon: Icons.help,
+                                      buttonText1:getTranslated(context, 'Cancel'),
+                                      buttonColor1: PrimaryColor,
+                                      buttonColor: SecondaryColor,
+                                      onpress2: (){
+
+                                        Navigator.of(context).pop();
+                                        gasrechdetails(gasconsumernumber.text,gascode,gasamount.text,lat,long,city,address,postcode,netname,ipadd,androidid);
+                                      },
+                                      onpress: (){
+
+                                        setState(() {
+
+                                          _isloading = false;
+                                        });
+
+                                        Navigator.of(context).pop();
+                                      },
+
+
+                                    );
+                                  });
+                            }
+                            setState(() {
+
+
+                              //_isloading = true;
+                            });
+
+                            final prefs = await SharedPreferences.getInstance();
+
+                            var dd= IpHelper().getCurrentLocation();
+                            var hu= IpHelper().getconnectivity();
+                            var hdddu= IpHelper().getLocalIpAddress();
+
+                            DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                            AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+
+                            modelname = androidDeviceInfo.model;
+                            androidid = androidDeviceInfo.androidId;
+                            imei = androidDeviceInfo.androidId;
+
+
+                            netname = prefs.getString('conntype');
+                            ipadd = prefs.getString('ipaddress');
+
+                            if(_currentPosition == null){
+
+                              setState(() {
+                                lat = "null";
+                                long = "null";
+                                city = "null";
+                                address = "null";
+                                postcode = "null";
+                              });
+
+                            }
+
+
+
+                          },
+                          /* onPressed:() async{
 
                             setState(() {
 
@@ -1542,6 +1909,8 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                             modelname = androidDeviceInfo.model;
                             androidid = androidDeviceInfo.androidId;
+                            imei = androidDeviceInfo.androidId;
+
 
                             netname = prefs.getString('conntype');
                             ipadd = prefs.getString('ipaddress');
@@ -1596,7 +1965,8 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                                   );
                                 });
-                          },
+
+                          },*/
                           color: SecondaryColor,
                           btnText:Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -1675,6 +2045,21 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
                           ),
                         ),
+                      ),
+                      SizedBox(height: 50,),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          InkWell(onTap: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context)=>bharatgas()));
+                          }, child: Container(
+                            height: 50,
+                            width: 120,
+                            decoration: BoxDecoration(color: PrimaryColor,
+                            borderRadius: BorderRadius.circular(15)),
+                              child: Center(child: Text("Bharat Gas  >",style: TextStyle(color: Colors.white),)))),
+                        ],
                       )
                     ],
                   ),
@@ -1702,11 +2087,8 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
 
     String keyencoded = base64.encode(utf8.encode(keySTR));
     String viencoded = base64.encode(utf8.encode(ivSTR));
-
-
     final key = encrypt.Key.fromUtf8(keySTR);
     final iv = encrypt.IV.fromUtf8(ivSTR);
-
     final encrypter = encrypt.Encrypter(encrypt.AES(key,mode: encrypt.AESMode.cbc,padding: 'PKCS7'));
 
     final encrypted1 =encrypter.encrypt(userid, iv: iv);
@@ -1735,7 +2117,6 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     String cont1 = encrypted10.base64;
     String ipd1 = encrypted11.base64;
     String andiddd = encrypted12.base64;
-
 
     gasrechtask(useridd,numberr,opert,amnt,lat1,long1,city1,addre1,pascode1,cont1,ipd1,andiddd,keyencoded,viencoded);
 
@@ -1775,6 +2156,201 @@ class _GasCylinderPageState extends State<GasCylinderPage> {
     } catch (e) {
       print(e);
     }
+  }
+
+
+}
+
+
+
+
+class CustomDialogWidget1 extends StatefulWidget {
+  final String title, description, description0, buttonText,buttonText1, description1, description01, description2, description02;
+  final IconData icon;
+  final buttonColor1,buttonColor;
+  final VoidCallback onpress,onpress2;
+  final TextStyle textStyle;
+
+  const CustomDialogWidget1({Key key,
+    this.title,
+    this.description,
+    this.buttonText,
+    this.icon,
+    this.description1,
+    this.description2,
+    this.description0,
+    this.description01,
+    this.description02,
+    this.textStyle,
+    this.buttonText1,
+    this.buttonColor1, this.buttonColor, this.onpress, this.onpress2,}) : super(key: key);
+
+  @override
+  _CustomDialogWidgetState createState() => _CustomDialogWidgetState();
+}
+
+class _CustomDialogWidgetState extends State<CustomDialogWidget> {
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      insetPadding:  EdgeInsets.only(left:18.0,right: 18,top: 15,bottom: 15),
+      clipBehavior: Clip.antiAliasWithSaveLayer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      elevation: 1.0,
+      backgroundColor: Colors.transparent,
+      child: Stack(
+        fit:StackFit.loose ,
+        children: [
+          Container(
+            margin: EdgeInsets.only(top: 0),
+            decoration: new BoxDecoration(
+              color: TextColor,
+              shape: BoxShape.rectangle,
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: [
+                BoxShadow(
+                  color: TextColor,
+                  blurRadius: 1.0,
+                  offset: const Offset(0.0, 0.0),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min, // To make the card compact
+              children:[
+                Container(
+                  padding: EdgeInsets.only(top: 10,bottom: 10),
+                  color: PrimaryColor,
+                  child: Column(
+                    children: [
+                      CircleAvatar(
+                          backgroundColor: PrimaryColor,
+                          radius: 40,
+                          child: Icon(widget.icon,size: 90,color: TextColor,)
+                      ),
+                      SizedBox(height: 15,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              widget.title,
+                              style: TextStyle(
+                                color: TextColor,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.clip,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 8,)
+                    ],
+                  ),
+                ),
+                Container(
+                  color: PrimaryColor.withOpacity(0.1),
+                  padding: EdgeInsets.only(left: 10,right: 10,bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: 10,),
+                      Text(
+                        widget.description,
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          fontSize: 14.0,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                              widget.description0,
+                              textAlign: TextAlign.right,
+                              style:widget.textStyle
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                              widget.description0,
+                              textAlign: TextAlign.right,
+                              style:widget.textStyle
+                          ),
+                        ],
+                      ),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      Text(
+                        widget.description1,
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          fontSize: 14.0,
+                        ),
+                      ),
+                      Text(
+                          widget.description01,
+                          textAlign: TextAlign.left,
+                          style: widget.textStyle
+                      ),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      Text(
+                        widget.description2,
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          fontSize: 14.0,
+                        ),
+                      ),
+                      Text(
+                          widget.description02,
+                          textAlign: TextAlign.right,
+                          style: widget.textStyle
+                      ),
+                      Container(height: 2,color: TextColor,margin: EdgeInsets.only(bottom: 5,top: 2),),
+                      SizedBox(height: 5.0),
+                      Align(
+                        alignment: Alignment.center,
+                        // ignore: deprecated_member_use
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            // ignore: deprecated_member_use
+                            FlatButton(
+                              color: widget.buttonColor1,
+                              onPressed: widget.onpress,
+                              child: Text(widget.buttonText1,style: TextStyle(color: TextColor,fontSize: 18),),
+                            ),
+                            SizedBox(width: 10,),
+                            // ignore: deprecated_member_use
+                            Flexible(
+                              child: FlatButton(
+                                color: widget.buttonColor,
+                                onPressed:widget.onpress2,
+                                child: Text(widget.buttonText,
+                                  style: TextStyle(color: TextColor,fontSize: 18),
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
 }

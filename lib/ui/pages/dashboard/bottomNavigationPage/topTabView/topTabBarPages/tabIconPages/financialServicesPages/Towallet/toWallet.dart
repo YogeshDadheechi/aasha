@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -18,6 +19,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart'as http;
 import 'package:encrypt/encrypt.dart' as encrypt;
+
+import '../../../../../../../login/login.dart';
 
 
 class walletPay extends StatefulWidget {
@@ -153,7 +156,7 @@ class _walletPayState extends State<walletPay> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/PaytWalletmyyyy2", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/Money/PaytWalletmyyyy2", {
       "umm": user3,
       "peee": peee3,
       "bnm": bnm3,
@@ -239,11 +242,13 @@ class _walletPayState extends State<walletPay> {
     }
 
 
-    else {
+    else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-
-      throw Exception('Failed to load data from internet');
+      throw Exception('Failed to load themes');
     }
   }
 

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -12,6 +13,7 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/topTabView/topTabBarPages/tabIconPages/RechargesPages/dthRechargePage.dart';
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 
@@ -35,7 +37,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/ActiveMicroATM");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/ActiveMicroATM");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -50,8 +52,12 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
       var data = json.decode(response.body);
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -60,7 +66,7 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/EnterOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/EnterOtp",{
       "otp":otp
     });
     final http.Response response = await http.post(
@@ -112,8 +118,12 @@ class _AepsactiveserviceState extends State<Aepsactiveservice> {
       }
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 

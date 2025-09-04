@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -128,12 +129,19 @@ class _RecentHistoryState extends State<RecentHistory> {
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color: thirdTap ? Colors.transparent : secondTap ? Colors.transparent : SecondaryColor,
                             ),
-                            child: FlatButton(
-                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                              padding: EdgeInsets.all(0),
-                              onPressed: () {
+                            child: TextButton(
+                              style: ButtonStyle(
+                                shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0))
+                              ),),
+                              /*shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                              padding: EdgeInsets.all(0),*/
+                             /* onPressed: () {
                                 changeLay(1);
-                              },
+                              },*/
+                              
+                              onPressed:(){
+                changeLay(1);
+                } ,
                               child:firstTap ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -163,9 +171,13 @@ class _RecentHistoryState extends State<RecentHistory> {
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color:thirdTap ? Colors.transparent : firstTap ? Colors.transparent : SecondaryColor,
                             ),
-                            child: FlatButton(
-                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                              padding: EdgeInsets.all(0),
+                            child: TextButton(
+                              style: ButtonStyle(
+                                shape: MaterialStateProperty.all(
+                                    RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),)
+                              ),
+                              /*shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                              padding: EdgeInsets.all(0),*/
                               onPressed: () {
                                 changeLay(2);
                               },
@@ -197,9 +209,12 @@ class _RecentHistoryState extends State<RecentHistory> {
                               borderRadius: BorderRadius.all(Radius.circular(50)),
                               color:firstTap ? Colors.transparent : secondTap ? Colors.transparent : SecondaryColor,
                             ),
-                            child: FlatButton(
-                              shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
-                              padding: EdgeInsets.all(0),
+                            child: TextButton(
+                              style: ButtonStyle(
+                                shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),)
+                              ),
+              /*                shape:RoundedRectangleBorder(borderRadius: new BorderRadius.circular(30.0)),
+                              padding: EdgeInsets.all(0),*/
                               onPressed: () {
                                 changeLay(3);
                               },
@@ -265,7 +280,7 @@ class _Top10WidgetShowState extends State<Top10WidgetShow> {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
     String token = a;
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
     });
     final http.Response response = await http.get(
@@ -632,7 +647,7 @@ class _Top50WidgetShowState extends State<Top50WidgetShow> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
 
 
@@ -1013,7 +1028,7 @@ class _Top100WidgetShowState extends State<Top100WidgetShow> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/_Recent_Transaction", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/_Recent_Transaction", {
       "topentry": amount,
 
 

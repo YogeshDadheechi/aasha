@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -170,7 +171,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                         width: 50,
                                         fit: BoxFit.cover,
                                         image: NetworkImage(
-                                            "https://test.vastwebindia.com/" + dealerDpPicture,scale: 1),
+                                            "https://www.ganeshpay.in/" + dealerDpPicture,scale: 1),
                                       ),
                                     ),
 
@@ -193,7 +194,7 @@ class _MyDrawerDealerState extends State<MyDrawerDealer> {
                                           SizedBox(height: 5,),
                                           Container(
                                             child: Text(
-                                              "Aasha Digital India",
+                                              "Ganesh Pay",
                                               style: TextStyle(
                                                 color: TextColor,fontSize: 12,
                                               ),overflow: TextOverflow.ellipsis,

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -164,7 +165,7 @@ class _HotelbookHistoryPageState extends State<HotelbookHistoryPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/api/data/CashDepositHistory", {
+      new Uri.http("api.ganeshpay.in", "/api/data/CashDepositHistory", {
         "from": fromdate,
         "to": todate,
         "status": status,

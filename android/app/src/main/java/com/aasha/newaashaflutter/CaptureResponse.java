@@ -1,4 +1,4 @@
-package com.aasha.newaashaflutter;
+package com.ganeshpay.ganeshpay;
 
 public class CaptureResponse {
     String PidDatatype,  Piddata,  ci,  dc,  dpID,  errCode;

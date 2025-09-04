@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -26,6 +27,7 @@ import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:uuid/uuid.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
+import '../../../../../../login/login.dart';
 import '../../../../../dashboard.dart';
 import 'package:http/http.dart' as http;
 
@@ -67,7 +69,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
   Position _currentPosition;
 
   Timer timer;
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String netname, ipadd, modelname, androidid, imei ,lat,imeiNo, long, city, address, postcode;
   var status, msz;
 
   List statesList;
@@ -119,7 +121,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -168,9 +170,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
         }
 
-      } else {
-        _isloading = false;
-        throw Exception('Failed');
+      } else if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
+        _isloading =false;
+        throw Exception('Failed to load themes');
       }
 
 
@@ -185,7 +191,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Checkcircle", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Checkcircle", {
       "mobileno": number,
     });
 
@@ -254,7 +260,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url1 = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Optcodelist", {
+    var url1 = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Optcodelist", {
       "opttype": name,
     });
 
@@ -289,17 +295,20 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       setState(() {
         operatorlisr = datalist;
       });
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       _isloading = false;
-
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
   Future<void> statelist() async {
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -327,8 +336,12 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
       setState(() {
         statesList = dataa;
       });
-    } else {
-      throw Exception('Failed');
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -339,7 +352,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri = new Uri.http(
-        "api.vastwebindia.com", "/Recharge/api/Data/BestOfferPlan", {
+        "api.ganeshpay.in", "/Recharge/api/Data/BestOfferPlan", {
       "optname": operator,
       "mobileno": number,
     });
@@ -367,9 +380,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       var offelist = data["Response"];
+      var Status= data["status"];
+      var Response= data["Response"];
 
 
-       if (offelist.contains(null) ||
+       if (Response.contains(null) ||
           offerlist1.length == "" ||
           offerlist1.length == 0) {
         plancheking(operator, circle, "FULLTT", "mobile");
@@ -379,9 +394,13 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         _isvisible = true;
         _isvisible3 = true;
         _isloading2 = false;
-        offerlist = offelist;
+        offerlist = Response;
       });
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load data from internet');
     }
   }
@@ -393,7 +412,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -438,7 +457,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -483,7 +502,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -528,7 +547,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -573,7 +592,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -618,7 +637,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -663,7 +682,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -708,7 +727,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     String token = a;
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Recharge/api/Data/Plandetails", {
+    new Uri.http("api.ganeshpay.in", "/Recharge/api/Data/Plandetails", {
       "optname": opt,
       "circlename": cir,
       "name": name,
@@ -762,13 +781,18 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
     }
   }
 
-  Future<void> rechtask(String id, String num, String opt, String amnt, String lat, String long, String city, String address, String pin, String intype, String ipadd, String model, String key, String iv) async {
+  Future<void> rechtask(String id, String num,
+      String opt, String amnt, String lat,
+      String long, String city, String address,
+      String pin,
+      String intype, String ipadd,
+      String model, String key, String iv) async {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
     try {
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -779,7 +803,7 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         "lt": "",
         "ip": ipadd,
         "mc": "",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -844,6 +868,8 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
         var data = json.decode(response.body);
         status = data["Response"];
         msz = data["Message"];
+        print(status);
+        print(msz);
 
         if (status == "Success") {
 
@@ -1818,7 +1844,11 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
 
                                                                     netname = prefs.getString('conntype');
                                                                     ipadd = prefs.getString('ipaddress');
-
+                                                                    //DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+                                                                    //AndroidDeviceInfo androidDeviceInfo = await deviceInfo.androidInfo;
+//
+                                                                    imei = androidDeviceInfo.androidId;
+                                                                   // imeiNo = await DeviceInformation.deviceIMEINumber;
                                                                     if(_currentPosition == null){
 
                                                                       setState(() {
@@ -2049,14 +2079,17 @@ class _MobileRechargeState extends State<MobileRecharge> with SingleTickerProvid
                                                                                         color: items[index]["Status"] == "SUCCESS" ? Colors.green
                                                                                             : items[index]["Status"] == "Pending" ? Colors.yellow[800]
                                                                                             : items[index]["Status"] == "FAILED" ? Colors.red
-                                                                                            : Colors.deepPurple,
+                                                                                            : Colors.yellow,
                                                                                         child: Column(
                                                                                           crossAxisAlignment: CrossAxisAlignment.start,
                                                                                           children: [
                                                                                             Row(
                                                                                               mainAxisAlignment: MainAxisAlignment.start,
                                                                                               children: [
-                                                                                                items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.white,size: 32,) : items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.white,size: 32,) :items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.white,size: 32,) : Container(child: Icon(Icons.replay_circle_filled,color: Colors.white,size: 40,)),
+                                                                                                items[index]["Status"] == "SUCCESS" ? Icon(Icons.check_circle,color: Colors.white,size: 32,) :
+                                                                                                items[index]["Status"] == "Pending" ? Icon(Icons.watch_later,color: Colors.white,size: 32,) :
+                                                                                                items[index]["Status"] == "FAILED" ?Icon(Icons.cancel,color: Colors.white,size: 32,) :
+                                                                                                Container(child: Icon(Icons.watch_later,color: Colors.white,size: 40,)),
 
                                                                                               ],
                                                                                             ),

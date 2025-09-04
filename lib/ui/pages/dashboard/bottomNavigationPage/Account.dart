@@ -252,7 +252,7 @@ class _AccountState extends State<Account> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
             Container(
-              margin: EdgeInsets.only(top: 30, left: 10, right: 10),
+              margin: EdgeInsets.only(top: 20, left: 10, right: 10),
               child: Column(
                 children: [
                   Row(
@@ -373,7 +373,7 @@ class _AccountState extends State<Account> {
                     ],
                   ),
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
                   Row(
                     children: [
@@ -501,7 +501,7 @@ class _AccountState extends State<Account> {
                     ],
                   ),
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
                   Row(
                     children: [
@@ -646,7 +646,7 @@ class _AccountState extends State<Account> {
                     ],
                   ),
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
                   Row(
                     children: [

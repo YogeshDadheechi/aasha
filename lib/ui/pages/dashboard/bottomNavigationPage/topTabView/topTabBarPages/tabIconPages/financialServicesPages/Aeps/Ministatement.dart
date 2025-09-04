@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -33,8 +34,10 @@ import 'package:usb_serial/transaction.dart';
 import 'package:usb_serial/usb_serial.dart';
 import 'package:uuid/uuid.dart';
 import 'dart:ui' as ui;
+import '../../../../../../../login/login.dart';
 import 'Aadharpay.dart';
 import 'Aepsmainpage.dart';
+import '_2FA_Varification.dart';
 import 'aepscheckbalance.dart';
 
 class Ministatement extends StatefulWidget {
@@ -70,7 +73,7 @@ class _MinistatementState extends State<Ministatement> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/checkRetailerOutlet");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/checkRetailerOutlet");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -118,6 +121,54 @@ class _MinistatementState extends State<Ministatement> {
 
 
   }*/
+  Timer _timer; // Declare a Timer variable
+  bool show=false;
+
+  void aepsstatuscheck() async {
+    final storage = FlutterSecureStorage();
+    var token = await storage.read(key: "accessToken");
+    var url = Uri.http("api.ganeshpay.in", "/AEPS/api/data/CheckEkyc");
+    final http.Response response = await http.get(url,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+    print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
+
+    });
+    if (response.statusCode == 200) {
+      var dataa = json.decode(response.body);
+      print(dataa);
+      var status = dataa["Status"];
+      var msz = dataa["Message"];
+      if(status == true) {
+        // Handle success case
+      } else if(msz == "2FAREQUIRED") {
+        setState(() {
+          show=true;
+        });
+      } else {
+        setState(() {
+          show=false;
+        });
+        final snackBar2 = SnackBar(
+          backgroundColor: Colors.red[900],
+          content: Text(msz + " !!!",style: TextStyle(color: Colors.yellowAccent),textAlign: TextAlign.center),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(snackBar2);
+      }
+    } else if (response.statusCode == 401) {
+      final storage = FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    } else {
+      throw Exception('Failed to load themes');
+    }
+  }
+
 
   Future<bool> _connectTo(device) async {
     _serialData.clear();
@@ -211,6 +262,9 @@ class _MinistatementState extends State<Ministatement> {
     String response = "";
     try {
       final result = await platform.invokeMethod('deviceconnect');
+
+      debugPrint('devicccccce:$result');
+
       response = result.toString();
     } on PlatformException catch (e) {
       response = "Failed to Invoke: '${e.message}'.";
@@ -237,12 +291,29 @@ class _MinistatementState extends State<Ministatement> {
         deviconn = false;
         devicename = "MORPHO";
 
-      }else{
+      }
+      else if(response == "com.mantra.mfs110.rdservice"){
 
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "mfs110";
+
+      }else if(response == 'com.acpl.registersdk_l1'){
+
+        _responseFromNativeCode = "Device is Connected";
+        lodervisi = false;
+        deviconn = false;
+        devicename = "Startek l1";
+
+      }else{
         _responseFromNativeCode = "Device is Not Connected";
         lodervisi = false;
         deviconn = true;
       }
+
+
+
 
     });
   }
@@ -255,7 +326,7 @@ class _MinistatementState extends State<Ministatement> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/MiniStatement");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/MiniStatement");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -305,7 +376,10 @@ class _MinistatementState extends State<Ministatement> {
 
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
 
       setState(() {
@@ -320,10 +394,10 @@ class _MinistatementState extends State<Ministatement> {
 
       if(result == "0"){
 
-       setState(() {
-         statment = addinfo;
-         ministatementresponse();
-       });
+        setState(() {
+          statment = addinfo;
+          ministatementresponse();
+        });
 
       }else{
 
@@ -344,12 +418,13 @@ class _MinistatementState extends State<Ministatement> {
       });
 
 
-    } else {
-
-      setState(() {
-        _isloading = false;
-      });
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){_isloading = false ;});
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -358,7 +433,7 @@ class _MinistatementState extends State<Ministatement> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/MiniStatement2");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/MiniStatement2");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -409,7 +484,10 @@ class _MinistatementState extends State<Ministatement> {
 
     print(response);
 
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
 
       setState(() {
@@ -447,12 +525,15 @@ class _MinistatementState extends State<Ministatement> {
       });
 
 
-    } else {
-
-      setState(() {
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      setState((){
         _isloading = false;
       });
-      throw Exception('Failed');
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -464,7 +545,7 @@ class _MinistatementState extends State<Ministatement> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -487,7 +568,10 @@ class _MinistatementState extends State<Ministatement> {
     });
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
 
       var data = json.decode(response.body);
@@ -532,6 +616,11 @@ class _MinistatementState extends State<Ministatement> {
   void initState() {
     super.initState();
     getlocationcall();
+
+    _timer = Timer.periodic(Duration(seconds:5), (Timer timer) {
+      aepsstatuscheck();
+    });
+
     funt();
     aepsbank();
     getCurrentLocation();
@@ -566,7 +655,7 @@ class _MinistatementState extends State<Ministatement> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -586,7 +675,6 @@ class _MinistatementState extends State<Ministatement> {
     });
 
     print(response);
-
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
       var bnklist = dataa["ADDINFO"]["data"];
@@ -702,7 +790,7 @@ class _MinistatementState extends State<Ministatement> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
       "mobile":num
     });
     final http.Response response = await http.get(url,
@@ -724,7 +812,10 @@ class _MinistatementState extends State<Ministatement> {
     });
 
     print(response);
+    setState(() {
+      show=false;      _timer?.cancel();
 
+    });
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
       var result = dataa["RESULT"];
@@ -899,12 +990,12 @@ class _MinistatementState extends State<Ministatement> {
 
                                   final imagePicker = ImagePicker();
                                   final pickedFile = await imagePicker.getImage(
-                                  source: ImageSource.gallery,
+                                    source: ImageSource.gallery,
                                   );
                                   if (pickedFile != null) {
-                                  setState(() {
-                                  imagePaths.add(pickedFile.path);
-                                  });
+                                    setState(() {
+                                      imagePaths.add(pickedFile.path);
+                                    });
                                   }
 
                                   _onShareData(context);
@@ -963,6 +1054,41 @@ class _MinistatementState extends State<Ministatement> {
                           SizedBox(
                             height: 5,
                           ),
+                          Text('Note :If you have to do the transaction again, please do 2f. press here',style: TextStyle(color: Colors.red,fontSize: 12),),
+
+                          GestureDetector(
+                            onTap: (){
+                              setState(() {
+                                show=false;
+                              });
+                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => twoFAVerify()));
+
+                            },
+                            child: Container(
+                                width: 100,
+                                margin: EdgeInsets.only(right: 0),
+                                padding: EdgeInsets.only(left: 10,right: 10,top: 8,bottom: 8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    border: Border.all(
+                                        color: PrimaryColor
+                                    ),
+                                    color: PrimaryColor
+                                ),
+                                child: Row(
+                                  children: [
+
+                                    Icon(Icons.fingerprint,color: TextColor,size: 16,),
+                                    SizedBox(
+                                      width: 4,
+                                    ),
+                                    Text('Go To 2Fa',style: TextStyle(color: TextColor,fontSize: 12)),
+
+                                  ],
+                                )
+                            ),
+                          ),
+
                         ],
                       ),
                     )
@@ -1241,7 +1367,7 @@ class _MinistatementState extends State<Ministatement> {
                     ),
                   ),),
                 SizedBox(height: 2,),
-                Row(
+                /*Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     GestureDetector(
@@ -1284,7 +1410,7 @@ class _MinistatementState extends State<Ministatement> {
                         ),
                       ),
                     ),
-                  /*  GestureDetector(
+                  *//*  GestureDetector(
                       onTap: (){
                         setState(() {
                           aepsType = "AEPSService2";
@@ -1324,10 +1450,10 @@ class _MinistatementState extends State<Ministatement> {
                           ],
                         ),
                       ),
-                    ),*/
+                    ),*//*
                   ],
                 ),
-                SizedBox(height: 2,),
+                SizedBox(height: 2,),*/
                 Container(
                   child: InputTextField(
                     label: getTranslated(context, 'Enter Aadhar Number'),
@@ -1540,11 +1666,11 @@ class _MinistatementState extends State<Ministatement> {
                         child: GestureDetector(
                           onTap: (){
                             Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
-                                  transitionDuration: Duration(seconds: 0),
-                                ),
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation1, animation2) => Aepshistorypage(),
+                                transitionDuration: Duration(seconds: 0),
+                              ),
                             );
                           },
                           child: Container(
@@ -1567,12 +1693,12 @@ class _MinistatementState extends State<Ministatement> {
                           GestureDetector(
                             onTap: (){
                               Navigator.push(
-                                  context,
-                                  PageRouteBuilder(
-                                    pageBuilder: (context, animation1, animation2) => Aepsmain(
-                                      name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-                                    transitionDuration: Duration(seconds: 0),
-                                  ),
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aepsmain(
+                                    name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),
                               );
                             },
                             child: Container(
@@ -1595,12 +1721,12 @@ class _MinistatementState extends State<Ministatement> {
                             onTap: (){
 
                               Navigator.push(
-                                  context,
-                                  PageRouteBuilder(
-                                    pageBuilder: (context, animation1, animation2) => Aadharpay(
-                                      name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
-                                    transitionDuration: Duration(seconds: 0),
-                                  ),
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation1, animation2) => Aadharpay(
+                                    name: consumername.text,aadhrnum: aadharnum.text,number: mobilenum.text,),
+                                  transitionDuration: Duration(seconds: 0),
+                                ),
                               );
                             },
                             child: Container(
@@ -1623,7 +1749,7 @@ class _MinistatementState extends State<Ministatement> {
                   ),
                 ),
                 SizedBox(height: 10,),
-              /*  Visibility(
+                /*  Visibility(
                   visible: aeps2Visible,
                   child: Container(
                       child: Column(
@@ -1697,7 +1823,35 @@ class _MinistatementState extends State<Ministatement> {
                   ),
                 )*/
 
-
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Visibility(
+                        visible: show,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => twoFAVerify()),
+                            );
+                          },
+                          child: BlinkingBorderContainer(
+                            child: Container(
+                              width: 300,
+                              padding: EdgeInsets.all(20.0),
+                              child: Text(
+                                "Note :If you have to do the transaction again, please do 2f. press here",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.black, fontSize: 20),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -1740,6 +1894,53 @@ class _MinistatementState extends State<Ministatement> {
     }
   }
 
+}
+
+class BlinkingBorderContainer extends StatefulWidget {
+  final Widget child;
+
+  BlinkingBorderContainer({ this.child});
+
+  @override
+  _BlinkingBorderContainerState createState() => _BlinkingBorderContainerState();
+}
+
+class _BlinkingBorderContainerState extends State<BlinkingBorderContainer> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 500),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          child: widget.child,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.blue.withOpacity(_controller.value),
+              width: 3.0,
+            ),
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+        );
+      },
+    );
+  }
 }
 
 

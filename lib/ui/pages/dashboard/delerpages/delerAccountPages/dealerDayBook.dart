@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -19,6 +20,8 @@ import 'dart:io';
 import 'dart:ui';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
+
+import '../../../login/login.dart';
 
 
 
@@ -170,7 +173,7 @@ class _DealerDayBookState extends State<DealerDayBook> {
 
     String token = a;
     var url =
-    new Uri.http("api.vastwebindia.com", "/api/Dealer/Dealer_Daybook_Report",{
+    new Uri.http("api.ganeshpay.in", "/api/Dealer/Dealer_Daybook_Report",{
       "txt_frm_date":frmDate,
       "to":toDate,
 
@@ -224,7 +227,11 @@ class _DealerDayBookState extends State<DealerDayBook> {
 
       }
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }

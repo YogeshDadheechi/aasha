@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.aasha.newaashaflutter">
+    package="com.ganeshpay.ganeshpay">
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -24,11 +24,17 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /> <!-- <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" /> -->
     <uses-permission android:name="android.permission.BATTERY_STATS" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_lOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <queries>
         <package android:name="com.scl.rdservice" />
         <package android:name="com.mantra.rdservice" />
         <package android:name="com.acpl.registersdk" />
+        <package android:name="com.mantra.mfs110.rdservice" />
+        <package android:name="com.idemia.l1" />
     </queries>
 
     <queries>
@@ -40,7 +46,7 @@
 
 
     <application
-        android:label="Aasha Digital India"
+        android:label="Ganesh Pay"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
         android:allowBackup="true"

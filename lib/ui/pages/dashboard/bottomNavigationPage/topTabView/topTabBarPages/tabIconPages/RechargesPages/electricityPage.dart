@@ -1,3 +1,4 @@
+//@dart = 2.9
  import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -20,6 +21,7 @@ import 'package:myapp/ui/pages/locations/IpHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../../../login/login.dart';
 import '../../../../../dashboard.dart';
 import 'dthRechargePage.dart';
 
@@ -67,7 +69,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
   String firsttexthint = "Consumer No";
   String accnumhint = "Agency Code";
   String accnumhint2 = "Agency Code";
-  String netname, ipadd, modelname, androidid, lat, long, city, address, postcode;
+  String netname, ipadd, modelname, androidid,imei, lat, long, city, address, postcode;
 
   final TextEditingController elecconsumernumber = TextEditingController();
   final TextEditingController elecamount = TextEditingController();
@@ -121,7 +123,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,
@@ -170,9 +172,13 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
         }
 
-      } else {
+      } else  if (response.statusCode==401){
+        final storage = new FlutterSecureStorage();
+        storage.deleteAll();
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+      }else{
         _isloading = false;
-        throw Exception('Failed');
+        throw Exception('Failed to load themes');
       }
 
 
@@ -189,7 +195,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
     String token = "";
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/statelist");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/statelist");
 
     final http.Response response = await http.get(
       url,
@@ -219,8 +225,12 @@ class _ElectricityPageState extends State<ElectricityPage> {
         statesList = dataa;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
 
 
@@ -230,7 +240,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/Stateopearotorcodelist", {
+    var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/Stateopearotorcodelist", {
       "Stateid": stateid,
     });
 
@@ -275,7 +285,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/Recharge/api/data/hkhk2", {
+      new Uri.http("api.ganeshpay.in", "/Recharge/api/data/hkhk2", {
         "rd": id,
         "n": num,
         "ok": opt,
@@ -286,7 +296,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
         "lt": "",
         "ip": ipadd,
         "mc":"",
-        "em": "",
+        "em": "$imei",
         "offerprice": "",
         "commAmount": "",
         "Devicetoken": city,
@@ -403,7 +413,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbill", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbill", {
       "billnumber": billnum,
       "Operator": optcode,
       "billunit": acno,
@@ -488,7 +498,7 @@ class _ElectricityPageState extends State<ElectricityPage> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-     var url = new Uri.http("api.vastwebindia.com", "/Recharge/api/data/viewbillstatuscheck", {
+     var url = new Uri.http("api.ganeshpay.in", "/Recharge/api/data/viewbillstatuscheck", {
       "Operatorcode": optcode,
     });
 
@@ -1446,6 +1456,8 @@ class _ElectricityPageState extends State<ElectricityPage> {
 
                         modelname = androidDeviceInfo.model;
                         androidid = androidDeviceInfo.androidId;
+                        imei = androidDeviceInfo.androidId;
+
 
                         netname = prefs.getString('conntype');
                         ipadd = prefs.getString('ipaddress');

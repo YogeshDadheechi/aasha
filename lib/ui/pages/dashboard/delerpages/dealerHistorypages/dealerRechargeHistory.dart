@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 class DealerRechargeHistory extends StatefulWidget {
 
@@ -70,7 +73,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -91,7 +94,11 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -406,7 +413,7 @@ class _DealerRechargeHistoryState extends State<DealerRechargeHistory> {
     try{
 
       var uri =
-      new Uri.http("api.vastwebindia.com", "/api/data/dealer_rem_rch_report", {
+      new Uri.http("api.ganeshpay.in", "/api/data/dealer_rem_rch_report", {
         "pageindex": pgrind,
         "pagesize": "500",
         "retailerid": retailerid,

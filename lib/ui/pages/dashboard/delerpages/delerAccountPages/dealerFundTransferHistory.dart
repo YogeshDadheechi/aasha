@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,8 @@ import 'package:myapp/ui/pages/dashboard/DealerMainPage.dart';
 import 'package:myapp/ui/pages/dashboard/masterPage/masterMainPage.dart';
 import 'package:sticky_headers/sticky_headers/widget.dart';
 import 'package:http/http.dart'as http;
+
+import '../../../login/login.dart';
 
 class DealerFundTransferHistory extends StatefulWidget {
   const DealerFundTransferHistory({Key key}) : super(key: key);
@@ -180,7 +183,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/retailer_list");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/retailer_list");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -212,7 +215,11 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
       });
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -464,7 +471,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/dealer_fund_trans_history",
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/dealer_fund_trans_history",
         {
           "dlmid" : userId2,
           "txt_frm_date" : from1,
@@ -758,7 +765,7 @@ class _DealerFundTransferHistoryState extends State<DealerFundTransferHistory> {
                                                       child: Image(
                                                           fit: BoxFit.cover,
                                                           image: delHistory[index]["ProfileImages"] == "" ? NetworkImage("https://upload.wikimedia.org/wikipedia/commons/e/e0/Userimage.png")
-                                                              :NetworkImage("https://test.vastwebindia.com/" + delHistory[index]["ProfileImages"])),
+                                                              :NetworkImage("https://www.ganeshpay.in/" + delHistory[index]["ProfileImages"])),
                                                     ),),
                                                   SizedBox(
                                                     width: 5,

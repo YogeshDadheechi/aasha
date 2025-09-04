@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -24,12 +25,14 @@ class ToSelf extends StatefulWidget {
 
 bool viewVisible = true;
 bool viewVisible1 = false;
+bool viewVisible2 = false;
 
 class _ToSelfState extends State<ToSelf> {
   void showWidget() {
     setState(() {
       viewVisible = true;
       viewVisible1 = false;
+      viewVisible2 = false;
     });
   }
 
@@ -37,6 +40,15 @@ class _ToSelfState extends State<ToSelf> {
     setState(() {
       viewVisible = false;
       viewVisible1 = true;
+      viewVisible2 = false;
+    });
+  }
+
+  void hide2Widget() {
+    setState(() {
+      viewVisible = false;
+      viewVisible1 = false;
+      viewVisible2 = true;
     });
   }
 
@@ -88,7 +100,7 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
     var url = new Uri.http(
-        "api.vastwebindia.com", "/Retailer/api/data/Show_ALL_balanceremRem");
+        "api.ganeshpay.in", "/Retailer/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -212,7 +224,7 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/WalletUnload/api/data/ShowbankdetailsforWalletToBank");
+    var url = new Uri.http("api.ganeshpay.in", "/WalletUnload/api/data/ShowbankdetailsforWalletToBank");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -397,7 +409,7 @@ class _ToSelfState extends State<ToSelf> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com",
+    var url = new Uri.http("api.ganeshpay.in",
         "/WalletUnload/api/data/WalletToBankAmountTransfer");
     final http.Response response = await http.get(
       url,
@@ -428,7 +440,7 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com",
+    var uri = new Uri.http("api.ganeshpay.in",
         "/WalletUnload/api/data/GenerateWalletTransectiongenerateid", {
           "Amount": amountChek,
           "Type": amountType,
@@ -467,12 +479,13 @@ class _ToSelfState extends State<ToSelf> {
         title: CenterAppbarTitleWithIcon(
           icon: Icon(Icons.replay_circle_filled,color: Colors.white,),
           topText:getTranslated(context, 'Selected Info'),
-          selectedItemName: viewVisible1 ? getTranslated(context, 'To Main Wallet') :getTranslated(context, 'To Bank Account') ,
+          selectedItemName: viewVisible ?"To Bank A/C" : viewVisible2?"To Distibutor":"To Min Waallet"  ,
+          
         ),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
-              margin: EdgeInsets.only(left: 10, right: 10),
+              margin: EdgeInsets.only(left: 5, right: 5),
               child: StickyHeader(
                 overlapHeaders: false,
                 header: Container(
@@ -526,7 +539,7 @@ class _ToSelfState extends State<ToSelf> {
                         height: 20,
                       ),
                       Container(
-                        margin: EdgeInsets.only(left: 10, right: 10),
+                        margin: EdgeInsets.only(left: 0, right: 0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -558,15 +571,16 @@ class _ToSelfState extends State<ToSelf> {
                                       size: viewVisible ? 19 : 0,
                                     ),
                                     SizedBox(
-                                      width: viewVisible ? 5 : 0,
+                                      width: viewVisible ? 2 : 0,
                                     ),
                                     Container(
-                                      width: 90,
+                                      width: 70,
                                       child: Text(
                                           getTranslated(context, 'To Bank Ac').toUpperCase(),
                                         style: TextStyle(
+                                          fontSize: 11,
                                             fontWeight: viewVisible
-                                                ? FontWeight.bold
+                                                ? FontWeight.normal
                                                 : viewVisible1
                                                 ? FontWeight.normal
                                                 : FontWeight.normal),
@@ -576,6 +590,9 @@ class _ToSelfState extends State<ToSelf> {
                                   ],
                                 ),
                               ),
+                            ),
+                            SizedBox(
+                              width: 3,
                             ),
                             GestureDetector(
                               onTap: () {
@@ -605,19 +622,69 @@ class _ToSelfState extends State<ToSelf> {
                                       size: viewVisible1 ? 19 : 0,
                                     ),
                                     SizedBox(
-                                      width: viewVisible1 ? 5 : 0,
+                                      width: viewVisible1 ? 2 : 0,
                                     ),
                                     Container(
-                                      width: 120,
-                                      child: Text(
-                                          getTranslated(context, 'To Main Wallet').toUpperCase(),
+                                      width: 70,
+                                      child: Text("To Main Wallet".toUpperCase(),
                                         style: TextStyle(
+                                          fontSize: 11,
                                             fontWeight: viewVisible1
-                                                ? FontWeight.bold
+                                                ? FontWeight.normal
                                                 : viewVisible
                                                 ? FontWeight.normal
                                                 : FontWeight.normal),
                                           overflow: TextOverflow.ellipsis,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 3,
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                hide2Widget();
+                              },
+                              child: Container(
+                                padding: EdgeInsets.only(
+                                  top: viewVisible ? 7 : 6,
+                                  bottom: viewVisible ? 7 : 6,
+                                  right: viewVisible ? 18 : 5,
+                                  left: viewVisible ? 18 : 5,
+                                ),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: SecondaryColor,
+                                    ),
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(50))),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      viewVisible2
+                                          ? Icons.check_circle
+                                          : Icons.check_circle,color:SecondaryColor,
+                                      size: viewVisible2 ? 19 : 0,
+                                    ),
+                                    SizedBox(
+                                      width: viewVisible1 ? 2 : 0,
+                                    ),
+                                    Container(
+                                      width: 80,
+                                      child: Text("To Distibutor".toUpperCase(),
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                            fontWeight: viewVisible2
+                                                ? FontWeight.normal
+                                                : viewVisible2
+                                                ? FontWeight.normal
+                                                : FontWeight.normal),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     )
                                   ],
@@ -790,17 +857,17 @@ class _ToSelfState extends State<ToSelf> {
                                           ),
                                       ),
                                       Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                            BorderRadius.circular(50),
-                                            color: PrimaryColor),
-                                        child: Icon(
-                                          Icons
-                                              .swap_horizontal_circle_sharp,
-                                          color: TextColor,
-                                          size: 30,
-                                        ),
-                                      )
+                                    decoration: BoxDecoration(
+                                        borderRadius:
+                                        BorderRadius.circular(50),
+                                        color: PrimaryColor),
+                                    child: Icon(
+                                      Icons
+                                          .swap_horizontal_circle_sharp,
+                                      color: TextColor,
+                                      size: 30,
+                                    ),
+                                  )
                                     ],
                                   ),
                                 ),
@@ -1039,6 +1106,131 @@ class _ToSelfState extends State<ToSelf> {
                         ),
                       ),
                     ),
+
+                    Visibility(
+                      maintainSize: false,
+                      maintainAnimation: true,
+                      maintainState: true,
+                      visible: viewVisible2,
+                      child: Container(
+                        child: Column(
+                          children: [
+                            Container(
+                              child: InputTextField(
+                                controller: amountController1,
+                                obscureText: false,
+                                keyBordType: TextInputType.number,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                label:getTranslated(context, 'Enter Amount'),
+                                onChange: (String val) {
+                                  if (val.length > 0) {
+                                    setState(() {
+                                      errorText = false;
+                                    });
+                                  }
+                                },
+                              ),
+                            ),
+                            Visibility(
+                              maintainSize: false,
+                              visible: errorText,
+                              child: Container(
+                                margin: EdgeInsets.only(left: 10, top: 10),
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  getTranslated(context, 'Your Pos Blance is Low'),
+                                  style: TextStyle(
+                                      fontSize: 18, color: Colors.red),
+                                ),
+                              ),
+                            ),
+                            /*SizedBox(
+                              height: 10,
+                            ),
+                            Container(
+                              child: InputTextField(
+                                keyBordType: TextInputType.number,
+                                obscureText: false,
+                                labelStyle: TextStyle(color: PrimaryColor),
+                                label: "Enter pin",
+                              ),
+                            ),*/
+                            //*Buttons*//*
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Container(
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Visibility(
+                                      child: Container(
+                                        margin: EdgeInsets.only(
+                                            left: 10, right: 10, top: 10),
+                                        child: OutlinedButton(
+                                          style: OutlinedButton.styleFrom(
+                                            padding: EdgeInsets.all(15),
+                                            backgroundColor: SecondaryColor,
+                                            shadowColor: Colors.transparent,
+                                          ),
+                                          onPressed: () {
+                                            var g = amountController1.text;
+
+                                            double dd = double.parse(g);
+
+                                            setState(() {
+                                              _isloading = true;
+
+                                              if (dd >= posBalance) {
+                                                _isloading = false;
+
+                                                errorText = true;
+                                              } else if (dd <= posBalance) {
+                                                errorText = false;
+
+                                                _isloading = true;
+
+                                                posDistributorWalletUnload(
+                                                    amountController1.text);
+                                              }
+                                            });
+                                          },
+                                          child: _isloading
+                                              ? Center(
+                                            child: SizedBox(
+                                              height: 20,
+                                              child:
+                                              LinearProgressIndicator(
+                                                backgroundColor:
+                                                PrimaryColor,
+                                                valueColor:
+                                                AlwaysStoppedAnimation<
+                                                    Color>(
+                                                    Colors.white),
+                                              ),
+                                            ),
+                                          )
+                                              : Text(
+                                            getTranslated(context, 'Submit'),
+                                            style: TextStyle(
+                                              color: TextColor,
+                                              fontWeight:
+                                              FontWeight.bold,
+                                              fontSize: 18,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
                   ],
                 ),
               ),
@@ -1053,7 +1245,7 @@ class _ToSelfState extends State<ToSelf> {
       final storage = new FlutterSecureStorage();
       var token = await storage.read(key: "accessToken");
 
-      var uri = new Uri.http("api.vastwebindia.com",
+      var uri = new Uri.http("api.ganeshpay.in",
         "/WalletUnload/api/data/AddWalletToBankRequest", {
           "Amount": amount,
           "Type": type,
@@ -1128,7 +1320,77 @@ class _ToSelfState extends State<ToSelf> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/MPOS/api/mPos/pos_to_Wallet_TransferAmount", {"amount": amount1,
+    var uri = new Uri.http("api.ganeshpay.in", "/MPOS/api/mPos/pos_to_Wallet_TransferAmount", {"amount": amount1,
+    });
+    final http.Response response = await http.post(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    ).timeout(Duration(seconds: 30), onTimeout: () {
+      setState(() {
+        _isloading = false;
+      });
+    });
+
+    print(response);
+
+    if (response.statusCode == 200) {
+      _isloading = false;
+
+      var data2 = json.decode(response.body);
+      var status = data2["Status"];
+      var msz = data2["msg"];
+
+      if (status == "Success") {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.7),
+          context: context,
+          type: CoolAlertType.success,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.green,
+          onConfirmBtnTap: (){
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => Dashboard()));
+          },
+
+        );
+      } else {
+
+        CoolAlert.show(
+          backgroundColor: PrimaryColor.withOpacity(0.6),
+          context: context,
+          type: CoolAlertType.error,
+          text: msz,
+          title: status,
+          confirmBtnText: 'OK',
+          confirmBtnColor: Colors.red,
+          onConfirmBtnTap: (){
+            setState(() {
+              _isloading = false;
+            });
+            Navigator.of(context).pop();
+          },
+        );
+      }
+    } else {
+      _isloading = false;
+
+      throw Exception('Failed to load data from internet');
+    }
+  }
+
+  Future<void> posDistributorWalletUnload(String amount1) async {
+    final storage = new FlutterSecureStorage();
+    var a = await storage.read(key: "accessToken");
+
+    String token = a;
+
+    var uri = new Uri.http("api.ganeshpay.in", "/MPOS/api/mPos/pos_to_Distributor_TransferAmount", {"amount": amount1,
     });
     final http.Response response = await http.post(
       uri,

@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,8 @@ import 'package:myapp/ui/pages/dashboard/Doatedborder.dart';
 import 'package:myapp/ui/pages/dashboard/bottomNavigationPage/homeTopPages/paymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPaymentOptions.dart';
+
+import '../../../login/login.dart';
 
 class DealerPurchaseOrder extends StatefulWidget {
   const DealerPurchaseOrder({Key key}) : super(key: key);
@@ -32,7 +35,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -88,7 +91,11 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
 
       balance = decrypted2.toString();
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -146,7 +153,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
     final storage = new FlutterSecureStorage();
     var a = await storage.read(key: "accessToken");
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/data/Wallet_ALL_Charges_Show");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/data/Wallet_ALL_Charges_Show");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -228,7 +235,11 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
       }
 */
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -248,7 +259,7 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
     var token = await storage.read(key: "accessToken");
 
     var uri =
-    new Uri.http("api.vastwebindia.com", "/Common/api/data/GetFinalChargeAmountWallet_ALL_Charges_Show", {
+    new Uri.http("api.ganeshpay.in", "/Common/api/data/GetFinalChargeAmountWallet_ALL_Charges_Show", {
       "amount": ammount2,
     });
     final http.Response response = await http.get(
@@ -330,7 +341,11 @@ class _DealerPurchaseOrderState extends State<DealerPurchaseOrder> {
             axischarge2: axischarge1.toString(), axisnet2: axisnet1.toString(),otherscharge2: othercharge1.toString(), othersnet2: othernet1.toString(),)));
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
   }
@@ -725,7 +740,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/inform/Get_User_Information");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/inform/Get_User_Information");
     final http.Response response = await http.get(url,
       headers: {
         'Accept': 'application/json',
@@ -791,7 +806,7 @@ class _SecondAppBarWidgetState extends State<SecondAppBarWidget> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/common/api/data/Show_ALL_balanceremRem");
+    var url = new Uri.http("api.ganeshpay.in", "/common/api/data/Show_ALL_balanceremRem");
     final http.Response response = await http.get(
       url,
       headers: {

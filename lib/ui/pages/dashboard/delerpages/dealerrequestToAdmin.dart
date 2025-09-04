@@ -1,3 +1,4 @@
+//@dart=2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -13,6 +14,8 @@ import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/dealerPaymentOptions.dart';
 import 'package:myapp/ui/pages/dashboard/delerpages/delerHomeTopPages/dealerPurchaseOrder.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../login/login.dart';
 
 
 class DealerRequestToAdmin extends StatefulWidget {
@@ -88,7 +91,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/api/data/AdminMasterBankList");
+    var url = new Uri.http("api.ganeshpay.in", "/api/data/AdminMasterBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -126,7 +129,11 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
 
 
 
-    } else {
+    } else if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load themes');
     }
 
@@ -149,7 +156,7 @@ class _DealerRequestToAdminState extends State<DealerRequestToAdmin> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,

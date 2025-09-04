@@ -1,3 +1,4 @@
+//@dart =2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -27,8 +28,8 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
 
 
-  List dealerBankname;
-  List dealerwallet;
+  List dealerBankname = [];
+  List dealerwallet = [];
 
   String dealerwallet1 = "Select Wallet";
   String dealerwalletno;
@@ -84,7 +85,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
     var a = await storage.read(key: "accessToken");
 
     String token = a;
-    var url = new Uri.http("api.vastwebindia.com", "/Retailer/api/data/AdminDealerBankList");
+    var url = new Uri.http("api.ganeshpay.in", "/Retailer/api/data/AdminDealerBankList");
     final http.Response response = await http.get(
       url,
       headers: {
@@ -108,33 +109,11 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
     if (response.statusCode == 200) {
       var dataa = json.decode(response.body);
-      var data1 = dataa["ALLBankwalletlist"];
-      var keyy = dataa["kkkk"];
-      var vii = dataa["vvvv"];
+      var bindwallet = dataa["bindALLWallet"];
+      var channelbind = bindwallet["channel"];
+      var adminacc = channelbind["Adminbanklist"];
+      var adminwallet = channelbind["Adminwalletlist"];
 
-      var keee = base64.decode(keyy);
-      var viii = base64.decode(vii);
-
-      String keySTR = utf8.decode(keee);
-      String ivSTR = utf8.decode(viii);
-
-      final key = encrypt.Key.fromUtf8(keySTR);
-      final iv = encrypt.IV.fromUtf8(ivSTR);
-      final encrypter11 = encrypt.Encrypter(encrypt.AES(key, mode: encrypt.AESMode.cbc, padding: 'PKCS7'));
-
-      final decrypted12 = encrypter11.decrypt(encrypt.Encrypted.fromBase64(data1), iv: iv);
-
-
-
-
-      var dataa1 = json.decode(decrypted12);
-
-      var databind = dataa1["bindALLWallet"];
-      var databind1 = databind["channel"];
-      var adminacc = databind1["Adminbanklist"];
-      var adminwallet = databind1["Adminwalletlist"];
-      var distributerwallet = databind1["dealerbanklist"];
-      var distributerbank = databind1["DealerWalletlist"];
 
       setState(() {
         dealerBankname = adminacc;
@@ -144,12 +123,9 @@ class _RequestToAdminState extends State<RequestToAdmin> {
       });
 
 
-
     } else {
       throw Exception('Failed to load themes');
     }
-
-
 
 
   }
@@ -162,8 +138,6 @@ class _RequestToAdminState extends State<RequestToAdmin> {
   }
 
 
-
-
   Future<void> purchasedealer(String alfa1,String mode2,String type2, String collection2, String comment2, String deposit2, String utrno2, String account2, String walletno2,
       String bank2,String transaction2, String walletbank2,String retailerroll2, String dealerroll2, String key, String vi) async {
     final storage = new FlutterSecureStorage();
@@ -171,7 +145,7 @@ class _RequestToAdminState extends State<RequestToAdmin> {
 
     String token = a;
 
-    var url = new Uri.http("api.vastwebindia.com", "/Common/api/Data/PurchaseOrder");
+    var url = new Uri.http("api.ganeshpay.in", "/Common/api/Data/PurchaseOrder");
 
     Map map = {
       "payto": dealerroll2,
@@ -672,11 +646,18 @@ class _RequestToAdminState extends State<RequestToAdmin> {
                       ConstrainedBox(
                           constraints: BoxConstraints.tightFor(
                             width: 100, height: 100,),
-                          child:FlatButton(
-                            shape: CircleBorder(
+                          child:TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: MaterialStateProperty.all(Colors.transparent),
+                              shape: MaterialStateProperty.all(CircleBorder(
+                                  side: BorderSide(
+                                      width:1,color: Colors.green)),)
+                            ),
+
+                            /*shape: CircleBorder(
                                 side: BorderSide(
                                     width:1,color: Colors.green)),
-                            color: Colors.transparent,
+                         ///   color: Colors.transparent,*/
                             onPressed: (){
 
                             },

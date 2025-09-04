@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -11,6 +12,8 @@ import 'package:myapp/ThemeColor/Color.dart';
 import 'package:http/http.dart' as http;
 import 'package:myapp/ui/pages/Languages/localization/language_constants.dart';
 import 'package:myapp/ui/pages/dashboard/dashboard.dart';
+
+import '../../../../../../../login/login.dart';
 
 
 class mAtmstatuscheck extends StatefulWidget {
@@ -32,7 +35,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/StatusCheck");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/StatusCheck");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -80,8 +83,12 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
 
 
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -90,7 +97,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/FillRetailerInformation");
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/FillRetailerInformation");
     final http.Response response = await http.post(
       url,
       headers: {
@@ -112,8 +119,12 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
         pananum.text = pannamee;
       });
 
-    } else {
-      throw Exception('Failed');
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
+      throw Exception('Failed to load themes');
     }
   }
 
@@ -122,7 +133,7 @@ class _mAtmstatuscheckState extends State<mAtmstatuscheck> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/MICROATM/api/data/UpdateRetailerDetailsnamepancard",{
+    var url = new Uri.http("api.ganeshpay.in", "/MICROATM/api/data/UpdateRetailerDetailsnamepancard",{
       "remusrname":username,
       "rempanno":pannume
     });

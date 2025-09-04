@@ -1,3 +1,5 @@
+
+
 import 'dart:convert';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -16,6 +18,7 @@ import 'package:myapp/ui/pages/login/otpPage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../../../../login/login.dart';
 import '../../../../../../dashboard.dart';
 
 class NumberRegister extends StatefulWidget {
@@ -53,7 +56,7 @@ class _NumberRegisterState extends State<NumberRegister> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/RegisterMobileForIMPS", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/Money/RegisterMobileForIMPS", {
       "Mobile": num,
       "Name": name,
       "surname": "tte",
@@ -105,9 +108,11 @@ class _NumberRegisterState extends State<NumberRegister> {
 
 
 
-    } else {
-
-
+    } else  if (response.statusCode==401){
+      final storage = new FlutterSecureStorage();
+      storage.deleteAll();
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));
+    }else{
       throw Exception('Failed to load data from internet');
     }
   }
@@ -118,7 +123,7 @@ class _NumberRegisterState extends State<NumberRegister> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Money/api/Money/VerifiyOTP_ToAddNewMobile", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Money/api/Money/VerifiyOTP_ToAddNewMobile", {
       "Mobile": num,
       "OTP": otp,
       "RequestId": "",

@@ -1,3 +1,4 @@
+//@dart = 2.9
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -194,7 +195,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/aadharpay2");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/aadharpay2");
     Map map = {
       "captureResponse": captures,
       "cardnumberORUID": cardnum,
@@ -323,7 +324,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/AEPS/CheckAepsvideo", {
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/AEPS/CheckAepsvideo", {
       "transamount": trnamnt,
       "agentid": agentid,
     });
@@ -440,7 +441,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
   Future<void> uploadVideo(String agentid, String video) async {
 
 
-    var url = new Uri.https("test.vastwebindia.com", "/api/user/Videolink");
+    var url = new Uri.https("www.ganeshpay.in", "/api/user/Videolink");
 
     Map map = {
       "Videolink": video,
@@ -531,7 +532,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/AepsStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/AepsStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -596,7 +597,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var uri = new Uri.http("api.vastwebindia.com", "/AEPS/api/data/VideoStatus");
+    var uri = new Uri.http("api.ganeshpay.in", "/AEPS/api/data/VideoStatus");
     final http.Response response = await http.get(
       uri,
       headers: {
@@ -932,7 +933,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/Aeps/banklist");
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/Aeps/banklist");
     final http.Response response = await http.post(url,
       headers: {
         'Accept': 'application/json',
@@ -1067,7 +1068,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
 
     String token = a;
 
-    var uri = new Uri.http("api.vastwebindia.com", "/Common/api/data/AdharCardValidationCheck", {
+    var uri = new Uri.http("api.ganeshpay.in", "/Common/api/data/AdharCardValidationCheck", {
       "aadharnumber": aadharnum,
     });
     final http.Response response = await http.get(
@@ -1130,7 +1131,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AadharpayGenrateOtp",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AadharpayGenrateOtp",{
 
       "amount":amount,
       "usermobile":mobi
@@ -1188,7 +1189,7 @@ class _AadharpayPage2State extends State<AadharpayPage2> {
     final storage = new FlutterSecureStorage();
     var token = await storage.read(key: "accessToken");
 
-    var url = new Uri.http("api.vastwebindia.com", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
+    var url = new Uri.http("api.ganeshpay.in", "/AEPS/api/app/Aeps/AEPSNAMEFIND",{
       "mobile":num
     });
     final http.Response response = await http.get(url,
